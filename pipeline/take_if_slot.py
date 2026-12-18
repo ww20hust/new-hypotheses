@@ -7,7 +7,7 @@ import os, json, glob, time, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = '/Users/bdba/.claude/projects/-Users-bdba-Desktop-cursor-project-ww-1218-claude-----------------/75451238-00d6-40f1-b4e7-56893d446f16/subagents'
-MAXRUN = int(os.environ.get('HYP_MAXRUN', '19'))
+MAXRUN = int(os.environ.get('HYP_MAXRUN', '18'))
 META = json.load(open(os.path.join(ROOT, 'data', 'plan', '_meta.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'plan', '_meta.json')) else {}
 def running():
     n = 0

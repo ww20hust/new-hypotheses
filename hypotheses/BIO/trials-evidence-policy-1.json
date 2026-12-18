@@ -1,0 +1,574 @@
+{
+  "chapter": "trials-evidence-policy",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "BIO-08-01",
+      "refs": [
+        "C03209",
+        "C03622",
+        "G01146",
+        "C04118",
+        "C10644",
+        "R01140"
+      ],
+      "title": "Polygenic-score arm imbalance flags emulations that will diverge from their trial benchmark",
+      "card_short": "PGS balance as an emulation gate",
+      "card_text": "In database emulations of trials, a residual polygenic-score gap between the emulated arms marks those likely to misstate the trial's treatment effect. Prespecified polygenic-score balance should gate which emulations can stand in for a randomized trial.",
+      "significance_if_true": "Regulators and payers increasingly accept database emulations of randomized trials as real-world evidence, yet emulations sometimes agree with their randomized benchmark and sometimes do not. If a genetic balance check, measurable in biobanks linked to health records, prospectively identifies the emulations that will disagree, it would turn an unpredictable failure mode into a prespecified quality gate. That would make real-world evidence safer to use for coverage and label decisions, and give trialists a cheap way to triangulate a trial result before it is run.",
+      "conjecture": "In database emulations of randomized trials, the absolute polygenic-score arm gap (standardized by its permutation null) predicts the discrepancy between the emulated and randomized treatment-effect estimates; emulations failing a prespecified gap gate disagree with their trial benchmark more often and more strongly, independently of propensity-score balance.",
+      "summary": "Target-trial emulations built from claims and electronic health records are increasingly used to complement or replace randomized trials [1,2]. In 32 RCT-database pairs selected for feasibility, emulations reproduced trial results with a Pearson correlation of 0.82 (95% CI 0.64-0.91), 75% statistical-significance agreement and 66% estimate agreement [1]; roughly a quarter to a third of emulations therefore disagreed, and the design could not predict which. Reporting guidance for emulations is now available [2], and genetic data are being used to calibrate them: in FinnGen (n = 425,483), emulations of four cardiometabolic trials showed that smaller polygenic-score differences between arms tracked better study design, while polygenic scores alone could not adjust for unmeasured confounding and Mendelian randomization could flag likely confounders [3]. Emulations already fill evidentiary gaps, for example RSV vaccine effectiveness in veterans (78.1%, 95% CI 72.6-83.5, against documented infection) [4] and nirmatrelvir in pregnancy [5]. The new idea is to use the residual polygenic-score gap as a built-in randomization assay: because genotype is fixed before treatment, a heritable difference that survives propensity matching signals residual confounding of the treatment-outcome relation rather than a downstream effect of treatment. The prediction is that a prespecified genetic balance gate, added to conventional diagnostics, separates emulations that reproduce their trial from those that do not. Power depends on ancestry-specific scores [6].",
+      "evidence": [
+        {
+          "heading": "Concordance is high but incomplete",
+          "text": "Wang et al. emulated 30 completed and 2 ongoing RCTs of medications as new-user cohort studies with propensity-score matching in three US claims databases (Optum Clinformatics, MarketScan, Medicare), with every protocol registered on ClinicalTrials.gov before analysis. Agreement with the trials was a Pearson correlation of 0.82 (95% CI 0.64-0.91), with 75% meeting statistical significance, 66% estimate agreement and 75% standardized-difference agreement [1]. The RCTs had been chosen for feasibility (power, key confounders, emulatable endpoints), so the benchmark is favorable, and disagreement in a quarter to a third of pairs is unexplained. The TARGET statement now specifies a 21-item checklist for reporting such emulations [2] but no pre-analysis check of whether the emulated arms are comparable."
+        },
+        {
+          "heading": "Genetic data detect residual arm imbalance",
+          "text": "In FinnGen (n = 425,483), four major cardiometabolic RCTs were emulated and the difference in polygenic scores (PGS) between trial arms was used as an index of design quality: reduced PGS differences between arms tracked improvement in study design. Simulation showed that PGS alone cannot fully adjust for unmeasured confounding, but Mendelian randomization analyses can detect likely confounders, and associations of PGS with trial outcomes differed between the general population and emulated trial cohorts, so prognostic enrichment needs validation in trial-relevant populations [3]. That work treats PGS mostly as a design and adjustment tool; it does not test whether the residual PGS gap after matching predicts the emulation's error against a randomized benchmark."
+        },
+        {
+          "heading": "Emulations used where trials do not exist",
+          "text": "Two recent emulations show what is at stake. In the Veterans Health Administration, 146,852 RSV-vaccinated adults aged 60 years or older were matched to 582,936 controls; the cohort was 94.0% male with median age 75.9 years, and estimated vaccine effectiveness was 78.1% (95% CI 72.6-83.5) against documented RSV infection and 80.3% against hospitalization [4]. Among pregnant women with Omicron infection, 211 nirmatrelvir/ritonavir users were matched 1:10 to 1,998 nonusers using cloning, censoring and weighting; the estimated absolute risk reduction in a 28-day maternal morbidity index was 1.47% (95% CI 0.21-2.34), with no reduction in COVID-19 hospitalization [5]. Neither report states that the emulated arms were balanced on genotype, and neither has a randomized benchmark to check against."
+        }
+      ],
+      "limitations": [
+        "Polygenic scores explain little outcome variance for many traits, so a confounder large enough to bias an emulated effect may leave an arm gap too small to detect at emulation sample sizes; most claims databases also lack genotypes.",
+        "A polygenic-score gap can arise from chance or population stratification rather than from confounding of the treatment-outcome relation, so only a gap in a score that predicts the outcome should be expected to matter.",
+        "The 32 benchmarks were selected for feasibility and come from a single consortium, so the relationship between genetic imbalance and discordance may not extend to emulations used in regulatory submissions.",
+        "Discrepancies between emulation and trial can also come from outcome ascertainment and follow-up differences that genotype data cannot detect; the gate can flag confounding but not measurement divergence.",
+        "Polygenic scores transfer poorly across ancestries [6], so fixed thresholds calibrated in European-ancestry biobanks will misfire in diverse cohorts."
+      ],
+      "followups": [
+        "Compute permutation-standardized polygenic-score arm gaps for the 32 registered emulations that have linked genotypes and test whether gap size predicts the absolute log hazard-ratio difference from the trial.",
+        "Does the gate add discrimination beyond propensity-score balance diagnostics and negative-control outcomes?",
+        "What threshold maximizes precision for predicting discordance without discarding concordant emulations?",
+        "Can the same logic be applied to arm gaps in cis-predicted biomarkers, such as LDL cholesterol, where polygenic scores are weak?"
+      ],
+      "data_sources": [
+        "FinnGen: genotypes linked to national hospital, prescription and cause-of-death registries, used for the emulations in [3].",
+        "UK Biobank: genotypes linked to primary care, hospital episodes and death records, enabling emulation with genetic balance checks.",
+        "RCT-DUPLICATE / ClinicalTrials.gov protocols: registered emulation protocols and PICOT parameters for 32 RCT-database pairs [1].",
+        "Optum Clinformatics, MarketScan and Medicare claims databases: the three US claims sources used in [1].",
+        "Veterans Health Administration electronic health records (as in [4]) linked to Million Veteran Program genotypes."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "target trial emulation",
+        "real-world evidence",
+        "polygenic scores",
+        "causal inference",
+        "randomized trials"
+      ],
+      "bridge": "Statistical genetics: polygenic-score arm balance as a randomization assay",
+      "related": [
+        "BIO-08-09"
+      ]
+    },
+    {
+      "id": "BIO-08-02",
+      "refs": [
+        "C01338",
+        "C10390",
+        "C05212",
+        "C03274",
+        "C02608",
+        "C01114"
+      ],
+      "title": "A registry stage-shift deficit index separates mortality-beneficial screening from overdiagnosis",
+      "card_short": "Stage-shift deficit index for screening",
+      "card_text": "Screening programs that raise early-stage incidence without a matching fall in late-stage incidence mostly add overdiagnosed cases. A registry-derived stage-shift deficit, measured in the first years after a program is introduced, should predict whether its randomized mortality benefit will be near zero.",
+      "significance_if_true": "Screening is expanding to new tests, from blood-based multicancer assays to AI-selected MRI, but mortality trials take decades and detection counts are a misleading surrogate. A cheap registry index that forecasts the mortality benefit of a screening program would let funders and health systems prioritize, redesign or stop programs years earlier, and would give policy debates about overdiagnosis an empirical anchor rather than a modeling assumption.",
+      "conjecture": "Across cancer screening programs, the stage-shift deficit, the excess early-stage incidence in the first 3-5 years after introduction that is not offset by a fall in late-stage incidence, is inversely associated with the eventual randomized mortality reduction: programs in the highest deficit tertile show little or no mortality benefit.",
+      "summary": "Screening works only if it shifts cancers from late to early stage or prevents them. In Taiwan, where smoking prevalence among women has been below 5% since 1980, promotion of low-dose CT screening was followed by a more than six-fold rise in early-stage (0-I) lung cancer among women, from 2.3 to 14.4 per 100,000 between 2004 and 2018 (absolute difference 12.1, 95% CI 11.3-12.8), while late-stage (II-IV) incidence was unchanged, from 18.7 to 19.3 per 100,000 (difference 0.6, 95% CI -0.5 to 1.7) [1]. Randomized screening trials take decades, which has prompted interest in earlier surrogate endpoints, but such surrogates are acknowledged to be very hard to validate [2]. New programs add pressure: in the ScreenTrustMRI randomized trial, AI-based scoring of negative mammograms selected the top 6.9% of women for supplemental MRI, and this selection detected 64 versus 16.5 cancers per 1,000 MRI examinations compared with density-based selection [3]; mailed HPV self-sampling kits raised cervical screening by more than 14 percentage points among people due or overdue [4]. The new proposal is to treat the stage-shift deficit itself as a population-level early readout: a program that raises early-stage incidence without any later fall in late-stage disease has, by construction, moved diagnoses rather than prevented deaths. Previous modeling of prostate-cancer relabeling shows how heavily policy depends on assumed overdiagnosis [5]. The prediction is that the deficit at 3-5 years ranks programs by their eventual randomized mortality effect; this can be tested against completed trials.",
+      "evidence": [
+        {
+          "heading": "Early-stage rise without late-stage fall",
+          "text": "Using the Taiwan Cancer Registry (57,898 women with lung cancer in a population of about 12 million), researchers compared stage-specific incidence before and after low-dose CT screening was promoted in the early 2000s. Early-stage (stages 0-I) incidence rose more than six-fold, from 2.3 to 14.4 per 100,000 (absolute difference 12.1, 95% CI 11.3-12.8), whereas late-stage (stages II-IV) incidence did not change, moving from 18.7 to 19.3 per 100,000 (absolute difference 0.6, 95% CI -0.5 to 1.7). Because the extra 12.1 per 100,000 early-stage cancers were not accompanied by a decline in late-stage disease, they did not represent prevented advanced cancer [1]."
+        },
+        {
+          "heading": "Surrogates for screening trials and what trials measure",
+          "text": "Mortality endpoints force screening trials to span decades, so surrogate endpoints for cancer mortality are being considered, though validating them is described as hugely challenging even with careful study design [2]. The ScreenTrustMRI trial illustrates the tension: its primary endpoint is advanced breast cancer (interval cancer, invasive component larger than 15 mm, or node-positive disease) at 27 months, whereas the cancer-detection yield reported first is a secondary endpoint; AI-based selection of the top 6.9% by mammogram score detected 64 cancers per 1,000 MRI examinations versus 16.5 with density-based selection, and most additional cancers were invasive [3]. High detection yield alone cannot distinguish timely detection from overdiagnosis."
+        },
+        {
+          "heading": "Detection rises easily; overdiagnosis is the counterweight",
+          "text": "Direct-mail HPV self-sampling kits increased cervical cancer screening by more than 14 percentage points among individuals due or overdue, while an opt-in approach minimally increased it [4], so screening volume responds readily to outreach. What limits net benefit is overdiagnosis: a 2025 decision-analytic model of relabeling grade group 1 prostate cancer as a precancerous condition estimated that in the base case six-fold more annual prostate deaths would be avoided than caused (2,835 versus 452), an inference that rests on assumptions about how overdiagnosis affects screening behavior [5]. US breast cancer centers also issue their own recommendations on starting age and interval [6], so the dose of screening delivered varies across the system."
+        }
+      ],
+      "limitations": [
+        "Registry stage data are sensitive to reclassification and stage migration, to incidental detection by scans ordered for other reasons, and to changes in coding practice, any of which can mimic or mask a stage shift.",
+        "A fall in late-stage incidence may appear only after a long lead time, so a 3-5 year index could wrongly label a slowly effective program (for breast or prostate screening) as overdiagnosis-dominated.",
+        "Ecological trends such as falling smoking prevalence, changing population risk or increased incidental imaging can raise early-stage incidence independently of screening.",
+        "A program can both prevent deaths and overdiagnose, so the index measures the net balance and cannot separate the two components without individual-level linkage.",
+        "It applies best to screening of asymptomatic populations with registry stage data; it cannot be computed where stage is unreported or where screening is opportunistic and unrecorded."
+      ],
+      "followups": [
+        "Compute the stage-shift deficit for the intervention and control arms of NLST, NELSON and PLCO and test whether it predicts the trial mortality hazard ratio.",
+        "Apply the index to SEER and NORDCAN registries stratified by local screening uptake and correlate it with subsequent cancer-specific mortality.",
+        "Does the index computed on the intermediate endpoint of ScreenTrustMRI-type trials (advanced cancer at 27 months) agree with the registry index?",
+        "Define prespecified rules for expanding or withdrawing a screening program when the deficit crosses a threshold."
+      ],
+      "data_sources": [
+        "Taiwan Cancer Registry: stage-specific lung cancer incidence in women, 2004-2018, as analyzed in [1].",
+        "SEER registries: US stage-specific cancer incidence with county-level screening uptake and mortality.",
+        "NORDCAN: Nordic cancer registry incidence and mortality data covering organized screening programs.",
+        "NLST, NELSON and PLCO trial data: randomized low-dose CT and prostate or colorectal screening arms with stage and mortality outcomes.",
+        "IARC Global Cancer Observatory / Cancer Incidence in Five Continents: international stage-specific incidence for natural experiments."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cancer screening",
+        "overdiagnosis",
+        "surrogate endpoints",
+        "cancer registries",
+        "low-dose CT"
+      ],
+      "related": [
+        "BIO-08-03"
+      ]
+    },
+    {
+      "id": "BIO-08-03",
+      "refs": [
+        "C08713",
+        "H00038",
+        "C08563",
+        "C10557",
+        "C08423",
+        "C08484",
+        "C08602",
+        "K00029"
+      ],
+      "title": "Intervention effects on epigenetic clocks scale with the nonstochastic share of each clock",
+      "card_short": "Which epigenetic clocks can move",
+      "card_text": "Energy restriction and cash transfers slow pace-of-aging clocks but not first-generation clocks. Clocks dominated by quasi-stochastic drift should be inert trial endpoints; clocks tracking reversible, inflammation-linked pace can move.",
+      "significance_if_true": "Geroscience trials increasingly use DNA-methylation clocks as surrogate endpoints for interventions meant to slow aging, yet some trials report slowing (DunedinPACE) and others no change (PhenoAge, GrimAge). If responsiveness is a property of clock architecture rather than of the intervention, many null geroprotective trials may simply have used the wrong endpoint. The hypothesis would give trialists a principled rule for choosing clocks, explain contradictory results, and link clock readings to a modifiable mechanism, chronic inflammation.",
+      "conjecture": "Clock architecture governs intervention response: clocks dominated by quasi-stochastic drift, or whose nonstochastic signal reflects accumulated damage (level clocks such as PhenoAge and GrimAge), will not move in short trials, whereas pace clocks (DunedinPACE) slow in proportion to the intervention's effect on systemic chronic inflammation, and only with early or sustained exposure.",
+      "summary": "Two randomized trials have moved the field in different directions. In CALERIE, 220 nonobese adults were randomized to 25% caloric restriction or an ad libitum diet for 2 years; restriction slowed the pace of aging measured by DunedinPACE, but produced no significant change in biological-age estimates from several DNA-methylation clocks including PhenoAge and GrimAge, and effect sizes were small [1]. In a cash-transfer trial, monthly unconditional gifts of US$333 versus US$20 to low-income US mothers during their child's first four years reduced 4-year-old children's salivary DunedinPACE by 0.17 s.d. (95% CI -0.32 to -0.01), but had no detectable effect on Epigenetic-g, a methylation predictor of cognition, and no effect on either index in mothers [2]. Modeling shows that epigenetic aging is partly quasi-stochastic: about 66-75% of the accuracy of Horvath's clock can be reproduced by stochastic drift, 90% for Zhang's clock and 63% for PhenoAge, and age acceleration in men (Horvath) and in severe COVID-19 or smokers (PhenoAge) is nonstochastic [3]. Validation of aging biomarkers remains unstandardized [4], and a newer intrinsic-capacity clock outperforms first- and second-generation clocks for mortality prediction [5]. The new step is to split the nonstochastic signal into a reversible pace component and a cumulative level component, with systemic chronic inflammation [8] as the candidate mediator. Then a trial's null result on PhenoAge or GrimAge carries no information, whereas a DunedinPACE change should track inflammatory markers and dose of exposure; CALERIE's multi-tissue longitudinal resource [6] and low-cost multiplexed clocks [7] make this directly testable.",
+      "evidence": [
+        {
+          "heading": "What interventions have moved",
+          "text": "CALERIE randomized 220 adults without obesity to 25% caloric restriction or an ad libitum control diet for 2 years. Restriction slowed the pace of aging as measured by the DunedinPACE DNA-methylation algorithm, but did not lead to significant changes in biological-age estimates from DNA-methylation clocks including PhenoAge and GrimAge; effect sizes were small [1]. In a separate randomized trial, high cash gifts (US$333 per month, children n = 313) versus low gifts (US$20 per month, children n = 423) reduced children's salivary DunedinPACE by 0.17 s.d. (95% CI -0.32 to -0.01, P = 0.037), did not raise Epigenetic-g despite its correlation with brain activity, and had no effect on these indices in mothers [2]."
+        },
+        {
+          "heading": "Stochastic versus nonstochastic aging",
+          "text": "Using sorted immune-cell methylation data and simulation models, and data on more than 22,770 sorted and whole-blood samples from 25 cohorts, investigators estimated that a purely stochastic process could explain about 66-75% of the accuracy of Horvath's clock, 90% for Zhang's clock and 63% for PhenoAge. Age acceleration in males (Horvath) and in severe COVID-19 cases and smokers (PhenoAge) was not driven by a faster stochastic process but by nonstochastic change [3]. This suggests that the nonstochastic fraction is the part of a clock that can carry biological signal from exposure, including systemic chronic inflammation [8], but it does not yet explain why pace clocks moved in [1,2] while level clocks did not."
+        },
+        {
+          "heading": "Validation and measurement tools",
+          "text": "No consensus yet exists on how biomarkers of aging should be validated before clinical translation, and comparability and generalizability are live problems [4]. Newer clocks show that alternative training targets matter: an intrinsic-capacity clock trained on clinical cognition, locomotion, well-being, sensory abilities and vitality in the INSPIRE-T cohort (1,014 individuals aged 20-102) outperformed first- and second-generation clocks for all-cause mortality in the Framingham Heart Study [5]. Resources now allow direct tests: the CALERIE Genomic Data Resource provides genotypes and three-timepoint DNA-methylation, mRNA and small RNA data from blood, skeletal muscle and adipose tissue for 218 participants (2,327 samples) [6], and TIME-seq provides highly multiplexed clocks up to 100-fold cheaper that reflected dietary treatments and gene therapy in mice across eight tissue types [7]."
+        }
+      ],
+      "limitations": [
+        "DunedinPACE, PhenoAge and GrimAge were trained on different outcomes, so differences in responsiveness could reflect the training phenotype rather than the stochastic share.",
+        "CALERIE clock analyses were post hoc and effect sizes small; the cash-transfer methylation outcomes were preregistered but secondary and measured in saliva only, so null results may reflect low power rather than structural inertia.",
+        "Blood and saliva methylation partly reflects leukocyte composition, so clock changes after energetic or social interventions may track shifts in immune cell proportions rather than aging rate.",
+        "The inflammation link is indirect: chronic inflammation is associated with age-related disease [8], but no experiment in these trials shows that clock changes are mediated by inflammatory markers, and reverse causation is possible.",
+        "Extrapolating from two interventions (energy restriction and cash transfers) to pharmacological geroprotectors is unproven; a drug could move level clocks without changing pace clocks."
+      ],
+      "followups": [
+        "Test whether change in DunedinPACE correlates with change in inflammatory markers (for example CRP or IL-6) in CALERIE blood, muscle and adipose samples across the three timepoints.",
+        "Extend the stochastic simulation of [3] to DunedinPACE, GrimAge2 and the intrinsic-capacity clock and test whether the estimated stochastic share predicts effect sizes across geroprotective trials.",
+        "Examine whether cash-transfer effects on DunedinPACE are larger when exposure begins prenatally and whether effects persist to later childhood.",
+        "Train clocks after excluding quasi-stochastic loci (for example PRC2-enriched sites highlighted by TIME-seq) and test whether responsiveness improves."
+      ],
+      "data_sources": [
+        "CALERIE Genomic Data Resource, Aging Research Biobank: longitudinal DNA methylation, mRNA and small RNA from blood, muscle and adipose, n = 218, three timepoints (NCT00427193).",
+        "Baby's First Years trial epigenetic data (NCT03593356): salivary DunedinPACE and Epigenetic-g in children and mothers.",
+        "Framingham Heart Study DNA-methylation cohort: mortality-linked methylation data used to validate clocks.",
+        "INSPIRE-T cohort: 1,014 individuals aged 20-102 with clinical intrinsic-capacity assessments and methylation.",
+        "NHANES: population inflammation biomarkers that can be linked to epigenetic-aging analyses in subsets."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "epigenetic clocks",
+        "caloric restriction",
+        "cash transfers",
+        "surrogate endpoints",
+        "inflammaging"
+      ],
+      "bridge": "Stochastic-process modeling of epigenetic drift, applied to geroscience trial endpoints",
+      "related": [
+        "BIO-08-02"
+      ]
+    },
+    {
+      "id": "BIO-08-04",
+      "refs": [
+        "C09830",
+        "C10606",
+        "C04632",
+        "X28006",
+        "C08764",
+        "X12041"
+      ],
+      "title": "Antibiotic stewardship lowers community resistance only above a prescribing-coverage threshold",
+      "card_short": "Stewardship coverage threshold for AMR",
+      "card_text": "Cluster trials of antibiotic stewardship cut prescribing sharply yet national resistance keeps climbing. Resistance should fall only when stewardship covers most antibiotic prescribing in a catchment; below that threshold, resistant bacteria from uncovered prescribers re-seed intervention facilities.",
+      "significance_if_true": "Antimicrobial resistance is a leading global health threat and stewardship is the main policy response. If prescribing reductions translate into lower community resistance only when coverage is near saturation, then facility-level stewardship trials and hospital programs will keep failing to bend resistance trends, and policy should shift to catchment-wide coverage that includes private pharmacies and informal drug sellers. The hypothesis also explains why one of the largest national stewardship schemes coincided with falling prescribing and still-rising resistance.",
+      "conjecture": "Stewardship lowers community antimicrobial resistance only when it covers a supra-threshold share of all antibiotic prescribing in a catchment: below it, prescribing falls within intervention facilities but resistance in community-acquired Escherichia coli bacteraemia stays flat or rises as resistant strains from uncovered prescribers re-import; above it, resistance falls within 2-3 years.",
+      "summary": "Cluster-randomized trials show that stewardship can halve antibiotic prescribing without evident harm. In rural Guangdong, a digitally enabled program across 34 township hospitals lowered antibiotic prescribing for acute respiratory infections from 71% to 26% of 97,239 consultations (adjusted risk difference -39 percentage points, 95% CI -47 to -29), with no increase in 30-day hospitalization for respiratory illness or sepsis [1]. In Tanzania, the ePOCT+ algorithm across 20 intervention and 20 usual-care facilities reduced prescribing from 70.1% to 23.2% of consultations (adjusted difference -46.4%, 95% CI -57.6 to -35.2), with noninferior day-7 clinical failure [2]. Yet national data are sobering: after England's NHS Quality Premium for broad-spectrum prescribing in general practice (2015-16), prescribing fell immediately (incidence rate ratio 0.867) and resistance showed a short-term reduction of 12.03% relative to the counterfactual, but the overall trend remained upward and the long-term rate of E. coli resistant to at least one of five broad-spectrum antibiotics edged up (incidence rate ratio 1.002, 95% CI 1.000-1.003) [3]. The proposed resolution is coverage saturation, analogous to herd immunity: indirect protection rises steeply with the number of vaccinated contacts, from about 26% risk reduction for children with one vaccinated parent to 58-72% with two [4]. Interference of this kind motivates two-stage randomized designs [5], and delivery science shows that reaching the last uncovered providers can more than double yield [6]. The test is whether resistance declines only in catchments where stewardship covers nearly all prescribing, including private drug shops.",
+      "evidence": [
+        {
+          "heading": "Stewardship works on prescribing",
+          "text": "In a pragmatic cluster-randomized trial in 34 township hospitals in two rural counties of Guangdong, China, a digitally enabled stewardship program (training, electronic medical record prompts, peer review feedback and patient education) reduced antibiotic prescribing for acute respiratory infections to 26% (14,521 of 54,799 consultations) versus 71% (30,340 of 42,440) under usual care, an adjusted risk difference of -39 percentage points (95% CI -47 to -29), with no difference in 30-day hospitalization (adjusted difference 0.2 percentage points, 95% CI -0.3 to 0.6) [1]. In Tanzania, ePOCT+, a digital decision support algorithm with point-of-care tests, reduced antibiotic prescribing from 70.1% to 23.2% across 44,306 consultations, with day-7 clinical failure noninferior (adjusted relative risk 0.97, 95% CI 0.85-1.10) [2]."
+        },
+        {
+          "heading": "National prescribing falls, resistance keeps rising",
+          "text": "England's Quality Premium, implemented in 2015-16, targeted broad-spectrum antibiotic prescribing in general practice. An interrupted time-series and ecological linkage analysis linked prescribing to E. coli bacteraemia susceptibility from mandatory national surveillance. After implementation there was an immediate reduction in broad-spectrum prescribing (incidence rate ratio 0.867), and resistance showed a 12.03% reduction relative to the counterfactual, yet the overall resistance trend stayed on an upward trajectory; long term, the number of isolates resistant to at least one of five broad-spectrum antibiotics increased slightly (incidence rate ratio 1.002, 95% CI 1.000-1.003). The authors concluded that interventions on antibiotic use may be insufficient alone to curtail resistance [3]."
+        },
+        {
+          "heading": "Coverage thresholds and interference",
+          "text": "Indirect protection behaves like a coverage-dependent threshold rather than a linear effect: in households without prior infection, one vaccinated parent was associated with a 26.0% or 20.8% lower risk of SARS-CoV-2 infection in unvaccinated children (early and late periods), while two vaccinated parents were associated with a 71.7% or 58.1% lower risk [4]. Interdependence between units is now formally recognized in randomized designs, including two-stage randomization to estimate spillover [5]. In Sierra Leone, a cluster-randomized last-mile delivery intervention with mobile vaccination teams raised immunization by about 26 percentage points within 48-72 hours in 150 communities, and auxiliary people at community vaccination points more than doubled the number of inoculations, showing that reaching populations outside the nominal target produces large returns [6]."
+        }
+      ],
+      "limitations": [
+        "The national prescription and resistance data are ecological interrupted time series; secular changes and better infection control could explain part of the continued rise.",
+        "In England the Quality Premium covered general practice nationally, so any failure cannot be attributed to partial geographic coverage alone; sector coverage (dental, hospital, private, veterinary) would have to be measured.",
+        "Resistant gut commensals persist for months, so resistance trends may lag changes in prescribing by more than 2-3 years, mimicking a coverage threshold.",
+        "Coverage share is endogenous: facilities serving deprived populations with high resistance may be the hardest to cover, confounding coverage with baseline resistance.",
+        "The herd-immunity analogy may mislead: cleared colonization is not lifelong immunity, so the relevant quantity is cumulative individual antibiotic exposure rather than geographic coverage."
+      ],
+      "followups": [
+        "Measure post-trial resistance in urine and blood E. coli isolates by catchment for the Guangdong and Tanzanian trials and relate it to the share of local prescribing covered.",
+        "Use whole-genome sequencing to test whether resistant isolates appearing in intervention facilities are genetically close to those from uncovered private pharmacies.",
+        "Model the threshold under plausible re-import rates and test whether an extended intervention including private drug sellers would cross it.",
+        "Reanalyze national prescribing and resistance series using a consumption-coverage metric rather than geographic implementation of the scheme."
+      ],
+      "data_sources": [
+        "Public Health England Second-Generation Surveillance System and mandatory E. coli bacteraemia surveillance: isolate-level susceptibility and geography, as linked in [3].",
+        "NHS England primary care prescription data (OpenPrescribing): practice-level antibiotic prescribing over time.",
+        "Guangdong stewardship trial data (ISRCTN96892547) and Tanzania ePOCT+ trial data (NCT05144763): facility-level prescribing and safety outcomes.",
+        "WHO GLASS: global Antimicrobial Resistance and Use Surveillance System data on E. coli resistance and antibiotic consumption.",
+        "ResistanceOpen / US CDC AR Threats data: geographically resolved resistance for natural experiments in coverage."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "antimicrobial stewardship",
+        "cluster randomized trials",
+        "antimicrobial resistance",
+        "spillover",
+        "prescribing"
+      ],
+      "bridge": "Herd immunity: coverage thresholds transferred from vaccine indirect protection to AMR"
+    },
+    {
+      "id": "BIO-08-05",
+      "refs": [
+        "C09858",
+        "X15027",
+        "H00292",
+        "X28397",
+        "H00260",
+        "X12041"
+      ],
+      "title": "Positive-expectation framing at vaccination raises antibody titers via mesolimbic engagement",
+      "card_short": "Expectation framing as a vaccine adjuvant",
+      "card_text": "Reward-circuit activity at the time of vaccination tracks higher antibody responses. Message framing that makes recipients feel ownership of, and positive anticipation for, their vaccine dose should raise vaccine-elicited antibody titers beyond any effect on uptake, whereas purely informational framing should not.",
+      "significance_if_true": "Vaccine invitations and reminders are already sent to millions of people at trivial marginal cost, and their wording is optimized only for uptake. If the same wording that elicits positive expectation and ownership also improves the immune response, then communication becomes a scalable, free adjunct to vaccination that could particularly help older adults and low responders. Vaccine campaigns, and trials that assess immunogenicity, would need to standardize framing just as they standardize dose and timing.",
+      "conjecture": "Among adults receiving a vaccine, invitation framing that elicits positive expectation and ownership of the dose (the wording that most increased uptake) raises antigen-specific antibody titers relative to neutral framing, independently of uptake. The effect is largest in older adults and poor responders and is mediated by mesolimbic (ventral tegmental area) engagement, not reduced stress.",
+      "summary": "A preregistered double-blind randomized trial used fMRI neurofeedback to train healthy participants to raise reward mesolimbic activity before a hepatitis B vaccine challenge. Eighty-five participants were randomized to reward mesolimbic upregulation (n = 34), non-mesolimbic upregulation (n = 34) or no neurofeedback (n = 17); both neurofeedback groups increased reward mesolimbic activation, and greater ventral tegmental area (VTA) upregulation, but not nucleus accumbens or control-region activation, was associated with larger post-vaccination antibody increases (r = 0.31, P = 0.018). Sustained VTA upregulation was linked to mental strategies involving positive expectations, although antibody levels did not differ between groups [1]. Separately, behavioral trials have engineered wording to raise uptake: text reminders to 93,354 and 67,092 people increased vaccination, with the largest effect when the wording made recipients feel ownership of the dose, and adding video information about hesitancy did not help [2]; 'top of queue' messages in nationwide English trials (n = 1,825,937 and 2,174,064) raised vaccination with odds ratios of 1.02 [3]; a US$24 payment raised vaccination by 4.2 percentage points in Sweden, while nudges changed stated intentions without a significant effect on uptake [4]. At scale these techniques show small but reliable effects [5], and delivery campaigns already reach people in person [6]. The new connection is to make the moment of vaccination, not only the decision to attend, a target of expectation framing, with antibody titers as the endpoint.",
+      "evidence": [
+        {
+          "heading": "Mesolimbic activity and antibody response",
+          "text": "In a preregistered, double-blind randomized controlled trial, 85 healthy participants were randomized to upregulation of reward mesolimbic activity (n = 34), non-mesolimbic control upregulation (n = 34) or no neurofeedback (n = 17), followed by hepatitis B vaccination. Both neurofeedback groups showed significant increases in reward mesolimbic activation, and greater ventral tegmental area upregulation, but not nucleus accumbens or control-region activation, was associated with larger post-vaccination increases in hepatitis B antibodies (r = 0.31, P = 0.018). Sustained VTA upregulation was linked to mental strategies involving positive expectations. Post-vaccination antibody levels did not differ between groups [1]."
+        },
+        {
+          "heading": "Framing that moves uptake is about ownership and salience",
+          "text": "Two sequential randomized trials delivered text reminders one or eight days after vaccine eligibility notification (n = 93,354 and n = 67,092). The first reminder boosted appointment and vaccination rates by 6.07 and 3.57 percentage points; the second added 1.65 and 1.06 points. The first reminder had a greater effect when designed to make participants feel ownership of the vaccine dose, and adding a video addressing hesitancy did not heighten the effect; online intention studies (n = 3,181) gave patterns that diverged from the field trials [2]. In England, messages emphasizing 'top of queue' status raised vaccination in adults aged 40-44 (odds ratio 1.02, 95% CI 1.01-1.03) and 24-29 (odds ratio 1.02, 95% CI 1.01-1.04) [3]. In Sweden (n = 8,286), US$24 payments increased vaccination by 4.2 percentage points from a 71.6% baseline, whereas nudges raised stated intentions with small, non-significant effects on uptake [4]."
+        },
+        {
+          "heading": "Scale, cost and the gap in outcomes measured",
+          "text": "Meta-analysis of 79 randomized trials (N = 1,356,521) found that social-comparison behavior-change techniques produce small effects (Hedges g = 0.17 versus passive and 0.23 versus active controls) that persist at 6.2 months [5]. Last-mile delivery in Sierra Leone, a cluster-randomized trial in 150 communities, raised immunization by about 26 percentage points within 48-72 hours, and auxiliary populations more than doubled inoculations at community vaccination points [6]. These programs are deployed at population scale and judged only by uptake; none of these behavioral trials measured immune responses, and the neurofeedback evidence linking expectations to antibody levels remains correlational across individuals."
+        }
+      ],
+      "limitations": [
+        "The VTA-antibody association is correlational within a small sample (n = 85), and the randomized group comparison was null, so a third factor such as arousal or attention could drive both.",
+        "Neurofeedback-trained young healthy volunteers may not represent older adults or immunosuppressed patients, and hepatitis B responses are near ceiling in healthy young adults.",
+        "Any framing effect could be explained by stress or negative affect, by time of day, or by earlier attendance after ownership wording, rather than by positive expectation as such.",
+        "Because online intention effects diverged from field trials [2] and nudges had non-significant uptake effects in [4], the expected immunological effect size may be much smaller than r = 0.31 suggests.",
+        "Blinding is impossible for message framing, and the outcome could be influenced by differential care or follow-up among framed participants."
+      ],
+      "followups": [
+        "A two-arm randomized trial in older adults or vaccine low responders comparing ownership and positive-expectation framing at check-in with neutral information, with antigen-specific antibody titers four weeks later as the primary outcome.",
+        "Does expectation induced without neurofeedback (for example, choice of appointment or verbal suggestion) reproduce the titer effect?",
+        "Is the framing effect mediated by VTA or nucleus accumbens activation, autonomic markers, or self-reported positive expectation?",
+        "Does the effect decay with the interval between message and vaccination, and does it extend to mRNA vaccine platforms?"
+      ],
+      "data_sources": [
+        "ClinicalTrials.gov records for field reminder trials (NCT04800965, NCT04801524) and the neurofeedback trial (NCT03951870).",
+        "NHS England national vaccination records linked to the nationwide reminder trials (n over 4 million).",
+        "Swedish population-wide administrative vaccination records linked to the incentive trial (n = 8,286).",
+        "Immunogenicity datasets from vaccine trials measuring antibody titers by site or arm, for example hepatitis B vaccine response cohorts.",
+        "WHO ICTRP / ChiCTR: registry records of vaccination-framing trials."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "vaccination",
+        "behavioral nudges",
+        "neuroimmunology",
+        "expectation",
+        "randomized controlled trials"
+      ],
+      "bridge": "Neuroimmunology: reward-immune coupling applied to vaccine-campaign framing"
+    },
+    {
+      "id": "BIO-08-06",
+      "refs": [
+        "X07880",
+        "X08363",
+        "C10289",
+        "C02783",
+        "X12041",
+        "H00292",
+        "R01140"
+      ],
+      "title": "Decentralized trial equity tracks the sub-national digital-usage divide, not broadband access",
+      "card_short": "Digital-usage divide filters trial equity",
+      "card_text": "Decentralized trials that recruit through apps, portals and wearables select on digital skills along a gradient steeper than the infrastructure gap. Without mail, telephone or in-person alternatives, remote designs should widen trial representativeness gaps, and local usage indices should predict who enrolls.",
+      "significance_if_true": "Decentralized and hybrid trials are promoted as cheaper and more inclusive ways to generate evidence. If they filter participation through a digital-usage divide that persists where broadband is available, they would widen the very disparities they promise to reduce and bias the generalizability of their results. The hypothesis offers a measurable, publicly reported predictor (ZIP-code usage indices) for monitoring trial equity and a simple design fix (randomized choice of a non-digital pathway).",
+      "conjecture": "In decentralized or hybrid trials, enrollment of low-income, rural and older participants is predicted by sub-national digital-usage indices, not by broadband availability; with a digital-only pathway the representativeness gap widens relative to site-based trials, and offering a randomized mail, telephone or in-person alternative restores enrollment of these groups toward parity.",
+      "summary": "Trial participation is already radically unequal: across 78,117 randomized controlled trials spanning 16 disease categories from 2000 to 2024, linking 185.6 million participants to country-level disease burden, country effects accounted for 88.9% of explained variation, and a small group of Global North countries enrolled a disproportionate share of participants across nearly all diseases [1]. Within the United States, participation of racial and ethnic populations at US sites in 2015-2019 has been reviewed against population diversity [3], and decentralized digital designs carry recognized risks of creating or worsening health inequalities and limiting generalizability [4]. The proposed moderator is the digital-usage divide. Telemetry from operating-system updates on 40 million Windows devices showed ZIP-code-level variation in how deeply people use devices, including an urban-rural divide and differences within narrowly defined metropolitan areas; income and education correlated with these differences, and the gaps extended beyond local availability of IT infrastructure, with the resulting indices publicly available [5]. The new claim is that depth of use, not access, is what filters decentralized trial participation. The analogy is structural access removal: last-mile mobile vaccination teams in Sierra Leone raised immunization by about 26 percentage points in 150 communities [6]. Digital-style nudges are reliable but small at scale: 'top of queue' messages raised vaccination with an odds ratio of 1.02 in more than four million people [2].",
+      "evidence": [
+        {
+          "heading": "A digital-usage divide beyond infrastructure",
+          "text": "Using Microsoft telemetry collected during operating-system updates from 40 million Windows devices in US households, researchers built measures of the depth and variety of digital use that were more granular than commercial or government surveys. Device representations at ZIP-code level revealed substantial variation, including an urban-rural divide and disparities within narrowly defined metropolitan areas; income and education correlated with these differences, and the gaps extended beyond the local availability of essential IT infrastructure. The indices are publicly available [1]."
+        },
+        {
+          "heading": "Participation is unequal and digital designs may worsen it",
+          "text": "An analysis of 78,117 randomized controlled trials (2000-2024) across 16 disease categories linked 185.6 million RCT participants to country-level disease burden. Inequalities in participation were more strongly associated with country-level differences than with disease burden: country effects accounted for 88.9% of explained variation, and removing entire disease categories had little effect, because participation is concentrated in a small group of Global North countries across nearly all diseases [2]. Reviews of decentralized trials note that digital tools may reduce some barriers but also carry challenges that may create or worsen existing health inequalities and limit generalizability [3]; US trial participation by racial and ethnic groups in 2015-2019 has similarly been reviewed against population diversity [4]."
+        },
+        {
+          "heading": "Analog pathways reach the excluded",
+          "text": "Experience from delivery science shows what removing a structural barrier can do: a cluster-randomized trial in 150 Sierra Leone communities found that last-mile delivery of vaccines with mobile teams and community mobilization raised immunization by about 26 percentage points within 48-72 hours, and auxiliary populations more than doubled inoculations at community vaccination points [5]. Behavioral digital-style outreach, by contrast, is reliable but small at population scale: in England, 'top of queue' text messages raised vaccination with an odds ratio of 1.02 in adults aged 40-44 (n = 1,825,937) and 24-29 (n = 2,174,064) [6]. Parallel experience in genomics shows how tools developed in one population transfer poorly to others and can widen disparities [7]."
+        }
+      ],
+      "limitations": [
+        "The usage indices come from Windows device telemetry and may under-represent smartphone-only households and say nothing about health or willingness to join research.",
+        "ZIP-code exposure is not individual behavior, so ecological correlations could overstate the role of digital skills relative to trust, language or prior mistreatment.",
+        "People who consent to decentralized trials are self-selected digital users; the gradient could arise at consent rather than from the design itself.",
+        "Family members or community proxies may allow low-skill patients to participate digitally, attenuating the predicted gap.",
+        "Telemetry is licensed and its use for recruitment may raise privacy constraints; proxy indicators such as device ownership would be weaker."
+      ],
+      "followups": [
+        "In a large health system running a fully digital trial, randomize the offer of a mailed or telephone enrollment option and compare enrollment across usage-index quartiles.",
+        "Link trial platform analytics on consent to enrollment to ZIP-level usage indices and broadband availability.",
+        "Which component of the digital pathway (electronic consent, electronic patient-reported outcomes, video visits, wearables) filters participation most?",
+        "Compare decentralized and site-based trials of the same intervention in the same catchment."
+      ],
+      "data_sources": [
+        "Publicly released ZIP-code digital-usage indices from the Microsoft telemetry study [1].",
+        "US Census American Community Survey: ZIP-level broadband subscription, income, education and rurality.",
+        "ClinicalTrials.gov / AACT: trial locations, enrollment and decentralized design attributes.",
+        "All of Us Research Program enrollment and survey data: digital access, race/ethnicity and participation.",
+        "FCC / NTIA broadband deployment data: infrastructure availability to contrast with usage."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "decentralized trials",
+        "digital divide",
+        "health disparities",
+        "trial participation",
+        "recruitment"
+      ],
+      "bridge": "Digital economics: telecom usage-divide indices applied to clinical-trial participation",
+      "related": [
+        "BIO-08-08"
+      ]
+    },
+    {
+      "id": "BIO-08-07",
+      "refs": [
+        "C10199",
+        "C09989",
+        "C09857",
+        "C09838",
+        "C10380",
+        "X21532"
+      ],
+      "title": "Trial gains from clinical LLMs track output verifiability and input completeness, not model skill",
+      "card_short": "Verifiability, not capability, sets LLM gains",
+      "card_text": "In randomized trials, clinical LLM tools helped most where they read complete structured inputs and gave checkable outputs. Gains should shrink for copilots advising on open-ended management, however high the model's benchmark scores.",
+      "significance_if_true": "Health systems and regulators must decide where large language models should be deployed and how to evaluate them. Models now outperform physician baselines on many reasoning benchmarks, but benchmark skill has not predicted where patient-level benefit appears. If trial effect sizes are governed by whether the model's output can be verified and whether its input is complete, then capability benchmarks are the wrong procurement criterion, and trials can be prioritized on task structure before they are run.",
+      "conjecture": "The effect of a clinical large language model in randomized trials is predicted by task structure more than model capability: gains are large when the model reads complete structured input and produces a verifiable output, and shrink to a few percentage points when it advises a clinician on open-ended management, tracking output verifiability and input completeness rather than benchmark score.",
+      "summary": "Randomized trials of clinical large language models (LLMs) now span screening, triage, reception, consultation and physician reasoning. Where the model reads complete structured input and returns a checkable output, effects are large: in a single-center, double-masked trial of 668 participants and 16 ophthalmologists, an eyecare copilot raised the correct diagnostic rate for retinal disease from 75.4% to 92.2% and the referral rate from 80.5% to 92.2% [1]; a patient-facing preassessment chatbot cut specialist consultation time by 28.7% with 2,069 patients and 111 specialists, its autonomous use matching staff-supported use [2]; a reception chatbot raised satisfaction from 3.39 to 3.91 and cut repeated question-and-answer rounds from 14.4% to 3.2% [3]. Where the model advises on open-ended management, gains are modest and slow: GPT-4 assistance raised 92 physicians' scores on management-reasoning vignettes by 6.5 percentage points (95% CI 2.7-10.2) but added 119.3 seconds per case, and LLM-assisted physicians did not score significantly higher than the LLM alone (-0.9%, 95% CI -9.0 to 7.2) [4]. Subspecialists preferred artificial-intelligence-assisted cardiology assessments for complex cases (46.7% versus 32.7%), with fewer significant errors (13.1% versus 24.3%) and less missing content (17.8% versus 37.4%) [5], even though LLMs already outperform physician baselines on challenging cases [6]. The new element is a task-level moderator, output verifiability and input completeness, which predicts that capability benchmarks will not rank deployment sites by benefit.",
+      "evidence": [
+        {
+          "heading": "Large gains where output is checkable",
+          "text": "In a parallel, single-center, double-masked trial, 668 participants were randomized to 16 ophthalmologists with or without an eyecare foundation-model copilot for retinal disease screening. Copilot-assisted ophthalmologists achieved a higher correct diagnostic rate (92.2% versus 75.4%) and referral rate (92.2% versus 80.5%), and patients showed higher compliance with self-management (70.1% versus 49.1%) and referral suggestions (33.7% versus 20.2%), with similar satisfaction [1]. In another randomized trial (2,069 patients, 111 specialists, 24 disciplines), a patient-facing LLM preassessment chatbot cut physician consultation duration by 28.7% (3.14 versus 4.41 minutes), improved perceived care coordination by 113.1% and patient-reported communication ease by 16.0%, and performed as well autonomously as with staff support [2]."
+        },
+        {
+          "heading": "Modest, slow gains for open-ended advice",
+          "text": "With 92 practicing physicians randomized to GPT-4 plus conventional resources or conventional resources alone, LLM-assisted physicians scored 6.5% higher on five open-ended management-reasoning vignettes (95% CI 2.7-10.2) but spent 119.3 seconds more per case (95% CI 17.4-221.2). LLM-augmented physicians did not differ significantly from the LLM alone (-0.9%, 95% CI -9.0 to 7.2) [4]. In a randomized trial with retrospective complex cardiology cases, nine general cardiologists were assisted by a large language model; blinded subspecialists preferred assisted assessments (46.7% versus 32.7%, with 20.6% ties) and recorded fewer clinically significant errors (13.1% versus 24.3%) and less missing content (17.8% versus 37.4%) [5]."
+        },
+        {
+          "heading": "Benchmark skill does not say where benefit lies",
+          "text": "A physician evaluation of a large language model on challenging clinical diagnostic cases across five experiments, with a baseline of hundreds of physicians, found that the model outperformed physician baselines and improved over prior generations; a real-world comparison of expert and artificial-intelligence second opinions for randomly selected emergency-room patients was also reported, and the authors called for prospective trials [6]. Communication and reception trials show the same pattern of large process gains where queries are structured: a nurse-chatbot collaboration with 2,164 participants raised satisfaction (3.91 versus 3.39), reduced repeated question-and-answer rounds (3.2% versus 14.4%) and reduced negative emotions during visits (2.4% versus 7.8%) [3]. What varies across these trials is the task, not the measured reasoning ability of the model."
+        }
+      ],
+      "limitations": [
+        "Most trials are single-center, small and measure accuracy, time or satisfaction rather than patient health outcomes, and their effect metrics are not directly comparable.",
+        "Verifiability and input completeness are coded by reviewers, so the moderator could be assigned circularly once effect sizes are known.",
+        "The vignette trial [4] was simulated; the gap versus real care could reflect setting and design rather than task verifiability.",
+        "Model capability changed rapidly between 2023 and 2026, so task and model generation are confounded across the trials.",
+        "Positive publication bias favors copilot trials and could manufacture an apparent task gradient."
+      ],
+      "followups": [
+        "Systematic review and meta-regression of 2024-2026 LLM trials with preregistered moderators: output verifiability, input completeness and level of autonomy.",
+        "A within-task randomized experiment manipulating input completeness (full record versus summary) crossed with model version.",
+        "Time-stamped verification logs to test whether verification time mediates the difference between verifiable and open-ended tasks.",
+        "Does an autonomous model-first workflow with selective clinician review match copilot accuracy at lower clinician time?"
+      ],
+      "data_sources": [
+        "ClinicalTrials.gov / AACT and WHO ICTRP (including ChiCTR): registry records for LLM trials (for example NCT06208423, ChiCTR2400094159, ChiCTR2300077245, ChiCTR2500095518).",
+        "Published trial reports in Nature Medicine, JAMA and Science, 2023-2026, with task descriptions for moderator coding.",
+        "MIMIC-IV: public intensive-care EHR data for task-level simulation of verifiable versus open-ended outputs.",
+        "PubMed / Europe PMC: systematic search of randomized trials of clinical LLM tools."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "large language models",
+        "randomized controlled trials",
+        "clinical decision support",
+        "AI evaluation",
+        "diagnostic accuracy"
+      ],
+      "bridge": "Human-AI interaction: automation bias and output verifiability in clinical LLM trials"
+    },
+    {
+      "id": "BIO-08-08",
+      "refs": [
+        "H00604",
+        "X08363",
+        "C02783",
+        "C10297",
+        "R01140",
+        "C10289"
+      ],
+      "title": "Name-based race imputation misclassifies unequally and biases trial disparity estimates",
+      "card_short": "Proxy race imputation biases disparities",
+      "card_text": "When trials or registries fill missing race and ethnicity from names, misclassification errors fall unequally across groups and correlate with sex, age and nativity. Subgroup treatment effects and disparity gaps built on imputed race should therefore be biased in a predictable direction, not merely diluted by noise.",
+      "significance_if_true": "Health-equity reporting depends on race and ethnicity data that are frequently missing, and imputation from names or images is increasingly proposed as a fix. If imputation errors are patterned by other demographic traits, disparity estimates and subgroup analyses in trials and registries could be distorted in ways that misdirect policy and resources. A confusion-matrix-based bias analysis would let journals and regulators correct or bound such estimates.",
+      "conjecture": "Name-based race and ethnicity imputation misclassifies with group-dependent sensitivity and specificity that varies with age, sex and nativity; in trials and registries using imputed race, subgroup treatment effects are attenuated toward the null in proportion to per-group misclassification, and disparity gaps are distorted in an intersection-dependent direction predictable from the imputer's confusion matrix.",
+      "summary": "Comparisons of self-identified demographics with name-based imputation for 19,924 scholars across four gender and four race/ethnicity ascription tools found substantial inequalities in how the tools misgender and misrecognize authors, with erroneous ascriptions distributed unevenly among other demographic traits [1]. That is exactly the setting in which clinical trials and registries now decide whether to fill missing race and ethnicity by imputation. The disparities themselves are large: US trial participation by racial and ethnic populations at US sites in 2015-2019 has been assessed against population diversity [3], cardiovascular trials continue to under-represent children, older adults, females and people from ethnic minority groups [4], and decentralized designs may worsen these gaps [6]. Globally, inequality in trial participation across 78,117 randomized trials and 185.6 million participants is dominated by country-level effects (88.9% of explained variation) rather than disease burden [2]. The new step is to treat imputation not as a missing-data convenience but as a measurement-error model whose confusion matrix depends on age, sex and nativity, and to propagate it into subgroup and disparity estimates. The parallel from genomics is instructive: scores developed in one ancestry perform poorly in others and can widen disparities [5]. If the hypothesis holds, reported subgroup effects from imputed data will be quantifiably biased and correctable; if misclassification is non-differential and uncorrelated with other traits, simple attenuation corrections will suffice.",
+      "evidence": [
+        {
+          "heading": "Errors in name-based inference are unequal",
+          "text": "A survey of all authors listed on articles in sociology, economics and communication journals in Web of Science between 2015 and 2020 compared self-identified demographics with name-based imputations of gender and race/ethnicity for 19,924 scholars, using four gender and four race/ethnicity ascription tools. The authors found substantial inequalities in how the tools misgender and misrecognize the race/ethnicity of authors, distributing erroneous ascriptions unevenly among other demographic traits, and recommended five principles for responsible use [1]. The uneven correlation with other traits is what turns imputation error from noise into structured bias."
+        },
+        {
+          "heading": "What disparity estimates depend on",
+          "text": "Trial participation is uneven between and within countries. Across 78,117 randomized controlled trials spanning 16 disease categories (2000-2024), country effects accounted for 88.9% of explained variation in participation when 185.6 million participants were linked to country-level disease burden, and a small group of Global North countries enrolled a disproportionate share across nearly all diseases [2]. Within the US, participation of racial and ethnic populations at US sites in 2015-2019 has been reviewed against the diversity of the US population [3], and cardiovascular trials under-represent children, older adults, females and people from ethnic minority groups relative to disease distribution [4]."
+        },
+        {
+          "heading": "How proxy categories travel",
+          "text": "Decentralized and digital trials, which may rely on registries and algorithmic data linkage, are associated with challenges that may create or worsen health inequalities and limit generalizability [6]. Genomics offers a cautionary parallel: polygenic scores developed in populations of predominantly European ancestry can increase health disparities because their performance is poor in people of diverse and complex ancestries [5]. Name-based race and ethnicity ascription is a similar proxy built on naming conventions that differ by nativity, generation and marriage, so its errors should not be treated as random with respect to age, sex or immigrant status."
+        }
+      ],
+      "limitations": [
+        "Self-report is an imperfect standard itself and is measured differently across trials and registries, so the size of misclassification depends on the choice of truth standard.",
+        "The ascription tools studied in [1] were designed for academic authorship, and their error patterns may not transfer to clinical imputers based on surname lists and geocoding.",
+        "The direction of attenuation from non-differential misclassification is already well known; the novel claim rests on correlation with other traits, which may be small in clinical settings.",
+        "Trial reports rarely name the imputation tool or publish confusion matrices, so quantitative bias analysis would need untestable assumptions for most existing evidence.",
+        "Race and ethnicity are social categories; all imputation, and any correction based on it, reifies categories whose boundaries differ across countries."
+      ],
+      "followups": [
+        "Estimate confusion matrices of common clinical race/ethnicity imputers against self-report in datasets containing both names and self-identified race, such as All of Us.",
+        "Re-analyze reported subgroup treatment effects from large trials under plausible imputation error models and test whether conclusions change.",
+        "Test whether the correlation between misclassification and age, sex and nativity reported in [1] replicates with clinical imputers.",
+        "Develop reporting standards that require confusion matrices or bounds whenever demographic variables are imputed."
+      ],
+      "data_sources": [
+        "All of Us Research Program: self-reported race and ethnicity plus EHR-derived demographic data for validating imputers.",
+        "NHANES and National Health Interview Survey: self-reported race/ethnicity with detailed nativity and sociodemographic variables.",
+        "Medicare claims with surname- and geocode-based race imputation (RTI race codes): national administrative data.",
+        "UK Biobank: self-reported ethnicity alongside linked health records for testing proxy classification.",
+        "Published trial reports and supplementary appendices: subgroup analyses that state or omit race imputation methods."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "health disparities",
+        "race and ethnicity",
+        "measurement error",
+        "clinical trials",
+        "data imputation"
+      ],
+      "bridge": "Computational social science: name-based demographic inference in trial disparities",
+      "related": [
+        "BIO-08-06"
+      ]
+    },
+    {
+      "id": "BIO-08-09",
+      "refs": [
+        "C03359",
+        "C03209",
+        "G01146",
+        "C03622",
+        "C10297",
+        "X08363"
+      ],
+      "title": "The survival advantage of cancer trial participants is an eligibility artifact, not an enrollment effect",
+      "card_short": "Trial participation effect as selection",
+      "card_text": "Trial participation is associated with better cancer survival, but the advantage shrinks with eligibility matching and vanishes in high-quality studies. It should be reproduced by emulating trial eligibility and protocol fidelity in registries, with little residual enrollment effect.",
+      "significance_if_true": "Cancer-trial participation is often presented as a potential benefit to patients and is used to justify broadening access to trials. If the survival advantage is an eligibility and protocol-fidelity artifact, consent discussions and ethics guidance built on a participation effect need revision, and the real target becomes delivering protocol-level care outside trials. The test also clarifies how registry-based target-trial emulation can separate selection from treatment effects.",
+      "conjecture": "The association between cancer-trial participation and longer survival reflects selection and protocol fidelity, not trial enrollment: in registry emulations restricted to patients meeting a trial's eligibility criteria, the hazard ratio will move from the pooled 0.76 toward the null once treatment intensity and monitoring are emulated.",
+      "summary": "Many cancer investigators view trial participation as offering better care, but definitive evidence has been elusive. A systematic review and meta-analysis of 39 publications comprising 85 comparisons found an overall survival advantage for trial participants (hazard ratio 0.76, 95% CI 0.69-0.82) when all studies were pooled; the benefit diminished in subsets that matched trial participants and routine-care patients for eligibility criteria (hazard ratio 0.85, 95% CI 0.75-0.97) and disappeared when only high-quality studies were pooled (hazard ratio 0.91, 95% CI 0.80-1.05) [1]. Two developments make the question newly answerable. First, database emulations of 32 randomized trials reproduced their results with a Pearson correlation of 0.82, 75% statistical-significance agreement and 66% estimate agreement [2], and reporting standards for target-trial emulations now exist [3]. Second, genetic data can check whether emulated arms are balanced: in FinnGen (n = 425,483), smaller polygenic-score differences between arms tracked better emulation design [4]. The new step is a sequential emulation: first restrict a registry to the trial's eligibility criteria, then emulate the trial's protocol (drug dose intensity, imaging and monitoring frequency). The prediction is that the residual hazard ratio of about 0.85-0.91 shrinks toward 1.0 after protocol emulation, and that any remaining benefit concentrates among patients whose usual care would not have delivered the trial regimen. Trial participants also differ from the population in ways documented by participation inequalities [5,6].",
+      "evidence": [
+        {
+          "heading": "The pooled participation benefit shrinks with study quality",
+          "text": "The meta-analysis pooled 39 publications with 85 comparisons of overall survival between trial participants and routine-care patients. Across all studies the hazard ratio was 0.76 (95% CI 0.69-0.82). It moved to 0.85 (95% CI 0.75-0.97) in subsets that matched participants and routine-care patients for eligibility criteria, and to 0.91 (95% CI 0.80-1.05) when only high-quality studies were pooled; the effect also disappeared when estimates were adjusted for potential publication bias. The pattern is what selection would produce, but the available comparisons cannot exclude a causal effect of trial enrollment or of protocolized care [1]."
+        },
+        {
+          "heading": "Emulation can reproduce trials and check its own design",
+          "text": "Database emulations of 30 completed and 2 ongoing RCTs of medications, built as new-user cohort studies with propensity-score matching in three US claims databases and registered before analysis, agreed with the trials with a Pearson correlation of 0.82 (95% CI 0.64-0.91), 75% statistical-significance agreement and 66% estimate agreement [2]. The TARGET statement now gives a 21-item checklist for reporting such emulations [3]. In FinnGen (n = 425,483), emulations of four cardiometabolic trials showed that reduced polygenic-score differences between arms track improvement in design, while polygenic scores alone cannot adjust for unmeasured confounding and Mendelian randomization can flag likely confounders [4]. These tools allow an eligibility-restricted emulation of a completed trial and a test of how much protocol emulation adds."
+        },
+        {
+          "heading": "Who participates, and why selection is plausible",
+          "text": "Trial participants are not a random sample of patients. An analysis of 78,117 randomized trials from 2000 to 2024, linking 185.6 million participants to country-level disease burden, found that country-level effects accounted for 88.9% of explained variation in participation and that enrollment is concentrated in a small group of Global North countries across nearly all diseases [6]. Cardiovascular trials continue to under-represent children, older adults, females and people from ethnic minority groups relative to population disease distribution [5]. The same structural forces that determine who enrolls, including site access, insurance and referral patterns, also determine who receives protocol-like care outside trials, which makes protocol fidelity a plausible confounder to test directly."
+        }
+      ],
+      "limitations": [
+        "Trial participants are treated at specialist centers, so residual differences after emulation may reflect center effects that registries cannot capture.",
+        "Claims and registry data lack key prognostic factors such as performance status, molecular subtype and adherence, so eligibility-restricted emulations may be under-adjusted.",
+        "Sequential adjustment for eligibility and then protocol can be arbitrary if protocol fidelity is incompletely measured.",
+        "The pooled estimate may itself be affected by publication bias and heterogeneous definitions of routine care.",
+        "A participation benefit could be real for patients with no effective standard therapy, where trial enrollment changes treatment materially."
+      ],
+      "followups": [
+        "Emulate several completed phase III oncology trials in SEER-Medicare or Flatiron Health data, restricting to trial eligibility and then adding protocol dose intensity and monitoring.",
+        "Estimate how often trial enrollment actually changes the treatment delivered relative to routine care in the catchment.",
+        "Compare hospitals with high and low trial participation to test whether protocol fidelity mediates the participation association.",
+        "Re-examine statements about trial participation as benefit in informed consent and ethics guidance."
+      ],
+      "data_sources": [
+        "SEER-Medicare linked data: cancer registry stage, treatment and claims for eligibility-restricted emulation.",
+        "Flatiron Health oncology database: detailed treatment, dose and biomarker data for protocol emulation.",
+        "UK National Cancer Registration and Analysis Service linked to CPRD: cancer registry plus primary care records.",
+        "ClinicalTrials.gov / AACT: protocol eligibility criteria, dosage and monitoring schedules of trials to be emulated.",
+        "Swedish cancer and prescription registries: population-wide oncology treatment and outcomes."
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "trial participation",
+        "target trial emulation",
+        "cancer clinical trials",
+        "selection bias",
+        "survival"
+      ],
+      "bridge": "Target-trial emulation (causal inference) applied to the trial participation effect",
+      "related": [
+        "BIO-08-01"
+      ]
+    }
+  ]
+}
