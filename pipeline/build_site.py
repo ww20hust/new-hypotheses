@@ -74,7 +74,14 @@ FIELD_PREFIX = {f[0]: f[2] for f in FIELDS}
 FIELD_CODES = {f[0]: f[4] for f in FIELDS}
 CH_IDX = {c['slug']: i for i, c in enumerate(CHS, 1)}
 
-REFS = pickle.load(open(os.path.join(DATA, 'light_meta.pkl'), 'rb'))['meta']
+def _load_refs():
+    lm = os.path.join(DATA, 'light_meta.pkl')
+    if os.path.exists(lm):
+        return pickle.load(open(lm, 'rb'))['meta']
+    import gzip   # CI fallback: compact bibliographic-only copy (no abstracts)
+    with gzip.open(os.path.join(DATA, 'corpus_refs.jsonl.gz'), 'rt', encoding='utf-8') as f:
+        return [json.loads(l) for l in f]
+REFS = _load_refs()
 REF_BY_ID = {r['ref']: r for r in REFS}
 
 def load_hyps():

@@ -9,13 +9,20 @@ import sys, os, json, re, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, 'data', 'corpus_all.jsonl')
+CORPUS_GZ = os.path.join(ROOT, 'data', 'corpus_refs.jsonl.gz')   # compact bibliographic-only copy committed to git (no abstracts)
 _corpus = None
 def corpus_refs():
     global _corpus
     if _corpus is None:
         _corpus = {}
-        for l in open(CORPUS, encoding='utf-8'):
-            r = json.loads(l); _corpus[r['ref']] = r
+        if os.path.exists(CORPUS):
+            f = open(CORPUS, encoding='utf-8')
+        else:
+            import gzip
+            f = gzip.open(CORPUS_GZ, 'rt', encoding='utf-8')
+        with f:
+            for l in f:
+                r = json.loads(l); _corpus[r['ref']] = r
     return _corpus
 
 REQ_STR = [('id', 6, 24), ('title', 12, 130), ('card_short', 4, 56), ('card_text', 60, 420),
