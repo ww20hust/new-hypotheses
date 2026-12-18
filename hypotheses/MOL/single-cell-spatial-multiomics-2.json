@@ -1,0 +1,624 @@
+{
+  "chapter": "single-cell-spatial-multiomics",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MOL-19-10",
+      "refs": [
+        "G00989",
+        "T01621",
+        "T02939",
+        "T02651",
+        "T02844",
+        "T03350",
+        "T00336",
+        "T01652"
+      ],
+      "title": "Hybrid cell states reported in imaging spatial transcriptomics are largely segmentation admixture",
+      "card_short": "Hybrid states: admixture, not transition",
+      "card_text": "When 2D segmentation assigns transcripts from vertically stacked or touching cells to one mask, the resulting profile is a mixture of two lineages. Many reported hybrid or intermediate states in Xenium, CosMx and MERFISH atlases should therefore vanish after 3D-aware segmentation and admixture correction.",
+      "significance_if_true": "Cell atlases increasingly rely on imaging-based spatial transcriptomics to name new cell states in situ. If a large share of hybrid states, and of the tumour-immune proximity statistics built on them, arises from misassigned transcripts, then many spatial claims about transitional states, neighbour influence and ligand-receptor contacts must be re-derived with 3D-aware segmentation and admixture quality control. It also changes what a cell state means in these data: an apparent state can be a physical overlap rather than a biological one, and platforms should report admixture rates as a standard metric.",
+      "conjecture": "In imaging-based spatial transcriptomics, a substantial share of cells annotated as hybrid or transitional states, mixing two lineage programmes, are segmentation admixtures: their frequency scales with local nuclear crowding and section thickness, their profiles are convex mixtures of neighbouring lineages, and they vanish when segmentation is made 3D-aware and corrected by neighbourhood matrix factorisation.",
+      "summary": "Imaging-based spatial transcriptomics now resolves single molecules in intact tissue, but assigning those molecules to cells still rests mostly on two-dimensional masks. Reanalysis across tissues and platforms shows that segmentation errors confound most downstream analyses, including differential expression, neighbour influence and ligand-receptor inference, often dominating the result [1]; a 3D analysis of transcript localisation finds that vertical 'spatial doublets' and tissue folds cause masks to contain transcripts from more than one cell type [2]. Probabilistic cell simulation improves delineation of hard-to-segment tumour-infiltrating immune cells and changes which T cell subsets appear tumour-proximal [3], and a benchmark of 11 methods on 15 datasets from five technologies shows that segmentation choice shapes cell-type specificity, transcript contamination and ligand-receptor calls [4].\n\nWhat is new here is the quantitative claim that annotated hybrid states, not just per-gene statistics, are predicted by admixture. Measurement heterogeneity compounds the problem: SCS shows that spot-to-cell assignment can be learned relative to the cell centre and yields subcellular localisation [6], Polaris provides deep-learning spot detection and decoding for MERFISH, seqFISH and ISS [7], and the Spatial Touchstone dataset from six tissue types on Xenium and CosMx found platform differences in sensitivity, false discovery rates and congruence with single-cell profiling [8]. Matrix factorisation of local molecular neighbourhoods can isolate misassigned molecules in a manner analogous to doublet filtering [1], and 2D-to-3D consensus segmentation is now available without new training data [5]. If the conjecture holds, hybrid cells should be enriched where cells overlap vertically (thick sections, folded or densely packed tissue), their transcriptomes should be well approximated by a convex combination of the two neighbouring lineage programmes, and they should disappear under 3D-aware masks [2,5] and neighbourhood correction [1]. Confirmation is a re-analysis in which the list of novel spatial states shrinks as segmentation improves; refutation is the persistence of hybrid states after correction and their absence from an independent single-cell reference.",
+      "evidence": [
+        {
+          "heading": "Segmentation error dominates downstream spatial analyses",
+          "text": "Re-analysis of data from multiple tissues and platforms shows that misassigned molecules frequently dominate results for differential expression, neighbour influence and ligand-receptor interactions. The authors show that matrix factorisation of local molecular neighbourhoods can identify and isolate such admixtures, by analogy with doublet filtering in single-cell RNA sequencing [1]. A benchmark of 11 image-based, transcriptomics-based and multimodal segmentation methods across 15 datasets from five technologies and 12 human and mouse tissue types finds substantial variation in performance and explicit trade-offs among completeness, transcriptomic fidelity and biological interpretability [4]."
+        },
+        {
+          "heading": "Vertical overlaps create transcript mixtures inside a 2D mask",
+          "text": "Imaging-based assays localise transcripts in three dimensions, but cell segmentation is usually performed in two dimensions. Vertical spatial doublets and tissue folds therefore yield segmented cells that contain transcripts originating from more than one cell type, and the ovrlpy tool identifies overlapping cells, tissue folds and inaccurate segmentation directly from 3D transcript localisation [2]. Because 2D instance masks are the norm, such vertical overlap is not reported by the quantity of transcripts per mask, so misassignment has to be detected with 3D-aware tools [2]."
+        },
+        {
+          "heading": "Immune cells are the hardest to segment and the most consequential",
+          "text": "Proseg treats segmentation as probabilistic inference borrowed from ab initio cell simulation and improves detection of difficult-to-segment tumour-infiltrating immune cells such as neutrophils and T cells [3]. With the improved masks, CXCL13-expressing CD8+ T cells were found to lie closer to tumour cells than CXCL13-negative counterparts in samples from patients with renal cell carcinoma [3]. This is a concrete case in which the apparent strength of a tumour-immune spatial association depends on segmentation, even though the authors frame the improved accuracy as a gain [3,4]."
+        },
+        {
+          "heading": "Correctors exist but are not yet applied to hybrid-state calls",
+          "text": "Two practical corrections are already available: matrix factorisation of local neighbourhoods to strip admixtures [1] and u-Segment3D, which converts stacks of 2D instance masks into a 3D consensus without training data and was competitive with native 3D segmentation on 11 real-life datasets comprising more than 70,000 cells, even exceeding it when cells were crowded and morphologically complex [5]. Meanwhile, toxin-free pipelines such as SCS and Polaris show that spot assignment can be learned jointly with decoding [6,7], and cross-platform benchmarking on the Spatial Touchstone dataset quantifies residual differences in sensitivity and false discovery rate [8]. None of these corrections has been used systematically to re-annotate reported hybrid cell states; doing so is a direct test of the conjecture."
+        }
+      ],
+      "limitations": [
+        "Some hybrid states are real: EMT intermediates, cell-in-cell configurations and genuine immune-epithelial doublets exist in tissue, so persistence after correction cannot be the only criterion.",
+        "If 3D-aware segmentation lowers the hybrid-cell count only because it splits every crowded mask into more cells, the drop could reflect over-segmentation rather than removal of admixture; nucleus-anchored benchmarks are needed.",
+        "Neighbourhood matrix factorisation assumes admixture is sparse and locally structured; in tissues with genuine continuum states, such as differentiating epithelium, it may remove true intermediate signal together with contamination.",
+        "Most 3D analyses still come from a handful of tissues and platforms, and section thickness and optical spacing differ; any platform dependence could be an artifact of which laboratories generated the 3D stacks.",
+        "Hybrid-state annotation is subjective and pipeline-dependent; re-annotation by the original authors with unchanged thresholds could reproduce or erase the effect."
+      ],
+      "followups": [
+        "Re-annotate hybrid cells from public Xenium, CosMx and MERFISH tumour datasets before and after 3D-aware segmentation and neighbourhood correction, and compare with matched scRNA-seq reference states.",
+        "Simulate transcript mixtures at known ratios inside and outside 2D masks and test whether a hybrid-state score varies linearly with the neighbour transcript fraction.",
+        "Test whether the reported CXCL13+ CD8 T cell-tumour cell proximity in renal cell carcinoma [3] is unchanged when contamination inferred from segmentation is regressed out."
+      ],
+      "data_sources": [
+        "Spatial Touchstone (ST) dataset: six tissue types analysed on Xenium and CosMx with centralised sectioning and SpatialQM software [8]",
+        "GEO: public Xenium, CosMx and MERFISH tumour sections with raw transcript coordinates, including the renal cell carcinoma data analysed with Proseg [3]",
+        "MERFISH, seqFISH and ISS datasets distributed with the Polaris/DeepCell pipeline [7]",
+        "ovrlpy test data and 3D transcript localisation volumes from mouse brain [2]"
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "spatial transcriptomics",
+        "cell segmentation",
+        "cell state",
+        "imaging-based spatial transcriptomics",
+        "quality control"
+      ],
+      "related": [
+        "MOL-19-14"
+      ]
+    },
+    {
+      "id": "MOL-19-11",
+      "refs": [
+        "B01834",
+        "X00737",
+        "T02787",
+        "T02102",
+        "M05140",
+        "N01242",
+        "K00145",
+        "M08778",
+        "X05994"
+      ],
+      "title": "BMP signalling sets the mRNA-to-protein lag that offsets enterocyte zonation along the villus",
+      "card_short": "BMP sets the mRNA-protein lag",
+      "card_text": "Enterocyte mRNAs are zonated toward the crypt bottom while their proteins are zonated toward the villus tip. Rather than a fixed kinetic property of each gene, the size of this offset may be set locally by the BMP gradient, which would make spatial transcriptomes a lagged readout whose delay is itself under morphogen control.",
+      "significance_if_true": "Spatial transcriptomics is routinely read as a proxy for tissue function, yet in the intestinal epithelium mRNA and protein zonation disagree. If the disagreement is a regulated, spatially varying delay rather than fixed gene-level kinetics, then the same tissue can display different apparent zones at transcript and protein level according to its morphogen gradient, and atlases that infer protein activity or drug targets from mRNA alone will misplace the villus-tip functional zone. It would also establish a general principle: morphogens may time as well as position cell state by coupling differentiation to translation.",
+      "conjecture": "In the intestinal epithelium, the spatial offset between mRNA and protein zonation is set by local BMP signal strength, not only by fixed gene-intrinsic synthesis delays: genes whose protein is tip-zonated but mRNA is bottom-zonated should show a lag length that increases with villus-axis BMP activity, and this relationship should collapse in inducible Bmpr1a-knockout or gradient-free organoid epithelium.",
+      "summary": "Enterocytes are born at the crypt base and migrate to the villus tip over about four days, switching functional states as they go [1,2]. Transcripts and proteins are both zonated along this axis, yet often spatially discordant: many genes have protein enriched toward the villus tip while their mRNA is enriched toward the bottom, and a Bayesian analysis of spatial profiles attributed much of this to space-independent protein synthesis delays [1]. The BMP gradient rises toward the villus, and BMP signalling through Bmpr1a controls the expression of zonated genes in enterocytes and of antimicrobial genes in goblet cells; organoid experiments show that local BMP strength resets the enterocyte rheostat of carbohydrate versus lipid uptake [2].\n\nWhat is new here is the proposition that the lag is not a fixed constant per gene but is regulated by the same gradient that sets the zone. If BMP signalling also alters the translation rate or turnover of its targets, the mRNA-protein offset would grow with local BMP activity, and the spatial transcriptome would be a lagged readout whose lag is under morphogen control. This is testable with same-section transcriptome and proteome technologies [3,4], combined with protein-level metabolic imaging in other organs [5,6]. The key observation is a gene-by-gene correlation between lag length and BMP activity, and its collapse in Bmpr1a-knockout or gradient-free epithelium. In liver, where hepatocytes do not migrate and zonation is encoded in enhancer-driven regulatory networks [8] and set postnatally by nutrient and hormone signalling to mTORC1 [9], the same comparison predicts a much smaller offset. If the lag is constant for all genes regardless of gradient perturbation, the conjecture is wrong.",
+      "evidence": [
+        {
+          "heading": "mRNA and protein are zonated discordantly along the villus",
+          "text": "Mouse enterocytes migrate from crypt to villus tip over about four days. Spatial profiling shows that enterocyte proteins and mRNAs are both zonated along the villus axis yet often spatially discordant: for many genes protein is zonated toward the villus tip while mRNA is zonated toward the villus bottom. A Bayesian inference of translation and degradation rates from combined spatial profiles attributed many of these discordances to space-independent protein synthesis delays [1]."
+        },
+        {
+          "heading": "A BMP gradient controls the zonated enterocyte programme",
+          "text": "BMP signalling increases toward the villus. In human intestinal organoids, BMP signalling controls expression of zonated genes in enterocytes, and goblet cells show similar zonation involving antimicrobial genes. An inducible Bmpr1a knockout confirmed this control in vivo, and the authors propose that local manipulation of BMP signal strength resets the enterocyte rheostat balancing carbohydrate versus lipid uptake [2]. The position of a zone and the chemical signal that specifies it are therefore set by the same gradient."
+        },
+        {
+          "heading": "Same-section transcriptome-proteome tools make the lag measurable",
+          "text": "DBiTplus combines sequencing-based spatial transcriptomics with multiplexed protein imaging on the same section, preserving tissue architecture for both readouts [3], and SPOTS profiles the whole transcriptome and protein markers simultaneously [4]. In liver, multimodal mass-spectrometry imaging integrated metabolomics, lipidomics and proteomics in the same lobules at single-cell level and resolved metabolic zones [5], and OpenFISH aligns same-section transcripts with MALDI mass-spectrometry imaging, revealing compartment-level metabolic zonation in the hippocampus [6]. Applied along the villus axis, such measurements can give the mRNA and protein boundary for each gene in the same tissue."
+        },
+        {
+          "heading": "Cell migration turns the villus axis into a time axis",
+          "text": "Because enterocytes move outward as they mature, position on the villus also encodes time since leaving the crypt. Spliced and unspliced ratios estimate RNA velocity, a time derivative of gene expression that predicts future cell state on a timescale of hours [7]. A gradient-dependent lag would appear as a displacement between the mRNA zone boundary and the protein zone boundary that is larger for high-BMP genes. In liver, where hepatocytes do not migrate, zonation is encoded in enhancer-driven regulatory networks governed by repressors such as TCF7L1 and TBX3 [8] and is set postnatally by nutrient and hormone signalling to mTORC1 [9]; the same comparison predicts a much smaller offset there."
+        }
+      ],
+      "limitations": [
+        "The lag could be a cell-intrinsic feature of long-lived proteins; BMP signalling would then correlate with lag only because BMP targets happen to be long-lived. Comparing BMP targets with non-targets of matched protein half-life separates these explanations.",
+        "Same-section proteome imaging is still targeted or low-plex, so genes with discordant zonation may not be on protein panels, while untargeted mass-spectrometry imaging lacks depth to quantify most of them.",
+        "BMP also changes the speed of enterocyte migration and overall maturation, so a longer lag could reflect slower transit rather than slower translation; transit time must be measured in the same tissue.",
+        "Organoids lack villus architecture and blood flow; the gradient-free organoid comparison may alter cell identity as well as the gradient.",
+        "The Bayesian inference in [1] assumed space-independent translation; any spatial dependence left in its priors would bias the estimated lag in the direction predicted here."
+      ],
+      "followups": [
+        "Measure mRNA and protein boundary positions for 20-50 zonated genes along the villus with same-section spatial proteomics and transcriptomics, and regress lag length on local BMP activity.",
+        "Repeat the measurement in Bmpr1a-knockout mice or in organoids with graded BMP agonists or antagonists; the conjecture predicts the offset collapses with the gradient.",
+        "Use pulse labelling along the villus to distinguish altered translation rate from altered protein degradation.",
+        "Compare with liver zonation as a static control, where the predicted offset is near zero."
+      ],
+      "data_sources": [
+        "GEO: spatial transcriptomics and spatial-sorting proteomics of mouse intestinal villi [1]",
+        "Human intestinal organoid BMP-perturbation datasets [2]",
+        "DBiTplus (mouse embryo, human lymph node and lymphoma) and SPOTS datasets [3,4]",
+        "OpenFISH brain datasets and multimodal liver mass-spectrometry imaging data [5,6]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "spatial transcriptomics",
+        "multi-omics",
+        "intestinal epithelium",
+        "morphogen gradient",
+        "RNA-protein discordance"
+      ],
+      "bridge": "Physics (transport): migrating cells as a conveyor sampling a gradient; mRNA-protein lag as kinetic delay",
+      "related": [
+        "MOL-19-15",
+        "MOL-19-14"
+      ]
+    },
+    {
+      "id": "MOL-19-12",
+      "refs": [
+        "T02929",
+        "M08296",
+        "T03430",
+        "E02327",
+        "G00136",
+        "G01142",
+        "M08389",
+        "T00915"
+      ],
+      "title": "Tumour niches transmit short-range signals through multi-hop ligand relays, not direct diffusion",
+      "card_short": "Ligand relays extend niche signal range",
+      "card_text": "Spatial communication methods now call two-step ligand-receptor-ligand-receptor relays, and developmental work showed a Hedgehog relay between photoreceptors and lamina precursors. In tumours and fibrotic niches, signals may likewise travel through intermediate relay cells, making the relay cell the decisive therapeutic node.",
+      "significance_if_true": "Most inference of intercellular signalling from spatial transcriptomics assumes one ligand acting on one adjacent receptor, yet many solid-tumour signals are released by cells that do not touch their final targets. If relays dominate, blocking the first ligand alone will fail while blocking the relay-induced second ligand will succeed, and the cell that performs the relay becomes the correct drug target. Knowing where a signal genuinely relays rather than diffuses also determines the length scale over which a niche model can predict biology from a single section.",
+      "conjecture": "In solid tumours and fibrotic niches, a substantial part of the short-range signalling measured by spatial transcriptomics is carried by multi-hop ligand relays, in which ligand A induces ligand B in a relay cell that then acts on a target cell. This produces a two-length-scale spatial decay of the target programme that terminates sharply at relay-cell-depleted regions, and disrupting the relay cell or the second ligand phenocopies loss of the first ligand.",
+      "summary": "Computational inference of cell-cell communication from spatial transcriptomics has moved from single ligand-receptor pairs between adjacent cells to multi-step chains. CellNEST detects putative ligand-receptor-ligand-receptor relay networks at single-cell resolution and reports them in human lymph node, lung adenocarcinoma, colorectal cancer and pancreatic cancer [1]. MultiChat infers two-hop signalling events that amplify and relay signals over distance [2], and COMMOT formulates communication as collective optimal transport with competition between ligands and receptors and explicit spatial distance constraints [3]. Separately, in the Drosophila lamina, a photoreceptor-derived Hedgehog gradient specifies fates only in combination with a glial ERK signal that drives Delta, and a Hedgehog relay between photoreceptors and lamina precursors, restricted by Notch, is needed for precise patterning [4].\n\nWhat is new here is a quantitative spatial prediction that distinguishes relay from diffusion: a relay should produce a step-like or two-scale decay of the target-cell response around a source, with a breakpoint at the spacing of relay-competent cells, whereas direct diffusion produces a smooth exponential. It also predicts genetic epistasis: eliminating the intermediary's induced ligand should blunt the target programme as much as eliminating the primary source, while eliminating the primary ligand in a relay-dominated tissue should be incomplete. The distance scale is not a matter of physics alone: in zebrafish, a tissue-scale rigidity transition shapes the length scale and timescale of the Nodal gradient [7], so relay effects must be distinguished from stiffness-dependent changes in direct diffusion. The key confirmation is a tumour section in which the second-hop ligand is confined to intermediate cells that are flanked by source and target cells, and in which perturbing the intermediates collapses the target programme.",
+      "evidence": [
+        {
+          "heading": "Relays are now detectable in single spatial sections",
+          "text": "CellNEST was built because most existing methods rely on single ligand-receptor pairs and show high false-positive rates; it detects putative ligand-receptor-ligand-receptor relay communication at single-cell resolution and reports T cell homing signals in human lymph nodes, aggressive communication in lung adenocarcinoma and colorectal cancer, and predicted relay networks in pancreatic cancer [1]. MultiChat combines heterogeneous graph modelling of multimodal features with attention-based signalling scoring and transcriptional regulatory potential to infer two-hop signalling events that amplify and relay signals over distance [2]."
+        },
+        {
+          "heading": "Optimal-transport framing supplies the distance and competition rules",
+          "text": "COMMOT models communication as collective optimal transport with competition between different ligand and receptor species and spatial distances between cells, infers directionality of signalling and genes regulated by it, and was applied to eight spatial datasets acquired with five different technologies [3]. This framework can in principle separate a smooth distance decay from a relay, because it assigns molecules to optimal destinations under spatial constraints and reports where the inferred flux concentrates [3]."
+        },
+        {
+          "heading": "An experimental morphogen relay proves the principle",
+          "text": "In the Drosophila lamina, columns of precursors are patterned into distinct motion-processing neurons. A photoreceptor-derived Hedgehog gradient diversifies fates but cannot account for all of them: glial-induced ERK activity drives Delta expression and graded Notch activity that subdivides Hedgehog-responsive domains. The authors identify a Hedgehog relay between photoreceptors and the lamina that Notch restricts, with glia acting as timekeepers, showing that relays can sharpen positional information at single-cell resolution [4]."
+        },
+        {
+          "heading": "Fibrotic niches are multi-ligand communities that could relay",
+          "text": "In interstitial lung disease, areas of active fibrosis show co-localisation of pro-fibrotic CTHRC1-high fibroblasts with aberrant transitional epithelial cells, and organoid modelling showed that all three pro-inflammatory ligands present in the niche, TGF-beta, IL-1beta and TNF-alpha, are jointly required for induction of the transitional state [5]. In stricturing Crohn's disease, spatial modules defined by inflammatory fibroblasts and lymphoid follicles are enriched for known genetic risk loci [6]. Jointly required ligands in such niches are candidate relay steps; mosaic perturbation platforms built on Visium, such as PERTURB-CAST in mouse liver tumours [8], can test whether loss of the target programme after primary-ligand knockout is patchy at the edge of relay-cell domains."
+        }
+      ],
+      "limitations": [
+        "Relay detection is inferred from transcripts of ligands and receptors; secreted ligands can act on cells that do not express the receptor through which they were induced, so a relay call may be a paracrine chain without physical cell-to-cell dependence.",
+        "The two-scale decay predicted for relays could also arise from a diffusion gradient shaped by extracellular binders or by tissue stiffness [7]; a single tissue section cannot distinguish these without perturbation.",
+        "Relay cells may be rare, missed by targeted panels or dropped by segmentation, so sparse relays will look like noise.",
+        "Co-localisation of three cell types in a section does not establish temporal order; the presumed intermediate may be a late responder.",
+        "Developmental relay evidence comes from the Drosophila lamina, an epithelial sheet patterned with single-cell precision; human tumours are disorganised and the analogy may be weaker."
+      ],
+      "followups": [
+        "In lung adenocarcinoma spatial datasets, test whether the target-cell programme decays with a breakpoint at relay-cell density and whether the second ligand is confined to the intermediate cell type.",
+        "In organoid models of the fibrotic lung niche, block the induced second ligand while all three niche ligands are present [5] and test whether the remaining ligands are insufficient.",
+        "Compare direct diffusion, binder-limited diffusion and relay models by model selection on the same sections.",
+        "Use PERTURB-CAST to knock out the primary ligand in mosaic liver tumours [8] and measure whether loss of the target programme is patchy at the edge of relay-cell domains."
+      ],
+      "data_sources": [
+        "CellNEST analysis datasets: human lymph node, lung adenocarcinoma, colorectal cancer and pancreatic cancer spatial transcriptomics [1]",
+        "COMMOT benchmark: eight spatial datasets from five technologies [3]",
+        "GEO: human interstitial lung disease single-nucleus RNA-seq and spatial transcriptomics data [5]",
+        "GEO/EGA: Crohn's stricture single-cell and spatial transcriptomics from 61 samples [6]",
+        "PERTURB-CAST Visium data from mosaic mouse liver tumours [8]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "spatial transcriptomics",
+        "cell-cell communication",
+        "tumour microenvironment",
+        "ligand relay",
+        "morphogen relay"
+      ],
+      "bridge": "Engineering: repeater networks and hop-distance scaling applied to tissue signalling",
+      "related": [
+        "MOL-19-16",
+        "MOL-19-17"
+      ]
+    },
+    {
+      "id": "MOL-19-13",
+      "refs": [
+        "C08406",
+        "X25192",
+        "G00184",
+        "G01482",
+        "X12808",
+        "X10728",
+        "E03255"
+      ],
+      "title": "Rare cell states are more spatially aggregated, and that aggregation predicts which ones persist",
+      "card_short": "Aggregation-abundance law for cell states",
+      "card_text": "In forests, rare tree species are more spatially aggregated than common ones, and clustering can confer a rare-species advantage. Transferred to tissue atlases, rare cell states such as senescent cells or expanding lymphocyte clones should be more spatially clustered, and clustering rather than abundance should predict persistence after perturbation.",
+      "significance_if_true": "Single-cell atlases catalogue rare states by abundance, but abundance is a static and poor predictor of which rare states matter. If the ecological aggregation-abundance relationship holds for cells, spatial clustering becomes a measurable property of a state that reports its dependence on a local niche and its capacity to persist or expand under selection such as immunotherapy. It offers a cheap, general test on any existing spatial atlas and links tissue ecology to a mature body of spatial population theory.",
+      "conjecture": "Across human and mouse tissue atlases, rare cell states are systematically more spatially aggregated than abundant states, and this aggregation predicts outcome better than abundance itself: within a tumour or an ageing tissue, a rare state that is spatially aggregated at baseline is more likely to persist or expand after treatment than an equally rare but dispersed state.",
+      "summary": "Ecological work on forests shows that rarity and spatial clustering are linked: across 720 tree species in 21 large forest plots, low-abundance species tended to be more spatially aggregated than abundant species, and clustering of recruits decoupled from parent locations can generate a rare-species advantage and coexistence of otherwise neutral competitors [6,7].\n\nHere the aggregation-abundance idea is transferred to cell states in tissue atlases. Spatial transcriptomics and MERFISH atlases now contain millions of cells with coordinates, so for every annotated state one can compute its abundance and its spatial aggregation relative to neighbours, and ask whether rarity is purchased by clustering. The new claim is predictive: aggregation should be a baseline marker of persistence after perturbation. Rare senescent states can be scored in spatial data across platforms [3] and were among the vulnerable populations in a mouse model of atherosclerosis, where four cell clusters enriched in senescence features were reduced by the senolytic ABT-737 [1]. Clones whose expansion is linked to tumour-associated gene expression programmes in spatial VDJ data [2] are a further test case, and neighbourhood-aware embeddings such as BANKSY [4] and the compartmentalised sinoatrial node niche mapped by cardiac spatial multiomics [5] show that state-level clustering is measurable at atlas scale.",
+      "evidence": [
+        {
+          "heading": "In forests, rare species are the more aggregated",
+          "text": "Across 720 tree species in 21 large forest plots, low-abundance species tended to be more spatially aggregated than abundant species, and the strength of this negative aggregation-abundance relationship increased from tropical to temperate forests. The authors integrate the observed spatial patterns into population models to derive conditions under which species can invade from low abundance, and suggest that latitudinal gradients in seed dispersal and mycorrhizal associations jointly generate the pattern [6]."
+        },
+        {
+          "heading": "Spatial statistics give rare-species advantage a mechanism",
+          "text": "Coupling tree spatial data, spatial statistics and dynamical theory, Wiegand et al. showed that the emerging population-level interaction coefficients have, for a broad range of circumstances, a simpler structure than their individual-level counterparts, which allows analytical treatment of equilibrium and stability. Mechanisms such as animal seed dispersal that cluster recruits decoupled from parent locations lead to a rare-species advantage and coexistence of otherwise neutral competitors [7]."
+        },
+        {
+          "heading": "Rare states can now be scored in spatial data",
+          "text": "Senescent cells are rare and heterogeneous. DeepScence, built on a curated senescence gene set, identifies senescent cells in single-cell and spatial transcriptomics data generated by different platforms [3]. In a senescence-reporter mouse model of atherosclerosis, four clusters of vascular smooth muscle cells, fibroblasts and T cells enriched in senescence features were reduced by the senolytic agent ABT-737, and a senescence signature including Spp1, Ctsb and Tnfrsf11b was validated by spatial transcriptomics in a second model [1]."
+        },
+        {
+          "heading": "Clonal expansion and niche occupancy leave a spatial signature",
+          "text": "Spatial VDJ maps B-cell and T-cell receptor sequences in human tissue sections and linked the expansion of distinct B-cell clones to different tumour-associated gene expression programmes [2]. Neighbourhood-aware embedding with BANKSY, which represents a cell by its own and its neighbours' transcriptomes, revealed unexpected niche-dependent cell states in mouse brain [4]. In the human heart, spatial multiomics across eight regions showed that the sinoatrial node is compartmentalised into a core of pacemaker cells, fibroblasts and glial cells [5]. Each system provides a way to test whether clustering precedes expansion."
+        }
+      ],
+      "limitations": [
+        "Abundance and aggregation are confounded by cell size and tissue architecture: large senescent or hypertrophic cells, and states confined to a structure such as a follicle or a layer, will appear aggregated for geometric reasons.",
+        "The ecological relationship is derived from sessile species competing over years; cell states are heritable lineages only in tumours, and immune cells migrate, so a snapshot of aggregation may be transient.",
+        "Small fields of view truncate clustering estimates, and rare states are the most sensitive to field size.",
+        "Persistence after treatment is usually scored without baseline spatial data from the same lesion; retrospective selection can mimic prediction.",
+        "Rare states necessarily occupy fewer, larger patches, so an aggregation-abundance slope may be a statistical consequence of rarity rather than evidence of niche dependence; null models matched for abundance are required."
+      ],
+      "followups": [
+        "Compute abundance and a clustering index for every annotated cell state across public Xenium, CosMx and MERFISH atlases, and test the sign and slope of the relationship in normal tissues and tumours against abundance-matched null models.",
+        "In a mouse senolytic experiment, test whether baseline clustering of senescent cells predicts which populations are removed by ABT-737.",
+        "In paired pre- and post-immunotherapy tumour sections, test whether baseline aggregation of rare states predicts their expansion after treatment beyond abundance."
+      ],
+      "data_sources": [
+        "CZ CELLxGENE and Human Cell Atlas: annotated single-cell atlases for abundance estimates",
+        "Spatial VDJ human tissue section datasets [2]",
+        "GEO: spatial transcriptomics of atherosclerotic mouse aorta and DeepScence benchmark datasets [1,3]",
+        "Human heart spatial multiomics data from eight regions [5]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "spatial transcriptomics",
+        "cell atlas",
+        "rare cell states",
+        "ecology",
+        "senescence"
+      ],
+      "bridge": "Ecology: aggregation-abundance scaling and the spatial rare-species advantage",
+      "related": [
+        "MOL-19-17"
+      ]
+    },
+    {
+      "id": "MOL-19-14",
+      "refs": [
+        "K00145",
+        "T03350",
+        "T00336",
+        "C08305",
+        "N00237",
+        "X10388",
+        "B01834",
+        "X00737"
+      ],
+      "title": "Subcellular mRNA polarity gives migrating enterocytes a spatial velocity vector",
+      "card_short": "Subcellular RNA polarity as velocity",
+      "card_text": "Cells migrating along a tissue axis may localise the mRNAs of their next functional state toward the leading edge. If so, the direction and degree of subcellular transcript asymmetry in subcellular-resolution spatial transcriptomics reads out where each cell is heading, much as RNA velocity reads out developmental time.",
+      "significance_if_true": "Most spatial transcriptomics is collapsed to whole-cell counts, discarding where inside the cell each transcript sits. If subcellular asymmetry encodes direction of travel and imminent state, then a standard MERFISH or Xenium section contains a vector field for non-dividing, migrating cells that RNA velocity cannot supply. That would let studies of intestinal maturation, immune cell chemotaxis and tumour invasion infer trajectories from a single tissue section and test whether locally misdirected polarity precedes dysfunction.",
+      "conjecture": "In self-renewing epithelia such as the intestinal villus, enterocytes migrating toward the tip localise mRNAs of the next zonated state to the leading edge of the cell; the polarisation index of tip-zone transcripts rises with position along the villus and predicts the cell's subsequent state, and is absent from disordered organoid epithelium that lacks an axis.",
+      "summary": "RNA velocity estimates the time derivative of cell state from unspliced and spliced transcripts and predicts future states of individual cells on a timescale of hours [1], but it requires spliced and unspliced counts that imaging-based spatial transcriptomics does not deliver. Imaging spatial transcriptomics does measure transcript positions within the cell: SCS learns where each spot lies relative to the cell centre and reports RNA localisation [2], and modern spot detectors and decoders for MERFISH, seqFISH and ISS recover single-molecule locations at scale [3].\n\nSubcellular transcript localisation is patterned by cell state. In microglia, MERFISH combined with immunohistochemistry showed that mRNA spatial organisation varies across microglial states, defines distinct localisation patterns within their processes and may be reshaped by ageing [4]. In developing cortex, growth cones of callosal and corticothalamic projection neurons carry distinct and shared localised transcriptomes with enriched 3'UTR motifs, and the translational regulator CPEB4 controls axonal branching [5]. Endogenous RNA localisation can now be reprogrammed: CRISPR-TO uses nuclease-dead Cas13 to send RNAs to mitochondria, p-bodies, stress granules, telomeres or nuclear stress bodies, with inducible, reversible transport along microtubules [6].\n\nThe new claim applies this layer to a cell that migrates along a defined gradient: enterocytes travel from crypt to villus tip over about four days while switching functional states [7,8]. If tip-zone mRNAs are transported toward the leading edge before the cell arrives, subcellular polarity would act as a spatial velocity. At the same villus position, cells with higher polarity of tip-zone transcripts should already be closer in protein state to the tip programme, and relocating those transcripts to the trailing edge with CRISPR-TO [6] should delay or blunt maturation.",
+      "evidence": [
+        {
+          "heading": "Subcellular transcript localisation is patterned by cell state",
+          "text": "Multiplexed error-robust FISH combined with immunohistochemistry in young and aged mouse brains showed that mRNA spatial organisation varies across microglial states and defines distinct localisation patterns within their processes, revealing morphological heterogeneity within transcriptomically defined populations. A disease-associated-like microglial subpopulation had a ramified morphology, challenging the assumed link between morphology and state, and ageing may reshape mRNA distribution [4]. The location of a transcript inside its cell is therefore a regulated property rather than noise."
+        },
+        {
+          "heading": "Neuronal growth cones show sequence-encoded localisation",
+          "text": "Comparison of growth-cone-localised transcriptomes between interhemispheric-callosal and corticothalamic projection neurons across developmental stages identified distinct and shared subcellular machinery involved in different phases of growth, target innervation and synaptogenesis, and enriched motifs in the 3' untranslated regions of dynamically localised mRNAs. CPEB4, a translational regulator, regulated axonal branching and RBMS1 functioned dynamically in callosal circuit formation, showing that localised transcripts are translated locally and matter for morphology [5]."
+        },
+        {
+          "heading": "Localisation can be actively manipulated",
+          "text": "CRISPR-TO uses RNA-guided nuclease-dead dCas13 for programmable control of endogenous RNA localisation in live cells, targeting RNAs to compartments including the outer mitochondrial membrane, p-bodies, stress granules, telomeres and nuclear stress bodies across cell types. It enables inducible and reversible bidirectional transport along microtubules via motor proteins, with real-time monitoring of RNA localisation dynamics [6]. This provides the causal test of whether polarisation is instructive or simply a consequence of maturation."
+        },
+        {
+          "heading": "Imaging spatial transcriptomics reads position within the cell",
+          "text": "SCS combines imaging with sequencing data and assigns spots to cells by learning each spot's position relative to the cell centre with a transformer network, outperforming image-based methods and yielding subcellular RNA localisation and more realistic cell sizes on two subcellular platforms [2]. Polaris combines deep-learning segmentation and spot detection with a probabilistic gene decoder for MERFISH, seqFISH and ISS [3]. Enterocytes migrate from crypt to villus tip over about four days, many mRNAs are zonated toward the villus bottom while their proteins are zonated toward the tip [7], and a BMP gradient rising toward the villus controls zonated enterocyte genes [8]. The villus thus offers a one-dimensional axis with a known direction of travel."
+        }
+      ],
+      "limitations": [
+        "Transcript positions are measured after fixation and permeabilisation; mRNAs can diffuse or be displaced during preparation, and apparent polarity can reflect columnar cell shape with basal nuclei rather than active transport.",
+        "Segmentation errors directly corrupt polarity: an asymmetric mask shared between two cells creates polarity where none exists.",
+        "Tip-zone transcripts might be localised apically or basally for translation on the endoplasmic reticulum, which correlates with villus position only through cell shape.",
+        "The causal CRISPR-TO test is feasible in cultured organoids or cell lines but not in intact villi, and organoids lack the villus axis.",
+        "Migration speed and maturation are coupled; polarity may follow maturation rather than lead it, in which case blocking relocation without changing mRNA levels would not alter maturation."
+      ],
+      "followups": [
+        "Measure polarisation of tip-zone transcripts relative to the nucleus along the villus axis using MERFISH or Xenium data from mouse intestine with cell-boundary staining.",
+        "Use CRISPR-TO to tether tip-zone mRNAs to the trailing edge or to mitochondria in enterocyte organoids exposed to a BMP gradient, and score maturation markers.",
+        "Test whether the polarity index predicts the protein state better than mRNA abundance does when both are measured in the same section.",
+        "Extend to neutrophils or dendritic cells migrating along chemokine gradients: does polarity point toward the chemokine source?"
+      ],
+      "data_sources": [
+        "GEO: MERFISH microglial brain datasets combined with immunohistochemistry [4]",
+        "GEO: public intestine MERFISH and Xenium datasets with full transcript coordinates and boundary stains",
+        "GEO: growth-cone-localised transcriptome datasets from developing cortex [5]",
+        "MERFISH, seqFISH and ISS datasets distributed with the Polaris pipeline [3]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "spatial transcriptomics",
+        "subcellular localisation",
+        "cell polarity",
+        "intestinal epithelium",
+        "RNA velocity"
+      ],
+      "bridge": "Computation & Engineering: RNA velocity vectors re-derived from subcellular RNA polarity",
+      "related": [
+        "MOL-19-11",
+        "MOL-19-10"
+      ]
+    },
+    {
+      "id": "MOL-19-15",
+      "refs": [
+        "M08389",
+        "G00136",
+        "G01142",
+        "R01265",
+        "M09027",
+        "X21744",
+        "E02327"
+      ],
+      "title": "A tissue rigidity transition sets the boundary of active fibrosis in lung and gut",
+      "card_short": "Rigidity transition sets fibrotic boundary",
+      "card_text": "In zebrafish, Nodal signalling raises cell-cell adhesion until a tissue-scale rigidity transition collapses porosity and confines the gradient it depends on. Fibrotic foci may use the same self-limiting physics: stiffening of the fibroblast-remodelled matrix could abruptly terminate the range of TGF-beta and IL-1 family signals, sharpening the border between scar and spared tissue.",
+      "significance_if_true": "Fibrosis is usually viewed as an excess of chemical signals. If a physical rigidity transition sets where active fibrosis stops, the boundary of a fibrotic focus becomes predictable from matrix mechanics and could be manipulated by softening rather than only by blocking cytokines. It would join developmental patterning physics to fibrotic disease and would explain why scar borders are sharp at the scale of a few hundred cells while cytokine concentrations decay smoothly.",
+      "conjecture": "In fibrotic lung and stricturing gut, the boundary between active fibrotic foci, marked by CTHRC1-high fibroblasts with transitional epithelium, and spared tissue is set by a tissue-scale rigidity transition: the spatial correlation length of the pro-fibrotic response is non-monotonic in matrix stiffness, rising with stiffness up to a critical threshold and collapsing above it because stiffening triggers loss of porosity that restricts ligand diffusivity.",
+      "summary": "During zebrafish patterning, Nodal instructs meso-endoderm fate and also increases cell-cell adhesion strength through planar cell polarity genes. Once adhesion reaches a critical point, a rigidity transition triggers collapse of tissue porosity, which restricts Nodal diffusivity and speeds up expression of its antagonist Lefty, terminating the signal and producing robust patterning [1]. Reaction-diffusion models that include interactions between morphogens and extracellular binders show that diffusion with binding is sufficient to generate robust gradients with defined shape [4], and in the fly wing gradient scaling is coupled to cell death through Flower, Dally and Pentagone, so that when the gradient is smaller than the organ, cell death trims the tissue to match it [5]. Sharp boundaries in whole-embryo atlases can also form through changes in gene expression rather than cell sorting [6], and morphogen and juxtacrine signals integrate to refine positional information at single-cell resolution [7].\n\nFibrosis offers the pathological counterpart. In interstitial lung diseases, areas of active fibrosis show co-localisation of pro-fibrotic CTHRC1-high fibroblasts with aberrant transitional epithelial cells; organoid modelling showed that three niche ligands, TGF-beta, IL-1beta and TNF-alpha, are jointly required for this state, and NFATC4 was required for myofibroblast differentiation driven by soluble factors or mechanosensing [2]. In stricturing Crohn's disease, spatial modules defined by inflammatory fibroblasts and lymphoid follicles carry enriched genetic risk loci [3]. The new synthesis is that fibroblast-driven stiffening triggers a rigidity transition that closes the niche on itself. If the boundary is purely chemical, correlation length should decay monotonically with distance from cytokine sources and be insensitive to matrix stiffness and porosity; if the conjecture holds, softening an established focus should expand the zone of active epithelial transition, whereas stiffening beyond threshold should stop it.",
+      "evidence": [
+        {
+          "heading": "A rigidity transition can confine a morphogen",
+          "text": "Combining rigidity percolation theory, reaction-diffusion modelling, quantitative imaging and optogenetics in zebrafish, Autorino et al. show that dynamical global tissue rigidity patterns shape the Nodal gradient by locally changing its concentration and accelerating its signalling. Nodal increases cell-cell adhesion strength via planar cell polarity genes; when adhesion reaches a critical point, a rigidity transition triggers collapse of tissue porosity, which restricts Nodal diffusivity and speeds up expression of the antagonist Lefty, ensuring timely signal termination [1]."
+        },
+        {
+          "heading": "Diffusion with binders, scaling by cell death, and boundary mechanisms",
+          "text": "Passive diffusion with interactions between morphogens and extracellular binders is argued to be sufficient for robust gradient formation in several tissues, with a key open question being how binder affinity and other biophysical parameters set gradient dynamics and shape [4]. In the Drosophila wing, Dpp gradients scale with organ size; Flower, together with Dally and Pentagone, controls scaling, and when the gradient is smaller than the organ, cell death trims the tissue to match the gradient [5]. In whole zebrafish embryos, sharp boundaries develop through changes in gene expression rather than cell sorting [6], and Notch and ERK integrate with Hedgehog to encode positional information [7]."
+        },
+        {
+          "heading": "The fibrotic niche is a multi-ligand, mechanosensing community",
+          "text": "In interstitial lung disease, spatial transcriptomics with single-nucleus RNA sequencing showed that areas of active fibrosis are characterised by co-localisation of pro-fibrotic CTHRC1-high fibroblasts and aberrant transitional epithelial cells, that ectopic bronchiolisation and decellularisation accompany loss of normal parenchyma, and that TGF-beta, IL-1beta and TNF-alpha together are required to induce the transitional state in alveolar organoids. NFATC4 was required for myofibroblast differentiation driven by soluble factors or mechanosensing [2]."
+        },
+        {
+          "heading": "Fibrotic remodelling is spatially modular and genetically anchored",
+          "text": "In stricturing Crohn's disease, paired single-cell and spatial transcriptomics of 61 samples from 21 patients with Crohn's disease and 10 patients without inflammatory bowel disease showed that strictures are enriched for immune cells including IgG+ plasma cells, CCR7-high CD4+ T cells and inflammatory fibroblasts. Key subsets co-localised in diseased tissue, and known genetic risk loci were enriched within discrete spatial modules defined by inflammatory fibroblasts and lymphoid follicles [3]. The sharpness of such modules is the spatial quantity the rigidity-transition model predicts."
+        }
+      ],
+      "limitations": [
+        "Lung and gut fibrosis are chronic and heterogeneous; human scar is not a developing zebrafish embryo, and a rigidity threshold measured in vitro may not match the in vivo percolation threshold.",
+        "Stiffness and cytokine concentration covary because TGF-beta itself induces matrix deposition, so a non-monotonic relationship could reflect receptor saturation or ligand sequestration rather than a porosity transition.",
+        "Collapse of porosity could be a consequence of decellularisation and epithelial loss rather than of a fibroblast adhesion transition; fixed tissue does not resolve the time ordering.",
+        "Matrix stiffness measurements in sections sample small areas and different fibrillar collagens, which can generate apparent heterogeneity.",
+        "Co-localisation of CTHRC1-high fibroblasts with transitional cells partly defines the niche, which risks circularity if their spatial correlation length is used as the outcome."
+      ],
+      "followups": [
+        "Map the correlation length of the TGF-beta and IL-1beta target programme against local stiffness and porosity in explanted fibrotic lung and in calibrated hydrogels.",
+        "Soften established fibrotic foci with collagenase or LOXL2 inhibition and test whether the active zone expands, as the collapse mechanism predicts.",
+        "Test whether fibroblasts from CTHRC1-high foci show an abrupt, percolation-like change in force transmission with substrate stiffness.",
+        "Compare a rigidity-coupled reaction-diffusion model with a standard reaction-diffusion model on the same spatial data."
+      ],
+      "data_sources": [
+        "GEO: human interstitial lung disease single-nucleus RNA-seq and spatial transcriptomics datasets [2]",
+        "GEO/ArrayExpress: Crohn's stricture single-cell and spatial transcriptomics data from 61 samples [3]",
+        "Public zebrafish Nodal gradient imaging and tissue rigidity measurements [1]",
+        "Whole-embryo zebrafish weMERFISH atlas with chromatin accessibility [6]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "spatial transcriptomics",
+        "tissue mechanics",
+        "fibrosis",
+        "morphogen gradient",
+        "lung"
+      ],
+      "bridge": "Matter: rigidity percolation and phase-transition physics of tissue porosity",
+      "related": [
+        "MOL-19-11",
+        "MOL-19-12"
+      ]
+    },
+    {
+      "id": "MOL-19-16",
+      "refs": [
+        "X21204",
+        "I02416",
+        "I01479",
+        "C00188",
+        "X28067",
+        "X25192"
+      ],
+      "title": "Tertiary lymphoid structures split into an initiation stage and a cDC1-hub maintenance stage",
+      "card_short": "Two-stage TLS: initiation then cDC1 hub",
+      "card_text": "Recent studies converge on different rate-limiting cells for antitumour tertiary lymphoid structures: CCL5-positive endothelium and CD8 T cells for initiation, CCL19-hub cDC1 for maintenance, and IGLL5+ B cells for disassembly. These may be two sequential stages, and knowing which limits a given tumour predicts whether it responds to immunotherapy.",
+      "significance_if_true": "Tertiary lymphoid structures are among the strongest histological correlates of response to checkpoint blockade, yet studies disagree on how to score them. If they are built in two stages with different cellular dependencies, a count that mixes immature vessel-anchored aggregates with mature cDC1-supported structures will be a weak biomarker, and therapy aimed only at lymphocyte recruitment will not convert one into the other. A stage-resolved classification could make tertiary lymphoid structures a usable predictive biomarker and identify the node to target in non-responding tumours.",
+      "conjecture": "Antitumour tertiary lymphoid structures pass through two mechanistically separable stages: an initiation stage anchored to high endothelial venules and driven by cGAS-STING-linked CCL5 and CD8 T cell recruitment, and a maintenance stage dependent on CCR7+ mature cDC1 within CCL19+ stromal hubs. Only tumours that reach the second stage develop germinal centres, tumour-specific IgG and durable response, and the two stages can be scored separately in a single spatial section.",
+      "summary": "Tertiary lymphoid structures are ectopic lymphoid aggregates present in numerous cancers and, with few exceptions, associated with superior prognosis and response to immunotherapy, although the triggers of their formation remain incompletely understood [5]. In mouse models and human tumours, early tertiary lymphoid structure development requires IFN-gamma-driven cDC1 maturation, migration to tumour-draining lymph nodes and T cell recruitment, but as tumours progress the structures persist independently of lymph node T cell egress, coinciding with cDC1 accumulation in intratumoral CCL19 stromal hubs where MHC-I and MHC-II antigen presentation and CD40 signalling sustain germinal centres and tumour-specific IgG [1]. In lungs of cGAS knock-in mice, organised lymphoid tissue formed around blood vessels: endothelial CCL5 recruited CCR5-upregulated CD8 T cells that produced CXCL13 and IFN-gamma, and blocking CCL5 or CCR5 or depleting CD8 T cells impaired its formation [2]. In hepatocellular carcinoma treated with neoadjuvant immunotherapy, high intratumoral density was associated with pathological response, and regressing areas contained an involuted morphology with dispersed B-cell follicles and a persistent T-cell zone [3]. A subset of IGLL5+ B cells in bladder cancer instead dismantled these structures by binding high endothelial venules and inhibiting non-canonical NF-kappaB, and blocking IGLL5 enhanced immunotherapy efficacy [4].\n\nThe new claim is that these are stages of one trajectory with different rate-limiting nodes, so vessel-anchored aggregates and hub-supported structures should be scored separately. Spatial VDJ, which maps B-cell and T-cell receptor sequences in tissue sections and linked expansion of distinct B-cell clones to different tumour-associated expression programmes [6], can test whether clones expand only in hub-supported structures. The key test is a spatial atlas of tumours that co-scores high endothelial venules, CCL19+ stromal hubs, cDC1 and germinal centres: a subset of tumours should show structures that are vessel-rich but hub-poor, lack germinal centres and IgG, and fail to respond to checkpoint blockade despite a high count.",
+      "evidence": [
+        {
+          "heading": "cDC1 in CCL19 hubs sustain established tertiary lymphoid structures",
+          "text": "Using spatial transcriptomics and multiplex imaging across human tumours, Mattiuz et al. found CCR7+ mature dendritic cells accumulating in tertiary lymphoid structures. In a mouse non-small cell lung cancer model forming mature structures, early development required IFN-gamma-driven cDC1 maturation, migration to tumour-draining lymph nodes and T cell recruitment, but with tumour progression the structures persisted independently of lymph node T cell egress, coinciding with cDC1 accumulation in intratumoral CCL19 stromal hubs. cDC1 MHC-I and MHC-II presentation with CD40 signalling sustained T follicular helper cells, germinal centres and tumour-specific IgG [1]."
+        },
+        {
+          "heading": "Initiation at the vessel wall via cGAS, CCL5 and CD8 T cells",
+          "text": "In cGAS knock-in mice that develop systemic autoimmunity, blood vessels in the lung were enclosed by organised lymphoid tissue resembling tertiary lymphoid structures. Cell-intrinsic cGAS induction upregulated CCR5 in CD8+ T cells and led to CCL5 production by vascular endothelial cells; recruited CD8+ T cells produced CXCL13 and IFN-gamma, which triggered endothelial cell death and was essential for establishment. Blocking CCL5 or CCR5, or depleting CD8+ T cells, impaired formation [2]. This is an initiation programme centred on the vessel rather than on a stromal hub."
+        },
+        {
+          "heading": "After tumour regression structures involute into a T-cell-zone remnant",
+          "text": "In hepatocellular carcinoma treated with neoadjuvant immune checkpoint blockade, high intratumoral tertiary lymphoid structure density at surgery was associated with pathological response and improved relapse-free survival. In areas of tumour regression, the authors identified a noncanonical involuted morphology marked by dispersion of the B-cell follicle, persistence of a T-cell zone enriched for T cell-mature dendritic cell interactions and increased T cell memory markers, suggesting that late-stage structures may support T cell memory after elimination of viable tumour [3]."
+        },
+        {
+          "heading": "A B-cell subset can dismantle structures at the vessel",
+          "text": "Single-cell RNA sequencing and spatial transcriptomics of bladder cancer identified an IGLL5+ B-cell subset that disrupted tertiary lymphoid structure integrity and impaired immunotherapy responses in genetically engineered and humanised mouse models. These cells bind high endothelial venules via IGLL5-LTbetaR interactions, and IGLL5 induces a conformational change in LTbetaR that inhibits non-canonical NF-kappaB signalling, leading to disassembly; blocking IGLL5 preserved the structures and enhanced immunotherapy efficacy in patient-derived xenograft and pan-cancer models [4]."
+        }
+      ],
+      "limitations": [
+        "The two stages are assembled from different systems: hub maintenance from a mouse lung cancer model and human tumour imaging, initiation from an autoimmune cGAS knock-in lung model, and involution from treated hepatocellular carcinoma; a single human tumour type may not show both.",
+        "Scoring of these structures is not standardised, and an involuted morphology after immunotherapy may reflect treatment-induced regression rather than a normal maturation step.",
+        "IGLL5+ B cells could act on established structures at any stage, since the vessel-binding mechanism does not establish stage specificity.",
+        "The cGAS model involves chronic type I interferon signalling in autoimmunity, which may not match the cytokine milieu of a tumour.",
+        "Co-localisation of cDC1 with CCL19+ stroma is correlative; cDC1 may accumulate in hubs because mature structures create them rather than because hubs sustain the structures."
+      ],
+      "followups": [
+        "In a pan-cancer cohort with pre-treatment biopsies and multiplex imaging, co-score high endothelial venule density, CCL19+ stromal hubs, intratumoral cDC1 and germinal centres, and test whether hub-poor but structure-rich tumours fail to respond to checkpoint blockade.",
+        "Test in mouse models whether depleting cDC1 after structures are established dissolves germinal centres while leaving vessel-associated aggregates intact.",
+        "Use Spatial VDJ to test whether expanded B-cell clones are confined to hub-supported structures.",
+        "Test whether IGLL5 blockade prevents disassembly only or can convert involuted structures into mature ones."
+      ],
+      "data_sources": [
+        "GEO/ArrayExpress: human tumour spatial transcriptomics and multiplex imaging data [1]",
+        "Hepatocellular carcinoma neoadjuvant immunotherapy samples before and after treatment [3]",
+        "Bladder cancer IGLL5+ B-cell single-cell and spatial datasets and patient-derived xenograft models [4]",
+        "Spatial VDJ human tissue section datasets [6]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "spatial transcriptomics",
+        "tumour immunology",
+        "tertiary lymphoid structures",
+        "cell state",
+        "immunotherapy"
+      ],
+      "related": [
+        "MOL-19-12"
+      ]
+    },
+    {
+      "id": "MOL-19-17",
+      "refs": [
+        "T03430",
+        "T02929",
+        "M08296",
+        "G01482",
+        "G01142",
+        "X12808",
+        "T00211",
+        "E03255"
+      ],
+      "title": "Interaction-network topology, not ligand inventory, predicts which tissue niches collapse",
+      "card_short": "Niche stability from interaction topology",
+      "card_text": "Ecologists showed that the full arrangement of species interactions, not the mix of interaction types, determines whether a community can stably coexist. Applying the same test to inferred cell-cell interaction networks in spatial transcriptomics could predict which multicellular niches are fragile and which survive perturbation.",
+      "significance_if_true": "Spatial transcriptomics has produced inventories of ligand-receptor pairs for many tissues, but it has not told us which niches are stable. If stability is governed by network topology, then two niches with the same ligands, receptors and cell types can have opposite fates under the same drug. A topology-based stability score would let atlases predict, rather than describe after the fact, which tissue modules will dissolve after treatment, and it would repurpose a formal theory built for ecosystems.",
+      "conjecture": "Cell-state abundance dynamics within spatially defined tissue niches are governed by the topology of their signed interaction networks, as in ecological communities: niches whose interaction graphs fall into the irreducible classes that forbid stable coexistence will resolve after perturbation into loss of one cell state, whereas niches with matched interaction-type proportions but different topology persist stably.",
+      "summary": "Spatial transcriptomics now provides gene expression at single-cell resolution with position, and tools to infer spatially constrained cell-cell communication. COMMOT accounts for competition between ligands and receptors and for spatial distances and infers directionality of signalling across datasets from several technologies [1]. CellNEST detects single-cell ligand-receptor and relay communication [2], MultiChat links spatially resolved intercellular signalling to intracellular regulatory machinery in multiomic data [3], and BANKSY unifies cell typing with tissue domain segmentation by embedding cells in a product space of their own and their neighbours' transcriptomes [4]. For every tissue niche these tools yield a signed network of cell states and inferred interactions.\n\nEcology has asked the same structural question. Analysing all interaction networks of up to five species under Lotka-Volterra dynamics, Meng et al. found a small subset of impossible ecologies in which stable coexistence is non-trivially impossible and showed that the arrangement of identical interactions can change the probability of coexistence by orders of magnitude [7]. Earlier spatial work showed that clustering of recruits decoupled from parents yields a rare-species advantage and coexistence of otherwise neutral competitors [8]. The transfer is to treat cell states within a niche as species, infer the sign of each interaction from spatially resolved data, and apply the same classification to modules such as the inflammatory-fibroblast and lymphoid-follicle modules of stricturing Crohn's disease [5] or the cellular niches of the human heart [6]. The new prediction is that topology, not the tally of ligand-receptor pairs, discriminates niches that persist from those that switch state after perturbation. Confirmation is niche classification whose cell-state composition tracks prediction across several perturbations; refutation is equivalent collapse of niches with matched interaction-type proportions but different topology.",
+      "evidence": [
+        {
+          "heading": "Spatial methods now yield full niche interaction graphs",
+          "text": "COMMOT infers cell-cell communication as collective optimal transport with competition between ligand and receptor species and spatial distances between cells, and infers directionality and downstream regulated genes [1]. CellNEST detects single-cell ligand-receptor and ligand-receptor-ligand-receptor relay networks in human lymph node and cancer data [2]. MultiChat combines heterogeneous graph modelling of multimodal features with transcriptional regulatory potential to connect intercellular signalling to target gene regulation [3]. BANKSY embeds each cell in a product space of its own and its neighbourhood transcriptome, defining tissue domains and revealing niche-dependent cell states in mouse brain [4]."
+        },
+        {
+          "heading": "Ecological theory: coexistence depends on network arrangement",
+          "text": "Analysing all interaction networks of N up to 5 species with Lotka-Volterra dynamics by exact results and numerical exploration, Meng et al. found a very small subset of impossible ecologies in which stable coexistence is non-trivially impossible, and proved that the possibility of stable coexistence is determined by similarly rare irreducible ecologies. Statistical sampling showed that the probability of coexistence varies over orders of magnitude among ecologies that differ only in the network arrangement of identical interactions, so full network structure can matter more than interaction-type proportions [7]."
+        },
+        {
+          "heading": "Spatial arrangement adds a second, population-level layer",
+          "text": "Combining tree spatial data, spatial statistics and dynamical theory, Wiegand et al. showed that emerging population-level interaction coefficients have, for a broad range of circumstances, a simpler structure than their individual-level counterparts, which permits analytical treatment of equilibrium and stability. Mechanisms such as animal seed dispersal that cluster recruits decoupled from parent locations lead to a rare-species advantage and coexistence of otherwise neutral competitors [8]. For tissues, this means the spatial layout of states must enter the interaction coefficients before topology is assessed."
+        },
+        {
+          "heading": "Niche modules are discrete and clinically consequential",
+          "text": "In stricturing Crohn's disease, paired single-cell and spatial transcriptomics of 61 samples from 21 patients with Crohn's disease and 10 without inflammatory bowel disease showed that strictures are enriched for IgG+ plasma cells, CCR7-high CD4+ T cells and inflammatory fibroblasts, and that known genetic risk loci are enriched within discrete spatial modules defined by inflammatory fibroblasts and lymphoid follicles [5]. In the human heart, single-cell and spatial data mapped cellular niches within eight regions, including a compartmentalised sinoatrial node with a core of pacemaker cells, fibroblasts and glial cells [6]. Such modules are the natural units on which to apply a stability classification."
+        }
+      ],
+      "limitations": [
+        "Sign assignment is the weak link: ligand-receptor co-localisation does not reveal whether an interaction is facilitatory or competitive, and coexistence classes are sensitive to a few wrong signs.",
+        "Cell states are not fixed species: they can transdifferentiate or switch state rather than go extinct, which Lotka-Volterra theory does not allow.",
+        "Abundances estimated from a single section conflate residence time, cell size and cell flux, so effective interaction coefficients are measured at one time point only.",
+        "Niche boundaries are inferred by clustering methods such as BANKSY and depend on the bandwidth chosen, which can create or hide modules.",
+        "The ecological result concerns communities of up to five species; a tissue niche can contain dozens of states, and small-network patterns may not scale."
+      ],
+      "followups": [
+        "Annotate niches with BANKSY in public spatial atlases, infer signed interaction graphs, and test whether topology class predicts composition changes in independent perturbation datasets.",
+        "Simulate cell-state dynamics with Lotka-Volterra models parameterised from spatial data and compare predicted post-treatment compositions with observed ones.",
+        "Compare niche stability classifications before and after checkpoint blockade in paired tumour sections.",
+        "Test a single sign flip experimentally by blocking a predicted facilitatory interaction in organoids."
+      ],
+      "data_sources": [
+        "COMMOT benchmark: eight spatial datasets acquired with five technologies [1]",
+        "GEO/EGA: Crohn's stricture single-cell and spatial transcriptomics data from 61 samples [5]",
+        "Human heart spatial multiomics data from eight regions [6]",
+        "Public spatial transcriptomics datasets processed with BANKSY, including mouse brain [4]"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "spatial transcriptomics",
+        "cell-cell communication",
+        "ecological theory",
+        "network topology",
+        "tissue niche"
+      ],
+      "bridge": "Ecology: coexistence theory and impossible ecologies of interaction networks",
+      "related": [
+        "MOL-19-13",
+        "MOL-19-12"
+      ]
+    },
+    {
+      "id": "MOL-19-18",
+      "refs": [
+        "N01495",
+        "X21744",
+        "N00985",
+        "T02800",
+        "X10394",
+        "X13238",
+        "G01032"
+      ],
+      "title": "Spatial eigengenes of the embryo carry a lineage-inherited component that precedes local induction",
+      "card_short": "Positional eigengenes reflect lineage",
+      "card_text": "Principal spatial eigengenes span multiple scales in the developing brain and decode position. If positional information is partly inherited through lineage, then clonally related cells in whole-embryo atlases should share these eigengenes more than unrelated neighbours, and sharp expression boundaries should coincide with lineage boundaries.",
+      "significance_if_true": "How an embryo knows where each cell is has been explained mostly by diffusible morphogens, which struggle to scale over long distances in vertebrates. If a parallel code is inherited through cell lineage and visible as multi-scale spatial eigengenes in whole-embryo atlases, then position can be read from the transcriptome of a clone, regeneration and organoid patterning can be scored against a lineage-encoded map, and the long-standing debate over morphogen versus lineage coding becomes a measurable quantity that can vary across tissues and species.",
+      "conjecture": "Spatial positional eigengenes in vertebrate embryos are partly inherited through lineage: clonally related cells share them more than equally distant non-relatives, sharp boundaries in whole-embryo spatial atlases align with lineage boundaries more often than expected by chance, and inhibiting Nodal or other morphogens blurs the gradient-dependent component while leaving the lineage-associated eigengene component intact.",
+      "summary": "A lineage-based model of scalable positional information proposes that some position is inherited through cell lineage rather than transmitted by extracellular cues, avoiding the scaling constraints of diffusible signals. Analysing brain-wide developmental expression in mouse and larval zebrafish, Kerstjens et al. found that principal eigengenes, co-expression patterns across thousands of genes, span multiple spatial scales, remain stable over development and are conserved across species, and that small subsets of genes can decode eigengenes to yield multi-scale positional information [1]. Whole-embryo spatial transcriptomics now makes this testable at subcellular resolution: weMERFISH in zebrafish quantified 495 genes at subcellular resolution, and a companion atlas details 25,872 genes and accessibility of 294,954 chromatin regions during embryogenesis. Expression patterns often corresponded to composites of tissue-specific accessible elements, and sharp boundaries developed through changes in gene expression rather than cell sorting [2].\n\nSpatial lineage tracing is becoming routine: in vivo barcoding of early progenitors with single-cell and spatial transcriptomics in mouse brain reconstructed thousands of clones and revealed fate-restricted progenitors in the hippocampal neuroepithelium [3]; clone tracing is possible with imaging-based spatial transcriptomics using combinatorial synthetic barcodes [4]; and somatic DNA methylation epimutations serve as transgene-free clonal barcodes in mouse and human haematopoiesis [5]. Spatial epigenome-transcriptome co-profiling suggests that chromatin can be spatially primed independently of expression [6], so lineage-encoded programmes could be carried as accessible chromatin before transcription. The new claim combines these literatures: spatial eigengenes carry a lineage component measurable with [3-5], and sharp boundaries of [2] should be lineage boundaries. In a zebrafish embryo with barcoded lineages and weMERFISH, one would compare eigengene similarity among clone-mates with that among nearest-neighbour cells of unrelated lineage. If positional eigengenes are explained entirely by current morphogen exposure and neighbourhood, the lineage model fails.",
+      "evidence": [
+        {
+          "heading": "Positional eigengenes span scales and are conserved",
+          "text": "Analysing brain-wide developmental expression in mouse and larval zebrafish, Kerstjens et al. identify principal eigengenes, co-expression patterns across thousands of genes, that span multiple spatial scales, remain stable over development and are conserved across species, and show that small subsets of genes can decode eigengenes to yield multi-scale positional information. They propose this as a mechanism in which positional information is inherited through cell lineage rather than transmitted through extracellular signals, thereby avoiding scaling constraints [1]."
+        },
+        {
+          "heading": "Whole-embryo atlas shows sharp boundaries without sorting",
+          "text": "weMERFISH quantified 495 genes in zebrafish embryos at subcellular resolution, paired with an online atlas of 25,872 genes and accessibility of 294,954 chromatin regions during embryogenesis. Expression patterns often corresponded to composites of tissue-specific accessible elements; integration with live imaging showed that similar expression patterns can emerge through different dynamics, and that sharp boundaries develop through changes in gene expression rather than through cell sorting [2]."
+        },
+        {
+          "heading": "Clonal relatives share fate and can be mapped in situ",
+          "text": "In vivo barcoding of early progenitors combined with single-cell and spatial transcriptomics in mouse brain reconstructed thousands of clones, discovered fate-restricted progenitor cells in the hippocampal neuroepithelium, showed that microglia derive from few primitive myeloid precursors that expand into widely dispersed progeny, and disentangled migration of clonally related cells in densely labelled sections [3]. SpaceBar uses a library of 96 synthetic barcode sequences to combinatorially label each cell, enabling simultaneous clone tracing and spatial gene expression profiling with standard imaging-based pipelines [4]."
+        },
+        {
+          "heading": "Transgene-free lineage records widen the test to human tissues",
+          "text": "DNA methylation at one subset of CpG sites reflects differentiation while another subset undergoes stochastic epimutations that serve as digital clonal barcodes. Targeted single-cell methylation profiling with EPI-Clone captured hundreds of clonal differentiation trajectories across tens of individuals and 230,358 single cells in mouse and human haematopoiesis [5]. In healthy aged individuals, somatic mutation-based tracing identified HSC clones restricted to myeloid lineages without B and T lymphocytes, alongside clones with balanced contribution [7]. Spatial epigenome-transcriptome co-profiling in embryonic and juvenile mouse brain and adult human brain showed both concordant and distinct patterns, pointing to spatial epigenetic priming [6]."
+        }
+      ],
+      "limitations": [
+        "Clone-mates share not only lineage but also position and local neighbourhood, so a lineage component can be mimicked by shared environment; clonal dispersal away from relatives is the crucial natural experiment.",
+        "Eigengenes are statistical constructs extracted across many tissues; they may reflect tissue composition and cell-type identity rather than a heritable coordinate.",
+        "Morphogen inhibition does not eliminate lineage-encoded programmes if those programmes were themselves induced by earlier morphogens; the two components may be causally nested.",
+        "Barcoded lineage tracing and whole-embryo functional imaging are difficult to combine in the same animal, and zebrafish barcoding may be sparse relative to the density of cells.",
+        "Alignment of transcriptional boundaries with lineage boundaries could arise trivially because clones do not cross tissue compartments, so the comparison needs boundaries within a single lineage."
+      ],
+      "followups": [
+        "In a zebrafish embryo combining lineage barcodes with weMERFISH at gastrulation and later stages, compare eigengene similarity among clone-mates with that among nearest-neighbour cells of unrelated lineage.",
+        "Block Nodal signalling and quantify which components of the positional eigengenes change and which remain.",
+        "Test whether the mouse and zebrafish eigengenes of [1] are already present before boundary formation in the gastrula.",
+        "Use SpaceBar or EPI-Clone records to test whether the lineage component of spatial eigengenes is larger in long-lived, slowly renewing tissues."
+      ],
+      "data_sources": [
+        "Zebrafish whole-embryo weMERFISH atlas with chromatin accessibility (25,872 genes, 294,954 regions) [2]",
+        "GEO: mouse brain clonal barcoding with single-cell and spatial transcriptomics [3]",
+        "EPI-Clone single-cell DNA methylation datasets from mouse and human haematopoiesis [5]",
+        "Spatial epigenome-transcriptome co-profiling datasets from mouse and human brain [6]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "spatial transcriptomics",
+        "cell atlas",
+        "lineage tracing",
+        "embryonic patterning",
+        "positional information"
+      ],
+      "related": [
+        "MOL-19-14"
+      ]
+    }
+  ]
+}

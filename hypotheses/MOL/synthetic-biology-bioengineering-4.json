@@ -1,0 +1,634 @@
+{
+  "chapter": "synthetic-biology-bioengineering",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MOL-17-28",
+      "refs": [
+        "M03311",
+        "T01852",
+        "M05975",
+        "M02859",
+        "M03472",
+        "M09117",
+        "M08530",
+        "K00192"
+      ],
+      "title": "Transcription-coupled repair, not chromatin closure, sets the template-strand ceiling on prime editing",
+      "card_short": "Strand-biased prime editing in transcribed genes",
+      "card_text": "In actively transcribed genes, a prime editor nick on the template strand is a block to RNA polymerase II that recruits transcription-coupled nucleotide excision repair; this erases or mutates edits on that strand only, so one genomic orientation can be an order of magnitude less editable than the other.",
+      "significance_if_true": "Prime editing is presented as a position-independent, sequence-programmable writer, yet an identical target site and edit varies from about 0% to 94% editing across genomic positions [1]. The field reads this as a chromatin-accessibility problem. If transcription-coupled repair instead sets a strand-specific ceiling, then gene orientation, transcription rate and repair status become measurable determinants of success for both therapeutic editing and pooled variant screens. Editing strategies could then be chosen rationally, for example by transiently blocking transcription-coupled repair for template-strand targets, and screens could be corrected for a bias that current models do not encode.",
+      "conjecture": "In human cells, when the prime editor nicks the template strand of an actively transcribed gene, stalled RNA polymerase II recruits the transcription-coupled repair factors ELOF1 and STK19; this engagement suppresses precise edit recovery and increases indel byproducts on that strand relative to the non-template strand, so depleting ELOF1 or STK19 or blocking elongation equalises the two orientations.",
+      "summary": "Prime editing efficiency varies from about 0% to 94% for an identical target site and edit placed at different genomic locations, and this position effect is predicted by chromatin marks: positively by H3K79me2, an elongation-associated mark, and negatively by H3K9me3 [1]. Active transcriptional elongation increases editing, and CRISPR activation or silencing of the target gene before editing raises or lowers prime editing efficiency, respectively [1]; ePRIDICT quantifies how local chromatin environments modify editing rates [2]. Yet heterochromatin imposed by KRAB/KAP1/HP1 hinders prime editors more than base editors, an effect attributed to the extended portions of the pegRNA [3]. Why transcription helps prime editing, and where it might hurt, has not been separated. Transcription-coupled repair (TC-NER) is the dedicated response to an elongating RNA polymerase II blocked on the template strand: stalling recruits CSB, CRL4CSA, UVSSA and ELOF1, and then STK19 and TFIIH, which position the repair machinery over the lesion [5,6,7]. A prime editing nick on the template strand is such a block; a nick on the non-template strand is not. The hypothesis is that TC-NER converts a fraction of template-strand editing intermediates into excised, reverted or deleted products, whereas non-template-strand intermediates enjoy the permissive, open chromatin of transcribed genes. Re-analysing the DeepPrime and PRIDICT2.0 datasets [4,2] by gene orientation, and depleting ELOF1 or STK19 at matched orientations, would decide between this and a pure accessibility explanation.",
+      "evidence": [
+        {
+          "heading": "Cis-chromatin and transcription set a wide editing range",
+          "text": "Integrating a sensitive reporter at random genomic locations, Li et al. mapped prime editing efficiencies from about 0% to 94% for an identical target site and edit [1]. Position effects were predicted positively by H3K79me2 and negatively by H3K9me3. In the same study, a multiplex perturbation framework identified the DNA repair factor HLTF as a context-dependent repressor, and three lines of evidence indicated that active transcriptional elongation enhances prime editing; CRISPR-mediated silencing before editing robustly decreased efficiency, whereas CRISPR activation increased it [1]. PRIDICT2.0 and its chromatin-aware extension ePRIDICT quantified how local chromatin environments, and mismatch-repair proficiency, modify prime editing rates across edit types up to 15 bp in cell lines and primary cells [2]."
+        },
+        {
+          "heading": "Heterochromatin penalises prime editors more than base editors",
+          "text": "Using isogenic human cell systems in which specific epigenetic remodelling factors control the target site, Wang et al. found that heterochromatin imposed by the KRAB/KAP-1/HP-1 axis, alone or together with DNMT3A and DNMT3L, mostly hinders prime editors more than base editors [3]. Extended portions of the prime editing guide RNA contributed to this outcome: base editors were often unhindered, or even more active at heterochromatin than at euchromatin, a behaviour not seen for prime editors or nucleases [3]. Accessibility of the target site therefore does not act on Cas9 binding or nicking alone; the extended, single-stranded 3' portion of the pegRNA creates a prime-editor-specific vulnerability whose mechanism is unknown."
+        },
+        {
+          "heading": "TC-NER is triggered by template-strand blocks",
+          "text": "In TC-NER, stalled RNA polymerase II binds CSB and CRL4CSA, which cooperate with UVSSA and ELOF1 to recruit TFIIH; a cell-free system requires these factors plus STK19, which binds the CSA and RPB1 subunits of RNA polymerase II and positions TFIIH ahead of the polymerase for lesion verification [5]. ELOF1 was identified in a genome-wide CRISPR-Cas9 screen as an evolutionarily conserved TC-NER factor that promotes recruitment of UVSSA and TFIIH and protects cells from transcription-replication conflicts [6]. The current model places ELOF1 and STK19 among the key early repair factors for transcription-blocking lesions [7]."
+        },
+        {
+          "heading": "Scale of data available to test strand bias",
+          "text": "Large public datasets make the strand question testable without new editing experiments. DeepPrime and DeepPrime-FT were trained on 338,996 pegRNA-target pairs, including 3,979 epegRNAs, spanning eight prime editing systems and seven cell types, and also profiled mismatched targets [4]. PRIDICT2.0 and ePRIDICT cover all edit types up to 15 bp in mismatch-repair-deficient and mismatch-repair-proficient cell lines and in vivo primary cells [2]. The published predictors use sequence context and chromatin marks; the orientation of the nicked strand relative to the transcription unit is not among the features highlighted in these reports. Mammalian genomes are partitioned into megabase-scale topologically associated domains whose disruption rewires long-range regulatory contacts and causes pathogenic phenotypes [8], a reminder that the architectural context of a target is layered."
+        }
+      ],
+      "limitations": [
+        "Nick orientation may correlate with chromatin marks: template-strand protospacers could simply sit in less accessible regions, so orientation and chromatin state must be crossed experimentally at matched loci.",
+        "A single nick on the non-template strand can also stall RNA polymerase II indirectly through R-loop formation, which would add a second transcription-dependent penalty not captured by the model.",
+        "DeepPrime and PRIDICT datasets come largely from transformed cell lines and integrated reporters; TC-NER engagement may differ at endogenous, native alleles and in primary post-mitotic cells.",
+        "The predicted effect may be small relative to pegRNA sequence features; a null result for orientation would not rule out TC-NER acting only on a subset of highly transcribed genes.",
+        "ELOF1 and STK19 depletion affects transcription and replication stress globally, so any rescue could come from secondary effects on cell state rather than from direct repair of the edit."
+      ],
+      "followups": [
+        "Re-analyse DeepPrime and PRIDICT2.0 pegRNA-efficiency data after assigning each target to template or non-template strand, and test an interaction with gene-expression level and Pol II occupancy.",
+        "At matched endogenous sites, compare PE2 and PE3 efficiency for the same protospacer placed on either strand of an inducible gene, with and without ELOF1 or STK19 knockdown.",
+        "Measure edit and indel outcomes by amplicon sequencing after short DRB or triptolide treatment to block elongation, and after CRISPR activation.",
+        "Test whether the same dependence holds for PE2 versus PE3 and for nick-free editors, which would separate nick-driven from flap-driven recognition."
+      ],
+      "data_sources": [
+        "DeepPrime and DeepPrime-FT pegRNA-efficiency dataset [M02859] - 338,996 pegRNA-target pairs across eight editors and seven cell types",
+        "PRIDICT and PRIDICT2.0 phenotyping datasets [T02074, T01852] - 92,423 pegRNAs on 13,349 pathogenic variants; edit types up to 15 bp",
+        "ENCODE and GEO transcription datasets (Pol II ChIP-seq, PRO-seq in HEK293T, K562, HeLa, HepG2) - orientation, elongation rate and expression per gene",
+        "GENCODE gene annotation - template versus non-template strand assignment of each protospacer"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "transcription-coupled repair",
+        "chromatin",
+        "DNA repair",
+        "strand asymmetry"
+      ],
+      "bridge": "TC-NER (ELOF1, STK19, TFIIH) from DNA-repair biology",
+      "related": [
+        "MOL-17-30",
+        "MOL-17-31",
+        "MOL-17-36"
+      ]
+    },
+    {
+      "id": "MOL-17-29",
+      "refs": [
+        "T01857",
+        "T01968",
+        "C12808",
+        "T01208",
+        "C11636",
+        "X04391",
+        "M01618"
+      ],
+      "title": "Abortive reverse transcription, not the intended edit, drives p53-linked HSC repopulation loss",
+      "card_short": "Abortive prime edits cause HSC p53 loss",
+      "card_text": "In quiescent haematopoietic stem cells, low deoxynucleotide pools stall reverse transcription in prime editing, leaving nicked, extended intermediates. These intermediates, not the intended edit, may drive p53-dependent loss of engraftment; raising deoxynucleotide supply should rescue editing and engraftment.",
+      "significance_if_true": "Prime editing of human haematopoietic stem cells has reached clinical testing for blood disorders [3,4,5], but editing HSPCs provokes DNA-damage responses and reduces repopulation in xenotransplants, even though prime editors avoid double-strand breaks [2]. If this toxicity comes from incomplete editing intermediates rather than from the final edit, the therapeutic window of every prime-edited stem-cell product becomes a tunable variable: nucleotide supply, editor half-life, mismatch-repair evasion and pre-stimulation could be chosen to suppress abortive intermediates. Potency and safety would then be judged partly by intermediate load rather than by edit frequency alone.",
+      "conjecture": "In human CD34+ haematopoietic stem and progenitor cells, p53 activation and loss of repopulation after prime editing scale with nicked, incompletely reverse-transcribed intermediates rather than with precisely edited alleles; deoxynucleoside supplementation with Vpx-mediated SAMHD1 degradation should raise precise editing while lowering p53 activation per edited allele and improving long-term engraftment.",
+      "summary": "Prime editing of haematopoietic stem and progenitor cells (HSPCs) is a leading route to cures for sickle-cell disease, GATA2 deficiency and p47phox-deficient chronic granulomatous disease [3,4,5]. Two observations pull in opposite directions. Prime editing in HSPCs is limited by nucleotide supply: quiescent cells have low nucleotide levels, and deoxynucleoside supplementation plus Vpx-mediated degradation of SAMHD1 improved prime editing, especially with mismatch-repair-evading designs [1]. Yet base and prime editors in human HSPCs caused detrimental transcriptional responses that reduced editing efficiency and haematopoietic repopulation in xenotransplants, and generated double-strand breaks, deletions and translocations less often than Cas9; tailored delivery timing and optimized mRNA design mitigated these effects [2]. Stalling cells at the G1/S boundary raised prime editing efficiency by up to 30%, and edited cells were enriched for DNA-repair and cell-cycle transcripts [6]. The new idea: a stalled editing attempt is itself a lesion. A prime editor that nicks but fails to finish reverse transcription leaves a gap and an unligated flap, structures expected to trigger p53-dependent repair; the most primitive HSCs, with the lowest dNTP pools, should accumulate the most abortive intermediates per edit. Short prestimulation of CD34+ cells preserved stemness, mitigated p53 activation and increased multilineage engraftment while reaching up to 70% editing [3], so cell state can decouple toxicity from edit efficiency. The prediction: at a fixed precise-edit frequency, raising dNTP supply or shortening editor exposure lowers p53 induction and improves engraftment.",
+      "evidence": [
+        {
+          "heading": "Quiescent HSPCs have low nucleotide pools that limit PE",
+          "text": "Nucleotide metabolism limits reverse transcription-based prime editing in HSPCs. Quiescent cells have low nucleotide levels and resist retroviral infection, prompting the test of whether nucleotide supply caps prime editing in these cells [1]. Deoxynucleoside supplementation and Vpx-mediated degradation of SAMHD1 each improved prime editing efficiency in HSPCs, particularly when coupled with editing approaches that evade mismatch repair [1]. The reverse-transcription step is therefore a limiting, manipulable bottleneck in the stem-cell state most important for durable engraftment; whether intervening on nucleotide supply changes DNA-damage signalling or long-term repopulation was not reported."
+        },
+        {
+          "heading": "PE and BE provoke p53-linked responses in human HSPCs",
+          "text": "Fiumara et al. compared state-of-the-art base editors, prime editors and Cas9 in human HSPCs for editing efficiency, cytotoxicity, transcriptomic changes and on-target and genome-wide genotoxicity [2]. Base and prime editors induced detrimental transcriptional responses that reduced editing efficiency and haematopoietic repopulation in xenotransplants, and generated double-strand breaks and genotoxic byproducts, including deletions and translocations, at a lower frequency than Cas9 [2]. Effects were strongest for cytidine base editors and were mitigated by tailoring delivery timing and editor expression through optimized mRNA design [2]. The authors raised concerns about genotoxicity of both editors; which molecular intermediate triggers the p53-linked response was not resolved."
+        },
+        {
+          "heading": "Clinical and preclinical editing of HSPCs",
+          "text": "Preclinical and clinical prime editing of CD34+ HSPCs is already reaching patients. Ex vivo prime editing corrected the sickle-cell allele in 15-41% of patient HSPCs, and 17 weeks after transplantation into immunodeficient mice edited cells showed engraftment and lineage maturation similar to unedited healthy-donor HSPCs [4]. For GATA2 deficiency, prime editing corrected a c.956_962del variant in patient CD34+ HSPCs with up to 70% efficiency and raised functional GATA2 alleles from 50 to 77%; short prestimulation preserved stemness, mitigated p53 activation and increased multilineage engraftment [3]. In p47phox-deficient chronic granulomatous disease, two participants received PM359, autologous CD34+ cells in which prime editing corrects the NCF1 delGT variant, and NADPH oxidase activity appeared in neutrophils within one month and was maintained for 6 and 4 months at last follow-up [5]."
+        },
+        {
+          "heading": "Editing attempt as a DNA lesion: a testable link",
+          "text": "Several observations make the stalled-intermediate idea testable. Prime editing efficiency rises by up to 30% when cells are stalled at the G1/S boundary, and DNA-repair and cell-cycle transcripts are enriched in edited cells [6]. Short prestimulation of CD34+ HSPCs supported efficient prime editing while preserving stemness and mitigating p53 activation [3]. Separately, persistent AAV genomes in HSPCs recruit the MRN complex to their inverted terminal repeats and trigger a sustained p53-mediated DNA-damage response, showing that p53 induction in edited stem cells can also have a vector-derived source [7]. Measuring p53 target transcripts and single-strand-gap markers per cell as a function of nucleotide supply, at fixed edit frequency, would distinguish an editing-intermediate cause from a vector or delivery-timing cause."
+        }
+      ],
+      "limitations": [
+        "Deoxynucleoside supplementation may alter proliferation or differentiation of HSPCs directly, so lower p53 signal could reflect a different cell state rather than fewer abortive editing intermediates.",
+        "Vpx degrades SAMHD1 and also perturbs innate immune sensing, making it a confounded intervention for separating nucleotide effects from DNA-damage signalling.",
+        "AAV genomes persisting in HSPCs trigger p53-dependent DNA-damage responses at their inverted terminal repeats [7]; any AAV-delivered prime editor could therefore show vector-driven toxicity unrelated to stalled reverse transcription.",
+        "Clinical HSPC products use transient RNP or mRNA delivery and pre-stimulation protocols; intermediate load measured in cultured cell lines may not match the quiescent stem-cell compartment.",
+        "An alternative is reverse causation at the cell level: the cells that complete editing poorly are also less fit, so low-dNTP cells could show both low editing and poor engraftment with no causal link through intermediates."
+      ],
+      "followups": [
+        "Measure p53 target transcripts, gamma-H2AX and single-strand gap accumulation per CD34+ cell across a deoxynucleoside dose series at matched precise-edit frequency.",
+        "Compare a nick-only editor (PE2) with paired-nick (PE3) and nick-free editors to see whether toxicity tracks nicked intermediates.",
+        "Test whether shortening editor mRNA half-life lowers p53 activation per edit without lowering the proportion of edited cells that engraft.",
+        "In xenotransplants, sequence edited alleles and quantify abortive on-target products in engrafted versus non-engrafted clones."
+      ],
+      "data_sources": [
+        "GEO datasets from human CD34+ HSPC prime editing and genotoxicity studies (xenotransplant RNA-seq, gamma-H2AX and amplicon sequencing)",
+        "Human Cell Atlas bone marrow CD34+ single-cell transcriptomes - quiescence and nucleotide-metabolism gene programs",
+        "Clinical trial record for PM359 (NCT06559176) - outcomes of NCF1 delGT prime-edited CD34+ cells",
+        "DepMap and Cancer Cell Line Encyclopedia - SAMHD1, MLH1 and dNTP salvage gene dependencies across haematopoietic lines"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "prime editing",
+        "hematopoietic stem cells",
+        "genotoxicity",
+        "p53",
+        "nucleotide metabolism"
+      ],
+      "bridge": "HSC biology: p53-mediated stem-cell competition after transplantation",
+      "related": [
+        "MOL-17-28",
+        "MOL-17-34"
+      ]
+    },
+    {
+      "id": "MOL-17-30",
+      "refs": [
+        "C12952",
+        "M04026",
+        "X06823",
+        "T02014",
+        "M03311",
+        "M03139"
+      ],
+      "title": "Corrected mRNA exceeds corrected DNA in prime-edited brain, scaling with neuronal transcription",
+      "card_short": "mRNA rescue outpaces DNA correction in brain",
+      "card_text": "AAV prime editing in mouse brain corrected far more mutant mRNA than genomic DNA in two disease models. Editing may favour active alleles or corrected neurons may be selectively retained; if so, brain rescue is predictable from transcription and exceeds DNA-level estimates.",
+      "significance_if_true": "AAV-delivered prime editors are advancing toward the clinic for epilepsy and other neurological disorders, where DNA correction in bulk cortex is the field's main potency readout. Reported DNA correction is modest, roughly 26-48% in recent brain studies, yet mRNA and functional rescue are much larger. If the excess reflects a general rule, that only transcribed alleles are efficiently edited or that corrected neurons are privileged, then DNA-based dose selection underestimates functional benefit in the CNS, and the same rule predicts where prime editing will fail: genes silent in the target cell type or edited after their expression window.",
+      "conjecture": "In post-mitotic neurons, the ratio of corrected to unedited mRNA from a prime-edited allele exceeds the DNA correction rate because editing preferentially captures the actively transcribed allele and/or corrected neurons are selected for; the excess should scale with the target gene's transcription rate and be absent for silent genes and in transcription-inhibited neurons.",
+      "summary": "In vivo prime editing of the brain has reached therapeutically relevant DNA correction rates, up to 42% in mouse cortex with optimized dual-AAV vectors [4]. Yet two recent disease models report a large excess of corrected mRNA over corrected DNA. In a mouse model of GEFS+ epilepsy, neonatal intracerebroventricular delivery of an intein-split prime editor under a neuron-specific promoter corrected 34.7 +/- 14.5% of cortical bulk DNA but 81.2 +/- 5.9% of mRNA for the mutant Scn1a allele; inhibitory postsynaptic current frequency rose from 0.32 to 1.32 Hz, febrile seizure frequency fell from 78.6% to 13.3%, and survival rose from 80% to 100% [1]. In two mouse models of alternating hemiplegia of childhood, AAV9 prime editing yielded up to 48% DNA correction and 73% mRNA correction in bulk cortex, with restored ATPase activity and extended lifespan [2]. A third study targeting Pde6b Y347X in rd1 mice reported 26.47 +/- 13.35% editing and restored photoreceptor protein [3]. Three mechanisms could produce an mRNA excess: editing is more efficient on the transcribed strand or in actively transcribed chromatin; the corrected allele is preferentially transcribed; or neurons carrying a corrected allele survive or accumulate. The first is grounded in the finding that active transcriptional elongation enhances prime editing, and that CRISPR activation or silencing before editing increases or decreases efficiency [5]. The hypothesis makes the excess quantitative and gene-specific: across targets, the mRNA-to-DNA correction ratio should track the gene's transcriptional output in the edited cell type, and orientation should predict which strand is edited.",
+      "evidence": [
+        {
+          "heading": "mRNA correction doubles DNA correction in GEFS+ mice",
+          "text": "In the Scn1a K1270T mouse model of GEFS+, AAV vectors delivered an intein-split prime editor under a neuron-specific promoter into the cerebral ventricles of neonates [1]. Editing produced 34.7 +/- 14.5% correction of the mutant allele in cortical bulk DNA and 81.2 +/- 5.9% correction of mRNA. Functional outcomes improved in parallel: inhibitory postsynaptic current frequencies increased from 0.32 to 1.32 Hz, the frequency of induced febrile seizures fell from 78.6% to 13.3% (wild type 8%), and survival increased from 80% in controls to 100% [1]. The two- to three-fold gap between mRNA and DNA correction was not explained."
+        },
+        {
+          "heading": "A second brain model shows the same direction",
+          "text": "AAV9-mediated in vivo prime editing of Atp1a3 D801N and E815K in two mouse models of alternating hemiplegia of childhood yielded up to 48% DNA correction and 73% mRNA correction in bulk brain cortex [2]. In human cells, prime and base editing corrected five prevalent ATP1A3 mutations with 43-90% efficiency. In vivo editing restored ATPase activity, ameliorated paroxysmal spells, motor defects and cognitive deficits, and extended lifespan [2]. The mRNA excess over DNA is smaller than in the Scn1a study but points the same way, and it cannot be explained by cell proliferation because cortical neurons are post-mitotic."
+        },
+        {
+          "heading": "Potency range and benchmark for retinal editing",
+          "text": "In rd1 mice carrying the Pde6b Y347X nonsense mutation, a prime editor with engineered pegRNA and RNase H-truncated reverse transcriptase delivered by dual AAV achieved 26.47 +/- 13.35% editing in vivo, with negligible off-target effects confirmed by AID-Seq and PE-tag [3]. Editing restored PDE6B protein expression, protected rod cells from degeneration and slowed vision loss. This study reported DNA-level efficiency, not an mRNA excess; it sets the lower bound for DNA correction typical of current in vivo brain and retina editing, against which the reported mRNA excess should be compared."
+        },
+        {
+          "heading": "Transcription as a tunable determinant of editing",
+          "text": "Active transcriptional elongation enhances prime editing at a matched target: three lines of evidence supported this, and CRISPR-mediated silencing or activation of the target gene before editing robustly decreased or increased prime editing efficiency [5]. In the same study, an identical target site and edit varied from about 0% to 94% editing across genomic positions [5]. In vivo, optimized dual-AAV vectors achieved up to 42% editing in cortex, 46% in liver and 11% in heart [4], and evolved compact prime editors reached 40% loxP insertion in mouse cortex, a 24-fold gain [6]. The editing machinery can therefore reach high efficiency in neurons, and transcription state, not delivery alone, varies between alleles."
+        }
+      ],
+      "limitations": [
+        "Survival or expression selection of corrected neurons can mimic transcriptional enhancement; the two explanations are separated only by allele-specific measurement of corrected versus unedited mRNA and DNA within single cells.",
+        "Bulk cortex mRNA includes non-neuronal cells and possible compensatory up-regulation of alleles, so mRNA-to-DNA ratios may be distorted by cell-type composition.",
+        "The numbers come from different labs and delivery routes (intracerebroventricular versus systemic AAV9), so apparent ratio differences may be technical rather than gene-specific.",
+        "A prime-editing outcome may itself change transcript stability or splicing, making corrected mRNA more stable than the mutant transcript independently of editing efficiency.",
+        "In Scn1a GEFS+ models, the mutant transcript may be subject to nonsense-mediated decay or reduced expression, which would raise the corrected-to-mutant mRNA ratio after DNA correction without any preferential editing."
+      ],
+      "followups": [
+        "Measure allele-specific corrected versus unedited mRNA and DNA in single sorted neurons using RNA/DNA duplex sequencing or in situ sequencing after the same AAV edit.",
+        "Test whether the mRNA-to-DNA correction ratio correlates with Scn1a and Atp1a3 transcriptional activity across developmental stages and brain regions.",
+        "Block or raise transcription of the target gene transiently around editing and measure whether the mRNA excess changes in the predicted direction.",
+        "Extend the analysis to a non-neuronal post-mitotic cell type, such as hepatocytes edited at a zonally expressed gene, to test whether the excess is general."
+      ],
+      "data_sources": [
+        "GEO RNA-seq and amplicon-sequencing datasets from in vivo CNS prime editing studies (Scn1a GEFS+, Atp1a3 AHC, Pde6b rd1 mice)",
+        "ENCODE and GTEx brain expression data (mouse cortical neuron RNA-seq; human brain exon-level expression) for transcription rate of the target genes",
+        "Allen Brain Atlas and single-cell cortex atlases - cell-type composition for deconvolution of bulk cortical mRNA",
+        "NCBI Sequence Read Archive accessions of the original in vivo editing studies for re-analysis of variant allele fractions in RNA versus DNA"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "in vivo editing",
+        "CNS gene therapy",
+        "transcription",
+        "mRNA correction"
+      ],
+      "bridge": "Neurobiology: activity-dependent neuronal transcription and selective survival",
+      "related": [
+        "MOL-17-28",
+        "MOL-17-36"
+      ]
+    },
+    {
+      "id": "MOL-17-31",
+      "refs": [
+        "M03311",
+        "M09521",
+        "M05975",
+        "T01661",
+        "M10079",
+        "T01852"
+      ],
+      "title": "Transcription-gated prime editing turns a transient signal into heritable DNA memory",
+      "card_short": "Transcription-gated prime editing latch",
+      "card_text": "Active transcription raises prime editing efficiency, so placing the nick on the transcribed strand of an inducible gene should make editing proportional to transcription. A brief inducer pulse could convert a tunable fraction of cells into a stably edited state: a write-once memory of transient pathway activity.",
+      "significance_if_true": "Mammalian synthetic gene circuits mostly rely on proteins and RNAs that decay, so recording a transient event requires either self-sustaining transcription or serial sampling. Prime editing writes into DNA, but current recorders depend on constitutive or inducible pegRNA delivery and continued enzyme expression [2]. If the editing rate at a locus can be gated by the cell's own transcriptional state, a transient transcription pulse becomes a heritable DNA memory, and a single edit can lock in a cell fate, a lineage or a drug exposure. This would give genome recording and mammalian circuit design a shared primitive: transcription-gated writing.",
+      "conjecture": "In human cells, placing the prime editor nick on the transcribed strand of an inducible gene makes editing of a coupled reporter a graded function of that gene's transcriptional activity; a transient inducer pulse therefore converts a tunable fraction of cells into a stably edited state that persists after the inducer and the editor are gone.",
+      "summary": "Prime editing efficiency is not a fixed property of a pegRNA: it depends strongly on the cis-chromatin environment. A reporter placed at random positions showed an identical target and edit ranging from about 0% to 94% editing, predicted by H3K79me2 and H3K9me3, and active transcriptional elongation enhanced editing [1]. Editing could be lowered or raised beforehand by CRISPR-mediated silencing or activation of the same locus, and heterochromatin imposed by KRAB/KAP1/HP1 hinders prime editors more than base editors [1,3]. Existing prime-editing recorders write independently of the cell's transcriptional state: peCHYRON inserts triplets in a unidirectional order controlled by a propagator sequence that deactivates the previous step and activates the next, and inducible pegRNAs record exposure to chosen stimuli [2]. A parts list of Pol III promoters and guide RNA scaffolds has shown that pegRNA activities can be balanced in arrays for recording and circuits [4]. Nothing in these systems uses transcription itself as the gate. The proposal is to couple them: place a pegRNA target such that its nick falls on the transcribed strand of an inducible gene driving a reporter, so that polymerase passage, H3K79me2 and open chromatin jointly raise editing only while the gene is ON. Because the resulting edit is a DNA sequence change, it survives after the signal decays and the editor is lost, converting a pulse strength into a permanent fraction of edited cells. A transcription-independent locus and a flipped orientation should serve as controls.",
+      "evidence": [
+        {
+          "heading": "Editing efficiency is gated by transcription state",
+          "text": "Using a highly sensitive mapping of randomly integrated reporters, Li et al. found prime editing efficiencies from about 0% to 94% for an identical target site and edit [1]. Position effects were predicted positively by H3K79me2 and negatively by H3K9me3. Several lines of evidence suggested that active transcriptional elongation enhances prime editing, and the authors reported that they could robustly decrease or increase the efficiency of prime editing by preceding it with CRISPR-mediated silencing or CRISPR activation, respectively [1]. The editing rate at a locus is therefore responsive, on a timescale of hours, to the transcriptional state of that locus."
+        },
+        {
+          "heading": "Prime editors are sensitive to repressive chromatin",
+          "text": "Heterochromatin imposed by the KRAB/KAP1/HP1 axis, either alone (non-heritable) or together with DNMT3A and DNMT3L (heritable), mostly hindered prime editors more than base editors at isogenic target sites [3]. The extended portions of the prime editing guide RNA contributed to this outcome; base editors were frequently unhindered or even more active at heterochromatin than at euchromatin [3]. This makes the ON state of a gene a far stronger amplifier of prime editing than of standard base editing, which is the property the latch exploits."
+        },
+        {
+          "heading": "Prime-editing recorders write without transcription gating",
+          "text": "peCHYRON is a prime-editor-based DNA recorder: at each recording step the prime editor inserts a variable triplet alongside a constant propagator sequence that deactivates the previous step and activates the next, so insertions accumulate sequentially in a unidirectional order and editing can continue indefinitely [2]. Co-expressed pegRNA collections generate lineage patterns, and inducible pegRNAs record exposures to chosen stimuli [2]. An earlier recorder, CHYRON, used a Cas9 homing guide RNA and terminal deoxynucleotidyl transferase to write randomised nucleotides at a single locus in temporal order [5]. In both designs the write event is set by guide availability, not by transcription of the target locus itself."
+        },
+        {
+          "heading": "A parts list exists for tuning pegRNA activity",
+          "text": "McDiarmid et al. designed libraries of extant, ancestral, mutagenised and miniaturised Pol III promoters and gRNA scaffolds and quantified their ability to mediate precise edits through multiplex prime editing [4]. They identified thousands of parts for reproducible editing in human and mouse cell lines, including hundreds more active than commonly used sequences, and built arrays with balanced pegRNA activity, such as a 'ten key' array for molecular recording, as predicted by the activity of the component parts [4]. Chromatin-aware prediction tools such as ePRIDICT further quantify how local chromatin modifies editing rates [6], giving a second, orthogonal handle for tuning the gate."
+        }
+      ],
+      "limitations": [
+        "A pulse of the inducer may edit the locus only in cells that already have high editor concentration; heterogeneity in editor delivery could masquerade as transcription gating.",
+        "Silencing is epigenetic and can be reversed or incomplete; an apparent permanent state might be maintained by residual expression of the circuit rather than by the DNA edit.",
+        "The CRISPR silencing and activation effects on editing were shown at integrated reporter positions in cell lines [1]; endogenous inducible genes may have different chromatin architecture and transcription levels.",
+        "Once the edit is installed it may itself alter transcription of the locus, creating a positive-feedback confound that is not part of the intended gate.",
+        "Prime editing differences between ON and OFF states may be small for weakly transcribed genes, where mRNA-level changes may not translate into the H3K79me2 levels seen at highly expressed genes."
+      ],
+      "followups": [
+        "Build a two-locus design in which an inducible reporter is the gate and a second, constitutively silent locus is the memory site, then titrate inducer pulse length against the fraction of permanently edited cells.",
+        "Compare nick-on-template versus nick-on-non-template orientation and ask whether the ON/OFF editing ratio reverses or vanishes.",
+        "After the pulse, silence the inducer and the editor and test whether the edited state persists through divisions without re-induction.",
+        "Measure whether editing a highly transcribed reporter gene changes its transcription rate or stability, to see if the latch becomes self-reinforcing."
+      ],
+      "data_sources": [
+        "GEO datasets of the random-integration prime editing reporter screens (editing efficiencies with matched chromatin marks)",
+        "ENCODE ChIP-seq catalogs of H3K79me2, H3K9me3 and Pol II in inducible-locus cell models (HEK293T, K562, mouse embryonic stem cells)",
+        "Deposited multiplex prime editing parts-list datasets (Pol III promoter and gRNA scaffold activities)",
+        "peCHYRON recorder sequencing datasets (NCBI SRA / Zenodo) for pegRNA design and sequential insertion rates"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "synthetic gene circuit",
+        "molecular recording",
+        "chromatin",
+        "transcriptional gating"
+      ],
+      "bridge": "Synthetic gene circuits: transcriptional latch and write-once memory devices",
+      "related": [
+        "MOL-17-28",
+        "MOL-17-35"
+      ]
+    },
+    {
+      "id": "MOL-17-32",
+      "refs": [
+        "M02859",
+        "X11950",
+        "T01857",
+        "T01572",
+        "M03139",
+        "T02146",
+        "T01960",
+        "T01852"
+      ],
+      "title": "Cell-type differences in prime editing are RT-determined and predictable from dNTP pools and La activity",
+      "card_short": "Cell type meets RT: dNTP pools and La",
+      "card_text": "Prime editors with different reverse transcriptases perform inconsistently across cell types. Their cell-type by editor differences may be set mainly by two cellular variables, deoxynucleotide supply and La-type protection of the pegRNA 3' end, so the best editor for a cell type could be predicted in advance.",
+      "significance_if_true": "Choosing a prime editor for a new cell type is currently empirical: eight editors have been profiled in seven cell types, and machine-learning models need per-cell-type data to predict pegRNA efficiency [1]. Protein engineering keeps producing new reverse transcriptases, some compact, some stable, some fused to RNA-binding domains [2,4,5]. If the cell-type by editor interaction is mostly RT-specific and governed by dNTP supply and La-type 3'-end protection, then editor selection becomes a two-parameter calculation from the cell's metabolic and RNA-binding state, and the most useful protein-engineering move is to match the RT's dNTP kinetics and stability to the target cell rather than to optimise one editor universally.",
+      "conjecture": "In human cells, the variance in prime editing efficiency specific to the editor rather than the pegRNA is dominated by the reverse transcriptase domain and predicted by two cellular parameters: deoxynucleotide supply (SAMHD1 status, proliferation) and La-type protection of pegRNA 3' ends. RTs with higher dNTP affinity and La-fused editors will therefore most improve cells with low dNTP pools and low La activity.",
+      "summary": "Prime editing requires an engineered reverse transcriptase (RT) to copy the template appended to the pegRNA 3' end, and both the RT and the cell matter. DeepPrime was built on 338,996 pegRNA-target pairs spanning eight prime editing systems and seven cell types, which it predicts for those editors and cell types [1]. The systems differ chiefly in their editor protein: RT domain, architecture and RNA-binding fusions. On the cellular side, reverse transcription in haematopoietic stem and progenitor cells is limited by nucleotide supply: quiescent cells have low nucleotide levels, and deoxynucleoside supplementation plus Vpx-mediated degradation of SAMHD1 improved prime editing [3]. The small RNA-binding exonuclease protection factor La emerged as the strongest mediator of prime editing in genome-scale CRISPRi screens, acting through 3'-end polyuridylated pegRNAs, and fusing the La N-terminal domain to the editor yielded PE7 [2]. RTs used in prime editing have lower fidelity, processivity and dNTP affinity than many DNA-dependent DNA polymerases [7]. Phage-assisted evolution produced compact RTs with up to 22-fold improved editing, and different RTs specialised in different edit types [5]; structure-informed AI redesign with ProteinMPNN boosted intracellular editor levels up to twofold and mouse editing up to 2.9-fold over PE6, PE7 and PEmax [4]. Split-PE shows that separated nCas9 and MMLV-RT work as efficiently as intact PE2 [6], so RT identity can be varied independently of the nickase. The new claim is that the cell-type by editor interaction is largely a property of the RT and its match to cellular dNTP supply and La activity, and is therefore predictable.",
+      "evidence": [
+        {
+          "heading": "Eight editors, seven cell types: the interaction exists",
+          "text": "DeepPrime and DeepPrime-FT were trained on 338,996 pegRNA-target pairs, including 3,979 epegRNAs, evaluated in an error-free manner across eight prime editing systems and seven cell types; the dataset enabled systematic determination of factors affecting prime editing efficiency and prediction for all possible edits of up to 3 base pairs [1]. PRIDICT2.0 adds separate treatment of mismatch-repair-deficient and mismatch-repair-proficient cell lines and in vivo primary cells [8]. These datasets quantify how much of the editing outcome is set by the pegRNA and how much by the editor-cell pairing, but they do not attribute the editor-specific variance to RT properties or to cellular state."
+        },
+        {
+          "heading": "Nucleotide supply limits reverse transcription in HSPCs",
+          "text": "Quiescent cells have low nucleotide levels and resist retroviral infection, raising the question whether nucleotide metabolism limits reverse transcription-mediated prime editing [3]. Deoxynucleoside supplementation and Vpx-mediated degradation of the SAMHD1 dNTP triphosphohydrolase improved prime editing efficiency in HSPCs, especially when coupled with editing approaches that evade mismatch repair [3]. Consistently, MMLV RTs used in prime editing exhibit lower dNTP affinity than many DNA-dependent DNA polymerases [7]. If RTs differ in dNTP affinity, the same cellular nucleotide limitation should penalise some editors more than others."
+        },
+        {
+          "heading": "La is the strongest cellular mediator of prime editing",
+          "text": "A genome-scale CRISPR interference screen with scalable prime editing reporters identified the small RNA-binding exonuclease protection factor La as the strongest mediator of prime editing; La promotes editing across PE2, PE3, PE4 and PE5, across edit types, endogenous loci and cell types, with no consistent effect on standard, unextended guide RNAs [2]. La binds polyuridine tracts at the 3' ends of RNA polymerase III transcripts, and it functionally interacts with the 3' ends of polyuridylated pegRNAs [2]. Fusing the RNA-binding N-terminal domain of La to the prime editor generated PE7, which improved editing with expressed pegRNAs, epegRNAs and synthetic pegRNAs optimised for La binding [2]."
+        },
+        {
+          "heading": "RT evolution and redesign show RT-specific specialisation",
+          "text": "Phage-assisted evolution yielded compact RTs with up to 22-fold improved editing efficiency and prime editors 516-810 base pairs smaller than PEmax, and revealed that different RTs specialise in different edit types [5]. Later AI-guided redesign of laboratory-evolved RT domains with ProteinMPNN introduced 30-163 amino acid substitutions, enhanced folding stability and soluble expression, raised intracellular editor protein up to twofold after mRNA delivery, and gave PE8 up to 2.9-fold higher editing in mice than PE6, PE7 and PEmax [4]. Split-PE, in which nSpCas9 and MMLV-RT are expressed as separate proteins, functions as efficiently as intact PE2 [6], so RT variants can be delivered and tested independently of the nickase."
+        }
+      ],
+      "limitations": [
+        "The seven cell types in the DeepPrime dataset include immortalised lines and primary cells; dNTP pool size and La abundance were not measured in those experiments, so the correlation may be weaker than the hypothesis predicts.",
+        "Editor-specific variance may reflect expression, nuclear localisation and protein stability rather than intrinsic RT kinetics, particularly since evolved RT variants vary in stability.",
+        "La was identified in screens with overexpressed pegRNAs; at endogenous guide levels its contribution may be smaller relative to sequence context and chromatin.",
+        "Delivery method and promoter strength differ between systems; apparent RT-specific cell-type effects could reflect expression vectors or mRNA chemistry.",
+        "A two-parameter model may explain little of the variance in post-mitotic primary cells, where chromatin rather than nucleotide supply may dominate."
+      ],
+      "followups": [
+        "Reconstitute the DeepPrime dataset, fit per-editor per-cell-type effects, and test whether they correlate with dNTP salvage and consumption gene signatures and with La (SSB) expression in matched RNA-seq.",
+        "In HSPCs and other low-dNTP primary cells, compare PE2, PE7, PEmax and PE8 at matched delivery, before and after deoxynucleoside supplementation or Vpx.",
+        "Knock down La in cell types where PE7 outperforms PEmax and test whether the PE7 advantage is enlarged.",
+        "Measure intracellular editor protein levels for each system and test whether residual cell-type differences survive normalisation by editor abundance."
+      ],
+      "data_sources": [
+        "DeepPrime and DeepPrime-FT dataset [M02859] - 338,996 pegRNA-target pairs across eight prime editing systems and seven cell types",
+        "PRIDICT2.0 datasets [T01852] - mismatch-repair-proficient and mismatch-repair-deficient cell lines, primary cells, and chromatin-context features",
+        "Human Protein Atlas, CCLE and DepMap - expression of SSB (La), SAMHD1, dNTP salvage enzymes and proliferation markers across cell lines",
+        "GEO RNA-seq datasets of prime-editor-treated HSPCs and primary cells for dNTP and La gene-expression signatures"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "protein engineering",
+        "reverse transcriptase",
+        "nucleotide metabolism",
+        "cell-type specificity"
+      ],
+      "bridge": "Protein design: directed evolution and inverse-folding redesign of RTs",
+      "related": [
+        "MOL-17-29",
+        "MOL-17-34"
+      ]
+    },
+    {
+      "id": "MOL-17-33",
+      "refs": [
+        "X11741",
+        "T02057",
+        "X06897",
+        "T01960",
+        "M03139",
+        "T03227",
+        "T00778",
+        "T02146"
+      ],
+      "title": "The growing prime-editing heteroduplex sits on Cas9, setting an architectural limit on insertions",
+      "card_short": "Cas9 surface as ceiling on prime insertions",
+      "card_text": "During prime editing, reverse transcription occurs while the RT stays fixed relative to Cas9, and the synthesised DNA heteroduplex accumulates on the Cas9 surface. Insertions may stall once that surface saturates, so moving or freeing the heteroduplex path should raise the insertion ceiling.",
+      "significance_if_true": "Prime editors can install short insertions and replacements, but the field wants to write gene-sized cargo and has turned to recombinases and transposases for the kilobase range. If the ceiling for prime-editing insertions is architectural, a growing heteroduplex held on a fixed Cas9 surface with a stationary RT, then the ceiling is a design parameter rather than a fact of nature. Knowing it would direct protein engineering toward the surface and exit path of the complex, explain why untethered DNA polymerases and exonuclease-recruiting designs outperform canonical editors on long insertions, and speed efforts to install payloads without double-strand breaks.",
+      "conjecture": "Because M-MLV reverse transcriptase occupies a fixed position relative to SpCas9 and the nascent reverse-transcribed DNA heteroduplex accumulates along the Cas9 surface, prime editing efficiency will fall sharply once the heteroduplex reaches a fixed surface boundary; relocating the RT fusion site or opening that surface will shift the length ceiling independently of the RT's catalytic processivity.",
+      "summary": "Cryo-EM of the SpCas9-M-MLV RT-deltaRNaseH-pegRNA-target DNA complex showed that M-MLV RT remains in a consistent position relative to SpCas9 during reverse transcription, while the pegRNA-synthesised DNA heteroduplex builds up along the surface of SpCas9; the termination structure shows that the RT extends beyond the intended site, producing scaffold-derived incorporations [1]. Insertion efficiency depends on length, nucleotide composition and secondary structure of the inserted sequence, and that the 3'-flap nucleases TREX1 and TREX2 suppress insertion of longer sequences; a combined model predicted insertion frequency with R = 0.70 [2]. Several interventions raise insertion efficiency: aptamer-recruited exonuclease removal of the original 5' flap improved PE2 for insertions of 30 bp or more [6]; EXPERT edited both sides of the nick, replacing up to 88 bp and inserting up to 100 bp, an average 3.12-fold gain over PE2 [3]; engineered non-canonical pegRNAs with the template inside the sgRNA loops were 26.8-fold more efficient than canonical pegRNAs in RNP format [7]; evolved PE6 variants enabled longer insertions in mouse cortex [5]; and an untethered phi29 DNA polymerase with end-stabilised DNA templates reached up to 60% efficiency, supporting insertions over 100 nucleotides [4]. These gains are usually attributed to RT processivity or exonuclease defence. The proposal is that a second, architectural limit exists in the canonical complex itself, because the heteroduplex is stored on a surface of fixed area. Its signature would be a change in the length profile of insertions, not merely an overall reduction, when RT position or Cas9 surface is altered.",
+      "evidence": [
+        {
+          "heading": "Structure: RT fixed, heteroduplex grows on Cas9",
+          "text": "Cryo-electron microscopy structures of SpCas9-M-MLV RT-deltaRNaseH in complex with pegRNA and target DNA in pre-initiation, initiation and elongation states showed that the RT remains in a consistent position relative to Cas9 throughout reverse transcription, whereas the DNA heteroduplex synthesised from the pegRNA template builds up along the surface of SpCas9 [1]. The termination structure, with functional analysis, showed that the RT extends reverse transcription beyond the expected site, causing scaffold-derived incorporations that produce unwanted edits [1]. The same study used these structures to generate ribonucleoprotein variants in which M-MLV RT is fused within SpCas9 [1]."
+        },
+        {
+          "heading": "Length and structure govern insertion efficiency",
+          "text": "Because the reverse-transcribed 3' flap competes with the original 5' flap, longer inserts face weaker competition. Across a library of 3,604 sequences inserted at four genomic sites in three human cell lines, insertion rates depended on length, nucleotide composition and secondary structure of the inserted sequence [2]. The 3'-flap nucleases TREX1 and TREX2 suppressed insertion of longer sequences; combining sequence and repair features predicted relative insertion frequency with R = 0.70 [2]. A range of designs has pushed length: Exo-PE improved PE2 at insertions of 30 bp or more [6], EXPERT inserts up to 100 bp with a second sgRNA [3], and untethered phi29 with end-stabilised DNA-containing templates reached up to 60% editing and more than 100 nt insertions [4]."
+        },
+        {
+          "heading": "Variants that lengthen or stabilise insertions",
+          "text": "EXPERT uses an extended pegRNA and an additional sgRNA upstream of the nick; it replaces up to 88 bp and inserts up to 100 bp upstream of the nick, with an average 3.12-fold improvement over PE2 (up to 122.1-fold), and the upstream sgRNA adds no detectable indels because both nicks are on the same strand [3]. Evolved compact PE6 editors install longer insertions in vivo, reaching 40% loxP insertion in mouse cortex, a 24-fold improvement [5]. Non-canonical pegRNAs with the reverse transcription template and primer binding site integrated inside the sgRNA loops gave average editing gains of 26.8-fold over canonical pegRNAs and 5.9-fold over epegRNAs in RNP format, attributed to exonuclease resistance [7]. These designs differ in many respects, yet all report improved long-insertion performance."
+        },
+        {
+          "heading": "Why a surface boundary is a testable idea",
+          "text": "A surface-area boundary would appear as a drop in efficiency above a characteristic insert length for canonical editors, at the length where the synthesised heteroduplex has covered the relevant Cas9 surface. Existing data hint at a ceiling in the tens to about 100 nucleotides: EXPERT reported efficient replacement up to 88 bp and insertion up to 100 bp [3], phi29 reported insertions over 100 nucleotides [4], and PE6 reported 40% loxP insertion in cortex [5]. Whether these are scattered technical limits or one architectural limit has not been asked. Because split nSpCas9 and MMLV-RT proteins function as efficiently as intact PE2 [8], and because RT fusion positions can be moved within nCas9 [1], the heteroduplex-exit path can be varied independently of the RT."
+        }
+      ],
+      "limitations": [
+        "The length-dependent drop could have simpler causes: longer templates are more prone to secondary structure, intramolecular pairing and TREX1/TREX2 attack [2], and Cas9-independent exonucleases in bacteria show the same kind of ceiling.",
+        "Moving the RT fusion site may change RT position in ways that alter catalysis or expression, not only the heteroduplex path, so structural and catalytic effects need to be separated.",
+        "An insertion length ceiling might be set by R-loop or flap-annealing geometry at the nick rather than by heteroduplex storage on the Cas9 surface.",
+        "The structural observations come from a truncated RT (deltaRNaseH) and cryo-EM conditions; the path of longer heteroduplexes in cells is extrapolated beyond what was imaged.",
+        "Amplicon-sequencing readouts of insertion efficiency depend on cell type, vector expression and repair context, making any boundary inferred from published efficiencies noisy."
+      ],
+      "followups": [
+        "Measure editing efficiency as a function of insert length (1 to 200 bp) for a panel of nCas9-RT fusion variants at different positions, and ask where the length profile breaks.",
+        "Use cryo-EM or single-molecule FRET to test whether the heteroduplex reaches a fixed surface boundary of SpCas9 at the stalling length.",
+        "Compare the insertion-length profile of untethered RT and of the phi29 DNA polymerase architecture with that of canonical PE2.",
+        "Test whether mutations on the SpCas9 surface along the measured heteroduplex path shift the ceiling upward or downward."
+      ],
+      "data_sources": [
+        "PDB and EMDB entries of the SpCas9-MMLV RT-pegRNA-target DNA complex (pre-initiation, initiation, elongation, termination states)",
+        "Primary-sequence datasets of insertion efficiencies (3,604 inserted sequences at four loci and three cell lines)",
+        "Deposited amplicon-sequencing data from Exo-PE, EXPERT, PE6 and npegRNA studies for re-analysis of length-dependent efficiency",
+        "AlphaFold and PDB structural models of the SpCas9-RT complex for surface accessibility of the heteroduplex path"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "prime editing",
+        "structural biology",
+        "reverse transcriptase",
+        "protein design",
+        "large insertions"
+      ],
+      "bridge": "Structural biology: cryo-EM states and surface geometry of the Cas9-RT complex",
+      "related": [
+        "MOL-17-32",
+        "MOL-17-35"
+      ]
+    },
+    {
+      "id": "MOL-17-34",
+      "refs": [
+        "M02253",
+        "T01852",
+        "T02074",
+        "G00285",
+        "M02859",
+        "T01886",
+        "K00016",
+        "K00073"
+      ],
+      "title": "Prime-editing product purity as a functional, tumour-wide readout of mismatch repair",
+      "card_short": "Prime editing purity as an MMR biosensor",
+      "card_text": "Mismatch repair suppresses precise prime edits and promotes indel byproducts. A small panel of PE reporters whose precise-to-indel ratio depends on MLH1/MSH2 function could therefore act as an activity-based mismatch-repair biosensor, reading current repair flux in tumours rather than past scars.",
+      "significance_if_true": "Deficient mismatch repair is a tissue-agnostic predictive biomarker for immune checkpoint blockade and a founder concept in tumour genetics [7], yet standard tests register the consequences of past repair failure rather than current repair activity. If the ratio of precise to imprecise products at a few prime editing sites reports functional mismatch-repair flux, then the editor becomes a calibrated sensor of the repair state of any tumour or organoid, potentially identifying tumours with heterogeneous or missense-driven mismatch-repair loss. It also bears on therapeutic prime editing, which is boosted by transient mismatch-repair inhibition [1] and needs a readout of how completely that inhibition acts in patient cells.",
+      "conjecture": "The ratio of precise edits to indel byproducts at a defined panel of mismatch-repair-sensitive prime editing sites is a quantitative, activity-based biosensor of MLH1/MSH2-dependent repair: reporter purity will separate mismatch-repair-deficient from mismatch-repair-proficient tumours and organoids within days, independent of microsatellite status, and will track MLH1 silencing or restoration in the same cells.",
+      "summary": "Mismatch repair (MMR) is a cellular determinant of prime editing. In pooled CRISPRi screens, MMR impeded prime editing and promoted undesired indel byproducts; transient expression of an engineered MMR-inhibiting protein gave PE4 and PE5, which enhanced substitutions and small indels by an average of 7.7-fold and 2.0-fold compared with PE2 and PE3, and improved edit/indel ratios by 3.4-fold in MMR-proficient cells [1]. Predictors encode this: PRIDICT2.0 assesses pegRNAs in mismatch-repair-deficient and mismatch-repair-proficient cell lines and primary cells [2], PRIDICT predicts intended editing rates (Spearman's R 0.85) and unintended edits (0.78) from 92,423 pegRNAs over 13,349 pathogenic mutations [3], and DeepPrime profiled editing at mismatched targets [5]. Pooled prime editing has also been used to screen MLH1 itself: 65.3% of all possible single-nucleotide variants in a 200-bp region including exon 10, and 362 non-coding ClinVar variants across a 60-kb region, were tested for loss of function with 6-thioguanine selection [4]; sensor libraries coupling each pegRNA to a synthetic cognate target site scored over 1,000 endogenous TP53 variants [6]. These uses treat the efficiency-purity of prime editing as noise or as a tool; the hypothesis inverts this: the ratio of precise to imprecise outcomes at matched MMR-sensitive sites is the signal. Because MMR acts on the heteroduplex generated by the newly synthesised strand, MMR status sets the outcome partition at the time of editing, not only the mutation burden accumulated over years. Clinically, MMR deficiency predicts response of solid tumours to PD-1 blockade [7], and organoids model the tissue [8].",
+      "evidence": [
+        {
+          "heading": "MMR suppresses prime editing and raises indels",
+          "text": "Pooled CRISPRi screens identified DNA mismatch repair as a barrier to prime editing and a source of undesired indel byproducts [1]. Transient expression of an engineered MMR-inhibiting protein produced the PE4 and PE5 systems, which enhanced substitution, small insertion and small deletion prime edits by an average of 7.7-fold over PE2 and 2.0-fold over PE3, while improving edit-to-indel ratios by 3.4-fold in MMR-proficient cell types [1]. The study also noted that strategic installation of silent mutations near the intended edit can improve outcomes. This gives a direct, mechanistic coupling between MMR activity and the partition of editing products at a single site."
+        },
+        {
+          "heading": "Predictors must encode MMR and product purity",
+          "text": "PRIDICT2.0 assesses the performance of pegRNAs for all edit types up to 15 bp in mismatch-repair-deficient and mismatch-repair-proficient cell lines and in vivo in primary cells, and ePRIDICT quantifies how local chromatin environments affect editing rates [2]. PRIDICT was trained on a high-throughput screen of 92,423 pegRNAs on 13,349 human pathogenic mutations and predicts rates for intended edits (Spearman's R = 0.85) and unintended edits (R = 0.78) [3]. DeepPrime profiled editing efficiencies at mismatched targets and predicted them computationally [5]. These predictors show that MMR and sequence context together set the product partition; they have not been used as a calibrated assay of a cell's MMR activity."
+        },
+        {
+          "heading": "Pooled prime editing and sensor libraries at scale",
+          "text": "In HAP1 cells, an improved pooled prime editing platform tested over 7,500 pegRNAs targeting SMARCB1 and screened MLH1 for loss of function using 6-thioguanine selection, covering 65.3% of all possible SNVs in a 200-bp region including exon 10 and 362 non-coding ClinVar variants across a 60-kb region [4]. Prime editing sensor libraries, which couple each pegRNA with a synthetic version of its cognate target site, were used to screen over 1,000 endogenous cancer-associated variants of TP53 [6]. These platforms show that hundreds to thousands of defined edits can be installed and read out in parallel in human cells, the operational requirement for a multiplexed MMR biosensor."
+        },
+        {
+          "heading": "Why an activity sensor would matter clinically",
+          "text": "Deficient MMR is one of the strongest tissue-agnostic predictors of response to PD-1 blockade: tumours with MMR deficiency carry exceptionally high numbers of somatic mutations, and MMR-deficient colorectal cancers were sensitive to anti-PD-1 in a proof-of-concept study [7]. Standard diagnostics detect the scars of MMR failure, such as microsatellite instability and loss of protein staining. Patient-derived organoids retain key properties of the organ of origin and are a practical substrate for functional testing of tumour tissue [8]. A PE-based purity reporter would read current repair activity on a timescale of days in such tissue, including in tumours whose MMR genes carry missense variants that compromise repair without abolishing antigen expression."
+        }
+      ],
+      "limitations": [
+        "A mismatch-repair-deficient tumour may also be deficient in other repair pathways, for example POLE proofreading, which could confound the purity readout.",
+        "Prime editing outcome purity also depends strongly on pegRNA design, sequence context and chromatin, so the reporter panel must be validated to give invariant purity in MMR-proficient cells.",
+        "In a patient tumour most cells are not edited efficiently; the biosensor needs a delivery or organoid format that captures reporter outcomes in a representative fraction of cells.",
+        "MMR deficiency can be heterogeneous within a tumour, and bulk sequencing may dilute the signal, so a single-cell or clonal readout may be needed.",
+        "If MMR acts mainly by degrading the edited strand rather than on the PE heteroduplex, reporter purity may not correlate with mismatch-repair status or checkpoint response."
+      ],
+      "followups": [
+        "Test a panel of 10-30 pegRNAs across isogenic MLH1-proficient and MLH1-knockout cells and compare product purity against 6-thioguanine survival and microsatellite-instability calls.",
+        "Measure reporter purity in patient-derived tumour organoids with known MMR immunohistochemistry and checkpoint response, and test whether it adds predictive value beyond microsatellite status.",
+        "Ask whether reporter purity can be read from pooled sequencing without sorting, and how many cells are needed.",
+        "Use the readout to quantify the duration and completeness of MMR inhibition by transient MLH1dn during prime editing."
+      ],
+      "data_sources": [
+        "DeepPrime and PRIDICT datasets with matched MMR-deficient (for example HCT116) and MMR-proficient cell lines for calibrating MMR-sensitive pegRNAs",
+        "TCGA and cBioPortal colorectal and endometrial cancer cohorts with microsatellite status, MLH1/MSH2 mutation and checkpoint-response annotations",
+        "Human Cell Atlas and GEO single-cell and spatial transcriptomics of MMR-deficient tumours",
+        "ClinVar MLH1 variant records and 6-thioguanine pooled prime editing datasets for assay calibration"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "biosensor",
+        "mismatch repair",
+        "tumour immunology",
+        "functional diagnostics"
+      ],
+      "bridge": "Immuno-oncology: MMR deficiency as a tissue-agnostic PD-1 blockade biomarker",
+      "related": [
+        "MOL-17-32",
+        "MOL-17-29"
+      ]
+    },
+    {
+      "id": "MOL-17-35",
+      "refs": [
+        "X11950",
+        "T02303",
+        "T00778",
+        "E03728",
+        "T02219",
+        "X06139",
+        "T02359",
+        "T02380"
+      ],
+      "title": "The cell's 3'-exonuclease load, not the host species, sets the ceiling on prime editing",
+      "card_short": "Exonuclease load sets prime editing ceiling",
+      "card_text": "Canonical pegRNAs are attacked at their 3' extension, and defences against this, such as 3' stabilizing motifs, La-domain fusions or templates moved inside sgRNA loops, perform unevenly across hosts. The local 3'-to-5' exonuclease load of the cell may dictate which defence works and how large the gain is.",
+      "significance_if_true": "Prime editing still fails in many of the systems where it is most wanted: dicot crops are edited inefficiently for unknown reasons, ribonucleoprotein delivery, the safest format, is weak, and bacteria needed exonuclease deletions to work at all. The field treats each failure as a separate puzzle and ships the same canonical pegRNA everywhere. If a single host variable, the 3'-to-5' exonuclease load acting on the pegRNA extension, explains which stabilising strategy helps and by how much, then choosing pegRNA architecture becomes predictable from host biology, and recalcitrant species or cell types become engineering targets rather than limits.",
+      "conjecture": "In any host cell, the gain from protecting the pegRNA 3' extension scales with the cell's 3'-to-5' exonuclease load: high-flux cells (bacteria lacking sbcB, xseA and exoX; primary T cells; dicot calli) will gain most from internalising the template in the sgRNA loops or fusing an La domain, and least from a terminal 3' motif; an La-domain fusion will raise dicot prime editing toward monocot levels.",
+      "summary": "Prime editing depends on an extended guide RNA whose 3' region carries the reverse transcription template and primer binding site, a liability. Degradation of the pegRNA 3' end poisons editing activity; adding structured RNA motifs to the 3' terminus (epegRNAs) improved efficiency 3-4-fold in HeLa, U2OS and K562 cells and primary fibroblasts without increasing off-target editing [2]. In genome-scale CRISPRi screens, the small RNA-binding exonuclease protection factor La was the strongest mediator of prime editing, acting through 3' ends of polyuridylated pegRNAs; fusing its N-terminal domain to the editor produced PE7 [1]. Moving the template inside the sgRNA loops (npegRNAs) increased exonuclease resistance and gave average yields 26.8-fold above canonical pegRNAs and 5.9-fold above epegRNAs as RNP [3]. In E. coli, deleting three 3'-to-5' DNA exonucleases (sbcB, xseA, exoX) enhanced prime editing up to 100-fold, and CRISPRi reproduced the effect in wild-type cells [6]. In plants, dicot prime editing is inefficient for unknown reasons; combining an RNA chaperone with altered engineered pegRNAs driven by a composite promoter and a viral replicon reached up to 9.7% at the callus stage and desired alleles in up to 38.2% of transformants [4], and in rice an RNase H-truncated RT plus a viral nucleocapsid RNA chaperone enhanced editing 5.8-fold on average, reaching 11.3% versus 2.1% for herbicide-tolerant plants [5]. RNP delivery to primary human T cells reached only 7.5% and produced pegRNA scaffold incorporations [7]. The hypothesis unifies these reports: the decisive variable is how fast the host destroys the extended guide, and the defences should be ranked accordingly.",
+      "evidence": [
+        {
+          "heading": "The pegRNA 3' end is a liability in human cells",
+          "text": "Nelson et al. showed that degradation of the 3' region of the pegRNA containing the reverse transcription template and primer binding site can poison the activity of prime editing [2]. Adding structured RNA motifs to the 3' terminus produced epegRNAs that improved editing 3-4-fold in HeLa, U2OS and K562 cells and primary human fibroblasts without increasing off-target activity, and the authors developed pegLIT to choose non-interfering linkers [2]. In genome-scale CRISPRi screens, the La protein emerged as the strongest single mediator of prime editing, acting on the 3' ends of polyuridylated pegRNAs; PE7, fused to the RNA-binding N-terminal domain of La, improved editing with expressed pegRNAs, epegRNAs and pegRNAs optimised for La binding [1]."
+        },
+        {
+          "heading": "Moving the template inside the loops is a different defence",
+          "text": "Non-canonical pegRNAs with the template and primer binding site integrated within single-guide RNA loops were more resistant to exonuclease degradation and improved editing across genomic sites and cell types [3]. With RNP delivery, npegRNAs gave average editing yields 26.8-fold higher than canonical pegRNAs and 5.9-fold higher than epegRNAs, and up to 123-fold gains when installing disease-relevant mutations in human cell lines including Jurkat T cells and induced pluripotent stem cells [3]. RNP delivery of canonical prime editors reached up to 21% in HEK293T cells but only 7.5% in primary human T cells, and produced unintended insertions, deletions and pegRNA scaffold incorporations [7]. Comparing terminal motifs with internalised templates across cell types is the core test the hypothesis proposes."
+        },
+        {
+          "heading": "Bacteria: deleting 3'-to-5' exonucleases unlocks editing",
+          "text": "Prime editing is inefficient in bacteria. A screen of 129 Escherichia coli transposon mutants identified sbcB, a 3'-to-5' DNA exonuclease, as a key genetic determinant impeding prime editing; combined deletion of sbcB with xseA and exoX drastically enhanced prime editing efficiency by up to 100-fold [6]. Efficient editing in wild-type E. coli was achieved by simultaneously inhibiting the exonucleases with CRISPRi [6]. Bacterial exonuclease load is therefore a dominant barrier of the same class as the eukaryotic 3'-end decay that La and epegRNAs counter."
+        },
+        {
+          "heading": "Plants and dicots: a solvable RNA-stability problem",
+          "text": "Prime editing is inefficient in dicot species for unknown reasons. Combining an RNA chaperone with altered engineered pegRNAs driven by a PolII-PolIII composite promoter and a viral replicon gave up to 9.7% desired editing at the callus stage and up to 38.2% of transformants carrying desired alleles in tomato and Arabidopsis [4]. In rice, removing the RNase H domain of the reverse transcriptase and adding a viral nucleocapsid protein with nucleic-acid chaperone activity each improved prime editing by about 1.8-3.4-fold in plant cells and combined for an average 5.8-fold gain; herbicide-tolerant rice reached 11.3% editing versus 2.1% [5]. In rice, optimal prime binding sites melted at 30 degrees C and paired pegRNAs boosted efficiency 2.9-fold to 17.4-fold [8], showing that extension design also matters. The dicot deficit is consistent with a deficit in 3'-end protection."
+        }
+      ],
+      "limitations": [
+        "The candidate host variable is a composite: 3'-to-5' exonuclease flux, RNA-chaperone abundance (La orthologues) and reverse-transcription conditions all differ between dicots, monocots, T cells and bacteria.",
+        "Bacteria act on DNA intermediates (3'-to-5' DNA exonucleases) whereas eukaryotes act on RNA; grouping them under one exonuclease load could be a misleading analogy.",
+        "Plant gains reported so far come from multi-component optimisations (promoters, replicons, RT truncation), so the RNA chaperone contribution alone has not been isolated.",
+        "A high exonuclease load might correlate with higher overall editing in some cell types, weakening any simple inverse relation.",
+        "If internalised npegRNA gains come from improved complex assembly or guide folding rather than exonuclease resistance, the prediction about which hosts benefit would fail even though the npegRNA works."
+      ],
+      "followups": [
+        "Measure the npegRNA-minus-canonical and epegRNA-minus-canonical gain for the same pegRNA across a panel of cell types and correlate it with 3'-exonuclease and La-family expression.",
+        "Fuse the La RNA-binding domain to a dicot-optimised prime editor and compare it head-to-head with the viral nucleocapsid chaperone in tomato and Arabidopsis.",
+        "In bacteria, test whether the combination of sbcB/xseA/exoX deletion and La-domain fusion is additive or redundant.",
+        "Test whether in primary T cells npegRNAs deliver the same or a larger gain than in HEK293T cells, as the exonuclease-load model predicts."
+      ],
+      "data_sources": [
+        "DeepPrime and PRIDICT2.0 datasets across seven cell types for pegRNA architecture comparisons",
+        "NCBI SRA and BioProject datasets of RNP prime editing in primary T cells and HEK293T cells (amplicon sequencing)",
+        "Plant prime editing amplicon-sequencing datasets from tomato, Arabidopsis and rice studies (NCBI SRA)",
+        "E. coli prime editing datasets from transposon-mutant and CRISPRi strains"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "pegRNA stability",
+        "exonuclease",
+        "plants",
+        "RNP delivery"
+      ],
+      "bridge": "RNA decay biology: 3'-to-5' exonuclease flux and RNA-binding protein protection",
+      "related": [
+        "MOL-17-32",
+        "MOL-17-33"
+      ]
+    },
+    {
+      "id": "MOL-17-36",
+      "refs": [
+        "T00887",
+        "C12950",
+        "P02409",
+        "T00971",
+        "M08778",
+        "M03311",
+        "K00047",
+        "X05994",
+        "B01375",
+        "M05975"
+      ],
+      "title": "Bulk liver measurements hide a porto-central gradient in prime editing efficiency",
+      "card_short": "Porto-central gradient in liver prime editing",
+      "card_text": "Hepatocytes differ along the porto-central axis in chromatin, Wnt signalling and metabolism. Because prime editing is unusually sensitive to chromatin and active transcription, in vivo editing is likely graded between liver zones, and bulk liver DNA understates or overstates correction of specific zones.",
+      "significance_if_true": "In vivo liver editing with RNA-lipid nanoparticles and AAV now reaches roughly a quarter to three quarters of hepatocyte alleles in mouse models of metabolic disease, judged by bulk liver sequencing. Bulk numbers are used to pick doses, estimate curative thresholds and compare delivery formats. If prime editing competence varies systematically across the lobule, bulk DNA is an average of very different cell populations, and diseases whose affected function is zone-restricted are being evaluated against the wrong denominator. It would also help explain why delivery formats and target genes plateau at different efficiencies and would strengthen the case for zone-resolved editing metrics.",
+      "conjecture": "In mouse liver, prime editing efficiency is systematically patterned along the porto-central axis: at matched delivery, hepatocytes in zones where the target gene is in open, actively transcribed chromatin are edited at a higher rate (at least twofold) than those where it is silent and heterochromatic; base editors, which are less sensitive to chromatin, will show a weaker or absent gradient.",
+      "summary": "In vivo prime editing of mouse liver is now efficient by bulk measures: lipid nanoparticles achieved 49% average editing in bulk liver with a single 2 mg/kg dose and corrected PAH R408W in a phenylketonuria model [3]; dual delivery of AAV-expressed pegRNA with mRNA-encoded PE gave 26.2% editing with PEmax and 47.4% with PE7 at Dnmt1 after a single 2 mg/kg dose, and 35.9% with fully RNA-LNP delivery after two doses [4]. In a citrullinemia type I model, AAV-delivered PE7 corrected 71% (neonates) and 54% (juveniles) of hepatocytes, and RNA-LNP delivery 24% and 13%, with restoration of ASS1 protein in periportal and intermediate-zone hepatocytes [2]. Almost all of these are bulk liver measurements. Hepatocytes are not uniform: zonation affects expression and chromatin accessibility, driven by repressors such as TCF7L1 and TBX3 alongside HNF4A, CEBPA, FOXA1 and ONECUT1 [5]; nutrient and hormone signalling to mTORC1 instructs postnatal metabolic zonation through Wnt/beta-catenin [8]; and hepatocyte states remain spatially plastic, with starvation suppressing canonical beta-catenin signalling and pericentral hepatocytes changing state [9]. Prime editing is unusually sensitive to this dimension: an identical target varies from about 0% to 94% editing across chromatin positions, with positive dependence on H3K79me2 and active transcription [6], and heterochromatin hinders prime editors more than base editors [10]. In situ sequencing found effective base editing across all liver lobule zones after RNA-LNP [1]. Whether prime editing shows a zonal gradient has not been tested. The hypothesis predicts one, linked to chromatin and transcription state.",
+      "evidence": [
+        {
+          "heading": "Many hepatocytes are genuine editors",
+          "text": "In mouse and macaque liver treated with RNA-LNP, imaging in situ sequencing showed effective base editing across all metabolic zones of liver lobules, and repeated RNA-LNP doses produced the same efficiency and distribution whether or not an earlier dose had been given [1]. In vivo prime editing now reaches high bulk efficiencies with several formats: PE-LNPs achieved 49% average editing in bulk mouse liver with a single 2 mg/kg dose and corrected PAH R408W [3]; AAV-encoded pegRNA plus mRNA-encoded PE7 reached 47.4% at Dnmt1 with one 2 mg/kg dose, versus 26.2% for PEmax, and fully RNA-LNP delivery reached 35.9% after two doses [4]."
+        },
+        {
+          "heading": "Zonated editing in a urea-cycle disease model",
+          "text": "In the Ass1fold mouse model of citrullinemia type I, AAV-mediated PE7 corrected 71% (neonates) and 54% (juveniles) of the pathogenic Ass1 alleles in hepatocytes, and mRNA-encoded PE7 with synthetic pegRNA in LNPs gave 24% after a single 3 mg/kg dose in neonates and 13% after three 4 mg/kg doses in juveniles [2]. Treated groups showed normal survival and blood citrulline and ammonia, restored urea-cycle function and wild-type-like ASS1 protein localisation in functionally relevant periportal and intermediate-zone hepatocytes; editing was confined to liver with minimal indels [2]. The study reported zone-resolved protein restoration but not zone-resolved DNA correction."
+        },
+        {
+          "heading": "Zonation is epigenetic, metabolic and plastic",
+          "text": "Single-cell multiomics, spatial omics and massively parallel reporter assays showed that zonation affects both gene expression and chromatin accessibility in hepatocytes; these states are driven by repressors TCF7L1 and TBX3 together with core hepatocyte transcription factors HNF4A, CEBPA, FOXA1 and ONECUT1, and a deep-learning model, DeepLiver, mapped the enhancer code underlying zonation [5]. Nutrient and hormone signalling to mTORC1 in hepatocytes is required for postnatal establishment of zonal identity, acting through Wnt/beta-catenin and diminished endothelial Wnt2 [8]. Zonation is also dynamic: in fasting and starvation, pericentral hepatocyte gluconeogenic expression and activity rise to match periportal levels, and starvation suppresses canonical beta-catenin signalling [9]. The chromatin state that gates editing is therefore expected to differ by zone and to change with physiological state."
+        },
+        {
+          "heading": "Prime editing is the editor most sensitive to chromatin",
+          "text": "An identical target site and edit showed editing efficiencies from about 0% to 94% across randomly integrated positions, predicted positively by H3K79me2 and negatively by H3K9me3; active transcriptional elongation enhanced editing, and the DNA repair factor HLTF was a context-dependent repressor [6]. Base editors convert A-T to G-C without DNA cleavage [7]. In isogenic human systems, heterochromatin imposed by KRAB/KAP1/HP1, with or without DNMT3A/DNMT3L, mostly hindered prime editors more than base editors, with the extended portions of the pegRNA contributing, whereas base editors were frequently unhindered or more active at heterochromatin [10]. That makes prime editing the more likely of the two to resolve lobular zonation."
+        }
+      ],
+      "limitations": [
+        "Zonal differences in editing could reflect uneven vector delivery or uptake (portal versus central blood flow, receptor expression) rather than chromatin of the target locus; the base-editor comparison alone does not exclude this.",
+        "Hepatocyte ploidy and proliferative history differ between zones and were not measured in the cited editing studies; ploidy may be the true hidden variable.",
+        "RNA-LNP expression is short-lived and hepatocyte turnover differs by zone; an apparent gradient measured at one time point may fade with time.",
+        "In the ASS1 study, zone-resolved measurements were of protein restoration, so any inference that DNA editing is zonal in that model is indirect.",
+        "If zonation acts on gene expression but not on chromatin accessibility for a ubiquitously expressed target such as Dnmt1, a common efficiency benchmark, no gradient will appear for such targets."
+      ],
+      "followups": [
+        "Apply the in situ sequencing protocol to prime-edited mouse liver and measure editing fraction per zone for a pericentral gene, a periportal gene and a ubiquitously expressed locus.",
+        "Compare AAV, mRNA-LNP and RNP-eVLP delivery of the same prime editor to separate delivery from chromatin effects.",
+        "Measure zone-resolved editing in fasted versus fed mice and after manipulation of mTORC1 or Wnt/beta-catenin signalling.",
+        "Test the prediction that base editors show a weaker zonal gradient than prime editors at the same target."
+      ],
+      "data_sources": [
+        "GEO and SRA spatial transcriptomics datasets of mouse liver zonation (single-cell multiomics, spatial omics, in situ sequencing)",
+        "Mouse liver zonation chromatin and enhancer maps (ATAC-seq, H3K27ac, DeepLiver datasets) for accessibility per zone",
+        "NCBI SRA amplicon and whole-tissue sequencing datasets from in vivo liver prime editing studies (Dnmt1, Pahenu2, Ass1fold, Pah R408W)",
+        "ENCODE mouse liver DNase/ATAC and histone modification tracks (H3K79me2, H3K9me3) for the target loci"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "in vivo delivery",
+        "liver zonation",
+        "chromatin",
+        "lipid nanoparticles"
+      ],
+      "bridge": "Hepatic metabolic zonation: lobule-level chromatin and Wnt signalling state",
+      "related": [
+        "MOL-17-28",
+        "MOL-17-30"
+      ]
+    }
+  ]
+}

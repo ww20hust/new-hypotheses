@@ -1,0 +1,421 @@
+{
+  "chapter": "synthetic-biology-bioengineering",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MOL-17-37",
+      "refs": ["T00306", "T00464", "M05975", "T02177", "T00165", "T00458", "T00599"],
+      "title": "Methylation-based transcriptional memory nucleates transgene silencing in mammalian synthetic circuits",
+      "card_short": "Memory is the first step to silencing",
+      "card_text": "A second inducer pulse shifts the dose-response of a synthetic promoter, and the shift requires promoter DNA methylation. Because the same mark makes heterochromatin heritable, repeated induction should ratchet a circuit toward silencing, whereas methylation-resistant promoters and recombinase-based memory escape.",
+      "significance_if_true": "Mammalian synthetic circuits have struggled to stay reliable and tunable in primary cells and clinical settings, and the field treats transcriptional memory, inducer drift and transgene silencing as separate problems. If memory and silencing are one process at two timescales, then the history of inductions becomes a design variable: schedules, promoter CpG content and methylation status could be chosen to avoid or exploit the ratchet, and silencing in stem-cell and cell-therapy circuits could be predicted from a short pulsing assay rather than from long follow-up. It would also mean that reversible control and long-term stability are traded against each other by the same cis-acting mark.",
+      "conjecture": "In mammalian cells, the promoter DNA methylation that encodes transcriptional memory after an inducer pulse nucleates heritable transgene silencing: pulsed induction at matched cumulative dose will drive a methylatable synthetic promoter into a stably OFF state in proportion to pulse number, whereas blocking DNMT3A/3L or removing promoter CpGs will preserve reversible memory without the silencing ratchet.",
+      "summary": "Most models of gene regulation, and almost all design rules for synthetic circuits, assume a time-invariant input-output function. Fan et al. found this fails for a synthetic reporter in mammalian cells: a second induction produced a shifted dose-response curve. The memory depended in cis on promoter DNA methylation and in trans on the synthetic transcription factor's effective DNA-binding affinity, linked to its capacity to form biomolecular condensates [1]. Separately, transgene silencing remains an obstacle for engineering primary cells and stem cells [2], and clinical translation of synthetic circuits is still mostly confined to simple designs [5].\n\nThe claim is that these are two regimes of one mechanism. DNA methylation makes heterochromatin heritable: KRAB/KAP-1/HP-1 repression alone is non-heritable, but becomes heritable with DNMT3A and DNMT3L, and this heterochromatin hinders prime editors more than base editors [3]. If an inducer pulse leaves methylation at the promoter it activated, each cycle should seed a heritable state: memory would be the early reversible phase of silencing and silencing its locked phase. Plant recombinase circuits instead record stimuli as DNA rearrangements [4], and in C. elegans epigenetic silencing is self-tuned across generations by resource competition [6].\n\nPredictions: pulsed schedules silence more than matched continuous induction; CpG-free promoters lose the ratchet; DNMT3A/3L inhibition converts silencing into reversible fluctuation. Key observation: bisulfite sequencing and single-cell tracking of a synthetic promoter after N pulses, with and without dCas9-DNMT3A/3L, against a CpG-free version. Context-aware control [7] would then treat methylation as a circuit state variable.",
+      "evidence": [
+        {
+          "heading": "A second induction shifts the dose-response",
+          "text": "Fan et al. challenged the assumption that gene regulation is described by time-invariant input-output functions. In mammalian cells, a synthetic reporter gene showed unexpected transcriptional memory: a second induction shifted its dose-response curve. The authors traced the cis-dependency of this memory to promoter DNA methylation, showing it is necessary for establishing memory, and its trans-dependency to the synthetic transcription factor's effective DNA-binding affinity, which was associated with the factor's capacity to undergo biomolecular condensation. Perturbing either cis- or trans-regulation modulated the memory. The study concluded that mammalian gene regulation may need time-varying input-output functions [1]."
+        },
+        {
+          "heading": "Silencing of transgenes: a persistent obstacle",
+          "text": "Transgene silencing is defined as the loss of expression over time, and it persists as an obstacle for engineering primary cells and stem cells with transgenic cargo. Cabrera et al. outline molecular mechanisms proposed to underlie silencing and approaches to prevent it, and identify improved performance of synthetic gene circuits as a future direction. They frame silencing as the failure of circuit components to remain expressible inside native transcriptional networks [2]. Clinical translation of synthetic gene circuits has been predominantly confined to relatively simple designs, with few complex systems progressing into clinical trials [5]."
+        },
+        {
+          "heading": "DNA methylation makes heterochromatin heritable",
+          "text": "Wang et al. used isogenic human target sites whose epigenetic state was set by defined remodelling factors to compare prime and base editors. Heterochromatin imposed by the KRAB/KAP-1/HP-1 axis alone was non-heritable, but became heritable when combined with the DNA methyltransferases DNMT3A and DNMT3L. At these sites prime editors were hindered more than base editors, with the extended pegRNA portions contributing; base editors were frequently unhindered or more active at heterochromatin than at euchromatin, and the types of editing byproducts depended on epigenetic context [3]. This couples a methylation mark to a heritable repressive state."
+        },
+        {
+          "heading": "Recombination memory and self-tuning epigenetic memory",
+          "text": "Two lines of work show that durable memory need not rely on promoter methylation. In Arabidopsis, recombinase-based circuits implemented YES, OR, AND, NOT, NOR, NAND and A NIMPLY B gates and produced stable long-term expression changes that record past stimuli through recombination of DNA [4]. In C. elegans, transgenerational epigenetic silencing of a target gene resists dilution through growth and reproduction and can be maintained indefinitely under selection; Karin et al. explain this by fine-tuning near a bistable transition, arising from competition for synthesis resources that self-organises around a critical state [6]. Both provide memory without the methylation ratchet proposed here."
+        }
+      ],
+      "limitations": [
+        "Fan et al.'s abstract reports a memory-linked shift in the dose-response curve but not its direction; if memory is sensitising (higher output on re-induction) rather than desensitising, the proposed ratchet to an OFF state needs a separate methylation event that has not been shown.",
+        "Integrated reporter arrays used to study memory are concatemers, and repeat-induced silencing can arise from transgene copy number and read-through transcription; a correlation between memory and silencing may reflect copy number rather than a causal methylation step.",
+        "DNMT inhibitors are pleiotropic and cytotoxic, and passive dilution of methylation depends on cell division; effects could be explained by proliferation differences rather than by the memory mark itself.",
+        "Most therapeutic mammalian circuits are delivered transiently as mRNA or ribonucleoprotein, so their promoters may never encounter enough DNMT3A/3L to nucleate heritable heterochromatin; the ratchet may matter mainly for lentivirally integrated or AAV-concatemer circuits.",
+        "The promoter studied by Fan et al. may not have the CpG density of standard therapeutic promoters (for example EF1A or PGK), so the generalisation described here is a prediction, not an established property of clinical constructs."
+      ],
+      "followups": [
+        "Pulse-versus-step induction matched for cumulative inducer exposure, followed by bisulfite amplicon sequencing of the synthetic promoter and longitudinal single-cell reporter tracking.",
+        "Compare a CpG-rich and a CpG-free (or dCas9-TET1-demethylated) version of the same promoter: does a second induction still shift the dose-response curve when methylation cannot be written?",
+        "Test whether dCas9-DNMT3A/3L targeted to the promoter alone creates memory and partial silencing in the absence of inducer, and whether DNMT inhibition reverses an established silent state.",
+        "Repeat the protocol in primary human T cells or haematopoietic stem and progenitor cells with a lentiviral circuit to see whether clinically relevant constructs show pulse-number-dependent silencing."
+      ],
+      "data_sources": [
+        "GEO: single-cell RNA-seq time series of mammalian cells carrying inducible synthetic reporters or circuits (memory and silencing datasets)",
+        "ENCODE: WGBS, DNMT3A/3L ChIP-seq and H3K9me3 tracks for human cell lines, usable to map methylation at integrated transgene loci",
+        "SRA/PRJNA: bisulfite and RNA sequencing runs from studies of transgene silencing in primary T cells and haematopoietic stem cells",
+        "Addgene: plasmids for dCas9-DNMT3A/3L and dCas9-TET1 for causal tests of promoter methylation"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["synthetic gene circuit", "transcriptional memory", "transgene silencing", "DNA methylation", "mammalian cells"],
+      "bridge": "Epigenetic inheritance — heritable methylation as a circuit state variable",
+      "related": ["MOL-17-38", "MOL-17-43"]
+    },
+    {
+      "id": "MOL-17-38",
+      "refs": ["M03919", "M09785", "T00306", "T00458", "T00031", "T00599"],
+      "title": "Condensate buffering stabilises self-activation memory but not the growth-rate bifurcation of toggles",
+      "card_short": "Condensates buffer dilution, not imbalance",
+      "card_text": "IDR-fused transcription factors form condensates that buffer growth-driven dilution and preserve bistable memory. Growth also acts asymmetrically on gene expression and bifurcates mutual-repression toggles; condensates should not rescue that imbalance, because they fix concentration, not relative synthesis.",
+      "significance_if_true": "Synthetic circuits live in cells whose growth rate changes with nutrients, antibiotics and scale-up, and two recent results identify two distinct ways growth destabilises them: dilution lowers every circuit component [1], and unequal growth-rate responses can collapse bistability [2]. If condensate buffering addresses only the first, then a widely proposed stabilisation strategy will fail precisely in the mutual-repression circuits used for memory and lineage decisions, and designers must instead equalise the growth-rate sensitivity of competing nodes. Knowing which perturbation a circuit can absorb would also clarify how natural bistable networks survive variable growth.",
+      "conjecture": "Condensates formed by IDR-fused transcription factors buffer growth-mediated dilution in self-activation circuits but will not rescue mutual-repression toggles: growth changes the two repressors unequally, and a condensate fixes concentration, not that ratio. The bifurcation point should persist unless both repressors are buffered and their growth-rate sensitivities equalised; at very fast growth condensates should saturate.",
+      "summary": "Growth is a global perturbation that reaches every synthetic circuit. Zhang et al. showed that growth-mediated dilution lowers circuit component concentrations and destabilises circuit behaviour; fusing transcription factors to intrinsically disordered regions produced transcriptional condensates that buffered prolonged rapid dilution and preserved bistable memory of a self-activation circuit across variable growth conditions, and improved cinnamic acid production [1]. Zhu et al. described a second failure: in a mutual-repression circuit with a bistable landscape, growth rate induced a bifurcation between monostability and bistability, arising from the unbalanced response of gene expression to growth variations [2].\n\nThe two results have not been put together. Dilution is a symmetric, concentration-like perturbation; the bifurcation is a ratio effect, because each repressor's effective concentration, in units of its own dissociation constant, moves differently with growth. A condensate raises the local concentration of a tethered factor and slows its effective loss, which helps a single self-activating node; against an asymmetric shift it is blind. If only one repressor is tethered, the condensate should move the bifurcation against that node. Condensation can also add memory of its own [3].\n\nConfirmation would come from fusing IDRs to one or both nodes of a mutual-repression toggle and mapping the bistability boundary over several growth rates: it should stay at the growth rate set by the unbalanced response unless both nodes are buffered, and shift toward the tethered repressor when only one is. Minimal circuits with many bifurcation modes [5], control-theoretic views of context [6] and resource-competition models of memory [4] all cast growth as a global coupling that local buffering cannot neutralise.",
+      "evidence": [
+        {
+          "heading": "Condensates buffer growth-mediated dilution",
+          "text": "Zhang et al. note that fluctuations in host growth destabilise synthetic circuits because growth-mediated dilution reduces circuit component concentrations globally. Fusing transcription factors to intrinsically disordered regions drove formation of transcriptional condensates that concentrated the factors at their target promoters. These condensates buffered against prolonged rapid dilution of transcription factor concentration and preserved bistable memory in self-activation circuits across variable growth conditions. The authors also reported improved production efficiency in a cinnamic acid biosynthesis pathway and proposed liquid-liquid phase separation as a design principle for resilient circuits [1]."
+        },
+        {
+          "heading": "Growth rate bifurcates a mutual-repression toggle",
+          "text": "Zhu et al. used a simple synthetic circuit of mutual repression that supports a bistable landscape to examine how global growth regulation affects it. They found that the landscape undergoes a growth-rate-induced bifurcation between monostability and bistability. Theoretical and experimental analyses attributed this deforming landscape to the unbalanced response of gene expression to growth variations, and showed that the path of growth transition across the bifurcation reshapes cell-fate decisions. The authors concluded that growth regulation influences fate determination regardless of the specific molecular signalling or regulation present [2]."
+        },
+        {
+          "heading": "Condensation is itself a memory mechanism",
+          "text": "Fan et al. challenged the time-invariant view of gene regulation by showing that a synthetic reporter in mammalian cells shows transcriptional memory: a second induction shifts the dose-response curve. The cis-dependency of this memory required promoter DNA methylation, while the trans-dependency lay in the effective DNA-binding affinity of the synthetic transcription factor and its associated capacity to undergo biomolecular condensation. Perturbing cis- or trans-regulation modulated the memory [3]. This is a warning for condensate-based buffering: an IDR-tagged factor may alter dose-response history as well as dilution resistance, so rescued bistability could reflect memory rather than genuine buffering."
+        },
+        {
+          "heading": "Global resource competition sets memory timescales",
+          "text": "Karin et al. studied transgenerational epigenetic silencing in Caenorhabditis elegans, where a silenced target gene resists strong dilution through growth and reproduction and can be maintained indefinitely under selection. These properties implied that the silencing system sits near a transition to bistability, and the authors accounted for them with a generic mechanism of competition for synthesis resources that self-organises around a critical state and generates a broad range of silencing timescales [4]. The analysis shows that growth and resource allocation enter circuit-specific stability directly rather than only as passive dilution."
+        }
+      ],
+      "limitations": [
+        "Zhu et al. do not identify which repressor responds more strongly to growth; if the two repressors of their circuit have matched growth-rate sensitivity, the claimed asymmetry would not be the driver.",
+        "IDR fusion can change transcription factor activity, nuclear localisation, degradation and effective DNA affinity, so a positive result with tethered repressors could reflect increased potency rather than dilution buffering.",
+        "Condensates can saturate or dissolve at high growth rates and the critical growth rate at which buffering fails is not known; a negative result with a mutual-repression toggle might reflect incomplete condensate formation rather than the mechanism proposed.",
+        "Growth-rate perturbations (nutrients, translation inhibitors, temperature) alter many physiological variables at once, including ribosome availability and energy charge, so the bifurcation boundary may shift for reasons unrelated to the concentration ratio of the two repressors.",
+        "The buffering result was obtained in self-activation circuits and in a biosynthetic pathway, and mammalian chromatin and transcriptional bursting may give condensates different buffering properties."
+      ],
+      "followups": [
+        "Fuse IDRs to one or to both repressors of the same mutual-repression toggle and map the monostability-bistability boundary across four or more steady growth rates in a turbidostat or chemostat.",
+        "Measure each repressor's abundance and effective DNA affinity at each growth rate to test whether the bifurcation point tracks the ratio of growth-rate sensitivities.",
+        "Use a condensation-defective mutant of the IDR and a multivalent phase-separation-enforcing tag as controls to separate concentration buffering from changes in DNA-binding affinity.",
+        "Test whether a condensate-tethered toggle shows transcriptional memory across induction cycles in mammalian cells, as condensation-linked memory would predict [3]."
+      ],
+      "data_sources": [
+        "GEO: transcriptomic datasets of E. coli and yeast grown at steady-state dilution rates in chemostats or turbidostats",
+        "ArrayExpress/BioStudies: proteomic datasets quantifying enzyme and transcription factor abundance across growth rates",
+        "EcoCyc and BioNumbers: growth-rate-dependent expression and ribosome allocation parameters for model organisms",
+        "Zenodo: published single-cell microfluidic trajectories of synthetic toggle circuits"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["synthetic gene circuit", "bistability", "phase separation", "growth rate", "gene expression"],
+      "bridge": "Matter — soft-matter phase separation as a concentration buffer",
+      "related": ["MOL-17-37", "MOL-17-41"]
+    },
+    {
+      "id": "MOL-17-39",
+      "refs": ["T00522", "M10054", "T00546", "T00303", "T00429", "T02288"],
+      "title": "Tiered mRNA lifetimes multiply the information capacity of dynamic gene circuits",
+      "card_short": "Degradation is dynamic bandwidth",
+      "card_text": "Dynamic signals carry more information than steady levels, and transcript lifetime can be tuned 40-fold. Nodes holding several distinct mRNA lifetimes should resolve more features of a pulsatile input than a single-lifetime circuit matched for dynamic range, until inputs outrun its slowest node.",
+      "significance_if_true": "Cells decode growth factors, drugs and viral RNA through temporal patterns, and optogenetic experiments show that dynamic multiplexing increases the information a gene-expression state can carry about an input [1]. If information capacity is limited by the diversity of timescales rather than by expression dynamic range or noise, then the design lever is degradation, not promoter strength: a small set of degradation-tuning or toehold elements could raise the bandwidth of biosensors, pulse recorders and therapeutic decision circuits without increasing their steady-state output or burden. It also gives a quantitative criterion for why adding nodes to a circuit helps only when their kinetics differ.",
+      "conjecture": "A gene circuit whose nodes span k distinct mRNA lifetimes transmits at least one more bit of information about the temporal pattern of a pulsatile input than a single-lifetime circuit matched for mean expression and dynamic range; the gain should scale with the log ratio of fastest to slowest lifetime and vanish when the input period is shorter than the slowest node's response time.",
+      "summary": "Information about a cell's environment lies in how fast a signal rises or falls as well as in its level. Benzinger et al. built optogenetic pathways from light-responsive transcription factors with differing kinetics, then combined pulse detectors and demultiplexers with dCas9-based gene networks; using information theory they showed that dynamic multiplexing significantly increases the information transmission capacity from signal to gene-expression state, and used it to regulate a heterologous metabolic pathway [1]. Cells already decode timing: an incoherent feedforward circuit detects Erk pulses from fixed cells [3], and the p53 oscillator entrains to external drug pulses [4].\n\nWhat sets a decoder's bandwidth is how many distinct timescales a circuit can hold. Transcript lifetime is a direct knob: degradation-tuning RNAs raise or lower transcript stability over a 40-fold dynamic range in E. coli with minimal influence on translation initiation, tune gene circuit dynamics in vivo, tune RNA production in cell-free reactions and improve paper-based norovirus diagnostics [2]; eukaryotic toehold switches give up to 16-fold induction of transgene expression in mammalian cells [6]. In yeast, two oscillatory inputs expand the entrainment plateau of a synthetic oscillator and let phase differences control amplitude [5].\n\nThe new claim is a scaling law: information capacity is set by the number and spacing of timescale tiers, not by expression dynamic range. Circuits with the same fold-change but different lifetime spectra should differ in how much of an arbitrary input trajectory they reconstruct. Stable reporter proteins can mask transcript lifetime, so reporters must be destabilised: random light or drug pulse trains delivered to circuits with one, two or three lifetime tiers built from degradation-tuning RNAs, with mutual information estimated from single-cell time series at matched mean and fold-change.",
+      "evidence": [
+        {
+          "heading": "Dynamic multiplexing raises transmission capacity",
+          "text": "Benzinger et al. exploited light-responsive transcriptional regulators with differing response kinetics to build a falling-edge pulse detector and showed that it can demultiplex dynamically encoded signals. They combined this demultiplexer with dCas9-based gene networks to construct pulsatile signal filters and decoders. Applying information theory, they showed that dynamic multiplexing significantly increases the information transmission capacity from signal to gene expression state, and they used dynamic multiplexing to regulate a heterologous metabolic pathway in multiple dimensions [1]. Their multiplexing relied on the differing kinetics of the regulators themselves rather than on any tuned transcript-degradation tier."
+        },
+        {
+          "heading": "Transcript lifetime is tunable over a 40-fold range",
+          "text": "Zhang et al. reported a library of degradation-tuning RNAs that increase or decrease transcript stability in vivo and in vitro. These modules modulated transcript stability over a 40-fold dynamic range in E. coli with minimal influence on translation initiation. The authors used them to tune gene circuit dynamics and enhance CRISPR interference in vivo, to tune gene and RNA aptamer production in cell-free transcription-translation reactions, and with toehold switch sensors to improve paper-based norovirus diagnostics [2]. Transcript lifetime is therefore an orthogonal, modular control variable for kinetics, separating a gene's steady-state output from how fast it can change."
+        },
+        {
+          "heading": "Cells and circuits already decode pulse timing",
+          "text": "Ravindran et al. computationally screened circuits able to detect signalling pulses and found an incoherent feedforward topology that robustly performs this computation; implemented as a single engineered transcription factor with a fluorescent protein reporter, their recorder of Erk activity dynamics responded to spontaneous and stimulus-driven Erk pulses from a single measurement in fixed cells [3]. Jimenez et al. showed that the p53 oscillator can be entrained to external drug pulses over a wide range of modes, derived phase response curves and Arnold tongues, and detected mode hopping, period doubling and chaos; external periods far from p53's natural oscillation increased heterogeneity between cells, whereas stronger inputs reduced it [4]."
+        },
+        {
+          "heading": "Entraining with two oscillatory signals",
+          "text": "Heltberg et al. constructed a synthetic oscillatory system in yeast and stimulated it with two external oscillatory signals. Stimulation with two signals expanded the plateau of entrainment and reduced fluctuations of the oscillations, and adjusting the phase difference between the signals controlled oscillation amplitude, understood through the signal delay of the unperturbed oscillator. Transcriptional output of a downstream gene depended directly on this amplitude [5]. Separately, eukaryotic toehold switches (eToeholds) act as modular riboregulators with up to 16-fold induction of transgene expression in mammalian cells and can discriminate among viral infection status, gene expression and cell type [6], illustrating the RNA-level parts available to build distinct kinetic tiers."
+        }
+      ],
+      "limitations": [
+        "Mutual information estimates from finite single-cell samples are biased upward and noisy; a single-lifetime circuit with strong cooperativity or a long protein half-life may match the capacity attributed here to tiered lifetimes unless reporter protein lifetimes and sampling are matched.",
+        "In practice protein stability, not mRNA stability, dominates the response time of most fluorescent outputs; degradation-tuning RNA effects could be masked unless reporters carry degradation tags, so a negative result would not refute the claim.",
+        "Adding lifetime tiers adds DNA, burden and noise, and the capacity gain may be offset by growth feedback or resource competition; more tiers might not be free.",
+        "The 40-fold lifetime range and the information-theory demonstration were obtained in E. coli and optogenetic systems; mammalian cells have different RNA decay machinery, nuclear export delays and much longer protein lifetimes.",
+        "The prediction is framed for arbitrary random inputs; natural inputs such as Erk pulses lie in a narrow frequency band, so for specific biological tasks a single well-matched timescale may already capture nearly all available information."
+      ],
+      "followups": [
+        "Deliver random light or drug pulse trains to cells carrying reporter circuits with one, two or three transcript-lifetime tiers built from degradation-tuning RNAs, and estimate mutual information between input and output from single-cell time series at matched mean expression and fold-change.",
+        "Vary the fastest and slowest lifetimes over a range in an otherwise identical two-tier circuit to test whether the gain scales with the log of the lifetime ratio.",
+        "Use two-tier reporters to decode p53 or Erk dynamics in single cells and compare against single-tier reporters; test whether tiering adds information beyond a matched dynamic range.",
+        "Compare transcript-tiered circuits with protein-stability-tiered circuits to see whether timescale diversity or the specific RNA element is doing the work."
+      ],
+      "data_sources": [
+        "GEO: single-cell time-lapse optogenetic and drug-pulse RNA-seq datasets, including p53 and Erk pulsing studies",
+        "SRA/PRJNA: raw sequencing runs of published dynamic multiplexing and degradation-tuning RNA experiments",
+        "Zenodo/Figshare: published single-cell time-series and optogenetic stimulation traces for mutual-information reanalysis",
+        "Addgene/NCBI sequence records: degradation-tuning RNA and toehold switch sequences for building kinetic tier libraries"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["synthetic gene circuit", "information theory", "RNA stability", "optogenetics", "signal dynamics"],
+      "bridge": "Computation & Engineering — information theory (channel capacity of cellular signalling)",
+      "related": ["MOL-17-38", "MOL-17-43"]
+    },
+    {
+      "id": "MOL-17-40",
+      "refs": ["T00690", "M05990", "M09425", "X09142", "M09632", "X23851", "M02036"],
+      "title": "Tonic signalling by de novo CAR binders tracks affinity for the receptor's resting conformer",
+      "card_short": "Affinity without ligand gating",
+      "card_text": "De novo binders are optimised against one modelled conformation, and as CAR domains they can signal without antigen (tonic signalling). If tonic signal tracks affinity for the receptor's resting state, weak binders co-engaging only the ligand-bound receptor should restore gating.",
+      "significance_if_true": "De novo binder design is now fast enough to generate hundreds of candidates per receptor [1,3], but when 1,758 designed binders were screened as CARs, tonic signalling, occluded epitopes and off-target activity limited their usefulness [1]. If tonic signalling is a predictable consequence of affinity-optimised designs against a single static conformer, the problem is thermodynamic rather than idiosyncratic, and it can be designed away by choosing weaker affinities and ligand-gated co-engagement rather than by screening variants after the fact. That would matter for CAR-T specificity and for the wider project of building protein switches and reaction networks from designed binders [2,4].",
+      "conjecture": "Tonic signalling by de novo CAR binders tracks affinity for the receptor's resting conformer: across BCMA, CD19 and CD22 designs, spontaneous T-cell activation will scale with on-target affinity, because single-conformer design ignores the resting state. Pairs of weak binders co-engaging only the ligand-bound receptor should keep antigen-gated killing and lose tonic signal.",
+      "summary": "Generative protein design has moved from structures toward function: hallucination in relaxed sequence space produced more than 100 experimentally characterised proteins validated by three crystal structures and two cryo-electron microscopy maps [6]; diffusion-based macrocycle design returned binders against all four test proteins with 20 or fewer designs per target [3]; and de novo scaffolds bind amyloid-forming segments with nanomolar affinity [5]. Reviews describe binders as close to being solved and name switches, dynamics and reaction networks as the open problems [2,4].\n\nCell-surface receptors are not static targets. Chow et al. screened 1,758 de novo binders against BCMA, CD19 and CD22 for binding, T-cell activation and in vivo killing, and identified three barriers to using them as CARs: tonic signalling, occluded epitope engagement and off-target activity; screens of sequence variants of parental structures retained on-target CAR activation while mitigating these liabilities [1]. Tonic signalling and occluded epitopes both reflect conformational state: a binder designed against one modelled conformation either fires the receptor without ligand or fails because its epitope is hidden.\n\nThe new claim is that tonic signalling is a predictable thermodynamic property of affinity-optimised single-conformer designs, distinct from off-target cross-reactivity. If so, tonic signal should scale with affinity in the existing binder panel, and affinity is the wrong lever: the design should be a ligand-gated AND gate built from two weak binders that co-engage only the ligand-stabilised receptor. This links de novo binders to the composability principles of protein circuits [7].",
+      "evidence": [
+        {
+          "heading": "Three barriers for de novo CAR binders",
+          "text": "Chow et al. synthesised generative protein design workflows and screened 1,758 newly designed protein binders targeting BCMA, CD19 and CD22 in scalable protein-binding, T-cell activation and in vivo killing assays. They characterised three main challenges that hinder the utility of de novo protein binders as CARs: tonic signalling, occluded epitope engagement and off-target activity. They then developed computational and experimental heuristics, including screens of sequence variants of individual parental structures, that retain on-target CAR activation while mitigating these liabilities. The abstract does not report whether tonic signalling tracked affinity [1]."
+        },
+        {
+          "heading": "Designed binders reach nanomolar affinity",
+          "text": "Rettie et al. introduced RFpeptides, a denoising diffusion pipeline for designing protein-binding macrocycles. Testing 20 or fewer designed macrocycles against each of four diverse proteins yielded binders with medium to high affinity against all targets, including one with Kd below 10 nM against Rhombotarget A starting from the predicted target structure; three co-crystal structures matched the design models closely (C-alpha RMSD below 1.5 Angstrom). The designs were judged against single modelled target structures [3]. Sahtoe et al. similarly designed scaffolds that bind beta-strand and beta-hairpin segments of amyloid-forming proteins with nanomolar affinity, and showed that an amyloid-beta binder blocked fibril assembly [5]."
+        },
+        {
+          "heading": "The field's stated frontier: dynamics and switches",
+          "text": "Huettemann and Kortemme noted that de novo design now succeeds for binders against many macromolecular targets but must move beyond bimolecular interactions toward bottom-up protein reaction networks; designable protein dynamics, multi-step functionalities and non-equilibrium systems remain challenges [2]. Yang et al. describe a paradigm shift from random selection to computational design, with RFdiffusion, ProteinMPNN and structure-prediction tools available openly, and list switches and nanomachines that integrate binding, conformational change and catalysis among the current challenges [4]. Frank et al. showed that relaxed-sequence-space hallucination yields high-quality backbones of up to 1000 amino acids without retraining, and experimentally validated designed heterodimers [6]."
+        },
+        {
+          "heading": "Protein circuits need orthogonality and composability",
+          "text": "Chen and Elowitz argue that proteins can extend synthetic circuits beyond what gene regulation alone achieves because they can bind, cleave and chemically modify one another and interface directly with endogenous pathways; orthogonality and composability are the principles that allow diverse circuit-level functions from a limited set of engineered components [7]. A de novo binder whose activation of a mammalian receptor does not depend on ligand violates both principles: it is neither gated by the circuit's input nor orthogonal to the receptor's basal state. The design question is therefore how to make the binder conditional on a ligand-stabilised receptor conformation."
+        }
+      ],
+      "limitations": [
+        "Tonic signalling in CAR T cells has been attributed to scFv aggregation, high surface density and off-target cross-reactivity; affinity for the on-target receptor may be a weaker correlate than epitope position or scaffold properties.",
+        "The 1,758 binders vary in scaffold topology, CAR linker, hinge and the epitope each recognises, so affinity is confounded with geometry; the panel may not contain enough affinity-matched designs to test the correlation.",
+        "Chow et al.'s variant screens retained on-target activation while mitigating liabilities; if those variants retain nanomolar affinity, the claim that affinity itself drives tonic signal would be falsified, and conformational or epitope selectivity would be the better explanation.",
+        "Most measurements are in vitro or in mouse models with T-cell activation readouts that have a floor; low-level tonic signalling is hard to quantify and could be missed.",
+        "Deliberately weak binders may fail to assemble the receptor efficiently, so a ligand-gated AND gate could lose sensitivity as well as tonic signal."
+      ],
+      "followups": [
+        "Reanalyse affinity and T-cell activation data across the 1,758-binder panel and test whether basal (no-antigen) activation correlates with on-target Kd independently of target, scaffold and epitope.",
+        "Design matched panels of weak (micromolar) and tight (nanomolar) binders against the same epitope, and test whether tonic signalling tracks affinity while antigen-gated activation shows a threshold.",
+        "Build a two-component AND gate with two weak de novo binders against adjacent epitopes that are both exposed only in the ligand-bound receptor, and compare it with the best single binder.",
+        "Test whether sequence variants that eliminate tonic signal do so by lowering affinity, changing the bound conformation, or occluding the epitope, using cryo-EM or hydrogen-deuterium exchange of binder-receptor complexes."
+      ],
+      "data_sources": [
+        "PDB/EMDB: structures of CAR targets (BCMA, CD19, CD22) and of designed binder complexes for modelling resting and ligand-bound conformers",
+        "AlphaFold Database: predicted apo conformers of target receptors to compare with designed epitopes",
+        "GEO: T-cell activation and single-cell transcriptomic datasets from CAR screens",
+        "Zenodo/Supplementary Tables: published binding affinities and sequence variants of the screened de novo CAR binders"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["protein design", "CAR-T cells", "binders", "tonic signalling", "protein circuits"],
+      "bridge": "Immunity & Clinical Translation — CAR tonic signalling constrains binder design",
+      "related": ["MOL-17-42"]
+    },
+    {
+      "id": "MOL-17-41",
+      "refs": ["M09785", "R01964", "M00570", "M10148", "T00522", "M03919", "T01504", "M10099"],
+      "title": "Unbalanced growth-rate sensitivity across pathway enzymes limits heterologous flux",
+      "card_short": "Match how enzymes scale with growth",
+      "card_text": "Growth rate changes gene expression unequally and can collapse a bistable toggle. If a pathway's first, flux-controlling enzyme scales with growth unlike those downstream, intermediate supply breaks down at fast growth. Matching transcript stability across pathway genes should restore flux.",
+      "significance_if_true": "Microbial metabolic engineering is limited by host physiology: titres, yields and productivities are often below commercial requirements and depend on traits of the host that can limit or boost a pathway [2]. Fermentations move between fast growth (biomass build-up) and slow growth (production), so a design rule that predicts flux only at one growth rate is fragile. If pathway performance is set by the ratio of growth-rate sensitivities of its enzymes, then balancing those sensitivities is a route to growth-coupled production that complements enzyme selection, promoter engineering and dynamic regulation [3,4,5]. It would also connect growth-rate effects on synthetic circuits with the physiological limits of metabolic engineering.",
+      "conjecture": "Flux through a heterologous pathway is limited by imbalance in how each enzyme's expression scales with growth rate, not by absolute abundance: when the first, flux-controlling enzyme is more growth-sensitive than those downstream, intermediates will run short as growth accelerates. Matching growth-rate sensitivities across pathway genes should raise growth-coupled yield more than overexpressing the first enzyme.",
+      "summary": "Two facts about engineered microbes are usually treated separately. First, engineered pathways rarely reach commercial titres, yields and productivities, and performance depends on host physiological traits that can limit or boost a pathway [2]. Second, global growth regulation reshapes gene expression unequally: in a synthetic mutual-repression circuit, a growth-rate-induced bifurcation between monostability and bistability arose from the unbalanced response of gene expression to growth variations [1].\n\nMetabolic engineers know that for a non-native substrate the upstream genes directing flux into central carbon metabolism can be rate-limiting: a semi-synthetic regulon harmonising cellular and engineering objectives gave the highest growth rates and yields with minimal engineering [3]. Dynamic control raises output: optogenetic regulation of the lac operon improved mevalonate and isobutanol production by 24% and 27% over IPTG induction [4], and dynamic multiplexing regulated a heterologous pathway in several dimensions [5]. Full-length-only translation raised 3-hydroxypropionic acid, violacein and lycopene production 1.6- to 2.3-fold [8], and transcription factor condensates improved cinnamic acid production [6]. Each intervenes on expression, but none asks whether pathway enzymes are balanced with respect to growth rate.\n\nThe new claim is that flux balance is a ratio of growth-rate sensitivities. In fed-batch culture the specific growth rate falls as cells move from biomass build-up to production, and each enzyme's abundance changes by a different factor: if the first committed step scales up faster with growth than the next, the intermediate pool is starved at fast growth. Matching growth-rate sensitivity across enzymes, not maximising the first enzyme, should therefore maximise growth-coupled yield. Mammalian pathways face the same issue: in a shotgun screen of millions of combinations, functional valine and isoleucine pathways favoured mitochondrial localisation [7].",
+      "evidence": [
+        {
+          "heading": "Growth rate bifurcates a bistable circuit unequally",
+          "text": "Zhu et al. used a simple synthetic circuit of mutual repression that allows a bistable landscape to ask how global growth regulation affects gene networks and cell-fate decisions. They showed that the landscape experiences a growth-rate-induced bifurcation between monostability and bistability. Theoretical and experimental analyses revealed that this bifurcating deformation arises from the unbalanced response of gene expression to growth variations, and that the path of growth transition across the bifurcation reshapes cell-fate decisions [1]. The mechanism is generic: it does not depend on a specific signalling pathway."
+        },
+        {
+          "heading": "Host physiology limits pathway performance",
+          "text": "Montano Lopez et al. review how microbial chemical production depends on host physiological traits that either impose limitations on engineered biosynthetic pathways or boost their performance, and note that achieving the titres, yields and productivities needed for commercial viability is often challenging [2]. Trivedi et al. studied pentose utilisation in Saccharomyces cerevisiae and found that harmonising cellular and engineering objectives was key to the highest growth rates and yields with minimal engineering; the rate-limiting factors were extrinsic upstream genes that direct pentose flux into central carbon metabolism [3]."
+        },
+        {
+          "heading": "Dynamic and translational control raise output",
+          "text": "Lalwani et al. developed OptoLAC circuits to regulate the lac operon with blue light; applied to metabolic engineering they improved mevalonate and isobutanol production by 24% and 27% respectively compared with IPTG induction in light-controlled fermentations scalable to two-litre bioreactors [4]. Benzinger et al. used dynamic multiplexing for precise multidimensional regulation of a heterologous metabolic pathway [5]. Yang et al. enforced translation only when both mRNA ends are present; this increased full-length protein synthesis up to 2.5-fold and raised 3-hydroxypropionic acid, violacein and lycopene production 1.6- to 2.3-fold [8]."
+        },
+        {
+          "heading": "Condensates and compartmentalisation adjust expression",
+          "text": "Zhang et al. reported that fusing transcription factors to intrinsically disordered regions produced condensates that buffered growth-mediated dilution and improved production efficiency in a cinnamic acid biosynthesis pathway [6]. Trolle et al. developed shotgun genetic engineering in mammalian cells, screening millions of barcoded pathway combinations for essential amino acid biosynthesis and achieving near-wild-type growth without valine in CHO cells and valine-free growth in Jurkat cells; functional pathways favoured mitochondrial localisation and required integration of tens of kilobases of synthetic DNA [7]. These interventions show how strongly enzyme localisation and expression determine success, without addressing growth-rate-dependent balance."
+        }
+      ],
+      "limitations": [
+        "The unbalanced-response mechanism was established for two mutually repressing transcription factors; whether metabolic enzymes show comparably large differences in growth-rate sensitivity is untested and may be smaller for constitutively expressed genes.",
+        "A pathway's flux may be limited by a single enzyme's catalytic capacity, cofactor supply or precursor availability rather than by expression balance; matching sensitivities would then give little gain.",
+        "Growth-rate perturbations also alter substrate uptake, respiration and proteome allocation, so balancing enzyme expression could be confounded by physiological changes that follow any shift in growth conditions.",
+        "Overexpressing the first enzyme can raise flux even in fast growth by saturating a bottleneck; the prediction that matching sensitivities outperforms it is a comparative claim and could fail where the first enzyme has low specific activity.",
+        "Hosts differ: the evidence comes from E. coli circuits, yeast pentose metabolism and mammalian shotgun screens, and the growth-rate sensitivity of heterologous enzymes may depend on codon usage, chaperones and plasmid copy number."
+      ],
+      "followups": [
+        "Measure enzyme abundance and flux at four or more steady-state growth rates in chemostats for a model pathway, and test whether flux correlates with the balance of growth-rate sensitivities better than with first-enzyme abundance.",
+        "Build isogenic pathways with ribosome binding site strengths or degradation-tuned transcripts chosen so that all enzymes share the same growth-rate sensitivity, and compare against a first-enzyme-overexpressing design across growth rates.",
+        "Test the design in a fed-batch or light-controlled fermentation where growth and production phases are separated, to see whether growth-coupled yield improves most during the fast-growth phase.",
+        "Apply the same analysis to the mammalian shotgun pathways to see whether their favoured mitochondrial localisation alters the growth-rate sensitivity of the first committed step."
+      ],
+      "data_sources": [
+        "GEO: transcriptomic and proteomic datasets of E. coli, yeast and CHO cells grown at steady-state growth rates",
+        "PRIDE/BioStudies: quantitative proteomics of chemostat cultures across dilution rates",
+        "EcoCyc, SGD and BioModels: genome-scale models and measured enzyme parameters for simulating growth-rate-dependent flux balance",
+        "ArrayExpress: published shotgun metabolic engineering datasets with barcoded pathway constructs"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["metabolic engineering", "growth rate", "gene expression", "pathway flux", "synthetic gene circuit"],
+      "related": ["MOL-17-38", "MOL-17-42"]
+    },
+    {
+      "id": "MOL-17-42",
+      "refs": ["M03070", "T03071", "M07132", "T01829", "M09516", "M02753"],
+      "title": "tRNA neochromosome drives ploidy doubling through dosage imbalance with the host genome",
+      "card_short": "Dosage mismatch forces ploidy doubling",
+      "card_text": "Relocating all 275 nuclear tRNA genes onto one ~190 kb neochromosome evoked a potent selective force: spontaneous doubling of cell ploidy. This looks like dosage balancing. Re-matching per-isoacceptor tRNA gene dosage on the neochromosome should let cells grow without genome doubling.",
+      "significance_if_true": "Synthetic yeast chromosomes are built to test what a genome needs and to create cells with new coding capacities [1,6]. If adding a specialised chromosome reliably provokes whole-genome doubling, synthetic-genome designs will drift toward unstable, polyploid states that confound the effects being studied. Explaining the doubling as a dosage balance between tRNA supply and codon demand would make it predictable and avoidable, and would connect synthetic genomics to the evolutionary theory of why whole-genome duplication succeeds. It would also tell designers how to move tRNA genes, and how to tune codon usage on synthetic chromosomes, without triggering a stress response.",
+      "conjecture": "The tRNA neochromosome provokes spontaneous ploidy doubling because relocating all 275 nuclear tRNA genes onto one ~190 kb chromosome creates a dosage imbalance between tRNA supply and the coding demand of the remaining genome; re-matching neochromosome tRNA copy numbers to host codon usage per isoacceptor will allow high growth without ploidy doubling, whereas shifting dosage further should accelerate it.",
+      "summary": "Synthetic yeast genomics has reached chromosomes, not just genes. Schindler et al. built a ~190 kb tRNA neochromosome carrying all 275 relocated nuclear tRNA genes plus 283 rox recombination sites for an orthogonal SCRaMbLE system, and profiled it by tRNA sequencing, transcriptomics, proteomics and Hi-C. They reported evidence of a potent selective force, manifesting as a spontaneous doubling in cell ploidy [1]. Consolidating chromosomes also uncovers unexpected interactions: in a strain carrying 6.5 synthetic chromosomes, a combinatorial interaction between synIII and synX linked transcriptional regulation, inositol metabolism and tRNASerCGA abundance [2], and tethering the 1.45 Mb synIV chromosome to the inner nuclear membrane repressed it chromosome-wide [3].\n\nWhy would a tRNA chromosome drive ploidy doubling? Evolutionary genetics offers dosage balance: when the stoichiometry of interacting components changes, selection favours duplicating the partner. The neochromosome disrupts the native one-gene-per-locus distribution of tRNA genes and changes the ratio between tRNA supply and codon demand. If it delivers tRNAs out of proportion to the rest of the genome, doubling the genome restores that ratio.\n\nThe new claim is mechanistic and testable: ploidy doubling reports a tRNA dosage imbalance, not a generic response to extra DNA. Recoded bacteria show that codon decoding can be altered in living cells [6], and codon usage contributes to genetic code expansion efficiency, with plasmid-based codon compression reducing context dependence in E. coli [4]. Automated design of orthogonal tRNAs adds tools to change tRNA abundance deliberately [5]. Key observation: measure per-isoacceptor tRNA abundance and codon demand in the neochromosome strain before and after ploidy doubling, and test whether restoring matched dosages prevents the doubling.",
+      "evidence": [
+        {
+          "heading": "A tRNA neochromosome and a selective force",
+          "text": "Schindler et al. designed and built a designer chromosome that functions as an additional, de novo counterpart to the native complement of Saccharomyces cerevisiae chromosomes. The ~190 kb tRNA neochromosome houses all 275 relocated nuclear tRNA genes, incorporates orthogonal genetic elements from other yeast species, and carries 283 rox recombination sites for an orthogonal tRNA SCRaMbLE system. After construction they obtained evidence of a potent selective force, manifesting as a spontaneous doubling in cell ploidy. tRNA sequencing, transcriptomics, proteomics, nucleosome mapping, replication profiling, FISH and Hi-C were used to characterise the neochromosome's behaviour and function [1]."
+        },
+        {
+          "heading": "Synthetic chromosomes uncover tRNA-linked interactions",
+          "text": "Zhao et al. consolidated multiple Sc2.0 synthetic chromosomes into a strain carrying 6.5 synthetic chromosomes and used CRISPR D-BUGS to map phenotypic variants caused by designer modifications. After fine-mapping a bug in synthetic chromosome II, they discovered a combinatorial interaction associated with synIII and synX that links transcriptional regulation, inositol metabolism and the abundance of tRNASerCGA [2]. Zhang et al. synthesised synIV, a 1,454,621-bp chromosome, and found that tethering it to the inner nuclear membrane through its loxPsym sites repressed transcription of the whole chromosome [3]. These results show that changing the dosage or location of tRNA genes and synthetic sequences perturbs the host's regulatory economy."
+        },
+        {
+          "heading": "Recoded genomes depend on tRNA supply",
+          "text": "Venter et al. review synthetic genomics as the construction of viruses, bacteria and eukaryotic cells with synthetic genomes; recoded E. coli able to incorporate multiple non-standard amino acids and resistant to phage infection, a yeast strain with a synthetic genome, and minimal bacterial cells all rest on deliberate changes to codon decoding [6]. Costello et al. showed that codon usage is a previously unrecognised contributor to efficient genetic code expansion using non-native codons, and that plasmid-based codon compression with native ribosomes minimises context dependence, enabling 12 mutually orthogonal tRNA-synthetase pairs and more than 100 new-to-nature peptide macrocycles in a biosynthesis platform [4]."
+        },
+        {
+          "heading": "Deliberate control of tRNA dosage in synthetic cells",
+          "text": "Spinck et al. developed Chi-T, a method for the de novo generation of orthogonal tRNAs that segments isoacceptor sequences into parts, fixes identity elements and varies the remainder while filtering out host identity elements; they computationally identified new orthogonal tRNAs and engineered an orthogonal pair directing non-canonical amino acid incorporation in response to amber and sense codons with efficiency similar to benchmark genetic code expansion systems [5]. Together with plasmid-based codon compression [4], these tools make it possible to vary tRNA supply and codon demand independently, which is what a direct test of the dosage-balance hypothesis requires. The neochromosome's own rox-SCRaMbLE system provides a further way to re-tune tRNA gene dosage [1]."
+        }
+      ],
+      "limitations": [
+        "Ploidy doubling could be a generic response to carrying an extra chromosome, the loss of native tRNA gene loci, or the rox sites and selection markers used during construction, rather than a tRNA dosage effect; a matched neochromosome lacking tRNA genes would be the control.",
+        "The ~190 kb tRNA neochromosome also carries orthogonal elements from other yeast species and sits in a different chromatin environment, which could alter tRNA expression independently of gene dosage.",
+        "Spontaneous ploidy doubling may reflect selection during construction for faster growth under one laboratory condition rather than an intrinsic imbalance, and may not recur under different selection.",
+        "A correlation between per-isoacceptor tRNA abundance and ploidy would not establish direction; whole-genome doubling could alter tRNA transcription indirectly by changing nuclear volume and rDNA dosage.",
+        "The hypothesis concerns Saccharomyces cerevisiae, whose tRNA gene organisation and codon usage differ from other yeasts and from human cells."
+      ],
+      "followups": [
+        "Measure per-isoacceptor tRNA abundance, aminoacylation and codon demand (ribosome profiling) in the tRNA neochromosome strain before and after ploidy doubling, and compare with a matched neochromosome without tRNA genes.",
+        "Re-tune tRNA gene copy numbers per isoacceptor on the neochromosome, or induce rox-SCRaMbLE, and test whether strains with matched dosages grow well without ploidy doubling.",
+        "Test whether ploidy changes seen in multi-chromosome Sc2.0 strains correlate with the tRNA genes relocated onto the synthetic chromosomes.",
+        "Delete or amplify individual tRNA genes in the neochromosome strain to shift dosage further and test whether ploidy doubling occurs sooner or is suppressed."
+      ],
+      "data_sources": [
+        "GEO/ArrayExpress: tRNA-seq, RNA-seq, proteomics and Hi-C datasets from the yeast tRNA neochromosome and Sc2.0 synthetic chromosome studies",
+        "Saccharomyces Genome Database: native tRNA gene copy numbers per isoacceptor and codon usage tables for S. cerevisiae",
+        "PRIDE: mass-spectrometry proteomics of Sc2.0 strains across consolidation steps",
+        "PDB: structures of yeast tRNA synthetases and tRNA complexes for interpreting identity elements"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["synthetic genome", "tRNA", "yeast", "ploidy", "codon usage"],
+      "bridge": "Evolution — gene-dosage balance as a driver of whole-genome duplication",
+      "related": ["MOL-17-41"]
+    },
+    {
+      "id": "MOL-17-43",
+      "refs": ["M03311", "M05975", "M09521", "M09930", "T01661", "K00159", "K00192", "T01506"],
+      "title": "Chromatin state biases DNA recorders, so prime-editing histories under-report silent loci",
+      "card_short": "Recorders inherit chromatin bias",
+      "card_text": "Prime editing varies from near zero to 94% between sites by chromatin marks, and heterochromatin hinders prime editors more than base editors. Recorders built on the two editors should score the same history differently, so raw recorder output must be normalised for position.",
+      "significance_if_true": "DNA recorders promise to recover the history of cells (pathogen exposure, antigen encounters, lineage) from sequencing alone [3,4]. If the efficiency of the writer enzyme depends on local chromatin state by more than an order of magnitude, then the number of recorded events conflates what a cell experienced with where the recorder sits and whether its locus is active. Histories inferred from prime-editing recorders could systematically miss silent or heterochromatic lineages, and comparisons across cell types would be confounded by chromatin differences. Knowing the size and direction of the bias, and using a writer with the opposite bias, would make recorders quantitative.",
+      "conjecture": "The same stimulus recorded at two genomic sites will yield systematically different records: prime-editing recorders will write fewer insertions at H3K9me3-marked or KRAB-silenced loci and more at actively transcribed ones, whereas dCas12a base-editor recorders will be unhindered or enhanced in heterochromatin. A constitutive reference guide RNA should restore comparability across sites.",
+      "summary": "DNA recorders convert transient events into permanent mutations so that a cell's history can be read by sequencing. Prime-editing recorders such as peCHYRON insert variable triplets beside a propagator sequence that activates the next insertion step, so insertions accumulate unidirectionally and indefinitely; they have reconstructed lineage and recorded exposures to biological stimuli [3]. Base-editor recorders built on dCas12a link signals to guide RNA expression and have recorded up to four signals in parallel at a safe-harbor locus [4]. Standardised parts, including balanced 'ten key' pegRNA arrays, now allow recorders with predictable activities [5].\n\nThese technologies assume the writer writes at a rate set by the signal and guide RNA. Position effects break that assumption. Li et al. found prime editing efficiencies from about 0% to 94% for an identical target site and edit across genomic positions, predicted positively by H3K79me2 and negatively by H3K9me3; active transcriptional elongation enhanced editing, and CRISPR silencing or activation before editing decreased or increased efficiency [1]. Wang et al. showed that KRAB/KAP-1/HP-1 heterochromatin, heritably with DNMT3A and DNMT3L, hinders prime editors more than base editors, while base editors were often unhindered or more active in heterochromatin [2].\n\nThe new claim is that recorders are chromatin reporters unless corrected: because the two editor classes respond in opposite directions, one stimulus will be written differently depending on where the recorder sits, and the discrepancy is itself a readout of chromatin state. Insulated chromosomal domains [7] may add domain-level effects. Cas12a, the enzyme behind dCas12a recorders, was first described as Cpf1 [6], and RNA-level toehold-retron recorders are a sequence-only alternative of unknown chromatin sensitivity [8]. Key observation: matched peCHYRON and dCas12a recorders at loci spanning the chromatin range, given the same stimuli.",
+      "evidence": [
+        {
+          "heading": "Position effects span near-zero to 94% for prime editing",
+          "text": "Li et al. used a sensitive method for mapping the genomic locations of randomly integrated reporters to characterise cis-chromatin effects on prime editing, and found massive position effects, with editing efficiencies from about 0% to 94% for an identical target site and edit. Position effects were well predicted by chromatin marks, positively by H3K79me2 and negatively by H3K9me3. Applying a multiplex perturbational framework to DNA repair factors, they identified HLTF as a context-dependent repressor of prime editing. Active transcriptional elongation enhanced prime editing, and CRISPR-mediated silencing or activation before editing robustly decreased or increased efficiency [1]."
+        },
+        {
+          "heading": "Heterochromatin hinders prime editors more than base editors",
+          "text": "Wang et al. compared prime and base editors at isogenic human target sites controlled by specific epigenetic remodelling factors. Heterochromatin imposed by the KRAB/KAP-1/HP-1 axis alone was non-heritable; with the DNA methyltransferases DNMT3A and DNMT3L it became heritable. This heterochromatin mostly hindered prime editors over base editors, with the extended portions of prime-editing guide RNAs contributing to the outcome. Base editors were frequently unhindered or, strikingly, more active at heterochromatin than at euchromatin, an outcome not observed for prime editors or nucleases, and the extent and types of byproducts were contingent on epigenetic context [2]."
+        },
+        {
+          "heading": "Recorders write sequentially and in parallel",
+          "text": "Loveless et al. presented peCHYRON, a DNA recorder in which a prime editor inserts a variable triplet DNA sequence alongside a constant propagator sequence that deactivates the previous and activates the next step of insertion. Insertions accumulate sequentially in a unidirectional order, editing can continue indefinitely, and varied pegRNAs each harbouring unique triplets give high information; constitutive pegRNA expression reconstructed lineage, and inducible pegRNAs accurately recorded exposures to biological stimuli [3]. Kempton et al. used a hyper-efficient dCas12a base editor to record multiple signals in parallel in human cells, including exposure history of CAR T cells and up to four signals at an endogenous safe-harbor locus [4]."
+        },
+        {
+          "heading": "Recorder parts, RNA recorders and the Cas12a origin",
+          "text": "McDiarmid et al. designed libraries of Pol III promoters and guide RNA scaffolds and quantified their activity in multiplex prime editing, identifying thousands of parts and a 'ten key' array with balanced pegRNA activity as predicted from the component parts, intended for molecular recorders and complex circuits [5]. Han and Shipman coupled programmable toehold switches to retron-mediated reverse transcription to convert transient RNA sequences into stable DNA barcodes in living cells [8]. Cas12a, on which dCas12a base-editor recorders depend, was first described as Cpf1, a single RNA-guided endonuclease lacking tracrRNA that uses a T-rich protospacer-adjacent motif and makes staggered double-strand breaks [6]. Disruption of topologically associating domains rewires enhancer-promoter contacts and causes disease [7], implying that recorder output may also depend on which regulatory domain it sits in."
+        }
+      ],
+      "limitations": [
+        "Recorders are commonly integrated at a single chosen locus, often a safe harbor or highly transcribed site; the chromatin bias would then be constant and would cancel when the same recorder is compared across stimuli in the same cells, limiting the practical impact.",
+        "Position effects on prime editing were measured for single edits in randomly integrated reporters; long-term recorders with saturating guide RNA and continuous writing may hide efficiency differences, or cells with silent loci may simply write slowly rather than not at all.",
+        "The opposite chromatin responses of prime and base editors were shown at isogenic sites with defined epigenetic factors; the magnitude in endogenous heterochromatin, especially constitutive heterochromatin and repetitive DNA, may differ.",
+        "Differences between sites could reflect HLTF and DNA repair factor availability, transcription of the reporter itself, or selection during recording, not chromatin marks as such; silencing of the recorder promoter is an alternative explanation.",
+        "The prediction relies on extrapolating from editing efficiency to recorder accumulation; base-editor recorders can have byproducts whose types depend on epigenetic context [2], so the 'unhindered' reading may be too simple."
+      ],
+      "followups": [
+        "Integrate otherwise identical peCHYRON and dCas12a base-editor recorders into a panel of loci spanning the chromatin range, or toggle one locus with CRISPR silencing and activation, deliver the same stimuli and compare insertion counts.",
+        "Co-express a constitutive reference pegRNA to normalise for local editing efficiency and test whether the normalised history recovers the same stimulus intensity across sites.",
+        "Measure the chromatin bias in primary cells, for example CAR T cells, where antigen-exposure histories have been recorded.",
+        "Test RNA-level recorders (toehold-retron) at the same loci to see whether writers acting on RNA avoid the chromatin bias."
+      ],
+      "data_sources": [
+        "GEO: genomic reporting datasets of prime editing position effects and of recorder experiments such as peCHYRON and dCas12a recording",
+        "ENCODE: H3K79me2, H3K9me3, DNMT3A/3L and transcription elongation tracks for human cell lines, to predict editing efficiency at locus level",
+        "SRA/PRJNA: amplicon and long-read sequencing runs of recorder arrays from published studies",
+        "Addgene: peCHYRON and dCas12a base-editor recorder plasmids for matched-locus tests"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["synthetic gene circuit", "molecular recording", "chromatin", "prime editing", "base editing"],
+      "bridge": "Genome architecture — chromatin position effects on editing and TAD insulation",
+      "related": ["MOL-17-37", "MOL-17-39"]
+    },
+    {
+      "id": "MOL-17-44",
+      "refs": ["T02075", "T00599", "T00165", "M02036", "T00031", "K00182"],
+      "title": "Tension-tuned SynNotch receptors close a bistable stiffness feedback loop in fibroblasts",
+      "card_short": "Stiffness sensing turns into stiffness memory",
+      "card_text": "Tension-tuned SynNotch receptors fire only above a chosen picoNewton force, and fibroblasts exert such forces on their matrix. If receptor output drives contraction or matrix stiffening, stiffness above threshold should lock cells ON until the matrix softens below a lower threshold, giving hysteresis.",
+      "significance_if_true": "Fibrosis is driven by reciprocal interaction between cells and a stiffening matrix, and synthetic Notch receptors can now be tuned to fire at specified picoNewton tensions [1]. If coupling such a receptor to a contractile or matrix-remodelling output creates bistable mechanoreciprocity, then stiffness sensing becomes stiffness memory: a transient stiffening insult could lock tissue into a fibrotic state that outlasts the original signal. This would explain hysteresis in fibrotic progression, predict which force thresholds are dangerous, and suggest that interventions lowering matrix stiffness or actomyosin tension could reset the state rather than only slow progression.",
+      "conjecture": "Because tension-tuned SynNotch receptors fire above a defined picoNewton threshold, coupling their output to actomyosin contractility or matrix stiffening will create a self-reinforcing loop in fibroblasts: stiffness-response curves will show hysteresis, so a transient stiffening stimulus will hold cells ON after its removal, and relaxing the matrix or blocking contractility will switch them off.",
+      "summary": "Sloas et al. engineered tension-tuned synthetic Notch receptors by elevating the tension required for activation and combining this with structure-guided mutagenesis, creating receptors with mechanical sensitivities spanning the physiological picoNewton range. Cells expressing them could distinguish tensile forces of different magnitudes and respond with customised transcriptional programmes; the authors designed a decision-making circuit in which fibroblasts differentiated into myoblasts upon stimulation with distinct tension magnitudes, and characterised forces transmitted between cells during Notch signalling [1].\n\nTension-activated transcription can therefore sit on top of a mechanical feedback loop. Fibroblasts pull on their matrix, and stiffer matrices resist this pulling and raise the tension a receptor experiences. If the receptor's output makes the cell pull harder or cross-links the matrix, activation increases the input that caused it. Such a loop is the minimal structure for bistability: a graded input becomes an all-or-none state with a memory of having been above threshold [5]. Tunable engineered hydrogels, with improved physicochemical properties and dynamic modulation [6], provide matrices whose mechanics can be set independently.\n\nThe new claim is that tension-tuned SynNotch can manufacture a fibrotic state that persists through the matrix: cells above threshold stay ON after the initial stiffening insult, and neighbours are recruited. The hypothesis generalises from a decision circuit in which tension magnitude selected a fate [1] to a closed loop in tissue. Clinical interest in circuits for immunomodulation and metabolic disease [3], the need for context-aware control [2] and protein-level outputs that interface directly with endogenous pathways [4] make a deliberately bistable mechanical switch a realistic engineering target.",
+      "evidence": [
+        {
+          "heading": "Tension-tuned SynNotch spans the picoNewton range",
+          "text": "Sloas et al. introduced tension-tuned synthetic Notch receptors that convert extracellular and intercellular forces into specified gene expression changes. By elevating the tension requirements of SynNotch activation and using structure-guided mutagenesis, they designed receptors whose mechanical sensitivities span the physiological picoNewton range. Cells expressing these receptors distinguished between varying tensile forces and responded by enacting customisable transcriptional programmes. The authors built a decision-making circuit in which fibroblasts differentiated into myoblasts upon stimulation with distinct tension magnitudes, and characterised cell-generated forces transmitted between cells during Notch signalling [1]."
+        },
+        {
+          "heading": "Cells generate the force that activates the receptor",
+          "text": "The tension that gates SynNotch is not only imposed from outside: the same study characterised forces that cells generate and transmit between cells during Notch signalling [1]. In a tissue, that means the receptor's own input depends on the cell's contractile state and on the stiffness of the surrounding matrix, which the cell can also modify. Engineered hydrogels with improved physicochemical properties, dynamic modulation and sophisticated architectures offer matrices whose mechanics can be varied to test such loops [6]. Context effects on synthetic devices operate at genetic, cellular and extracellular levels [2]."
+        },
+        {
+          "heading": "Hysteresis in a minimal feedback circuit",
+          "text": "Maretvadakethope et al. analysed a minimal three-gene network that merges a toggle switch and a repressilator and showed, using a thermodynamic formalism and Bayesian inference, that a single-inducer version displays diverse multifunctional dynamics, including coexistence of oscillations and multistability, and can produce more than thirty topologically distinct bifurcation diagrams. They highlighted synthetic capabilities coupling hysteresis with oscillations, criticality and reversibility [5]. This shows that small circuits can support history-dependent output and that hysteresis is an accessible, designable property of synthetic genetic systems rather than a rare anomaly."
+        },
+        {
+          "heading": "Protein-level outputs for a mechanical switch",
+          "text": "Chen and Elowitz argue that proteins can extend synthetic circuits beyond gene regulation because they bind, cleave and chemically modify one another and interface directly and rapidly with endogenous pathways, and that orthogonality and composability allow diverse circuit-level functions from a limited set of components [4]. For a mechanical switch, a protein output such as a contractility regulator or a matrix-modifying enzyme would act quickly, on the timescale of force transmission, unlike a slow transcriptional output. Yin et al. review the therapeutic potential of synthetic gene circuits in solid tumours, T-cell immunomodulation and metabolic disease, together with challenges of safety, specificity, immunogenicity and delivery [3]."
+        }
+      ],
+      "limitations": [
+        "Cells can adapt to sustained force by reorganising their actomyosin cytoskeleton or disassembling the matrix, so an ON state may be self-limiting rather than self-reinforcing; matrix remodelling rates matter.",
+        "SynNotch activation also depends on receptor density, ligand availability and compartmentalisation, so hysteresis could reflect ligand depletion or receptor trafficking rather than mechanics.",
+        "In vivo the extracellular matrix is also stiffened by other cells and by cross-linking enzymes, confounding the cell-autonomous feedback proposed here; the loop must be tested in hydrogels with independently controlled stiffness.",
+        "The tension-tuned receptors were characterised in cultured cells and a differentiation decision, not in fibrosis, and the threshold picoNewton values that trigger pathological activation are unknown.",
+        "Tension at the receptor depends on cell shape, substrate adhesion and shear from flow, which vary between tissues, so stiffness thresholds may not generalise across organs."
+      ],
+      "followups": [
+        "Express tension-tuned SynNotch receptors driving a contractile or matrix-stiffening output in fibroblasts on hydrogels, and measure activation while increasing stiffness linearly and then decreasing it to test for hysteresis.",
+        "Repeat with a receptor whose output is fluorescent only (open loop) to measure the intrinsic tension-response curve without matrix feedback.",
+        "Test whether lowering matrix stiffness or inhibiting actomyosin contractility switches activated cells OFF and reverses the state.",
+        "Measure whether neighbour cells become activated through forces transmitted during Notch signalling, and whether the effect depends on receptor threshold."
+      ],
+      "data_sources": [
+        "GEO: RNA-seq datasets of fibroblasts cultured on hydrogels of varying stiffness and after mechanical unloading",
+        "ArrayExpress: transcriptomic studies of fibrosis models before and after matrix softening or actomyosin inhibition",
+        "PDB/EMDB: structures of the Notch negative regulatory region and engineered SynNotch variants for placing thresholds",
+        "Human Cell Atlas: fibroblast states and matrix gene programmes across fibrotic and healthy tissues"
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": ["synthetic gene circuit", "SynNotch", "mechanobiology", "fibrosis", "bistability"],
+      "bridge": "Matter — tunable hydrogel mechanics as a programmable circuit input",
+      "related": ["MOL-17-38"]
+    }
+  ]
+}

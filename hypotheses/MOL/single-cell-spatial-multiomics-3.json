@@ -1,0 +1,609 @@
+{
+  "chapter": "single-cell-spatial-multiomics",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MOL-19-19",
+      "refs": [
+        "T01794",
+        "T02938",
+        "T03509",
+        "I01122",
+        "G02027",
+        "I00673",
+        "C00039",
+        "T03084",
+        "T00069"
+      ],
+      "title": "Chromatin-only perturbation effects mark latent regulatory states resolved by a second stimulus",
+      "card_short": "Silent chromatin edits predict later responses",
+      "card_text": "Many gene knockouts change chromatin accessibility without changing current mRNA. In macrophages or differentiating cells, these silent chromatin effects should predict who responds to a later inflammatory challenge.",
+      "significance_if_true": "Pooled single-cell perturbation screens usually score hits by changes in baseline mRNA. If a large class of regulatory genes leaves only a chromatin footprint until a second signal arrives, RNA-only screens will systematically miss the factors that set cells' future responsiveness. Identifying them would change how screens for inflammation, immunity and differentiation are designed, and would give a mechanistic handle on priming states that make tissues susceptible to later disease.",
+      "conjecture": "In pooled single-nucleus CRISPR screens that read accessibility and RNA together, a substantial fraction of responsive perturbations will alter enhancer accessibility without changing baseline mRNA; these chromatin-only perturbations will predictably reshape the transcriptional response to a secondary inflammatory or differentiation stimulus, and will be scored as non-hits in RNA-only screens.",
+      "summary": "MultiPerturb-seq captures chromatin accessibility, transcriptome and guide RNA from the same nucleus [1], and SUM-seq co-assays both layers at million-cell scale, including arrayed CRISPR screens of lineage transcription factors [2]. Yet pooled screens still call hits from baseline expression. Chromatin and transcription are not locked together: joint multimodal modelling showed that early developmental genes are tightly controlled by local chromatin, whereas terminal fate genes are titrated without extensive remodelling [3], and BACH1 occupies latent enhancers and establishes accessibility while actively repressing transcription [4].\n\nIf accessibility without transcription is a physiological state, perturbations that remove a priming factor should give a chromatin phenotype with no baseline RNA phenotype, which a second stimulus would reveal. Evidence that latent states can be unmasked includes the BCG vaccination cohort, in which innate responses rose only in people with a dormant baseline immune state [6], stimulus-specific transcription-factor licensing retained in macrophage chromatin days after training [9], and a cancer-resembling priming state in intestinal metaplasia that licenses tumour initiation [7]. What is new is the claim that the baseline accessibility-only class is enriched for deferred transcriptional effects, and that algorithms mapping RNA to accessibility [8] cannot recover this class from baseline transcriptomes.\n\nConfirmation would come from a baseline-plus-restimulation design in which accessibility-only hits diverge transcriptionally after the second stimulus.",
+      "evidence": [
+        {
+          "heading": "Chromatin can be open while transcription is repressed",
+          "text": "BACH1 binds both inactive and active regulatory regions in unstimulated macrophages, including latent enhancers, recruits the NuRD complex and establishes early chromatin accessibility while actively repressing transcription; upon inflammatory stimulation it redistributes in cis to nearby promoters, and Bach1 deletion impaired macrophage polarisation and tissue adaptation in vivo [4]. Joint multimodal modelling of epidermal differentiation and embryonic brain development found that early developmental genes were tightly regulated by the local chromatin landscape, whereas terminal fate genes were titrated without requiring extensive chromatin remodelling [3]."
+        },
+        {
+          "heading": "Screens now read accessibility and RNA in one nucleus",
+          "text": "MultiPerturb-seq captures single-nucleus chromatin accessibility, transcriptome and guide RNA jointly, and was used to identify differentiation genes in a rare paediatric cancer and nominate ZNHIT1 as a reprogramming target [1]. SUM-seq co-assays accessibility and expression in single nuclei at million-cell scale, resolving macrophage M1/M2 regulation and dissecting arrayed CRISPR perturbations of lineage transcription factors in differentiating human iPSCs [2]. ECCITE-seq, which pairs pooled CRISPR screens with mRNA and surface protein, uncovered transcriptional and post-transcriptional control of PD-L1 and showed that KEAP1 and NRF2 mediate its upregulation after interferon-gamma [5]."
+        },
+        {
+          "heading": "Latent states are unmasked by a later stimulus",
+          "text": "In 323 BCG-vaccinated individuals followed for 90 days with chromatin accessibility maps, vaccination boosted innate responses specifically in those with a dormant immune state at baseline [6]. In human macrophages, stimulus-specific transcription-factor licensing in chromatin was still detectable six days after training, although memory of some stimuli was lost by day 11 [9]. In a chromatin accessibility atlas of 650 multistage gastric samples from 439 patients, a cancer-resembling epigenetic priming state in intestinal metaplasia licensed tumour initiation [7]. Benchmarking 14 prediction algorithms on 47 datasets identified LS_Lab as best for chromatin accessibility in most cases, showing the task is tractable but method-dependent [8]."
+        }
+      ],
+      "limitations": [
+        "Accessibility changes at baseline may be passive consequences of subtle transcription or cell-cycle entry rather than priming; time-resolved ordering and cell-cycle-matched controls are needed to exclude this.",
+        "Pooled screens have sparse per-cell accessibility and incomplete guide capture, so apparently chromatin-only hits may partly be false negatives for RNA effects.",
+        "A single secondary stimulus in vitro, for example LPS or interferon-gamma, may not reproduce the tissue signals that normally unmask primed enhancers.",
+        "Most data come from cell lines or iPSC-derived cells; primary human macrophages and primary epithelium may show different decoupling between accessibility and transcription.",
+        "Effect sizes may be small and heterogeneous across donors, as baseline immune states differ substantially between individuals [6]."
+      ],
+      "followups": [
+        "Run a time-course MultiPerturb-seq or SUM-seq experiment with and without a secondary inflammatory stimulus, and test whether baseline accessibility-only hits are enriched for stimulus-induced expression changes.",
+        "Ask whether chromatin-only hits are transcription factors or chromatin factors whose target enhancers are latent, and whether the effect depends on BACH1-like priming.",
+        "Test whether adding baseline accessibility to RNA improves prediction of restimulated responses beyond baseline expression alone.",
+        "Check whether chromatin-only hits in arrayed lineage-transcription-factor screens alter differentiation trajectories without changing baseline expression."
+      ],
+      "data_sources": [
+        "GEO: MultiPerturb-seq guide-linked single-nucleus ATAC and RNA datasets in a paediatric cancer cell model.",
+        "GEO: SUM-seq macrophage polarisation and arrayed CRISPR iPSC datasets.",
+        "GEO: chromatin accessibility and transcriptome maps from the 90-day BCG vaccination cohort.",
+        "GEO: ECCITE-seq PD-L1 CRISPR screen CITE-seq data.",
+        "IGVF Portal and Human Cell Atlas: chromatin-accessibility resources for primary immune cells."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell multi-omics",
+        "perturbation screen",
+        "chromatin accessibility",
+        "transcriptional priming",
+        "macrophages"
+      ],
+      "bridge": "Control theory: lead-lag system identification separates priming from consequence",
+      "related": [
+        "MOL-19-24",
+        "MOL-19-27"
+      ]
+    },
+    {
+      "id": "MOL-19-20",
+      "refs": [
+        "T01630",
+        "T00308",
+        "T03084",
+        "T03742",
+        "G02027",
+        "X01812",
+        "T03263",
+        "K00044",
+        "T02544"
+      ],
+      "title": "Transcriptome-to-surface-protein imputation fails systematically for post-transcriptionally routed proteins",
+      "card_short": "RNA-to-protein imputation misses routed proteins",
+      "card_text": "Models that predict surface protein levels from single-cell RNA work well for many markers. For proteins whose surface level is set by RNA trafficking or localisation, such as PD-L1, the predictions should fail in a predictable, motif-defined way.",
+      "significance_if_true": "Much of single-cell biology now substitutes imputed protein or chromatin for measured protein, and spatial communication maps are built from mRNA alone. If predictability has a biological ceiling set by how a protein is routed and localised, then imputed surface proteomes will be systematically wrong for exactly the proteins that matter therapeutically, such as checkpoint ligands and drug targets. Knowing which proteins can be imputed and which must be measured would guide panel design, biomarker choice and the interpretation of large atlases.",
+      "conjecture": "RNA-to-protein models predict surface abundance well for transcriptionally controlled markers, but for proteins whose surface level is governed post-transcriptionally, such as PD-L1 routed to the membrane via DDX3-AP2 binding of its 3' UTR, zero-shot imputation will be least accurate, and the residual error will be predicted by 3' UTR motifs and subcellular RNA localisation rather than by mRNA abundance.",
+      "summary": "Paired RNA and surface-protein measurement by CITE-seq [8] and probabilistic models such as totalVI [4] promised to connect transcriptional state to cell phenotype. Imputation tools now extend this promise to cells where only RNA was measured: SPIDER predicts more than 2,500 surface proteins from scRNA-seq in a zero-shot, context-agnostic manner and applies this to cell-cell interaction analysis in liver and colorectal cancer [2], sciPENN integrates CITE-seq and scRNA-seq with prediction uncertainty [9], and a benchmark of 14 algorithms on 47 datasets placed totalVI and scArches best for protein abundance [3].\n\nThe missing variable is regulation after transcription. Single-cell proteomics of the developing human brain found extensive transcriptome-proteome discordance across cell types, particularly for neurodevelopmental disorder genes, with proteins showing higher cell-type specificity than mRNA [1]. Perturbation readouts expose the mechanism: ECCITE-seq found transcriptional and post-transcriptional modes of PD-L1 regulation [5], and DDX3 recruits AP2 to the PD-L1 mRNA 3' UTR to route the protein to the cell surface, so knockdown reduces surface PD-L1 and causes intracellular accumulation [6]. RNA and protein localisation also diverge under stress [7].\n\nWhat is new is the claim that per-protein predictability is a function of regulatory class, not only of expression level or antibody quality. Accuracy should be bimodal across CITE-seq datasets, with a low-accuracy class enriched for trafficking-dependent proteins whose 3' UTRs carry binding motifs for RNA-binding factors, and localisation features should rescue prediction.",
+      "evidence": [
+        {
+          "heading": "RNA-to-protein imputation is now routine",
+          "text": "CITE-seq introduced oligonucleotide-labelled antibodies that read surface epitopes and transcripts in the same cell [8]. totalVI models the paired CITE-seq measurements jointly, including protein background and batch effects, and was evaluated on more than 100 surface proteins in mouse spleen and lymph nodes [4]. SPIDER imputes over 2,500 surface proteins from transcriptomes in a zero-shot, context-agnostic manner and uses them for cell type annotation, biomarker discovery and cell-cell interaction analysis in hepatocellular carcinoma and colorectal cancer [2]. sciPENN provides CITE-seq and scRNA-seq integration, protein prediction and imputation with uncertainty estimates [9]. A benchmark of 14 prediction algorithms on 47 datasets found totalVI and scArches best for protein abundance [3]."
+        },
+        {
+          "heading": "Proteomes and transcriptomes disagree across cell types",
+          "text": "Label-free single-cell mass spectrometry of the developing human brain reached about 800 proteins per cell even in small prenatal neurons and documented extensive transcriptome-proteome discordance across cell types, particularly for genes associated with neurodevelopmental disorders; proteins had markedly higher cell-type specificity than their mRNA counterparts [1]. At the subcellular level, combined RNA and protein localisation mapping across 31,839 transcripts and 5,314 proteins during the unfolded protein response showed that RNA and protein distributions are dynamic and not interchangeable, with ER-localised transcripts more efficiently recruited to cytosolic granules [7]."
+        },
+        {
+          "heading": "Trafficking routes proteins after the mRNA is made",
+          "text": "In ECCITE-seq screens, KEAP1 and NRF2 mediated PD-L1 upregulation after interferon-gamma stimulation, and the multimodal readout was needed to identify both transcriptional and post-transcriptional modes of checkpoint regulation [5]. DDX3 recruits the adaptor protein AP2 to the 3' UTR of PD-L1 mRNA and is required for cell-surface PD-L1: DDX3 knockdown compromised interferon-gamma-induced surface PD-L1, and DDX3 depletion or 3' UTR truncation increased coatomer binding and intracellular accumulation of the protein [6]. Such mechanisms decouple transcript abundance from the membrane protein that antibodies and functional assays detect."
+        }
+      ],
+      "limitations": [
+        "Apparent imputation failures may be technical: antibody-derived tag background, epitope masking and low transcript counts produce poor correlation without any regulatory cause, so models must be compared at matched expression level.",
+        "The benchmarked prediction algorithms were trained on the same tissues they test; zero-shot claims rest on a limited number of cross-context evaluations, so the size of the failure class is uncertain.",
+        "PD-L1 is one well-characterised case; whether trafficking control affects enough proteins to change atlas-level conclusions is unknown.",
+        "Single-cell mass spectrometry measures total protein, not surface protein, so discordance in brain proteomes may not generalise to membrane proteins of immune cells.",
+        "Post-transcriptional regulation may be transient, for example after interferon exposure, so accuracy could depend on the activation state of the sample."
+      ],
+      "followups": [
+        "Compute per-protein observed-versus-predicted correlation across public CITE-seq datasets and test whether the low-accuracy tail is enriched for secretory and trafficking-related genes and 3' UTR RNA-binding motifs.",
+        "Ask whether adding subcellular RNA localisation or perturbation data improves prediction of the failure-class proteins.",
+        "Test directly whether disrupting the DDX3-AP2 interaction changes predicted but not measured PD-L1 ranks in a CITE-seq experiment.",
+        "Compare imputed surface proteomes with surfaceome-specific proteomics in primary immune cells."
+      ],
+      "data_sources": [
+        "GEO: public CITE-seq datasets of human bone marrow and peripheral blood mononuclear cells with matched RNA and antibody-derived tags.",
+        "GEO: ECCITE-seq PD-L1 CRISPR screen data with paired transcript and surface protein.",
+        "ProteomeXchange/PRIDE: label-free single-cell mass spectrometry data from the developing human brain.",
+        "GEO: the 47 single-cell multi-omics datasets used in the multi-omics prediction benchmark.",
+        "ENCODE eCLIP and RNA-binding-protein motif resources for annotating 3' UTR features."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell multi-omics",
+        "CITE-seq",
+        "surface proteome",
+        "post-transcriptional regulation",
+        "imputation"
+      ],
+      "bridge": "Cell biology: subcellular RNA localisation and cargo trafficking as missing inputs",
+      "related": [
+        "MOL-19-26",
+        "MOL-19-27"
+      ]
+    },
+    {
+      "id": "MOL-19-21",
+      "refs": [
+        "X10394",
+        "T03012",
+        "C08284",
+        "G01591",
+        "C10339",
+        "M02102",
+        "G01928",
+        "G01032",
+        "C08475"
+      ],
+      "title": "Epimutation burden in DNMT3A-mutant clones measures mitotic age and forecasts myeloid neoplasia",
+      "card_short": "Clonal epigenetic clocks tick faster in CH",
+      "card_text": "Stochastic cytosine methylation changes accumulate as haematopoietic stem cells divide. Clones carrying DNMT3A mutations should carry more of them than expected for their age, giving a clone-level clock that predicts who progresses to myeloid cancer.",
+      "significance_if_true": "Clonal haematopoiesis is common with age and raises the risk of leukaemia and cardiovascular disease, yet most carriers never progress and current risk tools rely on mutation status, blood counts and biochemistry. A clone-level measure of how many divisions a mutant clone has undergone, read from its own DNA methylation, would turn a static snapshot into a measure of clonal history. It would also help resolve whether inflammation and atherosclerosis drive clone expansion or merely accompany it, and could be used to monitor preventive therapy.",
+      "conjecture": "In human clonal haematopoiesis, DNMT3A-mutant haematopoietic stem cell clones accrue stochastic CpG epimutations faster in calendar time than wild-type clones, through more divisions or lower maintenance fidelity, so their epimutation-derived mitotic age exceeds chronological age; this excess is detectable years before diagnosis and predicts progression to myeloid neoplasm beyond clone size and blood counts.",
+      "summary": "DNA methylation can be read as a history of cell divisions. EPI-Clone showed that some CpGs reflect differentiation while others undergo stochastic epimutations that act as digital barcodes; across 230,358 single cells, human clones with and without driver mutations formed one spectrum of age-related expansions with similar lineage biases [1]. MethylTree reconstructs lineages from epimutations at nearly 100% accuracy and found about 250 stem cell clones in native mouse blood [2].\n\nThe rate of epimutation accumulation is itself informative. A mechanistic model of blood methylation attributed age-related patterns to stem cell divisions; people with accelerated epigenetic ageing had reduced ratios of stem cell pool size to division rate, a ratio that scaled with maximum lifespan across 11 mammals [3]. Somatic mutation and methylation drift are coupled, and mutation-based age estimates agree with epigenetic clocks [9]. Two findings in clonal haematopoiesis sit in tension: atherosclerosis-associated inflammation raised stem cell division rates, calculated to yield a 3.5-fold increased risk of clonal haematopoiesis by age 70 [6], yet a six-year human cohort found that atherosclerosis extent did not affect mutant clone expansion [5].\n\nWhat is new is using each clone's own epimutation load as a division counter: within one donor, DNMT3A-mutant clones should carry higher epimutation density than wild-type clones of the same age, and this excess should predict progression in cohorts such as the UK Biobank participants in whom pre-neoplastic changes appear years before diagnosis [4].",
+      "evidence": [
+        {
+          "heading": "Epimutations are natural, heritable clonal barcodes",
+          "text": "EPI-Clone discovered that DNA methylation of a subset of CpGs reflects cellular differentiation, whereas another subset undergoes stochastic epimutations and serves as digital barcodes of clonal identity; across mouse and human haematopoiesis and 230,358 single cells it showed that old mouse myeloid bias was restricted to a small number of expanded clones while many young-like clones persisted, and that human clones with and without driver mutations of clonal haematopoiesis showed similar lineage biases [1]. MethylTree reconstructed lineage histories at nearly 100% accuracy from epimutations and found about 250 stem cell clones in native mouse blood [2]."
+        },
+        {
+          "heading": "Blood methylation drift tracks stem cell division dynamics",
+          "text": "SCARLET modelled how methylation changes in blood arise and propagate through haematopoietic stem cell divisions and found that individuals with accelerated epigenetic ageing have a reduced ratio of stem cell pool size to division rate; across 11 mammalian species this ratio scaled with maximum lifespan, suggesting that stem cell dynamics rather than maintenance efficiency drive methylation rates [3]. In 9,331 humans, CpG mutations coincided with methylation change at the mutated site and pervasive remodelling out to about 10 kilobases on either side, and mutation-based age predictions agreed with epigenetic clocks [9]."
+        },
+        {
+          "heading": "Clone dynamics, instability and early detection of neoplasia",
+          "text": "In mice and humans with atherosclerosis, haematopoietic stem cell division rates were increased; the measured elevation was calculated to produce a 3.5-fold increased risk of clonal haematopoiesis by age 70, and Tet2-deficient cells expanded faster under chronically elevated haematopoietic activity [6]. In a six-year longitudinal cohort of healthy middle-aged individuals, a clonal haematopoiesis mutation conferred increased risk of de novo femoral atherosclerosis, whereas atherosclerosis did not affect mutant cell expansion [5]. Among 454,340 UK Biobank participants, 1,808 developed a myeloid neoplasm within 15 years, with disease-specific changes detectable years before diagnosis [4]. In glioma, local methylation disorder was positively associated with genetic instability and accelerated progression [7]; human stem cell clones can also keep stable lineage-restricted contributions for years [8]."
+        }
+      ],
+      "limitations": [
+        "Epimutation density per cell depends on the cell state of the profiled cells, and DNMT3A-mutant clones are myeloid-biased, so a clone-level excess could reflect differentiation composition rather than more divisions.",
+        "Variant allele frequency already indexes clone size; the hypothesis survives only if epimutation load adds predictive information beyond it and beyond chronological age and blood counts.",
+        "DNMT3A mutations may alter methylation at the specific CpGs scored as epimutations, creating circularity between genotype and clock reading.",
+        "The atherosclerosis findings come from different designs, mouse models with increased haematopoietic activity and a six-year human imaging cohort, so the direction of causation remains uncertain.",
+        "Hypomethylating drugs and cytotoxic therapy reset methylation and would confound clock readings in treated patients."
+      ],
+      "followups": [
+        "Calibrate an epimutation clock in clonal haematopoiesis by measuring single-CpG epimutations in sorted mutant and wild-type clones from the same donor, ideally longitudinally.",
+        "Test in DNMT3A R882H knock-in haematopoietic cells whether the per-division epimutation rate is elevated relative to wild type at matched division counts.",
+        "Ask whether anti-inflammatory therapy lowers the slope of clone-level epimutation accumulation.",
+        "Compare DNMT3A-mutant with TET2-mutant clones to separate proliferation-driven from fidelity-driven clock acceleration."
+      ],
+      "data_sources": [
+        "UK Biobank: blood DNA methylation, whole-exome sequencing and linked haematology records for myeloid neoplasm risk.",
+        "GEO: EPI-Clone and MethylTree single-cell DNA methylation datasets of mouse and human haematopoiesis.",
+        "TCGA-LAML and Beat AML: DNA methylation profiles with mutation annotation of acute myeloid leukaemia samples.",
+        "GEO: single-cell methylation and transcriptome atlases of human bone marrow.",
+        "TOPMed: whole-genome sequencing data with clonal haematopoiesis mutation calls."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "clonal haematopoiesis",
+        "DNA methylation",
+        "lineage tracing",
+        "epigenetic clock",
+        "myeloid neoplasia"
+      ],
+      "bridge": "Evolution: somatic clonal demography and selection transferred to clonal haematopoiesis",
+      "related": [
+        "MOL-19-22",
+        "MOL-19-25"
+      ]
+    },
+    {
+      "id": "MOL-19-22",
+      "refs": [
+        "G01619",
+        "X11873",
+        "M04586",
+        "X22369",
+        "G01401",
+        "M10263",
+        "X10394"
+      ],
+      "title": "mtDNA heteroplasmy is a lineage barcode biased by cell-state-dependent selection",
+      "card_short": "mtDNA clone trees are biased by cell state",
+      "card_text": "Mitochondrial DNA variants are widely used as natural clonal barcodes. Because damaging variants are purged only in cells that depend on mitochondrial respiration, heteroplasmy should shift systematically across cell states, biasing the clones recovered in lineages with high oxidative metabolism.",
+      "significance_if_true": "Somatic mitochondrial DNA mutations are one of the few natural clonal markers available for human tissues, and they are being used to reconstruct lineage trees and clonal dynamics in blood and tumours. If the same variant is kept or lost at different rates in different cell states, then mitochondrial trees built without cell-state information will miscount clones, misplace lineage splits, and confound selection with drift. Knowing the sign and size of this state dependence would turn the bias into a measurement of how each cell state relies on oxidative phosphorylation.",
+      "conjecture": "In human blood and its progenitors, cells carrying the same somatic mtDNA variant will show state-dependent heteroplasmy: mutant load will decline along lineages and cell states that depend most on oxidative phosphorylation, and persist or rise in more glycolytic states, so mtDNA-based lineage trees built without conditioning on cell state will undercount clones in oxidative lineages.",
+      "summary": "Single-cell multi-omics of mitochondrial DNA disorders showed that pathogenic mtDNA deletion heteroplasmy follows purifying selection across T-cell states in vivo and between haematopoietic and erythroid progenitors, which showed cell-type-specific gene regulatory adaptations [1]. In dividing cells engineered with synonymous or nonsynonymous complex I variants, populations purged nonsynonymous variants in standard culture but maintained synonymous ones; lineage heteroplasmy stayed stable as population heteroplasmy shifted, indicating cell-level selection, and cells could be forced to accumulate truncating complex I heteroplasmy where loss of complex I activity benefits fitness [2]. In Drosophila, a somatic bottleneck during neurogenesis amplified heteroplasmy variability between neurons, with purifying selection during segregation [3].\n\nUSP30-modulated mitophagy limited inheritance of a mouse mtDNA mutation, and high heteroplasmy impaired the ubiquitin-proteasome system [4]; loss of Tfam, Opa1 or Polg triggers an integrated stress response only partly mediated by ATF4 [6]. Reviews propose somatic mtDNA mutations as clonal markers [5], and nuclear epimutation lineage tracing can independently resolve clones in the same blood cells [7].\n\nWhat is new is that heteroplasmy is a dynamic, state-dependent trait rather than a neutral barcode. Combined with a nuclear lineage record, it separates selection from drift: within one clone, heteroplasmy should be lower in oxidative progeny states than in glycolytic ones. A within-clone comparison across cell states, with a metabolic perturbation that flips the sign, would confirm it.",
+      "evidence": [
+        {
+          "heading": "Pruning of pathogenic mtDNA depends on blood cell state",
+          "text": "A multi-omics approach quantified mtDNA deletions alongside cell state in 206,663 single cells from six patients with single large-scale mtDNA deletions; it revealed purifying selection of pathogenic deletion heteroplasmy and distinct metabolic vulnerabilities across T-cell states in vivo, validated in vitro, and extended to haematopoietic and erythroid progenitors, which showed cell-type-specific gene regulatory adaptations [1]. In Drosophila, single-molecule mtDNA imaging showed a somatic bottleneck during neurogenesis that amplified heteroplasmy variability between neurons, while purifying selection accompanied segregation in neurogenesis and oogenesis [3]."
+        },
+        {
+          "heading": "The sign of selection is set by environment",
+          "text": "In cells engineered with synonymous or nonsynonymous complex I mtDNA variants, populations purged nonsynonymous variants in standard culture but maintained synonymous ones, and single-cell tracking showed that individual lineage heteroplasmy stayed stable while population heteroplasmy shifted, indicating cell-level selection; in environments where loss of complex I activity benefits fitness, cells were forced to accumulate high levels of truncating complex I heteroplasmy [2]. A mouse mtDNA mutation underwent purifying selection modulated by Usp30 during the maternal-zygotic transition, and inhibiting USP30 unleashed mitophagy and reduced mutant mtDNA in high-heteroplasmy cells [4]. A CRISPR screen of mtDNA maintenance genes showed that integrated stress responses to Tfam, Opa1 and Polg loss were only partly ATF4-mediated [6]."
+        },
+        {
+          "heading": "Clonal markers need a neutral yardstick",
+          "text": "Single-cell multi-omics reviews propose leveraging somatic mtDNA mutations as clonal markers to resolve cellular population dynamics in complex human tissues [5]. Nuclear epimutation-based lineage tracing offers an independent lineage record in the same blood cells, reconstructing the haematopoietic hierarchy and clonal trajectories across mouse and human haematopoiesis [7]. If mtDNA heteroplasmy drifts only neutrally within a clone, it should agree with the epimutation-based tree; systematic disagreement between the two trees in specific cell states would measure selection on the mitochondrial variant."
+        }
+      ],
+      "limitations": [
+        "Heteroplasmy estimated from single-cell RNA or multiome data is noisy because mtDNA coverage and copy number vary between cells, which can create apparent state-dependent differences.",
+        "Somatic mtDNA variants are concentrated in the control region and homoplasy is common, so identical variants shared by different clones can mimic selection.",
+        "Most direct evidence of purifying selection comes from a rare deletion syndrome, engineered cells or Drosophila; common variants in healthy aged humans may be largely neutral.",
+        "Cross-sectional data cannot separate selection during differentiation from drift in stem cell clones.",
+        "T-cell states differ in proliferation and mitochondrial mass, and total mtDNA content may change the measured heteroplasmy fraction."
+      ],
+      "followups": [
+        "Jointly reconstruct nuclear epimutation lineages and mtDNA heteroplasmy in the same single cells from human bone marrow and blood, and compare clade heteroplasmy across differentiated cell states.",
+        "Manipulate oxidative phosphorylation dependence, for example galactose versus glucose, hypoxia, complex I inhibitors or USP30 inhibition, and ask whether the state dependence of heteroplasmy flips.",
+        "Ask which nuclear gene-regulatory programmes in T-cell states predict the strength of purifying selection.",
+        "Test whether conditioning mtDNA trees on cell state changes estimated clone counts and lineage splits."
+      ],
+      "data_sources": [
+        "GEO: single-cell multi-omics datasets of blood and immune cells from patients with single large-scale mtDNA deletions.",
+        "GEO: EPI-Clone and MethylTree single-cell DNA methylation datasets with paired transcriptomes.",
+        "Human Cell Atlas bone marrow single-cell multiome resources.",
+        "gnomAD and 1000 Genomes mitochondrial variant catalogues for population heteroplasmy.",
+        "GEO: engineered complex I mtDNA variant datasets with single-cell heteroplasmy tracking."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "mitochondrial DNA",
+        "heteroplasmy",
+        "lineage tracing",
+        "single-cell multi-omics",
+        "purifying selection"
+      ],
+      "bridge": "Ecology: context-dependent selection gradients across niches applied to mtDNA clones",
+      "related": [
+        "MOL-19-21",
+        "MOL-19-23"
+      ]
+    },
+    {
+      "id": "MOL-19-23",
+      "refs": [
+        "X15714",
+        "X10386",
+        "X07882",
+        "X21173",
+        "X10008",
+        "T03012"
+      ],
+      "title": "Hox-locus methylation encodes limb positional memory misread as fibroblast subtype",
+      "card_short": "Positional memory as fibroblast subtype",
+      "card_text": "Adult connective tissue cells remember their embryonic position along the body, partly through HOX genes and their methylation. In stromal atlases, this heritable positional memory should be read as separate fibroblast subtypes, and transient morphogen exposure should rewrite it in one direction.",
+      "significance_if_true": "Fibroblast atlases now describe dozens of subtypes across organs and body sites, and these labels are used to interpret wound healing, fibrosis, ageing and regeneration. If a major axis of that diversity is embryonic position rather than cell identity, then atlas annotations, organoid models and regenerative cell therapies will need to specify positional origin as a state variable, and disease associations of particular fibroblast subtypes could reflect body-site vulnerability rather than a distinct cell type.",
+      "conjecture": "In adult mammalian connective tissue, Hox-cluster DNA methylation and chromatin encode a heritable body-site positional memory that dominates fibroblast subtype structure in stromal atlases; transient exposure to a morphogen such as Shh or retinoic acid during injury or culture will flip this state in one direction, and reprogramming will be detected as a coordinated shift in Hox locus methylation and accessibility.",
+      "summary": "In axolotl limb regeneration, residual Hand2 primes posterior cells to form a Shh centre after amputation and Shh sustains Hand2; transient Shh converts anterior cells to a posterior-memory state more readily than the reverse [2]. Positional atlases of axolotl and mouse limbs show that regional signatures mirror embryonic patterns and reside largely in connective tissue fibroblasts [3]. In mice, Hox-A expression with Hox-A locus hypermethylation is maintained in somite-derived muscles and satellite cells into adulthood; Hoxa10 inactivation caused genomic instability and mitotic catastrophe, and its loss in satellite cells reduced regeneration only in somite-derived muscles [1].\n\nSingle-cell multi-omics has exposed discrepancies between epigenomic layers: a human body atlas of 3D genome structure and DNA methylation in 86,689 nuclei from 16 tissues found extensive discrepancies between cell types delineated by the two layers [4]. Spatial co-profiling of DNA methylome and transcriptome in mouse embryos and brain showed both concordant and distinct spatial patterns [5], and epimutation-based lineage tracing can separate heritable clone identity from cell state [6].\n\nThe new claim is that much of what is called fibroblast subtype in stromal atlases is a stable, methylation-encoded positional memory laid down in development. The strongest Hox-methylation axis should track anatomical site, persist through passaging, and be reprogrammed directionally by transient morphogen exposure, testable by paired single-cell methylome and transcriptome profiling of fibroblasts along the limb or trunk.",
+      "evidence": [
+        {
+          "heading": "Hox methylation retains embryonic origin in adult muscle",
+          "text": "Hox-A cluster expression accompanied by DNA hypermethylation of the Hox-A locus was robustly maintained in adult mouse somite-derived muscles and their satellite cells, recapitulating embryonic origin, and separated somite-derived from cranial-mesoderm-derived satellite cells by Hoxa10 expression. Hoxa10 inactivation led to genomic instability and mitotic catastrophe in mouse and human cells, and satellite-cell Hoxa10 ablation reduced regeneration of somite-derived but not cranial-mesoderm-derived muscles [1]. Adult mouse and axolotl limb atlases showed regional positional signatures mirroring developmental patterns, hosted largely by connective tissue fibroblasts [3]."
+        },
+        {
+          "heading": "Positional memory is a directional positive-feedback state",
+          "text": "In axolotl limb regeneration, posterior cells retain Hand2 from development, which primes them to form an ectopic Shh signalling centre; Shh is upstream of Hand2 during regeneration and Hand2 is sustained after Shh is shut down. Transient exposure of anterior cells to Shh during regeneration kick-started an ectopic Hand2-Shh loop and produced lasting competence to express Shh, showing that positional memory is reprogrammed more easily from anterior to posterior than the reverse [2]."
+        },
+        {
+          "heading": "Layers disagree and clones can be tracked without transgenes",
+          "text": "Multiomic profiling of 86,689 single nuclei from 16 human tissues identified 35 major and 206 cell subtypes and revealed extensive discrepancies between cell types delineated by DNA methylation and by 3D genome structure, suggesting that the role of different epigenomic features in cell identity varies by lineage [4]. Whole-genome spatial co-profiling of DNA methylation and transcriptome in mouse embryogenesis and postnatal brain revealed both concordant and distinct spatial patterns of the two modalities [5]. MethylTree reconstructs lineages from DNA methylation epimutations at nearly 100% accuracy, allowing positional and clonal inheritance to be separated [6]."
+        }
+      ],
+      "limitations": [
+        "Hox-A methylation in muscle was described for satellite cells and somite-derived tissue, so it may reflect myogenic lineage rather than limb position in general.",
+        "Body-site differences in fibroblast atlases can arise from cell composition, donor genetics, UV exposure or mechanical load rather than positional memory.",
+        "The directional reprogramming result comes from axolotl regeneration and may not transfer to mammalian scar-forming repair or to culture.",
+        "Methylation differences at Hox loci could be consequences of altered transcription rather than the memory mark itself.",
+        "Opposite causal ordering is possible: cell culture may select pre-existing positional states, which would mimic reprogramming."
+      ],
+      "followups": [
+        "Profile single-cell methylomes and transcriptomes of mouse limb fibroblasts along the anterior-posterior and proximal-distal axes, and test whether Hox methylation clusters track position after controlling for lineage markers.",
+        "Expose anterior fibroblasts or limb progenitors to transient Shh or retinoic acid and ask whether Hox methylation and accessibility shift coordinately in one direction.",
+        "Ask whether passaging human site-specific fibroblasts retains Hox methylation and whether it predicts regenerative versus fibrotic behaviour.",
+        "Test whether Hoxa10 or its downstream programme is required to preserve chromatin stability in human limb fibroblasts as it is in satellite cells."
+      ],
+      "data_sources": [
+        "GEO: human body single-cell atlas of 3D genome structure and DNA methylation across 16 tissues.",
+        "GEO: spatial DNA methylome and transcriptome datasets of mouse embryogenesis and postnatal brain.",
+        "GEO: MethylTree single-cell DNA methylation datasets.",
+        "Human Cell Atlas and Tabula Sapiens multi-organ fibroblast datasets with anatomical site annotations.",
+        "GEO: axolotl and mouse limb positional gene expression atlases."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "DNA methylation",
+        "chromatin",
+        "positional memory",
+        "fibroblast",
+        "cell atlas",
+        "Hox genes"
+      ],
+      "bridge": "Regeneration biology: positional information (Hand2-Shh) transferred to mammalian atlases",
+      "related": [
+        "MOL-19-27",
+        "MOL-19-21"
+      ]
+    },
+    {
+      "id": "MOL-19-24",
+      "refs": [
+        "C00039",
+        "M03713",
+        "I02085",
+        "I00673",
+        "T00069",
+        "T00067",
+        "G00100"
+      ],
+      "title": "Lactate-H3K18la trained immunity underlies the pre-cancerous epigenetic priming state",
+      "card_short": "Lactylation may prime pre-cancerous epithelium",
+      "card_text": "Pre-cancerous mucosa contains cells in a cancer-like chromatin state that licenses tumour initiation. The same lactate-driven histone mark and NAD+ metabolism that create trained immunity in macrophages may install and maintain that state in epithelial cells.",
+      "significance_if_true": "Most cancers arise from chronically inflamed pre-cancerous lesions, and chromatin changes that mark the earliest primed cells are among the first signs of risk. If this priming uses the same lactate and NAD+ machinery that creates trained innate immunity, then interventions that alter lactate or NAD+ metabolism, together with acid suppression, could be tested for chemoprevention, and chromatin-based memory would be recognised as a property of epithelial cells as well as myeloid cells.",
+      "conjecture": "In inflamed pre-neoplastic human mucosa, epithelial cells acquire a heritable, trained-like state marked by H3K18la and H3K4me3 at inflammatory enhancers through the lactate-NAD+-KDM5A axis; this state is the chromatin substrate of the cancer-resembling priming state that licenses tumour initiation, and blocking lactate production or histone lactylation will reverse it in organoids and delay transformation.",
+      "summary": "The earliest chromatin event in gastric tumorigenesis may already be described. In a chromatin accessibility atlas of 650 multistage samples from 439 patients, a cancer-resembling epigenetic priming state in intestinal metaplasia licensed tumour initiation, and a refractory epigenomic subtype showed a gastric lineage-mimicking phenotype driven partly by FOSL2, which upregulates H+/K+ ATPase transporters, creates an acidic milieu and suppresses CD8+ T cells [1]. Intestinal metaplasia is chronically inflamed, and metabolic stress may install such priming.\n\nIn myeloid cells, trained monocytes and macrophages show H3K18la mainly at distal regulatory regions; it persists after removal of the training stimulus, tracks trained transcription on restimulation, lasts 90 days after BCG vaccination, and is blocked by inhibiting lactate production or histone lactylation [2]. Training raises nuclear NAD+, which inhibits KDM5A, sustaining H3K4me3 and accessibility at inflammatory promoters; NAMPT inhibition impairs trained immunity and nicotinamide mononucleotide rescues it in aged mice [3]. In 323 BCG-vaccinated people, vaccination boosted innate responses only in those with a dormant baseline state [4]; macrophage memory is stimulus-specific and partly lost by day 11 [5]; untrained cells eventually catch up [6]; and interferon-pathway cytokines causally drive epigenetic age acceleration [7].\n\nThe new claim is that epithelial cells in pre-neoplastic mucosa run the same programme, making priming a trained-like memory open to metabolic intervention; tests include H3K18la at primed enhancers of intestinal metaplasia and reversal by LDHA or p300 inhibition.",
+      "evidence": [
+        {
+          "heading": "A pre-cancerous chromatin state licenses tumour initiation",
+          "text": "A chromatin accessibility atlas of 650 multistage samples from 439 patients delineated epigenetic switches across stepwise gastric tumorigenesis; a cancer-resembling epigenetic priming state in intestinal metaplasia licensed subsequent tumour initiation, and advanced tumours fell into three epigenomic subtypes with distinct immunotherapy sensitivity. The refractory pseudo-gastric subtype showed a gastric lineage-mimicking phenotype governed in part by FOSL2, which upregulated H+/K+ ATPase transporters, sculpted an acidic milieu and suppressed CD8+ T cells; FOSL2 depletion or the acid blocker vonoprazan sensitised tumours to immunotherapy [1]."
+        },
+        {
+          "heading": "Lactate and NAD+ install durable innate immune memory",
+          "text": "In BCG-trained human monocytes and macrophages, H3K18la was enriched mainly at distal regulatory regions, persisted after removal of the training stimulus, and was strongly associated with trained transcription on restimulation; pharmacological inhibition of lactate production or histone lactylation blocked trained immunity, and H3K18la persisted in vivo 90 days after BCG vaccination [2]. Training elevated nuclear NAD+, which binds and inhibits KDM5A, sustaining H3K4me3 and chromatin accessibility at inflammatory gene promoters; NAMPT inhibition impaired trained immunity and its antitumor activity, and nicotinamide mononucleotide rescued the defect in aged mice [3]."
+        },
+        {
+          "heading": "Memory is specific, kinetic and variable between people",
+          "text": "In 323 individuals profiled over 90 days after BCG vaccination, chromatin accessibility maps showed that vaccination boosted innate responses specifically in people with a dormant baseline immune state rather than providing a general boost [4]. In human macrophages, stimulus-specific transcription-factor licensing in chromatin persisted six days after training, while memory of some stimuli was lost by 11 days [5]. Single-molecule imaging of 90,857 macrophages from 26 donors showed trained cells transcribed response genes earlier after restimulation but untrained cells eventually caught up [6]. Mendelian randomisation implicated interferon-pathway cytokines as causal drivers of epigenetic age acceleration [7]."
+        }
+      ],
+      "limitations": [
+        "H3K18la and the NAD+-KDM5A axis have not been directly measured in epithelial cells of these lesions; the priming state could be sustained by continued inflammatory signalling rather than cell-intrinsic memory.",
+        "Lactate in the tumour microenvironment is produced by tumour cells, myeloid cells and microbiota, so lactate-linked associations may not be cell-autonomous.",
+        "FOSL2-driven acidity could be a consequence rather than a cause of the refractory subtype, and acid suppression might act independently of lactylation.",
+        "Mouse models and iPSC organoids may not reproduce human intestinal metaplasia, whose cellular origins are debated.",
+        "LDHA or p300 inhibitors have broad effects on proliferation and on many chromatin marks, so specificity will be hard to establish."
+      ],
+      "followups": [
+        "Map H3K18la and H3K4me3 by spatial CUT&Tag across human intestinal metaplasia, dysplasia and gastric cancer, alongside the chromatin accessibility priming state.",
+        "Treat human gastric organoids or primary metaplasia cells with lactate, LDHA inhibitors or p300 inhibitors and ask whether the primed accessibility programme appears or disappears.",
+        "Ask whether nicotinamide mononucleotide or NAMPT modulation alters acquisition of the priming state.",
+        "Test whether the vonoprazan or FOSL2 effect depends on histone lactylation."
+      ],
+      "data_sources": [
+        "GEO: chromatin accessibility atlas of multistage gastric tumorigenesis and matched spatial transcriptomics.",
+        "GEO: BCG vaccination cohort chromatin accessibility and transcriptome data from 323 individuals.",
+        "GEO: trained human macrophage datasets including single-molecule RNA imaging and bulk chromatin profiling.",
+        "TCGA-STAD: stomach adenocarcinoma molecular and clinical profiles.",
+        "Human Cell Atlas stomach single-cell and spatial datasets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "multi-omics",
+        "trained immunity",
+        "histone lactylation",
+        "epigenetic priming",
+        "gastric cancer"
+      ],
+      "bridge": "Immunology: trained immunity (H3K18la) transferred to pre-cancerous epithelium",
+      "related": [
+        "MOL-19-19",
+        "MOL-19-25"
+      ]
+    },
+    {
+      "id": "MOL-19-25",
+      "refs": [
+        "G01928",
+        "G01591",
+        "C00039",
+        "G01929",
+        "X25438",
+        "N00297",
+        "E02713",
+        "X28400",
+        "X10008"
+      ],
+      "title": "Local DNA methylation disorder is an early-warning signal of malignant state transitions",
+      "card_short": "Methylation disorder as early warning of tipping",
+      "card_text": "Pre-cancerous cells may look normal in their mean expression while their epigenetic state recovers ever more slowly from perturbations. Rising cell-to-cell methylation disorder, and whether it is spatially patchy or salt-and-pepper, should warn that a tissue is close to switching into a malignant state.",
+      "significance_if_true": "Pre-cancerous lesions are common and most never progress, yet current risk assessment captures only a fraction of those that will. A quantitative early-warning indicator built from DNA methylation, a stable mark, could be added to pathology reporting and clinical trials of chemoprevention. More broadly, it would test whether malignant transformation in human tissue obeys the same bifurcation dynamics as physical and ecological tipping points, and whether tissue architecture governs whether a lesion tips or stays resilient.",
+      "conjecture": "In pre-neoplastic human epithelia, rising cell-to-cell variance of local DNA methylation at lineage-identity enhancers precedes and predicts the switch to a malignant transcriptional state; spatially, a salt-and-pepper, unstructured disorder pattern will mark lesions that tip, whereas patchy, patterned disorder will mark lesions that remain stable or regress.",
+      "summary": "Epigenetic instability is a feature of aggressive cancer. In 11 adult gliomas, single-cell DNA methylomes and transcriptomes showed that local DNA methylation disorder was elevated in more aggressive tumours, linked to transcriptional disruption and altered during the environmental stress response; hypoxia and irradiation increased disorder and shifted cell states, genetic and epigenetic instability were positively associated, and higher disorder tracked accelerated progression [1]. Malignant transcriptional states in glioma are epigenetically encoded and heritable, hierarchical in IDH-mutant tumours and more plastic in IDH-wild-type glioblastoma [4]; single-cell methylation and chromatin atlases show coordinated change across brain cell types [5]. Yet disorder has been treated as a correlate of progression, not as a dynamical signal.\n\nOther fields offer a framework. In more than 1,000 humans, the wake-to-sleep transition followed bifurcation dynamics with a tipping point preceded by critical slowing down [6]. In a microbial community evolved for over 4,000 generations, tipping points themselves could evolve [7], and spatial pattern formation can let systems evade tipping points [8].\n\nThe new claim is that local methylation disorder is an early-warning signal of critical slowing down in pre-neoplastic tissue, with spatial structure carrying the sign: disorganised salt-and-pepper noise indicates loss of resilience, whereas organised patches indicate a system that may evade tipping. Spatial methylome-transcriptome co-profiling [9], chromatin priming maps across multistage tumorigenesis [3] and cohorts with preclinical windows [2] make this testable.",
+      "evidence": [
+        {
+          "heading": "Methylation disorder predicts glioma aggression",
+          "text": "Integrating 914 single-cell DNA methylomes, 55,284 single-cell transcriptomes and bulk multi-omic profiles across 11 adult IDH-mutant and IDH-wild-type gliomas, local DNA methylation disorder was associated with cell-to-cell methylation differences, was elevated in more aggressive tumours and linked to transcriptional disruption; glioma cells under hypoxia or irradiation increased disorder and shifted cell state, and increased disorder was associated with accelerated disease progression [1]. Multimodal single-cell profiling showed that glioma transcriptional states are epigenetically encoded and heritable, hierarchical in IDH-mutant glioma and plastic in IDH-wild-type glioblastoma [4]."
+        },
+        {
+          "heading": "Tipping points are preceded by critical slowing down",
+          "text": "Analysing electroencephalography as a trajectory in a normalised feature space, the transition from wake to sleep followed bifurcation dynamics with a distinct tipping point preceded by critical slowing down, validated in two independent datasets with more than 1,000 participants and used to predict sleep onset in real time with seconds resolution and over 0.95 average accuracy [6]. In a two-species microbial community of Escherichia coli and Saccharomyces cerevisiae propagated for over 4,000 generations, coevolution shifted the community's tipping point, potentially promoting stability or accelerating collapse [7]."
+        },
+        {
+          "heading": "Spatial pattern can signal resilience, not only collapse",
+          "text": "A review of tipping points argued that spatial self-organisation through pattern formation can help complex systems evade tipping, so that certain spatial patterns are signals of resilience rather than collapse [8]. Spatial co-profiling of DNA methylation and the transcriptome in the same tissue section at near single-cell resolution produced DNA-RNA maps of mouse embryogenesis and postnatal brain, revealing both concordant and distinct spatial patterns and region-specific methylation-mediated transcriptional regulation [9]. In human histology, chromatin accessibility switches already define a pre-cancerous priming state in intestinal metaplasia [3], and myeloid neoplasia changes are detectable in blood years before diagnosis [2]."
+        }
+      ],
+      "limitations": [
+        "Local disorder rises with cell-type mixing, differentiation gradients, copy-number changes and low methylation coverage, so it could index cellular composition or aneuploidy rather than distance to a bifurcation.",
+        "Critical slowing down is a noisy indicator that gives false positives in short or non-stationary series, and cross-sectional patient cohorts cannot directly observe recovery time.",
+        "Methylation disorder in gliomas may be a consequence of rapid turnover and stress in aggressive tumours rather than a cause or predictor of the transition.",
+        "Spatial pattern metrics depend on tissue architecture, digestion and sectioning, and are not yet standardised.",
+        "Even if the association holds, it is unknown whether the signal adds predictive value beyond histology, mutation status and clinical risk factors."
+      ],
+      "followups": [
+        "Measure disorder and its spatial autocorrelation in retrospective cohorts of pre-neoplastic lesions with known outcomes, such as Barrett's oesophagus, gastric intestinal metaplasia and oral leukoplakia, and test whether they add predictive value beyond grade and mutations.",
+        "Use longitudinal or organoid lineage-traced systems to ask whether disorder rises before the transcriptional state switch.",
+        "Simulate gene-regulatory networks with methylation noise to ask which spatial statistics best separate excitable from bistable regimes.",
+        "Ask whether experimentally increasing methylation disorder, for example by partial DNMT1 inhibition, makes cells more likely to tip under stress."
+      ],
+      "data_sources": [
+        "GEO: single-cell DNA methylation and transcriptome datasets from adult diffuse gliomas.",
+        "GEO: spatial DNA methylome and transcriptome datasets of mouse embryogenesis and postnatal brain.",
+        "TCGA-LGG and TCGA-GBM: DNA methylation and expression data with outcome data.",
+        "GEO: human brain single-cell DNA methylation and 3D genome atlas.",
+        "GEO: multistage gastric tumorigenesis chromatin accessibility atlas with clinical outcomes."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "DNA methylation",
+        "spatial multi-omics",
+        "critical transitions",
+        "pre-cancer",
+        "epigenetic heterogeneity"
+      ],
+      "bridge": "Physics: critical-slowing-down early-warning signals transferred to epigenomes",
+      "related": [
+        "MOL-19-24",
+        "MOL-19-21"
+      ]
+    },
+    {
+      "id": "MOL-19-26",
+      "refs": [
+        "T02053",
+        "T02102",
+        "T01088",
+        "G02027",
+        "X01812",
+        "T01630",
+        "T00308",
+        "K00044"
+      ],
+      "title": "mRNA-only communication maps misassign the sender cells of checkpoint and surface ligands",
+      "card_short": "Protein co-profiling fixes ligand sender calls",
+      "card_text": "Ligand-receptor maps built from spatial transcriptomics assume that mRNA marks the cell that presents the ligand. For checkpoint and other surface proteins whose level is set after transcription, measuring protein in the same section should move a sizeable share of sender calls to different cells.",
+      "significance_if_true": "Spatial communication maps are being used to explain who signals to whom in tumours, lymphoid organs and developing tissues, and are starting to guide target and biomarker selection. If mRNA-only maps systematically attribute surface and secreted ligands to the wrong cells, then many interaction networks and therapeutic hypotheses will need re-derivation. Co-measuring protein and RNA at the same coordinates would provide the ground truth and define which ligands can safely be inferred from mRNA.",
+      "conjecture": "In spatial transcriptomics, ligand-receptor inference from mRNA alone systematically misidentifies the sender cells of surface and secreted proteins whose abundance is set post-transcriptionally; co-profiling protein and RNA at the same coordinates will reassign a substantial minority of checkpoint-ligand interactions, such as PD-L1, to cells that are transcriptionally low but protein-high.",
+      "summary": "Spatial multi-omics now reads protein and transcriptome from the same tissue section. Spatial CITE-seq profiled 189 proteins and the whole transcriptome in mouse tissues and 273 proteins in human tissues, revealing spatially distinct germinal centre reactions in tonsil and early immune activation in skin after COVID-19 mRNA vaccination [1]. SPOTS combines spatial transcriptomics with protein profiling and improved signal resolution, clustering and differential expression over unimodal measurement [2]. MiP-seq detects DNA, RNA and proteins simultaneously at subcellular resolution [3].\n\nThe ligand a T cell sees is the protein on its neighbour's surface, not the transcript. ECCITE-seq screens uncovered transcriptional and post-transcriptional modes of checkpoint regulation and showed that KEAP1 and NRF2 mediate PD-L1 upregulation after interferon-gamma [4]. DDX3 recruits the adaptor AP2 to the 3' UTR of PD-L1 mRNA to route the protein to the cell surface; knockdown reduced surface PD-L1, and DDX3 depletion or 3' UTR truncation caused intracellular accumulation [5]. Single-cell proteomics has shown transcriptome-proteome discordance and higher cell-type specificity for proteins than mRNA [6], while one workflow imputes surface proteins from RNA for interaction analysis [7].\n\nThe new claim is that this imputation is least valid where spatial communication inference is most used: checkpoint and surface ligands in lymphoid and tumour tissues. Paired protein-RNA spatial data should show many mRNA-low, protein-high senders, and mRNA-only maps should be biased toward transcriptionally active cells; the original epitope-transcript readout [8] is the template for ground truth.",
+      "evidence": [
+        {
+          "heading": "Protein and RNA can be read in the same tissue section",
+          "text": "Spatial CITE-seq profiled 189 proteins together with the whole transcriptome across mouse tissues and 273 proteins in human tissues, uncovering spatially distinct germinal centre reactions in tonsil and early immune activation in skin at the site of COVID-19 mRNA vaccination [1]. SPOTS simultaneously measured whole-transcriptome spatial expression and protein markers and substantially improved signal resolution, cell clustering and power to detect differential expression across tissue regions relative to unimodal measurement [2]. MiP-seq simultaneously detected DNA, RNA, proteins and biomolecules at subcellular resolution and was used for a spatial multi-omics atlas of mouse brain integrated with calcium imaging [3]."
+        },
+        {
+          "heading": "Surface protein levels are often set after transcription",
+          "text": "ECCITE-seq, which combines pooled CRISPR screens with single-cell mRNA and surface protein measurement, identified both transcriptional and post-transcriptional modes of checkpoint regulation and showed that KEAP1 and NRF2 mediate PD-L1 upregulation after interferon-gamma stimulation [4]. DDX3 recruits the adaptor protein AP2 to the 3' UTR of PD-L1 mRNA and is required for cell-surface PD-L1: DDX3 knockdown compromised interferon-gamma-induced surface PD-L1, while DDX3 depletion or 3' UTR truncation increased coatomer binding and caused intracellular accumulation of the protein [5]. Because such routing intervenes after transcription, mRNA level alone cannot reveal which cell presents PD-L1."
+        },
+        {
+          "heading": "Workflows impute protein from RNA for interaction mapping",
+          "text": "Label-free single-cell mass spectrometry of the developing human brain revealed extensive transcriptome-proteome discordance across cell types, particularly for neurodevelopmental disorder genes, and proteins showed markedly higher cell-type specificity than their mRNA counterparts [6]. SPIDER imputes more than 2,500 surface proteins from single-cell transcriptomes in a zero-shot manner and demonstrates applications including cell-cell interaction analysis in hepatocellular carcinoma and colorectal cancer [7]. These tools, and the CITE-seq framework that first paired epitopes and transcripts in single cells [8], make it tempting to treat imputed protein as if it had been measured in spatial data."
+        }
+      ],
+      "limitations": [
+        "Spatial protein panels cover a few hundred antibodies at most, chosen a priori, so reassignment can be quantified only for ligands on those panels.",
+        "Antibody signals in spatial CITE-seq include background and may detect intracellular as well as surface protein, so protein-high cells are not necessarily presenting ligand.",
+        "For many secreted ligands, mRNA and protein may agree well, so the size of the misassigned minority is unknown.",
+        "Reassigned interactions need functional validation, for example by blocking antibodies in tissue slices; statistical inference alone cannot show that a protein-high cell signals to its neighbour.",
+        "Distances, diffusion of secreted factors and receptor expression on the receiving cell all add uncertainty that is independent of ligand measurement."
+      ],
+      "followups": [
+        "Quantify per-ligand concordance between mRNA and protein in public spatial CITE-seq and SPOTS datasets and estimate the fraction of sender calls that change when protein is used.",
+        "Build a panel enriched for checkpoint and surface ligands and test whether protein-based sender maps better predict T-cell state, distance or exhaustion in tumours.",
+        "Validate reassigned senders by immunohistochemistry or by antibody blockade in organotypic slices.",
+        "Ask whether RNA-binding proteins or 3' UTR features predict which ligands are discordant spatially."
+      ],
+      "data_sources": [
+        "GEO: spatial CITE-seq datasets of human tonsil and skin.",
+        "GEO: SPOTS spatial transcriptome and protein datasets.",
+        "NCBI SRA: MiP-seq mouse brain spatial multi-omics data.",
+        "Human Protein Atlas: immunohistochemistry and single-cell RNA data for ligand concordance.",
+        "GEO: CITE-seq datasets of human tumours and peripheral blood mononuclear cells."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "spatial multi-omics",
+        "spatial proteomics",
+        "cell-cell communication",
+        "immune checkpoint",
+        "PD-L1"
+      ],
+      "bridge": "Clinical pathology: protein-first IHC logic transferred to spatial cell-cell communication",
+      "related": [
+        "MOL-19-20",
+        "MOL-19-19"
+      ]
+    },
+    {
+      "id": "MOL-19-27",
+      "refs": [
+        "X21173",
+        "X25438",
+        "T03509",
+        "T03084",
+        "X10008",
+        "T01630",
+        "C00039"
+      ],
+      "title": "DNA methylation and 3D genome each dominate cell identity in different lineages",
+      "card_short": "Identity rests on different layers by lineage",
+      "card_text": "In single-cell atlases, cell types defined by DNA methylation and by three-dimensional genome structure often disagree. The disagreement should be lineage-specific: one epigenomic layer carries identity in myeloid or endodermal cells, the other in neurons, and transcription will follow the dominant layer.",
+      "significance_if_true": "Multi-omic atlases seek a single taxonomy of human cell types built from several molecular layers. If different lineages rely on different epigenomic layers to preserve identity, then integration methods that weight layers equally will blur exactly the distinctions that matter, and cell reprogramming or cancer dedifferentiation will start by disrupting different regulators in different lineages. Knowing which layer is dominant would guide which assay to use for classification, which chromatin regulators to target in disease, and how to interpret layer-discordant cells.",
+      "conjecture": "Cell identity rests on different epigenomic layers in different lineages: DNA methylation dominates in myeloid and endodermal cells, whereas 3D genome architecture dominates in neurons; at loci where the two layers disagree, transcription follows the lineage-dominant layer, and perturbing that layer will change identity only in the lineages it dominates.",
+      "summary": "A human body atlas of 3D genome structure and DNA methylation in 86,689 single nuclei across 16 tissues identified 35 major and 206 cell subtypes and found extensive discrepancies between cell types delineated by the two layers, suggesting that their role in cell identity may vary by lineage [1]. In adult human brain, single-cell methylation and chromatin conformation in 517,000 cells from 46 regions defined 188 cell types with concordant changes across methylation, accessibility, conformation and expression [2].\n\nDiscrepancy may be structured rather than noise. Joint modelling of expression and accessibility in single cells showed that the influence of local accessibility on transcription varies between loci: early developmental genes were tightly regulated by local chromatin, whereas terminal fate genes were titrated without extensive remodelling [3]. Spatial co-profiling of DNA methylation and RNA in mouse embryos and brain showed sequence-, cell-type- and region-specific methylation-mediated regulation [5].\n\nThe new hypothesis is directional. Dividing myeloid cells maintain methylation through replication via DNA methyltransferases, whereas long-lived post-mitotic neurons may instead lock identity into 3D architecture. This predicts that the unique information each layer carries about RNA-defined identity is higher for methylation in myeloid and endodermal lineages and higher for 3D structure in neuronal lineages, and that RNA-based prediction of the other layer [4] fails most where the layers disagree. It also fits proteome data showing higher cell-type specificity for proteins than mRNA [6] and tumour epigenomic subtypes defined by accessibility alone [7].",
+      "evidence": [
+        {
+          "heading": "Two epigenomic layers disagree about cell type",
+          "text": "Multiomic profiling of 3D genome structure and DNA methylation in 86,689 single nuclei across 16 human tissues identified 35 major and 206 cell subtypes and revealed extensive discrepancies between cell types delineated by DNA methylation and by genome structure, suggesting that the role of distinct epigenomic features in maintaining cell identity varies by lineage [1]. In the adult human brain, profiling DNA methylation and chromatin conformation in 517,000 cells from 46 regions identified 188 cell types, with concordant changes across methylation, chromatin accessibility, chromatin organisation and gene expression [2]."
+        },
+        {
+          "heading": "Transcription follows chromatin at some loci, not others",
+          "text": "Joint probabilistic modelling of multimodal expression and chromatin accessibility in single cells contrasted the two layers along cell-state trajectories in epidermal differentiation and embryonic brain development; it revealed that early developmental genes were tightly regulated by the local chromatin landscape whereas terminal fate genes were titrated without requiring extensive chromatin remodelling [3]. Spatial co-profiling of DNA methylation and the transcriptome in the same tissue section at near single-cell resolution in mouse embryogenesis and postnatal brain revealed sequence-, cell-type- and region-specific methylation-mediated transcriptional regulation [5]."
+        },
+        {
+          "heading": "Prediction from RNA and the weighable layers",
+          "text": "A benchmark of 14 protein-abundance or chromatin-accessibility prediction algorithms and 18 integration algorithms on 47 single-cell multi-omics datasets found totalVI and scArches best for predicting protein abundance and LS_Lab best for predicting chromatin accessibility, showing that neither layer can yet be perfectly imputed from the transcriptome [4]. In the developing human brain, single-cell proteomes showed extensive transcriptome-proteome discordance across cell types and markedly higher cell-type specificity for proteins than for their mRNAs [6]. A chromatin accessibility atlas of 650 samples from 439 patients stratified gastric cancer into three epigenomic subtypes [7]."
+        }
+      ],
+      "limitations": [
+        "Layer discrepancies may reflect technical differences in coverage, feature resolution and normalisation between methylation and 3D genome assays rather than biology.",
+        "The proposed dominance direction is a conjecture built on methylation maintenance biology and has no direct causal test yet.",
+        "Lineage differences could be confounded by donor, age, post-mortem interval or cell composition.",
+        "Atlas cell-type labels derived from RNA define identity circularly; independent functional definitions, for example lineage tracing or perturbation, should be used.",
+        "Tumour and cultured cells have rewired epigenomes, so rules learned there may not hold in normal tissue."
+      ],
+      "followups": [
+        "Compute the unique information each layer carries about RNA-defined cell identity per lineage, and test the predicted myeloid and endodermal versus neuronal pattern.",
+        "Degrade DNMT1 or cohesin/CTCF in myeloid versus neuronal cells with joint single-cell multiome readout and ask which lineage loses identity.",
+        "Track which layer changes first during reprogramming or differentiation toward each lineage.",
+        "Test whether discrepancies between layers coincide with the lineages where RNA-to-epigenome imputation performs worst."
+      ],
+      "data_sources": [
+        "GEO: human body single-cell atlas of 3D genome structure and DNA methylation across 16 tissues.",
+        "GEO: human brain single-cell DNA methylation and 3D genome atlas.",
+        "ENCODE and 4D Nucleome: DNA methylation, chromatin accessibility and conformation data.",
+        "GEO: spatial DNA methylome and transcriptome datasets of mouse embryogenesis and brain.",
+        "GEO: CRISPR perturbations of DNA methyltransferases or cohesin with single-cell multiome readout."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "multi-omics",
+        "cell atlas",
+        "DNA methylation",
+        "3D genome",
+        "cell identity"
+      ],
+      "bridge": "Information theory: unique and redundant information shared across omic layers",
+      "related": [
+        "MOL-19-20",
+        "MOL-19-23"
+      ]
+    }
+  ]
+}

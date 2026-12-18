@@ -1,0 +1,452 @@
+{
+  "chapter": "cell-cycle-dna-repair",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MOL-15-10",
+      "refs": ["C09200", "M06936", "M06534", "C09411", "M07945", "M08050", "M06233"],
+      "title": "Gemcitabine resistance via APOBEC3C/D creates a uracil-gap dependency on UNG2 and REV1-Pol zeta",
+      "card_short": "Resistance bought with uracil gaps",
+      "card_text": "APOBEC3C and APOBEC3D help pancreatic cancer cells survive gemcitabine by deaminating cytidine to uracil to restart stalled forks. I propose the resistant cells then depend on UNG2 and REV1-Pol zeta to survive the uracil gaps they have created, and pay with APOBEC-signature mutations.",
+      "significance_if_true": "Gemcitabine is the mainstay for pancreatic ductal adenocarcinoma and most tumours are refractory, so understanding how cells tolerate it is a first-order clinical question. If resistance is inseparable from a self-inflicted uracil gap load, then it is not a simple gain of repair capacity but exposes a specific dependency that could be hit with a second drug. The hypothesis would also imply that surviving tumour clones necessarily acquire APOBEC-pattern mutations, linking a chemoresistance mechanism to mutagenesis, neoantigen formation and secondary routes of resistance.",
+      "conjecture": "In gemcitabine-treated pancreatic ductal adenocarcinoma, APOBEC3C/3D-dependent fork restart leaves genomic uracil that is processed into single-stranded gaps; consequently APOBEC3C/3D-high tumours are selectively dependent on UNG2 and REV1-Pol zeta for survival, and resistant clones carry an APOBEC-signature mutation burden that scales with deaminase activity.",
+      "summary": "Pancreatic ductal adenocarcinoma (PDAC) cells survive gemcitabine, a replication inhibitor, through cytidine deaminases: genome-scale CRISPR-Cas9 chemical-genetic screens identified APOBEC3C and APOBEC3D as selectively required after gemcitabine, and they act by deaminating nuclear cytidines to support fork restart and repair [1]. The same reaction converts cytosine to uracil, and recent work shows that genomic uracil is not a benign intermediate: in UNG-deficient cells, unprocessed uracil slows forks and provokes PrimPol-dependent repriming, generating single-stranded gaps whose failed repair after ATR inhibition causes fork collapse and death [2,3]. The machinery that cells use to tolerate such gaps is REV1-Pol zeta, a mutagenic translesion complex [5].\n\nWhat is new is the coupling. The literature treats APOBEC3C/3D as helpers of gemcitabine survival and uracil as a replication-stress lesion separately. If the deaminations that enable restart generate the very gaps that must then be bypassed, resistance becomes conditional on the uracil-processing module and on the gap-filling module. Independent evidence that raising the uracil supply is toxic comes from MTHFD2 inhibition, which prevents thymidine production, leads to uracil misincorporation and replication stress, and kills AML cells [4], and from base-excision-repair intermediates becoming dangerous when XRCC1-dependent scaffolding is missing [6]. The key test is whether survival of APOBEC3C/3D-dependent, gemcitabine-tolerant PDAC organoids requires UNG2 and REV1-Pol zeta, and whether it disappears when the deaminases are catalytically dead.",
+      "evidence": [
+        {
+          "heading": "Deaminases are required for gemcitabine tolerance",
+          "text": "In genome-scale CRISPR-Cas9 chemical-genetic screens in PDAC cells, disruption of APOBEC3C or APOBEC3D selectively reduced fitness upon gemcitabine treatment [1]. After gemcitabine, both enzymes deaminate cytidines in the nuclear genome and promote replication-stress resistance and survival by enabling fork restart and repair [1]. The chemical-genetic interaction was absent in non-transformed cells but recapitulated across PDAC lines, PDAC organoids and xenografts, arguing that the deaminase activity is a tumour-selective vulnerability rather than a general effect on proliferation [1]."
+        },
+        {
+          "heading": "Unprocessed uracil slows forks and creates gaps",
+          "text": "In UNG-deficient cells, genomic uracil accumulates, forks slow, and PrimPol-mediated repriming is enhanced, producing single-stranded gaps in nascent DNA [2]. ATR inhibition in these cells blocks repair of the uracil-induced gaps and increases fork collapse and cell death [2]. A subset of cancer cells upregulates UNG2 to suppress genomic uracil and limit replication stress, and these cells are hypersensitive to ATR inhibitors combined with drugs that raise genomic uracil levels [2]. A companion perspective notes that BER removal of uracil creates single-strand breaks that can collapse forks, whereas unprocessed uracil acts directly through fork slowing and ssDNA gaps [3]. Pharmacological MTHFD2 inhibition prevents thymidine production, leads to uracil misincorporation into DNA and replication stress, and kills AML cells [4]."
+        },
+        {
+          "heading": "Gap filling by REV1-Pol zeta is mutagenic and druggable",
+          "text": "BRCA1/2-mutant cells accumulate PrimPol-dependent ssDNA gaps during unperturbed replication, a process that requires the glycosylase SMUG1 and is exacerbated by loss of RAD18 or by inhibiting REV1-Pol zeta with JH-RE-06; JH-RE-06 lowered mutation rates and killed BRCA1/2-deficient cells, including PARP-inhibitor-resistant cells [5]. A 2026 synthesis lists repriming, delayed Okazaki-fragment maturation and BER-derived abasic sites as the main sources of replicative gaps, filled by translesion synthesis or template switching, with persistent gaps driving fork degradation and innate immune activation [7]. XRCC1, for its part, restrains PARP1 on BER intermediates, showing how toxic unprocessed base lesions become without their scaffold [6]."
+        }
+      ],
+      "limitations": [
+        "APOBEC3C/D deaminate cytidine to uracil and can also generate abasic sites; the proposal fails if deamination occurs on ssDNA at active forks and the product is bypassed without ever becoming a uracil gap.",
+        "The deaminases might support survival through mutagenesis of a checkpoint gene rather than through gap processing; if so, catalytically dead enzymes should still support restart, which would refute the dependency logic.",
+        "UNG2 upregulation was associated with suppressed replication stress in some cancer cells [2]; UNG2 may therefore be protective rather than required, so the direction of the dependency has to be established for each tumour context.",
+        "PDAC organoid and xenograft data do not yet include immune pressure, which could alter whether persisting gaps and cytosolic ssDNA are tolerated or immunogenic.",
+        "Gemcitabine itself alters nucleotide pools and DNA integrity, so any APOBEC-like mutation signature in resistant clones could be confounded by the drug's own mutational footprint."
+      ],
+      "followups": [
+        "Test in the PDAC organoids of [1] whether UNG2 or REV3L/REV7 loss is synthetic lethal with APOBEC3C/3D-dependent gemcitabine survival, and whether the phenotype is rescued by catalytically inactive APOBEC3C/D.",
+        "Quantify uracil and ssDNA gaps across S and G2 in gemcitabine-tolerant cells versus isogenic APOBEC3C/D knockouts, using uracil-DNA glycosylase sequencing, single-molecule gap mapping or electron microscopy.",
+        "Ask whether nucleotide-depleting drugs that raise uracil, such as MTHFD2 inhibitors [4], synergise with low-dose gemcitabine or with ATR inhibitors in APOBEC3C/3D-high PDAC.",
+        "Sequence single clones from resistant organoids to test for enrichment of APOBEC mutational signatures relative to parental lines."
+      ],
+      "data_sources": [
+        "DepMap: CRISPR gene-effect data for APOBEC3C, APOBEC3D, UNG, REV3L and MAD2L2 across PDAC cell lines",
+        "TCGA-PAAD: APOBEC3C/3D expression and APOBEC mutation-signature fractions in pancreatic tumours",
+        "GEO: datasets from the PDAC CRISPR-Cas9 gemcitabine chemical-genetic screens and organoid experiments of [1]",
+        "CCLE/PRISM: gemcitabine sensitivity versus APOBEC3C/APOBEC3D expression across solid tumour lines",
+        "ICGC/TCGA-PAAD whole genomes: APOBEC-signature mutations in treated versus untreated pancreatic cancer"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["uracil", "APOBEC", "replication stress", "pancreatic cancer", "translesion synthesis", "base excision repair"],
+      "bridge": "Evolution: resistance-fitness trade-offs from ecological and insecticide resistance theory",
+      "related": ["MOL-15-11"]
+    },
+    {
+      "id": "MOL-15-11",
+      "refs": ["M10974", "M06218", "M08017", "X07728", "X01863", "M08050", "M00440", "M06233"],
+      "title": "PARP-inhibitor cytotoxicity is set by daughter-strand gaps that BRCA2 repairs and EXO1 destroys",
+      "card_short": "Gaps behind forks decide PARPi killing",
+      "card_text": "PARP inhibitors leave unligated nascent DNA strands behind forks. I propose these daughter-strand gaps are the common currency of PARP-inhibitor killing: BRCA2-RAD51 repairs them after replication, XRCC1-LIG3 fills them and EXO1-MRE11 destroys them, so EXO1 overexpression phenocopies BRCA loss in BRCA-proficient tumours.",
+      "significance_if_true": "Why PARP inhibitors kill some tumours and not others has been argued over as homologous recombination, fork protection or replication gaps. A single lesion class behind forks would reconcile these views and convert a categorical biomarker (BRCA mutation) into a quantitative one (gap creation versus gap clearance). Because EXO1 is overexpressed in many BRCA-proficient tumours, the hypothesis also predicts a larger, currently untreated group that could respond to PARP inhibitors or to EXO1 blockade, and it suggests how to avoid mutagenic resistance.",
+      "conjecture": "The cytotoxic lesion of PARP inhibition is the daughter-strand gap left behind replication forks by unligated Okazaki fragments; PARP-inhibitor sensitivity in BRCA-proficient tumours is therefore a quantitative function of gap creation (Okazaki-fragment maturation capacity, XRCC1 status) versus gap repair (BRCA2-RAD51) and gap destruction (EXO1-MRE11), and EXO1 overexpression should confer PARP-inhibitor sensitivity without BRCA mutation.",
+      "summary": "PARP1 activity in S phase is highest behind forks, where unligated Okazaki fragments are processed, and PARP inhibition reduces the integrity of nascent strands, with an even stronger effect when FEN1 is deleted [1]. A 2026 study shows that olaparib-induced single-strand breaks and gaps lie on very large nascent fragments, that wild-type cells remove them through a BRCA1- and BRCA2-dependent process on chromatin that accumulates RAD51, and that this operates independently of fork reversal or PRIMPOL repriming, hundreds of kilobases behind forks [2]. Separately, replication gaps rather than homologous recombination or fork protection per se were argued to distinguish BRCA-deficient cells: BRCA1-deficient cells have elevated chromatin-associated PARP1 but aberrantly low XRCC1, and 53BP1 loss restores XRCC1-LIG3 [3].\n\nWhat is new is the unification. These observations come from different assays and vocabularies (fragment maturation, synthetic lethality, fork protection), and I propose they describe a single lesion: a post-replicative daughter-strand gap that must be filled by a BRCA2-RAD51-dependent route and that, if it persists, becomes a substrate for nucleases. EXO1 overexpression, recently shown to degrade nascent DNA at ssDNA gaps and reversed forks in BRCA-proficient cells in cooperation with MRE11 and to cause double-strand breaks and genotoxic hypersensitivity [4], would then be a gap destroyer that phenocopies BRCA loss. PARP trapping depends on delayed re-binding of PARP1 to a lesion when other DNA-binding proteins are absent [7], and PARylation of TIMELESS targets it for degradation at forks while its stabilisation causes hyper-resection [5], giving two molecular handles on the same gap pool. The decisive observation is that elevating EXO1, or lowering FEN1 or XRCC1, shifts even a BRCA-proficient cell into PARP-inhibitor sensitivity in proportion to measured daughter-strand gaps.",
+      "evidence": [
+        {
+          "heading": "PARP1 acts on nascent strand discontinuities",
+          "text": "PARP1 activity is greatly elevated in chicken and human S-phase cells deleted for FEN1 and is highest behind replication forks [1]. PARP inhibitors reduce the integrity of nascent DNA in wild-type chicken and human cells and do so more strongly in FEN1-/- cells, where the damage is detected as post-replicative single-strand nicks or gaps [1]. Because Okazaki-fragment maturation proceeds behind the fork, this places PARP1 on a lesion that is spatially and temporally distinct from the stalled fork [1]."
+        },
+        {
+          "heading": "The gaps are repaired post-replicatively by BRCA2",
+          "text": "Olaparib impedes maturation of nascent DNA strands; wild-type human cells counter this by a process that operates on very large nascent fragments and repairs thousands of olaparib-induced single-strand breaks or gaps per genome [2]. The process requires BRCA1 and BRCA2 and is associated with BRCA2-dependent RAD51 accumulation on chromatin, and the gaps arise independently of fork reversal or PRIMPOL repriming [2]. The authors locate the repair hundreds of kilobases behind forks and propose daughter-strand gap protection or repair [2]."
+        },
+        {
+          "heading": "Gap load tracks synthetic lethality",
+          "text": "Replication gaps distinguish BRCA1- or FANCJ-deficient cells that have common repair defects but different PARP-inhibitor responses; gaps disappear on resistance and return on re-sensitisation, and exposing gaps increases PARP-inhibitor toxicity [3]. Unchallenged BRCA1-deficient cells carry elevated poly(ADP-ribose) and chromatin-associated PARP1, but aberrantly low XRCC1 consistent with defective backup Okazaki-fragment processing, and 53BP1 loss restores XRCC1-LIG3 [3]. PARP trapping itself behaves kinetically, reflecting the chance of PARP1 re-binding a damaged site when no other DNA-binding factor has occupied it [7], which fits a gap that XRCC1-LIG3 would normally close. A recent review lists delayed Okazaki-fragment maturation as a primary route to replicative gaps [8]."
+        },
+        {
+          "heading": "EXO1-MRE11 turns the same gaps into breaks",
+          "text": "EXO1 is overexpressed in a significant proportion of tumours and degrades nascent DNA at both single-stranded DNA gaps and reversed forks [4]. This degradation occurs efficiently in BRCA-proficient cells through cooperation with MRE11, and it increases double-strand break formation and hypersensitivity to genotoxic agents [4]. Independently, PARP-dependent PARylation of TIMELESS primes it for proteasomal degradation, and blocking this (PARP inhibition or a PARylation-refractory TIMELESS mutant) lets TIMELESS accumulate at forks and causes replication stress and hyper-resection [5]. XRCC1 normally shields base-excision-repair intermediates from excessive PARP1 engagement [6], reinforcing that scaffold occupancy at a gap decides whether it is closed or trapped."
+        }
+      ],
+      "limitations": [
+        "Olaparib-induced gaps were detected by strand-specific assays in transformed lines; the size of the daughter-strand gap pool in unperturbed primary human cells is unknown, so correlations between EXO1 and PARP-inhibitor sensitivity could be driven by replication stress unrelated to gap repair.",
+        "EXO1 overexpression in tumours could co-vary with proliferation, mismatch-repair status or p53 loss, any of which changes PARP-inhibitor response; isogenic, tuneable EXO1 expression is needed to separate the effect.",
+        "EXO1 has both degradative and resection roles at double-strand breaks; a Pol theta or microhomology-mediated end-joining contribution to the EXO1-high phenotype would complicate the purely gap-destruction reading.",
+        "BRCA2 has multiple roles (homologous recombination, fork protection, gap repair); a defect in one assay may not track the others, and the correlations in [3] were assembled from several cell models.",
+        "PARP-inhibitor cytotoxicity at clinical doses also depends on PARP1 trapping and drug pharmacokinetics, not only on gap load."
+      ],
+      "followups": [
+        "Titrate EXO1 expression in BRCA-proficient, near-diploid cells and measure nascent-strand gaps (strand-specific sequencing, electron microscopy or BrdU-dependent assays) alongside olaparib response at the single-cell level.",
+        "Test whether FEN1 or LIG1 partial loss or XRCC1 depletion creates endogenous daughter-strand gaps and PARP-inhibitor sensitivity in BRCA-proficient cells, and whether EXO1 nuclease inhibition reverses the sensitivity of EXO1-high tumours.",
+        "Ask whether preventing fork reversal (for example by suppressing SMARCAL1, ZRANB3 or DNA-PKcs) changes only fork-proximal degradation or also the post-replicative gap pool.",
+        "Measure whether clinical PARP inhibitors differing in trapping potency produce different gap loads per unit PARP1 occupancy."
+      ],
+      "data_sources": [
+        "DepMap and CCLE: EXO1, FEN1, XRCC1 and BRCA1/2 expression with CRISPR fitness in PARP-inhibitor-treated versus untreated cell lines",
+        "PRISM and GDSC: drug-sensitivity data for olaparib, niraparib, talazoparib and rucaparib across solid tumour lines",
+        "TCGA pan-cancer: EXO1 copy number and expression with homologous-recombination-deficiency scores and BRCA mutation status",
+        "GEO: nascent-strand sequencing and DNA-fibre datasets from the olaparib and FEN1 experiments of [1,2]",
+        "gnomAD and ClinVar: germline XRCC1, LIG3, FEN1 and EXO1 variants to test whether partial loss-of-function alleles associate with PARP-inhibitor toxicity"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["PARP inhibitors", "replication gaps", "BRCA2", "EXO1", "Okazaki fragments", "synthetic lethality"],
+      "bridge": "Computation & Engineering: flux-balance reasoning (creation versus clearance) applied to gap load",
+      "related": ["MOL-15-10", "MOL-15-15"]
+    },
+    {
+      "id": "MOL-15-12",
+      "refs": ["M06926", "M08342", "M08966", "M06298", "M08396", "M07173", "M05498"],
+      "title": "Replication stress activates cGAS-STING through nuclease-liberated fork ssDNA, not through micronuclei",
+      "card_short": "Fork ssDNA, not micronuclei, feeds cGAS",
+      "card_text": "Papers disagree on whether genotoxic stress activates cGAS-STING. I propose the deciding variable is not chromosome mis-segregation into micronuclei but whether nucleases (DNA2, MRE11, EXO1) degrade stalled forks and release ssDNA into the cytosol: protected forks should yield little cGAMP despite high aneuploidy.",
+      "significance_if_true": "Whether chromosome instability is immunogenic is a central question for cancer immunology and for combining DNA-damage drugs with immunotherapy. If cGAS activation is read out from fork degradation rather than from micronuclei, then aneuploidy load is the wrong biomarker and fork-protection status (FANCD2, Abro1, BRCA1/2, IFI16) is the right one. Drugs such as ATR or PARP inhibitors could then shift cGAMP production in either direction depending on which lesion they create, which matters for their combination with checkpoint blockade.",
+      "conjecture": "cGAS-STING activation after replication stress is determined by nuclease-dependent degradation of stalled forks (DNA2, MRE11, EXO1) that releases single-stranded or ribosomal DNA into the cytosol, rather than by the presence of ruptured micronuclei; consequently, restoring fork protection should abolish cGAMP production even when chromosome segregation errors and micronuclei persist.",
+      "summary": "Whether DNA damage and chromosome instability activate cGAS has become contested. One study finds that micronuclei induced by ionising radiation, replication stress or segregation errors bind cGAS but do not produce cGAMP, phosphorylate STING, TBK1 or IRF3, or induce interferon-stimulated genes, even in cells that respond normally to transfected DNA [1]. A new single-cell cGAMP reporter agrees that genotoxic cGAS activation is rare and not driven by enrichment on micronuclei; after mis-segregation it tracks chromosome bridges, and only complex DNA:RNA structures such as R-loops act as ligands [2].\n\nOn the other side, fork degradation in Abro1- or FANCD2-deficient cells produces cytosolic single-stranded DNA, including ribosomal DNA, that activates cGAS-STING in a DNA2-dependent way [3]. IFI16 binds nascent DNA at stalled forks and signals through STING to NF-kB independently of cGAS, while protecting nascent DNA from MRE11, EXO1 and DNA2 [4]. Chromatin-bound cGAS slows forks unless ATM, backed by ATR, releases it by phosphorylating MRE11 [5]. I propose these results describe one axis: the ligand is fork-derived, nuclease-liberated DNA. The testable prediction is that fork protection and nuclease inhibition will dissociate cGAMP from micronuclei counts across perturbations.",
+      "evidence": [
+        {
+          "heading": "Micronuclei are weak or absent cGAS activators",
+          "text": "Micronuclei induced by ionising radiation, replication stress or chromosome segregation errors recruited cGAS to ruptured envelopes but did not yield cGAMP, STING, TBK1 or IRF3 phosphorylation, nuclear IRF3 or interferon-stimulated gene expression, across primary and immortalised lines that responded normally to double-stranded DNA or modified vaccinia virus [1]. Using an improved cGAMP reporter, genotoxic-stress-mediated cGAS activation was a rare event, not driven by enrichment on micronuclei; after chromosome mis-segregation it correlated with bridge association, ionising radiation activated cGAS independently of bridges, and simple DNA:RNA hybrids were inert whereas more complex R-loop structures activated cGAS [2]."
+        },
+        {
+          "heading": "Fork degradation is a cGAS ligand source",
+          "text": "Abro1 and FANCD2 protect stalled forks and limit innate immune signalling; their loss causes nascent-strand degradation, accumulation of cytosolic single-stranded DNA and a cGAS-STING-dependent response that requires DNA2, and the cytosolic DNA includes ribosomal DNA that binds cGAS [3]. IFI16 binds nascent DNA at stalled forks and signals through STING to NF-kB and pro-inflammatory cytokines independently of cGAS; fork remodelling creates a DNA end vulnerable to MRE11, EXO1 and DNA2, and IFI16 protects nascent DNA from all three nucleases [4]. IFI16 is also required for interferon-mediated rescue of fork protection in BRCA-deficient cells [4]. In fatty liver disease, nucleotide pool imbalance drives replication stress with ATR activation and DNA breaks that activate cGAS/STING in proliferating mouse hepatocytes [7]."
+        },
+        {
+          "heading": "cGAS sits on chromatin and is controlled by ATM and ATR",
+          "text": "Chromatin-bound cGAS impedes replication forks unless ATM counters it: after ATM loss, cGAS slows forks, increases nascent DNA fragmentation and activates cytosolic cGAS, all relieved when cGAS can no longer bind chromatin; ATM, with ATR, releases cGAS from chromatin by phosphorylating MRE11, and ATR inhibition in ATM-deficient cells exacerbates replication stress with synthetic lethality and a stimulated interferon response [5]. ATR itself acts on micronuclei by phosphorylating Lamin A/C at Ser395, priming Ser392 for CDK1 and destabilising the micronuclear envelope; ATR inhibition reduces micronuclear rupture, cGAS activation, senescence and natural-killer-cell killing of micronucleus-bearing cancer cells [6]. This makes micronuclear rupture a second, ATR-dependent route to cGAS that must be separated from fork-derived DNA."
+        }
+      ],
+      "limitations": [
+        "The two camps used different readouts (bulk interferon-stimulated genes versus a cGAMP reporter) and different cell lines; cGAS expression varies widely and could explain null results without a biological difference.",
+        "FANCD2 and Abro1 have roles beyond fork protection, and the cytosolic DNA in those cells could come from nucleolar or mitochondrial damage rather than from forks.",
+        "The cGAMP reporter detects rare events in single cells; bulk failure to see STING phosphorylation could reflect timing rather than absence of ligand.",
+        "R-loop-driven cGAS activation [2] suggests that transcription-replication conflicts may be an upstream source shared with fork degradation, so the two cannot always be separated experimentally.",
+        "In tumours with high chromosomal instability, micronuclear rupture may release enough DNA to activate cGAS in a small subset of cells that bulk assays miss."
+      ],
+      "followups": [
+        "Use the cGAMP reporter in BRCA1-, FANCD2- and Abro1-deficient cells, with and without DNA2, MRE11 or EXO1 depletion, and score micronuclei and bridges in the same cells.",
+        "Test whether interferon-mediated restoration of fork protection in BRCA-deficient cells [4] requires cGAS or only IFI16-STING.",
+        "Monitor cGAMP production during ATR inhibition, which reduces micronuclear rupture [6] while increasing ssDNA at forks [5], to ask whether the two routes diverge in time.",
+        "Ask whether R-loops and fork ssDNA converge on the same cytosolic ligand, for example by RNase H1 expression or by removal of fork-associated RNA-DNA hybrids."
+      ],
+      "data_sources": [
+        "GEO: transcriptomes of FANCD2-, Abro1- and BRCA-deficient cells and of ATM-deficient cells treated with ATR inhibitors",
+        "TCGA pan-cancer: cGAS-STING interferon-response signatures against aneuploidy and chromosomal instability scores",
+        "CCLE/DepMap: MB21D1 (cGAS), TMEM173 (STING) and nuclear DNA-sensor expression across cancer cell lines",
+        "cBioPortal: ATM- and BRCA-mutant cohorts with interferon-response and ATR-inhibitor response data",
+        "Human Protein Atlas: cGAS and IFI16 protein and RNA levels in normal and tumour tissues"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["cGAS-STING", "replication stress", "micronuclei", "fork protection", "innate immunity", "aneuploidy"],
+      "bridge": "Immunity & Clinical Translation: cytosolic DNA sensing (cGAS-STING) as a readout of fork degradation",
+      "related": ["MOL-15-13"]
+    },
+    {
+      "id": "MOL-15-13",
+      "refs": ["X02345", "M07559", "X00249", "C01031", "X17311", "X21278", "M06053", "R00012"],
+      "title": "ATR-independent REV7-REV3 and TRESLIN-MTBP brakes determine whether ATR inhibitors kill or only arrest",
+      "card_short": "Backup brakes gate ATR-inhibitor killing",
+      "card_text": "ATR inhibitors help only a minority of high-replication-stress tumours. I propose two ATR-independent brakes, REV7-REV3 at mitotic entry and TRESLIN-MTBP at the S/G2 transition, let stressed cells arrest and survive; tumours low in REV7 or MTBP should enter mitosis with unreplicated DNA and die.",
+      "significance_if_true": "ATR inhibitors are among the most rationally designed replication-stress drugs, yet response rates are modest and biomarkers are poor. If the limiting variable is a set of ATR-independent completion brakes rather than the amount of replication stress, then the field has been measuring the wrong thing, and a simple protein-abundance score (REV7, MTBP, perhaps FOXO activity) could select patients and explain failures of ATR monotherapy. It would also tie replication-stress therapy to the logic of the spindle assembly checkpoint, which is already drugged.",
+      "conjecture": "ATR-inhibitor cytotoxicity requires the loss or inactivity of at least two ATR-independent completion brakes, REV7-REV3 (delaying mitotic entry) and TRESLIN-MTBP (sensing origin firing at the S/G2 transition); tumours that retain REV7-REV3 arrest in interphase and survive ATR inhibition, whereas REV7-low or MTBP-low tumours enter mitosis with under-replicated DNA and die.",
+      "summary": "Canonical thinking holds that ATR-CHK1 is the replication-stress checkpoint, yet ATR inhibition alone produces partial and unpredictable responses, and a combination such as berzosertib plus topotecan gave an objective response rate of 36% (9/25) in small-cell lung cancer, with the highest responses in tumours with enhanced replication stress [4]. Recent work shows the checkpoint is not a single brake. REV7, the MAD2-like subunit of Pol zeta and shieldin, inhibits mitotic entry after replication stress; the effect is most evident when the ATR checkpoint is inhibited, it depends on ligand-induced conformational change and dimerisation, and REV7 deletion causes premature mitotic entry even in unchallenged cells [1]. Separately, TRESLIN-MTBP monitors origin firing and blocks G2 entry from early S phase independently of ATR and CHK1 [2], and FOXO-mediated loss of EMI1 activates APC/C-CDH1 to force exit from S/G2 after mild stress [3].\n\nWhat is new is to treat these as the hidden variables that determine ATR-inhibitor outcome. Their importance is suggested by what happens when cells reach mitosis with unfinished replication: PRIMPOL-driven repriming without S-phase checkpoint engagement causes chromosome instability in M phase [5], TRAIP-TTF2 cleaves and processes under-replicated forks during mitosis [6], and HR-deficient cells upregulate DDIAS to shield ssDNA in mitosis [7]. A prediction follows: ATR-inhibitor sensitivity should map onto REV7 and MTBP status, and not onto replication-stress markers alone.",
+      "evidence": [
+        {
+          "heading": "REV7-REV3 delays mitotic entry when ATR is off",
+          "text": "REV7 (MAD2B/MAD2L2), a subunit of the translesion polymerase zeta and of the 53BP1-shieldin complex, resembles the spindle checkpoint protein MAD2. In chicken and human cells exposed to replication-stress agents, REV7 inhibited mitotic entry, and the effect was most evident when the ATR-mediated checkpoint was inhibited [1]. Like MAD2, REV7 changes conformation on ligand binding, and its checkpoint function depends on its ability to homodimerise and bind its ligands; even in unchallenged cells REV7 deletion caused premature mitotic entry [1]."
+        },
+        {
+          "heading": "ATR-independent S/G2 and exit brakes exist",
+          "text": "TRESLIN-MTBP acts transiently at pre-replication complexes, initiates origin firing and is released after CDC45 recruitment; this dynamic implements a monitor of fork activation and of the rate of origin firing that prevents G2 entry from early S phase independently of ATR/CHK1, and it detects the late-S decline in origin numbers [2]. After mild replication stress, FOXO-mediated inhibition of E2F1 lowers EMI1/FBXO5, prematurely activating APC/C-CDH1 so that S/G2-arrested cells exit rather than enter mitosis [3]. These findings show that cells have several separable gates controlling passage into and through S/G2-M."
+        },
+        {
+          "heading": "Mitotic entry errors are costly and handled in mitosis",
+          "text": "Loss of Pol iota unleashes PrimPol-dependent repriming, accelerating replication and reducing replication-stress signals and S-phase checkpoint activation, and the consequence is chromosome instability in M phase [5]. Mammalian cells frequently enter mitosis before replication has finished; TRAIP ubiquitylates the CMG helicase in mitosis, and TTF2 binds a phosphorylated site on TRAIP to couple it to Pol epsilon, triggering replisome disassembly and a repair route that produces sister-chromatid exchanges [6]. DDIAS, an ssDNA-binding effector of the CIP2A-TOPBP1 complex, shields ssDNA carried into mitosis, its inactivation is synthetic lethal with BRCA1 or BRCA2 deficiency, and HR-deficient tumours upregulate it [7]."
+        },
+        {
+          "heading": "Response to ATR inhibition is real but partial",
+          "text": "Chemical-genetic screens identified combined ATR and topoisomerase I inhibition as synergistically cytotoxic in small-cell lung cancer; in relapsed small-cell neuroendocrine cancers, berzosertib plus topotecan gave an objective response rate of 36% (9/25) in small-cell lung cancer, and tumours with high neuroendocrine differentiation and enhanced replication stress were more likely to respond [4]. A recent review highlights the ATR-CHK1 pathway as essential in the cellular response to replication stress in cancer [8], yet the partial response rate in [4] implies that stress abundance alone does not predict outcome, leaving room for ATR-independent brakes as the missing variable."
+        }
+      ],
+      "limitations": [
+        "The berzosertib-topotecan response in [4] combines two drugs; topoisomerase I inhibition and patient selection may dominate, so the 36% response rate cannot be attributed to ATR inhibition alone.",
+        "REV7 loss also disables Pol zeta gap filling and shieldin, so a synthetic-lethal interaction with ATR inhibition could reflect S-phase gap repair rather than the mitotic-entry checkpoint.",
+        "ATR inhibition can kill cells in S phase through fork collapse and replication catastrophe before mitotic entry matters; the relevant brake may depend on drug dose and exposure time.",
+        "The REV7 checkpoint evidence comes from chicken and human cell lines with acute perturbation; tumour cells may not vary enough in REV7 protein level for it to be a quantitative biomarker.",
+        "TRESLIN-MTBP monitors origin firing, so its predictive value could simply be a proxy for origin-firing rate and hence for replication-stress level, not an independent variable."
+      ],
+      "followups": [
+        "Delete REV7 or express dimerisation- or ligand-binding-defective REV7 mutants in human cells, treat with clinical ATR inhibitors, and follow mitotic entry by live imaging and chromosome bridges by single-cell sequencing.",
+        "Measure REV7 and MTBP protein abundance across cell lines and relate it to ATR-inhibitor sensitivity (berzosertib, ceralasertib) and to replication-stress markers.",
+        "Test whether TRESLIN-MTBP degradation plus ATR inhibition yields premature G2 or M entry with under-replicated DNA, and whether DDIAS loss adds a further layer of sensitivity.",
+        "Ask whether a REV7 ligand mimetic that mimics MAD2-like ligand binding can reinforce the brake and protect normal tissues during ATR-inhibitor therapy."
+      ],
+      "data_sources": [
+        "DepMap: CRISPR gene-effect scores and expression for MAD2L2, MTBP, TRESLIN, REV3L, DDIAS and ATR across cancer cell lines",
+        "PRISM and GDSC: ATR-inhibitor sensitivity (berzosertib and others) across cell lines",
+        "cBioPortal: small-cell lung cancer and neuroendocrine tumour cohorts with MAD2L2, TP53 and RB1 status",
+        "GEO: RNA-seq and phospho-proteomics datasets from cells treated with ATR or CHK1 inhibitors",
+        "TCGA pan-cancer: MAD2L2 and MTBP expression versus replication-stress gene signatures"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["ATR inhibitor", "checkpoint", "REV7", "mitotic entry", "replication stress", "TRESLIN-MTBP"],
+      "bridge": "Evolution: spindle-checkpoint (MAD2-fold) logic repurposed as a replication-completion brake",
+      "related": ["MOL-15-15", "MOL-15-17"]
+    },
+    {
+      "id": "MOL-15-14",
+      "refs": ["X28877", "G01764", "M07864", "M07081", "G01858", "G00026"],
+      "title": "Neuronal repair hotspots protect gene bodies, leaving regulatory elements to accumulate age-related indels",
+      "card_short": "Hotspots miss the enhancers",
+      "card_text": "In neurons, DNA repair concentrates at hotspots that protect essential genes. Yet single-neuron genomes show that age-related indels pile up in enhancers and promoters. I propose hotspots mark transcribed gene bodies rather than the regulatory elements that accumulate damage, and that sleep partly closes the gap.",
+      "significance_if_true": "Postmitotic neurons must protect a genome for decades without replication. If the repair hotspots that guard essential genes systematically bypass enhancers and promoters, then the regulatory genome is the weak point of neuronal genome maintenance: the indels that accumulate there with age could alter gene regulation and contribute to late-life neurological disease. It would also give a concrete, locus-specific prediction for how sleep loss and PARP activity affect the neuronal mutation landscape.",
+      "conjecture": "Neuronal DNA-repair hotspots are directed by transcription and H2A-variant chromatin to gene bodies of long, essential genes and are depleted at enhancers and promoters; somatic indels therefore accumulate fastest in those regulatory elements with age, and the excess is partly resettable by sleep-dependent, PARP1-dependent chromosome dynamics.",
+      "summary": "Two observations have not been reconciled. A nucleoside-analogue sequencing map of hESC-derived human neurons showed that repair is concentrated at well-defined hotspots that protect essential genes, enriched in histone H2A isoforms and RNA-binding proteins and associated with evolutionarily conserved elements [1]. Single-neuron whole-genome sequencing using primary template-directed amplification and the SCAN2 genotyper showed that non-clonal somatic single-nucleotide variants accumulate at 16 per year and indels at least three per year per neuron, with indels enriched in functional regions such as enhancers and promoters [2].\n\nIf repair hotspots were the dominant route for all regulatory DNA, enhancers and promoters should be spared compared with gene bodies. The alternative is that hotspots follow transcription and gene-body chromatin marks, leaving nucleosome-depleted regulatory elements comparatively under-repaired while transcription itself generates lesions through single-stranded DNA and abortive topoisomerase and base-excision-repair activity [4]. Sleep provides a candidate permissive window: DNA damage rises with wakefulness and falls with sleep in several species, Rad52 and Ku80 activity increases during sleep, and Parp1 promotes sleep and is needed for sleep-dependent chromosome dynamics and repair [3]. The test is to overlay the hotspot map [1] with enhancer and promoter annotations and with the indel map [2], then ask whether sleep loss shifts indel density at regulatory elements.",
+      "evidence": [
+        {
+          "heading": "Repair hotspots in human neurons",
+          "text": "A targeted sequencing approach in human embryonic stem cell-induced neurons, using incorporation of a nucleoside analogue to map repair genome-wide, showed that DNA repair is enriched at well-defined hotspots that protect essential genes [1]. These hotspots are enriched in histone H2A isoforms and RNA-binding proteins and are associated with evolutionarily conserved elements of the human genome [1]. Because neurons lack replication, the map reflects the repair repertoire available to postmitotic cells over a lifetime [1]."
+        },
+        {
+          "heading": "Somatic indels concentrate in regulatory DNA",
+          "text": "Whole-genome sequencing of 52 PTA-amplified single human neurons with SCAN2 confirmed an age-related rise in non-clonal somatic single-nucleotide variants, revising the rate to 16 per year, and showed that somatic indels increase by at least three per year per neuron and are enriched in functional regions such as enhancers and promoters [2]. In bronchial basal cells from 33 donors, single-cell sequencing showed mutation frequencies rising with age in never-smokers and elevated in smokers, with a linear rise up to about 23 pack-years and no further increase thereafter, pointing to selection for mutation avoidance [5]. The SMaHT Network highlights that chromatin states may act as records of cellular history and that detection depends heavily on benchmark quality [6]."
+        },
+        {
+          "heading": "Transcription and sleep as repair schedulers",
+          "text": "Gene expression is itself a source of endogenous DNA lesions through the susceptibility of single-stranded DNA to damage, conflicts with replication and abortive action of topoisomerases and base-excision-repair enzymes, so repair demands scale with transcription [4]. Sleep offers a timing mechanism: DNA damage levels rise during wakefulness and decrease during sleep in flies, zebrafish, mice and humans; six hours of consolidated sleep reduce DNA damage in the zebrafish dorsal pallium; Rad52 and Ku80 activity increase during sleep and chromosome dynamics enhance Rad52 activity; and Parp1 activity rises after sleep deprivation, promotes sleep and is required for sleep-dependent chromosome dynamics and repair [3]."
+        }
+      ],
+      "limitations": [
+        "The hotspot map [1] was generated in hESC-derived neurons with an analogue-incorporation protocol, not in adult human brain; hotspots may reflect accessibility and repair-pathway abundance in immature cells.",
+        "Enrichment of indels in enhancers and promoters [2] could result from the lesion spectrum (for example double-strand breaks and their repair) rather than from slow repair; single-cycle assays do not measure rates at those sites.",
+        "Indel rates rest on a modest number of single neurons and are sensitive to amplification artefacts, as the authors note by detecting artefacts in other amplification methods [2].",
+        "Sleep-dependent repair in [3] was shown in zebrafish and mice, not in human neurons, and sleep loss has brain-wide effects including stress and temperature changes.",
+        "The age-related mutation plateau in smokers [5] implies strong selection, so regulatory-element indel density may be filtered by purifying selection rather than reflecting repair rate."
+      ],
+      "followups": [
+        "Systematically intersect published neuronal repair hotspot coordinates [1] with ENCODE brain candidate cis-regulatory elements (enhancers and promoters) and with the regulatory-element indel density from [2].",
+        "Measure repair kinetics at matched enhancer, promoter and gene-body sites in human neurons using locus-specific damage assays such as strand-specific sequencing or Repair-seq.",
+        "Compare single-neuron or single-nucleus somatic indel burden at enhancers and promoters between sleep-deprived and control mice, using PTA or duplex sequencing to look for a sleep-sensitive excess.",
+        "Test whether Parp1 inhibition or Parp1 depletion in neurons selectively reduces repair at regulatory elements without reducing gene-body repair."
+      ],
+      "data_sources": [
+        "GEO and SRA: PTA single-neuron whole-genome sequencing datasets of [2] and related single-cell brain somatic mutation studies",
+        "GEO: neuronal nucleoside-analogue repair-hotspot sequencing datasets of [1]",
+        "ENCODE: brain chromatin-state and candidate cis-regulatory element annotations for enhancer and promoter overlap",
+        "SMaHT Network: reference somatic mosaicism datasets across human tissues",
+        "GTEx: brain expression and chromatin accessibility data to rank transcription levels of hotspot genes"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["neurons", "DNA repair hotspots", "somatic mutation", "enhancers", "sleep", "brain aging"],
+      "bridge": "Brain, Mind & Behaviour: sleep-dependent chromosome dynamics and repair as a timing signal",
+      "related": ["MOL-15-18"]
+    },
+    {
+      "id": "MOL-15-15",
+      "refs": ["X07463", "M08215", "X01863", "M06514", "X15776", "M05600", "X10580", "R02032"],
+      "title": "Immiscible PAR-driven fork condensates set a switch-like threshold for fork slowing and ATR signalling",
+      "card_short": "Condensates make fork decisions switch-like",
+      "card_text": "At stalled forks, PAR-dependent FET condensates slow replication while TopBP1 condensates amplify ATR. I propose the two compete for the same limited PAR and ssDNA pool, making the response switch-like: small shifts in PAR levels, such as PARG or PARP inhibition, flip forks between reversal, signalling and restart.",
+      "significance_if_true": "Cells tolerate frequent, low-level fork stalling without mounting a global checkpoint, yet respond sharply to serious damage. If the decision is made by competing condensates sharing a PAR currency, then the dose-response of ATR signalling is inherently steep and can be shifted by drugs that alter PAR metabolism. This would explain why PARG and PARP inhibitors have effects that seem opposite on forks, provide a physical framework for dose selection, and predict that partial condensate defects produce all-or-none phenotypes.",
+      "conjecture": "Fork-associated PAR-dependent FET condensates (slowing forks, promoting reversal) and TopBP1 condensates (amplifying ATR-CHK1) compete for the same limiting PAR and ssDNA pool; they are mutually exclusive at single forks, making the response switch-like, so PARG inhibition lowers the threshold for reversal while partial loss of TopBP1 condensation raises the threshold for ATR activation.",
+      "summary": "Stalled forks are not passive. Two macromolecular assemblies have now been linked to fork decisions. Acute PARG inhibition recruits the FET proteins FUS, EWS and TAF15 to forks in a PAR-dependent manner, where they form condensates that slow fork progression and promote fork reversal [1]. Optogenetic and biochemical work shows that TopBP1 self-assembles into micrometre-sized condensates that amplify ATR activity to phosphorylate CHK1 and slow forks; single substitutions in its disordered ATR-activation domain break condensation and ATR-CHK1 signalling, and purified TopBP1 phase separates in vitro [2]. Both assemblies depend on RPA-coated ssDNA, and the first is directly PAR-dependent.\n\nWhat is new is the proposal that they are physically distinct phases competing for a shared PAR and ssDNA pool. The precedent exists in heterochromatin repair, where Nup98 condensates are immiscible with HP1 condensates and act by excluding Rad51 from repair sites [4], and at telomeres, where shelterin condensates selectively partition repair factors [6]. PAR is a finite currency controlled by PARP1 and PARG; PAR also marks replisome components such as TIMELESS for turnover [3], and PARP1 is argued to interpret lesion geometry into distinct ADP-ribosylation outputs [8]. A predicted signature is a steep, threshold-like dose-response, as seen for PHF8-driven TOPBP1 demethylation [5] and for the RAD52 gatekeeper that restricts SMARCAL1-mediated reversal [7].",
+      "evidence": [
+        {
+          "heading": "Two condensates at the stressed fork",
+          "text": "After acute PARG inhibition, isolation of proteins on nascent DNA combined with quantitative proteomics showed that FET proteins (FUS, EWS and TAF15) are recruited to replication forks in a PAR-dependent manner, forming condensates that slow fork progression and promote fork reversal; FET proteins controlled fork dynamics in response to some, but not all, replication-stress agents [1]. Independently, optogenetic clustering showed that TopBP1 self-assembles into reversible, fusing micrometre-sized condensates that co-localise with partners and amplify ATR activity towards CHK1 and fork slowing; substitutions in the intrinsically disordered ATR-activation domain disrupt condensation and signalling, and purified TopBP1 undergoes liquid-liquid phase separation in vitro [2]."
+        },
+        {
+          "heading": "PAR builds and ends fork assemblies",
+          "text": "TIMELESS, a replisome scaffold, is PARylated through recognition of auto-modified PARP1 by two poly(ADP-ribose)-binding motifs, which primes it for proteasome-dependent degradation [3]. Cells expressing a PARylation-refractory TIMELESS mutant, or treated with a PARP inhibitor, accumulate TIMELESS at forks, causing replication stress and hyper-resection of stalled forks [3]. PARP1 is proposed to act not as a uniform sensor but to interpret lesion geometry, topology and chromatin context into distinct ADP-ribosylation outputs [8], so where and how much PAR is made may select which assembly forms."
+        },
+        {
+          "heading": "Immiscible repair condensates are precedent",
+          "text": "In Drosophila, pericentromeric heterochromatin repair requires relocalisation before Rad51 loading. Nup98-containing condensates are immiscible with HP1 condensates and are required and sufficient to mobilise repair sites while excluding Rad51, preventing aberrant recombination; disrupting this pathway causes heterochromatin repair defects and widespread chromosome rearrangements [4]. At telomeres, shelterin components form multicomponent liquid condensates on telomeric DNA with selective partitioning that regulates access of DNA repair factors [6]. Two further hints of threshold control: PHF8-mediated TOPBP1 demethylation gates TOPBP1-RAD9 chromatin loading and full ATR activation [5], and RAD52's strand-exchange remodelling restricts SMARCAL1-driven fork reversal [7]."
+        }
+      ],
+      "limitations": [
+        "PAR dependence is established for FET condensates [1] but not for TopBP1 condensates [2]; competition would fail if TopBP1 clustering uses a distinct scaffold and is PAR-independent.",
+        "Optogenetic TopBP1 condensates are supraphysiological; whether endogenous TopBP1 forms condensates at physiological levels during replication stress is still debated.",
+        "In vitro phase separation of purified TopBP1 [2] does not prove that cellular puncta are thermodynamic phases rather than protein clusters on DNA.",
+        "PARG inhibition may also act by preventing TIMELESS degradation [3], so fork slowing could be a proteostasis effect rather than condensate competition.",
+        "A threshold-like dose-response can arise from kinase cascades and positive feedback without any phase separation, so switch-like behaviour alone cannot confirm the hypothesis."
+      ],
+      "followups": [
+        "Perform dual-colour live imaging of FET proteins and TopBP1 at single stalled forks during a replication-stress titration with and without PARG inhibition, asking whether they are mutually exclusive.",
+        "Measure the steepness of CHK1 phosphorylation across a replication-stress dose titration in cells with partial TopBP1-condensation mutants and with graded PARG activity.",
+        "Use optogenetic PAR synthesis or degradation at defined forks to test whether PAR alone is sufficient to nucleate one condensate and dissolve the other.",
+        "Test whether loss of FET proteins or of PARG alters the RAD52-SMARCAL1 balance at reversed forks."
+      ],
+      "data_sources": [
+        "GEO: iPOND proteomics and RNA-seq datasets upon PARG or PARP inhibition from [1] and related protein-on-nascent-DNA studies",
+        "GEO: optogenetic TopBP1 clustering transcriptomes and phospho-proteomics from [2]",
+        "PDB/EMDB: structures of FET protein domains, TopBP1 domains and PAR-binding motifs for interaction modelling",
+        "DepMap: co-dependency of FUS, EWSR1, TAF15, TOPBP1 and PARP1/PARG across cancer cell lines",
+        "PRIDE/ProteomeXchange: PAR-interactome and iPOND mass-spectrometry datasets"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["phase separation", "condensates", "replication stress", "ATR", "PARP1", "fork reversal"],
+      "bridge": "Matter: soft-matter phase separation and immiscible coacervate competition",
+      "related": ["MOL-15-11", "MOL-15-13"]
+    },
+    {
+      "id": "MOL-15-16",
+      "refs": ["X11419", "T03144", "M10738", "M07081", "M07566", "M04782", "M05053"],
+      "title": "Onset of somatic-like replication timing at the four-cell stage creates transcription-replication conflicts",
+      "card_short": "Embryo timing switch meets transcription",
+      "card_text": "At four-cell stage the mouse embryo abruptly adopts a somatic-like replication-timing programme while forks are still slow. This would force early replication of highly transcribed genes before any S-phase transcriptional repressor is in place, so transcription-replication conflicts initiate the 4-to-8-cell breakage.",
+      "significance_if_true": "The first divisions of the mammalian embryo are a window of genome instability that may seed mosaicism and segregation errors. If the instability is caused by the collision of a newly imposed replication-timing programme with ongoing transcription, it becomes a tractable developmental problem: one could protect the embryo by timing transcription rather than only by supplying nucleosides. The same logic applies to cancer cells, where oncogene-driven changes in replication timing meet high transcription.",
+      "conjecture": "Transcription-replication conflicts created when highly transcribed loci switch to early replication at the four-cell stage, before fork speed matures and without an S-phase transcriptional repressor, initiate the replication stress behind the 4-to-8-cell break-type segregation errors; suppressing RNA polymerase II elongation during S phase should reduce the breakage without changing fork speed.",
+      "summary": "A single-cell genome-wide replication atlas of pre-implantation mouse embryos revealed an abrupt switch: one- and two-cell embryos have no replication-timing programme and copy the genome uniformly with very slow forks; at the four-cell stage a somatic-like timing programme begins, fork speed is still slow, S phase is extended, and markers of replication stress, DNA damage and repair rise, followed by break-type segregation errors during the 4-to-8-cell division with breakpoints enriched in late-replicating regions; nucleoside supplementation accelerated forks, reduced stress and rescued the errors [1].\n\nWhat is new is a source for the initiating stress. Replication speed normally rises through S phase, and transcription limits fork speed in early S phase, when highly transcribed regions replicate [2]. Pluripotent stem cells, which are highly transcribed, depend on the repressor FOXD3 binding near highly transcribed genes at S-phase entry; acute deletion causes immediate replication stress, G2/M arrest, genome instability and p53-dependent apoptosis [3]. Transcription itself generates lesions through single-stranded DNA and abortive repair activity [4], and in BRCA2-deficient cells transcription-replication conflicts and R-loops are the source of mitotic DNA synthesis at early-replicating, highly transcribed loci [5]. If the four-cell switch imports somatic-like timing into a nucleus that still lacks such protection, early transcription-replication conflict rather than nucleotide shortage alone would be the initiating lesion, with the later breaks in late-replicating regions the terminal consequence of forks running out of time. Nucleotide sharing through gap junctions can buffer such stress in some tissues [6], and replication stress from nucleotide depletion can itself alter cell state [7].",
+      "evidence": [
+        {
+          "heading": "The four-cell switch and the 4-to-8-cell breakage",
+          "text": "In 1- and 2-cell mouse embryos the genome is replicated gradually and uniformly using extremely slow-moving forks, with complete absence of a replication-timing programme [1]. In 4-cell embryos a somatic-like replication-timing programme commenced abruptly, fork speed was still slow, S phase was extended, and markers of replication stress, DNA damage and repair increased [1]. This was followed by an increase in break-type chromosome segregation errors specifically during the 4-to-8-cell division, with breakpoints enriched in late-replicating regions; nucleoside supplementation accelerated fork speed, reduced replication stress and rescued the errors, and by the 8-cell stage forks gained speed and aberrations decreased [1]."
+        },
+        {
+          "heading": "Transcription sets the pace of early S phase",
+          "text": "Using single-cell 5-ethynyl-2'-deoxyuridine sequencing (scEdU-seq), fork speed was shown not to be constant but to increase during S phase; perturbations that altered this acceleration led the authors to conclude that DNA damage inflicted by transcription limits replication speed in early S phase, when transcribed regions replicate, whereas late S phase, in which less-transcribed regions replicate, approaches maximal speed [2]. Rapidly dividing mouse pluripotent stem cells are highly transcriptionally active and experience elevated replication stress yet maintain genome integrity; the repressor FOXD3 binds near highly transcribed genes at S-phase entry, and its acute deletion causes immediate replication stress, G2/M arrest, genome instability and p53-dependent apoptosis [3]."
+        },
+        {
+          "heading": "Conflicts as a source of under-replicated DNA",
+          "text": "Gene expression is itself a source of endogenous lesions through single-stranded DNA damage, conflicts with replication, and abortive topoisomerase and base-excision-repair activity [4]. In BRCA2-deficient cells, sites of mitotic DNA synthesis mapped genome-wide to early-S replicating regions close to early-firing origins that are highly transcribed and have R-loop-forming potential, and transcription inhibition in early S phase or RNase H1 overexpression reduced mitotic DNA synthesis [5]. By contrast, gap-junction-mediated nucleotide sharing buffers replication stress from nucleotide depletion in Drosophila wing progenitors, whereas intestinal stem cells, which lack gap junctions, are highly sensitive [6]; nucleotide depletion can also drive haematopoietic cell-state transitions through replication stress independently of ATR/ATM checkpoints and double-strand breaks [7]."
+        }
+      ],
+      "limitations": [
+        "The rescue by nucleoside supplementation [1] shows that nucleotide supply is limiting; conflicts may be a consequence of slow forks rather than an independent initiating cause.",
+        "The breakpoints in [1] were enriched in late-replicating regions, whereas transcription-replication conflicts in BRCA2-deficient cells map to early-replicating loci [5]; the two observations need not describe the same lesions at the same stage.",
+        "Global inhibition of transcription in embryos is toxic and alters many processes, so any rescue must be titrated and interpreted with care.",
+        "Most of the embryo data come from mouse embryos cultured in vitro, which may carry culture-induced replication stress.",
+        "The FOXD3 module is defined in mouse pluripotent stem cells, not in four-cell embryos; embryos may use a different repressor or none at all."
+      ],
+      "followups": [
+        "Perform a partial RNA polymerase II inhibition at the four-cell stage and measure replication stress, fork speed and 4-to-8-cell segregation errors, with nucleoside supplementation as the comparator.",
+        "Map nascent transcription and replication-fork direction at the four-cell stage to identify head-on transcription-replication conflicts at early-replicating, highly transcribed genes.",
+        "Ask whether forced expression of an S-phase repressor such as FOXD3 reduces replication stress in four-cell embryos without changing fork speed.",
+        "Compare embryo stages and cell types for gap-junction-mediated nucleotide sharing as a possible buffer of replication stress."
+      ],
+      "data_sources": [
+        "GEO: single-cell replication-timing and scEdU-seq datasets from pre-implantation mouse embryos",
+        "GEO: embryo RNA-seq and single-cell transcriptome atlases of pre-implantation mouse development",
+        "ENCODE: mouse embryonic stem cell and pre-implantation chromatin and replication-timing annotations",
+        "SRA: raw sequencing data for the embryo single-cell replication atlas of [1]"
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": ["replication timing", "early embryo", "transcription-replication conflict", "replication stress", "chromosome segregation"],
+      "related": ["MOL-15-18"]
+    },
+    {
+      "id": "MOL-15-17",
+      "refs": ["G02000", "M08113", "M03311", "M05975", "M07344", "M10437", "M02250", "M07801"],
+      "title": "Chromatin context and HR status turn Cas9 breaks into Pol theta-dependent deletions and chromothripsis",
+      "card_short": "Editing risk follows chromatin and HR",
+      "card_text": "Chromatin state biases how CRISPR-Cas9 breaks are repaired, and homologous-recombination-deficient cells rely on mutagenic microhomology-mediated end joining. I propose on-target chromothripsis from Cas9 editing is predictable from these two variables, and that transient blockade of Pol theta or APE2 during editing suppresses it.",
+      "significance_if_true": "CRISPR therapies are entering the clinic while on-target chromosome catastrophes remain a safety concern. A predictive rule built from local chromatin state and the cell's homology-directed repair status would let editing protocols be designed to avoid chromothripsis-prone loci and to protect cells transiently with repair-pathway modulators. It would also connect the chromatin-based rules of editing outcome to the pathway imbalances seen in tumours.",
+      "conjecture": "The probability that a Cas9 break yields large deletions or chromothripsis rather than a small indel is set by local chromatin state together with loss of homologous recombination, acting through unrestrained Pol theta-APE2-dependent microhomology-mediated end joining; transient inhibition of Pol theta or APE2 during editing should reduce on-target chromothripsis without lowering edit efficiency.",
+      "summary": "Genome editing outcomes are decided by DNA repair. Chromatin context biases the balance of repair pathways at Cas9 breaks: in more than 1,000 genomic locations, NHEJ was broadly biased toward euchromatin, microhomology-mediated end joining (MMEJ) contributed more in specific heterochromatin contexts, EZH2 inhibition in H3K27me3-marked heterochromatin reverted the balance toward NHEJ, and single-stranded template repair competed with MMEJ [2]. Position effects on editing are large, with the same target and edit ranging from about 0% to 94% efficiency in prime editing [3], and chromatin context affects prime and base editors differently, controlling fidelity and purity [4].\n\nOn top of this, Cas9 breaks can produce chromothripsis, a catastrophic structural outcome detected by single-cell genome sequencing in model cells and at a clinically relevant locus [1]. MMEJ is the intrinsically mutagenic pathway that HR-deficient tumours depend on; the APE2 nuclease is an MMEJ effector epistatic with Pol theta [5], and structures of the Pol theta helicase domain bound to microhomology-containing DNA show how it positions 3' overhangs for annealing [6]. New here is the claim that these observations compose into a predictive rule: chromothripsis risk at a locus is the product of its chromatin bias toward MMEJ and the cell's unrestrained MMEJ activity. Pooled sequencing screens such as Repair-seq [7] and the repair framework for editing outcomes [8] give the means to test it.",
+      "evidence": [
+        {
+          "heading": "Chromatin sets the repair balance at Cas9 breaks",
+          "text": "A multiplexed reporter assay combined with Cas9 cutting measured the relative activities of three double-strand-break repair pathways at more than 1,000 genomic locations [2]. NHEJ was broadly biased toward euchromatin, MMEJ was higher in specific heterochromatin contexts, inhibiting the H3K27 methyltransferase EZH2 in H3K27me3-marked heterochromatin reverted the balance toward NHEJ, and single-stranded template repair competed with MMEJ [2]. For prime editing, the same target site and edit showed efficiencies from about 0% to 94% depending on position, and chromatin context influenced efficiency and fidelity differently for prime and base editors [3,4]."
+        },
+        {
+          "heading": "Chromothripsis can be an on-target editing outcome",
+          "text": "Using model cells and single-cell whole-genome sequencing, as well as editing at a clinically relevant locus, Cas9-generated double-strand breaks were shown to give rise to chromosome structural abnormalities including chromothripsis as an on-target consequence of editing [1]. Editing outcomes depend on how cells resolve Cas9 breaks, base modifications and prime-editing flaps through cellular repair pathways [8], and high-throughput perturbation mapping with Repair-seq measures how thousands of genetic perturbations alter the mutations introduced at targeted DNA lesions [7]."
+        },
+        {
+          "heading": "HR-deficient states lean on Pol theta MMEJ",
+          "text": "Microhomology-mediated end joining is an intrinsically mutagenic pathway essential for proliferation of HR-deficient tumours, and the APE2 nuclease is an MMEJ effector whose loss inhibits MMEJ at deprotected telomeres and intrachromosomal breaks, epistatically with Pol theta [5]. Cryo-EM structures of the human Pol theta helicase domain bound to microhomology-containing DNA show DNA-induced rearrangements that let helicase dimers position 3' single-stranded ends for microhomology search [6]. These dependencies mean that the same cells in which HR is compromised also have the least faithful alternative, a combination likely to favour large deletions over small indels."
+        }
+      ],
+      "limitations": [
+        "Chromothripsis from Cas9 also depends on cell-cycle stage, delivery format and p53 status; chromatin and HR status may be proxies for p53 loss, which the conjecture leaves out.",
+        "The chromatin-context measurements [2] were made at integrated reporter sites in one cell type; episomal or endogenous cut sites may not follow the same bias.",
+        "Pol theta and APE2 participate in other repair pathways, so transient inhibition could reduce editing efficiency or increase other rearrangements.",
+        "Chromothripsis is rare and hard to score in bulk editing experiments; small-sample single-cell whole-genome sequencing could over- or under-estimate risk.",
+        "In HR-proficient cells, short-range end resection can channel breaks toward other mutagenic pathways; the two-variable rule may miss other modifiers."
+      ],
+      "followups": [
+        "Edit a panel of matched loci spanning euchromatin and H3K27me3 domains in isogenic HR-proficient and HR-deficient (for example BRCA1- or BRCA2-null) cells, and score small indels, MMEJ deletions and chromothripsis by single-cell whole-genome sequencing.",
+        "Ask whether transient Pol theta or APE2 inhibition or EZH2 inhibition during Cas9 delivery shifts outcomes away from chromothripsis without reducing on-target editing.",
+        "Train a predictive model of editing outcomes that includes chromatin features and repair-pathway status, and validate it on held-out loci.",
+        "Test whether prime editing and base editing, which avoid double-strand breaks, show the same chromatin dependence for large deletions."
+      ],
+      "data_sources": [
+        "GEO: Repair-seq, editing-outcome and single-cell whole-genome sequencing datasets from [1,7]",
+        "ENCODE: H3K27me3, chromatin-state and candidate cis-regulatory element annotations for candidate target loci",
+        "DepMap: homologous-recombination-deficiency and CRISPR fitness profiles to classify lines as HR-proficient or HR-deficient",
+        "Genome-wide editing screens and lentiviral-indel datasets, for example the repair-outcome landscapes from [2]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["CRISPR editing", "DNA repair pathway choice", "MMEJ", "chromothripsis", "chromatin"],
+      "bridge": "Computation & Engineering: chromatin-based prediction of on-target editing safety",
+      "related": ["MOL-15-11"]
+    },
+    {
+      "id": "MOL-15-18",
+      "refs": ["X17069", "M08609", "M05652", "X02345", "X21278", "X11419"],
+      "title": "Modern-human KIF18A and KNL1 variants extend metaphase and engage the MDM2-p53 mitotic timer",
+      "card_short": "Derived kinetochore alleles meet the p53 timer",
+      "card_text": "Modern-human substitutions in KIF18A and KNL1 prolong metaphase and reduce chromosome segregation errors in neural progenitors. Because prolonged mitosis lets MDM2 fall and stabilise p53, I propose these derived alleles also make progenitors more likely to arrest or die after mitotic delays, a fidelity-versus-number trade-off.",
+      "significance_if_true": "Differences in chromosome segregation fidelity between humans and our closest relatives may contribute to differences in brain development. If the same variants that reduce errors also sensitise cells to a p53-dependent mitotic timer, then the evolution of a more stable genome carried a proliferative cost that shapes progenitor number and the response to mitotic stress, with implications for brain organoid models, for cancer risk in p53-mutant cells, and for interpreting human-specific variants in mitotic genes.",
+      "conjecture": "The modern-human KIF18A and KNL1 substitutions that prolong metaphase engage the MDM2-p53 mitotic timer more strongly than ancestral alleles: in p53-proficient human neural progenitors, derived alleles cause a larger fall in MDM2, higher p21 induction and more G1 arrest or apoptosis after mild mitotic delays, converting a fidelity-enhancing trait into a p53-dependent proliferation brake.",
+      "summary": "Three modern-human-specific amino acid substitutions in two kinetochore proteins, KIF18A and KNL1, cause metaphase prolongation and fewer chromosome segregation errors when introduced into mice, in apical progenitors of the developing neocortex; conversely, the ancestral substitutions produce shorter metaphase and more segregation errors in human brain organoids, similar to chimpanzee organoids [1]. Separately, a mitotic timer was defined: because protein synthesis is attenuated during mitosis and MDM2 is short-lived, a prolonged mitosis lowers MDM2 below the threshold for p53 regulation, stabilising p53 and p21 and causing sustained G1 arrest in the next cycle, a response that p53-deficient cells bypass [2].\n\nWhat is new is the connection between these two findings. The metaphase prolongation conferred by derived KIF18A/KNL1 alleles is exactly the condition that engages the MDM2 timer. In p53-proficient progenitors, the derived alleles should therefore be more prone to p53-dependent arrest or elimination after even modest mitotic delays; in p53-deficient cells the timer is absent. Kinetochore life-history work showing that most lagging kinetochores are corrected in anaphase by Aurora B and that uncorrected ones produce micronuclei supports the view that the length of metaphase determines the error rate [3], and checkpoint studies show that cells possess additional, ATR-independent controls over mitotic entry [4]. Early embryonic divisions already show that slow replication and replication stress map onto break-type segregation errors [6]. The key experiment is to compare derived and ancestral organoids after low-dose spindle perturbation.",
+      "evidence": [
+        {
+          "heading": "Derived kinetochore alleles lengthen metaphase",
+          "text": "Six amino acid substitutions that spread to essentially all modern humans lie in three proteins with key roles in kinetochore function and chromosome segregation, and are highly expressed in developing neocortex stem cells [1]. Introducing three of these substitutions in two proteins, KIF18A and KNL1, into mice caused metaphase prolongation and fewer chromosome segregation errors in apical progenitors of the developing neocortex [1]. Conversely, ancestral substitutions caused shorter metaphase and more chromosome segregation errors in human brain organoids, similar to chimpanzee organoids [1]."
+        },
+        {
+          "heading": "A mitotic timer couples metaphase length to p53",
+          "text": "Delays in mitosis trigger p53-dependent arrest in G1 of the next cell cycle, preventing repeated cycles of chromosome instability and aneuploidy [2]. The timer is MDM2: protein synthesis is attenuated during mitosis, MDM2 is short-lived, and its amount gradually falls during a normal mitosis but remains above the threshold for p53 regulation at G1 onset; when mitosis is extended by prolonged spindle assembly checkpoint activation, MDM2 drops below this threshold, stabilising p53 and p21 and channelling G1 cells into sustained arrest, whereas p53-deficient cells bypass the response [2]."
+        },
+        {
+          "heading": "Metaphase length, error correction and mitotic entry",
+          "text": "Life histories of more than 10,000 kinetochores in diploid human cells showed that chromosomes are at considerable risk of mis-segregation, that most lazy kinetochores are corrected rapidly in anaphase by Aurora B, and that uncorrected ones yield a higher rate of micronuclei; metaphase kinetochore oscillations forecast anaphase fate [3]. Mitotic entry itself is controlled beyond ATR-CHK1: REV7 (MAD2B), a MAD2-like protein, delays mitotic entry after replication stress, especially when the ATR checkpoint is inhibited [4], and TTF2 and TRAIP process under-replicated forks during mitosis [5]. Early embryonic divisions show that uncoordinated S phase maps onto break-type segregation errors [6]."
+        }
+      ],
+      "limitations": [
+        "Mitotic prolongation by derived alleles is physiological and modest; the MDM2 timer was demonstrated with prolonged spindle assembly checkpoint activation, so MDM2 may never fall below threshold during the modestly longer metaphase.",
+        "The mouse knock-in of [1] used three substitutions in two proteins; human organoids carry other differences, including progenitor identity, that confound derived-versus-ancestral comparisons.",
+        "p53-dependent elimination of progenitors could deplete cells and mask a lower per-division error rate, so organoid size and error rate must be measured together.",
+        "KIF18A and KNL1 act broadly, including in spindle assembly checkpoint signalling and microtubule attachment; effects may not be confined to metaphase length.",
+        "The timer's threshold depends on protein synthesis rate and cell volume, both of which differ between mouse and human cells."
+      ],
+      "followups": [
+        "Expose derived-allele and ancestral-allele human brain organoids to graded spindle perturbation (for example Eg5 or Mps1 inhibitors) and measure mitotic duration, MDM2 levels, p21 induction, G1 arrest and apoptosis in p53-proficient and p53-null backgrounds.",
+        "Measure MDM2 protein concentration through mitosis in single cells carrying the derived versus ancestral alleles, to test whether a longer metaphase translates into a larger drop.",
+        "Ask whether derived KIF18A/KNL1 variants alter chromosome segregation error rate in p53-null cancer cell lines, where the timer is absent.",
+        "Test whether the derived alleles protect the genome during embryonic brain development at the cost of fewer progenitors under mitotic stress, using lineage tracing."
+      ],
+      "data_sources": [
+        "GEO: single-cell RNA-seq and ATAC-seq datasets of human brain organoids and neocortical progenitors from [1]",
+        "gnomAD and 1000 Genomes: allele frequencies of KIF18A and KNL1 coding variants across human populations, to place the derived variants in context",
+        "GTEx: KIF18A and KNL1 expression in developing and adult brain tissues",
+        "GEO: proteomics and phospho-proteomics datasets of cells with prolonged mitosis for MDM2 and p53 targets",
+        "DepMap: KIF18A co-dependency and p53-status data across cancer cell lines"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["kinetochore", "mitosis", "protein evolution", "p53", "neural progenitors", "chromosome segregation"],
+      "bridge": "Evolution: antagonistic pleiotropy, a fidelity trait paid for by a proliferative cost",
+      "related": ["MOL-15-16", "MOL-15-14"]
+    }
+  ]
+}

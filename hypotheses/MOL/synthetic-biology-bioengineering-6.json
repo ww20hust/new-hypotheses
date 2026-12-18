@@ -1,0 +1,529 @@
+{
+  "chapter": "synthetic-biology-bioengineering",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "MOL-17-45",
+      "refs": [
+        "M09257",
+        "X09142",
+        "T01897",
+        "P00518",
+        "T01595",
+        "X23851",
+        "M11213",
+        "M10160",
+        "T02454"
+      ],
+      "title": "De novo enzymes gain proficiency from an engineered catalytically poised excited state",
+      "card_short": "Enzymes need an excited state",
+      "card_text": "De novo enzymes are designed around one rigid ground-state structure. Their low efficiency may come from lacking the sparse, high-energy active-site conformations that natural enzymes use to reach the transition state; designing that excited state explicitly should raise kcat/KM.",
+      "significance_if_true": "De novo enzyme design can now build active sites that bind transition-state analogues, yet most designed catalysts remain far less efficient than natural enzymes, and the field has assumed that better ground-state geometry or larger generative models will close the gap [1-3]. If catalytic proficiency depends on a sparsely populated excited state rather than on the resting structure, enzyme design needs a new variable: the shape, population and exchange rate of the catalytically competent minor state. This would give designers a concrete target that current structural pipelines ignore and would explain why computational filters predict whether generated enzymes fold better than whether they work.",
+      "conjecture": "In computationally designed enzymes, kcat/KM is limited by the abundance of a catalytically poised excited state (roughly 1-5% population, exchanging on microsecond to millisecond timescales) that preorganizes catalytic residues and the attacking water, not by ground-state active-site contacts; engineering this state explicitly should raise kcat/KM at least tenfold above matched rigid-scaffold designs.",
+      "summary": "De novo protein design now installs function into designed folds, and deep-learning pipelines reach high structural fidelity [2,3]. Catalysis lags: a 2026 assessment lists catalysts for high-energy-barrier reactions, and switches integrating binding, conformational change and catalysis, as open problems [2], while another review names conformational control accounting for flexibility as unmet [3]. Yet natural enzymes do not work from a single structure: in peroxiredoxin Q, NMR detects 26 active-site residues exchanging at 72 s-1 with a locally unfolded state at 2.5% population, an equilibrium required for catalysis [7]; in evolved radical photocyclases, molecular dynamics shows near-attack conformations are more easily accessed [4]; and in allosteric switches built from minimal ligand-binding domains without global conformational change, HDX-MS and 19F NMR indicate that ligand binding raises reporter catalysis by restricting conformational entropy [5].\n\nWhat is new is that these observations give a design principle for de novo enzymes: the limiting variable is the population of a chemically competent excited state, not the fit of the resting site. CANVAS supports this: of nine Kemp eliminase designs on a lid-bearing minimal TIM barrel, four were active (best kcat/KM 21,000 M-1 s-1), and ensemble-based design using the structure of a lower-activity variant raised efficiency more than 1,600-fold to 32,000 M-1 s-1 [1]. Both loop dynamics [8] and multi-state generative design [9] make this population tunable. Test: matched variants differing only in near-attack conformer population, verified by NMR or HDX-MS, should differ in kcat at constant ground-state structure.",
+      "evidence": [
+        {
+          "heading": "Ensemble redesign outperformed ground-state design",
+          "text": "CANVAS added a structural lid to a minimal de novo TIM barrel to anchor catalytic residues. Of nine variants designed for Kemp elimination, four had measurable activity, the best with kcat/KM of 21,000 M-1 s-1, and a cocrystal structure with a transition-state analogue confirmed the designed lid and active site. Critically, ensemble-based design starting from the structure of the lower-activity variant raised catalytic efficiency more than 1,600-fold, to 32,000 M-1 s-1 [1]. The largest gain came from optimizing against an alternative conformational ensemble rather than from adding ground-state contacts."
+        },
+        {
+          "heading": "Natural catalysts rely on sparse excited states",
+          "text": "In Xanthomonas campestris peroxiredoxin Q, NMR chemical exchange saturation transfer revealed 26 residues in and around the active site exchanging at 72 s-1 with a locally unfolded, high-energy state populated at 2.5%; this equilibrium exists in the resting thiolate form of the enzyme and is linked to catalysis [7]. In SRC kinase, a triple deletion in the activation loop altered loop dynamics, produced variants that explore distinct loop conformations and shifted substrate preference toward acidic motifs, with distinct cellular signaling outputs by phosphoproteomics [8]. Dynamics, not only the ground-state structure, is what natural selection has tuned."
+        },
+        {
+          "heading": "Evolution and allostery act through conformational entropy",
+          "text": "Directed evolution of fatty acid photodecarboxylases created radical photocyclases for decarboxylative C-C bond formation, with an orthogonal set giving all four stereoisomers of the stereochemical dyad; molecular dynamics showed the evolved variants allow near-attack conformations to be accessed more easily [4]. Separately, machine-learning-engineered minimal ligand-binding domains act as efficient single-component allosteric switches without any global conformational change; HDX-MS and 19F NMR suggest that ligand binding lowers the conformational entropy of the system and thereby increases reporter catalysis [5]. Both studies show that catalytic and allosteric gains can come from redistributing conformational states."
+        },
+        {
+          "heading": "Field roadmaps name catalysis and dynamics as unsolved",
+          "text": "Recent assessments conclude that designing new protein structures, assemblies and binders is close to being solved, while catalysts for high-energy-barrier reactions and multistate switches that integrate binding, conformational change and catalysis remain current challenges [2]; another review stresses conformational control that accounts for flexibility as a fundamental capability still to be built [3]. Meanwhile, more than 100 proteins produced by hallucination-based design in relaxed sequence space, including single chains up to 1,000 residues, have been validated by high-resolution structures [6]. Producing well-folded scaffolds is no longer the bottleneck, which shifts attention to dynamics."
+        }
+      ],
+      "limitations": [
+        "Excited-state populations of a few percent are hard to observe by room-temperature crystallography; NMR or HDX-MS may report other motions, and a state detected in buffer may not exist in the substrate-bound enzyme inside a cell.",
+        "The design gain in [1] came from ensemble-based redesign that could also have improved packing, solubility or expression; without matched variants that differ only in excited-state population, a population-kcat correlation is not causal.",
+        "Peroxiredoxin uses local unfolding for a chemically specific step (disulfide formation); Kemp elimination may not need such a state, so the principle could be reaction-specific.",
+        "kcat can be limited by substrate binding, product release or conformational gating rather than chemistry; if so, enriching a near-attack state will not raise turnover.",
+        "Design models are trained on static structures and are poor at representing excited states, so they may systematically favour rigid, poorly active scaffolds."
+      ],
+      "followups": [
+        "Measure methyl-TROSY relaxation dispersion or CEST on a matched panel of de novo Kemp eliminases spanning a 10-fold range of kcat to test whether kcat scales with excited-state population.",
+        "Introduce single buried polar or glycine substitutions at lid core positions to shift excited-state population systematically, then plot kcat/KM against population at constant structure.",
+        "Use multi-state diffusion scaffolds [9] to generate candidates that explicitly include a minor near-attack conformation and compare them with designs built from the ground state only.",
+        "Ask whether ligand-induced entropy reduction seen in minimal allosteric switches [5] can be repurposed to lock a designed active site in its near-attack state."
+      ],
+      "data_sources": [
+        "PDB: structures of de novo TIM-barrel Kemp eliminases, transition-state-analogue cocrystals and evolved photodecarboxylases",
+        "BMRB: NMR relaxation dispersion and CEST datasets for peroxiredoxin Q and other enzymes with detected excited states",
+        "BRENDA: kcat/KM entries for natural and designed enzymes to benchmark the predicted efficiency gap"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "enzyme catalysis",
+        "conformational dynamics",
+        "de novo enzymes",
+        "NMR"
+      ],
+      "bridge": "Biophysics: NMR excited states and conformational entropy in de novo enzyme design",
+      "related": [
+        "MOL-17-51",
+        "MOL-17-46"
+      ]
+    },
+    {
+      "id": "MOL-17-46",
+      "refs": [
+        "T01572",
+        "M03139",
+        "T00183",
+        "T00024",
+        "T01875",
+        "T02603",
+        "X25044"
+      ],
+      "title": "Laboratory-evolved proteins carry a stability debt that inverse-folding repair can generally repay",
+      "card_short": "Evolved proteins carry a stability debt",
+      "card_text": "Directed evolution rewards activity, and evolved prime-editor reverse transcriptases proved less stable and less expressed than their ancestors. If this stability debt is general, most laboratory-evolved proteins carry a hidden folding deficit that inverse-folding redesign of the scaffold can repay.",
+      "significance_if_true": "Directed evolution and machine-learning-guided design are now the main routes to better enzymes, gene editors and biosensors, but activity is almost always selected under strong promoters or high-copy conditions that can hide folding costs. If evolved variants systematically carry a stability deficit, many reported gains overestimate what the same protein will achieve at physiological dose in a patient cell, and the field is leaving a cheap improvement unused: repairing the scaffold while keeping the selected mutations. That AI inverse-folding redesign gave up to 2.9-fold better prime editors in mice suggests the effect can be large; knowing whether it generalizes would make it a standard second step of every evolution campaign.",
+      "conjecture": "Most activity-enhancing mutations fixed in laboratory evolution of eukaryotic proteins are mildly destabilizing, so evolved variants show lower folding stability and steady-state abundance than their ancestors at equal dose; inverse-folding redesign that leaves selected residues fixed should recover expression and cellular activity in most evolved proteins, with the largest gains where evolved abundance was lowest.",
+      "summary": "Activity gains from directed evolution are selected in regimes that can hide folding costs, and the clearest evidence comes from prime editors. Tao et al. found that changes improving the efficiency of engineered and evolved reverse transcriptases also compromised protein stability and expression, limiting performance [1]. Earlier phage-assisted evolution improved compact reverse transcriptases up to 22-fold and produced editors 516-810 base pairs smaller than PEmax [2], yet the gain carried a hidden folding cost. ProteinMPNN redesign of the RT domains, preserving catalytic regions, enhanced folding stability and soluble expression, raised intracellular editor levels up to twofold and gave up to 2.9-fold higher editing in mice than PE6, PE7 and PEmax [1].\n\nWhat is new is the proposal that this is a general, measurable phenomenon. Across 16 protein landscapes, stability-informed zero-shot predictors consistently beat random sampling [3]. Noise-aware benchmarking shows data size, not model scale, limits fitness models [4], and computational filters raised success rates of generated enzymes by 50-150% [5]. Evolved catalysts such as FTO-818 [6] and a P450BM3 variant that cleaves silicon-carbon bonds [7] were likewise selected for chemistry, not stability.\n\nSelection for activity fixes mutations faster than drift removes mildly destabilizing ones, creating a stability debt that grows with mutation number and expression gain. Test: measure stability and abundance at matched dose for ancestor and evolved variant, then ask whether inverse-folding repair of scaffold positions raises cellular activity; where evolved expression is already high, the debt should be small.",
+      "evidence": [
+        {
+          "heading": "Evolved prime editors lost stability and were repaired",
+          "text": "Structure-informed AI redesign was applied to reverse transcriptase domains of engineered and evolved prime editors while preserving regions essential for catalysis, because previous changes that improved efficiency also compromised protein stability and expression [1]. Redesigned RTs carried 30-163 amino acid substitutions, showed enhanced folding stability and soluble expression and up to twofold higher intracellular editor levels after mRNA delivery; the resulting PE8 editors edited up to 2.9-fold more efficiently in mice than PE6, PE7 and PEmax, and across primary human cell types and delivery modalities [1]."
+        },
+        {
+          "heading": "Evolution gave large gains without stability selection",
+          "text": "Phage-assisted evolution improved editing efficiencies of compact reverse transcriptases up to 22-fold and yielded editors 516-810 base pairs smaller than PEmax, with different RTs specializing in different edit types; PE6 variants reached 40% loxP insertion in mouse brain cortex by dual-AAV delivery, a 24-fold improvement over prior editors [2]. Other campaigns follow the same pattern: FTO-818 emerged from a fluorescence-based platform with 13-fold higher catalytic efficiency than wild-type FTO [6], and a P450BM3 variant was evolved to break silicon-carbon bonds in methylsiloxanes [7]. None of these selections explicitly scored folding stability."
+        },
+        {
+          "heading": "Stability features help zero-shot fitness prediction",
+          "text": "Across 16 protein combinatorial landscapes and six zero-shot predictors, focused training combined with active learning consistently outperformed random sampling, and predictors drawing on evolutionary, structural and stability knowledge helped for both binding interactions and enzyme activities [3]. Noise-aware Bayesian inference of probabilistic fitness landscapes improved model performance, and its authors concluded that data size, not model scale, is what limits protein fitness models [4]. For neural-network-generated enzymes, a computational filter built from 20 metrics over more than 500 experimentally purified sequences raised experimental success by 50-150% over three rounds [5]."
+        }
+      ],
+      "limitations": [
+        "The direct evidence comes mainly from reverse transcriptases; evolution at high temperature or with explicit stability selection stabilizes proteins, so the hypothesis would fail for such campaigns.",
+        "Lower abundance of an evolved variant can reflect mRNA instability, codon usage, toxicity or aggregation rather than reduced thermodynamic stability; measuring folding free energy is needed to separate these.",
+        "ProteinMPNN redesign changes 30-163 positions at once, so rescue could come from codon usage, translation or nuclear localization rather than folding stability; only pairs differing in stability should count.",
+        "In [1] redesign changed both soluble expression and intracellular level, so the editing gain might not pass through abundance.",
+        "Redesign may remove selected functional mutations or create new liabilities in a subset of proteins; the hypothesis predicts a majority benefit, not a universal one."
+      ],
+      "followups": [
+        "Compile matched ancestor-evolved pairs from published campaigns (FTO-818, evolved photodecarboxylases, siloxane oxidase, hyperactive transposases) and measure folding stability and steady-state abundance at matched dose.",
+        "In one campaign, compare selected mutations alone with selected mutations plus ProteinMPNN scaffold repair at physiological expression from an endogenous locus or mRNA delivery.",
+        "Test whether the stability debt scales with the number of selected mutations (30-163 substitutions in [1]) and with the folding margin of the ancestral protein, as a thermodynamic model predicts.",
+        "Ask whether stability-aware zero-shot predictors [3] can pre-rank evolved variants by their abundance before any wet assay."
+      ],
+      "data_sources": [
+        "PDB: crystal and cryo-EM structures of evolved prime-editor reverse transcriptases and other evolved enzymes for inverse-folding calculations",
+        "ProteinGym: deep mutational scanning benchmarks with stability and function labels",
+        "MaveDB: deep mutational scanning datasets for activity and abundance",
+        "ProtaBank: mutation and stability records for engineered proteins"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "directed evolution",
+        "protein stability",
+        "inverse folding",
+        "prime editors",
+        "protein design"
+      ],
+      "bridge": "Biophysics: thermodynamic folding margin transferred to directed-evolution quality control",
+      "related": [
+        "MOL-17-45",
+        "MOL-17-52"
+      ]
+    },
+    {
+      "id": "MOL-17-47",
+      "refs": [
+        "M00284",
+        "M09844",
+        "M00391",
+        "M00852",
+        "M00809",
+        "T01595",
+        "K00133"
+      ],
+      "title": "Metabolite biosensors buffer the pools they report, creating expression-dependent artefacts",
+      "card_short": "Biosensors perturb what they measure",
+      "card_text": "Genetically encoded metabolite sensors are reversible, high-affinity binders. When sensor concentration approaches the free pool of a cofactor or intermediate, the sensor buffers that pool, slows its turnover and feeds its occupancy back into the measurement, so apparent levels vary with expression.",
+      "significance_if_true": "Genetically encoded biosensors are now the main way to measure cofactor and intermediate dynamics in living cells, and they underpin metabolic engineering screens and biosensor-based selection. If a sensor binds enough of its analyte to alter the pool it reports, then measured concentrations, organelle differences and cell-to-cell variability become partly properties of the sensor and its expression level rather than of metabolism. The consequences are practical: absolute quantification would need sensor-free calibration, high-expression sensors could mis-rank engineered strains, and metabolic heterogeneity seen with ratiometric probes would be partly an artefact.",
+      "conjecture": "Genetically encoded biosensors for low-abundance metabolites (coenzyme A, acetyl-CoA, fructose-1,6-bisphosphate) sequester a non-negligible share of the free pool when sensor concentration approaches pool size relative to Kd; free concentration, turnover and apparent heterogeneity should then shift systematically with sensor expression and flatten where buffering is high.",
+      "summary": "Genetically encoded biosensors have become central to metabolic research. PancACe, built from the bacterial PanZ domain and circularly permuted GFP, reports acetyl-CoA with about a 2-fold change over a range of roughly 10 μM to 2 mM, with greater than 7-fold selectivity over CoA, butyryl-CoA, malonyl-CoA and succinyl-CoA [1]. A semisynthetic GFP-HaloTag FRET sensor gave the first organelle-resolved CoA measurements and a cellular map of cytosolic and mitochondrial CoA pools [2]. AspSnFR quantitatively reports cytosolic aspartate and revealed rapid Ca2+-coupled export through SLC25A12 [3]. In yeast, an RNA-based aptamer-ribozyme sensor reported fructose-1,6-bisphosphate and separated cells with different glycolytic fluxes [4], while red glucose indicators with EC50 values of 300 μM and 3,000 μM tracked glucose dynamics in C. elegans and human iPS-derived cardiomyocytes [5].\n\nWhat is new is the proposal that these sensors have a measurable observer effect. Each sensor binds its analyte reversibly, in competition with enzymes and transporters. If sensor concentration approaches the free pool, a share is held bound and the readout reports occupancy of a pool the sensor has itself buffered. For abundant, fast-turnover glucose this is negligible, but for cofactors such as CoA and acetyl-CoA, or fructose-1,6-bisphosphate, the sensor-to-pool ratio can be large.\n\nThe hypothesis predicts that titrating sensor expression will change inferred concentration, response amplitude and apparent heterogeneity, while sensor-free assays give different absolute values; the discrepancy should be largest for tight-binding, highly expressed sensors and vanish for a low-affinity variant.",
+      "evidence": [
+        {
+          "heading": "Sensors bind their analytes competitively",
+          "text": "PancACe is a PanZ-cpGFP fusion responding to acetyl-CoA with a maximum change of about 2-fold over about 10 μM to 2 mM, with greater than 7-fold selectivity over CoA, butyryl-CoA, malonyl-CoA and succinyl-CoA and 2.3-fold selectivity over propionyl-CoA; localized to cytoplasm, nucleus or mitochondria it reported subcellular acetyl-CoA changes that agreed with an orthogonal PicoProbe assay [1]. The CoA sensor is a semisynthetic GFP-HaloTag protein labelled with a fluorescent ligand whose FRET changes with CoA; it was used to probe many CoA biosynthesis and transport proteins and to propose a map of cytosolic and mitochondrial CoA pools [2]."
+        },
+        {
+          "heading": "Low-abundance intermediates are the vulnerable case",
+          "text": "AspSnFR was engineered by displaying and screening biosensor libraries on mammalian cells and measures cytosolic aspartate quantitatively, revealing SLC25A12 as a rapid route for Ca2+-coupled mitochondrial aspartate export [3]. The RNA-based fructose-1,6-bisphosphate sensor uses an aptamer and a hammerhead ribozyme as actuator and gives a ratiometric fluorescent output that distinguishes yeast cells with different glycolytic fluxes [4]. Red Glifon glucose indicators have EC50 values of 300 μM and 3,000 μM and show more than 3-fold fluorescence increase at 10 mM glucose [5]. These ranges show that sensors operate at very different analyte abundances, which determines how much they can buffer."
+        },
+        {
+          "heading": "Allosteric sensors are tunable and abundant",
+          "text": "Machine-learning-engineered minimal ligand-binding domains act as receptors in single-component allosteric switches and can be compiled into intramolecular YES and AND logic gates; they enabled E. coli with steroid-dependent antibiotic resistance and bioelectronic devices that quantify steroid hormones [6]. Because such sensors are genetically encoded and can be driven from strong promoters, their intracellular concentration is chosen by the experimenter and can exceed the free ligand concentration, the condition in which buffering becomes significant. For wearable biofluid sensors, the related gap is the uncertain correlation between blood and non-invasive analyte concentrations [7], a clinical analogue of calibration against an unperturbed ground truth."
+        }
+      ],
+      "limitations": [
+        "The bound fraction is set by total sensor concentration divided by Kd; without in situ measurements of sensor concentration and Kd the effect could be negligible for many sensors.",
+        "Metabolic pools are buffered by network regulation and fast regenerating enzymes; a sensor binding a small fraction of a high-flux metabolite in liver may not shift steady-state levels measurably.",
+        "Apparent expression-dependent differences could reflect sensor maturation, pH sensitivity or nucleotide competition at cpGFP rather than buffering.",
+        "Ratiometric sensors report the ratio of two states and may be insensitive to total pool depletion until buffering is extensive, so the hypothesis could hold only for intensity-based sensors.",
+        "The agreement of PancACe with the orthogonal PicoProbe assay [1] argues against large perturbations in that system, suggesting the effect may be limited to a subset of sensors."
+      ],
+      "followups": [
+        "Titrate a cpGFP sensor such as PancACe from near-zero to high expression, measure sensor occupancy and, in parallel, absolute pools by mass spectrometry or a sensor-free enzymatic assay, and test whether the two diverge monotonically with sensor abundance.",
+        "Purify the sensor, measure its Kd in vitro and in permeabilized cells to estimate buffering capacity, and compare predicted with observed shifts in 13C flux through the pool.",
+        "Build a low-affinity variant of the same sensor and ask whether it reports the same pool with less perturbation and less expression dependence.",
+        "Re-analyse published imaging datasets in which sensor brightness varies between cells to see whether inferred metabolite levels correlate with sensor expression."
+      ],
+      "data_sources": [
+        "FPbase: spectra, Kd and dynamic-range records of genetically encoded fluorescent sensors",
+        "PDB: structures of PanZ, HaloTag and cpGFP-based sensor domains for Kd modelling",
+        "MetaboLights: public metabolomics datasets of mammalian cell lines for sensor-free reference pools"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "biosensor",
+        "metabolite pools",
+        "coenzyme A",
+        "glycolytic flux",
+        "single-cell heterogeneity"
+      ],
+      "bridge": "Control theory: observer effect and pool buffering transferred to biosensor design",
+      "related": [
+        "MOL-17-51",
+        "MOL-17-49"
+      ]
+    },
+    {
+      "id": "MOL-17-48",
+      "refs": [
+        "T03727",
+        "T02256",
+        "T00183",
+        "T00024",
+        "T01875",
+        "M09964",
+        "T00577"
+      ],
+      "title": "Low-N machine-learning protein engineering is bounded by family depth, not model capacity",
+      "card_short": "MLDE is bounded by family depth",
+      "card_text": "Machine-learning-guided evolution succeeds with a few dozen measured variants for well-studied proteins such as GFP and TEM-1. That edge may come from deep evolutionary families supplying a prior; for orphan proteins, de novo scaffolds or new-to-nature reactions, the same methods should need far more labels.",
+      "significance_if_true": "Machine-learning-assisted directed evolution promises to shrink campaigns from millions of variants to a few dozen assays, which is widely presented as a general route to better enzymes and gene editors. If its benefit depends on the depth of a protein family's evolutionary record, then the proteins that most need engineering, orphan enzymes, de novo scaffolds and new-to-nature catalysts, are exactly where low-N promises fail. Knowing the boundary would tell practitioners when to pay for high-throughput experiments and when to rely on zero-shot priors, and would classify which reported gains transfer.",
+      "conjecture": "The gain of machine-learning-guided directed evolution at low experimental N (about 24 labelled variants) comes mainly from a prior supplied by deep homologous sequence families; it should collapse for orphan proteins, de novo scaffolds and new-to-nature reactions without close natural homologs, where the same hit rate requires far more labelled variants.",
+      "summary": "Machine-learning-assisted directed evolution (MLDE) has produced strong claims. With as few as 24 functionally assayed mutants, a deep-learning model built a virtual fitness landscape, screened ten million sequences and returned single-round candidates as active as mutants from earlier high-throughput efforts, for avGFP and TEM-1 beta-lactamase [1]. A simple model combining site-specific features with one evolutionary density feature on average outperformed more sophisticated methods [2]. Across 16 landscapes, focused training with zero-shot predictors consistently beat random sampling [3].\n\nOther results set limits. With assay noise modelled probabilistically, data size rather than model scale limits protein fitness models [4]. Avoiding low-fitness holes in training data was the most important design choice in a protocol that reached the global maximum up to 81-fold more often than greedy walks on an epistatic four-site landscape [7]. For neural-network-generated enzymes at 70-90% identity to natural sequences, a filter built from 20 metrics raised experimental success by 50-150% over three rounds [5].\n\nWhat is new is the boundary claim: the prior that lets low-N MLDE work is evolutionary information, which scales with family depth. References [1] and [2] both succeeded on families with deep homolog records, whereas in silico evolution from a de novo scaffold with no inherent function [6] yielded nucleic-acid binding, not catalysis. The prediction is a steep scaling relationship: labels needed for a given hit rate rise as effective family size falls; re-analysing the 16 landscapes of [3] annotated by family depth would test it.",
+      "evidence": [
+        {
+          "heading": "Low-N success used deep, well-studied families",
+          "text": "Biswas et al. built a virtual fitness landscape from as few as 24 functionally assayed mutants and screened ten million sequences in silico, obtaining single-round candidates as active as engineered mutants from previous high-throughput efforts; the two proteins were Aequorea victoria GFP and E. coli TEM-1 beta-lactamase [1]. The model distilled information from natural sequence landscapes and learned a latent representation of unnaturalness to steer away from nonfunctional regions [1]. Hsu et al. showed that ridge regression on site-specific amino acid features plus one variational autoencoder-based evolutionary density feature matched or exceeded more complex methods on average [2]."
+        },
+        {
+          "heading": "Where predictors help and where data bind",
+          "text": "Across 16 diverse protein fitness landscapes, focused training with six zero-shot predictors consistently outperformed random sampling for both binding and enzyme activities, and MLDE offered the greatest advantage on landscapes that are hardest for directed evolution [3]. However, noise-aware probabilistic fitness landscapes showed that accounting for assay noise improves models and that data size, not model scale, is limiting [4]. On four-site epistatic landscapes, avoiding minimally informative low-fitness variants in training was the most important design choice, reaching the global maximum up to 81-fold more often than greedy walks [7]."
+        },
+        {
+          "heading": "Generated enzymes stay inside the natural family",
+          "text": "Johnson et al. expressed and purified more than 500 natural and generated enzyme sequences across two families, all at 70-90% identity to the most similar natural sequence, and evaluated 20 computational metrics for predicting in vitro activity; a filter developed over three rounds improved experimental success by 50-150% [5]. With no close natural family members, in silico evolution from a de novo designed scaffold with no inherent function did yield high-affinity DNA- and RNA-binding proteins, but only through iterative computational mutation and evaluation, and the activities were nucleic-acid binding rather than catalysis [6]. Family depth was the missing variable."
+        }
+      ],
+      "limitations": [
+        "GFP and TEM-1 beta-lactamase are intensely studied proteins with deep mutational scanning data, so their success does not separate family depth from assay quality or prior literature.",
+        "A prior is not the only way low-N learning works; structure- and physics-based stability predictors can generalize without homologs, as suggested by the stability-informed zero-shot predictors in [3].",
+        "Orphan proteins may be harder to assay, confounding family depth with experimental measurability; better assays might remove the barrier.",
+        "In silico evolution from a nonfunctional scaffold [6] shows computational methods can reach binding activity without a natural family, so the boundary may apply to catalysis and quantitative activity rather than to all functions.",
+        "Public deep mutational scanning datasets are biased toward well-studied, conserved families, so a re-analysis could be circular."
+      ],
+      "followups": [
+        "Re-analyse the 16 landscapes of [3] and public deep mutational scanning datasets, annotate each by effective family size in sequence databases, and ask whether MLDE advantage and label efficiency decline with family depth.",
+        "Run the identical low-N protocol (24, 96, 384 labels) on a matched pair, a deep-family enzyme and an orphan homolog of similar size and assay quality, and compare hit rate at fixed budget.",
+        "Measure the label budget needed to match zero-shot-only selection for new-to-nature reactions such as siloxane cleavage or radical cyclization, where natural family statistics do not describe the target function.",
+        "Test whether structure-based or physics-based predictors can replace the family-depth prior for orphan scaffolds."
+      ],
+      "data_sources": [
+        "ProteinGym: deep mutational scanning benchmarks across many protein families for re-analysis of MLDE strategies",
+        "MaveDB: variant effect datasets for orphan and deep-family proteins",
+        "UniRef and Pfam: family size and alignment depth as predictors in the scaling analysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "machine-learning-guided evolution",
+        "protein fitness landscapes",
+        "zero-shot predictors",
+        "deep mutational scanning",
+        "directed evolution"
+      ],
+      "related": [
+        "MOL-17-46",
+        "MOL-17-52"
+      ],
+      "bridge": "Information theory: label complexity in machine-learning-guided evolution"
+    },
+    {
+      "id": "MOL-17-49",
+      "refs": [
+        "T01504",
+        "M10142",
+        "M07930",
+        "M00570",
+        "M09732",
+        "M09221",
+        "R01964"
+      ],
+      "title": "A pathway's net cofactor demand predicts which organelle can host it in mammalian cells",
+      "card_short": "Cofactor demand picks the organelle",
+      "card_text": "Screening millions of pathway combinations showed that de novo amino acid biosynthesis works best in mitochondria, while peroxisomal targeting rescued a toxic plant enzyme in yeast. Both fit one rule: a pathway succeeds in the compartment whose cofactor balance and chemistry match its net stoichiometry.",
+      "significance_if_true": "Mammalian metabolic engineering is being used to make cell therapies and bioproduction platforms independent of expensive nutrients, and combinatorial screens in human cells have just made it possible to test pathway designs at scale. If the decisive variable is the match between a pathway's cofactor stoichiometry and the organelle's redox and energy state, rather than the identity or activity of individual enzymes, then pathway design becomes predictable from stoichiometry before any screen. That would reduce reliance on multi-kilobase combinatorial libraries and give a general rule for why some heterologous pathways work in one compartment and fail, or poison the cell, in another.",
+      "conjecture": "In mammalian cells a heterologous pathway functions only in the organelle whose cofactor balance matches its net stoichiometry: pathways with net NADH production or high ATP demand, such as de novo amino acid biosynthesis, need the mitochondrial matrix, whereas oxidant-generating or toxic pathways need the peroxisome; moving targeting signals on unchanged enzymes should abolish or restore function predictably.",
+      "summary": "Shotgun genetic engineering (SGE) lets each cell carry a different barcoded combination of small constructs. Screening millions of combinations enabled essential amino-acid biosynthesis in mammalian cells: near-wild-type growth without valine, isoleucine-free growth in CHO cells and valine-free growth in Jurkat cells. Functional pathways favoured mitochondrial localization and required integration of tens of kilobases of synthetic DNA [1]. In yeast, targeting toxic norcoclaurine synthase to the peroxisome relieved toxicity and raised (S)-reticuline titer, exploiting free flow of substrates and products across the peroxisome membrane; enlarging peroxisomes with engineered transcription factors raised titer further [2].\n\nOther evidence points to compartment chemistry. Metabolic channeling through tunnels, complexes and metabolons raises flux and protects reactive intermediates [3]. In yeast, inserting non-native pentose genes into a native regulon gave the highest growth rates and yields with minimal engineering [4]. The Entner-Doudoroff pathway earns its place through a strong thermodynamic driving force and streamlined glucose import [5]. Natural aldehyde dehydrogenases use an RH/QxxR motif to preorganize the active site for noncanonical redox cofactors such as NMN+ [6].\n\nWhat is new is joining these into a design rule: the compartment is a cofactor and toxicity filter, not just an address. A pathway's net cofactor stoichiometry should predict its winning organelle; moving the same enzymes between matrix, cytosol and peroxisome should give all-or-none outcomes; and host-physiology limits [7] become computable from stoichiometry.",
+      "evidence": [
+        {
+          "heading": "Mammalian pathway screens favoured mitochondria",
+          "text": "Shotgun genetic engineering delivers many barcoded small constructs rather than one large construct, letting each mammalian cell carry an independent synthetic pathway that explores gene content, stoichiometry and organellar localization; sequencing barcodes from cells with the desired phenotype identifies functional combinations [1]. Screening millions of combinations enabled essential amino acid biosynthesis: near-wild-type growth without valine, isoleucine-free growth in Chinese hamster ovary cells and valine-free growth in Jurkat cells. Functional pathways favoured mitochondrial localization and required integration of tens of kilobases of synthetic DNA, beyond the scale of conventional screening [1]."
+        },
+        {
+          "heading": "Peroxisomal placement rescued a toxic pathway enzyme",
+          "text": "Cytosolic expression of norcoclaurine synthase (NCS), the first committed enzyme of benzylisoquinoline alkaloid biosynthesis, is toxic in Saccharomyces cerevisiae and restricts (S)-reticuline production. Targeting NCS to the peroxisome alleviated toxicity while promoting higher (S)-reticuline titer, exploiting free flow of substrates and products across the peroxisome membrane; engineered transcription factors that mimic the oleate response made larger peroxisomes and further increased titer without fatty acid induction [2]. A review of metabolic channeling documents tunnels, multi-enzyme complexes and metabolons that protect reactive intermediates and raise flux [3]."
+        },
+        {
+          "heading": "Redox and thermodynamic matching as a design variable",
+          "text": "In aldehyde dehydrogenases, a conserved RH/QxxR motif enables activity with noncanonical nicotinamide cofactors; Bos taurus ALDH3a1 showed turnover with NMN+ exceeding NAD+ and surpassing most engineered NRC-active enzymes, and introducing the motif into diverse ALDH scaffolds enhanced NMN+ activity up to 60-fold by preorganizing the active site [6]. In E. coli, the Entner-Doudoroff pathway accelerates growth faster than textbook glycolysis on upshifts, with flux rising faster because of a strong thermodynamic driving force and streamlined glucose import [5]. Harmonizing pentose flux with native regulation made yeast rapidly adaptable to non-native substrates [4]."
+        }
+      ],
+      "limitations": [
+        "The SGE screen varied gene content, stoichiometry and localization together, so the mitochondrial preference could reflect ease of assembly, translation or DNA delivery rather than cofactor matching.",
+        "Amino acid biosynthesis pathways differ in cofactor use; a stoichiometric rule must be tested pathway by pathway rather than inferred from one class.",
+        "Mammalian mitochondria have high membrane potential and an alkaline matrix, so matrix targeting may work for reasons unrelated to NADH or ATP balance, such as protection from cytosolic proteases.",
+        "Peroxisomal rescue of NCS in yeast may involve enzyme dilution, reduced contact with cytosolic toxic partners or different pH rather than oxidant chemistry.",
+        "Compartment-specific metabolite transport may be the actual limiting factor, so a pathway could succeed in a compartment that lacks its predicted cofactor if transporters are supplied."
+      ],
+      "followups": [
+        "Re-analyse the SGE dataset of [1] to test whether the net NADH and ATP coefficients of each functional pathway predict its mitochondrial localization, and whether non-functional pathways fail because of redox imbalance.",
+        "Move one amino acid biosynthesis pathway between cytosol, mitochondrion and peroxisome with targeting signals while keeping enzymes and stoichiometry constant, and measure growth and metabolite pools.",
+        "Use respiration-deficient or redox-modified backgrounds to ask whether mitochondrial NAD+/NADH or ATP demand is causal, and whether the mitochondrial advantage disappears.",
+        "Ask whether peroxisomal targeting of oxidant-generating or membrane-active heterologous enzymes raises titer more generally in mammalian cells as it did for NCS in yeast."
+      ],
+      "data_sources": [
+        "Human Protein Atlas: subcellular localization and organelle proteomes for assigning compartment placements",
+        "MitoCarta: inventory of mitochondrial proteins and pathways",
+        "PDB: structures of pathway enzymes and cofactor-binding motifs",
+        "GEO: transcriptomic profiles of CHO and Jurkat metabolic variants for expression context"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "metabolic engineering",
+        "organelle targeting",
+        "mammalian cells",
+        "cofactor balance",
+        "peroxisome",
+        "mitochondria"
+      ],
+      "bridge": "Thermodynamics: redox stoichiometry in organelle choice for pathways",
+      "related": [
+        "MOL-17-50",
+        "MOL-17-47"
+      ]
+    },
+    {
+      "id": "MOL-17-50",
+      "refs": [
+        "T00117",
+        "T00631",
+        "M09732",
+        "M00570",
+        "T01669",
+        "R01964"
+      ],
+      "title": "Antithetic integral feedback on a pathway's first enzyme should stabilize growth-coupled production",
+      "card_short": "Integral feedback for pathway flux",
+      "card_text": "Growth-coupled biosynthesis ties product formation to growth, but intermittent feeding rewards cells that stop producing. Sensor-based antithetic integral feedback, already implemented in bacteria, placed on the first heterologous enzyme should hold flux at a setpoint and keep production coupled to growth.",
+      "significance_if_true": "Growth coupling and dynamic pathway regulation are the two main strategies for making engineered microbes produce reliably, but they have not been joined. Integral feedback gives perfect adaptation to disturbances, a property no constitutive or inducible promoter has, and its sensor-based implementations now approach proportional-integral performance with minimal genetic hardware. If such a controller could be placed on the rate-limiting heterologous step, it would protect production against the fluctuating nutrient supply typical of large-scale cultivation, reduce the burden of over-expression and reduce cell-to-cell variability that undermines yield.",
+      "conjecture": "Wiring a sensor-based antithetic integral feedback controller to the first committed heterologous enzyme will hold flux at a tunable setpoint and give perfect adaptation, so growth-coupled production persists under intermittent feast-famine supply where open-loop expression loses the producing subpopulation; it should also lower cell-to-cell variability and raise yield at matched mean enzyme level.",
+      "summary": "Microbial metabolic engineering is limited by host physiology as much as by enzyme activity [6]. Growth coupling ties product to growth: a 5,10-methylenetetrahydrofolate auxotroph of Pseudomonas putida was coupled to xanthommatin biosynthesis because formate released during production relieves the C1 deficiency; adaptive laboratory evolution then streamlined gram-scale production from glucose [5]. Antithetic integral feedback gives perfect adaptation but can be slow and noisy; a sensor-based version embeds proportional action in a minimal architecture and, implemented in E. coli using intein-mediated splicing, gave robust perfect adaptation, strong disturbance rejection and lower noise [1]. A brink controller achieves quasi-integral feedback using sequestration and an activation-deactivation cycle [2].\n\nE. coli's Entner-Doudoroff pathway, which yields half the ATP of textbook glycolysis, gives a selective advantage during growth acceleration after carbon and nitrogen upshifts; its flux rises faster, attributed to a strong thermodynamic driving force and streamlined glucose import [3]. Harmonizing pentose flux with a native yeast regulon gave top growth rates and yields [4].\n\nWhat is new is combining integral feedback with the first heterologous enzyme: a sensor-based antithetic controller [1] could hold flux at setpoint, with a brink controller [2] as a sequestration-only alternative. Under intermittent feeding, controlled cells should match chemostat yields while open-loop cells lose the pathway; the key test is competition between producers and non-producers over repeated feeding cycles.",
+      "evidence": [
+        {
+          "heading": "Minimal integral feedback gives perfect adaptation",
+          "text": "Sensor-based antithetic integral feedback (sAIF) embeds proportional and integral action in a minimal genetic architecture through a single modification of the classical antithetic motif, without adding a separate proportional module. Control-theoretic and stochastic analyses predict faster dynamic response and reduced noise compared with pure integral feedback. Implemented in E. coli using intein-mediated splicing, sAIF gave robust perfect adaptation, strong disturbance rejection and favourable noise properties, which the authors propose as a general design principle for metabolic engineering and cell-based therapies [1]. The brink controller achieves quasi-integral feedback by combining molecular sequestration with an activation-deactivation cycle, with an ultrasensitive response setting gain and a tunable threshold setting the setpoint [2]."
+        },
+        {
+          "heading": "Nutrient fluctuations select for fast pathway kinetics",
+          "text": "E. coli possesses both textbook glycolysis and the Entner-Doudoroff (ED) pathway, which yields half as much ATP. The ED pathway gave a selective advantage during growth acceleration: on carbon and nitrogen upshifts, E. coli accelerated growth faster with than without the ED pathway, and isotope tracing showed ED flux increased faster than glycolysis, attributed to a strong thermodynamic driving force and streamlining of glucose import. Intermittent nutrient supply manifested this advantage, making dynamic response, not ATP yield, the design principle [3]. In yeast, integrating non-native pentose genes with a native regulon gave the highest growth rates and yields with minimal engineering, with upstream flux-directing genes rate-limiting [4]."
+        },
+        {
+          "heading": "Growth coupling is powerful but exposed to selection escape",
+          "text": "Growth-coupled biosynthesis can avoid resource-heavy iterative optimization. In Pseudomonas putida, an auxotroph for 5,10-methylenetetrahydrofolate was used to couple growth to xanthommatin biosynthesis: formate released during pigment production relieved the C1 deficiency, and adaptive laboratory evolution then streamlined gram-scale xanthommatin production from glucose [5]. Yet a review of microbial physiology notes that poor titres, yields and productivities remain common because host traits impose limits on engineered pathways [6]. Coupling selects for producers in continuous growth, but intermittent feeding lets non-producing variants that avoid enzyme burden grow faster between meals, a failure mode a feedback controller could remove."
+        }
+      ],
+      "limitations": [
+        "Perfect adaptation of enzyme level does not guarantee perfect adaptation of product flux; the sensed species must be causally tied to the rate-limiting step, or the controller will hold a harmless intermediate at setpoint while flux drifts.",
+        "Integral feedback built from sequestration or split inteins depends on protein dilution and degradation; in slow-growing cells the integration timescale may exceed the feeding cycle.",
+        "Expressing a controller adds proteome burden that could offset the yield gain; comparisons must match mean enzyme level and burden.",
+        "The ED pathway advantage was shown under specific upshifts and intermittent supply; industrial fed-batch reactors differ in cycle length, and with smooth feeding the dynamic benefit may vanish.",
+        "Cells evolve; mutations that break the sensor or the coupling will be selected in long cultivations, so the hypothesis predicts the controller must resist cheaters better than growth coupling alone."
+      ],
+      "followups": [
+        "Model a two-enzyme heterologous pathway under sAIF control and identify which node (first enzyme or product) gives the largest yield gain under intermittent feed.",
+        "Implement sAIF on the first enzyme of a growth-coupled pathway in E. coli or yeast and compare yield, variability and producer frequency in continuous versus feast-famine cultivation.",
+        "Compete producing and non-producing strains in repeated fill-drain cycles, with and without the controller, as a direct test of resistance to cheaters.",
+        "Test whether controlling a thermodynamically irreversible first step mimics the fast-response advantage of the ED pathway."
+      ],
+      "data_sources": [
+        "BioModels: curated models of antithetic feedback motifs and metabolic pathways for controller simulation",
+        "KEGG: reaction stoichiometry and pathway maps for candidate heterologous pathways",
+        "eQuilibrator: reaction Gibbs energies for evaluating the thermodynamic driving force of candidate steps",
+        "GEO: transcriptome data from feast-famine and chemostat studies for parameterizing native responses"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "metabolic engineering",
+        "dynamic regulation",
+        "integral feedback",
+        "growth coupling",
+        "antithetic control"
+      ],
+      "bridge": "Control theory: antithetic integral (PI) feedback transferred to metabolic pathway design",
+      "related": [
+        "MOL-17-49",
+        "MOL-17-48"
+      ]
+    },
+    {
+      "id": "MOL-17-51",
+      "refs": [
+        "T01595",
+        "T02909",
+        "T02704",
+        "M11031",
+        "M09603",
+        "T01897",
+        "X09142"
+      ],
+      "title": "Dynamic range of single-component allosteric switches is set by the reporter's conformational entropy",
+      "card_short": "Dynamic range from conformational entropy",
+      "card_text": "Protein switches insert a small receptor into an enzyme or fluorescent protein, or use minimal receptors that do not change shape. Their ligand-gated fold-change may be set by how flexible the reporter site is without ligand: more conformational entropy leaves more room for ligand to restrict motion.",
+      "significance_if_true": "Artificial allosteric proteins are the core parts of genetically encoded biosensors, chemogenetic actuators and protein logic gates, yet each new switch still requires screening many insertion sites and variants. A predictive rule would convert switch engineering into a computational design step. The proposal identifies the reporter's conformational entropy as the measurable variable that sets dynamic range, linking the two newest routes to switches: minimal receptors without global conformational change, and machine-learning-predicted domain insertion. If true, it provides a cheap structural-dynamics filter for choosing reporter sites and explains why some insertion sites work across unrelated reporters.",
+      "conjecture": "For single-component allosteric switches made by inserting a ligand-binding domain into a reporter, ligand-gated dynamic range should rise with the reporter's apo-state conformational entropy at the insertion site: reporters and sites with greater local flexibility at matched expression and affinity should give larger fold-changes at saturating ligand than rigid sites.",
+      "summary": "Allostery is usually pictured as a conformational change transmitted between sites. Machine-learning-engineered minimal ligand-binding domains act as efficient receptors in single-component allosteric switches despite lacking any global conformational change; they gave colorimetric, luminescent and electrochemical biosensors, YES and AND logic gates, and E. coli with steroid-dependent antibiotic resistance [1]. HDX mass spectrometry and 19F NMR suggested that ligand binding reduces the conformational entropy of the system and thereby increases reporter catalysis [1].\n\nThe other route is domain insertion. ProDomino, trained on a semisynthetic dataset derived from naturally occurring intradomain insertions, predicts insertion sites in proteins of biotechnological relevance, validated in E. coli and human cells, and yielded optogenetic and chemogenetic switches including inducible Cas9 and Cas12a [2]. A phosphorylation-controlled switch built from a kinase FRET biosensor architecture, an allosterically controlled Gal4 factor, gave a 20-fold phosphorylation-dependent change in output [3]; de novo kinase-driven switches give up to 40-fold activation [4]; and a de novo coiled-coil switch gates kinesin-1 [5].\n\nWhat is new is that the reporter's own conformational entropy is the shared design variable. If ligand binding works by restricting motion, a rigid reporter region has little to offer and a flexible one more, bounded by the cost of freezing it. Dynamic range should therefore rise with apo-state local flexibility at the insertion site, at matched affinity and expression. Perspectives name conformational control as an open challenge [6,7], without a predictive direction.",
+      "evidence": [
+        {
+          "heading": "Minimal receptors switch catalysis by restricting motion",
+          "text": "Machine-learning-engineered minimal ligand-binding domains served as receptors in single-component allosteric switches although they lack global conformational change. The resulting switches produced colorimetric, luminescent and electrochemical readouts for small molecules, peptides and proteins, formed intramolecular YES and AND logic gates, and included fully synthetic switches combining artificial receptor and reporter domains. HDX mass spectrometry and 19F NMR indicated that ligand binding reduces the conformational entropy of the system and increases reporter catalysis. The approach allowed E. coli with steroid-dependent antibiotic resistance and bioelectronic devices quantifying steroid hormones [1]."
+        },
+        {
+          "heading": "Insertion-site prediction makes switch design one-shot",
+          "text": "ProDomino was trained on a semisynthetic sequence dataset derived from naturally occurring intradomain insertion events and robustly identified domain insertion sites in proteins of biotechnological relevance, validated experimentally in E. coli and human cells [2]. Using light- and chemically regulated receptor domains as inserts, it supported rapid model-guided creation of potent single-component optogenetic and chemogenetic switches, including new CRISPR-Cas9 and CRISPR-Cas12a variants for inducible genome engineering in human cells [2]. The pipeline predicts where to insert but not the fold-change a site will deliver, which is the gap the entropy hypothesis addresses."
+        },
+        {
+          "heading": "Kinase-controlled and de novo switches show tunable gains",
+          "text": "Starting from a classic kinase FRET biosensor architecture, an allosterically controllable Gal4 transcription factor was optimized into an ERK-controlled phospho-switch with a 20-fold phosphorylation-dependent change in transcriptional output; it responded comparably to the c-fos promoter, revealed spatial ERK signaling patterns in organoids, and generalized to other input kinases and targets [3]. De novo designed switches linking phosphorylation by tyrosine or serine kinases to protein association showed up to 40-fold activation, were reversible and functioned in vitro and in cells [4]. A de novo coiled-coil switch was installed into kinesin-1 and opened by a designed peptide in cells [5]."
+        }
+      ],
+      "limitations": [
+        "Greater flexibility at a site may also raise background or leaky activity in the apo state, so dynamic range could be non-monotonic in conformational entropy, peaking at intermediate flexibility.",
+        "Ligand affinity and the coupling energy between receptor and reporter can dominate over reporter flexibility; sites differing in these terms would obscure the correlation unless matched.",
+        "Conformational entropy is hard to measure in intact switches; HDX and 19F NMR report averages, and crowding or binding partners inside cells change flexibility.",
+        "The mechanism proposed in [1] comes from one switch family; switches may work by ground-state stabilization or by changes in oligomerization rather than entropy.",
+        "Insertion itself perturbs the reporter fold; a flexible site may also destabilize the protein, confounding dynamic range with expression."
+      ],
+      "followups": [
+        "Insert one ligand-binding domain at ten predicted sites across several reporters, measure apo-state local flexibility by HDX-MS and ligand-gated dynamic range at matched expression and affinity, and test for a monotonic relationship.",
+        "Use structure-prediction ensembles and normal-mode analysis to compute local flexibility at each candidate site and compare predictions with measured dynamic range.",
+        "Ask whether truncating flexible reporter loops or enhancing flexibility by directed evolution shifts dynamic range in the predicted direction.",
+        "Test whether the same entropy-restriction mechanism explains the gains of the phosphorylation switch [3] and the kinase-driven switches [4]."
+      ],
+      "data_sources": [
+        "PDB: structures of allosteric switches, domain-insertion variants and their apo and ligand-bound forms",
+        "BMRB: 19F NMR chemical shift and relaxation data for reporter proteins used in switch studies",
+        "UniProt: annotation of allosteric sites and domains for choosing insertion sites",
+        "Zenodo: hydrogen-deuterium exchange and NMR datasets accompanying switch-engineering studies"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein design",
+        "allosteric switches",
+        "biosensors",
+        "conformational entropy",
+        "domain insertion"
+      ],
+      "bridge": "Polymer physics: conformational entropy transferred to allosteric switch design",
+      "related": [
+        "MOL-17-45",
+        "MOL-17-47"
+      ]
+    },
+    {
+      "id": "MOL-17-52",
+      "refs": [
+        "T03449",
+        "M09513",
+        "X22425",
+        "T03725",
+        "T03607",
+        "T01572"
+      ],
+      "title": "Host-matched directed evolution fixes context-specific mutations that fail to transfer between hosts",
+      "card_short": "Host-matched evolution does not transfer",
+      "card_text": "Most directed evolution runs in E. coli, yeast or cell-free systems even when the product is meant for human cells. Variants selected inside mammalian or plant cells may rely on host-specific partners such as the translation apparatus, so their advantage should shrink or reverse when moved to a foreign host.",
+      "significance_if_true": "Directed evolution is usually performed in the fastest and cheapest host, on the assumption that activity is a property of the protein alone. If a substantial share of the gain from evolution in the target host comes from context-specific interactions, then years of selection in E. coli or yeast have been missing the mutations that matter for human cells, and improvements reported in model systems are biased. The practical consequence would be a quantitative rule for when host-matched platforms are worth their cost, and a way to interpret the mutations they recover.",
+      "conjecture": "For selections made in the target host (mammalian cells, plants), a substantial fraction (at least half) of the activity gain comes from mutations that engage host-specific machinery and is non-transferable: winners selected in mammalian cells should outperform bacterial-selected winners by a wider margin in mammalian cells than in E. coli or cell-free translation, with rankings compressing or inverting in bacteria.",
+      "summary": "Directed evolution is overwhelmingly performed in vitro, in bacteria or in yeast, even when the goal is to modulate mammalian biology; evolution in systems that do not match the intended environment severely constrains the scope and functionality of attainable targets [4]. The sharpest evidence comes from suppressor tRNAs. VADER, a double-sieve selection scheme in mammalian cells, evolved improved mutants of Methanosarcina mazei pyrrolysyl-tRNA and a bacterial tyrosyl-tRNA, and the most efficient pyrrolysyl-tRNA mutant was more active only in mammalian cells, pointing to improved interaction with the unique mammalian translation apparatus [1]. REPLACE uses orthogonal alphaviral RNA replication to diversify RNA devices continuously in mammalian cells and evolved fluorescent proteins and transcription factors [2].\n\nThe same applies to plants. GRAPE links gene function to geminivirus rolling-circle replication and screens up to 10^5 variants on a single Nicotiana benthamiana leaf within four days; it evolved the immune receptor NRC3 to resist nematode effector SPRYSEC15 and broadened Pikm-1 to recognize all six alleles of fungal effector AVR-Pik [3]. Even in matched platforms, outcomes are altered by chance and by the history of environmental changes [5]. Evolved prime-editor reverse transcriptases that gained efficiency lost stability and expression, which AI redesign later repaired [6].\n\nWhat is new is the prediction that host-matched selection accesses a distinct class of mutations, many at host-factor interfaces, and that this gain is not portable. The test is a matched experiment: select one library in two hosts, score winners in both, and look for rank inversion.",
+      "evidence": [
+        {
+          "heading": "A tRNA evolved to work in mammalian cells only",
+          "text": "VADER uses a double-sieve selection scheme to enrich active and orthogonal tRNA mutants from naive libraries in mammalian cells, where heterologous suppressor tRNAs are often poor because of suboptimal interaction with a non-native translation system [1]. It produced improved mutants of Methanosarcina mazei pyrrolysyl-tRNA and of a bacterial tyrosyl-tRNA. The higher activity of the most efficient pyrrolysyl-tRNA mutant was specific for mammalian cells, pointing to an improved interaction with the unique mammalian translation apparatus [1], a direct indication that host-matched selection fixes mutations tied to the host."
+        },
+        {
+          "heading": "Continuous evolution moves selection into the target cell",
+          "text": "REPLACE engineers orthogonal alphaviral RNA replication to evolve RNA devices in proliferating mammalian cells, using replicase-limited replication and inducible mutagenesis to generate a large continuously diversified library while avoiding host-genome interference, small library size and uncontrolled mutagenesis described for earlier methods [2]. It was used to engineer fluorescent proteins and transcription factors, and cells equipped with REPLACE showed Darwinian adaptation to cell-extrinsic and cell-intrinsic challenges. In plants, GRAPE screened up to 10^5 variants on a single Nicotiana benthamiana leaf within four days and evolved NRC3 and Pikm-1 in the plant cellular context [3]."
+        },
+        {
+          "heading": "Evolution in mismatched hosts and stochastic paths",
+          "text": "A review of mammalian-cell directed evolution argues that carrying out experiments in vitro, in bacteria or yeast, when the goal is to probe or modulate mammalian biology, severely constrains the scope and functionality of the targets that can be evolved [4]. Even in matched platforms, outcomes are not deterministic: robotic phage- and robotics-assisted near-continuous evolution showed that evolution of three distinct biomolecules is reproducibly altered by both random chance and the historical pattern of environmental changes, because stringency is adjusted in response to real-time activity measurements [5]. Evolved prime editor reverse transcriptases that improved efficiency also compromised stability and expression, which AI redesign later repaired [6]."
+        }
+      ],
+      "limitations": [
+        "The tRNA example is an RNA and its host specificity may reflect tRNA biology rather than a general property of proteins; transferable gains might dominate for enzymes.",
+        "Host-matched platforms have smaller libraries and different stringency, so an apparent host advantage may come from library quality or selection design rather than host-specific interactions.",
+        "Fitness assays in two hosts are rarely calibrated; codon usage, expression level and folding efficiency differ and can create apparent non-transfer of activity.",
+        "The host-specific mutant in [1] could be a single idiosyncratic residue rather than a sizeable class; the prediction of at least half is a strong quantitative claim.",
+        "For a protein whose function depends only on its own fold, transfer should be high; the hypothesis may apply mainly to translation, folding, trafficking or regulatory interfaces."
+      ],
+      "followups": [
+        "Select a single library of a mammalian enzyme or fluorescent protein in E. coli, yeast and mammalian cells under matched stringency, score all winners in all three hosts and in cell-free translation, and test for rank inversion.",
+        "Map host-specific mutations from VADER and similar campaigns onto structural models of ribosome or chaperone interfaces and ask whether they cluster at contact surfaces.",
+        "Ask whether E. coli evolution followed by mammalian selection outperforms either alone at the same budget, or whether early fixation in the wrong host traps the protein.",
+        "Test whether host-matched gains vanish when the winner is expressed from mRNA or in a different cell type within the same organism."
+      ],
+      "data_sources": [
+        "PDB: structures of tRNA-synthetase complexes and RNA devices for mapping host-specific mutations",
+        "GEO: transcriptome and proteome data of E. coli, yeast and mammalian hosts for expression context",
+        "RNAcentral: sequences of suppressor tRNAs and evolved variants for comparative analysis",
+        "MaveDB: deep mutational scanning datasets scored across host contexts"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "directed evolution",
+        "mammalian cells",
+        "plant cells",
+        "suppressor tRNA",
+        "host context",
+        "protein engineering"
+      ],
+      "bridge": "Evolution: genotype-by-environment interaction applied to choosing a host for evolution",
+      "related": [
+        "MOL-17-46",
+        "MOL-17-48"
+      ]
+    }
+  ]
+}

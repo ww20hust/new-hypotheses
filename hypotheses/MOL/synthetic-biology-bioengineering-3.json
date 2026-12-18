@@ -1,0 +1,609 @@
+{
+  "chapter": "synthetic-biology-bioengineering",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MOL-17-19",
+      "refs": [
+        "M08217",
+        "M06720",
+        "M06363",
+        "X08674",
+        "C13185",
+        "C10629",
+        "G01136",
+        "K00047"
+      ],
+      "title": "Base-editor nicks on the leading-strand template collapse forks and purge edited HSC clones after engraftment",
+      "card_short": "Nick strand predicts edited-clone loss",
+      "card_text": "A base editor nicks only one DNA strand. When that nick falls on the leading-strand template of a replication fork, the fork collapses and the edited clone is lost during engraftment; the same edit on the lagging-strand template survives.",
+      "significance_if_true": "Ex vivo gene therapy of hematopoietic stem cells depends on a product that is highly edited in the flask and substantially less edited in the patient's blood. If the orientation of the base editor's nick relative to the direction of replication determines which edited clones survive engraftment, then a large, unmeasured source of attrition becomes a design parameter that can be controlled by choosing the guide strand, editor architecture or cell-cycle state. It would also explain why nick-based editors escape the megabase loss of heterozygosity seen with nucleases while still provoking chromosome damage in embryos, and it would give a mechanistic basis for the variable chimerism seen across loci, products and patients.",
+      "conjecture": "A base-editor nick lies on only one DNA strand, so it sits on the leading-strand template at about half of replication forks. These collisions should collapse forks and purge edited clones during engraftment: matched edits that nick opposite strands of the same locus should differ at least twofold in durable editing after transplantation, despite equal in vitro efficiency.",
+      "summary": "Base editors convert bases without double-strand breaks, and their safety advantage over nucleases is usually attributed to the nick: an adenine base editor built on a catalytically impaired Cas9 fused to an evolved TadA deaminase achieves high product purity (typically at least 99.9%) with indels typically no more than 0.1% [8], and adenine base editing does not noticeably provoke megabase-scale loss of heterozygosity in cultured cells [3]. Yet base editing at fertilisation of human embryos still produced rare on-target chromosome breakages without any detected indels [4], and in rhesus macaques more than 90% of transplanted CD34+CD90+ HSCs were edited in vitro (>20% biallelically) but only 25.6% of nucleated blood cells carried edits after engraftment [5].\n\nReplication biology offers a mechanism neither study could see. The replicative helicase CMG that collides with a nick on the leading-strand template runs off the broken end and generates a blunt double-strand break, whereas collision with a lagging-strand nick leaves a single-stranded overhang and lets the replisome continue [1]. Both kinds of template-strand break can also trigger break-induced replication, especially when fork convergence is delayed or Ku70 is absent [2]. A nick is therefore not a uniform lesion: its consequence depends on which template strand it interrupts.\n\nThe new claim is that this asymmetry is a hidden determinant of durable base editing in any proliferating cell product. It can be killed by experiments that hold sequence, editor and dose constant and change only the strand that is nicked; it can also be probed by reanalysing single-cell colony whole-genome data from transplanted patients [6,7] against replication-direction maps.",
+      "evidence": [
+        {
+          "heading": "A nick becomes a one-ended break at the fork",
+          "text": "In Xenopus egg extracts, collision of the CMG helicase with a nick in the leading-strand template produced a blunt-ended double-strand break; CMG ran off the broken end and the replisome disassembled. A lagging-strand nick instead left a single-stranded overhang, and CMG translocated past the break before being ubiquitylated and removed. The authors concluded that nicks invariably cause replisome disassembly [1]. In fission yeast, site- and strand-specific single-strand breaks, including those made by Cas9 nickase, were usually converted into double-strand breaks repaired by homologous recombination, but both leading- and lagging-template breaks could also initiate mutagenic break-induced replication, more often when fork convergence was delayed or Ku70 was deleted [2]."
+        },
+        {
+          "heading": "A clean LOH assay, and chromosome damage in embryos",
+          "text": "A flow-cytometry assay (Flo-LOH) detected loss of heterozygosity in about 5% of mouse embryonic and human epithelial cells after a Cas9 double-strand break, spanning megabases and reaching tens of megabases centromere-proximal; inhibiting NHEJ and MMEJ increased it further. In the same system, Cas9 nicks and adenine base editing did not noticeably affect LOH [3]. By contrast, delivering ABE8e(V106W) protein to human oocytes at fertilisation edited all PCSK9 alleles with no indels and supported blastocyst development, yet rare on-target chromosome breakages and chromosomal abnormalities were still observed [4]. A single-ended break repaired by homologous recombination would not register as LOH, which reconciles the two results."
+        },
+        {
+          "heading": "Edited fraction falls from flask to blood",
+          "text": "In three rhesus macaques, autologous base editing at the HBB Makassar locus reached more than 60% of CD34+CD90+ HSCs in vitro using a bystander nucleotide as a proxy for the sickle target; clonal analysis showed that more than 90% of HSCs were edited and more than 20% biallelically. After transplantation, stable editing averaged 25.6% across nucleated blood cells and the marrow stem-cell compartment retained over 20% mono- or biallelic edits [5]. Off-target editing was found at 8 of more than 900 sites without selection, but the cause of the on-target shortfall was not identified."
+        },
+        {
+          "heading": "Which clones build the graft?",
+          "text": "Whole-genome sequencing of HSCs from six patients with sickle-cell disease before and after gene therapy found no clonal expansions among modified or unmodified cells, but an increased frequency of DNMT3A- and EZH2-mutated clones in both, indicating positive selection of pre-existing mutant clones during therapy [6]. In myeloma patients after autologous transplantation, 1,276 single-cell-derived HSPC colonies showed that melphalan raised the mutational burden and accelerated oligoclonal haematopoiesis, and a therapy-related myeloid neoplasm traced to a single clone [7]. Engraftment is therefore a selective bottleneck in which clone-intrinsic fitness, not only editing efficiency, decides representation."
+        }
+      ],
+      "limitations": [
+        "In the macaque study [5] the in vitro figure used a bystander nucleotide as a proxy for the sickle-cell adenine, so the post-transplant shortfall may reflect bystander editing rather than a strand effect on the intended base.",
+        "Most HSC divisions occur during ex vivo culture before infusion, so fork-collision attrition could happen in the flask as well as after engraftment; the hypothesis predicts attrition in both phases and must be tested in each.",
+        "The Flo-LOH null result for base editing [3] may mean that one-ended breaks are simply harmless, not that they are frequent but LOH-silent; direct demonstration of rare fork collapse in edited human HSCs is needed.",
+        "Edited cells may be lost through damage-signal checkpoint activation triggered by the nick-deamination lesion itself, independent of strand orientation, which would produce the same population-level shortfall without any replication-fork mechanism.",
+        "Replication-origin direction in human HSPCs is not mapped directly and would be inferred from Repli-seq profiles of related cells, adding uncertainty to which strand is leading at a given locus."
+      ],
+      "followups": [
+        "At one locus in human CD34+ HSPCs, construct edits with matched sequence context that nick the opposite strands and compare edited-clone output by limiting-dilution transplantation in immunodeficient mice.",
+        "Test whether transient quiescence before editing (which eliminates fork collision) or depletion of proteins required for break-induced replication removes the strand-associated deficit.",
+        "Reanalyse replication-timing and fork-direction data for therapeutic base-editing targets (HBB, HBG, BCL11A, PCSK9) for an association between predicted leading-strand nicking and reported editing stability across published products."
+      ],
+      "data_sources": [
+        "ENCODE Repli-seq replication-timing tracks for human cell lines and primary haematopoietic cells, for assigning fork direction around edited loci",
+        "GEO/SRA: clonal-tracking and whole-genome sequencing datasets from the macaque HBB base-editing study (C13185)",
+        "GEO/SRA: single-cell-derived HSPC colony whole-genome sequencing from autologous transplant recipients (G01136) and sickle-cell gene-therapy patients (C10629)",
+        "Human embryo base-editing sequencing datasets (X08674) for on-target structural-variant calls"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "base editing",
+        "hematopoietic stem cells",
+        "DNA replication",
+        "genotoxicity",
+        "gene therapy"
+      ],
+      "bridge": "Replication-fork biology: CMG-helicase collision with single-strand nicks at forks",
+      "related": [
+        "MOL-17-20",
+        "MOL-17-26"
+      ]
+    },
+    {
+      "id": "MOL-17-20",
+      "refs": [
+        "T01641",
+        "C10629",
+        "X14474",
+        "X12831",
+        "X00708",
+        "C13185",
+        "G01136",
+        "T01546",
+        "T01456",
+        "X03486"
+      ],
+      "title": "Base-editor off-targets carry APOBEC-like mutation topology and seed clonal selection in HSC grafts",
+      "card_short": "Off-target edits as a cancer-like mutator",
+      "card_text": "Guide-independent deamination by base editors is not random background. Its off-target sites cluster at the deaminase's preferred motifs and in transcribed, open domains, so edited stem-cell grafts accumulate a cancer-like mutational process that clonal selection can later expand.",
+      "significance_if_true": "Base editors are entering the clinic for blood disorders, and their safety case rests on short-term amplicon and in-vitro off-target assays. If the residual off-target deamination written into every edited stem cell behaves like a known human mutator, then gene therapy becomes a problem of somatic evolution: the dose of editor, the motif and chromatin footprint of its off-targets, and the clone-level selection that follows engraftment all become predictable. That would let developers and regulators quantify lifetime risk from a single genome-wide off-target profile, prioritise low-footprint editors and monitor grafts for specific clones rather than for aggregate editing.",
+      "conjecture": "Off-target cytosines deaminated by base editors in human HSPCs form a non-random, APOBEC-like process: they cluster in transcribed, open domains and at the deaminase's preferred motifs, and some fall in clonal-haematopoiesis genes such as DNMT3A and EZH2. The resulting excess of driver-mutant clones after grafting should scale with off-target load and dose and shrink with low-off-target editors.",
+      "summary": "Base editors were designed to avoid double-strand breaks, but they are deaminases and leave guide-RNA-dependent and guide-RNA-independent edits elsewhere in the genome. CHANGE-seq-BE, which profiles base editing directly on genomic DNA, found that 98.8% of validated off-target sites were unique to ABE8e compared with Cas9 nuclease [1], whereas in mouse liver no such edits were detected for a cytidine editor delivered as dual-AAV or as mRNA with guide RNA in lipid nanoparticles [9]. RNA off-targets can be reduced by changing the deaminase but are not always absent [10].\n\nNone of these measurements says what residual edits will do over decades in a repopulating tissue. Cancer genomics supplies the missing framework. Expression of APOBEC3A in chicken DT40 cells produces hundreds to thousands of substitutions per genome, with widespread cytidine mutations and a distinctive indel signature of cytidine deletions [5]. Across 2,583 whole-genome-sequenced cancers from 30 types, clustered mutations (omikli, kataegis) are enriched in driver genes and associated with expression changes and survival [3], and targeted therapy can induce APOBEC3A in drug-tolerant persisters, whose deletion reduces APOBEC mutations and resistance [4]. Engineered cytidine deaminases share APOBEC3A's preference for pyrimidine-flanked cytosines and its generation of uracil.\n\nWe propose that the off-target footprint of a base editor be analysed as if it were a mutational signature. The test is not whether off-targets exist but whether, after engraftment, their motif- and chromatin-weighted distribution explains clone-level selection better than chance. WGS of HSCs from six patients showed no clonal expansions but an increased frequency of DNMT3A- and EZH2-mutated clones in both modified and unmodified cells [2], and prior chemotherapy leaves its own signature [7]; separating editor-derived from conditioning-derived and pre-existing mutations is the decisive experiment.",
+      "evidence": [
+        {
+          "heading": "Base-editor off-targets are editor-specific and structured",
+          "text": "CHANGE-seq-BE profiles guide-RNA-dependent off-target editing of both adenine and cytosine base editors by selective sequencing of base-editor-modified genomic DNA in vitro. Of validated off-target sites, 98.8% were unique to ABE8e relative to Cas9 nuclease, suggesting substantially higher off-target activity of the base editor; the method supported genotoxicity assessment in an emergency investigational new drug application for an adenine editor in a person with CD40L-deficient X-linked hyper-IgM syndrome [1]. Editing is not uniform across editors: tBE-based virus-like particles with enhanced uracil glycosylase inhibitor recruitment showed no detectable off-target edits in vitro or in vivo, with better specificity than AAV or lipid-nanoparticle mRNA delivery [8]."
+        },
+        {
+          "heading": "Deaminase mutagenesis has a cancer-genomics template",
+          "text": "APOBEC3A expression in avian DT40 cells produced hundreds to thousands of base substitutions per genome, dominated by cytidine mutations and accompanied by an indel signature of cytidine deletions that is also found in human cancers [5]. Across 2,583 whole-genome-sequenced tumours from 30 cancer types, clustered substitutions, including doublet substitutions and the diffuse and strand-coordinated forms termed omikli and kataegis, were highly enriched in driver genes and associated with expression changes and survival [3]. In lung cancer, targeted therapies induced APOBEC3A in drug-tolerant persister cells, and deleting it reduced APOBEC mutations and structural variation and delayed resistance [4]."
+        },
+        {
+          "heading": "Selection after transplantation acts on cell clones",
+          "text": "After autologous gene therapy for sickle-cell disease, WGS of HSCs from six patients showed no clonal expansions among gene-modified or unmodified cells, yet an increased frequency of potential driver mutations, notably in DNMT3A and EZH2, in both populations, pointing to positive selection during therapy [2]. In rhesus macaques edited at HBB, off-target edits were detected at 8 of more than 900 candidate sites, but no selection for or against them was seen over the reported engraftment period [6]. In recipients of autologous transplantation for myeloma, melphalan produced a distinctive mutational signature and accelerated oligoclonal haematopoiesis in 1,276 single-cell-derived HSPC colonies, with a therapy-related myeloid neoplasm traced to one clone [7]."
+        },
+        {
+          "heading": "The magnitude question remains open",
+          "text": "The same deaminase chemistry shows strongly different footprints in different settings. In phenylketonuria mice, cytidine base editing delivered to hepatocytes by dual-AAV, or as mRNA with a guide RNA in lipid nanoparticles (about 21% on-target editing with the mRNA route), repaired the disease mutation without detectable transcriptome-wide or genome-wide off-target edits [9]. Adenine editors can also deaminate RNA in a guide-independent way, an activity minimised by deleting arginine 153 or introducing V106W in TadA [10]. Any signature hypothesis must therefore predict where the background rises above this low floor."
+        }
+      ],
+      "limitations": [
+        "APOBEC3A overexpression writes hundreds to thousands of substitutions per genome [5], far more than clinical editors; the analogy may hold for motif and chromatin preference while the absolute risk is negligible.",
+        "In humans, DNMT3A R882 and similar hotspot mutations are C-to-T at CpG dinucleotides, whereas cytidine base editors act mainly at TC or CC motifs; an excess of CpG transitions in driver genes would exonerate the editor.",
+        "Busulfan or melphalan conditioning, ex vivo culture and engraftment proliferation itself alter clonal dynamics and mutation burden [7], and confounding by transplant source, age or prior therapy is hard to exclude in small cohorts.",
+        "Pre-existing mutant clones detectable at low variant allele fraction before infusion [2] can be misclassified as editor-induced unless pre-therapy samples are sequenced clone by clone.",
+        "No selection for or against off-target edits was observed during engraftment in the macaque study [6]; decades of follow-up may be needed before clone-level effects become measurable."
+      ],
+      "followups": [
+        "Perform single-colony WGS of base-edited and mock-edited human HSPCs after xenotransplantation and test whether off-target edits in clonal-haematopoiesis genes are enriched in the largest clones as a function of editor off-target load.",
+        "Compare grafts generated with high-off-target ABE8e against low-footprint editors matched for on-target efficiency; the hypothesis predicts a dose-proportional reduction in driver-gene off-target edits.",
+        "Build a classifier that weights an editor's off-target list by APOBEC-like motif, strand and chromatin features and test whether it predicts clonal expansion better than raw site counts."
+      ],
+      "data_sources": [
+        "PCAWG/ICGC whole-genome mutation catalogue (2,583 tumours, 30 types) for APOBEC and clustered-mutation reference signatures",
+        "GEO/SRA: whole-genome sequencing of pre- and post-therapy HSCs from sickle-cell gene-therapy patients (C10629)",
+        "GEO/SRA: clonal-tracking and off-target data from HBB base-edited macaques (C13185)",
+        "GEO/SRA: single-cell-derived HSPC colony WGS from autologous transplant recipients (G01136)",
+        "ENCODE cCRE and chromatin-state annotations for human CD34+ HSPCs, to weight off-target sites by activity"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "base editing",
+        "off-target effects",
+        "clonal hematopoiesis",
+        "mutational signatures",
+        "gene therapy"
+      ],
+      "bridge": "Cancer mutational signatures: APOBEC omikli/kataegis topology and driver selection",
+      "related": [
+        "MOL-17-19",
+        "MOL-17-21"
+      ]
+    },
+    {
+      "id": "MOL-17-21",
+      "refs": [
+        "M05975",
+        "M03311",
+        "T01546",
+        "T01745",
+        "G01452",
+        "T02448",
+        "T02116",
+        "T01758",
+        "X16303"
+      ],
+      "title": "Heterochromatin turns cytidine base editing impure by routing uracil through UNG-dependent excision",
+      "card_short": "Chromatin state sets base-editor purity",
+      "card_text": "At the same sequence context, the same cytidine base editor may give clean C-to-T alleles in active chromatin but extra transversions and indels inside H3K9me3/KRAB heterochromatin, because uracil excision by UNG intercepts the edit there; blocking UNG should restore purity.",
+      "significance_if_true": "Base editing is sold on predictability: one guide, one base change. If chromatin state changes not only how much editing occurs but which alleles are produced, then editing outcomes at silenced paralogues, imprinted alleles and heterochromatic regulatory elements cannot be inferred from euchromatic test sites. It would give a causal, modifiable handle, uracil glycosylase activity, that could be tuned by editor design or by transiently opening the locus, and it would tell us that pooled base-editing screens mis-estimate variant effects in closed chromatin for reasons of allele purity, not only of accessibility.",
+      "conjecture": "At matched sequence context and comparable on-target activity, a cytidine base editor yields a lower fraction of pure C-to-T alleles, and more C-to-G/C-to-A transversions and indels, within KRAB/H3K9me3 heterochromatin than within transcribed euchromatin. Fusing a uracil glycosylase inhibitor to the editor, or pre-activating the locus, should abolish the difference, which should be absent for adenine base editors.",
+      "summary": "Base and prime editors are both built on a Cas9 nickase with a deaminase, but chromatin does not treat them alike. At isogenic target sites whose epigenetic state is set by KRAB/KAP-1/HP-1, alone or with DNMT3A/DNMT3L, heterochromatin hindered prime editors more than base editors, and base editors were often unhindered or, strikingly, more active in heterochromatin than euchromatin; the spectrum of byproducts also depended on the epigenetic context [1]. For prime editing, position effects range from about 0% to 94% for an identical target and are predicted positively by H3K79me2 and negatively by H3K9me3, with active transcription enhancing editing [2].\n\nWhat is not known is the direction and mechanism of the byproduct effect for cytidine base editors. Cytosine deamination produces uracil. If uracil glycosylase (UNG) excises it before replication, an abasic site forms and repair can yield C-to-G or C-to-A transversions and indels, the basis of glycosylase base editors [6]. Conversely, in vivo cytidine editing is limited by insufficient inhibition of uracil glycosylases, and recruiting a uracil glycosylase inhibitor to virus-like particles raised hepatic C-to-T editing to 46.0% at mPcsk9 and 64.2% at mHpd [3].\n\nThe conjecture is that chromatin acts on this branch point. Closed, late-repaired heterochromatin is expected to leave uracil unresolved until replication, favouring UNG-dependent transversion and indel outcomes; accessible, transcribed euchromatin resolves the lesion as C-to-T. The prediction is a chromatin-dependent purity gap removed by UNG blockade and absent for adenine editors. It also implies that models using chromatin accessibility only to normalise efficiency, such as BEAN [5], miss a chromatin effect on the allele itself.",
+      "evidence": [
+        {
+          "heading": "Chromatin changes what base editors produce",
+          "text": "Using human cell systems in which isogenic target sites are placed under defined epigenetic states, KRAB/KAP-1/HP-1 heterochromatin (non-heritable) or the same combined with DNMT3A and DNMT3L (heritable) mostly hindered prime editors, with the extended portion of the pegRNA contributing, while base editors were frequently unhindered or more active at heterochromatin than euchromatin. The extent and types of byproducts accumulated on base editing were also contingent on the epigenetic context [1]. For prime editing, cis-chromatin position effects spanned from about 0% to 94% at one target, with H3K79me2 predicting higher and H3K9me3 lower efficiency [2]."
+        },
+        {
+          "heading": "Uracil excision is the branch point",
+          "text": "Glycosylase base editors show that UNG determines product identity: Ung excises the uracil left by a cytidine deaminase, forming an apurinic/apyrimidinic site that channels repair to C-to-A or C-to-G transversions [6]. In vivo, insufficient inhibition of uracil DNA glycosylases was identified as the cause of poor cytidine base editing, and engineered virus-like particles with enhanced recruitment of uracil glycosylase inhibitor gave robust C-to-T editing in liver and retina [3]. TadA-derived cytidine editors that avoid AID/APOBEC deaminases show very low indels and perform better at homopolymeric cytosine sites [7], and TALED mitochondrial adenine editing was shown to depend on base-excision-repair-generated single-stranded DNA initiated by cytosine deamination [8]."
+        },
+        {
+          "heading": "Purity is a separate axis from efficiency",
+          "text": "Sequence-permuted QBEmax reaches up to 99.8% of edits being C-to-T by shielding protected bases from undesired repair [4]. Ribonucleoprotein delivery changes the pattern of products: CBE and ABE RNPs gave less multi-base-to-single-base conversion than plasmid-encoded editors, attributed to the limited lifespan of RNPs in cells [9]. In pooled base-editing screens, per-guide editing outcomes and target-site chromatin accessibility are jointly modelled because both confound variant-effect estimates [5]. Together these results show that purity varies between editors and delivery formats, but they have not asked whether chromatin state moves an individual editor along the purity axis."
+        }
+      ],
+      "limitations": [
+        "Heterochromatin may reduce overall editing of the target so much that the absolute yield of transversions falls even if the allelic ratio shifts; the hypothesis concerns ratios at matched total editing.",
+        "KRAB-domain heterochromatin used in isogenic reporter systems [1] may not represent endogenous H3K9me3 or H3K27me3 domains, which carry a different complement of repair factors.",
+        "PCR or sequencing error can mimic transversion and indel classes, so molecular barcodes and error models are needed before attributing products to UNG.",
+        "The direction could be opposite: if heterochromatin excluded UNG and mismatch-repair factors, edits there would remain pure C-to-T and only the amount of editing would fall.",
+        "Uracil levels also depend on replication timing and dUTPase activity of the cell type, so a comparison in one cell line cannot separate chromatin from cell-cycle effects."
+      ],
+      "followups": [
+        "Titrate a cytidine editor or its ribonucleoprotein across an isogenic panel of loci spanning euchromatic and KRAB/H3K9me3 states, with and without a fused uracil glycosylase inhibitor, and measure allele spectra by deep amplicon sequencing.",
+        "Test whether transient dCas9-VP64 activation of a silenced target before editing converts an impure heterochromatic outcome into a pure one.",
+        "Ask whether adenine base editors, which avoid uracil, show a chromatin-dependent purity gap of the same size at matched expression."
+      ],
+      "data_sources": [
+        "ENCODE ChIP-seq and ChromHMM tracks for H3K9me3, H3K27me3, H3K79me2 and accessibility in the relevant human cell lines",
+        "GEO: amplicon deep-sequencing datasets from base-editor targeting studies, with matched expression and allele spectra",
+        "GEO: BEAN and reporter-based editing-outcome datasets linking per-guide outcomes to chromatin accessibility (G01452)",
+        "Published isogenic locus-placement editing datasets for prime and base editors (M03311, M05975)"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "base editing",
+        "chromatin",
+        "product purity",
+        "base excision repair",
+        "UNG"
+      ],
+      "bridge": "Epigenomics: chromatin states (H3K9me3, H3K79me2) as modifiers of DNA repair outcome",
+      "related": [
+        "MOL-17-22",
+        "MOL-17-27"
+      ]
+    },
+    {
+      "id": "MOL-17-22",
+      "refs": [
+        "M03311",
+        "M02859",
+        "T02074",
+        "T01852",
+        "M02253",
+        "X11692",
+        "G00565",
+        "M05975",
+        "T01902"
+      ],
+      "title": "Prime editing efficiency depends on whether the pegRNA nicks the transcribed or the non-transcribed strand",
+      "card_short": "Prime editing is transcription-strand aware",
+      "card_text": "Two pegRNAs can install the same edit at one locus from opposite strands. We propose that the one nicking the non-transcribed strand succeeds more often, because a nick on the transcribed strand recruits transcription-coupled repair and mismatch repair that destroy the extended flap.",
+      "significance_if_true": "Prime editing is the most versatile precise editor, yet efficiency at a given locus varies by orders of magnitude and is only partly predicted by sequence features and chromatin marks. If a binary, easily computed property, whether the pegRNA nick lies on the transcribed or the non-transcribed strand of an active gene, explains a large part of that variance, design tools can select orientation systematically and existing predictions improve at no experimental cost. It would also join prime editing to a general principle of genome maintenance: transcription makes the two DNA strands unequal.",
+      "conjecture": "For an edit in an actively transcribed gene, a pegRNA whose nick falls on the non-transcribed strand edits more efficiently and with higher purity than a comparable pegRNA nicking the transcribed strand; the asymmetry scales with transcription, vanishes when the gene is silenced, and partly explains the link between prime editing efficiency and H3K79me2-marked gene bodies.",
+      "summary": "Machine-learning predictors estimate prime editing efficiency from pegRNA sequence and target context across edit types and cell types [2,3], and newer models add the chromatin environment [4]. Experimentally, cis-chromatin exerts large effects: the same target and edit ranged from about 0% to 94% editing depending on genomic position, with H3K79me2 predicting higher and H3K9me3 lower efficiency, HLTF acting as a context-dependent repressor, and active transcriptional elongation enhancing editing, since CRISPR activation or silencing before editing raised or lowered efficiency [1]. Heterochromatin also hinders prime editors more than base editors [8]. DNA mismatch repair is the other major modifier: it impedes prime editing and promotes indel byproducts, and transient inhibition increases editing several-fold [5].\n\nWhy would an elongating transcription unit favour prime editing? H3K79me2 marks gene bodies of actively transcribed genes, so the chromatin correlation could be read as a transcription correlation. Transcription makes the strands unequal. A nick on the transcribed (template) strand is encountered by RNA polymerase and transcription-coupled repair, which removes lesions from the template strand and could destroy the newly synthesised 3' flap; a nick on the non-transcribed strand leaves elongation undisturbed. Strand-resolved mutation mapping shows that transcription shapes damage and repair asymmetrically [6].\n\nThe hypothesis is a directional prediction that public pegRNA datasets [2,3] can test at once: annotate each pegRNA by the transcriptional strand of its nick and ask whether orientation predicts residual efficiency and purity after sequence and chromatin features. A confirmatory result would be an orientation flip at the same genomic site engineered with a PAM-relaxed editor.",
+      "evidence": [
+        {
+          "heading": "Chromatin effects on prime editing track transcription",
+          "text": "Mapping randomly integrated reporters revealed massive position effects on prime editing, with efficiency for an identical target and edit ranging from about 0% to 94%; position effects were predicted positively by H3K79me2 and negatively by H3K9me3. A multiplexed perturbation screen of DNA-repair factors identified HLTF as a context-dependent repressor, and several lines of evidence indicated that active transcriptional elongation enhances prime editing: CRISPR-mediated silencing before editing decreased efficiency and CRISPR activation increased it [1]. Heterochromatin imposed by KRAB/KAP-1/HP-1 or DNMT3A/DNMT3L mostly hindered prime editors more than base editors [8]."
+        },
+        {
+          "heading": "Sequence models leave strand unresolved",
+          "text": "A high-throughput screen of 92,423 pegRNAs on 13,349 human pathogenic mutations produced PRIDICT, which predicted intended and unintended editing rates with Spearman R of 0.85 and 0.78 [3]. Evaluation of 338,996 pegRNA-target pairs, including 3,979 epegRNAs, enabled DeepPrime and DeepPrime-FT to predict efficiency for eight prime editing systems in seven cell types for edits up to 3 bp [2]. PRIDICT2.0 extended prediction to all edit types up to 15 bp in mismatch-repair-deficient and mismatch-repair-proficient cells and in primary cells, and ePRIDICT quantified the impact of local chromatin on prime editing rates [4]. None of these features captures which strand is transcribed."
+        },
+        {
+          "heading": "Mismatch repair and transcription are both strand-aware",
+          "text": "Pooled CRISPRi screens showed that mismatch repair impedes prime editing and promotes undesired indel byproducts; PE4 and PE5, which transiently express an MMR-inhibiting protein, improved editing 7.7-fold over PE2 and 2.0-fold over PE3 and improved edit-to-indel ratios 3.4-fold, while silent mutations placed near the edit evaded mismatch repair [5]. Transient mismatch-repair inhibition in mouse embryos raised precise editing to 58% on average with 0.5% on-target error frequency, but increased off-target indels at low-complexity regions [9]. Strand-resolved mutation mapping shows transcription and replication shape damage and repair asymmetrically [6], and mutational landscapes differ between cell types in their replication-timing associations [7]."
+        }
+      ],
+      "limitations": [
+        "Turning the pegRNA around usually requires moving the PAM, which changes the protospacer, the primer-binding site and the reverse-transcriptase template, so observed differences may reflect sequence context rather than strand.",
+        "H3K79me2 is not a pure transcription mark and transcription itself was not measured in the machine-learning datasets [2,3], so strand could remain confounded with gene-body chromatin.",
+        "The direction predicted here (non-transcribed-strand nick favoured) could be wrong; if transcription-coupled repair instead promoted flap removal and ligation on the transcribed strand, the sign would reverse and the directional hypothesis would fail.",
+        "Most edits in the datasets lie at pathogenic mutations chosen without regard to orientation, so well-matched orientation pairs may be few.",
+        "A second nick in PE3 editors, or stabilising motifs in epegRNAs, could interact with transcription, so the strand term may differ between PE2, PE3 and PE5 variants."
+      ],
+      "followups": [
+        "Reanalyse the 338,996 pegRNA dataset [2] and the PRIDICT data [3] adding transcriptional-strand orientation, RNA-seq signal and gene direction as features, and test whether they explain residual efficiency.",
+        "Engineer matched orientation pairs at the same endogenous sites in highly expressed and silent genes using PAM-relaxed editors, and measure efficiency and purity of both.",
+        "Deplete transcription-coupled repair factors or inhibit RNA polymerase II elongation to test whether transcription mediates the strand effect."
+      ],
+      "data_sources": [
+        "Published DeepPrime and PRIDICT pegRNA efficiency datasets (338,996 and 92,423 pegRNAs) for reanalysis",
+        "GTEx and ENCODE RNA-seq and ChIP-seq gene-body tracks to annotate genes as transcribed in the assayed cell types",
+        "GEO: reporter-integration prime editing position-effect datasets (M03311)",
+        "GENCODE transcript annotations to assign the transcriptional strand for each genomic position"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "transcription-coupled repair",
+        "chromatin",
+        "ML prediction"
+      ],
+      "bridge": "Transcription-coupled repair biology: strand-resolved DNA damage and repair",
+      "related": [
+        "MOL-17-21"
+      ]
+    },
+    {
+      "id": "MOL-17-23",
+      "refs": [
+        "G01383",
+        "T02003",
+        "T01972",
+        "T01730",
+        "T01758",
+        "M04586",
+        "E04142",
+        "R02182"
+      ],
+      "title": "Turnover and purifying selection re-equilibrate mitochondrial heteroplasmy after organellar base editing",
+      "card_short": "Edited mtDNA alleles drift after editing",
+      "card_text": "An organellar base editor shifts heteroplasmy for a moment in time. Because mitochondrial DNA turns over and is filtered by selection, the corrected fraction can rise or fall after editing; durable rescue is set by turnover and by the fitness of the edited protein, not by the initial editing percentage.",
+      "significance_if_true": "Mitochondrial and chloroplast base editors are being developed as therapy for heteroplasmic mtDNA disease, where the threshold of mutant load that causes disease is the central clinical variable. If the heteroplasmy produced by an editor is a transient state that relaxes toward a selection-determined equilibrium, then short-term editing efficiency measured in dividing cells is the wrong endpoint, and durable benefit becomes predictable from mtDNA turnover, segregation variance and the functional cost of the edited protein. This reframes organellar editing as a population-genetic intervention and tells designers which sites will be easy or futile to correct.",
+      "conjecture": "In post-mitotic human cells the heteroplasmy created by an organellar base editor is unstable: mtDNA turnover widens it and purifying selection moves it toward the equilibrium set by the edited protein. Restoring wild-type-like copies at a pathogenic site should raise the edited fraction over months, whereas mildly damaging alleles should be lost, with the outcome predictable from turnover and the biochemical threshold.",
+      "summary": "Therapy for heteroplasmic mtDNA disease aims to shift mutant load below a biochemical threshold, and CRISPR-free editors (DdCBE, TALED, mitoBE, CyDENT) can do so in cells and embryos: mitoBEs reached up to 77% A-to-G or C-to-T editing [2], CyDENT achieved 14% editing with 95% strand specificity at certain mitochondrial sites [3], and an engineered mtDNA adenine editor generated Leigh-syndrome rat models at up to 74% while a C-to-T editor restored wild-type alleles to an average of 53% with symptom amelioration [4]. TALED adenine editing was traced to base-excision-repair-generated single-stranded DNA triggered by cytosine deamination [5].\n\nThese studies report editing at a moment. Mitochondrial DNA is a population of molecules with its own demography. In 2,096 clones from three cell types of 31 donors, investigators identified 6,451 mtDNA variants at heteroplasmy of about 0.3% or more and estimated a turnover frequency of 10-20 per year; expansion of truncating mutations toward homoplasmy was substantially suppressed [1]. Single-molecule imaging showed a somatic bottleneck during Drosophila neurogenesis that amplifies heteroplasmy variance between neurons, accompanied by purifying selection favouring wild-type over pathogenic mtDNA [6]. Plastid editing in Arabidopsis produced homoplasmic substitutions inherited across generations [7].\n\nPut together, an editor sets an initial frequency but not the outcome: turnover, segregation and selection decide what remains. Corollaries are that editing the same site on opposite strands, which editors do with different strand preferences [2,3], should converge over time, and that heteroplasmy variance among edited cells should grow faster where copy number is low. Organellar editing remains largely protein-only in mammalian cells [8].",
+      "evidence": [
+        {
+          "heading": "Mitochondrial DNA has demography: turnover and filtering",
+          "text": "In 2,096 clones derived from three cell types across 31 donors, investigators identified 6,451 mtDNA variants with heteroplasmy of about 0.3% or more; 409 of these (6%) were shared across embryonic lineages and the rest were unique to clones. The mutational spectrum showed replication-strand bias, with an estimated mutation rate of 5.0 x 10^-8 per base pair and a turnover frequency of 10-20 per year. The expansion of mtDNA-truncating mutations toward homoplasmy was substantially suppressed [1]. Single-molecule mtDNA fluorescence in situ hybridisation showed that a somatic bottleneck during Drosophila neurogenesis amplifies heteroplasmy variability between neurons, and that segregation is accompanied by purifying selection favouring wild-type over pathogenic mtDNA during neurogenesis and oogenesis [6]."
+        },
+        {
+          "heading": "Editors install partial, strand-biased shifts",
+          "text": "MitoBEs produced A-to-G or C-to-T editing of up to 77% and corrected pathogenic mutations in patient-derived cells when delivered as circular RNAs; editing was strand-selective and results were more likely retained on the non-nicked strand [2]. CyDENT, a TALE-based editor, gave 14% editing and 95% strand specificity at certain mitochondrial sites and up to 20% at sites previously inaccessible with a GC-motif deaminase [3]. In rat zygotes, an mtDNA adenine editor generated Leigh-syndrome models at up to 74% of F0 animals, and a C-to-T editor injected into mutated embryos restored wild-type alleles to an average of 53% with amelioration of symptoms [4]."
+        },
+        {
+          "heading": "The repair chemistry behind the edit",
+          "text": "TALED-mediated A-to-G editing in mtDNA was shown to require a single-stranded DNA region formed through base excision repair triggered by DddA-induced C-to-U deamination; replacing DddA with the more active DddA6 and fusing human uracil DNA glycosylase to TadA8e increased editing, and the resulting editors installed a pathogenic mtDNA mutation with reduced bystander and off-target editing [5]. Plant plastid editing with a TALE-linked cytidine deaminase substituted targeted Cs homoplasmically to Ts in some T1 Arabidopsis plantlets, inherited independently of the nuclear vector [7]. Reviews of organellar editing stress that mammalian tools remain largely protein-only and that editing is heteroplasmic in most cells [8]."
+        }
+      ],
+      "limitations": [
+        "The turnover estimate [1] comes from human clones and may not apply to the tissues or species (mouse, rat, primate) in which editing is tested or given.",
+        "Selection acts on the whole mtDNA-encoded protein and on the nuclear background, so a corrected allele on one haplogroup may behave differently from the same base on another.",
+        "Mammalian cells carry many mtDNA copies and heteroplasmy thresholds are broad, so directional drift may be too slow to detect within typical study windows of weeks to months.",
+        "In cultured human cells, gene-editing stress itself can alter mtDNA copy number and turnover, confounding comparison with unedited cells.",
+        "The effect is predicted to be weak for missense alleles with mild dysfunction, so failure to see drift at one site does not falsify the hypothesis."
+      ],
+      "followups": [
+        "Follow clonal cells after a single pulse of mtDNA editing for several months by digital PCR or long-read heteroplasmy measurement, comparing an editor that installs wild-type sequence, one that installs a synonymous change and one that installs a mildly damaging allele.",
+        "Test whether the variance of heteroplasmy among edited cells grows as predicted from a turnover of 10-20 per year and a bottleneck set by copy number.",
+        "Compare time courses in post-mitotic and dividing cells to separate replication-driven segregation from turnover-driven drift."
+      ],
+      "data_sources": [
+        "GEO/SRA: single-cell clone mtDNA sequencing datasets used to estimate turnover and mosaicism (G01383)",
+        "MITOMAP and ClinVar mitochondrial records for variant pathogenicity and heteroplasmy thresholds",
+        "GEO: mtDNA-smFISH and heteroplasmy imaging data from Drosophila and human cells (M04586)",
+        "NCBI SRA: long-read mtDNA sequencing of edited cells and animal models (T02003, T01972, T01730)"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "mitochondrial DNA",
+        "base editing",
+        "heteroplasmy",
+        "selection",
+        "organellar genetics"
+      ],
+      "bridge": "Population genetics: mtDNA drift and purifying selection (relaxed replication)",
+      "related": [
+        "MOL-17-21"
+      ]
+    },
+    {
+      "id": "MOL-17-24",
+      "refs": [
+        "T02116",
+        "X16303",
+        "T01745",
+        "T01546",
+        "T02335",
+        "M10079",
+        "G01064",
+        "T02243",
+        "M00376"
+      ],
+      "title": "Ordered C-to-T conversion along a poly-C tract makes base editing an analog DNA counter of cellular history",
+      "card_short": "A poly-C tract as an analog DNA counter",
+      "card_text": "A cytidine base editor converts consecutive cytosines in a designed poly-C tract in an ordered staircase, so the number of remaining Cs at one locus reads out the cumulative time a chosen promoter was active, giving a heritable analog memory of transient cell states.",
+      "significance_if_true": "Cells and tissues pass through transient states that leave few permanent traces. Existing DNA recorders write by inserting random nucleotides or by erasing bases [6]; a counter that writes ordered point conversions into a short tract would make the readout a simple amplicon sequence, linear in exposure, and compatible with existing base editors. Placed under a stimulus-responsive promoter or inside a synthetic gene circuit [9], such a counter would turn the genome into an analog logbook of inflammation, hypoxia, metabolic stress or circuit activity, with obvious applications for cell therapy and in vivo monitoring.",
+      "conjecture": "When a cytidine base editor or its ribonucleoprotein acts for a defined pulse on an engineered homopolymeric C tract, cytosines are converted C-to-T in a reproducible, position-ordered sequence, so that partial-conversion patterns record cumulative editor exposure in at least five distinguishable levels per locus and are more reliable than the same number of Cs scattered across a window.",
+      "summary": "Cytidine base editors convert C to T by deamination and uracil-to-cytosine repair. At a single site the outcome is usually treated as binary, but deamination acts across an editing window and several cytosines can be converted in the same molecule. Compared with plasmid-encoded editors, ribonucleoprotein-delivered CBE and ABE show a lower ratio of multi-base to single-base conversion, attributed to the limited lifespan of RNPs in cells [2]; the number of consecutive Cs converted should therefore track how long active editor was present. A TadA-derived cytidine editor was reported to be more efficient for accurate editing at homopolymeric cytosine sites [1], QBEmax reaches up to 99.8% C-to-T [3], and recruiting a uracil glycosylase inhibitor to virus-like particles improved in vivo C-to-T yield [4]. Adenine deaminase variants with altered cytosine activity, such as TC-specific P48R, show that deamination specificity is readily re-engineered [5].\n\nWhat is new is to use the positional order of conversion as the signal. In a poly-C run, a processive deaminase should not convert cytosines independently; it should convert a contiguous stretch, so the pattern becomes a thermometer code whose modal value advances with exposure. Existing recorders rely on terminal deoxynucleotidyl transferase to insert random nucleotides in temporal order [6], or on erasing bases. A thermometer counter would be deterministic, tolerant of cellular noise and readable from one amplicon. Cell-to-cell variability in editor activity, a recognised confounder of screens [7,8], is what an analog counter averages out while preserving single-cell values.",
+      "evidence": [
+        {
+          "heading": "Multi-base conversion is time- and editor-dependent",
+          "text": "CBE and ABE ribonucleoproteins made from a human cell expression system showed different editing patterns from plasmid-encoded editors, with less conversion of multiple bases to a single base, a difference attributed mainly to the limited lifespan of RNPs in cells; off-target DNA and RNA edits were also greatly reduced for ABE RNPs [2]. A TadA-8e variant carrying N46L eliminated adenine deaminase activity and gave precise C-to-G editing, and TadA-derived cytidine editors showed very low indels, background off-target activity and higher efficiency for accurate editing at homopolymeric cytosine sites in cells and mouse embryos [1]."
+        },
+        {
+          "heading": "Purity of C-to-T conversion can be engineered",
+          "text": "QBEmax achieved high efficiency with low indels and off-targets and up to 99.8% of edits consisting of C-to-T, with modelling suggesting it shields protected bases from undesired repair [3]. For in vivo delivery, insufficient inhibition of uracil glycosylases was identified as the reason for weak cytidine base editing, and tBE-based virus-like particles engineered to recruit uracil glycosylase inhibitor achieved 46.0% editing at mPcsk9 and 64.2% at mHpd in mouse liver [4]. A D108Q mutation in TadA7.10 reduced cytosine deamination tenfold, while P48R increased it and reduced adenine editing, producing a TC-specific cytidine editor [5]."
+        },
+        {
+          "heading": "Recording and measuring editing history",
+          "text": "CHYRON records cell history by repeated insertion of random nucleotides at a single locus in temporal order, combining Cas9, a homing guide RNA and terminal deoxynucleotidyl transferase; prior recorders acted mainly by erasing DNA [6]. Base-editing screens are noisy because of cell-to-cell variability in editing efficiency, and co-selection of cells with high base editing activity was used to enrich them [7]. Sensor libraries linking guide RNAs to cognate targets in cis measured the efficiency and precision of thousands of guides across more than 200,000 editor-guide combinations [8]. Synthetic gene circuits with non-trivial dynamics have been proposed as targets for evolution at the mid-scale [9]."
+        }
+      ],
+      "limitations": [
+        "Edited cells are diploid, so a single-copy tract gives at most two reads per cell and the counter reads cumulative exposure in a copy-number-dependent way.",
+        "An editor acting before DNA replication will affect both sister chromatids, and subsequent replication duplicates or dilutes patterns in a cell-cycle-dependent manner.",
+        "Processivity in a poly-C tract is not guaranteed; if Cs are deaminated independently the pattern will be a binomial ladder and not a thermometer code, which is the first thing to test.",
+        "Long exposures saturate the tract at all-T, capping dynamic range, and uracil glycosylase activity can convert uracils into transversions and indels that corrupt the code unless a glycosylase inhibitor is present.",
+        "A wide editing window can also edit flanking genomic sequence, so target sequences must be chosen with no other accessible Cs at the locus."
+      ],
+      "followups": [
+        "Measure the per-position C-to-T conversion matrix of CBE ribonucleoprotein and plasmid editors on a designed poly-C tract across a time course, and test whether the modal outcome is contiguous conversion rather than independent editing.",
+        "Compare the information per read from one poly-C tract with that from the same number of isolated Cs in a window at matched mean conversion.",
+        "Place the editor under a hypoxia- or NF-kB-responsive promoter and test whether the modal conversion level of the tract in single cells tracks the duration and dose of the stimulus."
+      ],
+      "data_sources": [
+        "NCBI SRA: base-editor amplicon deep-sequencing reads with per-position conversion counts across editing windows",
+        "GEO: sensor-library editing outcome datasets measuring efficiency and precision of thousands of guides (T02243)",
+        "GEO: co-selection and activity-based base editing screen data (G01064)",
+        "Addgene: deposited cytidine base editor and uracil glycosylase inhibitor fusion plasmids for constructing the recorder"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "base editing",
+        "DNA recorder",
+        "synthetic gene circuit",
+        "lineage tracing",
+        "analog memory"
+      ],
+      "bridge": "Synthetic biology: single-site DNA recorders (CHYRON) and synthetic gene-circuit memory",
+      "related": [
+        "MOL-17-21"
+      ]
+    },
+    {
+      "id": "MOL-17-25",
+      "refs": [
+        "M00570",
+        "R01964",
+        "G02026",
+        "G01616",
+        "G01276",
+        "M01460",
+        "B01550"
+      ],
+      "title": "Base-editing native cis-repressor motifs outperforms enzyme overexpression on non-native substrates",
+      "card_short": "Edit native promoters instead of adding enzymes",
+      "card_text": "Metabolic engineers usually push flux by overexpressing heterologous enzymes. We propose that single-base edits removing repressor motifs from the native promoters of upstream pathway genes give larger, more stable gains on non-native substrates such as pentoses, because they preserve native regulation.",
+      "significance_if_true": "Engineering microbes to grow on non-native feedstocks is a central goal of the bioeconomy, yet pathway overexpression often yields modest growth because host physiology and regulation bottleneck the flux. If the decisive intervention is a single-nucleotide edit in a native cis-regulatory motif, metabolic engineering becomes a base-editing problem with a small, predictable search space, and engineered strains become genetically stable without selection or plasmids. The same logic suggests why some pathways resist rational engineering and offers a template for deciding when to edit regulation rather than add enzymes.",
+      "conjecture": "In yeast engineered for growth on a non-native pentose substrate, single-base edits that disrupt repressor-binding motifs in the native promoters of upstream flux-directing genes raise growth rate and yield more than heterologous overexpression of the same genes at matched transcript level, produce the largest gains for the upstream genes that limit flux, and need no selection to be maintained.",
+      "summary": "Two decades of engineering pentose utilisation in Saccharomyces cerevisiae have produced strains that often grow slowly on hemicellulose-derived sugars. When a semi-synthetic regulon was integrated with native regulatory wiring, harmonising cellular and engineering objectives gave the highest growth rates and yields with minimal engineering; the rate-limiting factors were extrinsic, namely upstream genes directing flux of pentoses into central carbon metabolism, and yeast metabolism was innately adaptable once flux arrived [1]. Host physiology can limit or boost engineered pathways [2].\n\nPromoters, not only enzymes, set these limits. At the human gamma-globin promoters, BCL11A represses by steric hindrance, displacing the activator NF-Y at a proximal CCAAT box; base editing was used to dissect this element [3]. Adenine base editing to generate -175A>G drove haemoglobin F to 81 plus or minus 7% of edited erythroid colonies versus 17 plus or minus 11% in controls, more potently and uniformly than nuclease strategies [4], and a cytosine editor disrupting the BCL11A motif gave the highest haemoglobin F among compared strategies [6]. In tomato, base-editing one deleterious domestication variant in the transcription factor SSP2 restored DNA binding and produced compact growth and earlier fruit yield [5].\n\nThe conjecture transfers this logic from medicine and plant breeding to microbial metabolic engineering: flux-directing upstream genes are limited by cis-repression that single-base edits can remove. It predicts a ranking of edits by position relative to repressor motifs and a head-to-head comparison against overexpression. Pathway-level rather than single-gene metabolic engineering has already been argued to be required in cell therapy [7]; cis-regulatory editing is a way to achieve it without adding heterologous parts.",
+      "evidence": [
+        {
+          "heading": "Upstream flux genes limit growth on pentoses",
+          "text": "Using a semi-synthetic regulon in S. cerevisiae, researchers found that harmonising cellular and engineering objectives was key to obtaining the highest growth rates and yields with minimal metabolic engineering effort. The extrinsic factors that limited growth on hemicellulosic pentoses were upstream genes directing flux of pentoses into central carbon metabolism, and the authors concluded that yeast metabolism is innately highly adaptable to rapid growth on non-native substrates, so elaborate systems metabolic engineering was largely unnecessary [1]. A review of the field argues that the physiological traits of the host can either impose limitations on engineered pathways or boost their performance [2]."
+        },
+        {
+          "heading": "Single base changes in promoter motifs switch expression",
+          "text": "At the gamma-globin promoters, CUT&RUN and base editing showed that a proximal CCAAT box is bound by the activator NF-Y, and that BCL11A competes with NF-Y by steric hindrance; NF-Y occupancy is rapidly established after BCL11A depletion and precedes derepression [3]. Adenine base editing to generate -175A>G gave 81 plus or minus 7% haemoglobin F in homozygous edited erythroid colonies versus 17 plus or minus 11% in unedited controls, more potently and uniformly than Cas9 strategies targeting a BCL11A binding motif or enhancer [4]. A cytosine editor (tBE) that disrupts the BCL11A-binding motif in HBG1/2 promoters produced the highest fetal haemoglobin among several strategies in healthy and beta-thalassaemia HSPCs without detectable DNA or RNA off-targets [6]."
+        },
+        {
+          "heading": "Editing regulatory variants changes agronomic phenotypes",
+          "text": "Tomato genomes carry deleterious mutations accumulated during domestication. One such mutation in the transcription factor SUPPRESSOR OF SP2 became prevalent in domesticated germplasm and diminished DNA binding to genome-wide targets; its redundancy with the paralogue SSP had been partly compromised during domestication. Base editing to repair the mutation directly in cultivated tomato produced plants with compact growth and early fruit yield, showing that deleterious regulatory variants sensitise modern genotypes for phenotypic tuning [5]. In cell therapy, likewise, the argument has been made that metabolic engineering needs to target pathways rather than single genes [7]."
+        }
+      ],
+      "limitations": [
+        "Removing a repressor motif from a promoter produces constitutive expression, which may impose a growth burden relative to a dynamically regulated native regulon and reduce yield at scale.",
+        "A correlation between promoter edits and growth would not establish causality; the same base edit may hit an overlapping coding or splicing variant in a neighbouring gene.",
+        "The evidence cited comes from human and plant promoters, where the regulatory grammar differs from that of yeast; transfer to microbial cis-regulatory motifs must be verified motif by motif.",
+        "Overexpression and promoter editing have rarely been compared at matched transcript levels, so the superiority claim might reflect expression dose rather than regulation.",
+        "The yeast pentose phenotype reflects pathway enzyme kinetics, cofactor balance and catabolite repression together, so altering promoter motifs alone may not suffice."
+      ],
+      "followups": [
+        "In an isogenic panel of pentose-utilising S. cerevisiae, compare base-edited promoter alleles at the flux-limiting upstream genes with the same genes expressed from heterologous promoters at matched mRNA level, under glucose repression and in continuous culture.",
+        "Map putative repressor footprints in the upstream promoters and test whether edits within them, and only within them, produce the gain.",
+        "Check whether promoter-edited strains retain growth on pentose after serial passage without selection, as the hypothesis predicts."
+      ],
+      "data_sources": [
+        "Yeast transcription-factor binding datasets (ChIP-exo/ChIP-seq and DAP-seq motif maps) for S. cerevisiae regulons",
+        "NCBI SRA/GEO: transcriptomic and growth datasets from pentose-utilisation strains in S. cerevisiae",
+        "GTEx and ENCODE data on human promoter occupancy by repressors such as BCL11A and NF-Y as a comparator",
+        "Tomato genotype and expression datasets for the SSP2 editing study"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "metabolic engineering",
+        "base editing",
+        "yeast",
+        "cis-regulation",
+        "promoters"
+      ],
+      "related": [
+        "MOL-17-24"
+      ]
+    },
+    {
+      "id": "MOL-17-26",
+      "refs": [
+        "M02253",
+        "T01902",
+        "T01857",
+        "G00285",
+        "G00565",
+        "X11692",
+        "C10629",
+        "G01136",
+        "G01616"
+      ],
+      "title": "Transient mismatch-repair inhibition for prime editing leaves a heritable homopolymer indel signature in HSCs",
+      "card_short": "MMR inhibition leaves a microsatellite footprint",
+      "card_text": "Prime editing is often boosted by transiently disabling mismatch repair. We propose that this pulse leaves a permanent footprint: an excess of small indels at homopolymer and tandem-repeat tracts across the genome of edited stem cells, which can be avoided by mismatch-repair-evading pegRNAs.",
+      "significance_if_true": "Prime editing of hematopoietic stem cells is already in patients, and its potency routinely depends on transiently inhibiting mismatch repair. If that inhibition leaves a heritable excess of small indels at repetitive tracts, it would amount to a short pulse of microsatellite-unstable mutagenesis in the very cells that are meant to reconstitute lifelong blood formation. The hypothesis would show how to avoid it, by mismatch-repair-evading edit designs rather than by inhibiting repair, and it defines a specific, inexpensive readout for long-term genotoxicity that current on-target assays do not capture.",
+      "conjecture": "Prime editing protocols that transiently inhibit DNA mismatch repair leave a heritable mutational footprint: edited HSPC clones carry an excess of 1-2 bp indels at homopolymer and tandem-repeat tracts genome-wide, proportional to the duration of mismatch-repair inhibition, avoided by mismatch-repair-evading pegRNA designs, and detectable by long-read sequencing of engrafted clones.",
+      "summary": "Prime editing is precise but limited by efficiency. Pooled CRISPRi screens showed that DNA mismatch repair impedes prime editing and promotes indel byproducts; transient expression of an engineered mismatch-repair-inhibiting protein (PE4 and PE5) raised editing 7.7-fold over PE2 and 2.0-fold over PE3 and improved edit-to-indel ratios 3.4-fold, while silent mutations near the edit enhanced outcomes by evading mismatch repair [1]. Mismatch-repair inhibition is being combined with nucleotide-supply boosts in HSPCs, where deoxynucleoside supplementation and Vpx-mediated SAMHD1 degradation improve prime editing especially with mismatch-repair-evading approaches [3]. In mouse embryos, transient inhibition during a permissive stage gave an average 58% precise edit frequency and 0.5% on-target error frequency; whole-genome sequencing showed increased off-target indels at low-complexity regions, without obvious phenotype in the mice [2].\n\nWithout obvious phenotype is a short observation. Mismatch repair suppresses slippage at repetitive sequences; its loss generates the microsatellite instability of human tumours, and mutational landscapes differ by cell type in their replication-timing associations [5]. Edited HSPCs proliferate in culture and repopulate the marrow for years, and clones carrying driver mutations such as DNMT3A and EZH2 can be positively selected during gene therapy [7], while conditioning chemotherapy itself leaves a mutational signature [8]. A transient pulse of mismatch-repair deficiency acts on a cell population under strong selection that lives for a lifetime.\n\nThe new claim is that the pulse is written into the genome as a permanent, quantifiable homopolymer indel burden, proportional to its duration and avoided by mismatch-repair-evading designs. The decisive observation is a clone-level long-read genome comparison between PE4/PE5-edited HSPCs and matched controls.",
+      "evidence": [
+        {
+          "heading": "Mismatch-repair inhibition is the main potency lever",
+          "text": "Pooled CRISPRi screens identified mismatch repair as a barrier to prime editing. PE4 and PE5 use transient expression of an engineered mismatch-repair-inhibiting protein and improved substitution, insertion and deletion edits by an average 7.7-fold and 2.0-fold compared with PE2 and PE3, improving edit-to-indel ratios 3.4-fold in mismatch-repair-proficient cells; silent mutations near the edit can also enhance prime editing by evading mismatch repair, and PEmax improved editing 2.8-fold on average in HeLa cells [1]. In quiescent HSPCs, deoxynucleoside supplementation and Vpx-mediated degradation of SAMHD1 improved prime editing especially with mismatch-repair-evading approaches [3]."
+        },
+        {
+          "heading": "MMR inhibition increases off-target indels at repeats",
+          "text": "Mouse embryos edited with transient mismatch-repair inhibition during a permissive developmental stage reached an average 58% precise edit frequency with 0.5% on-target error frequency across 13 substitution edits at 8 sites. Whole-genome sequencing in that study showed that mismatch-repair inhibition increased off-target indels at low-complexity regions of the genome, without any obvious phenotype in the mice [2]. The authors presented the approach as enabling same-generation phenotyping of founders, so phenotypic follow-up in ageing animals was not part of the design [2]."
+        },
+        {
+          "heading": "Cells used for editing are long-lived and selected",
+          "text": "WGS of HSCs from six patients with sickle-cell disease before and after gene therapy showed no clonal expansions among gene-modified or unmodified cells but an increased frequency of DNMT3A- and EZH2-mutated clones in both, indicating selection of pre-existing mutants during therapy [7]. After autologous transplantation for myeloma, 1,276 single-cell-derived HSPC colonies showed that melphalan raised mutational burden with a distinctive signature and that clonal diversity came to resemble that of elderly individuals, with a therapy-related myeloid neoplasm traced to a single clone [8]. Indels generated by Cas9 in a regulatory element also produce unexpected phenotypic variation that base editing avoids [9]."
+        },
+        {
+          "heading": "MMR loss has a measurable functional readout",
+          "text": "Pooled prime editing in HAP1 cells screened MLH1 loss-of-function by 6-thioguanine selection, covering 65.3% of all possible single-nucleotide variants in a 200-bp region including exon 10 plus 362 non-coding ClinVar variants across 60 kb after enrichment of edited cells by co-selection [4]. High-resolution comparison of mutational landscapes between lymphoblastoid cell lines, chronic lymphocytic leukaemia and three colon adenocarcinoma lines, two mismatch-repair-deficient, showed cell-type-specific associations with replication timing and inconsistent replication-timing bias of mutational signatures between cell types [5]."
+        }
+      ],
+      "limitations": [
+        "The off-target indel excess was measured in mouse embryos [2], not in human HSPCs, and embryo repair and HSC repair may respond differently to transient inhibition.",
+        "Low-complexity-region indels may be phenotypically inert, and the lifetime risk they confer could be negligible compared with the conditioning regimen's own mutagenic burden [8].",
+        "Dominant-negative inhibition of mismatch repair lasts only as long as the protein and its mRNA, so the signature may be small; any excess observed could be an artefact of editing-associated breaks or delivery rather than of mismatch-repair inhibition itself.",
+        "Clones with a high indel burden may be purged during engraftment, so surviving grafts could underestimate the burden written in vitro.",
+        "Prime editing-associated nicking and flap processing could generate repeat indels independently of mismatch repair, which a matched no-inhibitor control would detect."
+      ],
+      "followups": [
+        "Perform long-read single-molecule sequencing of clonal HSPC-derived colonies after PE4/PE5 editing versus PEmax editing with mismatch-repair-evading pegRNAs, and count 1-2 bp indels at homopolymers and tandem repeats.",
+        "Test whether edited cells transiently become 6-thioguanine resistant, using the MLH1 readout established for prime editing screens [4].",
+        "Measure whether the burden scales with the duration and dose of the mismatch-repair inhibitor and whether it is absent in terminally differentiated progeny."
+      ],
+      "data_sources": [
+        "GEO/SRA: mouse embryo prime-editing whole-genome sequencing datasets from PEmbryo (T01902)",
+        "GEO/SRA: whole-genome sequencing of HSPC clones from gene-therapy patients and transplant recipients (C10629, G01136)",
+        "PCAWG/TCGA microsatellite instability and mismatch-repair-deficiency mutation catalogues, as reference signatures",
+        "DepMap whole-genome sequencing of MLH1-mutant cell lines, as a reference for homopolymer indel rates",
+        "ClinVar MLH1 non-coding variant data used in pooled prime editing screens (G00285)"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "prime editing",
+        "mismatch repair",
+        "genotoxicity",
+        "hematopoietic stem cells",
+        "microsatellite instability"
+      ],
+      "bridge": "Cancer genomics: mismatch-repair-deficiency mutational signatures as genotoxicity readout",
+      "related": [
+        "MOL-17-19",
+        "MOL-17-20"
+      ]
+    },
+    {
+      "id": "MOL-17-27",
+      "refs": [
+        "X08674",
+        "X03486",
+        "T00971",
+        "P02409",
+        "C12950",
+        "T01456",
+        "X08843",
+        "T01641",
+        "K00047"
+      ],
+      "title": "tRNA-like transcripts are the guide-independent target that limits mRNA-delivered adenine base editors",
+      "card_short": "TadA deaminates tRNAs: hidden mRNA toxicity",
+      "card_text": "Messenger RNA encoding an adenine base editor arrests human embryos, whereas the same editor given as protein does not. We propose that the culprit is TadA deaminating endogenous tRNA-like transcripts, and that deleting arginine 153 removes this toxicity while keeping DNA editing.",
+      "significance_if_true": "Messenger RNA in lipid nanoparticles is becoming the preferred way to deliver editors to liver and other organs, and transient expression is what limits off-target exposure. If the same deaminase domain also damages tRNA-like RNAs in a guide-independent way, then the safety margin of every mRNA-delivered adenine editor depends on a toxicity that DNA off-target assays cannot detect. The hypothesis names the RNA substrate, the amino acid responsible and a specific fix (R153 deletion), all testable with existing reagents, and it would explain why mRNA and protein delivery of the same editor differ so sharply in developmental toxicity.",
+      "conjecture": "The guide-independent deaminase activity that arrests human embryos and limits mRNA-delivered adenine base editors acts chiefly on tRNA-like RNAs: the R153-containing RNA-binding surface of TadA deaminates endogenous tRNAs and other Pol III transcripts, causing the developmental arrest seen with mRNA delivery. Editors lacking R153 should retain on-target DNA editing in embryos and hepatocytes while losing this toxicity.",
+      "summary": "Adenine base editors were created by evolving E. coli TadA, a tRNA adenosine deaminase, to deaminate DNA when fused to a catalytically impaired Cas9, yielding seventh-generation ABEs with about 50% efficiency in human cells, product purity typically at least 99.9% and indels typically no more than 0.1% [9]. They retain RNA deaminase activity: ABEmax efficiently induced A-to-I editing within an E. coli tRNA-like structure, and structural analysis identified arginine 153 in TadA as essential for deaminating RNAs with core tRNA-like folds; deleting R153 minimised RNA off-targeting while preserving DNA on-target activity, and the same deletion reduced RNA off-targeting of ABE8e and ABE8s [2].\n\nIn human embryos, the delivery format decided the outcome. ABE8e(V106W) protein introduced at fertilisation edited all PCSK9 alleles, supported development to the blastocyst stage and allowed derivation of homozygous edited stem-cell lines, with no indels detected but rare on-target chromosome breakages; bystander and off-target editing were mosaic. Introducing the editor as mRNA caused frequent embryo arrest due to guide-independent deaminase activity [1].\n\nMeanwhile mRNA in lipid nanoparticles has become a leading clinical delivery route. In mice, prime editor mRNA with AAV-expressed pegRNA gave 47.4% editing at Dnmt1 with PE7 and restored blood phenylalanine in phenylketonuria [3]; optimised lipid nanoparticles reached 49% average liver editing from a single 2 mg/kg dose [4]; and mRNA-encoded PE7 with synthetic pegRNA corrected citrullinemia type 1 at 24% in neonates and 13% in juveniles [5]. A cytidine editor delivered as mRNA in lipid nanoparticles produced about 21% on-target editing with no detectable transcriptome-wide off-target edits [6].\n\nThe new hypothesis connects these findings: an editor evolved from a tRNA deaminase retains a tRNA-binding liability that is specific and can be engineered away. Changes that improve DNA specificity, such as AlphaFold3 contact modelling of TadA8e [7] or unbiased off-target profiling [8], are orthogonal. The decisive experiment is to compare mRNA-encoded ABE8e(V106W) with and without R153 deletion in embryos and liver.",
+      "evidence": [
+        {
+          "heading": "TadA has an RNA-binding, tRNA-recognising surface",
+          "text": "Both ABEs and CBEs had been found to induce transcriptome-wide RNA off-target editing independently of guide RNA. Using an E. coli HokB reporter with a tRNA-like motif, researchers showed that ABEmax induces highly efficient A-to-I editing within the tRNA-like structure. Structure-guided mutations disrupting the interaction between TadA and tRNAs identified arginine 153 (R153) of TadA as essential for deaminating RNAs with core tRNA-like structures; deleting R153 in TadA and/or TadA* minimised RNA off-targeting with comparable DNA on-target activity, and the same deletion in ABE8e or ABE8s largely reduced their RNA off-targeting [2]."
+        },
+        {
+          "heading": "mRNA and protein delivery diverge in embryos",
+          "text": "In human embryos, ABE8e(V106W) delivered as protein at fertilisation achieved editing at all PCSK9 alleles, supported development to blastocyst and the derivation of homozygous edited stem-cell lines. No insertions or deletions were detected, although rare on-target chromosome breakages and chromosomal abnormalities occurred, and editing at bystander and off-target sites was mosaic. Introducing the editor as mRNA, by contrast, caused frequent embryo arrest attributed to guide-independent deaminase activity; the authors concluded that base editing in reproduction is currently precluded [1]."
+        },
+        {
+          "heading": "mRNA-LNP is now a clinical delivery route",
+          "text": "Liver-directed prime editing with transient PE mRNA in lipid nanoparticles combined with AAV-expressed pegRNA reached 47.4% editing at Dnmt1 with PE7 versus 26.2% with PEmax, and corrected the Pahenu2 mutation with 20.7% editing after three 2 mg/kg doses of PE7, lowering blood phenylalanine from over 1,500 to below 360 micromol per litre [3]. Optimised prime editing lipid nanoparticles gave 49% average in vivo editing in bulk mouse liver at a single 2 mg/kg dose and could be dosed repeatedly [4]. mRNA-encoded PE7 with synthetic pegRNA achieved 24% correction of citrullinemia type 1 in neonates after a single dose and normalised survival and blood ammonia [5]."
+        },
+        {
+          "heading": "A counter-example and orthogonal specificity routes",
+          "text": "In phenylketonuria mice, a cytidine base editor delivered as mRNA with guide RNA in lipid nanoparticles gave about 21% on-target editing and reversed the disease phenotype, with no detectable transcriptome-wide or genome-wide off-target edits [6], suggesting that RNA deamination by a deaminase delivered this way can remain below detection. New specificity engineering targets DNA: AlphaFold3 contact-probability modelling identified specificity-determining residues in Cas9 and in the TadA8e deaminase, and the best variant outperformed several known high-fidelity adenine base editors [7]; CHANGE-seq-BE found that 98.8% of validated off-target sites were unique to ABE8e relative to Cas9 nuclease [8]."
+        }
+      ],
+      "limitations": [
+        "The embryo arrest was observed in human zygotes, a unique developmental context with high translational demand at the maternal-to-zygotic transition, and may not translate to hepatocytes or to repeated dosing in adults.",
+        "The tRNA deamination link is inferred from an E. coli reporter [2]; direct mapping of A-to-I sites in endogenous human tRNAs after editor mRNA delivery is required.",
+        "ABE8e(V106W) already carries a mutation that reduces RNA off-target editing, yet mRNA delivery still arrested embryos [1], so R153 deletion may not be sufficient on its own.",
+        "The arrest could reflect innate immune sensing of delivered mRNA, translational shutoff or protein overexpression rather than deaminase activity; the published attribution to guide-independent deaminase activity is not itself a mechanism.",
+        "A cytidine editor delivered as mRNA in lipid nanoparticles produced no detectable transcriptome-wide off-target edits [6], although it uses a different deaminase, so the hypothesis is specific to TadA-family editors."
+      ],
+      "followups": [
+        "Compare mRNA encoding ABE8e(V106W) with an otherwise identical R153-deleted variant in human zygotes and in mouse liver: the hypothesis predicts loss of embryo arrest with unchanged on-target DNA editing.",
+        "Perform A-to-I mapping on small RNA and tRNA fractions after mRNA-LNP delivery of TadA-containing editors in hepatocytes, with and without R153 deletion.",
+        "Test whether tRNA deamination burden correlates with developmental arrest or hepatic toxicity across a panel of TadA variants and delivery formats."
+      ],
+      "data_sources": [
+        "GEO/SRA: RNA-sequencing datasets from base editor-treated cells and embryos, including R153-deletion variants (X03486)",
+        "GEO/SRA: embryo editing sequencing and phenotype data from human zygote studies (X08674)",
+        "Published mRNA-LNP liver editing datasets (T00971, P02409, C12950) for toxicity correlates",
+        "GtRNAdb human tRNA gene annotations for tRNA-like structure and copy-number analysis"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "base editing",
+        "RNA off-target",
+        "tRNA",
+        "mRNA delivery",
+        "developmental toxicity"
+      ],
+      "bridge": "RNA modification biology: TadA's ancestral tRNA deaminase specificity",
+      "related": [
+        "MOL-17-19",
+        "MOL-17-21"
+      ]
+    }
+  ]
+}

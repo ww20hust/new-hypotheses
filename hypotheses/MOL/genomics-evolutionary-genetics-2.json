@@ -1,0 +1,643 @@
+{
+  "chapter": "genomics-evolutionary-genetics",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MOL-18-10",
+      "refs": [
+        "G00306",
+        "G00174",
+        "G00533",
+        "G01629",
+        "G01939",
+        "G01688",
+        "G00336",
+        "X26123",
+        "K00050"
+      ],
+      "title": "Inducible regulatory states account for the GWAS colocalization gap at immune and stress loci",
+      "card_short": "Missing eQTLs are inducible states",
+      "card_text": "Most GWAS loci that fail to colocalize with eQTLs in resting tissues are not eQTL-less. They are variants whose target genes respond only in inducible states, such as interferon, hypoxia or fuel stress, so resting reference panels misclassify them as non-functional.",
+      "significance_if_true": "Genome-wide association studies have mapped thousands of loci, but for most of them the causal gene and the cell state in which it acts remain unknown. If a large share of the colocalization gap is simply a mismatch between resting-tissue reference panels and inducible regulatory states, then the design of functional genomics resources, the interpretation of genetic correlations and the choice of tissues for target discovery all change. Stimulation-matched or disease-state-matched QTL references would be needed, and polygenic scores derived from resting data would be expected to underperform in treated or inflamed individuals.",
+      "conjecture": "For immune, metabolic and stress-response traits, a substantial fraction of GWAS loci that fail to colocalize with resting-tissue eQTLs will colocalize with response eQTLs or chromatin-accessibility QTLs measured after the relevant stimulus in matched donors, and this gain will scale with the stimulus inducibility of the target gene.",
+      "summary": "GWAS loci are overwhelmingly noncoding, and the standard route to their mechanism is colocalization with expression or chromatin QTLs measured in resting tissues. That route stalls: only about 43% of GWAS loci colocalize with eQTLs in a multi-tissue panel [1], only one-third of immune-associated loci colocalize with blood eQTLs [2], and joint modelling across seven omics layers assigns a shared molecular phenotype to only half of GWAS signals [3]. Two observations suggest the missing mechanism is a missing state rather than a missing assay. Chromatin accessibility QTLs map about 50% more GWAS loci than eQTLs and are rarely confined to a single cellular context [2], and chromatin QTLs from early developmental-like tissues capture distal loci that eQTLs miss [1]. Moreover, response eQTLs that appear only upon stimulation already colocalize with disease loci: in antiviral-stimulated fibroblasts from 68 donors, 1,275 response eQTLs emerged and several colocalized with infectious and autoimmune GWAS signals, including the OAS1 splicing QTL at a COVID-19 locus [4]. Trans-eQTLs, detected for 37% of trait-associated variants tested in blood [5], and brain trans-eQTL networks [6] are further routes that resting cis-eQTL panels do not sample; single-cell CRISPR screens show that trans-effect networks emerge when cis targets are transcription factors or microRNAs [8]. The new claim is quantitative: the colocalization gap is dominated by state-restricted effects, so colocalization probability should be predicted by the inducibility of the target gene, and the same context dependence is visible where polygenic score accuracy varies up to 2-fold with treatment status [7]. The key test is a paired rest-versus-stimulus QTL design in matched donors at equal power. The global reference of 2,504 individuals from 26 populations [9] anchors the imputation and LD panels on which these resting-tissue maps rest.",
+      "evidence": [
+        {
+          "heading": "Resting references explain only half of loci",
+          "text": "In multiomic QTL mapping of eQTLs, chromatin accessibility QTLs and histone acetylation QTLs in three early developmental-like tissues, only about 43% of GWAS loci colocalized with eQTLs, and 10.4% (n = 540) of GWAS loci across 15 traits could be annotated [1]. Chromatin QTLs raised the annotation rate 2.3-fold by capturing distal loci missed by eQTLs, and 5.4% (n = 13) of colocalizing eQTLs were specific to early development [1]. In a single-cell ATAC map of about 280,000 peripheral immune cells from 48 individuals, including 20 COVID-19 patients, 37,390 chromatin accessibility QTLs were identified at 10% false discovery rate; fewer than 20% were confined to a single context and they explained about 50% more GWAS loci than eQTLs [2]."
+        },
+        {
+          "heading": "Stimulus-induced QTLs already hit disease loci",
+          "text": "Fibroblasts from 68 healthy donors were stimulated to mount antiviral responses and profiled by single-cell RNA sequencing. A Gaussian-process method detected 1,275 expression QTLs that manifested only during the response, many of which colocalized with susceptibility loci from GWAS of infectious and autoimmune diseases, including the OAS1 splicing QTL within a COVID-19 susceptibility locus [4]. Joint analysis of GWAS summary statistics for 50 complex traits with QTL data from seven omics layers found that 50% of signals are shared with at least one molecular phenotype, and signals shared across several phenotypes, such as the MSMB locus in prostate cancer, were the most informative [3]."
+        },
+        {
+          "heading": "Trans networks link noncoding loci to targets",
+          "text": "In blood from 31,684 individuals, cis-eQTLs were detected for 88% of genes, whereas distal trans-eQTLs were detected for 37% of the 10,317 trait-associated variants tested; trans effects acted mainly through transcription factors and were partly obscured by cell-type composition [5]. A MetaBrain analysis of 8,613 brain RNA sequencing samples found 16,169 cortex cis-eQTLs, many tissue-dependent relative to blood, and 737 trans-eQTLs for 526 unique variants [6]. Pooled single-cell CRISPR screens resolved 124 cis-target genes of 91 noncoding blood-trait GWAS loci, and trans-effect networks appeared specifically when cis targets encoded transcription factors or microRNAs [8]."
+        },
+        {
+          "heading": "Treatment status changes polygenic score accuracy",
+          "text": "A framework for gene-context interaction in the UK Biobank found that genetic variation modifies statin response: the statin effect on LDL cholesterol is 9% heritable, and side effects on haemoglobin A1c and blood glucose are 10% and 11% heritable, with dozens of modifying genes replicated in a retrospective pharmacogenomic study [7]. The same study reported that polygenic score accuracy varies up to 2-fold depending on treatment status [7]. This is direct evidence that at least part of the genetic effect of common variants is expressed only in a specific physiological or pharmacological state, which is the premise of a state-restricted colocalization gap for many traits beyond drug response."
+        }
+      ],
+      "limitations": [
+        "Response QTLs from small stimulation experiments are power-limited (68 donors in [4]); failure to detect a resting eQTL may therefore mean low power rather than genuine state restriction, so resting and stimulated designs must be matched for sample size and expression level.",
+        "Colocalization assumes one causal variant per signal and is sensitive to LD, transcript quantification and testing window; a stimulus-associated gain could be a power or quantification artefact rather than true state specificity.",
+        "The relevant in vivo stimulus for most traits is unknown and may be chronic low-grade exposure lasting decades, which is hard to reproduce in vitro; fibroblasts, blood cells and tissue macrophages differ in their enhancer landscapes.",
+        "Chromatin-only colocalizations without eQTL support may point to the wrong gene; most GWAS-colocalizing caQTLs in [2] lacked eQTL support, so response caQTLs may be even less specific.",
+        "Trait and stimulus selection could be post hoc: immune traits may have better-mapped loci and more available stimulation datasets, creating an apparent enrichment that reflects study choices."
+      ],
+      "followups": [
+        "Run a paired rest-versus-stimulus QTL study in the same donors across a panel of physiological stimuli, with a prespecified list of non-colocalizing loci, and test colocalization in both conditions at equal effective sample size.",
+        "Test whether loci that fail to colocalize at rest are enriched for gene-environment interaction signals and whether their polygenic score accuracy falls in treated or inflamed individuals.",
+        "Apply base editing to response-specific variants and measure the induced target-gene change in the presence and absence of the stimulus."
+      ],
+      "data_sources": [
+        "eQTLGen Consortium: blood cis- and trans-eQTL summary statistics from 31,684 individuals",
+        "MetaBrain: harmonized brain eQTLs from 8,613 RNA sequencing samples across 14 datasets",
+        "GEO: stimulated single-cell RNA-seq and ATAC-seq response studies in immune cells and fibroblasts",
+        "GWAS Catalog and GWAS summary statistics for immune, autoimmune and infectious traits",
+        "GTEx: resting multi-tissue eQTLs as the comparison reference"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "GWAS",
+        "eQTL colocalization",
+        "inducible regulation",
+        "cell state",
+        "target discovery"
+      ],
+      "bridge": "Biomedicine: pharmacogenomic drug-response QTLs and treatment-dependent PGS accuracy",
+      "related": [
+        "MOL-18-15",
+        "MOL-18-13"
+      ]
+    },
+    {
+      "id": "MOL-18-11",
+      "refs": [
+        "G01326",
+        "X25338",
+        "G01303",
+        "H00599",
+        "H00338",
+        "G01213",
+        "G01842",
+        "K00101"
+      ],
+      "title": "Loci unique to machine-learning-imputed phenotypes are ascertainment artefacts, not disease biology",
+      "card_short": "Imputed-trait loci are artefacts",
+      "card_text": "GWAS on phenotypes imputed by machine learning for unlabelled biobank participants can create loci that track who gets measured or diagnosed rather than disease biology. Valid inference on a small labelled subset, checked against within-family designs, should separate the two.",
+      "significance_if_true": "Health records, imaging and wearables are being used to impute traits for millions of people who lack direct measurements, and the resulting genome-wide associations are entering target discovery and drug development. If many loci detected only through imputation reflect how participants enter the health system rather than how disease arises, a growing literature could mislead biology and waste experimental follow-up. The hypothesis also offers a practical division of labour between machine learning and design-based inference, with within-family data as an arbiter.",
+      "conjecture": "Most genome-wide significant loci detected only when a biobank phenotype is imputed by machine learning, and absent for directly measured cases, will have direct genetic effects near zero in within-family analyses and will colocalize with participation and healthcare-access propensity; prediction-powered inference on a small labelled subset will remove them while retaining loci with reproducible direct effects.",
+      "summary": "Machine learning is increasingly used to impute phenotypes for participants who never had the phenotype measured, followed by ordinary GWAS on the imputed outcome. Such ML-assisted GWAS has been shown to generate pervasive false positives, and a redesigned post-prediction framework can restore valid inference from summary statistics alone [1]. Prediction-powered inference provides a general solution when a small labelled dataset is supplemented with machine-learning predictions: it yields valid confidence intervals for means and regression coefficients without assumptions about the algorithm [2]. Separately, participation in biobanks is itself genetically structured. Weighted GWAS that make UK Biobank participants representative alter SNP effect sizes and reveal new associations for 12 traits, with genetic correlations changing by up to 0.31 [4], and self-report inaccuracy is genetically correlated with participation propensity (rg = -0.77) [5]. Proxy phenotypes based on parental history produce misleading correlations between Alzheimer's disease and education through survival and participation bias [3]. The new claim is that loci unique to imputed phenotypes are not random false positives but systematic proxies for ascertainment: they should coincide with participation genetics, vanish under prediction-powered inference with a genuinely labelled subset, and disagree with direct genetic effects from family-based designs [6,7]. This predicts a simple empirical pattern: concordance between an ML-imputed GWAS and a within-family GWAS will be high for measured-phenotype loci, low for imputation-only loci, and intermediate for loci shared with participation propensity.",
+      "evidence": [
+        {
+          "heading": "ML-assisted GWAS produces pervasive false positives",
+          "text": "Machine learning is often used to impute phenotypes where samples are hard to collect or measure precisely, and GWAS is then run on the imputed outcomes. A systematic evaluation reported pervasive risks of false-positive associations in such ML-assisted GWAS and introduced Post-Prediction GWAS (POP-GWAS), which gives valid inference irrespective of imputation quality or algorithm using only summary statistics [1]. Applied to bone mineral density inferred from dual-energy X-ray absorptiometry imaging at 14 skeletal sites, the valid framework identified 89 new loci and recovered skeletal site-specific architecture [1], showing that imputation can be informative when inference is valid. Standard inflation diagnostics do not close this gap: LD score regression separates confounding from polygenicity by relating test statistics to linkage disequilibrium [8], but it has no term for a heritable propensity to be measured, so ascertainment-driven associations that correlate with participation will load on LD much like polygenicity and can look reassuring."
+        },
+        {
+          "heading": "Ascertainment is heritable and measurable",
+          "text": "Participation probabilities in the UK Biobank were derived from 14 variables harmonized with a representative sample, and weighted GWAS on 19 traits (effective n 94,643 to 102,215) was compared with unweighted GWAS (n 263,464 to 283,749) [4]. Weighting changed SNP effect sizes and identified novel associations for 12 traits; heritability changed by at most 5%, but genetic correlations changed by up to 0.31 and Mendelian randomization estimates by up to 0.15 standard deviations, mostly for socio-behavioural traits [4]. A reporting-error score in 73,127 UK Biobank participants was genetically correlated with participation propensity (rg = -0.77) and attenuated SNP heritability of childhood height by 21% [5]."
+        },
+        {
+          "heading": "Proxy and imputed phenotypes bias genetic correlation",
+          "text": "Genome-wide association studies by proxy (GWAX) use parental disease history in place of clinical diagnosis. A re-analysis reported substantial discrepancies between clinical AD GWAS and GWAX caused by uncorrected survival bias and nonrandom participation in parental illness surveys, and showed that current AD GWAX yield highly misleading genetic correlations between AD risk and higher education [3]. The pattern parallels imputation: whenever the phenotype label depends on who was measured, who survived to report or who attended a clinic, the variant associations can trace the selection process rather than the disease."
+        },
+        {
+          "heading": "Design-based correctives agree on direct effects",
+          "text": "Prediction-powered inference supplies provably valid confidence intervals for means, quantiles and linear and logistic regression coefficients when a small experimental dataset is supplemented by machine-learning predictions, makes no assumptions about the algorithm, and narrows as predictions improve [2]. Family-based GWAS gives an independent check: a unified estimator raised effective sample size for direct genetic effects by 46.9% to 106.5% in the White British subsample and a robust estimator by 10.3% to 21.0% without ancestry restrictions [6], and within-sibship analyses of 178,086 siblings from 19 cohorts gave smaller estimates than population GWAS for height, educational attainment, cognitive ability, depressive symptoms and smoking [7]."
+        }
+      ],
+      "limitations": [
+        "Prediction-powered inference requires the labelled subset to be representative of the unlabelled population or its sampling offset to be known; if the labelled subset is a clinical referral sample, it carries its own collider bias.",
+        "Imputation can genuinely help when the measured phenotype is a noisy readout of a latent trait; the hypothesis concerns imputation whose quality varies with access, testing or diagnosis, not imputation in general.",
+        "Within-family designs estimate direct effects only and can miss real loci acting through parental or family-level effects; small direct effects in siblings do not by themselves prove an artefact.",
+        "Ascertainment loci and true loci will overlap, for example where the same genes affect both illness and healthcare use, so a simple colocalization threshold may misclassify.",
+        "The direction of bias depends on the phenotype and health system and may not replicate across biobanks with different access patterns."
+      ],
+      "followups": [
+        "Apply prediction-powered inference with a small gold-standard labelled subset, where the full measurement exists for everyone, to EHR-imputed traits and compare the resulting loci with those from ordinary ML-GWAS.",
+        "Overlay imputation-only loci on participation-propensity GWAS and on direct-effect estimates from family-based software, and test whether enrichment for participation explains the discrepancy.",
+        "Test whether imputation quality varies by ancestry and whether ancestry-specific imputed loci disappear after reweighting for participation."
+      ],
+      "data_sources": [
+        "UK Biobank: genotypes, imaging, primary-care records and questionnaire data with measured subsets for validation",
+        "VA Million Veteran Program: electronic health record phenotypes in a diverse cohort",
+        "UK Biobank participation-propensity weights (14 harmonized variables) and reweighted GWAS results",
+        "FinnGen: electronic health record-derived disease endpoints for imputation benchmarks",
+        "GWAS Catalog: published ML-imputed and proxy-phenotype associations"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "GWAS",
+        "machine learning",
+        "ascertainment bias",
+        "prediction-powered inference",
+        "within-family designs"
+      ],
+      "bridge": "Computation & Engineering: prediction-powered inference with ML predictions",
+      "related": [
+        "MOL-18-16",
+        "MOL-18-13"
+      ]
+    },
+    {
+      "id": "MOL-18-12",
+      "refs": [
+        "X09205",
+        "X09043",
+        "X20685",
+        "G00099",
+        "G01939",
+        "G01842",
+        "G01246",
+        "K00021"
+      ],
+      "title": "Directional selection on complex-trait alleles targets pleiotropic regulatory hubs, not trait-specific loci",
+      "card_short": "Selection acts through pleiotropic hubs",
+      "card_text": "Which loci respond to recent selection is poorly predicted by the trait they affect. Alleles under directional selection in the past ten millennia should be concentrated at pleiotropic, trans-acting regulatory hubs that influence many traits at once.",
+      "significance_if_true": "Explaining why some complex-trait alleles rose in frequency while most did not is a central question in human evolutionary genetics, and it directly affects how polygenic score differences between ancient and present-day people, and between populations, are interpreted. If recent selection acts mainly through pleiotropic regulatory hubs, then selection scans, polygenic score time series and genetic correlation analyses can be unified, the loci most likely to be still evolving become predictable, and the long-standing puzzle that genomic predictors of trait evolution fail at locus level has a structural answer.",
+      "conjecture": "Alleles with the strongest directional selection coefficients since the Bronze Age will be concentrated at trans-acting regulatory hubs and strongly pleiotropic loci: selection coefficients estimated from ancient DNA will scale with the number of traits a variant affects and with trans-eQTL status, and they will be predicted better by hub connectivity than by effect size on any single trait.",
+      "summary": "Ancient DNA now allows allele-frequency change to be followed directly through time. In 15,836 West Eurasian genomes, many hundreds of alleles have been under strong directional selection in the past ten millennia, and combinations of selected alleles predicting complex traits shifted by one standard deviation, toward lower predicted body fat and schizophrenia risk and higher cognitive performance [1]. The same study estimated selection coefficients at 9.7 million variants but left open how selection couples to allelic effects and architecture. Independent evidence points in two directions: tail architecture of 74 quantitative traits is best explained by rare alleles of large effect under stabilizing selection [2], yet in experimental Drosophila evolution the direction of trait change was predictable from a stable genotype-phenotype map while the loci responding to selection were largely unpredictable [3]. We propose a common resolution: selection responds to loci whose effects extend across traits. Simulations of regulatory networks find that hub regulators are the key source of trans-acting variance and that expression architecture is more pleiotropic than anticipated [4]; in blood, trans-eQTLs were detected for 37% of trait-associated variants tested [5]. Within-sibship analyses show evidence of polygenic adaptation on taller height [6], and effect sizes between populations living in one environment are highly conserved [7], indicating that ancient-to-modern score shifts mainly follow frequency change. The prediction is a gradient: variants with the largest selection coefficients should be enriched for trans-eQTLs, network connectivity and cross-trait genetic correlation [8], and this enrichment should predict selection better than single-trait effect size.",
+      "evidence": [
+        {
+          "heading": "Pervasive recent directional selection, unresolved coupling",
+          "text": "A method that tests for consistent trends in allele frequency over time was applied to 15,836 West Eurasians, 10,016 of them with new data [1]. Classic hard sweeps were rare over the broad span of human evolution, but in the past ten millennia many hundreds of alleles have been affected by strong directional selection, and combinations of alleles predicting complex traits shifted by one standard deviation on the scale of modern variation, including decreases in predicted body fat and schizophrenia and increases in cognitive performance [1]. Selection coefficients were estimated at 9.7 million variants, enabling study of how Darwinian forces couple to allelic effects [1]."
+        },
+        {
+          "heading": "Selection is pervasive but locus-level prediction fails",
+          "text": "Across 74 quantitative traits, polygenic-score-based analyses revealed widespread departures from common-variant architecture in one or both tails; incorporating rare variants from sequence data markedly reduced these deviations, and forward simulations under stabilizing selection reproduced the pattern [2]. In Drosophila populations evolving in field mesocosms and in the laboratory, a well-resolved genotype-phenotype map of pigmentation was stable across independent populations and correctly predicted the direction of trait evolution, yet the particular loci responding to selection were largely unpredictable from the direction of trait evolution [3]."
+        },
+        {
+          "heading": "Hub regulators are the main source of trans variance",
+          "text": "Simulations of expression regulation found that network motifs and modules can enhance or reduce trans-eQTL effects and that hub regulators shorten paths across the network and act as key sources of trans-acting variance; only networks combining these features recapitulated the observed distribution of cis- and trans-heritability [4]. The authors conclude that gene expression is less polygenic and more pleiotropic than anticipated, with fewer regulators per gene but the same regulators reused across genes [4]. In blood, distal trans-eQTLs were detected for 37% of 10,317 trait-associated variants tested and acted mainly through transcription factors [5]."
+        },
+        {
+          "heading": "Frequency change rather than effect-size heterogeneity",
+          "text": "Within-sibship GWAS in 178,086 siblings from 19 cohorts found evidence of polygenic adaptation on taller height using direct genetic effects [6]. Effect sizes of 47 of 53 quantitative phenotypes were highly similar (correlation 0.98 +/- 0.07) between UK Biobank participants of African and European ancestry [7], arguing that genetic effect sizes are conserved across such groups. Genetic correlations among traits can be estimated genome-wide from GWAS summary statistics [8], so the pleiotropic load of a variant under selection is measurable and can be regressed against its selection coefficient."
+        }
+      ],
+      "limitations": [
+        "Selection coefficients from ancient DNA time series can reflect migration, population turnover or stratification rather than consistent directional selection; the trend test reduces but does not eliminate this.",
+        "Trans-eQTL and hub maps come mainly from blood, are underpowered and are confounded by cell-type composition, so a null enrichment could reflect measurement in the wrong tissue.",
+        "The association between pleiotropy and selection is correlational; hubs might have been co-opted after selection on one trait, and selection on a single large-effect locus with secondary pleiotropy can mimic hub-driven selection.",
+        "Ancient genomes are mostly West Eurasian, so the findings may not generalise to Africa, East Asia or the Americas.",
+        "Polygenic-score time series assume modern effect sizes held in the past; environment-dependent effects could inflate apparent trait shifts."
+      ],
+      "followups": [
+        "Regress ancient-DNA selection coefficients on independent measures of hub status (eQTLGen and MetaBrain trans-eQTLs, co-regulation network centrality) and on cross-trait genetic correlation counts.",
+        "Test in Drosophila evolve-and-resequence data whether loci that respond to selection are predictable from pleiotropy or network connectivity rather than trait direction.",
+        "Perturb candidate hub trans-eQTLs in vitro and measure multi-trait molecular effects to test whether hub status translates into pleiotropy."
+      ],
+      "data_sources": [
+        "Ancient DNA time-series genomes: Allen Ancient DNA Resource and published West Eurasian genomes",
+        "eQTLGen Consortium: blood cis- and trans-eQTL summary statistics",
+        "UK Biobank and VA Million Veteran Program GWAS summary statistics for polygenic score traits",
+        "GWAS Catalog: cross-trait genetic correlation estimates",
+        "Drosophila evolve-and-resequence genotype and phenotype datasets in public repositories"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "ancient DNA",
+        "polygenic score",
+        "natural selection",
+        "trans-eQTL",
+        "pleiotropy"
+      ],
+      "bridge": "Evolution: evolve-and-resequence in Drosophila tests locus-level prediction of selection",
+      "related": [
+        "MOL-18-15",
+        "MOL-18-18"
+      ]
+    },
+    {
+      "id": "MOL-18-13",
+      "refs": [
+        "G01246",
+        "X09514",
+        "B00465",
+        "G00336",
+        "G00696",
+        "G01777",
+        "G01515",
+        "X12512",
+        "H00014",
+        "K00050"
+      ],
+      "title": "Residual polygenic score non-portability is environmental moderation, not divergent genetic effects",
+      "card_short": "Portability gap is exposure mismatch",
+      "card_text": "Across populations living in the same environment, genetic effect sizes are remarkably similar. The remaining failure of polygenic scores to transfer may mostly reflect differences in environment: alleles act more strongly in obesogenic, resource-rich settings.",
+      "significance_if_true": "Polygenic scores are promoted for risk stratification across diverse populations, and much effort goes into multi-ancestry discovery to make them portable. If the residual portability gap is mainly a mismatch of environments rather than of genetic effects, then the priority shifts to measuring and modelling the environmental contexts in which alleles act, scores need environment-specific calibration, and the ethics of deploying scores across countries and over time changes because environments, not ancestries, are the relevant stratifier.",
+      "conjecture": "For cardiometabolic, lipid and behavioural traits, residual loss of polygenic-score accuracy across cohorts and ancestries after accounting for linkage disequilibrium and allele frequency is environment-dependent: score effects scale with population-level obesogenic exposure, so scores trained in high-exposure biobanks overestimate effects in low-exposure populations in proportion to the exposure gap.",
+      "summary": "A central puzzle for polygenic scores is why their accuracy drops in populations that differ in ancestry from the discovery sample. Evidence now suggests that genetic effect sizes themselves travel well. Within the UK Biobank, local-ancestry-segment analysis found highly similar effect sizes (correlation 0.98 +/- 0.07) between participants of African and European ancestry for 47 of 53 quantitative phenotypes [1]. Across six biobanks, genome-wide scores for coronary artery disease, type 2 diabetes and breast and prostate cancer had similar accuracy in European and Asian populations; only the smaller African-ancestry group showed much lower utility [5]. Yet environments modify genetic effects. A cross-population atlas of 440,210 European and Japanese participants, with replication in 539,794 diverse individuals, found that gene-environment interactions systematically affected polygenic prediction accuracy and cross-population portability [2]. In 338,645 UK Biobank participants, the absolute difference in obesity risk between healthy and unhealthy lifestyles widened as body-mass-index polygenic score increased (interaction P < 0.001) [3], and score accuracy varied up to 2-fold with treatment status [4]. Geographic clustering of education-associated alleles creates gene-environment correlations that inflate socioeconomic trait heritability [6]. We suggest that the remaining portability gap, once LD and frequency are controlled, is exposure mismatch. It is testable along within-ancestry gradients such as the 898 rural and urban localities of the Mexican Biobank [8], with within-family heritability across ancestries as a conserved benchmark [9], global variation references as the LD baseline [10], and multi-ancestry methods that assume shared effects [7] as a contrast.",
+      "evidence": [
+        {
+          "heading": "Effect sizes are conserved in a shared environment",
+          "text": "ANCHOR estimates changes in predictive power of a polygenic score across local ancestry segments in the UK Biobank and inferred a correlation of 0.98 +/- 0.07 between effect sizes in participants of African and European ancestry for 47 of 53 quantitative phenotypes [1]. Across six biobanks in Europe, the United States and Asia, four genome-wide polygenic risk scores had similar accuracy in European and Asian populations, with poorer transferability only in the smaller African-ancestry group; effect sizes were also similar between early- and late-settlement regions of Finland [5]. BridgePRS exploits shared genetic effects across ancestries to improve portability across 19 traits [7]."
+        },
+        {
+          "heading": "Environments and treatments modify genetic effects",
+          "text": "A cross-population compendium of gene-environment interactions comprising 440,210 European and Japanese individuals, with replication in 539,794 diverse participants, found that interactions decomposed by age, sex and lifestyle systematically affected polygenic prediction accuracy and cross-population portability, and identified sex-discordant genetic effects in lipid metabolism [2]. In 338,645 UK Biobank participants, a body-mass-index polygenic score interacted with a lifestyle score from five obesogenic factors (interaction P < 0.001), and the absolute difference in obesity risk between healthy and unhealthy lifestyles expanded with increasing polygenic score [3]."
+        },
+        {
+          "heading": "Treatment status changes scores up to 2-fold",
+          "text": "A gene-context interaction framework in the UK Biobank quantified treatment-response heritability for statins, metformin, warfarin and methotrexate. Genetic variation modified the statin effect on LDL cholesterol (9% heritable) and side effects on haemoglobin A1c and blood glucose (10% and 11% heritable), and polygenic score accuracy varied up to 2-fold depending on treatment status [4]. This shows that an environmental exposure as specific as a prescription changes how well a score predicts, and that scores trained on untreated populations are likely to underperform in clinical contexts [4]."
+        },
+        {
+          "heading": "Within-ancestry exposure gradients and structure",
+          "text": "Controlling for geographic region in up to 254,387 British individuals, building on evidence from 43,516 siblings that education polygenic scores capture gene-environment correlations, significantly decreased heritability for socioeconomic status traits, most strongly for educational attainment and income, and reduced genetic correlations with education for body mass index, sedentary behaviour and substance use [6]. Within-family heritability estimated from about 500,000 sibling pairs was concordant across genetic ancestries, with height 0.70 +/- 0.03 and body mass index 0.49 +/- 0.03 [9]. The Mexican Biobank provides 6,057 individuals from 898 rural and urban localities across 32 states [8], and the 1000 Genomes Project reference of 2,504 individuals from 26 populations defines the global LD baseline [10]."
+        }
+      ],
+      "limitations": [
+        "The African-versus-European comparison in [1] is within one country and may lack power to detect modest heterogeneity; local ancestry segments are also short, so real differences in effect size could be missed.",
+        "Exposure is usually measured coarsely and is confounded with socioeconomic status, ancestry and healthcare access; apparent moderation may partly reflect scale effects on phenotypic variance rather than biological interaction.",
+        "Reverse causation is documented: disease-related dietary change can generate apparent gene-diet interactions [2], so cross-sectional exposure gradients can be misread.",
+        "Gene-environment interaction estimates may be dominated by a few loci or by assortative mating and dynastic effects, as within-family estimates show shared environmental effects for behaviour and type 2 diabetes [9].",
+        "Poor transfer could still reflect incompleteness of LD reference panels for African-ancestry populations rather than biology."
+      ],
+      "followups": [
+        "Stratify polygenic score associations by a measured environmental exposure index within cohorts of one ancestry spanning rural-to-urban gradients, and test whether the exposure gradient explains cross-cohort attenuation.",
+        "Test whether the loci with the largest attenuation are those with significant gene-environment interaction or variance heterogeneity in independent interaction atlases.",
+        "Use sibling differences interacted with environment to exclude population stratification and assortative mating."
+      ],
+      "data_sources": [
+        "UK Biobank: lifestyle, environmental and regional variables with genotypes for about 500,000 participants",
+        "Mexican Biobank: 6,057 individuals from 898 rural and urban localities with linked traits",
+        "BioBank Japan and Korean Genome and Epidemiology Study (KoGES) summary statistics",
+        "VA Million Veteran Program: multi-ancestry GWAS of 2,068 traits",
+        "PGS Catalog: published scores with ancestry and metadata for transfer tests"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "polygenic score",
+        "portability",
+        "gene-environment interaction",
+        "ancestry",
+        "cardiometabolic traits"
+      ],
+      "bridge": "Ecology: reaction norms and phenotypic plasticity applied to human polygenic scores",
+      "related": [
+        "MOL-18-14",
+        "MOL-18-16"
+      ]
+    },
+    {
+      "id": "MOL-18-14",
+      "refs": [
+        "X09871",
+        "X14094",
+        "X07802",
+        "G00053",
+        "R01083",
+        "X22080",
+        "X09259",
+        "G00959",
+        "X08763",
+        "X23143",
+        "K00021",
+        "K00101"
+      ],
+      "title": "Disproportionate pleiotropy of structural variants makes SNP-based genetic correlations too low",
+      "card_short": "SVs carry hidden pleiotropy",
+      "card_text": "Genetic correlations and pleiotropy maps are built from common SNPs, which tag structural variants poorly. Structural variants are more often associated with traits and more pleiotropic, so shared genetic architecture between traits is underestimated where they cluster.",
+      "significance_if_true": "Genetic correlation is the backbone of shared-architecture inference, causal inference and drug-target triangulation. If structural variants, which are poorly tagged by common SNP panels, are more pleiotropic than SNPs, then LD-score-based maps systematically understate pleiotropy at structurally complex loci. Pangenome references and long-read assemblies make SV genotypes available at scale, so the claim is now testable and, if true, would revise cross-trait architecture maps and prioritisation of targets at HLA, RHD and other regions subject to reference bias.",
+      "conjecture": "Because structural variants are more pleiotropic per locus than SNPs and are poorly tagged by common SNP reference panels, SNP-based genetic correlation estimates understate pleiotropic overlap between traits; adding pangenome-graph SV genotypes to LD-score-type models will increase cross-trait genetic correlations, with the gain concentrated at structurally complex, low-mappability loci.",
+      "summary": "Linkage disequilibrium score regression and related methods estimate genetic correlation from common SNP summary statistics [11,12], assuming that the SNPs used capture the causal variants contributing to both traits. That assumption is strained for structural variants. In yeast, where 1,086 near telomere-to-telomere genomes were assembled, adding SVs and small indels to GWAS across 8,391 traits improved heritability estimates by 14.3% on average over SNPs alone, and SVs were more frequently associated with traits and showed greater pleiotropy [1]. In tomato, a graph pangenome from 838 genomes raised average heritability from 0.33 to 0.41, a 24% increase attributed largely to causal SVs resolving incomplete linkage disequilibrium [2]. In Holstein cattle, a phased within-breed pangenome graph found a larger fraction of SVs than SNPs reaching genome-wide significance [3]. Human pangenomes show the scale of what SNP panels miss: 11.7% (3.5 million) of 29.6 million variants in the draft human pangenome graph have a reference allele absent from GRCh38, mostly in tangled multiallelic regions such as HLA-A and RHD [4], and the 1000 Chinese Pangenome reported 110,530 SVs and 3,256 eQTLs involving complex variants [7]. SNP-based GWAS is approaching signal saturation for some traits, and copy-number variation is an important source of heritability [5]. The new claim joins these observations, SV dynamics across species of different effective size [6], and methods that resolve complex SVs from pangenome graphs [8] into a prediction about genetic correlation itself: augmenting correlation models with SV genotypes should raise sharing estimates, and the increase should track where SVs are pleiotropic and poorly tagged. Recurrently selected complex SVs, as in stick insect colour pattern [10], show that such variants carry large multi-locus effects, and pangenome mapping recovers variants missed by linear references [9].",
+      "evidence": [
+        {
+          "heading": "Structural variants: more associations, more pleiotropy",
+          "text": "In 1,086 near telomere-to-telomere yeast assemblies, a species-wide structural variant atlas and graph pangenome enabled GWAS across 8,391 molecular and organismal traits. Adding structural variants and small indels raised heritability estimates by 14.3% on average compared with SNPs alone, and structural variants were more frequently associated with traits and exhibited greater pleiotropy than other variant types; molecular and organismal traits also differed markedly in architecture [1]. In Holstein cattle, a within-breed pangenome graph from 40 phased haploid assemblies found a larger fraction of structural variants than SNPs reaching genome-wide significance in a GWAS of 173 animals [3]."
+        },
+        {
+          "heading": "Graph pangenomes recapture heritability at SV loci",
+          "text": "A tomato graph pangenome catalogued more than 19 million variants from 838 genomes and was used for GWAS and heritability estimation of 20,323 gene-expression and metabolite traits. Average estimated heritability was 0.41 versus 0.33 with the single linear reference, a 24% increase attributed largely to resolving incomplete linkage disequilibrium through additional causal structural variants, and the analysis suggested two new genes for soluble solid content [2]. The 1000 Chinese Pangenome assembled 1,116 diploid genomes and catalogued 110,530 structural variants, 485,575 tandem repeats and 0.86 million nested variants, with pan-variant eQTL mapping identifying 3,256 eQTLs involving complex variants [7]."
+        },
+        {
+          "heading": "Reference bias hides variation at complex loci",
+          "text": "A pangenome-graph variant definition applied to the Minigraph-Cactus draft human pangenome identified 29.6 million variants, of which 3.5 million (11.7%) have a reference allele not on GRCh38; these variants lie in tangled, multiallelic regions, and the HLA-A and RHD regions contain thousands of small variants entangled with several structural variants [4]. A deep-learning method applied to pangenome graphs resolved simple and complex SVs in healthy and rare-disease cohorts and nominated potentially pathogenic SVs that linear references obscure [8]. Mapping 57,630 Icelanders to an Icelandic pangenome reference called 6.17% more variants than a linear reference and recovered a pathogenic GBA1 SNP associated with early-onset Parkinson's disease [9]."
+        },
+        {
+          "heading": "SVs evolve under selection and drift like large-effect loci",
+          "text": "Across three closely related North American jay species with a 55-fold range in effective population size, structural variants showed slightly deleterious dynamics modulated by variant length and population size, adaptive fixation was detected only in the largest population, and gene copy-number variants were inversely related to population size [6]. In stick insects, adaptive divergence in cryptic colour pattern on two mountains was repeatedly underlain by complex structural variation, translocations that were also inverted, overlapping the same gene regions and subject to divergent selection [10]. Copy-number variation is a recognised source of heritability for human traits, and SNP-only GWAS is approaching saturation for some of them [5]."
+        }
+      ],
+      "limitations": [
+        "The SV pleiotropy evidence comes mostly from yeast, tomato and cattle; SV classes, gene copy-number variation and recombination landscapes differ in humans, so effect sizes may not translate.",
+        "Heritability gains from pangenome graphs may partly reflect many more tested variants and their frequency spectrum rather than pleiotropy; comparisons need matched variant numbers and matched LD.",
+        "Common SNPs still tag many common deletions and insertions, so the underestimate applies mainly to complex, multiallelic or reference-biased SVs.",
+        "SV calling from short reads has high error rates from repeats, and spurious SV calls can manufacture apparent pleiotropy.",
+        "Cross-trait genetic correlations could be inflated by stratification, assortative mating or environment-dependent effects rather than shared causal SVs."
+      ],
+      "followups": [
+        "Estimate SV-augmented genetic correlations across hundreds of UK Biobank traits using long-read or pangenome-imputed SV dosages and compare each with matched SNP-only LDSC estimates.",
+        "Test whether the increase in genetic correlation is proportional to independently measured SV pleiotropy, for example the number of traits with SV eQTL or GWAS signals.",
+        "Engineer multi-SV deletions at candidate pleiotropic loci in isogenic cell lines and measure transcriptomes across tissues."
+      ],
+      "data_sources": [
+        "Human Pangenome Reference Consortium draft pangenome graph and variant catalogue (pantree)",
+        "1000 Chinese Pangenome assemblies, SVs and pan-variant eQTLs",
+        "Icelandic pangenome reference (HPRC-ICE) variant calls in 57,630 Icelanders",
+        "UK Biobank genotypes and phenotypes for LD-score-type heritability and correlation models",
+        "GWAS Catalog summary statistics and long-read assemblies (HPRC, 1KCP) for SV genotyping"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "structural variation",
+        "pangenome",
+        "genetic correlation",
+        "pleiotropy",
+        "LD score regression"
+      ],
+      "bridge": "Evolution: comparative pangenome SV dynamics across yeast, tomato, cattle and jays",
+      "related": [
+        "MOL-18-17",
+        "MOL-18-15"
+      ]
+    },
+    {
+      "id": "MOL-18-15",
+      "refs": [
+        "G00099",
+        "X26123",
+        "G01939",
+        "G01688",
+        "G00533",
+        "G00174",
+        "X24278",
+        "K00021"
+      ],
+      "title": "Trans-regulatory hubs account for a disproportionate share of cross-trait genetic correlation",
+      "card_short": "Pleiotropy flows through trans hubs",
+      "card_text": "Most noncoding GWAS variants act through a handful of transcription-factor and microRNA hubs that control many distal genes. These hubs should generate cross-trait genetic correlation out of proportion to their marginal effects.",
+      "significance_if_true": "Genetic correlations between complex traits are often treated as diffuse properties of polygenic architecture. If they run through a small set of trans-regulatory hubs, then pleiotropy becomes attributable to identifiable molecules, drug-target safety assessment can be focused on hub targets, and a few perturbation experiments could explain why many diseases share genetic risk.",
+      "conjecture": "GWAS loci whose cis target is a trans-regulatory hub (a transcription factor or microRNA regulating many distal genes) will be pleiotropic and contribute disproportionately to cross-trait genetic correlations: trait pairs sharing hub targets will show higher genetic correlation, and hubs will be enriched among loci significant only in large multi-ancestry analyses.",
+      "summary": "Why do so many common diseases share genetic risk? One answer is widespread pleiotropy, but its architecture is unclear. Simulation of gene regulatory networks shows that hub regulators shorten paths across the network and are the main sources of trans-acting genetic variance, with the overall architecture being less polygenic and more pleiotropic than previously assumed: fewer regulators per gene, but the same regulators reused across genes [1]. Empirical maps agree that trans regulation is common. In blood, distal trans-eQTLs were detected for 37% of trait-associated variants tested, acted mainly through transcription factors, and expression of 13% of genes correlated with polygenic scores for 1,263 phenotypes [3]; brain meta-analysis found 737 trans-eQTLs for 526 unique variants and 108 unique genes [4]. Single-cell CRISPR screens resolved 124 cis-target genes of 91 noncoding blood-trait loci and found trans-effect networks specifically when the cis target encoded a transcription factor or microRNA, networks themselves enriched for GWAS variants [2]. Joint GWAS-xQTL modelling shows that half of GWAS signals share at least one molecular phenotype, and signals shared across several phenotypes are the most informative [5]. Chromatin accessibility QTLs map about 50% more GWAS loci than eQTLs [6]. The new claim is quantitative: a modest number of hubs should account for a disproportionate share of cross-trait genetic correlation [8], and loci emerging only in very large multi-ancestry analyses, such as the 2,068 traits in 635,969 Million Veteran Program participants [7], should be enriched for hub targets. Per-trait effect sizes should underrate hubs, because their effects are spread across many traits.",
+      "evidence": [
+        {
+          "heading": "Network topology makes hubs the source of trans variance",
+          "text": "In simulations of expression regulation, network motifs and modular groups could either reduce or enhance the effects of trans-eQTLs, and hub regulators shortened paths across the network and acted as key sources of trans-acting variance; only networks with all these features recapitulated the observed genome-wide distribution of cis- and trans-heritability [1]. The authors infer that the genetic architecture of gene expression involves fewer regulators per gene but uses the same regulators more often across genes, making it less polygenic and more pleiotropic than previously anticipated [1]."
+        },
+        {
+          "heading": "Trans networks are enriched for GWAS variants",
+          "text": "Pooled single-cell CRISPR screens combined with biobank-scale GWAS resolved 124 cis-target genes of 91 noncoding blood-trait GWAS loci; base editing connected specific variants to expression changes. When cis target genes encoded transcription factors or microRNAs, the loci produced trans-effect networks that were themselves enriched for GWAS variants and showed polygenic contributions to complex traits [2]. In blood from 31,684 individuals, trans-eQTLs were detected for 37% of 10,317 trait-associated variants tested, and expression of 13% of genes correlated with polygenic scores for 1,263 phenotypes [3]."
+        },
+        {
+          "heading": "Brain and multi-omic evidence for shared molecular signals",
+          "text": "Brain eQTL meta-analysis of 8,613 RNA sequencing samples found 737 trans-eQTLs for 526 unique variants and 108 unique genes, and gene co-regulation networks linked GWAS loci to additional candidate genes for central nervous system diseases [4]. Joint analysis of GWAS summary statistics for 50 complex traits with QTL data from seven omics layers found that 50% of GWAS signals are shared with at least one molecular phenotype; signals shared across multiple molecular phenotypes, such as the MSMB locus for prostate cancer, were particularly informative [5]. A single-cell chromatin accessibility map of about 280,000 immune cells yielded 37,390 accessibility QTLs that explained about 50% more GWAS loci than eQTLs [6]."
+        },
+        {
+          "heading": "Scale reveals candidate hub loci",
+          "text": "A genome-wide analysis of 2,068 traits in 635,969 Million Veteran Program participants identified 13,672 genomic risk loci, of which 1,608 were significant only after including non-European populations, and fine-mapped causal variants at 6,318 signals across 613 traits [7]. An atlas of genetic correlations across human diseases and traits provides the reference set of cross-trait correlations that hub sharing should predict [8]. The practical prediction is that loci discovered only at very large sample size or in trans-ancestry meta-analysis are enriched for trans-regulatory hubs, because hub alleles have small marginal effects on any one trait while acting on many."
+        }
+      ],
+      "limitations": [
+        "Trans-eQTL detection is underpowered and confounded by cell-type composition, and current catalogues are blood-dominated; hub status in the relevant tissue may be missed.",
+        "Ascertainment can make hubs look pleiotropic: a locus that is significant for many traits by construction is more likely to be annotated as a hub, so hub status must be defined independently of trait associations.",
+        "Pleiotropy may arise from cis effects on genes with many downstream roles rather than from trans regulation, in which case the hub label is descriptive rather than causal.",
+        "Genetic correlations partly reflect stratification, assortative mating and LD, not only shared biology.",
+        "Trans-effect networks from CRISPR screens cover blood traits and a limited set of loci, so generalisation to other tissues and traits is uncertain."
+      ],
+      "followups": [
+        "Build a hub-target annotation from trans-eQTLs, CRISPR trans networks and network centrality, and test its enrichment among loci contributing to genetic correlation with stratified LD score regression.",
+        "Perturb the top hub transcription factors or microRNAs and measure multi-trait molecular readouts to confirm that hub alleles act across traits.",
+        "Test whether loci significant only in non-European populations are enriched for hub targets, separating tagging effects from ancestry-specific hub alleles."
+      ],
+      "data_sources": [
+        "eQTLGen Consortium: blood cis- and trans-eQTL summary statistics",
+        "MetaBrain: brain eQTLs, trans-eQTLs and co-regulation networks",
+        "VA Million Veteran Program and UK Biobank GWAS summary statistics across traits",
+        "Single-cell CRISPR screen and Perturb-seq datasets for blood trait loci",
+        "LDSC genetic correlation estimates from GWAS summary statistics (GWAS Catalog)"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "GWAS",
+        "trans-eQTL",
+        "pleiotropy",
+        "gene regulatory networks",
+        "genetic correlation"
+      ],
+      "bridge": "Computation & Engineering: network centrality (hub topology) applied to GWAS pleiotropy",
+      "related": [
+        "MOL-18-10",
+        "MOL-18-12"
+      ]
+    },
+    {
+      "id": "MOL-18-16",
+      "refs": [
+        "G01168",
+        "G01842",
+        "G01213",
+        "H00014",
+        "X26251",
+        "G01013",
+        "R01107",
+        "K00101"
+      ],
+      "title": "Assortative-mating disequilibrium inflates polygenic-score heritability of social and body traits",
+      "card_short": "Assortment inflates PGS heritability",
+      "card_text": "Nonrandom mating pairs alleles across chromosomes into directional covariances. For traits shaped by assortative mating, these covariances make between-family polygenic scores look more heritable and more correlated than the directly transmitted alleles warrant.",
+      "significance_if_true": "Polygenic scores are being used to predict family risk and are discussed for embryo screening. If a sizeable share of between-family polygenic score prediction and SNP heritability reflects assortative-mating-induced covariances rather than directly transmitted alleles, then the expected resemblance between relatives, and the gain from selecting on scores, is lower than current estimates imply. It also offers a way to reconcile population and within-family estimates that differ for height, education, cognition and behaviour.",
+      "conjecture": "For traits whose partners correlate genetically, between-family polygenic-score prediction and SNP heritability exceed what directly transmitted alleles produce: the difference between between-family and within-family score slopes will scale with the trait's assortative mating and with its gametic-phase disequilibrium share, and conditioning on spousal or parental scores will absorb the excess.",
+      "summary": "Nonrandom mating generates genome-wide directional correlations between unlinked variants, called gametic phase disequilibrium (GPD). Applying a new method to 26 phenotypes in 550,000 individuals from diverse biobanks, GPD contributed 10-27% of the SNP-based heritability of height, educational attainment, intelligence, income, self-rated health and sedentary behaviour, and at least 32% of the genetic correlation between educational attainment and height [1]. Independently, within-sibship GWAS in 178,086 siblings from 19 cohorts gave smaller effect estimates than population GWAS for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, and attenuated the educational attainment-body mass index genetic correlation towards zero [2]. Family-based estimators raise the effective sample size for direct genetic effects above that from sibling differences alone [3], and within-family heritability from about 500,000 sibling pairs remains lower than twin estimates yet larger than accounted for by GWAS [4]. Two competing explanations exist: non-additive genetic effects, detectable as dominance across 1,060 traits [5] and as marginal epistasis with polygenic background [6] yet rarely observed for human traits [7], and dynastic social processes. The new claim is that GPD is a distinct, quantifiable cause: it needs no non-additivity, predicts a trait-specific pattern of between-versus-within-family score slopes proportional to the GPD share, and should be absorbed by spousal-genotype conditioning. SNP heritability from LD score regression [8] is the benchmark against which these estimates must be compared.",
+      "evidence": [
+        {
+          "heading": "GPD contributes 10-27% of SNP heritability",
+          "text": "DGREML simultaneously estimates the additive contribution of SNPs to heritability and the contribution of their directional cross-chromosome covariances [1]. Applied to 26 phenotypes in 550,000 individuals from diverse biobanks, cross-autosome GPD contributed 10-27% of the SNP-based heritability of height, educational attainment, intelligence, income, self-rated health status and sedentary behaviours; its contribution to height heritability differed between the UK, Chinese and Japanese populations, and bivariate analysis showed that GPD contributes at least 32% of the genetic correlation between educational attainment and height [1]."
+        },
+        {
+          "heading": "Within-family estimates are smaller for key traits",
+          "text": "Within-sibship GWAS in 178,086 siblings from 19 cohorts produced smaller estimates than population GWAS for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, although most molecular phenotypes were consistent; the within-sibship genetic correlation between educational attainment and body mass index attenuated towards zero [2]. Family-based designs that exploit random within-family variation yield unbiased direct genetic effects [3], and a unified estimator raised effective sample size for direct effects by 46.9% to 106.5% in the White British subsample [3]."
+        },
+        {
+          "heading": "Within-family heritability still exceeds GWAS",
+          "text": "Using about 500,000 sibling pairs of diverse ancestries, within-family heritability estimates were concordant across ancestries yet lower than twin-based studies and larger than accounted for by GWAS so far, for example height 0.70 +/- 0.03, body mass index 0.49 +/- 0.03, type 2 diabetes 0.43 +/- 0.06 and asthma 0.34 +/- 0.06; shared environmental effects contributed significantly to behavioural traits and type 2 diabetes risk [4]. LD score regression separates confounding from polygenicity when estimating SNP heritability from GWAS summary statistics [8], and the gap between such estimates and within-family values is the quantity that any account of assortative mating or non-additivity must explain."
+        },
+        {
+          "heading": "Non-additive effects are real but uncommon in humans",
+          "text": "A systematic scan of dominance across 1,060 traits in 361,194 UK Biobank participants found dominance deviations and noted that dominance associations are less correlated between sites at a locus than additive ones, which could aid causal-variant identification [5]. A biobank-scale marginal epistasis test across 53 quantitative traits in about 300,000 unrelated White British participants identified 16 significant signals across 12 traits, showing that variant effects can depend on polygenic background [6]. Nevertheless, epistasis is common in model organisms but rarely observed for human quantitative traits and common diseases [7]. Non-additive variance is therefore too sparse to explain the systematic between-family excess predicted by GPD."
+        }
+      ],
+      "limitations": [
+        "Directional cross-chromosome covariance can also be produced by population stratification and shared environment, not only by assortative mating, so DGREML estimates may overstate GPD.",
+        "Within-family attenuation is also caused by indirect genetic effects and dynastic processes, and by dominance; separating GPD requires explicit modelling of spousal genotypes or equilibrium assumptions.",
+        "Polygenic scores derived from between-family GWAS include GPD only to the extent that assortment-induced correlations are tagged by the score's variants, so the predicted excess may be modest relative to sampling noise.",
+        "GPD estimates differed between UK, Chinese and Japanese populations for height [1], so results from one biobank may not generalise.",
+        "Within-family designs have lower power and can be biased by genotyping error, non-paternity or family structure."
+      ],
+      "followups": [
+        "Correlate the between-family minus within-family polygenic score slope across traits with each trait's GPD share and assortative-mating correlation.",
+        "Condition on spousal polygenic scores in between-family prediction: GPD predicts that the excess prediction is absorbed by the partner's genotype.",
+        "Simulate traits with dominance and epistasis but no assortment to show that the observed pattern of attenuation cannot be explained by non-additivity alone."
+      ],
+      "data_sources": [
+        "UK Biobank: genotypes, phenotypes and partner pairs",
+        "Within-family GWAS summary statistics from sibling cohorts (snipar-type outputs)",
+        "Norwegian Mother, Father and Child Cohort (MoBa): parent-offspring trios",
+        "PGS Catalog: published scores for height, educational attainment and related traits",
+        "GWAS Catalog summary statistics for between- and within-family comparisons"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "polygenic score",
+        "assortative mating",
+        "heritability",
+        "within-family GWAS",
+        "genetic correlation"
+      ],
+      "bridge": "Evolution: quantitative-genetics theory of assortative mating and cross-locus covariance",
+      "related": [
+        "MOL-18-13",
+        "MOL-18-11"
+      ]
+    },
+    {
+      "id": "MOL-18-17",
+      "refs": [
+        "E03543",
+        "G00174",
+        "G00306",
+        "R01072",
+        "G00099",
+        "X09205",
+        "X09871",
+        "K00021"
+      ],
+      "title": "Deep conservation of accessible chromatin predicts noncoding GWAS effect size and pleiotropy",
+      "card_short": "Conserved CREs host pleiotropic variants",
+      "card_text": "Single-cell chromatin atlases across species make it possible to date regulatory elements. Noncoding GWAS variants in deeply conserved accessible elements should have larger, more pleiotropic and more constrained effects than variants in lineage-specific elements.",
+      "significance_if_true": "Interpreting noncoding GWAS variants still depends on annotation by cell type or by overlap with regulatory elements, not on evolutionary age. If the conservation depth of an accessible element predicts effect size, pleiotropy and constraint, then cross-species regulatory atlases become a prior for variant prioritisation, for deciding which variants are likely causal in fine-mapping, and for predicting which loci are under selection. It also tests whether pleiotropy is concentrated in ancient regulatory mechanisms or in lineage-specific ones.",
+      "conjecture": "Noncoding GWAS variants in chromatin elements accessible in the same cell type across deeply diverged species will have larger effects, greater cross-trait pleiotropy and stronger purifying selection than variants in lineage-specific accessible elements; the phylogenetic conservation depth of a cis-regulatory element will predict the effect size and genetic correlation attributable to variants within it.",
+      "summary": "Noncoding GWAS variants are interpreted largely through overlap with cell-type-specific accessible chromatin or with eQTLs. Chromatin accessibility QTLs capture many loci that expression QTLs miss: in a single-cell map of about 280,000 peripheral immune cells, 37,390 accessibility QTLs explained about 50% more GWAS loci than eQTLs, and fewer than 20% were confined to one context [2]; multiomic mapping in early developmental-like tissues raised GWAS locus annotation 2.3-fold by adding chromatin QTLs [3]. Which elements matter most might depend on their evolutionary history. A single-cell chromatin accessibility atlas for rice from 103,911 nuclei representing 126 cell states across nine organs, compared with 57,552 nuclei from four additional grass species, revealed how cis-regulatory elements change across species [1]. Phylogenetic comparative genomics cautions that species, genomes and genes are not independent data points and applies tree-based methods to test causal hypotheses [4]. Regulatory network analyses show that hub regulators are key sources of trans-acting variance [5]; ancient DNA now estimates selection coefficients at 9.7 million variants [6]; and yeast pangenome GWAS found that molecular and organismal traits differ markedly in architecture [7]. The new claim joins these fields: the conservation depth of a cis-regulatory element, estimated with phylogenetic comparative methods, should predict the effect size, pleiotropy and constraint of variants within it, distinct from network position and gene importance. Deeply conserved elements should harbour rarer, larger-effect, more pleiotropic variants; lineage-specific elements, smaller and tissue-restricted effects. Cross-trait genetic correlations [8] should be localised to conserved elements.",
+      "evidence": [
+        {
+          "heading": "Cross-species single-cell atlases date regulatory elements",
+          "text": "A single-cell chromatin accessibility atlas for rice (Oryza sativa) covered 103,911 nuclei representing 126 cell states across nine organs, and was compared with 57,552 nuclei from four additional grass species four other grass species to reveal cis-regulatory evolution [1]. This demonstrates that accessible elements can be matched and dated across species at cell-type resolution. Phylogenetic comparative genomics insists that species, genomes and genes cannot be treated as independent data points because relatives share genes by common descent, and that tree-based methods can change conclusions and be used to test causal hypotheses [4]."
+        },
+        {
+          "heading": "Chromatin QTLs reach GWAS loci that eQTLs miss",
+          "text": "In about 280,000 peripheral immune cells from 48 individuals, including 20 COVID-19 patients, topic modelling identified continuous cell states and 37,390 chromatin accessibility QTLs at 10% false discovery rate; fewer than 20% were confined to a single context, and caQTLs explained about 50% more GWAS loci than eQTLs [2]. In three early developmental-like tissues, integrating eQTLs, caQTLs and histone acetylation QTLs annotated 10.4% (n = 540) of GWAS loci across 15 traits, with chromatin QTLs raising annotation 2.3-fold by capturing distal loci, and 5.4% (n = 13) of colocalizing eQTLs were specific to early development [3]."
+        },
+        {
+          "heading": "Network position as a rival explanation for pleiotropy",
+          "text": "Simulations of expression regulation found that hub regulators shorten paths across the network and act as the key sources of trans-acting genetic variance, leading to an architecture that is less polygenic and more pleiotropic than previously anticipated [5]. Chromatin accessibility is also the cell-state-dependent layer in which GWAS variants are most often mapped [2,3], so both the evolutionary age of an element and the connectivity of its target gene could explain large-effect pleiotropic variants. Comparing them requires elements and genes to be treated as nested, non-independent units, which is precisely what phylogeny-aware comparative methods formalise [4]."
+        },
+        {
+          "heading": "Selection coefficients and trait architecture provide the yardsticks",
+          "text": "Ancient DNA analyses now estimate selection coefficients at 9.7 million variants across West Eurasia and show pervasive directional selection over the past ten millennia [6]. In yeast, GWAS of 8,391 molecular and organismal traits using a graph pangenome showed that the genetic architecture of molecular traits differs markedly from that of organismal traits, with structural variants more pleiotropic than SNPs [7]. Cross-trait genetic correlations can be estimated genome-wide from GWAS summary statistics [8]. These resources allow variants in conserved versus lineage-specific elements to be compared directly for effect size, cross-trait correlation and selection coefficient."
+        }
+      ],
+      "limitations": [
+        "Conservation of chromatin accessibility does not guarantee conserved function or the same target gene, especially across large evolutionary distances.",
+        "The cross-species single-cell evidence comes from grasses; human and mammal single-cell atlases are sparser, so the test may need to approximate conservation using adult tissues or bulk conservation scores.",
+        "Variants in deeply conserved elements are rare and often poorly imputed, which lowers power to estimate their effects and biases effect sizes downward.",
+        "Element age is confounded with gene expression level, GC content, mappability and purifying selection on the nearby gene, so enrichment may reflect gene importance rather than the element itself.",
+        "GWAS variants are ascertained in European LD patterns and for common alleles, which may hide the largest-effect conserved-element variants."
+      ],
+      "followups": [
+        "Build a conservation score for human accessible elements using matched cell types across human and mouse single-cell atlases, then regress variant effect size, colocalization rate and cross-trait pleiotropy on conservation depth while controlling for gene constraint.",
+        "Test whether selection coefficients are more negative for derived alleles in deeply conserved elements and whether cross-trait genetic correlation is enriched at conserved-element variants.",
+        "Use massively parallel reporter assays or CRISPR interference at predicted variants in conserved versus lineage-specific elements to confirm differential effects."
+      ],
+      "data_sources": [
+        "GEO: single-cell ATAC-seq and RNA-seq atlases across human, mouse and crop species",
+        "ENCODE: candidate cis-regulatory elements for human",
+        "GTEx, eQTLGen and MetaBrain: eQTL and chromatin QTL references",
+        "GWAS Catalog and UK Biobank summary statistics for cross-trait analyses",
+        "Ancient DNA selection coefficient estimates and allele-frequency trajectories"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "GWAS",
+        "comparative genomics",
+        "cis-regulatory elements",
+        "pleiotropy",
+        "single-cell chromatin"
+      ],
+      "bridge": "Evolution, Ecology & the Living Planet: phylogenetic comparative genomics",
+      "related": [
+        "MOL-18-10",
+        "MOL-18-14"
+      ]
+    },
+    {
+      "id": "MOL-18-18",
+      "refs": [
+        "X09043",
+        "X09750",
+        "H00014",
+        "G01842",
+        "R01083",
+        "G01013",
+        "X26251",
+        "K00101"
+      ],
+      "title": "Unaccounted within-family heritability sits in the trait tails, carried by rare noncoding variants",
+      "card_short": "Missing heritability lives in the tails",
+      "card_text": "Whole-genome sequencing captures most pedigree heritability on average, yet the tails of quantitative traits are enriched for rare large-effect alleles. The heritability still unexplained by GWAS should therefore be concentrated in individuals at phenotypic extremes.",
+      "significance_if_true": "The gap between heritability estimated from families and from genome-wide studies has driven two decades of debate about where the missing variance lies. If the residual within-family heritability is concentrated in phenotypic extremes and carried by rare, mostly noncoding variants, then extreme-phenotype cohorts, not population samples, are the efficient setting for rare-variant discovery, clinical interpretation of extreme values gains a genetic rationale, and polygenic scores will be least calibrated for the people at highest risk.",
+      "conjecture": "The residual gap between within-family or pedigree heritability and common-variant or array-based heritability is not distributed uniformly across the trait distribution: individuals in the extreme tails of quantitative traits carry an excess of rare, predominantly noncoding variants with large effects, so within-family and whole-genome-sequence heritability estimates rise with distance from the population mean.",
+      "summary": "Whole-genome sequencing in 347,630 UK Biobank participants of European ancestry quantified the contribution of 40 million SNP and short indel variants to 34 complex traits: WGS captures about 88% of pedigree-based narrow-sense heritability on average, 20% from rare variants and 68% from common variants, and 79% of the rare-variant heritability is noncoding [2]. Other findings disagree. Within-family heritability from about 500,000 sibling pairs is lower than twin estimates yet larger than has been accounted for by GWAS so far [3], and SNP heritability from unrelated individuals estimated by LD score regression [8] captures only part of it. For 74 quantitative traits, polygenic-score-based analyses showed widespread departures from common-variant architecture in one or both tails; adding rare variants from sequence data markedly reduced those deviations, and simulations suggest stabilizing selection can produce the pattern [1]. Common-variant GWAS is also approaching signal saturation for some traits, pushing attention toward copy-number and other non-SNP variation [4]. The new claim unifies these observations: the residual heritability that family and WGS studies still miss is concentrated at the extremes. Rare variants too infrequent for population-wide GWAS are enriched among tail individuals, and non-additive or background-dependent effects may be strongest where polygenic background is extreme [5,6,7]. The key confirmation is that rare-variant heritability and burden explain more variance in tail strata than in the middle of the distribution.",
+      "evidence": [
+        {
+          "heading": "Population-average heritability looks nearly complete",
+          "text": "Whole-genome sequence data from 347,630 UK Biobank participants of European ancestry were used to quantify the heritability of 34 complex traits from 40 million SNPs and short indels with minor allele frequency above 0.01% [2]. On average, WGS captured about 88% of pedigree-based narrow-sense heritability: 20% from rare variants (minor allele frequency below 1%) and 68% from common variants; coding and noncoding variants accounted for 21% and 79% of rare-variant heritability respectively, and 15 traits showed no significant difference from pedigree estimates [2]."
+        },
+        {
+          "heading": "Tails depart from common-variant architecture",
+          "text": "A polygenic-risk-score-based approach showed widespread departures from common-variant architecture in one or both tails of 74 quantitative traits, replicated across ancestries, cohorts, repeated measures and a family-based design; incorporating rare variants from sequence data markedly reduced these deviations, suggesting rare alleles of large effect drive tail architecture [1]. Forward simulations showed stabilizing selection could generate the observed patterns, and modelling reproductive success gave empirical support for selection, implying that complex traits are highly polygenic at large but have a distinct, less polygenic architecture in their tails [1]."
+        },
+        {
+          "heading": "Within-family heritability remains larger than GWAS explains",
+          "text": "Analysing about 500,000 sibling pairs of diverse ancestries, within-family heritability estimates were concordant across ancestries but lower than twin-based estimates and larger than has been accounted for by genome-wide association studies so far: height 0.70 +/- 0.03, body mass index 0.49 +/- 0.03, type 2 diabetes 0.43 +/- 0.06 and asthma 0.34 +/- 0.06 [3]. Within-sibship GWAS in 178,086 siblings from 19 cohorts likewise found smaller direct-effect estimates for several behavioural traits than population GWAS [4]. LD score regression estimates SNP heritability from common variants while distinguishing confounding from polygenicity [8], and the gap between such estimates and family-based values is the residual in question."
+        },
+        {
+          "heading": "Beyond SNPs, and non-additive contributions in the tails",
+          "text": "Genome-wide association testing beyond SNPs is motivated by the view that common-SNP studies are approaching signal saturation for certain traits and by copy-number variation as an important source of heritability [5]. Non-additive effects could also concentrate in the tails: marginal epistasis between individual variants and polygenic background was detected in 16 signals across 12 of 53 quantitative traits in about 300,000 UK Biobank participants [6], and dominance deviations were examined across 1,060 traits in 361,194 participants [7]. Whether these non-additive terms contribute to tail heritability is directly testable in the same tail-stratified design."
+        }
+      ],
+      "limitations": [
+        "Extreme individuals are rare, so tail-stratified heritability estimates are noisy; only a few percent of a biobank lies in each tail, limiting power even with WGS data.",
+        "Tail cohorts are often recruited clinically, so extreme values may be enriched for misclassification, dichotomised disease or secondary causes rather than polygenic extremes.",
+        "Rare variants of large effect could be coding rather than noncoding; coding variants are the easiest rare signals to detect, which may bias inference toward them.",
+        "Sibling pairs are mostly genotyped on arrays, which capture rare variants poorly, so within-family estimates may still be dominated by common-variant tagging.",
+        "Stabilizing selection, measurement error and scale effects can generate apparent tail departures without extra rare-variant heritability."
+      ],
+      "followups": [
+        "Estimate quantile-stratified rare-variant heritability and burden effects in UK Biobank WGS data and test whether rare-variant variance rises monotonically toward the tails.",
+        "Assess polygenic score calibration in the tails versus the middle across ancestries, predicted to be worst at the extremes.",
+        "Test whether tail-enriched rare noncoding variants fall in tissue-specific enhancers and whether their effects are larger than expected for their frequency."
+      ],
+      "data_sources": [
+        "UK Biobank whole-genome sequencing: 347,630 European-ancestry participants, 34 traits",
+        "UK Biobank sibling and family structures for within-family heritability",
+        "gnomAD: rare-variant reference and constraint metrics",
+        "GWAS Catalog summary statistics for the 74 quantitative traits",
+        "PGS Catalog: polygenic scores for calibration in the tails"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "heritability",
+        "rare variants",
+        "GWAS",
+        "trait tails",
+        "whole-genome sequencing"
+      ],
+      "bridge": "Evolution: quantitative-genetics theory of stabilizing selection and trait tails",
+      "related": [
+        "MOL-18-12",
+        "MOL-18-14"
+      ]
+    }
+  ]
+}
