@@ -1,0 +1,625 @@
+{
+ "chapter": "infection-antimicrobials",
+ "batch": 3,
+ "hypotheses": [
+  {
+   "id": "BIO-03-19",
+   "refs": [
+    "X04615",
+    "U00992",
+    "C11148",
+    "X05330",
+    "X08023",
+    "U00108",
+    "R01766",
+    "E03279"
+   ],
+   "title": "Host-metabolite-gated resistance explains genotype-phenotype discordance and evades AMR prediction",
+   "card_short": "Host-gated resistance defeats standard AST",
+   "card_text": "Some resistance genes, such as a reduced-folate transporter in group A Streptococcus, work only when the host supplies the missing metabolite, which laboratory media lack. This host-gated class is proposed as a systematic source of unexplained treatment failure and of errors in resistance prediction.",
+   "significance_if_true": "Resistance is treated as a fixed, heritable property measured in standard media. If a clinically important fraction of it is conditional on host metabolites, then susceptibility tests, MALDI-TOF classifiers and genotype-to-phenotype models are all calibrated on the wrong environment for the infection they are meant to guide. Identifying the gated determinants would explain puzzling treatment failures, define which host-mimicking conditions diagnostic laboratories must adopt, and show how metabolite cues and drug exposure jointly produce resistance and inflammation.",
+   "conjecture": "A clinically important subset of isolates that test susceptible yet fail treatment carries resistance determinants that are silent in standard media and switched on by host metabolites such as reduced folates and thymidine. Testing such isolates in supplemented media, and retraining mass-spectrum and genotype classifiers on those phenotypes, will convert a measurable minority to resistant.",
+   "summary": "Standard susceptibility testing assumes that resistance is expressed in a defined laboratory medium. Two findings challenge that. Group A Streptococcus acquires very high-level sulfamethoxazole resistance through thfT, a transporter S component that imports host reduced folates and bypasses the drug's block on folate synthesis; ThfT is undetectable without reduced folates [1]. Antifolate antibiotics that starve Staphylococcus aureus of thymidine also produce small-colony variants with high cyclic di-AMP, STING-dependent inflammation and worse clinical outcomes [2]. Resistance is a host-metabolite-dependent phenotype, not a fixed trait.\nWhat is new is that this gating has consequences for prediction. Resistance prediction relies on MALDI-TOF spectral libraries (more than 300,000 spectra, 750,000 phenotypes) [3] and on genotype-to-phenotype rules such as abritAMR [4] and K-MARVEL [5], all learned from phenotypes recorded in standard media. Metabolism shapes drug efficacy and resistance mechanisms [7], and metabolic models show the prevalent mechanism depends on drug and nutrient levels [8], yet medium composition is not an input to prediction pipelines.\nThe hypothesis predicts that supplementing media with host-relevant metabolites will reveal resistance in a defined minority of genotype-negative, phenotypically susceptible isolates, enriched among unexplained treatment failures, and that retraining spectral classifiers on these phenotypes will change predictions. Confirmation is a reproducible set of isolates switching to resistant when reduced folate or thymidine is added, with a molecular determinant explaining the switch.",
+   "evidence": [
+    {
+     "heading": "Resistance that requires a host metabolite",
+     "text": "Group A Streptococcus evolved very high-level sulfamethoxazole resistance by acquiring thfT, which encodes the S component of an energy-coupling factor transporter that expands substrate specificity to acquire extracellular reduced folate compounds from the host. This lets the bacterium bypass the inhibition of folate biosynthesis by sulfamethoxazole. Crucially, ThfT is a functional equivalent of eukaryotic folate uptake and remains undetectable when the organism is grown in the absence of reduced folates, so the resistance is invisible in standard folate-free media [1]."
+    },
+    {
+     "heading": "Antifolate stress rewires bacterial signalling and inflammation",
+     "text": "In Firmicutes, antifolates that target dihydrofolate reductase disrupt folate regeneration and thymidine synthesis. The resulting thymidine starvation raises the bacterial second messenger cyclic di-AMP, which triggers host STING activation. Thymidine-dependent Staphylococcus aureus small-colony variants show excessive c-di-AMP and STING activation in a thymidine-dependent manner; in mouse lung infection they cause STING-dependent cytokine elevation and greater airway neutrophil infiltration than normal-colony S. aureus, and they are associated with worse clinical outcomes [2]. Host metabolite supply therefore changes both bacterial physiology and the inflammatory response."
+    },
+    {
+     "heading": "Predictors are trained on standard-medium phenotypes",
+     "text": "A MALDI-TOF machine-learning model was trained on more than 300,000 mass spectra and more than 750,000 linked susceptibility phenotypes from four institutions, reaching areas under the curve of 0.80 for S. aureus, 0.74 for E. coli and 0.74 for K. pneumoniae; a retrospective study of 63 patients suggested treatment would have changed in nine, beneficially in eight [3]. Genomic tools such as abritAMR report 99.9% accuracy against reference determinants and 98.9% agreement with agar dilution for 864 Salmonella isolates [4], and K-MARVEL detects resistance genes and mutations with F1-scores of 0.976 and 0.958 from short and long reads [5]. All are calibrated on phenotypes measured without host metabolites."
+    },
+    {
+     "heading": "Metabolism and nutrients set resistance expression",
+     "text": "Reviews of bacterial metabolism and antimicrobial resistance emphasise that antibiotics depend on cell metabolism to act and that metabolic state affects efficacy, resistance evolution and resistance mechanisms [7]. A quantitative model mapping resistance mutations onto metabolism predicts fitness and shows that the prevalent resistance mechanism changes with drug and nutrient levels: low drug doses favour regulatory responses, while distinct metabolic sectors and target mutations appear at higher thresholds [8]. Prospective precision-medicine frameworks foresee predicting resistance from rapid whole-genome sequencing and other accessible data [6], but treat neither growth medium nor host metabolites as inputs."
+    }
+   ],
+   "limitations": [
+    "The demonstrative cases are narrow: thfT is so far a single-species example and reduced-folate import could be a rare, recently acquired trait rather than a general class; its prevalence in clinical failures is unknown.",
+    "Plausible alternative explanations for genotype-phenotype discordance include incomplete genotypic catalogues, poor expression of resistance genes and heteroresistance rather than missing host metabolites; a controlled medium-swap experiment is needed to separate these.",
+    "Adding host metabolites to media may change growth rate and drug activity directly, so a phenotypic switch is not by itself evidence of a gated resistance gene.",
+    "In vivo concentrations of reduced folates and thymidine at infection sites are uncertain and may fall below the threshold needed for the phenotype, so a positive in vitro finding may not translate to the clinic.",
+    "MALDI-TOF classifiers may be learning species and lineage correlates rather than mechanism; retraining on supplemented media could simply add lineage noise."
+   ],
+   "followups": [
+    "Screen a genotype-matched panel of phenotypically susceptible isolates from treatment failures in standard and host-metabolite-supplemented media, with and without the putative transporter or salvage genes.",
+    "Compare MALDI-TOF spectral features and machine-learning calibration for the same isolates grown with and without reduced folates or thymidine.",
+    "Test whether thfT expression is induced by reduced folate and which host niches (blood, skin, mucosal surfaces) supply sufficient folate.",
+    "Determine whether antifolate-induced c-di-AMP and inflammation can be suppressed by excess thymidine and whether that restores drug efficacy."
+   ],
+   "data_sources": [
+    "DRIAMS public MALDI-TOF mass-spectrum and susceptibility database released with [3] (more than 300,000 spectra with linked phenotypes)",
+    "NCBI RefSeq/GenBank: genomes of group A Streptococcus and S. aureus isolates with linked AST phenotypes, for thfT and folate or thymidine gene searches",
+    "NCBI SRA/BioProject: transcriptomes of bacteria grown in host-mimicking media or recovered from clinical specimens",
+    "CARD and NCBI AMRFinderPlus reference databases for resistance determinant annotation"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "antimicrobial resistance",
+    "host metabolites",
+    "antifolate",
+    "susceptibility testing",
+    "machine learning"
+   ],
+   "bridge": "Functional genomics: gene-by-environment conditional penetrance of resistance alleles",
+   "related": [
+    "BIO-03-23",
+    "BIO-03-24"
+   ]
+  },
+  {
+   "id": "BIO-03-20",
+   "refs": [
+    "C10102",
+    "U01849",
+    "C04771",
+    "E02216",
+    "U01605",
+    "U01733",
+    "E02560",
+    "U01761"
+   ],
+   "title": "Competitor-primed CRISPR lets Pseudomonas escape phage therapy without restoring antibiotic susceptibility",
+   "card_short": "Competitors steer phage escape routes",
+   "card_text": "Phage therapy is chosen partly because resistant mutants should regain antibiotic susceptibility. Where Pseudomonas competes with other airway bacteria, competition primes CRISPR immunity, keeping the phage receptor intact. This escape route yields no antibiotic trade-off, eroding phage-antibiotic synergy.",
+   "significance_if_true": "Phage therapy is entering clinical trials on the promise of an evolutionary trade-off: phages are matched to receptors whose loss weakens the bacterium against antibiotics. If the competitor landscape of an infection decides which escape route is taken, then in vitro susceptibility and trade-off assays will mispredict in vivo outcomes, and personalized phage-antibiotic regimens will need to be designed for the community context rather than for an isolated pathogen. That changes how phages are selected, how combinations are tested, and how much antibiotic re-sensitization can be claimed for phage therapy.",
+   "conjecture": "In polymicrobial airways, lytic-phage therapy of Pseudomonas aeruginosa will select escape mutants enriched for CRISPR spacer acquisition rather than receptor loss. These mutants keep the parental envelope, so they retain parental MICs and lack the collateral sensitivity of monoculture receptor mutants; re-sensitization will therefore be weaker in competitor-rich sputum than in vitro assays predict.",
+   "summary": "Personalized phage therapy has produced encouraging case series, often rationalised by an evolutionary trade-off: phages are picked for receptors whose loss also lowers antibiotic resistance or virulence. In nine adults with cystic fibrosis and multidrug- or pan-drug-resistant P. aeruginosa, inhaled phage reduced sputum counts and was followed by trade-offs that decreased antibiotic resistance or virulence [1]. Across 100 compassionate-use cases, clinical improvement reached 77.2% and eradication 61.3%, and eradication was 70% less probable without concomitant antibiotics [2]. Yet a randomized placebo-controlled trial of an intravesical commercial cocktail found no advantage over placebo [3].\nThe trade-off route is not the only route. P. aeruginosa grown alone resists phages mainly by receptor loss, but with competing bacteria it switches to CRISPR immunity; co-culture with Acinetobacter baumannii raises CRISPR-Cas expression and new spacer acquisition, with DNA-damage and stress markers [4]. Whether resistance to one drug causes collateral sensitivity or cross-resistance depends on the resistance mechanism and genetic background [6,7].\nThe new claim is that the competitor landscape predicts which escape route is taken and whether antibiotic re-sensitization follows. Confirmation would be that phage-resistant P. aeruginosa from sputum of patients co-colonised with competitors carry new CRISPR spacers more often than monoculture isolates, retain parental MICs, and show weaker collateral sensitivity than receptor mutants; mobile islands carrying both defences and resistance genes complicate this [8].",
+   "evidence": [
+    {
+     "heading": "Phage therapy works best with antibiotics",
+     "text": "In nine adults with cystic fibrosis infected with multidrug- or pan-drug-resistant Pseudomonas aeruginosa, nebulized personalized phage reduced sputum Pseudomonas counts (median fall of 10^4 CFU/ml; mean difference 10^2 CFU/ml, P=0.006) without altering the sputum microbiome, and predicted FEV1 improved 6% (median) and 8% (mean) 21-35 days later; sputum isolates showed trade-offs that decreased antibiotic resistance or virulence [1]. Among 100 consecutive personalized therapy cases, clinical improvement was 77.2% and eradication 61.3%. Eradication was 70% less probable without concomitant antibiotics (odds ratio 0.3), in vitro phage-antibiotic synergy was seen in 9 of 10 evaluated patients, and phage-resistant isolates showed re-sensitization and reduced virulence [2]."
+    },
+    {
+     "heading": "Non-personalized phage has failed in a controlled trial",
+     "text": "In a double-blind randomized trial in men undergoing transurethral resection of the prostate with complicated or recurrent urinary tract infection, intravesical Pyophage (n=28 analysed) was compared with placebo (n=32) and open-label antibiotics (n=37). Urine culture normalized in 18% with Pyophage, 28% with placebo and 35% with antibiotics, with no significant difference between groups [3]. The contrast with personalized, antibiotic-combined case series suggests that context, including bacterial ecology and co-treatment, decides whether phages add benefit."
+    },
+    {
+     "heading": "Bacterial competitors switch the route to phage resistance",
+     "text": "Pseudomonas aeruginosa evolves phage resistance mainly by receptor loss when grown in isolation but switches to CRISPR-based immunity when bacterial competitors are present. Co-culture with Acinetobacter baumannii markedly increased CRISPR-Cas gene expression and the frequency of new spacer acquisition in P. aeruginosa, whereas monoculture or communities lacking A. baumannii did not induce them; upregulation was associated with DNA-damage and stress-signalling markers [4]. Anti-phage systems also carry expression-dependent costs, with higher expression widening protection at the price of self-toxicity [5], so the choice of defence is itself under selection."
+    },
+    {
+     "heading": "Collateral sensitivity is route-dependent",
+     "text": "Using chemical-genetic data for the E. coli single-gene deletion library in 40 antibiotics, investigators inferred 404 cross-resistance and 267 collateral-sensitivity interactions and validated 64 of 70 by experimental evolution; the same drug pair could show either interaction depending on the resistance mechanism [6]. A review concludes that collateral responses for the same antibiotic combination can flip between sensitivity and cross-resistance with stochasticity, environment and genetic background [7], and mobile Gamma-Mobile-Trio elements show that anti-phage defence systems, antibacterial effectors and antibiotic-resistance genes travel together [8]."
+    }
+   ],
+   "limitations": [
+    "Cystic fibrosis sputum is often dominated by P. aeruginosa, so competitor-induced CRISPR priming may be rare there; the hypothesis predicts a weaker effect in CF than in polymicrobial wounds or ventilator-associated pneumonia, and that difference needs testing rather than assumption.",
+    "CRISPR escape may impose its own fitness cost or attenuate virulence, which could still leave a clinical benefit; loss of antibiotic re-sensitization need not mean clinical failure.",
+    "Most evidence for competitor-triggered CRISPR comes from in vitro co-culture with A. baumannii [4]; community composition, spatial structure and phage dose in sputum differ, and the in vivo frequency of spacer acquisition may be low.",
+    "Phage-resistant isolates from patients may be mixtures; phenotype and genotype must be linked by single-colony isolation, otherwise a mixed population could mimic route switching.",
+    "Re-sensitization reported in case series is uncontrolled and confounded by concomitant antibiotics, so its association with receptor mutation may be overestimated."
+   ],
+   "followups": [
+    "Compare CRISPR spacer content, receptor genes and MIC profiles of phage-resistant P. aeruginosa isolated before and after therapy from patients with competitors versus without.",
+    "In tissue-engineered airways or synthetic sputum communities with and without competitors, evolve phage resistance and measure collateral sensitivity to a panel of antibiotics.",
+    "Test whether blocking stress signalling prevents competitor-induced spacer acquisition and restores receptor-loss escape.",
+    "Determine whether phage cocktails that combine a receptor-dependent phage with one able to kill CRISPR-positive lineages retain activity."
+   ],
+   "data_sources": [
+    "NCBI SRA/BioProject: longitudinal P. aeruginosa isolates and sputum metagenomes from phage therapy cohorts described in [1,2]",
+    "Pseudomonas Genome Database (pseudomonas.com): genomes with prophage, CRISPR and receptor annotations",
+    "Published cystic fibrosis sputum metagenomes on NCBI SRA to estimate competitor burden",
+    "BV-BRC genome database with linked antimicrobial susceptibility phenotypes",
+    "NCBI GEO: P. aeruginosa tissue-engineered airway and co-culture expression datasets"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "bacteriophage",
+    "collateral sensitivity",
+    "CRISPR",
+    "Pseudomonas aeruginosa",
+    "cystic fibrosis"
+   ],
+   "bridge": "Ecology: competition-primed immunity (density-dependent prophylaxis in insects)",
+   "related": [
+    "BIO-03-24",
+    "BIO-03-23"
+   ]
+  },
+  {
+   "id": "BIO-03-21",
+   "refs": [
+    "C03939",
+    "C12140",
+    "C03874",
+    "C12117",
+    "C04680",
+    "C12547",
+    "U01079",
+    "U01871",
+    "R01816"
+   ],
+   "title": "Host immunity masks kelch13 partial artemisinin resistance in high-transmission Africa",
+   "card_short": "Immunity hides k13 resistance in Africa",
+   "card_text": "In East Africa, kelch13 mutants survive artemisinin in the laboratory yet often clear quickly in patients. Acquired immunity may remove lingering drug-tolerant parasites independently of the drug, truncating the clearance delay surveillance uses; where immunity is low, the same mutants show classic slow clearance.",
+   "significance_if_true": "Partial artemisinin resistance has emerged independently in several African countries, and surveillance still defines it with day-3 positivity and parasite clearance thresholds derived in southeast Asia. If host immunity truncates the clearance delay of African kelch13 mutants, current surveillance under-detects resistance precisely where transmission is high and where most malaria occurs. The hypothesis explains why clearance and ex vivo survival disagree in Africa, predicts which age groups and settings reveal resistance earliest, and argues for immunity-stratified or ex vivo-anchored surveillance.",
+   "conjecture": "Continental variation in kelch13 clearance phenotypes reflects a detectability ceiling set by host immunity: parasite clearance half-life will track ring-stage survival mainly in low-immunity patients (young children, low or unstable transmission), and this association will weaken with age and transmission intensity. Asian clearance thresholds will under-detect resistance in high-transmission Africa.",
+   "summary": "Partial artemisinin resistance, mediated by kelch13 mutations, has emerged independently in several African regions [9]. Surveillance defines it by delayed parasite clearance, typically day-3 positivity or prolonged half-life, using thresholds established in southeast Asia [1]. Yet a systematic review finds that while southeast Asian k13 mutants show strong concordance between clearance half-life and ex vivo ring-stage survival (RSA), east African and Horn of Africa mutants generally clear faster despite elevated RSA survival [1].\nField data sharpen the puzzle. In Uganda, resistance markers exceeded 20% in 11 of 16 districts by 2021-2022, predominantly where control had been discontinued or transmission was unstable [2]. In Zambia, A724E reached 52% in Western Province; 28% of carriers were day-3 positive versus 0% of wild-type infections, yet ex vivo dihydroartemisinin inhibition was not significant [3]. In Eritrea, day-3 positivity rose from 0.4% in 2016 to 4.2% in 2019 alongside Pfkelch13 R622I, which raised its odds 6.2-fold [4]. Elsewhere R561H, A675V and C469Y were associated with delayed clearance [5,6].\nThe hypothesis is that host immunity is the hidden variable. Slow clearance reflects tolerant, quiescent rings; in semi-immune hosts, antibody and T-cell responses remove these parasites after the drug has cleared most biomass, compressing the clock-based phenotype while intrinsic survival stays high. In low-exposure hosts clearance delay is unmasked. This fits k13 emergence where control lapsed and the amino-acid fitness cost of resistant parasites [7]. The key test is paired RSA, clearance half-life, serological exposure markers and age across transmission intensities.",
+   "evidence": [
+    {
+     "heading": "The continental clearance discrepancy",
+     "text": "A systematic review of 96 studies, 35 with genotype-linked clearance half-life or ring-stage survival data, found that in southeast Asia canonical kelch13 mutations consistently prolonged parasite clearance half-life and showed strong concordance with RSA survival. In east Africa and the Horn of Africa, independently emergent k13 mutations generally exhibited faster clearance kinetics despite elevated RSA survival. The authors suggest continental differences in host and epidemiological context and warn that unmodified clearance thresholds risk under-detecting resistance [1]."
+    },
+    {
+     "heading": "Field spread in East and southern Africa",
+     "text": "Annual surveillance in Uganda from 2016 to 2022 found validated or candidate resistance markers in more than 20% of parasites in 11 of 16 districts by 2021-2022; 469Y and 675V rose to 10-54% across much of northern Uganda, 561H reached 23% in the south-west, and 441L reached 12-23% in three western districts. Emergence was predominantly where effective control had been discontinued or transmission was unstable, and mutants arose locally [2]. In Zambia, A724E reached 52% prevalence in Western Province and 11.7% countrywide; 28% of carriers were parasite-positive on day 3 versus 0% of wild-type infections, yet ex vivo dihydroartemisinin inhibition was not significant [3]."
+    },
+    {
+     "heading": "Delayed clearance where measured, and diagnostic escape",
+     "text": "In Eritrea, day-3 positivity after artemisinin-based combination therapy rose from 0.4% (1 of 273) in 2016 to 4.2% (15 of 359) in 2019, while Pfkelch13 R622I prevalence rose from 8.6% to 21.0% (69 of 329); R622I raised the odds of day-3 positivity 6.2-fold (95% CI 2.5-15.5). Edited into NF54 and Dd2 lines, R622I conferred a low level of artemisinin resistance, and 16.9% of R622I parasites carried hrp2 and hrp3 deletions [4]. In Rwanda, R561H was associated with delayed parasite clearance in children aged 6-59 months treated with artemether-lumefantrine [5], and in northern Uganda 13 of 14 patients with an artesunate clearance half-life above 5 hours carried A675V or C469Y [6]."
+    },
+    {
+     "heading": "Parasite mechanisms and fitness costs",
+     "text": "Artemisinin-resistant parasites survive by entering a quiescent state after drug exposure. Their fitness cost includes a shortage of amino acids: nutrient-permeable channels in the parasitophorous vacuole are a gate for amino acid and drug access, and upregulation of these channels to increase amino acid acquisition compensates the cost in vitro and in human infections [7]. Resistance also involves epitranscriptomic reprogramming: resistant parasites differentially hypomodify mcm5s2U on tRNA after drug exposure and show Lys codon-biased translation that includes PfK13; knockdown of the thiouridylase PfMnmA in a sensitive background increased artemisinin survival [8]. Quiescence and its cost are tunable parasite traits, the sort expected to interact with host clearance."
+    }
+   ],
+   "limitations": [
+    "The alternative explanation is intrinsic: African k13 alleles (469Y, 675V, 561H, R622I, A724E) may differ biochemically from southeast Asian alleles, so faster clearance could reflect weaker resistance or larger fitness cost rather than host immunity; allele-specific RSA and clearance comparisons are needed.",
+    "Age and transmission intensity correlate with parasite density, drug exposure and treatment-seeking, all of which affect day-3 positivity; serological exposure markers are needed to separate immunity from confounding.",
+    "Clearance half-life is estimated from frequent blood smears and microscopy detection limits may differ between settings; RSA is an ex vivo assay on venous blood and may not reflect in vivo survival.",
+    "Immune-mediated clearance could act mainly on liver stages or early blood stages rather than on lingering rings, in which case immunity would change incidence rather than clearance kinetics.",
+    "If immunity also suppresses total parasite biomass before treatment, the apparent clearance slope can be steeper for mathematical reasons even without differential killing, producing a spurious immunity-clearance association."
+   ],
+   "followups": [
+    "Pool individual-patient data from therapeutic efficacy studies with simultaneous RSA, Pfkelch13 genotyping and serological exposure markers, and model clearance half-life as a function of RSA, age and transmission.",
+    "Test in controlled human malaria infection whether prior exposure or passive immunity accelerates clearance of k13 mutant rings after artesunate.",
+    "Compare intrinsic survival and growth of African k13 alleles in isogenic lines across amino-acid concentrations.",
+    "Evaluate whether immunity-stratified or RSA-anchored surveillance detects k13 emergence earlier than day-3 positivity thresholds."
+   ],
+   "data_sources": [
+    "WWARN Parasite Clearance Study Group individual-patient databases with parasite clearance half-life and day-3 positivity",
+    "WHO Malaria Threats Map and WHO antimalarial drug efficacy and resistance databases with Pfkelch13 mutation prevalence",
+    "MalariaGEN Plasmodium falciparum Community Project genotype datasets",
+    "NCBI SRA/BioProject: ring-stage survival assay and tRNA-modification transcriptome datasets from [8]",
+    "Uganda, Zambia and Eritrea national therapeutic efficacy study reports [2-4]"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "malaria",
+    "artemisinin resistance",
+    "kelch13",
+    "host immunity",
+    "surveillance"
+   ],
+   "bridge": "Diagnostic epidemiology: spectrum bias from host immunity in test evaluation",
+   "related": []
+  },
+  {
+   "id": "BIO-03-22",
+   "refs": [
+    "X01474",
+    "U01472",
+    "I01141",
+    "U01559",
+    "T00177",
+    "I01783",
+    "C09473"
+   ],
+   "title": "Gut-bacteria-specific CD73+ CD4 T cells form the quiescence-shielded niche from which HIV rebounds",
+   "card_short": "CD73+ gut-reactive T cells seed HIV rebound",
+   "card_text": "HIV rebounds after treatment interruption overwhelmingly from gut lymphoid tissue. Rebound-initiating proviruses may sit preferentially in CD73+ CD4 T cells recognising gut bacterial antigens, where hypoxic adenosine signalling and tolerogenic bacterial stimulation silence the provirus and shield the cell.",
+   "significance_if_true": "HIV cure research needs to know which cells seed rebound, because only those need to be eliminated or silenced. If rebound-initiating proviruses sit in a definable, marker-bearing subset of gut-reactive CD4 T cells, then reservoir measurements in blood mislead, CD73 or adenosine blockade becomes a rational latency-reversing strategy, and bacterial-antigen-specific T cells, usually overlooked in HIV immunology, become a direct target for cure interventions.",
+   "conjecture": "Rebound-initiating HIV proviruses are enriched in CD73+ CD4 T cells specific for gut bacterial antigens in gut-associated lymphoid tissue. Hypoxia-driven adenosine signalling and KLF2-p53 quiescence silence the provirus in this subset, and its tolerogenic state weakens HIV-specific killing, so these cells outlive other infected clones and dominate rebound lineages.",
+   "summary": "Rebound after antiretroviral therapy interruption almost invariably occurs, and the tissue source of the first virus is being mapped. In rhesus macaques given barcoded SIVmac239, 27 of 32 tissue barcodes rising above the on-therapy distribution early after treatment cessation reflected rebound origins, and 96% of these were in the gastrointestinal tract (26%) or gut-associated lymphoid tissue (70%) [2].\nThree findings suggest a candidate. Latently infected CD4 T cells are enriched for the hypoxia-induced ectonucleotidase CD73; CD73+ cells can reinitiate productive infection ex vivo, CD73 or adenosine-receptor blockade enables reactivation, and lymph-node imaging shows CD73 spatially associated with HIV persistence [1]. Gut-bacteria-specific CD4 T cells persist during therapy with clonal expansions of HIV genomes and a tolerogenic profile in rectum [3]. HIV infection itself activates p53 and KLF2, downregulating MYC and proliferation pathways and silencing the provirus [4].\nWhat is new is the intersection: the rebound-origin tissue is the site of chronic, tolerogenic bacterial antigen presentation, and the hypoxia-adenosine programme is what such gut-reactive T cells would be expected to express. Because infected cells with accessible provirus are poised for reactivation [6], and on average only about 6% of the death of cells carrying intact proviruses is attributable to HIV-specific factors [5], this subset may be both shielded from killing and epigenetically silenced. Confirmation would be intact, inducible provirus enriched in sorted CD73+ gut-bacteria-specific CD4 T cells, with rebound barcodes mapping to them.",
+   "evidence": [
+    {
+     "heading": "Hypoxia, CD73 and adenosine enforce HIV latency",
+     "text": "A systems search for surface markers of latently infected CD4 T cells identified CD73, an immunosuppressive, adenosine-producing ectonucleotidase. Hypoxic conditioning, reflecting the lymphoid tissue microenvironment, increased the frequency of CD73+ CD4 T cells and promoted HIV latency. Their transcriptomes favoured viral quiescence, immune evasion and cell survival. CD73+ CD4 T cells harboured functional HIV and could reinitiate productive infection ex vivo; blockade of CD73 or adenosine receptors facilitated latent HIV reactivation in vitro, and lymph-node imaging of people on therapy showed spatial association between CD73 and HIV persistence [1]."
+    },
+    {
+     "heading": "Rebound origins lie in gut lymphoid tissue",
+     "text": "Using barcoded SIVmac239 in 24 rhesus macaques, investigators defined barcode expression in tissues during antiretroviral therapy and then identified barcodes exceeding the 99th percentile of the on-therapy distribution five and seven days after treatment cessation. Outlier barcodes were found in 4 of 11 aviraemic and 6 of 7 viraemic animals (32 in total), and 16 were also present in rebound viraemia. Of 27 outliers judged to reflect rebound origins, 96% were in the gastrointestinal tract (26%) or gut-associated lymphoid tissue (70%), showing that distinct tissue sites differentially support rebound [2]."
+    },
+    {
+     "heading": "Gut-bacteria-specific CD4 T cells carry clonal HIV",
+     "text": "Gut-bacteria-specific CD4 T cells were markedly reduced in viremic people with HIV and incompletely restored on antiretroviral therapy, with those expressing HIV permissiveness markers preferentially depleted. Circulating gut-bacteria-specific CD4 T cells from treated donors showed lower TCR beta diversity, attenuated canonical effector programmes and a higher proportion with cytotoxic features, whereas rectum-localised bacteria-specific CD4 T cells had a tolerogenic profile. Near-full-length proviral sequencing revealed clonal expansions of HIV genomes within circulating gut-bacteria-specific CD4 T cells from treated participants, with evidence of cross-reactivity across bacterial taxa [3]."
+    },
+    {
+     "heading": "Quiescence programmes and weak HIV-specific selection",
+     "text": "In primary CD4 T cell models, HIV infection triggered transcriptomic remodelling that activated p53 and a quiescence programme mediated by KLF2, downregulating MYC and proliferation pathways and leading to proviral silencing [4]. Modelling clonal dynamics in 51 people on therapy found that proviruses are more clonal than memory CD4 T cells but similar to antigen-specific cells, and that on average only about 6% of the death of cells carrying intact proviruses and about 2% of that of cells carrying defective proviruses was due to HIV-specific factors [5]. Single-cell multiomics shows infected cells with accessible provirus are poised for reactivation during therapy [6], and bone-marrow stromal cells can instruct cancer cells into dormancy through TGF-beta2 and BMP7 [7]."
+    }
+   ],
+   "limitations": [
+    "Gut-bacteria-specific CD4 T cells are defined with donor-specific MHC class II tetramers or activation markers, so their frequencies and phenotypes can only be compared within individuals and in small samples.",
+    "CD73 can be induced on many T cells by hypoxia during tissue processing and is also expressed by regulatory T cells and stromal cells; a higher CD73 signal in infected cells may be a marker rather than the cause of latency.",
+    "Reverse causation is plausible: HIV infection itself drives a quiescence programme [4], and CD73+ status could be a consequence of infection or of prior viral transcription rather than a pre-existing niche.",
+    "Rebound-origin mapping comes from SIV in macaques [2]; GALT tropism might differ in humans, and the SIV barcodes identify tissue rather than cell type.",
+    "The estimate that only about 6% of intact-provirus death is HIV-specific [5] is an average from peripheral blood models and may not hold in GALT, where local cytotoxic cells could exert stronger pressure."
+   ],
+   "followups": [
+    "Sort CD73+ and CD73- gut-bacteria-specific CD4 T cells from rectal biopsies and blood of treated donors and quantify intact provirus and inducible virus by near-full-length sequencing and quantitative outgrowth.",
+    "Trace rebound barcodes from macaques [2] to cellular transcriptional states by single-cell RNA sequencing and in situ hybridization in GALT.",
+    "Test whether CD73 or adenosine-receptor blockade with antiretroviral therapy reactivates and depletes this subset in human lymphoid tissue explants or humanized mice.",
+    "Compare the epigenomic state (KLF2, p53 targets, proviral accessibility) of infected bacteria-specific versus pathogen-specific CD4 T cells."
+   ],
+   "data_sources": [
+    "NCBI SRA/BioProject: barcoded SIVmac239 tissue and rebound sequence datasets from [2]",
+    "NCBI GEO: single-cell multiomic datasets of the HIV-infected memory CD4 T cell reservoir [6]",
+    "Published gut-bacteria-specific CD4 T cell TCR and proviral sequencing datasets from [3]",
+    "Los Alamos HIV Sequence Database: proviral and rebound env sequences linked to clinical cohorts"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "HIV",
+    "latent reservoir",
+    "gut-associated lymphoid tissue",
+    "CD73",
+    "CD4 T cells"
+   ],
+   "bridge": "Tumour dormancy biology: instructive dormancy niches for disseminated tumour cells",
+   "related": [
+    "BIO-03-27"
+   ]
+  },
+  {
+   "id": "BIO-03-23",
+   "refs": [
+    "U02242",
+    "X26619",
+    "U01759",
+    "U01733",
+    "E02560",
+    "X05858",
+    "E03279",
+    "R01805"
+   ],
+   "title": "Host immune state selects resistance mechanism and sets the direction of collateral sensitivity",
+   "card_short": "Immunity steers collateral sensitivity direction",
+   "card_text": "Collateral sensitivity, whereby resistance to one antibiotic leaves bacteria vulnerable to another, varies unpredictably. Host immunity may be the missing variable: inflamed, neutrophil-rich tissue selects target-site or enzyme mutations, neutropenic niches select efflux and persistence mutations, with different vulnerabilities.",
+   "significance_if_true": "Collateral sensitivity is promoted as a way to steer resistance evolution with drug combinations and cycling. If its direction depends on the immune state of the host in which resistance evolved, then laboratory matrices measured on reference strains will not transfer to the patients who most need them, notably immunosuppressed or neutropenic patients. The hypothesis offers a practical stratification variable, explains part of the documented variability in collateral responses, and turns host immunity into a design parameter for evolution-informed antibiotic therapy.",
+   "conjecture": "Host immune status conditions which resistance mechanism evolves, and therefore whether collateral sensitivity occurs. Neutrophil-replete inflamed infections will select target-site or drug-inactivating mutations against a given antibiotic, whereas neutropenic hosts and biofilms will select regulator, efflux and persistence mutations. In vitro matrices will predict clinical collateral responses only after stratification by neutrophil count and site.",
+   "summary": "Collateral sensitivity, in which resistance to one drug increases susceptibility to another, is a leading idea for steering resistance evolution, but its clinical behaviour is unreliable. Chemical-genetic inference across 40 antibiotics identified 404 cross-resistance and 267 collateral-sensitivity interactions in E. coli, validated 64 of 70 experimentally, and showed that the same drug pair can display either interaction depending on the resistance mechanism [4]. A review attributes variability to stochasticity, environment and genetic background [5]. What varies between clinics could be which mechanism was selected.\nHost immunity is a plausible selector. In mouse pneumonia, neutropenic animals accumulated fluoroquinolone-resistant variants during treatment while immunocompetent animals restricted them; treatment failure in immunocompromised hosts occurred without clinically defined resistance, initiated by mutations activating the efflux regulator AdeL that drive persistence [1]. In tuberculosis, selection of resR (Rv1830) mutants that shorten the post-antibiotic lag, termed antibiotic resilience, is associated with treatment failure and later canonical resistance across 51,229 isolates [2]. In engineered airways, biofilm formation increased mucosal antibiotic tolerance [3], and metabolic models predict the prevalent mechanism depends on drug and nutrient levels [7].\nThe new claim links these: immune state and niche determine mechanism class, and mechanism class determines collateral response. Confirmation would be that collateral-sensitivity matrices of clinical isolates from neutropenic patients differ systematically from those of immunocompetent patients, with enrichment of efflux-regulator and persistence mutations in the former and target-site mutations in the latter.",
+   "evidence": [
+    {
+     "heading": "Neutropenia broadens the route to resistance",
+     "text": "In Acinetobacter baumannii pneumonia in mice, neutrophil-depleted hosts acted as reservoirs for accumulation of drug resistance during antibiotic treatment: variants with altered drug sensitivity arose readily without neutrophils, whereas immunocompetent animals restricted them. Treatment failure in the immunocompromised host also occurred without clinically defined resistance. Both outcomes were initiated by mutations activating the drug egress pump regulator AdeL, which drives persistence in the presence of antibiotic and increases emergence of high-level resistance [1]."
+    },
+    {
+     "heading": "Non-canonical survival phenotypes and mucosal tolerance",
+     "text": "Genomic analysis of 51,229 clinical Mycobacterium tuberculosis isolates identified the essential transcriptional regulator Rv1830, named resR, as a frequent target of positive selection. resR mutants show neither canonical resistance nor drug tolerance but resume growth substantially faster after drug exposure, a phenotype termed antibiotic resilience, and mutations in its regulatory cascade are associated with treatment failure and later acquisition of canonical resistance [2]. In tissue-engineered airways, transposon sequencing showed that Pseudomonas aeruginosa biofilm formation increased antibiotic tolerance at the mucosal surface and protected less tolerant but more cytotoxic strains [3]."
+    },
+    {
+     "heading": "Collateral sensitivity depends on the resistance mechanism",
+     "text": "From published chemical-genetic data for the E. coli single-gene deletion library in 40 antibiotics, researchers inferred 404 cross-resistance and 267 collateral-sensitivity interactions, expanding known interactions more than threefold, and validated 64 of 70 by experimental evolution. A drug pair could exhibit either interaction depending on the resistance mechanism, and collateral-sensitive pairs applied in combination reduced resistance development in vitro [4]. A review notes that collateral responses for the same antibiotic combination can range from sensitivity to cross-resistance with stochasticity, environmental conditions and genetic background [5]."
+    },
+    {
+     "heading": "Enzyme expression gives pervasive collateral effects",
+     "text": "Acquisition of the prevalent resistance plasmid pOXA-48 elicited collateral sensitivity to colistin and azithromycin, and the effect was traced to expression of the beta-lactamase gene blaOXA-48. Other clinically relevant mobile beta-lactamases produced similar responses in multiple phylogenetically unrelated E. coli strains, and surveillance data covering thousands of susceptibility tests showed that beta-lactamase-induced collateral sensitivity is pervasive within Enterobacterales [6]. Metabolic fitness modelling further predicts that the prevalent resistance mechanism depends on drug and nutrient levels [7], and within-patient emergence varies with host niche, species and drug mode of action [8]."
+    }
+   ],
+   "limitations": [
+    "Neutropenic patients also receive broader antibiotics, stay longer in hospital and carry more devices, so immune status is confounded with antibiotic exposure and healthcare contact; paired within-host sampling or animal models are needed.",
+    "In vitro evolution in standard media may not reproduce in vivo selection; the hypothesis would fail if mechanism class is set mostly by drug class and dose rather than host immunity.",
+    "Efflux-regulator mutations often confer low-level cross-resistance to many drugs; they could yield a consistent cross-resistance pattern rather than the variation predicted.",
+    "Clinical collateral-sensitivity matrices are rarely measured; the hypothesis implies a sampling effort that may be feasible only for a few pathogens.",
+    "resR-type resilience and AdeL-type persistence are not classical resistance; their link to collateral sensitivity is untested and could be absent if they do not alter drug targets."
+   ],
+   "followups": [
+    "Measure collateral-sensitivity profiles of clinical isolates from neutropenic versus non-neutropenic bloodstream infections, matched by species, drug and hospital.",
+    "Evolve resistance in neutrophil-replete and neutropenic mice, or in inflamed versus non-inflamed organoids, and compare mechanism class and collateral sensitivity.",
+    "Test whether AdeL-type or resR-type mutants show predictable collateral sensitivity or cross-resistance across a panel of antibiotics.",
+    "Stratify published collateral-sensitivity networks by the clinical source of the strains."
+   ],
+   "data_sources": [
+    "CRyPTIC and ReSeqTB: M. tuberculosis MIC and whole-genome data linked to clinical outcomes",
+    "NCBI SRA/BioProject: A. baumannii mouse pneumonia evolution and P. aeruginosa tissue-engineered airway Tn-seq datasets [1,3]",
+    "BV-BRC (formerly PATRIC) genome database with linked AST phenotypes and isolation source",
+    "EHR-linked hospital biobank isolate collections with neutrophil counts and outcomes"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "antimicrobial resistance",
+    "collateral sensitivity",
+    "host immunity",
+    "persistence",
+    "evolution"
+   ],
+   "related": [
+    "BIO-03-19",
+    "BIO-03-20"
+   ]
+  },
+  {
+   "id": "BIO-03-24",
+   "refs": [
+    "X06044",
+    "X07945",
+    "U01761",
+    "X12755",
+    "U01605",
+    "C10102",
+    "U01849",
+    "U01454"
+   ],
+   "title": "SOS-inducing antibiotics transiently lift prophage anti-phage defences to open a phage-therapy window",
+   "card_short": "SOS drugs open a phage-therapy window",
+   "card_text": "Many bacteria carry prophages whose proteins block incoming therapeutic phages by stopping tail assembly or DNA packaging; during the prophage's own lytic cycle counter-defence proteins lift that block. An SOS-inducing antibiotic may briefly open a window for lytic phage therapy.",
+   "significance_if_true": "Phage therapy fails against some bacterial isolates for reasons that are rarely explained, and prophage-encoded defences are one candidate. If an SOS-inducing antibiotic can transiently suspend a resident prophage's own anti-phage defence, then the order and timing of antibiotic and phage dosing becomes a controllable variable, previously refractory isolates become treatable, and a simple diagnostic (prophage defence content) can predict which patients benefit. It would give phage-antibiotic combination therapy a mechanistic rationale grounded in the prophage life cycle.",
+   "conjecture": "In bacteria whose resident prophages encode anti-phage defences such as tail-assembly blockers or terminase inhibitors, an SOS-inducing antibiotic will induce the prophage and neutralise its own defence via counter-defence or immunity proteins. A lytic phage dosed in this window will kill cells previously protected, so inducer-first dosing will outperform the reverse order or either agent alone.",
+   "summary": "Bacteria carry diverse anti-phage defences, and temperate prophages are an important source. Two examples sabotage the virion. In Pseudomonas aeruginosa, a prophage-encoded protein called Tab lets an invading phage replicate but blocks tail assembly, so the infected cell dies through phage lysis genes and releases no infectious progeny; the prophage expressing Tab escapes during its own lytic cycle because it makes a counter-defence protein that interferes with Tab [1]. In Listeria monocytogenes, TERi targets the terminase complex and prevents DNA packaging; two self-immunity proteins counteract TerI during prophage induction, and TERi is common in Listeria phages [2].\nWhat is new is the timing implication. Prophage induction is near-universally triggered by DNA-damaging agents, though small-protein modules can trigger it independently [4]. If counter-defence and immunity proteins are expressed during induction, the induced subpopulation transiently loses protection, and a lytic phage present then should kill cells that were resistant before.\nPhage therapy gives mixed results: inhaled personalized phage in cystic fibrosis reduced sputum Pseudomonas and improved predicted FEV1 [6]; 100 compassionate-use cases reported 77.2% clinical improvement, with eradication 70% less likely without concomitant antibiotics [7]; yet non-personalized phage failed in a randomized trial [7]. A timed antibiotic-phage sequence would rationalise combinations and could rescue phages failing on prophage-protected isolates. Confirmation is a time-dependent rise in killing by a lytic phage after fluoroquinolone pre-induction, only in strains carrying the matching prophage defence.",
+   "evidence": [
+    {
+     "heading": "Prophage-encoded defences block incoming phages",
+     "text": "In Pseudomonas aeruginosa, Tab is a constitutively expressed protein from a resident prophage that allows an invading phage's replication cycle to proceed but blocks assembly of the phage tail, so infected cells die through phage lysis proteins without release of infectious progeny and the bacterial community is protected. Prophages expressing Tab are not inhibited during their own lytic cycle because they express a counter-defence protein that interferes with Tab [1]. In Listeria monocytogenes, the prophage-encoded TERi system uses TerI to target the terminase complex of invading phages and prevent DNA translocation into procapsids; anti-TerI1 and anti-TerI2 counteract TerI during prophage induction, and TERi is common in Listeria phages [2]."
+    },
+    {
+     "heading": "Defences travel with resistance genes on mobile elements",
+     "text": "Comparative genomics described Gamma-Mobile-Trio (GMT) elements, widespread mobile genomic islands that carry anti-phage defence systems, antibacterial type VI secretion system effectors and antibiotic-resistance genes. In Vibrio parahaemolyticus, GMT islands were active mobile elements, cargoes contained four defence systems, and one system, GAPS1, was triggered by a phage capsid protein to induce cell dormancy [3]. The same element can therefore confer resistance to antibiotics and protection against phages, linking the resistome to the phage susceptibility of clinical isolates. A related strategy is shown by Listeria seeligeri type VI-A CRISPR, whose Cas13 restricts the lytic cycle of temperate phages but tolerates prophage acquisition and forces re-integration during induction attempts, maintaining lysogeny [8]."
+    },
+    {
+     "heading": "Induction triggers and defence costs are controllable",
+     "text": "In studied systems prophage induction from lysogeny to lysis is near-universally driven by DNA-damaging agents, but small protein modules controlled by transcription factors were found to trigger induction independently of the DNA-damage cue in polylysogens; DNA damage released mixed phage populations from discrete subsets of cells producing one, the other or both phages [4]. Across Bacillus subtilis SpbK and other systems, increasing expression of anti-phage defence enhanced protection range but also led to self-inflicted toxicity, a trade-off between protection and autoimmunity [5]. Both findings imply that anti-phage protection is a dynamic, conditional state rather than a fixed property."
+    },
+    {
+     "heading": "Phage therapy needs mechanisms for combination benefit",
+     "text": "In nine adults with cystic fibrosis, inhaled personalized phage reduced sputum Pseudomonas counts (mean difference 10^2 CFU/ml, P=0.006) and predicted FEV1 improved 6% (median) and 8% (mean) 21-35 days later, with sputum isolates showing trade-offs that decreased antibiotic resistance or virulence [6]. In 100 consecutive compassionate-use cases, clinical improvement was 77.2% and eradication 61.3%; eradication was 70% less probable without concomitant antibiotics (odds ratio 0.3), and synergy was seen in most in vitro tests [7]. Nonetheless a randomized placebo-controlled trial of a commercial intravesical cocktail showed no difference from placebo [7]."
+    }
+   ],
+   "limitations": [
+    "Induction is heterogeneous: at a given dose only a subset of cells induces [4], so the window may be small; a single-cell readout of induction and defence protein levels is needed.",
+    "Fluoroquinolones and other SOS-inducing antibiotics may also select resistance or affect the therapeutic phage and the host; the ordering benefit must be separated from direct drug-phage synergy.",
+    "The two counter-defence mechanisms are characterised in P. aeruginosa and Listeria; other prophage-encoded defences may not be suspended during induction, and some may even be activated.",
+    "Prophage induction kills the host cell by lysis, which could release inflammatory products or toxin genes and complicate safety, especially in the airway.",
+    "The model rests on molecular genetics in laboratory strains; clinical isolates differ in prophage content, induction threshold and whether the resident prophage carries counter-defence at all."
+   ],
+   "followups": [
+    "Measure phage susceptibility across a prophage-induction time course in isogenic strains with and without Tab-like or TERi-like defence and counter-defence genes.",
+    "Test whether a fluoroquinolone-then-phage sequence outperforms either alone in airway organoids or mouse pneumonia, including in the reverse order.",
+    "Screen clinical isolates for prophage-encoded anti-phage defences and determine what fraction of phages is unlocked by SOS induction.",
+    "Find small-molecule induction triggers that avoid DNA damage, exploiting DNA-damage-independent induction modules."
+   ],
+   "data_sources": [
+    "NCBI RefSeq/GenBank and the Pseudomonas Genome Database: prophage and anti-phage defence annotations across clinical isolates",
+    "NCBI SRA: longitudinal P. aeruginosa isolates from phage therapy cohorts [6,7]",
+    "NCBI GEO: prophage induction and single-cell RNA-sequencing datasets [4]",
+    "PHASTER/PHAST and DefenseFinder annotations of public bacterial genomes",
+    "NCBI AMRFinderPlus and CARD for co-carried resistance genes on GMT islands"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "bacteriophage",
+    "prophage",
+    "anti-phage defence",
+    "fluoroquinolones",
+    "phage therapy"
+   ],
+   "bridge": "Oncology adaptive therapy: timed dosing to exploit a transient vulnerability window",
+   "related": [
+    "BIO-03-20",
+    "BIO-03-19"
+   ]
+  },
+  {
+   "id": "BIO-03-25",
+   "refs": [
+    "C13653",
+    "U00240",
+    "X00662",
+    "X05375",
+    "U01377",
+    "K00037"
+   ],
+   "title": "Lantibiotic-armed resistant commensals delay microbiome recovery and reopen niches for pathogens",
+   "card_short": "Lantibiotic producers prolong dysbiosis",
+   "card_text": "After antibiotics, gut microbiome recovery depends on resistant commensals that restore colonisation resistance. Some commensals also secrete lantibiotics. Resistant strains that return first and carry a lantibiotic cluster may suppress the community, prolonging dysbiosis and opening niches for pathogens.",
+   "significance_if_true": "Recovery from antibiotics is treated as a race between resistant commensals that restore colonisation resistance and pathogens that exploit the gap. If the very commensals that carry resistance can also carry lantibiotic weapons, then some resistant strains are counterproductive, extending dysbiosis and raising pathogen risk. That would let clinicians predict delayed recovery from a patient's baseline resistome, and would support precise microbiota-directed therapies, such as removing lantibiotic production or adding fermentable fibre, rather than broad probiotic use.",
+   "conjecture": "After broad-spectrum antibiotics, the commensal strains that re-establish first are enriched for resistance mutations. Where these also encode lanthipeptide clusters, they will suppress competing commensals and lower microbial metabolites, so lanthipeptide carriage in resistant lineages will predict slower recovery of richness and higher acquisition of Klebsiella pneumoniae and Clostridioides difficile.",
+   "summary": "The gut microbiome usually recovers after antibiotics, but trajectories vary. In healthy adults given four common regimens, richness returned to pre-treatment levels by two months in most volunteers, yet taxonomy, resistome and metabolic output remained altered, and a subset showed persistent diversity loss resembling intensive-care patients [3]. In 662 Danish infants and 217 young adults, antibiotics reduced diversity and raised resistance-gene and plasmid abundances, longer-lasting in adults [4].\nResistant commensals can drive resilience. During 20 months of treatment for multidrug-resistant tuberculosis and 6 months for drug-sensitive disease, commensal recovery was driven by competing evolution of resistance mutations in pathobionts and commensals, with resistant commensals re-establishing dominance; transferring this microbiome to mice recapitulated resistance to further antibiotic disruption [1]. But commensals also carry weapons: lanthipeptide-encoding species were more abundant in hospitalised patients than lantibiotic-deficient strains of the same species, and a lantibiotic-producing Blautia pseudococcoides strain prevented recolonisation by many commensals after dysbiosis, lowered microbial metabolites and caused sustained loss of colonisation resistance against K. pneumoniae and C. difficile [2].\nThe new synthesis is that resistance and lantibiotic production can coincide in one recovering strain: resistance allows survival of the antibiotic, lantibiotic production suppresses competitors. Models coupling microbiome ecology to resistance dynamics are only now being framed [5], and fibre deprivation erodes the mucus barrier and raises pathogen susceptibility in mice [6]. Confirmation would be that lanthipeptide clusters in early resistant commensals predict delayed recovery and pathogen acquisition in longitudinal cohorts.",
+   "evidence": [
+    {
+     "heading": "Resistant commensals mediate microbiome resilience",
+     "text": "In patients treated for 20 months for multidrug-resistant tuberculosis and for 6 months for drug-sensitive tuberculosis, gut microbiome dynamics and tuberculosis clearance were shared predictive cofactors of resolution of tuberculosis-driven inflammation. Initial severe taxonomic and functional disruption, pathobiont domination and enhancement of antibiotic resistance were countered by later recovery of commensals. Resilience was driven by competing evolution of resistance mutations in pathobionts and commensals, with commensal strains carrying resistance mutations re-establishing dominance, and faecal microbiota transplantation of the resistant commensal microbiome to mice recapitulated resistance to further antibiotic disruption [1]."
+    },
+    {
+     "heading": "Lantibiotic producers can destroy colonisation resistance",
+     "text": "Bacterial species encoding lanthipeptide genes were present in greater abundance in hospitalised patients than lantibiotic-deficient strains of the same species. In mice, administration of a lantibiotic-producing strain, Blautia pseudococcoides SCSK, prevented intestinal recolonisation by a wide range of commensal species after antibiotic-induced dysbiosis and markedly reduced faecal concentrations of microbiota-derived metabolites. Lantibiotic-mediated dysbiosis resulted in sustained loss of colonisation resistance against Klebsiella pneumoniae and Clostridioides difficile infection, revealing that bacteriocin production is not uniformly protective for the community [2]."
+    },
+    {
+     "heading": "Recovery varies between individuals and regimens",
+     "text": "In healthy adult volunteers given four commonly used antibiotic regimens, species richness and culturable bacteria fell acutely; most microbiomes returned to pre-treatment richness after two months, but with altered taxonomy, resistome and metabolic output and increased resistance burden. Azithromycin delayed recovery and increased compositional distance, and a subset of volunteers had persistent diversity reduction with compositional similarities to intensive-care patients [3]. In 662 Danish infants and 217 young adults, gut resistomes showed a bimodal distribution driven by E. coli composition; antibiotic treatment reduced bacterial diversity and raised resistance-gene and plasmid abundances, and effects lasted longer in adults than infants [4]."
+    },
+    {
+     "heading": "Ecology of recovery: competition, metabolites and diet",
+     "text": "A modelling framework argues that the microbiome influences resistance emergence, transmission and persistence through resistance-gene reservoirs, microbial competition and community-mediated selection, processes poorly represented in traditional models focused on pathogen genetics [5]. Dietary fibre deprivation in gnotobiotic mice colonised with a synthetic human gut microbiota caused the microbiota to consume host mucus glycoproteins, eroding the colonic mucus barrier and promoting lethal colitis by Citrobacter rodentium [6]. These results show that community-level competition and nutrient supply set how fast a disturbed gut ecosystem returns to a resistant state."
+    }
+   ],
+   "limitations": [
+    "Lantibiotic production is strain- and condition-specific; gene cluster presence does not guarantee expression in the gut, so metagenomic carriage may misclassify producers.",
+    "Hospitalised patients differ in diet, illness severity and antibiotic class, all of which affect recovery; the association could be confounded by indication.",
+    "Resistant commensals may simply be more abundant generally, so carriage of lanthipeptide clusters could mark a lineage that is common in hospitals rather than causing dysbiosis.",
+    "Animal evidence uses a single Blautia pseudococcoides strain [2]; effects of other lantibiotics and other communities are unknown, and mouse colonisation resistance differs from human.",
+    "In a resilient microbiome, lantibiotic production could also exclude pathogens; the net effect could be protective rather than harmful."
+   ],
+   "followups": [
+    "Re-analyse longitudinal stool metagenomes from tuberculosis treatment and healthy-volunteer cohorts for resistance mutations and lanthipeptide clusters in the same metagenome-assembled genomes, and test prediction of recovery time.",
+    "In mice, compare isogenic lantibiotic-producing and non-producing resistant commensal strains for post-antibiotic recovery and K. pneumoniae colonisation.",
+    "Test whether dietary fermentable fibre or a defined non-bacteriocinogenic resistant consortium restores diversity.",
+    "Measure lantibiotic expression directly by metatranscriptomics after antibiotics."
+   ],
+   "data_sources": [
+    "NCBI SRA/ENA: longitudinal gut metagenomes from tuberculosis treatment and healthy-volunteer antibiotic cohorts [1,3]",
+    "Danish infant and adult gut metagenome datasets from [4]",
+    "curatedMetagenomicData and GMrepo databases of human gut metagenomes",
+    "antiSMASH, BAGEL and DefenseFinder for lanthipeptide and resistance gene annotation in metagenome-assembled genomes"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "microbiome",
+    "resistome",
+    "lantibiotics",
+    "dysbiosis",
+    "colonization resistance"
+   ],
+   "bridge": "Ecology: interference competition and priority effects in community assembly",
+   "related": []
+  },
+  {
+   "id": "BIO-03-26",
+   "refs": [
+    "U01444",
+    "G00090",
+    "R01132",
+    "C06348",
+    "E03279",
+    "K00079"
+   ],
+   "title": "Aridity sets an environmental resistance baseline that clinical AMR forecasts currently omit",
+   "card_short": "Aridity: a missing climate term in AMR forecasts",
+   "card_text": "Drought concentrates natural antibiotics in soil and selects resistant bacteria, and hospital resistance across 116 countries tracks local aridity. This may be a causal environmental baseline, mediated by broad efflux mechanisms, so within-country drought anomalies should raise resistance without any change in prescribing.",
+   "significance_if_true": "Forecasts of antimicrobial resistance to 2050 shape investment and policy, and they are built from genomes, prescribing and socioeconomic indicators. If aridity causally raises the resistance baseline, then climate change is an unmodelled driver of the resistance crisis, and countries facing aridification should expect rising resistance regardless of stewardship success. The hypothesis also links two usually separate literatures, environmental microbiology and clinical surveillance, and predicts which resistance phenotypes will respond to climate.",
+   "conjecture": "Aridity is a causal, mechanism-specific driver of clinical antimicrobial resistance. Bacteria from drier soils will be enriched for broad mechanisms such as multi-substrate efflux rather than drug-specific enzymes; within-country drought anomalies will predict later rises in resistance; and adding aridity to genomic-socioeconomic forecasts will improve projections to 2050 at unchanged antibiotic consumption.",
+   "summary": "Antimicrobial resistance is usually modelled as a function of antibiotic use and health-system quality. Recent work adds an environmental axis. Across regions and soil types, drought was associated with metagenomic signatures of enrichment for antibiotic producers, and experimental drought concentrated natural antibiotics and shifted selection toward resistant bacteria; hospital resistance correlated strongly with local aridity across 116 countries after controlling for regional income [1].\nForecasting has not caught up. A recent model integrated 45,616 bacterial genomes from 16 pathogens, 298,178 resistance profiles and 1,112 social, economic and environmental indicators from 127 countries, projecting 210 pathogen-specific traits to rise by 2050, the 32 most critical tied to socioeconomic disparity [2]. Resistance already accounts for an estimated 4.95 million deaths associated with and 1.27 million deaths caused by resistant bacteria [4]. One Health surveillance connects humans, animals, wildlife and environment [3], but climate is rarely a quantitative covariate.\nThe hypothesis proposes that aridity acts as an environmental filter raising the baseline level of resistance, traceable through mechanism. A screen of more than 1,000 marketed drugs against 40 gut strains found antibiotic and non-antibiotic susceptibility to correlate across species, implying shared mechanisms [6], and metabolic models show drug and nutrient levels determine which resistance mechanism prevails [5]. If drought selects broad mechanisms, the signature should appear in efflux-linked phenotypes. Confirming observations are a within-country link between drought anomalies and later resistance, and better forecasts after adding aridity.",
+   "evidence": [
+    {
+     "heading": "Drought enriches resistance in soil and hospitals",
+     "text": "Across various geographic regions and soil types, drought conditions were consistently associated with metagenomic signatures of enrichment for antibiotic producers. Experimentally, drought-induced lowering of water content concentrated natural antibiotics, intensifying selection against sensitive strains and favouring resistant bacteria. Using clinical surveillance data from 116 countries, the authors showed that average hospital antibiotic resistance frequency is strongly correlated with the local aridity index, even after controlling for regional income differences [1]."
+    },
+    {
+     "heading": "Forecasts rely on genomes and socioeconomic indicators",
+     "text": "A machine-learning and forecasting approach integrated genomics, antibiotic phenotyping and socioeconomic and environmental variables for 45,616 bacterial genomes from 16 pathogens, 298,178 resistance profiles and 1,112 social, economic and environmental indicators across 127 countries. It identified 210 pathogen-specific resistance traits projected to increase by 2050, of which the 32 most critical rising traits were strongly linked to indicators of socioeconomic disparity, using structure-aware mixed-effects models with cluster-grouped cross-validation [2]. An estimated 4.95 million deaths were associated with drug-resistant pathogens and 1.27 million were caused by resistant bacterial pathogens [4]."
+    },
+    {
+     "heading": "One Health surveillance has not quantified climate",
+     "text": "A One Health perspective on genomic surveillance for antimicrobial resistance stresses that resistance is shaped by interactions among humans, companion and food-producing animals, wildlife, insects and the environment, and that genomic technologies now allow monitoring across these compartments [3]. However, environmental variables are seldom entered as quantitative, time-resolved exposures in clinical resistance models, and climate projections are not standard inputs to national resistance forecasts, leaving an aridity effect unmeasured even if it exists."
+    },
+    {
+     "heading": "Why the effect should be broad rather than drug-specific",
+     "text": "Screening more than 1,000 marketed drugs against 40 representative human gut bacterial strains found that 24% of drugs with human targets inhibited growth of at least one strain, and that susceptibility to antibiotics and to human-targeted drugs correlates across bacterial species, suggesting common resistance mechanisms that were verified for some drugs [6]. Metabolic fitness modelling shows that growth costs of resistance mutations and the prevalent resistance mechanism depend on drug and nutrient levels, with regulatory responses favoured at low dosage and distinct metabolic and permeability changes at higher thresholds [5]. Stress-driven selection is therefore expected to favour general mechanisms."
+    }
+   ],
+   "limitations": [
+    "Aridity correlates with poverty, temperature, population density and health-system capacity; income was controlled in the original analysis, but other confounders could remain.",
+    "Drought could increase resistance simply by concentrating human or animal waste and antibiotic residues in water and soil, not by concentrating natural antibiotics; the mechanism matters for prediction.",
+    "Clinical surveillance data are aggregated at national level; ecological correlations can differ from within-country, within-host effects.",
+    "The causal role of efflux and broad cross-resistance is inferred by analogy; drought could instead select specific genes that are irrelevant to clinical drugs.",
+    "Aridity is slow-moving and collinear with other climate variables such as temperature, so separating it from warming will require careful causal designs."
+   ],
+   "followups": [
+    "Test whether metagenomes from soils along natural aridity gradients are enriched for clinical-class efflux genes relative to drug-specific enzymes.",
+    "Use within-country drought anomalies (for example standardised precipitation evapotranspiration indices) in a difference-in-differences or distributed-lag design against national resistance surveillance.",
+    "Add aridity and drought indices to the forecasting framework of [2] and compare out-of-sample prediction.",
+    "In soil microcosms, vary water content and measure cross-resistance profiles of evolved bacteria against clinical antibiotics."
+   ],
+   "data_sources": [
+    "WHO GLASS (Global Antimicrobial Resistance and Use Surveillance System) national resistance data",
+    "Soil metagenomes from global aridity transects in NCBI SRA/ENA (for example NEON soil sampling and Earth Microbiome Project data)",
+    "Standardised precipitation evapotranspiration index (SPEI), ERA5 climate reanalysis and the Global Aridity Index (CGIAR-CSI)",
+    "BV-BRC genome database with linked susceptibility phenotypes for cross-resistance mechanism analysis",
+    "World Bank socioeconomic indicators"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "antimicrobial resistance",
+    "climate",
+    "aridity",
+    "One Health",
+    "forecasting"
+   ],
+   "bridge": "Earth system science: aridity as a stress gradient and filter in soil ecology",
+   "related": [
+    "BIO-03-25"
+   ]
+  },
+  {
+   "id": "BIO-03-27",
+   "refs": [
+    "U01779",
+    "U00716",
+    "I01006",
+    "C10631",
+    "C09834",
+    "T00177",
+    "I01783"
+   ],
+   "title": "Silencing active HIV proviruses lets short-lived CD8 T cells differentiate and shrink the reservoir",
+   "card_short": "Quieting active proviruses restores CD8 control",
+   "card_text": "Suppressive HIV therapy leaves some proviruses transcribing viral RNA. This residual antigen may not be merely inflammatory: it keeps HIV-specific CD8 T cells short-lived and poorly functional. Silencing proviral transcription, for example via metformin-induced DDIT4, may let these cells mature and accelerate reservoir decay.",
+   "significance_if_true": "The transcriptionally active HIV reservoir is treated as a source of inflammation, and silencing it has been proposed mainly to reduce immune activation. If residual transcription also holds HIV-specific CD8 T cells in a dysfunctional state, then silencing is a form of immunotherapy: it could restore the very cells needed to clear reactivating reservoir cells. This reframes the goal of transcriptional silencing, predicts synergy with immune-based interventions, and offers a measurable immunological readout for clinical trials of silencing drugs.",
+   "conjecture": "Low-level transcription from the transcriptionally active HIV reservoir tonically stimulates T-cell receptors, holding HIV-specific CD8 T cells in a short-lived, poorly differentiated state. Silencing proviral transcription via metformin-induced DDIT4 will release this brake: these CD8 T cells will gain effector differentiation and cytolytic capacity, and the inducible reservoir will decay faster than reduced inflammation alone explains.",
+   "summary": "Antiretroviral therapy suppresses plasma viraemia but not the reservoir. A subset of proviruses continues to be transcribed; this transcriptionally active reservoir is usually discussed as a driver of chronic immune activation, with transcriptional inhibitors proposed to silence it [1]. Its effect on HIV-specific immunity is less appreciated.\nObservations link active transcription to T-cell quality. After two years of therapy, the magnitude of CD8 T cells specific for Gag, Pol, Nef and Vif was positively associated with the active reservoir measured as cell-associated RNA, and high HIV DNA strongly associated with maintenance of short-lived HIV-specific CD8 T cells regardless of when therapy began [2]. In non-suppressible viremia on therapy, plasma virus came from expanded producer proviruses, and these individuals had significantly lower HIV-specific CD8 T-cell responses than untreated viremic controllers with similar viral loads [4].\nMultiomic analysis of 75 people across four treatment-interruption cohorts found that delayed rebound was not associated with intact HIV but with DDIT4 and ZNF254 expression in CD4 T cells; both suppressed HIV expression, and metformin induced DDIT4 and suppressed HIV expression in primary cells and cells from suppressed donors [3]. Yet on average only about 6% of the death of cells carrying intact proviruses is attributable to HIV-specific factors [6], and infected cells with accessible provirus appear poised for reactivation [7]. The new hypothesis is that silencing acts partly as immunotherapy: withdrawing tonic antigen releases CD8 T cells to differentiate and kill reactivating cells. It predicts that reservoir decay after silencing will exceed that expected from reduced inflammation and will track CD8 differentiation.",
+   "evidence": [
+    {
+     "heading": "The active reservoir is associated with CD8 dysfunction",
+     "text": "Among people treated for acute or chronic HIV infection, the magnitude of CD8 T cells specific for Gag, Pol, Nef and Vif was positively associated with the active reservoir size during therapy, measured as cell-associated RNA. High HIV DNA levels strongly associated with maintenance of short-lived HIV-specific CD8 T cells regardless of when therapy was started, although sustained HIV-specific CD8 responses correlated with a greater reduction of integrated provirus. The authors conclude that the active reservoir maintains the magnitude of HIV-specific CD8 T cells while preventing their differentiation into functional cells [2]."
+    },
+    {
+     "heading": "Producer proviruses and weak CD8 responses",
+     "text": "In eight people with non-suppressible HIV viremia on therapy without adherence problems or significant drug resistance, plasma sequences came from large clones of producer proviruses with no evidence of evolution over time in those with longitudinal samples. Integration sites of producer proviruses were enriched near the activating H3K36me3 mark, and CD4 T cells showed upregulation of anti-apoptotic genes and downregulation of pro-apoptotic and type I and II interferon pathways. Participants with non-suppressible viremia had significantly lower HIV-specific CD8 T-cell responses than untreated viremic controllers with similar viral loads [4]."
+    },
+    {
+     "heading": "Silencing strategies and their reach",
+     "text": "Persistence of the transcriptionally active HIV reservoir has been linked to chronic immune activation and inflammation in people with HIV, and supplementing antiretroviral therapy with HIV transcriptional inhibitors has been proposed to silence it [1]. In 75 people with HIV suppressed on therapy across four treatment-interruption cohorts, delayed rebound was not associated with intact HIV but with expression of the mTOR inhibitor DDIT4 and the zinc-finger protein ZNF254 in CD4 T cells; both suppressed HIV expression in vitro and in vivo, and metformin induced DDIT4 and suppressed HIV expression in primary cells and in cells from suppressed donors [3]."
+    },
+    {
+     "heading": "Reservoir decay is slow and immune activation can shift it",
+     "text": "In the phase 1 CITN-12 trial of pembrolizumab in 30 people with HIV and cancer, therapy was followed within 24 hours by expansion of proliferating HIV-specific effector CD8 T cells and a decline in plasma TGF-beta; 9 of 14 participants tracked to end of treatment showed early and sustained induction of interferon-stimulated genes, antiviral restriction factors and Toll-like receptor signalling together with a reduction in the HIV reservoir [5]. Modelling of clonal dynamics in 51 individuals estimated that on average only about 6% of the death of cells carrying intact proviruses is due to HIV-specific factors [6], and single-cell multiomics shows accessible proviruses are poised for reactivation [7]."
+    }
+   ],
+   "limitations": [
+    "The association between active reservoir size and CD8 phenotype is cross-sectional and could be reversed: dysfunctional CD8 responses may fail to control transcription, allowing a larger active reservoir.",
+    "Metformin and DDIT4 act on T-cell metabolism as well as on HIV transcription, so any CD8 effect would be hard to attribute to antigen withdrawal alone.",
+    "If silencing is incomplete, residual antigen could continue to stimulate without enough transcription for immune recognition, leaving CD8 dysfunction unchanged.",
+    "Anti-PD-1 [5] acts directly on T cells and interferon pathways; the model would be strengthened by studying a pure transcriptional inhibitor without immune effects.",
+    "Latency-reversing 'shock and kill' strategies depend on transcription, so the hypothesis predicts antagonism with silencing that needs direct testing."
+   ],
+   "followups": [
+    "In suppressed people given a transcriptional silencer such as metformin, measure HIV-specific CD8 differentiation and cytolytic markers and relate them to reservoir decay.",
+    "In vitro, culture HIV-specific CD8 T cells with cells carrying transcriptionally active versus fully silent proviruses, remove the stimulus and test differentiation and killing.",
+    "Test sequencing transcriptional silencing followed by latency reversal or anti-PD-1 against either alone in animal models.",
+    "Determine whether baseline frequencies of short-lived HIV-specific CD8 cells predict who responds to silencing with reservoir decay."
+   ],
+   "data_sources": [
+    "ATI cohort datasets CLEAR, TEACH, REDUC and A5345 with multiomic profiles [3]",
+    "CITN-12 trial (NCT02595866) longitudinal samples and transcriptomes [5]",
+    "NCBI GEO: single-cell multiomic datasets of the HIV reservoir [7] and CD8 T-cell transcriptomes during therapy [2]",
+    "AIDS Clinical Trials Group repository for longitudinal HIV-specific CD8 T-cell and reservoir measurements"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "HIV",
+    "transcriptionally active reservoir",
+    "CD8 T cells",
+    "metformin",
+    "immune activation"
+   ],
+   "bridge": "Tumour immunology: relieving tonic TCR signalling to restore CD8 T-cell differentiation",
+   "related": [
+    "BIO-03-22"
+   ]
+  }
+ ]
+}

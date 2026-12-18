@@ -1,0 +1,55 @@
+# Writing brief — chapter 16 · Development, stem cells and regeneration · batch 2 of 6
+
+**Field** `molecular` — Molecular & Cellular Life · **Chapter slug** `development-stem-cells` · **File to write** `hypotheses/MOL/development-stem-cells-2.json`
+**Corpus code filters for this chapter** M,G
+**Sub-topics to cover across the 6 batches of this chapter:** embryonic development, cell fate, stem cell niche, differentiation, organogenesis, regeneration, developmental timing, morphogen, organoid
+**Your ids:** `MOL-16-10`, `MOL-16-11`, `MOL-16-12`, `MOL-16-13`, `MOL-16-14`, `MOL-16-15`, `MOL-16-16`, `MOL-16-17`, `MOL-16-18`. **Your batch's primary sub-topic:** cell fate. Secondary angles for this batch: stem cell niche, differentiation, regeneration. (Each of the six batches of this chapter is assigned a different primary sub-topic and is written independently; stay mostly in your lane, but range across mechanisms, scales and neighbouring disciplines.)
+
+## Output format
+A single JSON object `{"chapter": "development-stem-cells", "batch": 2, "hypotheses": [ ...9 objects... ]}`. Every hypothesis object uses **exactly these keys**:
+
+| key | type | requirement |
+|---|---|---|
+| `id` | string | one of your ids above, in order |
+| `refs` | list of 6–12 strings | corpus ref ids of the **cited** papers, in the order of your numbered reference list. Must exist in the corpus (verify with `--list-refs`). First 3–5 should be the 2021–2026 anchor papers (target journals) that make this urgent; add 1–3 `K…`/`L…` pre-2021 classics where genuine; add 1–2 papers from a different discipline or journal family (cross-field bridge) for most entries. No duplicates. |
+| `title` | string | ≤ 110 chars. A crisp declarative conjecture. Specific molecule, cell type, system or mechanism when possible; sentence case; no "we hypothesize that". |
+| `card_short` | string | ≤ 48 chars. A short postcard label. |
+| `card_text` | string | 1–2 sentences (120–320 chars). The whole conjecture in plain words. |
+| `significance_if_true` | string | 2–4 sentences (350–750 chars). Start from the big question it answers and why it matters — conceptual, clinical, technological or societal. No hype. |
+| `conjecture` | string | 1–2 sentences (180–420 chars). The precise, falsifiable statement: system, mechanism, direction, and predicted size/effect where possible. |
+| `summary` | string | 1–3 paragraphs (800–1700 chars). What is known, what exactly is new here, the logic from evidence to hypothesis, and the key observation that would confirm it. Inline citations as [1], [1,3]. |
+| `evidence` | list of 2–4 objects | each `{"heading": str (≤ 64 chars), "text": str (380–950 chars)}`. Each strand cites actual findings of the cited papers with inline [n]: concrete gene, protein, drug, cohort, dataset, result or effect size **as reported in what you read**. Never invent a number; if the abstract has none, describe qualitatively. |
+| `limitations` | list of 3–5 strings | each 1–2 sentences: a **specific** pitfall or alternative explanation for *this* hypothesis (confounding, reverse causation, artifact, model-system gap, dose, specificity, generalisability). No boilerplate. |
+| `followups` | list of 2–4 strings | concrete questions or experiments that follow if it holds, or decide between explanations. |
+| `data_sources` | list of 2–5 strings | public datasets, cohorts, repositories or databases that could test it (real ones, normally ones named in the papers you read): GEO/ArrayExpress/ENCODE/TCGA/GTEx/UK Biobank/FinnGen/gnomAD/HCA/SRA/PRJNA/Zenodo/GISAID/PDB/EMDB/ICGC/CPTAC/DepMap/Materials Project/… with a short phrase on what each contains. |
+| `approach` | string | `wet`, `dry`, or `both` — the main way to test it |
+| `difficulty` | string | `low`, `medium`, or `high` — how hard to test |
+| `topics` | list | 3–6 short topic tags |
+| `bridge` | string | ≤ 90 chars, optional: if the hypothesis explicitly transfers a concept, method, molecule or dataset from another field — Biomedicine, Immunity & Clinical Translation, Brain, Mind & Behaviour, Evolution, Ecology & the Living Planet, Matter, Energy, Computation & Engineering — name it here |
+| `related` | list | optional: 1–3 other ids in *your* batch that are intellectually linked |
+
+## How to read deeply (do this; do not skip)
+Run from the project root `/Users/bdba/Desktop/cursor_project_ww/1219-new-hypotheses-from-everyday-unpadded-research`:
+- `python3 pipeline/search.py "free text query" --n 12 --chars 500` — TF-IDF semantic search over 84,750 papers (2021–2026 target journals + pre-2021 classics). Filters: `--journal nature,science,cell,nat-medicine,nejm,lancet,jama,...` `--code M,G` `--year 2021-2026` `--full` for the complete abstract `--classic` for pre-2021 classics only `--exclude-refs X01234,K00017`. Takes ~2 s per call.
+- `python3 pipeline/search.py --list-refs X01234,K00017 --chars 1200` (add `--full`) — verify exact title/journal/year/abstract before citing.
+- Pre-mined seeds for this chapter: `data/plan/development-stem-cells.seed.json` — 95 core papers, 26 cross-field bridge papers, 8 classics (700-char abstracts). Read it first: `python3 -c "import json;d=json.load(open('data/plan/development-stem-cells.seed.json'));[print(p['ref'],p['year'],p['journal'],'|',p['title']) for p in d['papers']+d['bridges']+d['classics']]"`.
+
+**Source discipline:** read `data/plan/_sources.md` once before writing (rules for verifying refs, avoiding non-research items, and what to do if the public web is reachable).
+
+Workflow (budget your effort: **aim for about 20 tool calls in total**, then write):
+1. In ONE Bash call, print the seed titles and 700-char abstracts from `data/plan/development-stem-cells.seed.json` (e.g. `python3 -c "import json;d=json.load(open('data/plan/development-stem-cells.seed.json'));[print(p['ref'],p['year'],p['journal'],'|',p['title'],'
+  ',p['abstract'][:420]) for p in d['papers']+d['bridges']+d['classics']]"`). The seeds already give you ~129 grounded papers: 95 core, 26 cross-field bridges, 8 classics.
+2. Run **8–10 searches in total** (batch 2–3 queries per Bash call using a `for q in ...; do python3 pipeline/search.py "$q" --n 8 --chars 450; done` loop to save calls): 3–4 on your primary sub-topic and its mechanisms, 2–3 cross-field (a method or concept from physics/AI/materials/ecology/clinical science/evolutionary theory applied here), 1–2 on tensions ("contradictory", "however", "challenges", "remains unclear", "controversial", "failed", "sex difference", "negative"), and 1–2 for pre-2021 anchors if the seeds' classics are not enough. Use `--full` or `--list-refs X01234,K00017 --full` in one batched call (comma-separated ids) to verify the exact records of every paper you will cite.
+3. Read carefully the full abstracts of the seeds and of your top hits (aim for ~20–30 distinct papers understood, not hundreds skimmed). Then STOP searching.
+4. Think like a scientist at the edge of the field: what does the 2021–2026 literature make **newly possible to conjecture** that nobody has stated? Use mechanisms across scales (molecule → cell → tissue → organism → population → planet) and concepts from other fields. Productive families:
+   - **Mechanistic synthesis**: two solid findings in different sub-fields that have never been connected imply a third. "Because A (field 1) and B (field 2), C should be true."
+   - **Tension resolution**: a contradiction between two solid papers implies a hidden variable (cell state, sex, age, time of day, tissue, diet, microbiome, dose, species, assay). "The discrepancy between X and Y is explained by Z."
+   - **Generalisation / boundary**: a mechanism found in one system (mouse, cell line, one crop, one tumour type) predicts something specific in another (human, another organ, wild population, another crop), or predicts where it must fail.
+   - **Method or concept transfer**: a quantitative tool or idea (causal inference, information theory, network science, ecology's coexistence theory, economics' contract theory, condensed-matter physics, control theory, clinical-trial designs, neuroscience's predictive coding or criticality) applied to a problem where it has not been used.
+   - **Reinterpretation of public data**: testable now by re-analysing existing data (give concrete `data_sources`).
+5. Write 9 **distinct, non-overlapping** hypotheses. Each must be **important** (answers a big question or unlocks an area), **grounded** (rests on real cited findings), **consequential** (you can say what changes if true), and **falsifiable** (some observation would kill it). No vague "more research is needed"; no generic "AI could help"; do not restate a cited paper's own conclusion as the conjecture — the conjecture must go **beyond** the papers and be something a specialist would find genuinely interesting. Avoid hypotheses that only one narrow cell line or one county could care about unless they generalise. Vary the five families above across the batch; include at least 3 entries with a `bridge` string.
+6. Write the file **in a single Bash heredoc** (`cat > hypotheses/MOL/development-stem-cells-2.json <<'JSON' ... JSON`) or a Write tool call. Keep each hypothesis tight: evidence strands 400–800 chars, summary 800–1300 chars, significance 400–650 chars. Do not write a Python script that builds the JSON piecemeal — one heredoc is fastest.
+7. Run `python3 pipeline/validate_hyp.py hypotheses/MOL/development-stem-cells-2.json` once; fix any ERROR (and sensible WARNs such as uncited refs or News/Editorial citations) with a small Edit or a quick sed/python patch; re-run the validator until exit code 0. Then stop and summarise.
+8. Return a concise summary: the 9 titles and one line on the range of fields bridged.
+
+Tone: precise, sober, like the best *Nature* News & Views or a strong grant's Specific Aims; plain English, no marketing adjectives, no overstatement of certainty. All content in **English**. Do not edit files outside your own output file.

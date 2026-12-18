@@ -1,0 +1,153 @@
+# Corpus overview
+
+Total unique records: 84752 across 85 journals, years 2008-2027.
+
+Year counts: 2008:2, 2009:2, 2010:2, 2011:1, 2012:6, 2013:3, 2014:2, 2015:53, 2016:33, 2017:35, 2018:29, 2019:28, 2020:39, 2021:13063, 2022:13473, 2023:13457, 2024:14066, 2025:14425, 2026:16016, 2027:17
+
+Code counts (ref prefix): B:1951, C:14641, E:4231, G:2065, H:961, I:3037, K:208, L:27, M:11961, N:3351, P:3510, R:2614, S:859, T:3775, U:2439, X:29122
+
+Fields:
+- biomed (codes C,I,U,B,S,M)
+- molecular (codes M,G,T,S,P)
+- brain (codes N,H,T,I,M)
+- planet (codes E,U,G,P,T)
+- matter (codes P,T,X,M,N)
+
+Journals:
+- Science: 8603
+- Nature: 7437
+- Nat Commun: 4992
+- Sci Adv: 4485
+- Cell Rep: 3284
+- Cell: 2582
+- Mol Cell: 2371
+- Curr Biol: 2342
+- Neuron: 2193
+- Sci Transl Med: 1909
+- Nat Med: 1872
+- Lancet: 1610
+- Dev Cell: 1446
+- N Engl J Med: 1346
+- Nat Genet: 1340
+- Cell Host Microbe: 1268
+- JAMA: 1240
+- Nat Methods: 1195
+- Nat Mater: 1185
+- Nat Microbiol: 1171
+- Nat Neurosci: 1161
+- Cell Metab: 1148
+- Immunity: 1140
+- Nat Chem: 1116
+- Cancer Cell: 1097
+- Nat Nanotechnol: 1038
+- Nat Ecol Evol: 994
+- Cell Stem Cell: 985
+- Nat Chem Biol: 979
+- Sci Immunol: 972
+- Nat Biotechnol: 964
+- Nat Hum Behav: 961
+- Cell Chem Biol: 957
+- Nat Struct Mol Biol: 952
+- Lancet Infect Dis: 930
+- Nat Immunol: 929
+- Lancet Oncol: 921
+- Nat Plants: 895
+- Nat Cell Biol: 884
+- Med: 874
+- Sci Signal: 859
+- Structure: 858
+- Nat Biomed Eng: 837
+- Nat Metab: 803
+- JAMA Oncol: 799
+- Cell Genom: 725
+- JAMA Intern Med: 718
+- Nat Aging: 711
+- Cell Syst: 649
+- Nat Cancer: 616
+- Nat Rev Immunol: 382
+- Sci Robot: 382
+- Nat Rev Microbiol: 352
+- Nat Rev Genet: 315
+- Nat Rev Mol Cell Biol: 305
+- Nat Rev Cancer: 297
+- Nat Rev Neurosci: 283
+- Nat Rev Chem: 249
+- Nat Rev Drug Discov: 230
+- Nat Rev Dis Primers: 201
+- Nat Phys: 171
+- Nat Mach Intell: 130
+- Science (New York, N.Y.): 40
+- Nature methods: 16
+- Nature medicine: 8
+- Nature biotechnology: 7
+- Nature genetics: 5
+- Nature neuroscience: 5
+- Cancer cell: 4
+- Nature materials: 3
+- The New England journal of medicine: 3
+- Nature immunology: 2
+- Nature chemical biology: 2
+- Nature microbiology: 2
+- Molecular cell: 2
+- Science translational medicine: 2
+- Nature nanotechnology: 2
+- Nature reviews. Immunology: 2
+- Cell metabolism: 1
+- Nature ecology & evolution: 1
+- Cell research: 1
+- Nature reviews. Cancer: 1
+- Nature reviews. Molecular cell biology: 1
+- BMJ (Clinical research ed.): 1
+- Nature reviews. Disease primers: 1
+
+Chapters:
+- tumour-ecosystems: 95 seed, 26 bridge, 8 classic
+- immune-checkpoints-autoimmunity: 95 seed, 26 bridge, 8 classic
+- infection-antimicrobials: 95 seed, 26 bridge, 8 classic
+- vaccines-antibodies-mRNA: 95 seed, 26 bridge, 8 classic
+- cardiometabolic-disease: 95 seed, 26 bridge, 8 classic
+- ageing-geroscience: 95 seed, 26 bridge, 8 classic
+- neuro-psych-clinical: 95 seed, 26 bridge, 8 classic
+- trials-evidence-policy: 95 seed, 26 bridge, 8 classic
+- microbiome-one-health: 95 seed, 26 bridge, 8 classic
+- regenerative-stem-cell-therapy: 95 seed, 26 bridge, 8 classic
+- genome-architecture-regulation: 95 seed, 26 bridge, 8 classic
+- rna-epitranscriptome: 95 seed, 26 bridge, 8 classic
+- proteostasis-structure: 95 seed, 26 bridge, 8 classic
+- organelles-trafficking: 95 seed, 26 bridge, 8 classic
+- cell-cycle-dna-repair: 95 seed, 26 bridge, 8 classic
+- development-stem-cells: 95 seed, 26 bridge, 8 classic
+- synthetic-biology-bioengineering: 95 seed, 26 bridge, 8 classic
+- genomics-evolutionary-genetics: 95 seed, 26 bridge, 8 classic
+- single-cell-spatial-multiomics: 95 seed, 26 bridge, 8 classic
+- signalling-pharmacology: 95 seed, 26 bridge, 8 classic
+- circuits-computation: 95 seed, 26 bridge, 8 classic
+- memory-plasticity: 95 seed, 26 bridge, 8 classic
+- sensation-perception-action: 95 seed, 26 bridge, 8 classic
+- molecules-of-the-brain: 95 seed, 26 bridge, 8 classic
+- cognition-decision-society: 95 seed, 26 bridge, 8 classic
+- psychiatry-mental-health: 95 seed, 26 bridge, 8 classic
+- sleep-circadian-rhythms: 95 seed, 26 bridge, 2 classic
+- pain-interoception-body: 95 seed, 26 bridge, 8 classic
+- brain-aging-disease: 95 seed, 26 bridge, 8 classic
+- neurotech-ai-mind: 95 seed, 26 bridge, 8 classic
+- evolutionary-mechanisms: 95 seed, 26 bridge, 6 classic
+- biodiversity-ecosystems: 95 seed, 26 bridge, 8 classic
+- climate-earth-life: 95 seed, 26 bridge, 8 classic
+- microbial-ecology-evolution: 95 seed, 26 bridge, 8 classic
+- plant-science-agriculture: 95 seed, 26 bridge, 8 classic
+- animal-behaviour-sociality: 95 seed, 26 bridge, 8 classic
+- evolution-of-disease-one-health: 95 seed, 26 bridge, 8 classic
+- sustainability-materials-energy: 95 seed, 26 bridge, 8 classic
+- chemistry-physics-of-life: 95 seed, 26 bridge, 8 classic
+- human-futures-planetary-health: 95 seed, 26 bridge, 8 classic
+- ai-models-scientific-discovery: 95 seed, 26 bridge, 8 classic
+- machine-learning-biology: 95 seed, 26 bridge, 8 classic
+- materials-by-design: 95 seed, 26 bridge, 8 classic
+- energy-storage-conversion: 95 seed, 26 bridge, 8 classic
+- quantum-photonics-computing: 95 seed, 26 bridge, 8 classic
+- soft-matter-biophysics-mechanics: 95 seed, 26 bridge, 8 classic
+- nanomedicine-biosensing: 95 seed, 26 bridge, 8 classic
+- robotics-autonomous-systems: 95 seed, 26 bridge, 8 classic
+- data-computation-methods: 95 seed, 26 bridge, 8 classic
+- engineering-for-health-planet: 95 seed, 26 bridge, 8 classic
