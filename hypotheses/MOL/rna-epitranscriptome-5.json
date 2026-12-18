@@ -1,0 +1,560 @@
+{
+ "chapter": "rna-epitranscriptome",
+ "batch": 5,
+ "hypotheses": [
+  {
+   "id": "MOL-12-37",
+   "refs": [
+    "M06686",
+    "M07446",
+    "X26465",
+    "M03712",
+    "M06776",
+    "M10181",
+    "T02424",
+    "K00030"
+   ],
+   "title": "Back-splice junctions exclude m6A and shield circular RNAs from m6A-triggered ribosome-collision decay",
+   "card_short": "Junction-proximal m6A shield on circles",
+   "card_text": "Every circular RNA carries an exon junction complex at its back-splice junction, and these complexes block m6A within about 100 nt of a junction. Circular RNAs should therefore be less methylated than their linear cognates, with only long, EJC-poor circles exposed to m6A-triggered decay.",
+   "significance_if_true": "Whether the abundance of circular RNAs is actively regulated or merely follows their biogenesis is unresolved, and m6A is the best-understood destabilising mark on RNA. If the exon junction complex at the back-splice junction excludes m6A, then exon architecture alone predicts which circular RNAs are stable, which decay when translated, and which escape decay in tumours with altered splicing. The rule would let designers of circular RNA therapeutics position coding sequence relative to junctions, and it can be tested immediately on existing absolute-quantification m6A and circRNA datasets.",
+   "conjecture": "In human cells, the exon junction complex deposited at the back-splice junction suppresses N6-methyladenosine within roughly 100 nt on either side, so circular RNAs carry lower m6A stoichiometry than the linear mRNA from the same gene; only circles with an EJC-free arc long enough to hold a stalling m6A site decay through the m6A-ribosome-collision-YTHDF pathway.",
+   "summary": "m6A is installed by default at consensus motifs and suppressed locally by exon junction complexes (EJCs), which exclude the mark from about 100 nt on either side of a splice junction [2] and protect exon-junction-proximal coding sequence from methylation [3]. Back-splicing also deposits an EJC at the back-splice junction, and mature circular RNAs retain it: EJCs on circles are positioned near mRNA 3' UTRs to trigger nonsense-mediated decay [1]. Separately, m6A in coding sequence stalls ribosomes, and the resulting collided disomes recruit YTHDF readers and commit the RNA to degradation [4,8]. Circular RNAs are famously long-lived and fold into conformations distinct from their linear cognates [5], but the EJC shield has only ever been mapped on linear exons. The new claim is topological: in a circle, every EJC-bearing junction protects a fixed arc, so short single-exon circles should be almost fully shielded whereas long or internally spliced circles contain an EJC-free central arc. Methylation should be lowest near junctions and highest in that arc. A writer complex is not absent from circles: RBM15, a subunit of the m6A writer complex, promotes circRNA biogenesis and nuclear retention [6], so the hypothesis predicts that the writer can reach circles but is excluded by EJC occupancy. Confirmation would be low absolute m6A stoichiometry on purified circles versus matched linear mRNA, a BSJ-centred trough in m6A, and EJC depletion shortening only the translated, YTHDF2-sensitive half-life of circles. Long-read structure probing shows that isoform-specific folding can change translation [7], another route by which circle geometry could tune the mark.",
+   "evidence": [
+    {
+     "heading": "EJCs exclude m6A within ~100 nt of junctions",
+     "text": "Uzonyi et al. proposed that m6A deposition is exclusion-based: consensus motifs are methylated by default unless they lie within about 100 nt of a splice junction, and evidence points to the exon junction complex (EJC) as the excluding factor; a model built only from motif positions and exon-intron architecture recapitulates measured m6A profiles [2]. He et al., using a massively parallel m6A assay, likewise identify EJCs as m6A suppressors that protect exon-junction-proximal coding RNA, with a range sufficient for average-length internal exons but not for long internal or terminal exons [3]."
+    },
+    {
+     "heading": "Circular RNAs keep an EJC at the back-splice junction",
+     "text": "Back-splicing leaves exon junction complexes on the circular RNA. Boo et al. showed that when a circular RNA pairs with the 3' UTR of an mRNA, these EJCs are positioned near the 3' UTR and trigger EJC-dependent nonsense-mediated decay, which they term circNMD; hundreds of potential circNMD targets were found and exogenous circles programmed to pair with endogenous 3' UTRs lowered the mRNA levels [1]. The same study establishes that the back-splice junction is a genuine EJC-loading junction in mature circles, which is the prerequisite for an EJC-based m6A shield."
+    },
+    {
+     "heading": "m6A stalls translating ribosomes and marks RNA for decay",
+     "text": "Murakami et al. found that m6A is a potent inducer of ribosome stalling, that these stalls produce collided ribosomes in a conformation distinct from other stall contexts, and that the degree of stalling correlates with m6A-mediated mRNA degradation. Stalls are followed by recruitment of YTHDF readers, and reducing stalling or collision (for example by suppressing translation during stress) stabilises m6A-bearing mRNAs [4]. Earlier work established that m6A is reversible and non-stoichiometric and that YTHDF2 shortens m6A-mRNA lifetime while YTHDF1 can promote translation [8], so both the mark and its readers can act on any RNA that is translated."
+    },
+    {
+     "heading": "Writer access, circle geometry and the length prediction",
+     "text": "RBM15, a subunit of the m6A writer complex, was recovered in a tethering screen of 730 RNA-binding proteins as an evolutionarily conserved promoter of circular RNA biogenesis and nuclear retention in fly, mouse and human [6]. Circles can bind such factors yet also fold into intramolecular base pairing that linear cognates cannot form, and that conformation shapes turnover [5]. If EJCs, not writer access, are limiting, then a short single-exon circle should be nearly unmethylated, whereas a long circle should carry m6A only in its central, EJC-free arc and there stall ribosomes and decay. Isoform-specific folding measured by long-read structure probing also affects translation efficiency [7], giving a second, structure-based variable to control for."
+    }
+   ],
+   "limitations": [
+    "EJCs are removed from linear mRNAs by the first translating ribosome, so an EJC-based shield may hold only for untranslated circles and be stripped once an IRES recruits ribosomes; the prediction then applies to the pre-translation window rather than to steady-state translating circles.",
+    "The ~100 nt exclusion range was defined inside coding sequences of mRNAs; on circles the relevant junction is the backsplice site, and the range could differ with UTR context or RNA structure.",
+    "Lower apparent m6A on small circles could be an artefact of short BSJ-spanning reads and linear-RNA contamination in circRNA purification; matched linear:mRNA controls and absolute-quantification methods are needed.",
+    "An alternative explanation for circle stability is simple exonuclease resistance; if EJC depletion changes circle lifetime without changing m6A stoichiometry, nuclease resistance rather than the shield dominates.",
+    "RBM15 might act in circRNA biogenesis as a scaffold rather than through its writer-complex role, in which case writer access to circles is unrelated to their methylation."
+   ],
+   "followups": [
+    "Purify a circle and its cognate linear mRNA from the same gene and compare absolute m6A stoichiometry, testing for a trough within about 100 nt of the back-splice junction.",
+    "Deplete an EJC core subunit, then measure circle half-life under translation-permissive and translation-inhibited conditions and in YTHDF2-knockout cells.",
+    "Insert a 500-800 nt EJC-free arc into an otherwise short circle and ask whether it acquires m6A-dependent, translation-dependent decay.",
+    "Ask whether tumour-specific circular RNAs in splicing-factor mutant cancers carry elevated junction-proximal m6A."
+   ],
+   "data_sources": [
+    "GEO datasets from absolute-quantification m6A mapping (GLORI and similar methods)",
+    "CIRIonco / CIRI3 compendium of differentially spliced circRNAs across 2,535 cancer-related samples",
+    "ENCODE and TCGA RNA-seq for matched linear and circular expression",
+    "SRA/PRJNA nanopore direct RNA sequencing runs with BSJ-spanning reads"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "circular RNA",
+    "m6A",
+    "exon junction complex",
+    "ribosome stalling",
+    "RNA stability"
+   ],
+   "related": [
+    "MOL-12-39",
+    "MOL-12-44"
+   ]
+  },
+  {
+   "id": "MOL-12-38",
+   "refs": [
+    "X09312",
+    "M07537",
+    "X02627",
+    "M06776",
+    "M02417",
+    "X00489",
+    "M06686",
+    "M07836"
+   ],
+   "title": "Endogenous circular RNAs can act as ZSWIM8-CUL3 triggers that degrade microRNAs",
+   "card_short": "Circles that destroy microRNAs, not sponge them",
+   "card_text": "Some circular RNAs pair so extensively with a microRNA, including at its 3' end, that they should be recognised by the ZSWIM8-CUL3 ligase and destroy the microRNA instead of merely sequestering it. Deleting such a circle would then raise, not lower, the abundance and activity of its apparent microRNA target.",
+   "significance_if_true": "The idea that circular RNAs act as microRNA sponges has shaped thousands of studies but sits awkwardly with their low copy number and with evidence that most circles are splicing by-products. Target-directed microRNA degradation is catalytic: a trigger RNA is not consumed and can destroy bound microRNAs repeatedly, so it needs no stoichiometric excess. If circles serve as triggers, stem-loop and seed-based pairing screens misclassify them, a class of cancer-associated microRNA loss becomes explainable by circle abundance, and both microRNA-replacement and circular RNA-based therapies acquire a predictable failure mode.",
+   "conjecture": "In human and mouse cells, endogenous circular RNAs bearing an extended microRNA site (pairing the microRNA 3' region, preferably across the back-splice junction) act as target-directed degradation triggers: they load AGO and recruit ZSWIM8-CUL3, which polyubiquitylates AGO and depletes that microRNA; deleting only the circle's back-splice junction therefore raises the microRNA and its activity.",
+   "summary": "Target-directed microRNA degradation (TDMD) reverses the usual logic of microRNA targeting: an RNA bearing an unusual site, pairing to the microRNA seed and extensively to its 3' region, drives degradation of the microRNA rather than of itself. The ZSWIM8-CUL3 E3 ligase binds AGO shaped by such pairing, polyubiquitylates AGO, and is required for perinatal viability in mice and for the rapid turnover of most short-lived microRNAs [1]. Endogenous triggers are still few: six sites in Drosophila, five in mRNAs and one in the lncRNA Marge, whose loss causes embryonic lethality and cuticle defects [2], and a trigger cluster in the Drosophila transcript Kah for miR-9b and the miR-279 family, in which one trigger uses only minimal 3' pairing [3]. Circular RNAs have never been screened systematically as triggers, although their circular conformation favours distinctive intramolecular pairing and governs their turnover [4], and they engage in extensive base-pairing with linear RNAs [7,8]. The conjecture resolves the stoichiometry objection to circular RNA sponges: most circles are produced by error-prone back-splicing and are unconserved [6], yet a small fraction with the right geometry could regulate a microRNA catalytically. Because AGO2-free microRNA isoforms shortened by one nucleotide at the 3' end accumulate widely in human tumours [5], a further prediction is that ZSWIM8-dependent turnover contributes to this tumour pool. Confirmation would come from back-splice-junction-only deletions raising a cognate microRNA in a ZSWIM8-dependent manner and from ligation-based capture of circle-microRNA-AGO chimeras with 3'-supplementary pairing.",
+   "evidence": [
+    {
+     "heading": "The ZSWIM8-CUL3 ligase defines TDMD",
+     "text": "Farnung et al. used biochemical and cellular assays to show that AGO binding and polyubiquitylation by the ZSWIM8-CUL3 E3 ligase are the key regulatory steps of TDMD. ZSWIM8 is required for murine perinatal viability and for destabilisation of most short-lived microRNAs, and cryo-electron microscopy shows it recognising AGO and RNA conformations shaped by pairing of the microRNA to the trigger. Substrate specificity rests on RNA-RNA, RNA-protein and protein-protein contacts that amount to a two-RNA-factor authentication mechanism [1]."
+    },
+    {
+     "heading": "Endogenous triggers are few and can use sparse pairing",
+     "text": "Kingston, Blodgett and Bartel identified six sites in Drosophila that direct microRNA degradation without collateral target degradation, five in mRNAs and one in a noncoding RNA named Marge; mutations disrupting the pathway are lethal, with many flies dying as embryos, and loss of Marge-directed degradation of miR-310 family microRNAs causes cuticle defects [2]. Hiers et al. found a trigger cluster in the transcript Kah with at least two triggers, against miR-9b and the miR-279 family; one trigger has minimal, non-canonical 3' end base-pairing yet is sufficient, and minimal 3' pairing is required for miR-279 family turnover [3]. Both studies emphasise how scarce and non-obvious endogenous triggers are."
+    },
+    {
+     "heading": "Circular RNAs pair extensively and can survive as triggers",
+     "text": "Circular RNAs are covalently closed and generally far more stable than linear RNAs, and their circular conformation produces intramolecular base pairing absent from the linear transcript, shaping turnover and modes of action [4]. Two lines of evidence show circles engage in extensive intermolecular pairing in cells: circles pair with mRNA 3' UTRs to trigger EJC-dependent nonsense-mediated decay [7], and circZNF609 pairs with CKAP5 mRNA across an area that overlaps the back-splicing junction to boost translation [8]. Xu and Zhang's transcriptome-wide analysis found back-splicing rare, decreasing with splicing output, and more prevalent in species with small effective population size, estimating that more than 97% of observed circRNA production is deleterious [6]. Catalytic TDMD does not require high abundance of the trigger, making a functional minority compatible with this picture."
+    },
+    {
+     "heading": "Tumour microRNA 3'-end isoforms as a TDMD footprint",
+     "text": "Qi et al. report that many human primary tumours accumulate abnormal microRNA isoforms with 1-nt-shorter 3' ends, and that the plant nucleotidyltransferase RDR1 can modify AGO2-free microRNA duplexes with mononucleotides to restore a 2 nt overhang, rescuing AGO2 loading and raising global microRNA levels, with antitumour effects in xenograft models [5]. Those shortened isoforms are usually read as biogenesis errors. If ZSWIM8-dependent degradation leaves trimmed, AGO2-free microRNA ends, tumour TDMD triggered by overexpressed circles would generate exactly such species, and the fraction of shortened isoforms should fall when ZSWIM8 is removed. This is a testable prediction linking cancer microRNA deficiency to circular RNA abundance."
+    }
+   ],
+   "limitations": [
+    "Exonic circle sequence is shared with the linear host mRNA, so any TDMD site not spanning the back-splice junction may act in cis on the linear transcript; a circle-specific effect requires junction-spanning or circle-only pairing and a junction-only deletion.",
+    "Near-perfect pairing in mammals licenses AGO2-catalysed slicing of the target, which would linearise the circle and turn the trigger into a substrate; natural triggers studied so far are unlikely to be cleaved, and cleavage is a competing outcome to test for.",
+    "Most evidence for TDMD comes from Drosophila and from a handful of triggers; the efficiency of natural sites in mammalian cells, where many microRNA families diversify by seed, is unmeasured.",
+    "ZSWIM8 loss alters the levels of many short-lived microRNAs at once, so a rise in one microRNA after circle deletion could be an indirect consequence of altered AGO availability or transcription."
+   ],
+   "followups": [
+    "Make back-splice-junction-only deletions of candidate circles and measure the candidate microRNA by small RNA sequencing with and without ZSWIM8 knockout.",
+    "Re-analyse ZSWIM8-dependent AGO ligation datasets for chimeras between circle sequence and microRNA, scoring 3'-supplementary pairing.",
+    "Score endogenous circle-microRNA sites for the trigger signature (extended 3' pairing, central mismatches) and test whether predicted triggers are enriched among circles that co-vary inversely with microRNAs across tumours.",
+    "Test whether the shortened microRNA 3' ends seen in tumours require ZSWIM8, linking turnover to the tumour isoform pool."
+   ],
+   "data_sources": [
+    "TCGA microRNA-seq (3'-end isoform counts) and RNA-seq",
+    "GEO small-RNA-seq datasets from ZSWIM8-knockout cells and mice",
+    "ENCODE small RNA-seq across human cell types",
+    "ENCORI / CLASH datasets for AGO-RNA chimeras",
+    "MirGeneDB curated microRNA families"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "circular RNA",
+    "microRNA",
+    "target-directed miRNA degradation",
+    "ZSWIM8",
+    "AGO2"
+   ],
+   "related": [
+    "MOL-12-42"
+   ]
+  },
+  {
+   "id": "MOL-12-39",
+   "refs": [
+    "X04165",
+    "M03826",
+    "M08263",
+    "M03712",
+    "T01019",
+    "M07965",
+    "T01763",
+    "T00727",
+    "X14396",
+    "X14395"
+   ],
+   "title": "Rolling-circle translation on circular RNAs keeps ribosomes colliding, engaging RQC before Gcn2",
+   "card_short": "Circles as collision engines for ribosome QC",
+   "card_text": "Ribosomes translating a circular RNA never reach a stop codon, so trailing ribosomes should catch stalled ones. This collision stream should preferentially engage ribosome quality control, which antagonises Gcn2, letting rolling-circle translation buffer the stress response until quality control saturates.",
+   "significance_if_true": "Rolling-circle translation is the engine of circular RNA vaccines and of proposals for circular RNA therapeutics, and it is the normal fate of many endogenous circles. If its main constraint is ribosome collision handling rather than initiation, then yields are capped by quality control capacity, and changes in circular RNA translation would be felt as changes in stress-response state, not only in protein output. The hypothesis links two previously separate literatures, ribosome quality control and the integrated stress response, through a template geometry that cells already produce, and it predicts how much circular translation a cell can tolerate before it mounts an ATF4 programme.",
+   "conjecture": "Translation of stop-codonless circular RNAs by rolling-circle translation sustains a continuous flux of collided ribosomes; at low flux this engages ZNF598-dependent quality control, which suppresses Gcn2, whereas high flux or limiting quality control converts the same collisions into Gcn2-eIF2alpha signalling, so the circular translation rate acts as a rheostat of the integrated stress response.",
+   "summary": "Endogenous and synthetic circular RNAs can be translated without a cap: IRES-like hexamers are enriched in endogenous circles, and mass spectrometry indicates that half of translatable endogenous circles undergo rolling-circle translation, with mostly low-abundance products [1]; thousands of candidate IRES elements and hundreds of circle-encoded proteins are reported [6]. Viral-IRES circles translated by rolling circles gave 7,000-fold better output than earlier designs [5], cap-bearing circular mRNAs also roll [7], and nucleoside-modified circles translated this way outperform mRNA vaccines in mice [8]. What limits rolling-circle translation is unknown. Single-ribosome imaging on stopless circular RNAs showed frequent collisions, but transient ones escape quality control and even help translation by reducing pausing [2]. Persistent collisions are read by ribosome quality control, which shares the collision signal with the integrated stress response kinase Gcn2: activating quality control suppresses Gcn2, both respond to the same stalling agents, and inactivating one overactivates the other [3]. Coding-sequence m6A stalls ribosomes and creates collided disomes with a distinctive conformation [4], and collided disomes are ancient platforms recruiting collision-specific nucleases and ATPases [9,10]. The new synthesis: a circle is a collision generator by construction, since ribosomes cannot terminate, so the collided fraction is set by stalling rate and ribosome load. The prediction is a biphasic stress response, quality-control-dependent at low translation and Gcn2-dependent above a threshold lowered by depleting ZNF598, which would explain why rolling-circle yields plateau.",
+   "evidence": [
+    {
+     "heading": "Rolling-circle translation is common and efficient",
+     "text": "Fan et al. identified 97 overrepresented hexamers that drive cap-independent circular translation, found them enriched in endogenous circles, and, using mass spectrometry, detected hundreds of circle-encoded peptides, most of low abundance because of rapid degradation; by mass spectrometry, 50% of translatable endogenous circles undergo rolling-circle translation, and mutating the IRES-like element in one circle reduced its translation [1]. Chen et al. reported more than 17,000 candidate circular IRES elements requiring 18S rRNA complementarity and a structured element, extensive IRES-ribosome association, and hundreds of tissue-specific circle-encoded proteins [6]. Du et al. showed that ribosomes read through highly structured viral IRES elements, raising rolling-circle translation efficiency more than 7,000-fold over previous constructs [5]."
+    },
+    {
+     "heading": "Ribosomes on circles collide, and the cell reads collisions",
+     "text": "Madern et al. imaged individual ribosomes on stopless-ORF circular RNAs and found frequent transient collisions; unlike persistent collisions, these escaped quality control and instead promoted productive translation by reducing pausing, a behaviour they called ribosome cooperativity that also reduced ribosome recycling by quality control [2]. In yeast, Yan and Zaher showed that Hel2-dependent ribosome quality control suppresses Gcn2 activation: both respond to the same stalling agents, maximal Hel2 activation occurs at a lower stalling frequency, each pathway overactivates when the other is lost, and the stress-response kinase prefers ribosomes with a vacant A site [3]."
+    },
+    {
+     "heading": "Stalling signals on circles: m6A and collision sensors",
+     "text": "Murakami et al. showed that m6A is a potent inducer of ribosome stalling, that stalls yield collided ribosomes in a unique conformation, that the extent of stalling tracks m6A-mediated decay, and that slowing translation during stress stabilises m6A-bearing mRNAs [4]. On a linear mRNA a stall ends when the ribosome resumes or is rescued; on a circle, every ribosome behind a stall has no exit and must queue, so the collided fraction should rise with ribosome load. Collided disomes are conserved and recruit collision-activated rescue factors: SmrB cleaves mRNA upstream of stalled ribosomes to enable rescue [9], and the MutS-family ATPase MutS2 senses collisions and promotes alanine-tail addition to nascent chains [10]. Collision-sensing machines, not initiation, may therefore set the upper limit of rolling-circle output."
+    },
+    {
+     "heading": "Therapeutic rolling-circle translation makes the question urgent",
+     "text": "Fukuchi et al. built circular mRNAs with a covalently attached internal m7G cap that translate more efficiently than IRES-containing circles and can also roll, with a hybridised cap oligonucleotide raising translation more than 50-fold [7]. Wang et al. drove rolling-circle translation of fully nucleoside-modified circles with a cap-independent translation enhancer from black beetle virus; the resulting vaccine outperformed an N1-methylpseudouridine mRNA vaccine against tumours in mice and a GLP-1-encoding version lowered blood glucose comparably to semaglutide [8]. These formats produce long, endlessly recycled translation products in vivo, which is precisely the regime in which collision load should accumulate and be sensed."
+    }
+   ],
+   "limitations": [
+    "The antagonism between ribosome quality control and Gcn2 was shown for Hel2 in budding yeast; whether human ZNF598 suppresses GCN2 equivalently, and at what collision density, is untested.",
+    "Transient collisions on stopless circles escape quality control and aid translation [2], so the baseline rolling state may produce no persistent collisions at all unless a stall is introduced; the hypothesis concerns only the stalled fraction.",
+    "Exogenous circular RNAs also engage innate RNA sensors and PKR, which independently phosphorylate eIF2alpha; stress signatures after circle delivery could be immune, not collision-derived.",
+    "Ribosome profiling on circles is sparse and roll-around footprints can be misassigned, so collision load on endogenous circles is poorly measured.",
+    "The threshold could be set by ribosome rescue, the release of stalled ribosomes, rather than by quality control."
+   ],
+   "followups": [
+    "Use stopless-ORF circles with defined stall sites in human cells, with and without ZNF598 depletion, and measure protein yield alongside ATF4 induction and eIF2alpha phosphorylation across a titration of ribosome load.",
+    "Test whether inhibiting quality control converts rolling-circle translation from stress-neutral to Gcn2-dependent, and whether GCN2 loss restores yield.",
+    "Compare cap-initiated circular mRNAs with IRES-initiated circles of identical coding sequence to separate initiation mode from collision load.",
+    "Ask whether tumours with high endogenous circle translation show lower basal ATF4 and altered sensitivity to quality control inhibition."
+   ],
+   "data_sources": [
+    "GEO ribosome profiling and disome profiling datasets",
+    "DepMap CRISPR screens (ZNF598, EIF2AK4/GCN2 and YTHDF2 dependencies)",
+    "SRA/PRJNA sequencing data from circular RNA vaccine studies in mice",
+    "TCGA expression data for ATF4 target signatures versus circular RNA abundance"
+   ],
+   "approach": "wet",
+   "difficulty": "medium",
+   "topics": [
+    "circular RNA",
+    "rolling-circle translation",
+    "ribosome collisions",
+    "ribosome quality control",
+    "integrated stress response"
+   ],
+   "related": [
+    "MOL-12-37",
+    "MOL-12-40"
+   ]
+  },
+  {
+   "id": "MOL-12-40",
+   "refs": [
+    "X17782",
+    "M11268",
+    "M11017",
+    "M05297",
+    "T01019",
+    "M07965",
+    "T01823",
+    "M08941"
+   ],
+   "title": "Ribosome rRNA-modification states gate IRES-driven rolling-circle translation of circular RNAs",
+   "card_short": "Modified ribosomes that let circles roll",
+   "card_text": "Ribosomes differ in rRNA pseudouridylation and 2'-O-methylation, marks that change with cell state. Reading a structured entry site and rolling around a circle may demand more of this chemistry than cap-dependent translation, so MYC-high cells would translate circles selectively better.",
+   "significance_if_true": "Ribosome heterogeneity has been proposed as a layer of translational control, but few mRNAs are known to depend on specific rRNA modification states, and almost none are assigned to a defined initiation route. If IRES-driven rolling-circle translation depends on rRNA chemistry, then the yield of circular RNA vaccines and therapeutics becomes a property of the ribosome pool of the target cell, which varies with MYC activity, differentiation and tissue. It would give a molecular reason for the cell-type selectivity of circular RNA translation, suggest that rRNA-modifying enzymes modify circular RNA phenotypes, and link the biology of specialised ribosomes to a fast-growing class of RNA drugs.",
+   "conjecture": "In human cells, site-specific rRNA modification state, including pseudouridylation and 2'-O-methylation, modulates IRES-driven rolling-circle translation of circular RNAs more strongly than cap-dependent translation of linear mRNAs; programmes that remodel these sites, notably MYC-driven changes in 2'-O-methylation, therefore selectively raise the protein yield of circular RNAs.",
+   "summary": "Ribosome rRNA modification state varies and can give ribosomes specialised functions. Pseudouridylation stabilises functional motifs through water-mediated contacts with the phosphate backbone, and pseudouridine-free ribosomes show abnormal inter-subunit movements [2]; when hypopseudouridylated ribosomes translate a structured viral IRES, they favour a rare, unconducive decoding conformation, partly rescued by modification at the P-site uridine [1]. Second, 2'-O-methylation of rRNA is heterogeneous among human ribosomes, responds to MYC, and its ablation at one site alters translation of select mRNAs [3]; these marks change in patterned ways during brain development and stem-cell differentiation, one site modulates neuronal differentiation, FMRP association and WNT-pathway mRNA translation [4]. Circles rely on internal ribosome entry sites or cap-like structures that must engage the decoding centre and be read through: structured elements and 18S rRNA complementarity drive circular translation [6], and ribosomes read through structured viral IRES elements during rolling-circle translation, raising efficiency more than 7,000-fold [5]. A branched cap lets circles translate without any IRES, a control route that bypasses the proposed dependency [7], and tumour cells in acidic cores already swap a ribosomal protein isoform to alter translation [8]. The new hypothesis: rRNA chemistry should matter most where the ribosome must open a structured start and keep going on a closed template. Confirmation would be a widened gap between IRES-driven and cap-driven reporters in cells with altered rRNA-modification machinery, mirrored by RiboMeth-seq and pseudouridine mapping of translated ribosome pools.",
+   "evidence": [
+    {
+     "heading": "Pseudouridine sets the ribosome decoding conformation",
+     "text": "Zhao et al. solved eight cryo-electron microscopy structures of ribosomes bound to the Taura syndrome virus IRES in multiple functional states, comparing modified with hypopseudouridylated ribosomes. Pseudouridine-free ribosomes showed widespread loss of pseudouridine-mediated interactions through water and long-range base pairings, and with eEF2 and GTP hydrolysis favoured a rare, unconducive conformation for decoding that was partially recouped in ribosomes retaining modification at the P-site uridine [1]. An earlier pair of structures of fully modified versus pseudouridine-free yeast ribosomes showed water-mediated stabilisation of key motifs by pseudouridine and abnormal inter-subunit movements in its absence, a plausible basis for translation deficiencies seen with human DKC1 mutations [2]."
+    },
+    {
+     "heading": "rRNA 2'-O-methylation is heterogeneous and signal-responsive",
+     "text": "Using RiboMeth-seq, Jansson et al. showed that differential 2'-O-methylation is a considerable source of ribosome heterogeneity in human cells, that levels at distinct sites change dynamically with upstream signalling such as MYC expression, and that ablating one prominent methylation altered translation of select mRNAs and cellular phenotypes [3]. Hafner et al. found distinct 2'-O-methylation patterns between brain regions and during human embryonic stem cell differentiation, identified a site affecting neuronal differentiation, and showed that changing its methylation altered ribosome association of FMRP and translation of WNT-pathway mRNAs [4]. The mark is therefore both variable and able to bias which mRNAs a ribosome translates."
+    },
+    {
+     "heading": "Structured starts and rolling circles stress the ribosome",
+     "text": "Chen et al. screened for sequences that direct circular RNA translation and identified more than 17,000 candidates, showing that 18S rRNA complementarity and a structured element positioned on the IRES are important for driving translation, with hundreds of tissue-specific circle-encoded proteins [6]. Du et al. showed that ribosomes can read through highly structured viral IRES elements during rolling-circle translation, raising its efficiency more than 7,000-fold relative to earlier constructs [5]. Both initiation at such an element and repeated read-through of the structured start on every lap are steps where rRNA chemistry that stabilises decoding and inter-subunit movements could matter."
+    },
+    {
+     "heading": "A ribosome-independent route exists to compare against",
+     "text": "Chen et al. showed that a branched, chemically modified m7G cap initiates translation on circular RNAs without any internal ribosome entry site, enhancing eIF4E-eIF4G binding and increasing protein production up to tenfold in vivo [7]. This design uses the canonical cap-initiation machinery rather than direct ribosomal RNA-RNA engagement. If the hypothesis holds, the performance gap between IRES-driven circles and cap-initiated circles should widen when rRNA modification is altered, and signalling such as MYC activity, which remodels rRNA methylation [3], should change that gap in the same direction. Spatially distinct ribosome composition in glioblastoma, where acidic pH switches RPL22L1 splicing between core and edge [8], offers a physiological setting in which to look for such differences."
+    }
+   ],
+   "limitations": [
+    "rRNA modifications are generally close to stoichiometric, so physiological heterogeneity may be too small to alter translation of a reporter; strong effects might be seen only with hypomorphic DKC1 or fibrillarin perturbations.",
+    "MYC also controls ribosome biogenesis, eIF4F components and transcription, so any association between MYC and circular RNA translation does not establish an rRNA-modification mechanism.",
+    "The IRES used to show the pseudouridine effect was a viral IRES; endogenous circles use short IRES-like hexamers or 18S-homologous elements that may not engage the same modified residues.",
+    "Cells with altered rRNA modification also change translation globally and may have different availability of IRES trans-acting factors.",
+    "The 7,000-fold efficiency gain was a comparison with earlier constructs and not a measure of ribosome use, so the baseline demand on rRNA chemistry is unclear."
+   ],
+   "followups": [
+    "Measure RiboMeth-seq and pseudouridine profiles of ribosomes captured from IRES-driven circle versus cap-initiated circle polysomes.",
+    "Test IRES-driven and cap-driven circular reporters in cells with partial loss of DKC1 or of site-specific 2'-O-methyltransferases, including the site downstream of MYC.",
+    "Ask whether MYC activation changes the ratio of IRES-driven circle translation to cap-dependent translation of matched linear reporters.",
+    "Map which rRNA modifications contact the IRES and mRNA channel in IRES-bound ribosome structures during translocation and read-through."
+   ],
+   "data_sources": [
+    "GEO RiboMeth-seq and pseudouridine-sequencing datasets",
+    "TCGA and GTEx MYC expression with matched RNA-seq",
+    "DepMap (DKC1, FBL and MYC dependencies across cell lines)",
+    "PDB/EMDB ribosome-IRES structures",
+    "PRJNA/SRA Ribo-seq runs for circRNA translation"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "circular RNA",
+    "ribosome heterogeneity",
+    "rRNA modification",
+    "pseudouridine",
+    "translation initiation"
+   ],
+   "related": [
+    "MOL-12-39"
+   ]
+  },
+  {
+   "id": "MOL-12-41",
+   "refs": [
+    "M07965",
+    "X04165",
+    "X10752",
+    "T01693",
+    "M02459",
+    "T00727",
+    "M06776",
+    "R00122"
+   ],
+   "title": "Rolling-circle translation of tumour circular RNAs may supply shared, public neoantigens",
+   "card_short": "Junction peptides as shared antigens",
+   "card_text": "Back-splicing creates exon junctions absent from the linear mRNA. Translated circular RNAs should yield rolling-circle proteins carrying peptides that straddle that junction, and in tumours such peptides could be tumour-wide, patient-shared antigens for T-cell therapy, much as aberrant-splicing neojunctions are.",
+   "significance_if_true": "Cancers with few somatic mutations, including many paediatric and fusion-driven tumours, lack public neoantigens and are poor candidates for T-cell therapies. Splicing-derived neojunctions have shown that non-mutated, tumour-wide antigens can be targeted. If translated circular RNAs contribute a second, junction-defined class of shared antigens, the thousands of cancer circRNA profiles already available become an antigen catalogue, tumours with lower mutational burdens gain actionable targets, and the rules for designing circular RNA vaccines gain an immunological rationale.",
+   "conjecture": "In human tumours, circular RNAs carrying IRES-like or cap-like elements and an open reading frame spanning the back-splice junction are translated by rolling circles into polypeptides containing back-splice-junction peptides; these are processed and presented on MHC class I in a tissue-restricted, tumour-wide manner, so patients sharing a tumour-type back-splicing programme share public junction neoantigens.",
+   "summary": "Circular RNAs were long assumed not to encode protein. Two screens changed that: over 17,000 candidate circular IRES elements were identified, with ribosome profiling, peptidomics and antigen presentation data supporting extensive translation of circles and hundreds of tissue-specific circle-encoded proteins [1], and a second screen found 97 hexamers sufficient to drive cap-independent translation, enriched in endogenous circles, with half of translatable circles read by rolling-circle translation [2]. Splicing aberrations, meanwhile, have become an established source of public neoantigens: T cell clones recognise neoantigens from recurrent aberrant splicing of GNAS and RPL22, the GNAS neojunction is expressed tumour-wide across glioma, mesothelioma, prostate and liver cancer, and these neoantigens are presented physiologically and can trigger eradication of tumour cells by CD8 T cells [3]. Large-scale circRNA calling across 2,535 cancer-related samples is now available [4], and circular RNA vaccines already elicit T-cell responses and outperform modified mRNA vaccines for antigen production in some settings [5,6]. The new claim is that the back-splice junction is itself an antigenic feature: absent from the linear transcript, shared by every patient whose tumour back-splices the same exons, and repeated in tandem by rolling-circle translation, which may favour presentation and T-cell activation. Circles are hyperstable [7], and cancer transcriptomes contain about ten times more circRNA variants than linear RNA variants [8]. Confirmation would be junction peptides in tumour immunopeptidomes, allele-matched HLA binding, and T cells recognising them.",
+   "evidence": [
+    {
+     "heading": "Circular RNAs are translated and presented",
+     "text": "Chen et al. ran a high-throughput screen for sequences that direct circular RNA translation and found more than 17,000 endogenous and synthetic candidates; 18S rRNA complementarity and a structured element on the IRES were important. Ribosome profiling and peptidomic analysis showed extensive IRES-ribosome association, hundreds of circle-encoded proteins with tissue-specific distribution, and antigen presentation [1]. Fan et al. identified 97 overrepresented hexamers driving cap-independent translation, detected hundreds of circle-coded peptides by mass spectrometry, most of low abundance because of rapid degradation, and found that 50% of translatable endogenous circles undergo rolling-circle translation [2]."
+    },
+    {
+     "heading": "Splicing-derived neojunctions are public neoantigens",
+     "text": "Kwok et al. described a class of tumour-wide public neoantigens that originate from RNA splicing aberrations. They isolated T cell receptor clones recognising neoantigens derived from aberrant splicing of GNAS and RPL22; the GNAS neojunction was expressed across multi-site biopsies of glioma, mesothelioma, prostate and liver cancer; the antigens were generated and presented by tumour cells under physiological conditions and were sufficient to trigger cancer cell eradication by neoantigen-specific CD8 T cells [3]. This establishes both the precedent that a non-mutated junction can be a shared target and the methods, TCR cloning and immunopeptidomics, that could be turned on back-splice junctions."
+    },
+    {
+     "heading": "Why back-splice junctions are suited to public antigens",
+     "text": "A back-splice junction joins exons that are not adjacent in the linear mRNA, and because it depends on the back-splicing programme of a cell rather than on a private somatic mutation, the same junction recurs across patients with the same tumour type. Circular RNAs are hyperstable and cancer transcriptomes contain about ten times more circRNA variants than linear RNA variants [8], and differential circRNA splicing has been quantified across 2,535 cancer-related samples in the CIRIonco resource [4]. Rolling-circle translation means the junction sequence is translated repeatedly, so junction-spanning peptides are produced as tandem repeats, unlike a single-pass linear isoform. Circular RNA vaccines themselves elicit T cell responses and durable antigen production [5], and a nucleoside-modified circular RNA vaccine has outperformed modified mRNA in tumour models [6]."
+    },
+    {
+     "heading": "From profiles to an antigen catalogue",
+     "text": "Circular RNA detection has reached a scale at which candidate antigens can be enumerated: CIRI3 identified differentially spliced circles across 2,535 cancer-related samples and built a pretraining model and biomarker network [4]. If rolling-circle products supply junction peptides, then each differentially spliced circle with an open reading frame across its junction becomes a candidate public antigen. Circular translation in vivo can be highly efficient: rolling-circle translation driven by a cap-independent translation enhancer raised protein yield enough for a nucleoside-modified circle vaccine to outperform modified mRNA against tumours in mice [6]. The same engineering logic, a designed IRES and an ORF that wraps the junction, would produce defined junction peptides for T cell screening."
+    }
+   ],
+   "limitations": [
+    "Most circle-encoded peptides are of low abundance because of rapid degradation [2], and antigen presentation scales with supply; only circles with high translation or slow product turnover are likely to present at detectable levels.",
+    "Only peptides that span the back-splice junction are circle-specific; exonic sequences are shared with the linear mRNA and are not candidate neoantigens.",
+    "A junction-spanning open reading frame requires the junction to sit in frame in a circle with an IRES or cap and no stop codon before it, which applies to a minority of circles.",
+    "Back-splicing programmes are shared with some normal tissues; tissue-restricted expression must be shown, and central tolerance could delete T cells against shared peptides.",
+    "Immunopeptidomics rarely detects low-abundance or non-tryptic junction peptides, so a negative result would not falsify the hypothesis without targeted validation."
+   ],
+   "followups": [
+    "Translate all back-splice-junction-spanning open reading frames from cancer circRNA catalogues in silico and rank peptides by HLA binding and absence from the linear proteome.",
+    "Search public tumour immunopeptidomes for junction-spanning peptides and test candidate peptides for HLA binding and for recognition by tumour-infiltrating T cells.",
+    "Express a tumour circle with a junction-spanning open reading frame in HLA-typed tumour cells and ask whether its junction peptide is presented and whether it can be targeted by TCR-transduced T cells.",
+    "Mutate the IRES-like hexamer of a candidate circle and test whether presentation of its junction peptide is lost."
+   ],
+   "data_sources": [
+    "CIRIonco / CIRI3 circRNA atlas of 2,535 cancer-related samples",
+    "TCGA RNA-seq and WGS",
+    "GTEx tissue expression for normal-tissue restriction",
+    "PRIDE immunopeptidome datasets and HLA Ligand Atlas",
+    "CPTAC proteomics"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "circular RNA",
+    "neoantigen",
+    "rolling-circle translation",
+    "MHC class I",
+    "T-cell therapy"
+   ],
+   "bridge": "Tumour immunology: public-neoantigen logic from splicing neojunctions applied to circles",
+   "related": [
+    "MOL-12-40",
+    "MOL-12-42"
+   ]
+  },
+  {
+   "id": "MOL-12-42",
+   "refs": [
+    "T01763",
+    "T01823",
+    "M06686",
+    "M07836",
+    "X04165",
+    "M07965",
+    "M06776"
+   ],
+   "title": "Endogenous circular RNAs may borrow m7G caps by base-pairing with capped RNAs",
+   "card_short": "Circles that borrow a cap from linear RNAs",
+   "card_text": "Engineered circles translate when a short capped oligonucleotide hybridises to them. Endogenous circles may do the same using the 5' ends of capped mRNAs or lncRNAs, so an intermolecular duplex could gate cap-dependent, cell-type-specific translation of circles lacking an internal ribosome entry site.",
+   "significance_if_true": "Most endogenous circular RNAs have no convincing internal ribosome entry site, yet some are translated and their protein products are tissue-specific. If circles can acquire a cap in trans from a capped partner RNA, then circular translation becomes a combinatorial code built from two transcripts, explains cell-type and state specificity without invoking dedicated IRES trans-acting factors, and suggests that some long noncoding RNAs act as translation cofactors for circles. For circular RNA medicines the idea offers a design rule: a circle can be made to translate only in cells that express a chosen capped RNA.",
+   "conjecture": "In human cells, a subset of endogenous circular RNAs lacking a functional IRES-like element is translated cap-dependently after part of the circle base-pairs with the 5' terminus of a m7G-capped linear RNA (mRNA or capped lncRNA); the hybridised cap recruits eIF4E and initiates rolling-circle translation, so circle translation tracks the abundance of its capped partner and is lost when that partner is depleted.",
+   "summary": "Cap-independent translation of circular RNAs requires an internal ribosome entry site, yet endogenous IRESs are rare and only a subset of circles carries IRES-like hexamers [5], while screens that define circular IRES elements demand 18S rRNA complementarity and a structured element [6]. Engineering has shown a different route. A circular mRNA carrying an m7G cap attached through a branch translates more efficiently than IRES-containing circles, and, most strikingly, a non-covalent cap supplied by a short capped oligonucleotide that hybridises to the circle raised translation more than 50-fold; circles in that set could synthesise protein upon hybridising with capped mRNAs or long noncoding RNAs and underwent rolling-circle-type translation, with cell-type-selective control [1]. Branched caps on circles also initiate translation without any IRES by enhancing eIF4E-eIF4G binding [2]. Separately, endogenous circles are now known to engage in extensive intermolecular base pairing: they pair with mRNA 3' UTRs to trigger EJC-dependent decay [3], and circZNF609 pairs with CKAP5 mRNA over a region overlapping the back-splice junction to increase its translation [4]. Circular conformation gives each circle a distinctive set of accessible sequences [7]. The hypothesis transfers the engineered non-covalent cap to unmodified biology: the 5' end of any capped RNA is a potential cap donor if a circle presents a complementary patch. The clearest test is whether eIF4E-dependent translation of an IRES-less circle requires both an eIF4E cap and pairing with a specific capped partner.",
+   "evidence": [
+    {
+     "heading": "A non-covalent cap drives circular translation",
+     "text": "Fukuchi et al. introduced circular mRNAs with an internally attached m7G cap that translated more efficiently than IRES-containing circles and, with N1-methylpseudouridine, showed lower acute immunostimulation while maintaining translation in mice. Their second design attached the cap non-covalently through hybridisation with an m7G cap-containing oligonucleotide, enhancing translation more than 50-fold; circles in this format synthesised reporter proteins upon hybridising with capped mRNAs or long noncoding RNAs, underwent rolling-circle-type translation, and gained cell-type-selective translation [1]."
+    },
+    {
+     "heading": "Cap-like structures bypass the IRES requirement",
+     "text": "Chen et al. screened chemotopological motifs and found that a branched cap initiates translation on linear or circular mRNAs without internal ribosome entry sites; locked nucleic acid N7-methylguanosine on the cap and 2'-O-methyl modifications in the 5' untranslated region enhanced eIF4E-eIF4G binding and stability against decapping. Dual-capped and capped circular RNAs raised protein production up to tenfold in vivo and antibody responses 17-fold after priming in a SARS-CoV-2 vaccine setting [2]. Together these studies show that the ribosome does not care whether a cap arrives covalently or through a duplex."
+    },
+    {
+     "heading": "Endogenous circles already pair with linear RNAs in cells",
+     "text": "Boo et al. showed that circular RNAs pair with mRNA 3' UTRs and, by positioning junction-bound exon junction complexes near the 3' UTR, trigger nonsense-mediated decay; exogenously supplied circles programmed to pair with endogenous 3' UTRs lowered the corresponding mRNA levels [3]. Rossi et al. showed that circZNF609 directly interacts with several mRNAs and increases their stability or translation by favouring recruitment of ELAVL1; its interaction with CKAP5 mRNA overlaps the back-splicing junction, and locked nucleic acid protectors against the pairing region on the circle phenocopied loss of the circle [4]. Circles therefore form stable intermolecular duplexes in cells, but pairing with a 5' cap-proximal sequence has not been sought."
+    },
+    {
+     "heading": "Many circles lack an IRES, making a borrowed cap consequential",
+     "text": "Fan et al. screened random sequences for cap-independent circular translation and identified 97 overrepresented hexamers; although IRES-like elements are significantly enriched in endogenous circles, endogenous IRESs are rare, and the hundreds of circle-coded peptides they detected were mostly of low abundance [5]. Chen et al.'s systematic screen likewise found more than 17,000 candidate circular IRES elements, but most circles in the transcriptome are not translated [6]. Circular RNAs fold into conformations that differ from their linear cognates and this conformation affects their turnover and modes of action [7]. A borrowed cap would explain how a circle lacking a structured start can nonetheless be translated, and why circle translation can be restricted to particular cell types."
+    }
+   ],
+   "limitations": [
+    "The engineered result used an excess of short capped oligonucleotide; a natural capped RNA brings a long, structured body that may block pairing or must be unwound before the cap can be read.",
+    "In the engineered design the capped strand is separate from the circle, so a circle may more often pair with 3' UTRs or coding regions than with the cap-proximal 5' end, and a cap detected by eIF4E capture could be a crosslink artefact.",
+    "The circle-partner duplex could be a substrate for nonsense-mediated decay or for helicases; pairing observed in cells may lead to degradation rather than translation.",
+    "Unless the partner is the cognate linear mRNA of the same gene, combinatorial specificity would require complementary 5' sequences across the transcriptome; lack of such complementary patches would falsify the hypothesis.",
+    "Ribosome footprint reads crossing the back-splice junction are scarce, so detecting translated IRES-less circles may be limited by sensitivity."
+   ],
+   "followups": [
+    "Re-analyse eIF4E eCLIP and RNA-RNA ligation datasets for chimeras between circular RNAs and the 5' ends of capped RNAs.",
+    "Design an IRES-less circle carrying an antisense patch to the 5' end of an abundant capped mRNA and test whether its translation depends on eIF4E and on that partner.",
+    "Deplete a candidate capped partner RNA and ask whether the endogenous circle's translation and back-splice-junction footprints fall.",
+    "Test how long a cap-proximal window must be to serve as a trans-cap, to set up pairing rules for design."
+   ],
+   "data_sources": [
+    "ENCODE eCLIP datasets (eIF4E, IGF2BP1 and other translation factors)",
+    "ENCORI / CLASH datasets of RNA-RNA interactions",
+    "GEO ribosome profiling datasets",
+    "SRA/PRJNA direct RNA sequencing",
+    "GTEx expression of candidate capped partners"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "circular RNA",
+    "translation initiation",
+    "m7G cap",
+    "eIF4E",
+    "RNA-RNA interaction"
+   ],
+   "bridge": "From RNA-therapeutic engineering: non-covalent m7G caps applied to endogenous circles",
+   "related": [
+    "MOL-12-44",
+    "MOL-12-38"
+   ]
+  },
+  {
+   "id": "MOL-12-43",
+   "refs": [
+    "X12143",
+    "M07835",
+    "C09381",
+    "T01874",
+    "T01752",
+    "X00489",
+    "X01038",
+    "M06776"
+   ],
+   "title": "XPO1 inhibitors such as selinexor may raise circular RNA export and so dampen PKR-driven inflammation",
+   "card_short": "XPO1 blockade as a circRNA-PKR brake",
+   "card_text": "Blocking CRM1/XPO1 raises the nuclear Ran-GTP gradient and selectively drives circles out of the nucleus. Because cytoplasmic circles with short double-stranded stretches inhibit PKR, XPO1 inhibitors used in myeloma and AML should suppress PKR and shift innate immune tone, suggesting repurposing for inflammation.",
+   "significance_if_true": "XPO1 inhibitors are approved cancer drugs whose effects extend beyond nuclear export blockade. If they act in part by liberating circular RNAs that inhibit PKR, then a class of endogenous, largely unconserved RNAs acquires a measurable physiological function as immune buffers, and an approved drug gains a conditional repurposing rationale in PKR-driven inflammation and neurodegeneration. It would also mean that the immunomodulatory effects of these drugs vary with the back-splicing capacity of a patient's tumour and that cytoplasmic circular RNA abundance could serve as a pharmacodynamic marker.",
+   "conjecture": "Pharmacological inhibition of CRM1/XPO1, at exposures achieved clinically, shifts the nuclear Ran-GTP gradient so that exportin-2- and IGF2BP1-dependent export of circular RNAs rises; the resulting increase in cytoplasmic circles with short double-stranded regions suppresses PKR autophosphorylation and eIF2alpha phosphorylation, an effect that requires exportin-2 and back-splicing and scales with circular RNA dose.",
+   "summary": "Two lines of work have not been joined. First, nuclear export of circular RNAs uses a pathway like protein export rather than mRNA export: Ngo et al. showed that Ran-GTP, exportin-2 and IGF2BP1 are required, that enhancing the nuclear Ran-GTP gradient by depleting or chemically inhibiting CRM1 selectively increases circular RNA export, and that lowering the gradient or removing exportin-2 blocks it [1]. Second, circular RNAs as a group can inhibit PKR. Liu et al. showed that exon back-splicing-generated circles suppress double-stranded-RNA-activated PKR in cells, that directly ligated circles forming short double-stranded regions did so 1,000- to 1,000,000-fold more potently than the small-molecule inhibitors C16 and 2-AP, and that circles made by self-splicing introns can provoke immunity through extraneous fragments [2]. Synthetic double-stranded-region circles attenuate PKR-dependent inflammation in mouse models of psoriasis [4] and Alzheimer disease, where AAV-delivered circles reduced neuroinflammation and amyloid-beta plaques and effects lasted at least six months after one dose [5]. XPO1 inhibitors such as selinexor are approved for multiple myeloma and diffuse large B-cell lymphoma and are under study in acute myeloid leukaemia, where their consequences are pleiotropic [3,7]. The unresolved tension: transcriptome analyses argue that more than 97% of circular RNA production is deleterious error [6]. The hypothesis resolves it by mass action: whatever a circle's sequence, the pool as a whole is a PKR buffer, so altering how much reaches the cytoplasm alters immune tone. Folding, distinct for circles [8], determines whether double-stranded regions are exposed.",
+   "evidence": [
+    {
+     "heading": "CRM1 inhibition selectively increases circular RNA export",
+     "text": "Ngo et al. identified a circular RNA-specific export pathway requiring Ran-GTP, exportin-2 and IGF2BP1. Enhancing the nuclear Ran-GTP gradient by depletion or chemical inhibition of the major protein exporter CRM1 selectively increased nuclear export of circular RNAs, whereas reducing the gradient blocked it; depletion or knockout of exportin-2 specifically inhibited export; and the IGF2BP1-circle interaction was enhanced by Ran-GTP. The mechanism resembles protein export rather than mRNA export, which is a reason to expect that a drug like selinexor, a CRM1 inhibitor, would move the circular RNA pool [1]."
+    },
+    {
+     "heading": "Circular RNAs are potent inhibitors of PKR",
+     "text": "Liu et al. found that exon back-splicing-generated circular RNAs, as a group, can suppress double-stranded-RNA-activated PKR in cells. Circles directly ligated to contain short double-stranded regions suppressed PKR activation 1,000- to 1,000,000-fold more strongly than the reported chemical inhibitors C16 and 2-AP, whereas circles produced by permuted self-splicing introns carried foreign fragments of about 74 nt or 186 nt that could distort folding and provoke innate immune responses [2]. The potency of the effect suggests that small changes in the concentration of double-stranded-region circles can change PKR activity substantially."
+    },
+    {
+     "heading": "Circular RNA PKR inhibitors work as therapeutics in vivo",
+     "text": "Guo et al. showed that short double-stranded-region circular RNAs are minimally immunogenic, inhibited PKR and reduced interferon-alpha and double-stranded RNA signals in an imiquimod-induced mouse model of psoriasis, and that lipid nanoparticle delivery to the spleen attenuated PKR activity in splenocytes and reduced epidermal thickness [4]. Feng et al. delivered similar circular RNAs to neurons and microglia by AAV in two mouse models of Alzheimer disease, dampening excessive PKR activity with minimal toxicity, reducing neuroinflammation and amyloid-beta plaques, and improving spatial learning and memory, with effects lasting at least six months after a single administration [5]. These studies establish PKR inhibition as a therapeutic use of circular RNAs and define the phenotypes a repurposed XPO1 inhibitor would have to mimic."
+    },
+    {
+     "heading": "Clinical XPO1 inhibition and the error-versus-function tension",
+     "text": "Selinexor is a first-in-class inhibitor of XPO1 approved for multiple myeloma and diffuse large B-cell lymphoma; in acute myeloid leukaemia it activates PI3K-gamma-dependent AKT signalling through P2RY2, and phosphoproteomics of primary patient samples links sensitivity to p53 function [3,7]. These pleiotropic effects are usually attributed to nuclear retention of many protein cargos. On the other side, Xu and Zhang analysed RNA sequencing from 11 shared tissues of humans, macaques and mice and estimated that more than 97% of observed circular RNA production is deleterious, with back-splicing prevalence declining with effective population size [6]. Circular RNAs also fold into conformations distinct from linear transcripts, shaping their interactions [8]. Mass-action inhibition of PKR by the exported pool would be a class-level function that does not require any single circle to be conserved, reconciling the two views."
+    }
+   ],
+   "limitations": [
+    "Selinexor changes the nuclear localisation of many XPO1 cargos, including p53, FOXO proteins and transcription factors; any change in PKR activity could be secondary to altered transcription or interferon signalling and must be shown to require exportin-2, IGF2BP1 and back-splicing.",
+    "Most evidence for PKR inhibition comes from transfected or intron-generated circles at defined doses; the quantity of endogenous circles moved into the cytoplasm by CRM1 blockade, and whether it forms sufficient double-stranded structure, is unknown.",
+    "PKR activity is also controlled by ADAR1-edited endogenous double-stranded RNA from inverted Alu elements, which may dominate over any circle contribution.",
+    "Doses that inhibit CRM1 in patients also cause marrow suppression and other toxicities, so any anti-inflammatory benefit could be obscured by general toxicity; the hypothesis predicts a partial-inhibition window.",
+    "PKR suppression could occur in myeloid cells or microglia but not in other cell types, so a null result in a single cell line would not falsify the general claim."
+   ],
+   "followups": [
+    "Measure cytoplasmic circular RNA, PKR autophosphorylation and eIF2alpha phosphorylation after selinexor at clinically achievable exposures in primary myeloma or AML cells, with exportin-2 or IGF2BP1 knockdown as specificity controls.",
+    "Compare the effect in cells with reduced back-splicing capacity (for example ZC3H14 loss or inducible exportin-2 deletion) to test whether circles are required.",
+    "Ask whether selinexor mimics short double-stranded-region circles in a PKR-driven disease model and whether the two combine.",
+    "Analyse patient tumour data for a correlation between circular RNA abundance and PKR pathway activity before and after XPO1-inhibitor treatment."
+   ],
+   "data_sources": [
+    "TCGA-LAML and haematological malignancy expression data",
+    "GEO phosphoproteomics datasets of selinexor-treated AML samples",
+    "CIRIonco / CIRI3 circRNA atlas",
+    "GTEx tissue expression data for normal-tissue comparison",
+    "DepMap (XPO1, EIF2AK2/PKR and EIF2AK4 dependency data)"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "circular RNA",
+    "nuclear export",
+    "XPO1",
+    "PKR",
+    "innate immunity"
+   ],
+   "bridge": "XPO1-inhibitor pharmacology (selinexor) applied to circRNA export and PKR innate immunity"
+  },
+  {
+   "id": "MOL-12-44",
+   "refs": [
+    "M06686",
+    "M07836",
+    "M07446",
+    "X26465",
+    "M06776",
+    "M03712",
+    "T02424"
+   ],
+   "title": "Pairing across the back-splice junction may stabilise an mRNA, pairing distal triggers its decay",
+   "card_short": "Junction-register rule for circRNA-mRNA pairing",
+   "card_text": "Two studies report opposite fates for mRNAs paired with circular RNAs: one triggers nonsense-mediated decay, the other stabilises. The difference may be position. Pairing across the back-splice junction could mask the exon junction complex there, whereas pairing elsewhere leaves it placed to trigger decay.",
+   "significance_if_true": "Circular RNAs are being developed to tune mRNA stability and translation, and the field reports both destruction and protection of mRNAs by circles. A geometric rule would turn these contradictory observations into one mechanism, tell designers where to place a pairing site, and clarify when a circular RNA is a decay trigger versus a translational enhancer. It would also give a general principle for how the back-splice junction reads an intermolecular duplex, linking circular RNA biology to the wider problem of how the exon junction complex is positioned and displaced.",
+   "conjecture": "Whether a circular RNA-mRNA duplex causes exon-junction-complex-dependent decay or stabilisation is set by geometry: pairing that covers the back-splice junction and masks the complex deposited there stabilises the mRNA, whereas 3' UTR pairing that leaves the complex able to engage a terminating ribosome triggers circular-RNA-induced decay; moving the pairing window across the junction flips the outcome.",
+   "summary": "Two studies report opposite outcomes when a circular RNA base-pairs with a linear mRNA. Boo et al. showed that circular RNAs can pair with mRNA 3' UTRs and, by bringing exon junction complexes that were deposited on the circle during back-splicing near the 3' UTR, trigger EJC-dependent nonsense-mediated decay, which they called circNMD; hundreds of candidate targets were identified, and the process was validated [1]. Rossi et al. showed the opposite for circZNF609: it interacts directly with several mRNAs and increases their stability or translation by favouring recruitment of ELAVL1, and its interaction with CKAP5 mRNA notably overlaps the back-splicing junction [2]. The difference could lie in the pair, the cell type or the position of pairing. Position is a strong candidate: the back-splice junction is where the circle's exon junction complex sits, and that complex has a measurable footprint, excluding m6A within about 100 nt of a junction [3] and protecting junction-proximal coding RNA from methylation [4]. A circle's distinct intramolecular folding [5] sets which of its sequences are available to pair, and EJC displacement changes local m6A, a mark that stalls ribosomes and triggers decay [6]. The new claim is a register rule: pairing that covers the junction removes the complex circNMD depends on, while pairing downstream leaves it in place. Isoform-specific folding changes translational output [7], predicting that only some circles expose a junction-proximal pairing patch. A swap experiment would test it: moving the circZNF609 pairing site across the junction should convert protection into decay, and moving a circNMD site onto the junction should abolish decay.",
+   "evidence": [
+    {
+     "heading": "Circular RNA pairing with 3' UTRs triggers EJC-dependent decay",
+     "text": "Boo et al. showed that circular RNAs facilitate rapid mRNA degradation through RNA-RNA interactions between the circles and mRNA 3' UTRs. The interaction positions exon junction complexes, which were deposited onto the circles during back-splicing, near the 3' UTRs of the mRNAs and leads to EJC-dependent nonsense-mediated decay, termed circNMD. Transcriptomic analysis revealed hundreds of candidate circNMD targets, the importance of circNMD was validated in cellular apoptosis, and exogenously expressed circles designed to interact with endogenous 3' UTRs significantly downregulated the mRNA levels [1]."
+    },
+    {
+     "heading": "Pairing across the back-splice junction protects the mRNA",
+     "text": "Rossi et al. found that the widely expressed circZNF609 directly interacts with several mRNAs and increases their stability and/or translation by favouring recruitment of the RNA-binding protein ELAVL1. The interaction with CKAP5 mRNA notably overlaps the back-splicing junction, enhanced CKAP5 translation and regulated microtubule function and cell-cycle progression. Locked nucleic acid protectors against the pairing region on circZNF609 phenocopied loss of the circle, including increased sensitivity to microtubule-targeting drugs in several cancer cell lines [2]. Here the very region that carries the junction-bound complex is the site of pairing."
+    },
+    {
+     "heading": "What the junction-bound complex does to nearby RNA",
+     "text": "The exon junction complex is not inert. Uzonyi et al. proposed that m6A is excluded within a window of about 100 nt from a splice junction through the EJC, and a model based on motifs and exon-intron architecture recapitulated measured m6A profiles [3]. He et al. identified EJCs as m6A suppressors that protect exon-junction-proximal coding RNA and regulate mRNA stability through this suppression [4]. Murakami et al. showed that coding-sequence m6A stalls ribosomes, forms distinctive collided disomes and, through YTHDF readers, triggers mRNA degradation [6]. A pairing patch that covers the back-splice junction therefore sits on top of a regulatory element, and whether the EJC remains loaded there should change the chemistry and the fate of the paired RNA."
+    },
+    {
+     "heading": "Accessibility is circle-specific and isoform-specific",
+     "text": "A circle forms intramolecular base pairs absent from its linear cognate, and this conformation affects turnover and modes of action [5]. An intermolecular duplex can form only over a stretch that the circle leaves single-stranded, so whether the back-splice-junction arc is exposed or buried in intramolecular pairing should decide whether a given circle can stabilise an mRNA or can only pair further downstream to trigger decay. Long-read structure probing has shown that shared sequences in different transcript isoforms of the same gene fold into different structures and that such differences lead to differences in translation efficiency [7], a method that could measure accessibility of the junction-proximal arc directly and test whether pairing outcome tracks it."
+    }
+   ],
+   "limitations": [
+    "circNMD and circZNF609 stabilisation were studied in different cells and genes, so the outcome could reflect cell-type-specific levels of ELAVL1, UPF1 or other effectors rather than the position of pairing.",
+    "Nonsense-mediated decay depends on a translating ribosome terminating upstream of the EJC; the same pairing that removes the EJC could also alter translation of the mRNA, confounding position with translation.",
+    "The boundary of the EJC footprint is defined on linear pre-mRNA splicing; on a circular RNA the complex may sit differently or be removed during a first round of circular translation.",
+    "Pairing sites are often long enough to engage multiple proteins, so a position effect in cells would need an RNA-only swap that holds affinity constant.",
+    "circZNF609 may stabilise CKAP5 by another mechanism, for instance recruiting ELAVL1 to a nearby site, and its pairing region may not need to cover the junction if that region simply happens to cross it."
+   ],
+   "followups": [
+    "Swap the pairing sequence of circZNF609 from the junction-proximal arc to the 3' UTR region used in circNMD assays and ask whether CKAP5 mRNA stability and translation fall.",
+    "Move a canonical circNMD site onto the back-splice junction and test whether decay is abolished in a UPF1-dependent fashion.",
+    "Measure structure-probing accessibility of the junction-proximal arc for circles that stabilise versus decay their targets.",
+    "Test whether displacing the EJC with an antisense oligonucleotide at the junction phenocopies the natural pairing site."
+   ],
+   "data_sources": [
+    "GEO RNA-seq datasets of circNMD reporter experiments",
+    "ENCORI / CLASH datasets for circRNA-mRNA duplexes",
+    "GEO structure probing datasets (PORE-cupine and SHAPE)",
+    "SRA/PRJNA direct RNA sequencing",
+    "TCGA/GTEx RNA-seq for co-variation of circles and target mRNAs"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "circular RNA",
+    "nonsense-mediated decay",
+    "exon junction complex",
+    "RNA-RNA interaction",
+    "mRNA stability"
+   ],
+   "related": [
+    "MOL-12-37",
+    "MOL-12-42"
+   ]
+  }
+ ]
+}

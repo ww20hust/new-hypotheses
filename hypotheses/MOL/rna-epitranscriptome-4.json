@@ -1,0 +1,434 @@
+{
+  "chapter": "rna-epitranscriptome",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MOL-12-28",
+      "refs": ["M08997", "X28639", "X15171", "M08798", "X23304", "L00014", "K00165"],
+      "title": "Client self-association sets whether a lncRNA acts substoichiometrically or superstoichiometrically",
+      "card_short": "Stoichiometry is set by the client",
+      "card_text": "Some lncRNAs work catalytically, one molecule remodelling many client proteins; others sequester their client far beyond their own copy number. The client protein's own self-association may decide which regime applies.",
+      "significance_if_true": "Whether a lncRNA can function at low copy number has been argued from abundance alone, and stoichiometric shortfalls are routinely used to dismiss lncRNAs as noise. If the stoichiometric regime is a property of the client protein rather than of the RNA, lowly expressed lncRNAs can be predicted to act catalytically, abundance-based filtering of screens and of candidate therapeutic lncRNAs loses its rationale, and sponge claims can be tested against a physical criterion.",
+      "conjecture": "A lncRNA's stoichiometry of action is set by its client protein's self-association: clients that cannot multimerize (DDX21) are remodelled catalytically by substoichiometric RNA, whereas clients with self-association domains (PUM) are pulled into condensates at super-stoichiometric ratios. Forcing DDX21 to self-associate should convert SLERT into a stoichiometric requirement.",
+      "summary": "Long noncoding RNAs are often dismissed as non-functional because they are far less abundant than the proteins and mRNAs they are proposed to regulate [1]. Two well-studied lncRNAs appear to sit at opposite ends of this stoichiometric spectrum. SLERT binds the DEAD-box helicase DDX21 at a substoichiometric ratio and acts like a molecular chaperone, holding DDX21 in a closed conformation that produces loose, hypomultimerized clusters coating nucleolar DFCs and sustaining RNA polymerase I processivity [2]. NORAD instead sequesters a super-stoichiometric amount of Pumilio proteins in phase-separated NP bodies, outcompeting thousands of other PUM-binding transcripts and preventing PUM hyperactivity and genome instability [3]. What has not been proposed is a single rule that predicts which regime a given lncRNA will occupy.\n\nWe propose that the client protein decides. A client such as DDX21, whose activity depends on its oligomeric state and which can be remodelled one molecule at a time, is a substrate for catalytic chaperoning. A client such as PUM, which carries its own multimerization surfaces, supplies the PUM–PUM interactions that let a small RNA seed a condensate, draw in many more protein molecules than RNA molecules, and keep drawing them in [3]. RNA multivalency is not exotic: cryo-EM structures of natural RNA families show homo-oligomers built from kissing loops, palindromic pairs, A-stacking, pseudoknots and metal-ion coordination [5], and multivalent interactions are the standard currency of condensates [6]. Deletion mapping of NEAT1_2 shows how RNA domains set shell composition and organelle identity [4].\n\nThe test is a perturbation of the client, not of the RNA. If DDX21 is engineered to oligomerize constitutively, or if PUM is truncated so that only RNA–PUM contacts remain, the two regimes should swap: SLERT should become limiting stoichiometrically and NORAD should lose its super-stoichiometric capture. A binding model fitted across the two systems would turn substoichiometric action into a design rule for lncRNA perturbation, and would place cis-acting and trans-acting lncRNAs [7] on a common physical footing.",
+      "evidence": [
+        {
+          "heading": "Two stoichiometric regimes on record",
+          "text": "SLERT binds the RecA domains of DDX21 and promotes a closed DDX21 conformation at a substoichiometric ratio, through a chaperone-like mechanism, yielding hypomultimerized, loose DDX21 clusters that coat dense fibrillar components; this sustains fibrillar-centre liquidity and Pol I processivity [2]. By contrast, NORAD out-competes thousands of PUM-binding transcripts, nucleates PUM condensates (NP bodies) and competitively sequesters a super-stoichiometric amount of PUM using both multivalent PUM–NORAD and PUM–PUM contacts; disrupting this phase separation causes PUM hyperactivity and genome instability [3]."
+        },
+        {
+          "heading": "Multivalency: from RNA assemblies to condensates",
+          "text": "Cryo-EM structures of four natural RNA families (ARRPOF and OLE dimers; ROOL and GOLLD hexamers, octamers and dodecamers, at 2.6–4.6 Å) show that RNA carries its own multivalent surfaces, including kissing loops, palindromic base pairing, A-stacking, pseudoknots and metal-ion coordination [5]. Biomolecular condensates assemble through precisely such multivalent interactions, and their composition and material state are set by the valency of their components [6]. NEAT1_2 deletion mapping shows that RNA domains decide which proteins form the paraspeckle shell and keep the organelle distinct from nuclear speckles [4]."
+        },
+        {
+          "heading": "Why the client, not the RNA, is the switch",
+          "text": "The two anchor lncRNAs differ in client biochemistry. DDX21 is a DEAD-box RNA helicase whose activity depends on its oligomeric state, so remodelling single molecules is enough [2,5]. PUM brings its own interaction surfaces, so once NORAD has nucleated a condensate, PUM–PUM contacts can amplify the RNA signal without further RNA [3,6]. The prediction is a swap of regimes after engineering the client: constitutive DDX21 oligomerization should make SLERT stoichiometric, while a PUM variant lacking self-association should make NORAD unable to exceed its own copy number."
+        }
+      ],
+      "limitations": [
+        "DDX21 and PUM were studied in different cell types against different readouts (rRNA transcription versus mitotic fidelity), so the contrast could reflect assay sensitivity rather than stoichiometry.",
+        "Engineered constitutive DDX21 oligomers may be inactive for unrelated reasons, so failure to convert SLERT into a stoichiometric factor would not by itself falsify the model.",
+        "The model rests on one chaperone and one condensate nucleator and may not extend to lncRNAs that act through RNA–RNA or chromatin contacts.",
+        "NORAD capture of PUM is measured in bulk; single-cell copy-number variation could blur the boundary between the two regimes."
+      ],
+      "followups": [
+        "Does titrating PUM self-association with a dimerization-deficient mutant abolish NP body formation at NORAD levels that are sub-stoichiometric to PUM?",
+        "Can SLERT be converted into a stoichiometric factor by fusing a DDX21 dimerization domain, and does this change its effect on Pol I?",
+        "In published eCLIP data, is the RNA-to-client ratio of condensate-nucleating lncRNAs higher for clients with annotated self-association domains?",
+        "Do other substoichiometric lncRNAs act on oligomeric enzymes, such as multi-enzyme metabolic complexes, rather than on monomeric RNA-binding proteins?"
+      ],
+      "data_sources": [
+        "GEO: SLERT and NORAD loss-of-function RNA-seq, CLIP and imaging series",
+        "ENCODE: eCLIP of DDX21, PUM1, PUM2 and related RNA-binding proteins across human cell lines",
+        "DepMap/CCLE: CRISPR gene-effect and expression data for DDX21, PUM1, PUM2 and their partners",
+        "PDB/EMDB: deposition of oligomeric RNA structures and DDX21/PUM complexes"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["long noncoding RNA", "phase separation", "stoichiometry", "RNA-binding protein", "nucleolus"],
+      "bridge": "Matter: polymer phase behaviour and multivalency applied to RNA–protein stoichiometry",
+      "related": ["MOL-12-36", "MOL-12-35"]
+    },
+    {
+      "id": "MOL-12-29",
+      "refs": ["M07446", "M07962", "M08428", "M06750", "M06234", "M06959", "M10296", "K00168"],
+      "title": "Unspliced lncRNAs lack exon-junction protection from default m6A marking and are cleared by the exosome",
+      "card_short": "No junction, no m6A shield for lncRNAs",
+      "card_text": "m6A is installed by default except within about 100 nt of a splice junction, where the exon junction complex blocks it. Single-exon lncRNAs have no such shield, so default m6A may route them to a YTHDC1–MPP6–exosome decay pathway and cap their steady-state dosage.",
+      "significance_if_true": "LncRNA abundance is a poor guide to function and varies widely between tissues with little understood cause. If the splicing-dependent exclusion rule that shapes mRNA methylation also governs lncRNA turnover, lncRNA dosage, and perhaps lncRNA function, is set by exon architecture and by the balance between a decay reader (YTHDC1–MPP6) and an export route (METTL3–NUP93). That would make lncRNA levels predictable from sequence, explain why single-exon lncRNAs are short-lived, and suggest that tumours altering m6A machinery redistribute many lncRNAs at once.",
+      "conjecture": "Because the exon junction complex excludes m6A only within about 100 nt of splice junctions, single-exon and junction-poor lncRNAs cannot shield their m6A motifs; default methylation then routes them to YTHDC1–MPP6–exosome decay. Adding a junction inside that window should lower methylation, extend half-life and raise the abundance of the lncRNA.",
+      "summary": "m6A is usually described as a selective mark on mRNAs, yet the best current model is that deposition is not selective at all: consensus motifs are methylated by default unless they lie within roughly 100 nt of a splice junction, where the exon junction complex excludes the mark; motifs plus exon-intron architecture alone reproduce measured m6A profiles [1]. Most lncRNAs have few exon junctions, and many are single-exon, so the exclusion rule predicts that their m6A motifs are methylated more often than those of spliced mRNAs. Writers, readers and erasers act context-dependently [8], and the exon junction complex acquires alternative modules that diversify its roles [7].\n\nWhat happens after methylation is known for one lncRNA. On the G-rich switch-region lncRNA SμGLT, METTL3-dependent m6A drives recognition and 3' end processing by the RNA exosome through the adaptor MPP6 and the nuclear reader YTHDC1, promoting class switch recombination and suppressing chromosomal translocations [2]. Independently, the m6A writer METTL3 sits at nuclear pores and, with NUP93, accelerates export of methylated mRNPs [3]; DDX21 co-recruits METTL3 to nascent RNA at R-loops for co-transcriptional methylation and termination [6]. LncRNA fate is also sorted by architecture: short RNAs with few exons are preferentially sent to PAXT-dependent exosomal decay, whereas longer, multi-exon RNAs are exported [4], and the REX complex retains and degrades noncoding RNAs that fail quality control [5].\n\nThe new step is to apply the exclusion rule to lncRNAs and to treat the two m6A outcomes as competing routes. Single-exon lncRNAs should show higher methylation per motif, shorter half-lives and stronger stabilization upon loss of METTL3, YTHDC1, MPP6 or PAXT than multi-exon lncRNAs matched for expression. Conversely, inserting a 3' splice site that places an exon junction within about 100 nt of an m6A cluster in a single-exon lncRNA should reduce methylation and lengthen its half-life without changing its promoter.",
+      "evidence": [
+        {
+          "heading": "Default m6A is excluded near splice junctions",
+          "text": "A model using only m6A consensus motifs and exon-intron architecture recapitulates measured m6A profiles, implying that motifs are methylated by default unless they fall within a window of about 100 nt from a splice junction [1]. Exclusion is attributed to the exon junction complex, possibly by physical occlusion, and links splicing to cytoplasmic decay through m6A [1]. The EJC is deposited upstream of exon-exon junctions and then acquires alternative modules that diversify its nuclear and cytoplasmic roles [7]."
+        },
+        {
+          "heading": "m6A routes an lncRNA to the exosome",
+          "text": "The IgH switch-region lncRNA SμGLT requires METTL3-catalysed m6A for recognition and 3' end processing by the RNA exosome; the nuclear m6A reader YTHDC1 and the exosome adaptor MPP6 mediate this, recruit AID to transcribed SμGLT, promote class switch recombination and suppress chromosomal translocations, and blocking m6A or YTHDC1 reduces class switching [2]. Context-dependent effectors are the general rule for m6A [8]. A competing route exists: METTL3 at nuclear pores, acting with NUP93, accelerates export of methylated mRNPs [3], and DDX21 recruits METTL3 to R-loops on nascent RNA to promote XRN2-mediated termination [6]."
+        },
+        {
+          "heading": "Architecture sorts lncRNAs to decay or export",
+          "text": "ZFC3H1 loads co-transcriptionally on first exons and introns in a closed state that cannot recruit the exosome; short RNAs with few exons then recruit ZC3H3 and RBM26/27 at their 3' ends, opening ZFC3H1 and triggering exosomal degradation, whereas longer RNAs with more exons are exported [4]. In parallel, the LENG8–PCID2–SEM1 REX complex opposes TREX-2, retains RNA and promotes PAXT-dependent degradation of misprocessed and noncoding RNAs, and its loss lets noncoding RNAs leak into the cytoplasm [5]. Together these rules give lncRNAs without junctions the fewest exits from decay."
+        }
+      ],
+      "limitations": [
+        "Multi-exon lncRNAs are spliced, but their junctions need not lie within 100 nt of m6A motifs, so exon count alone may predict methylation poorly.",
+        "m6A mapping has false negatives and cannot always separate lncRNA reads from those of overlapping mRNAs.",
+        "Loss of METTL3, YTHDC1 or MPP6 changes the expression of many RNA-processing factors, so stabilization of an individual lncRNA could be indirect.",
+        "SμGLT is a G-rich, locus-specific lncRNA at an immunoglobulin switch region, where exosome recruitment also serves recombination, and it may not represent lncRNAs that are not processed at their 3' ends.",
+        "Higher abundance of a single-exon lncRNA after METTL3 loss need not mean longer half-life; it could reflect increased transcription."
+      ],
+      "followups": [
+        "Does inserting a single synthetic exon junction within 100 nt of m6A motifs in a single-exon lncRNA reduce methylation and extend its half-life?",
+        "Are single-exon lncRNAs more strongly stabilized than multi-exon lncRNAs after acute METTL3, YTHDC1 or MPP6 degradation, as measured by metabolic labelling?",
+        "Which route wins when an m6A-marked lncRNA can engage both YTHDC1–MPP6 and NUP93-associated METTL3?",
+        "Does EJC exclusion set the methylation density of lncRNAs genome-wide, independently of their subcellular localization?"
+      ],
+      "data_sources": [
+        "GEO: METTL3, YTHDC1, MPP6, ZFC3H1 and LENG8 knockdown RNA-seq and m6A mapping series",
+        "RMBase v3.0: transcriptome-wide m6A sites mapped on mRNAs and lncRNAs",
+        "ENCODE: subcellular RNA-seq and METTL3/YTHDC1 eCLIP",
+        "TCGA: lncRNA expression with m6A regulator and exon junction complex subunit levels across tumour types"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["long noncoding RNA", "m6A", "RNA decay", "exosome", "splicing"],
+      "related": ["MOL-12-33"]
+    },
+    {
+      "id": "MOL-12-30",
+      "refs": ["X09312", "X02627", "M07537", "X01047", "M08997", "X00489", "R02320"],
+      "title": "Many miRNA-sponge lncRNAs with 3'-paired sites are ZSWIM8-dependent degraders, not titrators",
+      "card_short": "Sponge or trigger? ZSWIM8 decides",
+      "card_text": "LncRNAs and circRNAs called miRNA sponges are often too scarce to soak up a miRNA. Sites with extensive pairing to the miRNA's 3' end convert the RNA into a trigger that destroys the miRNA through ZSWIM8–CUL3. ZSWIM8 loss should abolish their effects.",
+      "significance_if_true": "Competing-endogenous-RNA claims are contested because most reported sponges are far less abundant than their miRNA targets. If a subset acts catalytically through target-directed miRNA degradation, scarce lncRNAs and circRNAs can deplete miRNAs efficiently, the stoichiometry objection disappears for them, and one experiment, ZSWIM8 loss, would sort true triggers from inert transcripts across the published sponge literature.",
+      "conjecture": "Reported miRNA-sponge lncRNAs and circRNAs that carry sites with extensive 3' pairing to the miRNA act as target-directed degradation triggers: their regulatory effects require the ZSWIM8–CUL3 E3 ligase and are accompanied by loss of the mature miRNA, so they persist when the RNA is far below stoichiometric parity with its miRNA and vanish in ZSWIM8-knockout cells.",
+      "summary": "Sponges are the most common explanation offered for why a lncRNA or circRNA with a few miRNA sites matters, yet the model requires the sponge to approach the abundance of its target, a parity that scarce RNAs rarely reach [5]. A catalytic alternative is now defined structurally. miRNAs bound to exceptionally complementary triggers are polyubiquitylated on Argonaute by the ZSWIM8–CUL3 E3 ligase and destroyed; ZSWIM8 recognises AGO conformations shaped by trigger pairing and is required for perinatal viability and for turnover of most short-lived miRNAs [1]. In Drosophila, an endogenous trigger cluster in the transcript Kah directs decay of miR-9b and the miR-279 family, and a single noncoding RNA, Marge, directs decay of miR-310 miRNAs and is needed for normal embryonic cuticle development [2,3]. Some triggers work with only minimal 3' pairing [2], and miRNA seed families can also be removed coherently after a developmental transition [4].\n\nNone of this challenges sponges in general; it supplies a criterion. A sponge must raise the target mRNA by mass action, so its effect scales with its excess over the miRNA. A TDMD trigger acts as a catalyst: a little RNA removes the miRNA population, its effect scales with trigger transcription, and it requires ZSWIM8. We propose that many published sponge RNAs, particularly those chosen because their sites are unusually complementary, are in fact triggers. Because the vast majority of circRNAs are probably splicing noise [6], and lncRNAs that alter cytoplasmic mRNA stability or translation are usually discussed as mass-action decoys [7], this reinterpretation may account for the functional subset.",
+      "evidence": [
+        {
+          "heading": "ZSWIM8–CUL3 destroys miRNAs bound to triggers",
+          "text": "Trigger RNAs reverse canonical logic and down-regulate miRNAs. Biochemical and cellular assays identify AGO binding and polyubiquitylation by the ZSWIM8–CUL3 E3 ligase as the key steps of TDMD; cryo-EM shows ZSWIM8 recognising distinct AGO and RNA conformations shaped by pairing of the miRNA to the trigger. ZSWIM8 is required for murine perinatal viability and for destabilising most short-lived miRNAs [1]."
+        },
+        {
+          "heading": "Endogenous triggers include noncoding RNAs",
+          "text": "In Drosophila, Ago1-CLASH identified a trigger cluster in the transcript Kah with at least two triggers against miR-9b and the miR-279 family; one trigger has only minimal, non-canonical 3' pairing yet still induces TDMD, and the clustered triggers act without cooperativity [2]. Six endogenous sites, five in mRNAs and one in a noncoding RNA named Marge, direct miRNA degradation without collateral target degradation; disrupting this pathway is lethal, and loss of Marge-directed decay of miR-310 miRNAs causes embryonic cuticle defects [3]. In C. elegans the mir-35 family decays after the embryonic-to-larval transition by a mechanism in which the seed sequence is necessary and largely sufficient [4]."
+        },
+        {
+          "heading": "How to tell a trigger from a sponge",
+          "text": "The two mechanisms make opposite predictions. Titration predicts that derepression is set by the molar ratio of RNA to miRNA, that miRNA levels need not fall, and that ZSWIM8 status is irrelevant [5]. TDMD predicts loss of the mature miRNA, independence from stoichiometric excess, dependence on trigger transcription and complete dependence on ZSWIM8–CUL3 [1–3]. Because most circRNAs are estimated to be deleterious splicing errors [6] and lncRNAs that alter cytoplasmic mRNA stability or translation are usually invoked as decoys [7], testing reported sponge RNAs for ZSWIM8 dependence is a low-cost way to separate the two classes."
+        }
+      ],
+      "limitations": [
+        "A sponge RNA may also trigger TDMD, so ZSWIM8 dependence shows that TDMD contributes but does not exclude a parallel titration effect.",
+        "TDMD efficiency depends on trigger structure and on the exact 3' pairing pattern, so a ZSWIM8-independent result with a truncated or mismatched site would not exclude a trigger in the native context.",
+        "Most published sponges were assayed with overexpressed luciferase reporters, conditions that can create artificial trigger geometry.",
+        "ZSWIM8 loss stabilises many miRNAs at once, so rescue of one sponge phenotype could be an indirect effect on other miRNAs or on cell state.",
+        "Direct evidence for human lncRNA or circRNA triggers remains limited, so extrapolation from Drosophila and C. elegans may not hold in mammals."
+      ],
+      "followups": [
+        "In ZSWIM8- or CUL3-knockout cells, how many reported lncRNA and circRNA sponges lose their effect on target mRNAs when the RNA locus is perturbed directly?",
+        "Does the mature miRNA drop when a candidate sponge is induced, and does the effect scale with trigger transcription rather than with molar excess?",
+        "Can a sponge be converted into a trigger, or the reverse, by mutating the 3' pairing of its site?",
+        "Do endogenous triggers account for the developmental clearance of entire seed families such as mir-35?"
+      ],
+      "data_sources": [
+        "GEO: ZSWIM8 and CUL3 knockout small-RNA-seq, Ago-CLASH and RNA-seq datasets",
+        "ENCORI: curated miRNA–lncRNA and miRNA–circRNA interaction maps",
+        "TCGA: miRNA, lncRNA and circRNA expression across tumour types",
+        "GEO: human Ago2 CLASH and Hybrid-seq datasets for pairing-feature analysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["microRNA", "long noncoding RNA", "circular RNA", "RNA decay", "Argonaute"],
+      "related": ["MOL-12-31"]
+    },
+    {
+      "id": "MOL-12-31",
+      "refs": ["X00489", "X12143", "M07965", "X04165", "M06750", "R00122", "R01071", "M02424"],
+      "title": "CircRNA cytoplasmic availability is gated by exportin-2 and IGF2BP1, not by back-splicing rate",
+      "card_short": "Export, not back-splicing, sets circRNA fate",
+      "card_text": "CircRNAs leave the nucleus by a dedicated protein-like export route using Ran-GTP, exportin-2 and IGF2BP1. If that step is the bottleneck, IGF2BP1-high tumours and cells treated with CRM1/XPO1 inhibitors should shift circRNAs into the cytoplasm, and into translation, without any change in back-splicing.",
+      "significance_if_true": "Most circRNAs are thought to be noise, and even well-studied ones are questioned when their abundance falls short of stoichiometric parity. If cytoplasmic circRNA availability is set less by back-splicing than by an IGF2BP1-dependent export adaptor, then the functional fraction of circRNAs is predictable from tumour transport state, the effects of clinically used CRM1/XPO1 inhibitors will extend to cytoplasmic circRNAs, and circRNA biomarkers and therapeutic designs must account for export competence.",
+      "conjecture": "Because circRNAs leave the nucleus through Ran-GTP, exportin-2 and IGF2BP1 rather than the mRNA export machinery, their cytoplasmic availability is set by export competence. In IGF2BP1-high tumours and after CRM1/XPO1 inhibition, cytoplasmic circRNA abundance and circRNA-encoded peptides should rise without any change in back-splicing.",
+      "summary": "Back-splicing of pre-mRNA produces tens of thousands of circRNAs, most of which are probably not functional: back-splicing is much rarer than linear splicing, its rate falls as splicing increases, its prevalence declines with species effective population size, and circRNAs are overall unconserved [1]. Reviews of circRNA function in cancer and as therapeutics rightly insist on stoichiometrically valid abundance for RNA-level functions [6,7], and even circRNA translation is contested in extent [3,4]. circRNAs are reported to modulate transcription, splicing, mRNA stability and translation, or to serve as templates for translation [8].\n\nA different question has been neglected: how does a circRNA get to the cytoplasm at all? The dedicated pathway uses Ran-GTP, exportin-2 and IGF2BP1, resembles protein export rather than mRNA export, is specific for circRNAs, is blocked by reducing the nuclear Ran-GTP gradient and is increased when the major protein exporter CRM1 is depleted or chemically inhibited [2]. Linear mRNAs instead depend on TREX and on exon-architecture sorting through ZFC3H1 and PAXT [5].\n\nWe propose that export competence is the filter that produces the functional circRNA fraction. A circRNA must first recruit IGF2BP1 in a Ran-GTP-dependent manner to form an export complex; therefore variation in IGF2BP1 or in the nuclear Ran-GTP gradient should change cytoplasmic circRNA levels across tumours more than back-splicing rate does. Two consequences follow: circRNA-encoded peptides, which are produced for hundreds of circRNAs and can be presented as antigens [3,4], should track export competence rather than circRNA biogenesis, and CRM1/XPO1 inhibitors should raise, not lower, cytoplasmic circRNAs.",
+      "evidence": [
+        {
+          "heading": "A dedicated protein-like export route for circRNAs",
+          "text": "Nuclear export of circRNAs requires Ran-GTP, exportin-2 and IGF2BP1. Enhancing the nuclear Ran-GTP gradient by depleting or inhibiting CRM1 selectively increases circRNA export, reducing the gradient blocks it, and depleting or knocking out exportin-2 specifically inhibits it. IGF2BP1 binds circRNAs in a Ran-GTP-enhanced manner and assembles the export complex, a mechanism analogous to protein export rather than mRNA export [2]. Linear mRNAs instead rely on TREX and on exon-architecture sorting through ZFC3H1 and PAXT, where short, few-exon RNAs are degraded and longer RNAs exported [5]."
+        },
+        {
+          "heading": "Most circRNAs are noise; a few are translated",
+          "text": "Analysis of shared tissues from humans, macaques and mice found back-splicing far rarer than linear splicing, back-splicing rates falling as splicing increases and with species effective population size, little conservation, and an estimate that more than 97% of observed circRNA production is deleterious [1]. Yet some circRNAs are translated: a screen found more than 17,000 candidate IRES elements, extensive ribosome association, hundreds of circRNA-encoded proteins with tissue-specific distribution, and evidence of antigen presentation [3]; a second screen identified 97 hexameric IRES-like elements and concluded that 50% of translatable endogenous circRNAs undergo rolling-circle translation [4]."
+        },
+        {
+          "heading": "Export competence as the missing filter",
+          "text": "Functional circRNAs are required to reach stoichiometrically valid levels at their site of action [6]. Because circRNAs are hyperstable [7] and their steady-state cytoplasmic pool depends on how much exits the nucleus, biogenesis rates alone are an incomplete proxy. The export pathway identified so far is circRNA-specific and requires exportin-2 and IGF2BP1 [2]; IGF2BP1 is an oncofetal RNA-binding protein, so tumours that express it highly should accumulate cytoplasmic circRNAs and their encoded peptides without changing back-splicing. Transport state, not biogenesis, would then be the variable to measure [2,3]."
+        }
+      ],
+      "limitations": [
+        "Back-splicing and export may be co-regulated through shared transcription and splicing factors, so a correlation between IGF2BP1 and cytoplasmic circRNAs could be confounded by shared regulators.",
+        "Most circRNAs may simply be degraded; the export bottleneck may matter only for the small functional subset and therefore have a small transcriptome-wide effect.",
+        "CRM1 inhibition affects many cargoes and may alter IGF2BP1 expression or localisation indirectly, so drug effects on circRNAs could be secondary.",
+        "Whether circRNA-encoded peptides become detectable by mass spectrometry after any export increase is untested, since most are of low abundance [4].",
+        "XPO1 inhibitor effects may differ by tumour type, dose and duration."
+      ],
+      "followups": [
+        "Across TCGA tumour types, does the cytoplasmic-to-nuclear circRNA ratio correlate with IGF2BP1 or exportin-2 (CSE1L) expression when back-splicing rate and host-gene transcription are controlled?",
+        "Does XPO1 inhibition raise cytoplasmic circRNA abundance and circRNA-derived peptides in cells and in mouse models?",
+        "Do circRNAs translated by rolling-circle translation derive disproportionately from export-competent, IGF2BP1-bound molecules?",
+        "Does deleting the IGF2BP1-binding region of a single circRNA lower its cytoplasmic level without affecting its back-splicing?"
+      ],
+      "data_sources": [
+        "TCGA: tumour RNA-seq with IGF2BP1 and CSE1L expression and clinical treatment data",
+        "GTEx: normal tissue expression of IGF2BP1 and of circRNA host genes",
+        "ENCODE: subcellular RNA-seq and IGF2BP1 eCLIP across human cell lines",
+        "GEO: circRNA-seq and ribosome profiling datasets including the export-perturbation series of [2]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["circular RNA", "nuclear export", "IGF2BP1", "translation", "cancer"],
+      "bridge": "Biomedicine: nuclear-export pharmacology (XPO1 inhibitors) applied to circRNA biology",
+      "related": ["MOL-12-33", "MOL-12-30"]
+    },
+    {
+      "id": "MOL-12-32",
+      "refs": ["M08417", "M08798", "M10545", "X15171", "M08997", "L00014"],
+      "title": "TDP-43 loss and the ALS-linked NEAT1_2 UG-repeat length converge on paraspeckle stability",
+      "card_short": "Paraspeckles buffer TDP-43 loss",
+      "card_text": "TDP-43 inhibits NEAT1_2 condensation, and deleting the NEAT1_2 3' UG repeat makes paraspeckles more stable and protects stressed human neurons. Paraspeckle stability may therefore be the common, dose-dependent protective response to nuclear TDP-43 loss, with longer UG repeats weakening it.",
+      "significance_if_true": "TDP-43 loss is the defining pathology of most ALS and FTD, but why some neurons die early and others survive is unclear. If paraspeckles are the protective response that nuclear TDP-43 loss unleashes, and their stability is set by a common NEAT1_2 length polymorphism, then paraspeckle abundance becomes an early, quantifiable marker of TDP-43 loss and a candidate modifier of neuronal survival, and the UG-repeat association with survival would reflect a specific RNA mechanism rather than linkage.",
+      "conjecture": "Nuclear TDP-43 loss releases NEAT1_2 condensation, and the paraspeckles formed are cytoprotective only if stable; the 3' UG-repeat length sets that stability. The repeat's effect on ALS survival should therefore be conditional on TDP-43 pathology, and paraspeckle stability per neuron should scale with the degree of nuclear TDP-43 depletion and predict survival better than TDP-43 loss alone.",
+      "summary": "TDP-43 is an RNA-binding protein whose nuclear depletion defines most ALS and FTD, but its link to a condensate has only recently appeared. TDP-43 inhibits condensation of NEAT1_2 ribonucleoprotein particles into paraspeckles in a concentration-dependent manner, requiring its polymerization and RNA binding; core paraspeckle proteins such as FUS counterbalance it. Under stress, sequestration of TDP-43 into other nuclear condensates relieves the inhibition and makes paraspeckles more dynamic. Deleting the 3' UG repeat of NEAT1_2 increases paraspeckle stability and cytoprotection in stressed human neurons, and longer 3' UG repeats are associated with shorter ALS survival [1].\n\nTwo established features of paraspeckles help explain why stability might matter. Paraspeckles are core-shell organelles scaffolded by NEAT1_2; deletion mapping shows that NEAT1_2 domains determine which proteins occupy the shell (SFPQ, HNRNPF, BRG1) and thereby prevent incorporation into nuclear speckles, whereas U2-related spliceosomal proteins promote that incorporation [2]. NEAT1 maturation itself is controlled by RNase P cleavage to a tRNA-like menRNA [3]. Paraspeckles thus sit at the boundary between protective sequestration and mixing with the splicing machinery.\n\nWe propose that paraspeckle stability, not paraspeckle number alone, is the effector connecting TDP-43 loss to survival. If TDP-43 represses NEAT1_2 condensation [1], nuclear TDP-43 depletion should raise paraspeckle formation, and the UG-repeat length should decide how much cytoprotection that response delivers. The genetic association then becomes conditional: long repeats should shorten survival specifically in TDP-43-proteinopathy cases. The model follows the broader principle that RNA-nucleated condensates control RNA-binding protein activity [4,5] and that substoichiometric lncRNAs can be effective regulators [5].",
+      "evidence": [
+        {
+          "heading": "TDP-43 caps NEAT1_2 condensation",
+          "text": "TDP-43 inhibits condensation of NEAT1_2 ribonucleoprotein particles into paraspeckles in a concentration-dependent way, requiring intact polymerization and RNA binding; core paraspeckle proteins such as FUS counterbalance it. Below disruptive concentrations TDP-43 enters paraspeckles as non-liquid clusters. Under stress, TDP-43 sequestration into de novo nuclear condensates relieves paraspeckle suppression and increases paraspeckle dynamism; the NEAT1_2 middle part and 3' UG repeats mediate regulation co-transcriptionally and after assembly [1]."
+        },
+        {
+          "heading": "NEAT1_2 architecture, maturation and organelle identity",
+          "text": "Paraspeckles have a core-shell architecture scaffolded by NEAT1_2. Deletion mutants define NEAT1_2 domains that place SFPQ, HNRNPF and BRG1 in the shell; these proteins and their shell localisation keep paraspeckles from being incorporated into nuclear speckles, whereas U2-related spliceosomal proteins drive that incorporation [2]. NEAT1 maturation requires RNase P cleavage and yields an unstable tRNA-like menRNA whose nascent CCA triggers a riboswitch-like conformational switch that directs CCA addition and degradation [3]."
+        },
+        {
+          "heading": "Stability sets cytoprotection and survival",
+          "text": "Deleting the 3' UG repeat of NEAT1_2 increased paraspeckle stability and cytoprotection in stressed human neurons, and longer 3' UG repeats were linked to shorter survival in ALS [1]. RNA-nucleated condensates can control the activity of RNA-binding proteins far above their own abundance, as NORAD–PUM bodies do for genome stability [4], and multivalent interactions are the standard framework for such condensates [5,6]. Substoichiometric lncRNAs are increasingly recognised as effective regulators [5], which is consistent with a small shift in paraspeckle stability having a large effect on neuronal survival."
+        }
+      ],
+      "limitations": [
+        "The survival association of longer UG repeats could reflect linkage disequilibrium with another NEAT1 variant or with a neighbouring gene rather than a direct effect on paraspeckle stability.",
+        "Paraspeckle number and TDP-43 loss both change with neuronal stress and disease stage, so a cross-sectional correlation could be reverse causation.",
+        "Most evidence comes from stressed human neurons in culture and has not yet been matched to paraspeckle measurements in ALS tissue.",
+        "If paraspeckle assembly is protective, deleting NEAT1_2 should worsen the burden of TDP-43-repressed cryptic exons; if it does not, paraspeckles may mark rather than mediate protection.",
+        "The direction of the repeat effect on stability is inferred from one deletion construct, and other repeat lengths may act non-monotonically."
+      ],
+      "followups": [
+        "In ALS and FTD post-mortem tissue, is paraspeckle abundance per neuron correlated with residual nuclear TDP-43, and does it differ by NEAT1 UG-repeat genotype?",
+        "Does deletion of NEAT1_2 or of the 3' UG repeat change survival of TDP-43-depleted human neurons and the burden of TDP-43-repressed cryptic exons?",
+        "Is the UG-repeat survival association restricted to TDP-43-proteinopathy cases and absent in ALS cases without TDP-43 pathology?",
+        "Which proteins accumulate in paraspeckles after TDP-43 loss, and does their sequestration account for cytoprotection?"
+      ],
+      "data_sources": [
+        "GEO: post-mortem ALS and FTD motor cortex single-nucleus RNA-seq and spatial transcriptomics series",
+        "GTEx: control brain expression of NEAT1 and TDP-43 pathway genes",
+        "GWAS Catalog and dbGaP: NEAT1 3' variants and ALS survival associations",
+        "GEO: human neuron xenograft and iPSC-derived motor neuron TDP-43 knockdown datasets"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["long noncoding RNA", "NEAT1", "paraspeckle", "TDP-43", "ALS"],
+      "bridge": "Brain, Mind & Behaviour: TDP-43 proteinopathy staging applied to paraspeckle imaging",
+      "related": ["MOL-12-28", "MOL-12-35"]
+    },
+    {
+      "id": "MOL-12-33",
+      "refs": ["E03023", "M06750", "M06234", "M08428", "M07446", "R02320", "K00165"],
+      "title": "Cytoplasmic lncRNAs are export-competent escapees from the same gates that license mRNAs",
+      "card_short": "Export competence gates lncRNA fate",
+      "card_text": "Most lncRNAs stay in the nucleus. The signals that let de novo mRNAs leave lncRNA loci are U1 and splicing elements, and linear transcripts with more exons also escape ZFC3H1–PAXT decay. Cytoplasmic lncRNAs may simply be those that acquire these same export marks, including m6A read by METTL3–NUP93 at the pore.",
+      "significance_if_true": "Why a few lncRNAs reach the cytoplasm while most stay nuclear is poorly understood, and the boundary between lncRNAs and newly born protein-coding genes depends on it. If one export-competence logic covers both, then lncRNA localisation becomes predictable from splice and methylation features, cytoplasmic lncRNAs can be engineered by adding export elements, and the evolutionary steps that convert a lncRNA locus into a gene can be read as the acquisition of export competence.",
+      "conjecture": "Cytoplasmic lncRNAs are not a separate class but export-competent escapees: U1 and splicing signals, sufficient exon junctions, and m6A read at the pore by METTL3–NUP93 jointly decide whether an lncRNA escapes LENG8–REX and ZFC3H1–PAXT retention. Adding one of these elements to a nuclear lncRNA should move enough of it to the cytoplasm to confer a cytoplasmic function.",
+      "summary": "LncRNAs are made in the nucleus and act in the nucleus, the cytoplasm or both; reviews tie biogenesis and subcellular localisation to function [6], and classification of lncRNA loci starts with whether they act in cis or in trans [7]. What has been missing is a rule for who leaves. Recent work on lncRNA-derived de novo genes indicates the rule is the mRNA export rule: among 74 human or hominoid-specific de novo genes, U1 elements and splice-related sequences account for nuclear export and distinguish mRNAs from lncRNAs, and polymorphic sites that convert lncRNA to mRNA by changing export are under selective constraint [1].\n\nRecent work on RNA quality control has supplied the gates. ZFC3H1 loads co-transcriptionally on first exons in an inactive conformation; short RNAs with fewer exons then recruit ZC3H3 and RBM26/27 to open it and trigger exosomal decay, whereas longer multi-exon RNAs are exported [2]. The LENG8–PCID2–SEM1 REX complex opposes TREX-2, retains and degrades misprocessed and noncoding RNAs in the nucleus, and its loss lets noncoding RNAs leak into the cytoplasm [3]. m6A adds a positive export signal: at the pore, METTL3 associates with NUP93 to speed export of methylated mRNPs [4], and motifs near splice junctions are protected from methylation by the EJC [5].\n\nThe hypothesis joins these findings: cytoplasmic lncRNAs should be the subset with enough U1 and splicing signals and exon architecture to bypass decay and retention, plus m6A marks that licence pore transit. The decisive experiments are engineered lncRNAs that gain or lose single elements, and perturbation of REX, PAXT and NUP93 followed by subcellular RNA-seq.",
+      "evidence": [
+        {
+          "heading": "U1 and splicing separate mRNAs from lncRNAs",
+          "text": "In 74 human or hominoid-specific de novo genes that originated from lncRNA loci, distinctive U1 elements and RNA splice-related sequences account for nuclear export and differentiate mRNAs from lncRNAs; polymorphic sites that regulate this conversion are selectively constrained, maintaining the boundary. For the new gene ENSG00000205704, splicing and U1 recognition regulated nuclear export efficiency in human neural progenitor cells, and its perturbation accelerated or delayed neuronal maturation of cortical organoids [1]."
+        },
+        {
+          "heading": "Retention and decay complexes define the nuclear default",
+          "text": "ZFC3H1, core component of the PAXT exosome cofactor, loads co-transcriptionally onto the first exon and intron in a closed conformation that blocks exosome recruitment; short RNAs with fewer exons preferentially recruit ZC3H3 and RBM26/27 at their 3' ends, opening ZFC3H1 and causing exosomal decay, whereas longer RNAs with more exons can be exported [2]. LENG8 is recruited to pre-mRNAs by splicing factors including U1 snRNP and, with PCID2 and SEM1, forms the REX complex, which antagonises TREX-2 and retains RNA; LENG8 loss causes cytoplasmic leakage of noncoding RNAs, and LENG8 also promotes PAXT-dependent degradation [3]."
+        },
+        {
+          "heading": "m6A and the pore provide an export mark",
+          "text": "Single-molecule imaging shows that m6A accelerates nuclear export of mRNPs by raising export efficiency and shortening transit through nuclear pore complexes. METTL3 localises at pores and associates functionally with NUP93; disrupting this association impairs export, and a nephrotic-syndrome NUP93 variant (p.Arg388Trp) that fails to bind METTL3 mislocalises methylated mRNAs [4]. If m6A is an export mark, its placement matters: the exon junction complex excludes m6A from within about 100 nt of splice junctions [5], so exon architecture simultaneously sets protection from decay and access to the export signal."
+        }
+      ],
+      "limitations": [
+        "U1 and splicing elements are also required for efficient transcription termination and 3' end formation, so losing them may change lncRNA abundance rather than localisation alone.",
+        "Many lncRNAs are spliced yet still nuclear, so U1 and exon number may be necessary but not sufficient.",
+        "Nuclear fractionation can misassign lncRNAs, so engineered shifts need single-molecule localisation to confirm them.",
+        "m6A on lncRNAs has been linked to exosomal decay, so the same mark could shorten half-life rather than promote export for many transcripts.",
+        "De novo gene evidence comes from human neural progenitors and organoids, and generality to other lineages is untested."
+      ],
+      "followups": [
+        "Does adding a U1 element, a splice site or an m6A-export motif to a nuclear lncRNA move it to the cytoplasm and give it a cytoplasmic function there?",
+        "In LENG8-, ZFC3H1- or NUP93-perturbed cells, which lncRNAs change localisation, and do the released lncRNAs share U1-depleted or junction-poor architectures?",
+        "Can a cytoplasmic lncRNA be made nuclear, without changing its function elsewhere, by deleting its U1 or splice signals?",
+        "Does m6A on cytoplasmic lncRNAs mark pore transit or exosomal decay depending on exon junction complex context?"
+      ],
+      "data_sources": [
+        "ENCODE: subcellular RNA-seq (nuclear and cytoplasmic fractions) across human cell lines",
+        "GEO: LENG8, ZFC3H1 and NUP93 depletion RNA-seq and subcellular fractionation series",
+        "GENCODE/RefSeq: lncRNA exon architecture and splice-junction annotations",
+        "TCGA and GTEx: lncRNA expression across tissues for architecture-based prediction"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["long noncoding RNA", "nuclear export", "RNA splicing", "m6A", "RNA localisation"],
+      "bridge": "Evolution: lncRNA-to-mRNA gene-birth boundary applied to RNA localisation",
+      "related": ["MOL-12-29", "MOL-12-31"]
+    },
+    {
+      "id": "MOL-12-34",
+      "refs": ["M07796", "M07763", "C08947", "E03023", "M08997", "K00165", "R02320"],
+      "title": "Translation is an off-switch for RNA-acting lncRNAs such as glycoLINC",
+      "card_short": "Ribosome engagement silences lncRNA scaffolds",
+      "card_text": "Some lncRNAs act as RNA scaffolds while others encode micropeptides. For a scaffold such as glycoLINC, ribosome engagement may compete with its RNA function, so shifting a fraction into polysomes could turn its activity down without changing its sequence or structure.",
+      "significance_if_true": "Annotation of lncRNAs as coding or noncoding is binary, yet the same locus may act as an RNA and as a template for a peptide. If translation is an off-switch for RNA-acting lncRNAs, small ORFs are not just noise or an evolutionary stepping stone but regulatory elements, edits that tune translation could modulate tumour-suppressive RNA scaffolds, and screens that discriminate RNA-level from peptide-level function become interpretable. It would also explain how a lncRNA can be deeply functional while carrying translatable ORFs.",
+      "conjecture": "For lncRNAs whose function resides in the RNA, ribosome engagement is a negative regulator: translation of a small ORF competes with folding or partner binding, so the polysome-associated fraction sets the active RNA pool. Changes that create or abolish a start codon should alter metabolon assembly and phenotype without changing RNA structure; RNA-acting scaffolds should be depleted of efficient initiation contexts.",
+      "summary": "Many annotated lncRNAs carry small ORFs, and the field increasingly emphasises bifunctional loci: a transcript may act as an RNA or produce a peptide. On the RNA side, glycoLINC is a c-Myc-responsive lncRNA that serves as the backbone of a glycolytic metabolon containing PGK1, PGAM1, ENO1, PKM2 and LDHA; it enhances glycolytic flux and ATP production, enables survival under serine deprivation, and promotes xenograft growth in mice on a serine-free diet [1]. On the peptide side, the lncRNA CTD-2256P15.2 encodes PACMP, which stabilises CtIP and promotes poly(ADP-ribosyl)ation, and its inhibition is synthetically lethal with PARP inhibition [2]; the lncRNA USP30-AS1 gene encodes UEIS, a micropeptide that forms condensates with TBK1 to restrain STING signalling in tumour-associated macrophages [3].\n\nThese literatures have developed separately: RNA-acting lncRNAs are studied as if they were never translated, and micropeptide lncRNAs as if the RNA were only a template. Yet the same ribosome pool encounters both. Because a ribosome traversing an RNA disrupts structures and displaces proteins, we propose that translation acts as an off-switch for RNA-acting lncRNAs, and that the two modes are set by how often ribosomes initiate. The origin of de novo genes from lncRNA loci is pre-adaptive, with function acquired together with coding potential [4], but nothing prevents an intermediate state in which coding potential is tolerated only because translation is inefficient.\n\nThe prediction is sharp. Introduce a strong Kozak context and start codon, or delete the native one, in glycoLINC or another scaffold lncRNA without altering its sequence composition, and measure metabolon formation, flux and serine-deprivation survival. If RNA-level activity falls as the polysome fraction rises, translation is a tunable off-switch; if not, RNA and peptide functions are independent. Substoichiometric lncRNAs [5] would be especially sensitive to any diversion into translation; the cis/trans classification of lncRNA loci [6] and reviews of lncRNA function [7] frame the test.",
+      "evidence": [
+        {
+          "heading": "An lncRNA that works as an RNA scaffold",
+          "text": "glycoLINC (gLINC), induced by c-Myc, acts as a backbone for metabolon formation between the four glycolytic payoff-phase enzymes PGK1, PGAM1, ENO1 and PKM2 together with LDHA. The resulting complex enhances glycolytic flux and ATP production and enables survival under serine deprivation; gLINC overexpression promotes xenograft growth in mice fed a serine-deprived diet [1]. Its activity depends on an intact RNA that binds several enzyme partners, making it directly vulnerable to any process that unfolds or occupies the transcript."
+        },
+        {
+          "heading": "Other lncRNA loci work through micropeptides",
+          "text": "CTD-2256P15.2 encodes the micropeptide PACMP, which prevents CtIP ubiquitination by blocking the CtIP–KLHL15 association and directly binds DNA-damage-induced poly(ADP-ribose) chains to enhance PARP1-dependent poly(ADP-ribosyl)ation; targeting PACMP alone inhibits tumour growth through synthetic lethality with PARP inhibition [2]. The USP30-AS1 gene encodes UEIS, induced by cGAS–STING–type I interferon signalling in tumour-associated macrophages; UEIS forms condensates with TBK1, requires an intrinsically disordered region and an N-terminal alpha helix, and a peptide that disrupts UEIS–TBK1 condensation reduces tumour growth and improves checkpoint blockade [3]."
+        },
+        {
+          "heading": "Coding potential as a regulatory layer",
+          "text": "De novo genes can arise from lncRNA loci, and in 74 human or hominoid-specific de novo genes, U1 elements and splice-related sequences account for the nuclear export that differentiates mRNAs from lncRNAs; the transition is pre-adaptive, with function acquired together with coding potential [4]. Most lncRNA functional studies either ablate the locus or knock down the RNA, so they cannot separate RNA-level from peptide-level activity. Manipulating translation initiation alone, for instance by mutating the start codon or Kozak context of glycoLINC, offers such a separation while leaving the RNA sequence composition essentially intact [1,2,5]."
+        }
+      ],
+      "limitations": [
+        "GlycoLINC, PACMP and UEIS come from different loci and cell types; no single transcript has yet been shown to be bifunctional, so the off-switch may be rare or absent in nature.",
+        "Mutating a start codon changes the RNA sequence and could alter folding, protein binding or m6A motifs, so observed effects may not be due to translation per se.",
+        "Ribosome footprints on lncRNAs can reflect non-productive scanning or ribosome collisions rather than full translation, which would still displace proteins but would not produce a peptide.",
+        "Small ORFs may have been removed from RNA-acting lncRNAs by selection unrelated to translation, such as avoidance of m6A or of secondary structure.",
+        "Effects on the metabolon could be masked by redundancy among glycolytic enzyme assemblies."
+      ],
+      "followups": [
+        "Does introducing a strong start codon and Kozak context into glycoLINC reduce glycolytic flux and serine-deprivation survival in proportion to the shift of the transcript into polysomes?",
+        "Are endogenous RNA-acting lncRNAs (NORAD, NEAT1_2, SLERT, glycoLINC) depleted of AUG-initiated ORFs relative to micropeptide-encoding lncRNAs matched for expression?",
+        "Can a scaffold lncRNA be converted into a micropeptide producer by editing only its initiation context, and does the RNA function disappear?",
+        "Does acute inhibition of translation initiation increase the RNA-level activity of bifunctional lncRNAs?"
+      ],
+      "data_sources": [
+        "GEO: ribosome profiling datasets using initiation inhibitors that resolve lncRNA small ORFs",
+        "ENCODE: ribosome profiling and polysome profiling across human cell lines",
+        "DepMap/CCLE: CRISPR gene-effect data for lncRNA loci that encode conserved micropeptides",
+        "TCGA: expression of glycoLINC and other scaffold lncRNAs across tumour types"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["long noncoding RNA", "translation", "micropeptide", "metabolism", "glycolysis"],
+      "bridge": "Evolution: pre-adaptive lncRNA-to-gene transition read as a translation switch",
+      "related": ["MOL-12-28"]
+    },
+    {
+      "id": "MOL-12-35",
+      "refs": ["G00396", "T03452", "T02730", "M07962", "M07446", "X15171", "M08997", "K00168"],
+      "title": "Functional RBP control of lncRNAs requires co-bound RBP modules, not single CLIP peaks",
+      "card_short": "RBP modules, not single peaks",
+      "card_text": "Crosslinking often finds an RBP on hundreds of lncRNAs, yet knocking it down changes few of them. Specific regulation may need a co-bound module, such as the m6A reader YTHDC1 with the exosome adaptor MPP6. Mixture-model masking of multiplexed CLIP data should show that single-RBP lncRNA sites are mostly non-specific.",
+      "significance_if_true": "RBP–RNA maps are widely used to assign function to lncRNAs, but binding in CLIP is not evidence of regulation, and the RNA-binding proteome is large. If specific RBP control of lncRNAs requires a co-bound module rather than a single site, then CLIP-based annotations should be re-scored by module structure, false lncRNA–RBP interactions can be removed at scale, and disease variants in lncRNA sites become interpretable only in their module context.",
+      "conjecture": "Single-RBP binding is insufficient for functional control of lncRNAs: an RBP regulates an lncRNA only when it binds in a co-occupied module (binder plus effector, as YTHDC1 with MPP6 on m6A). After mixture-model masking of non-specific signal in multiplexed eCLIP data, module-bound lncRNA sites, not solitary ones, should predict RBP-loss phenotypes and evolutionary constraint.",
+      "summary": "CLIP-based atlases now map hundreds of RNA-binding proteins to lncRNAs, and multiplexed methods such as antibody-barcode eCLIP allow many RBPs to be profiled in parallel from the material of a single experiment [2]; integration into resources such as ENCORI adds RBP–RNA and RNA–RNA interactions at scale [3]. But binding is not regulation. Multiplex CLIP datasets are multivariate and individual RBPs differ in signal-to-noise, and a Dirichlet multinomial mixture model with soft-masking was developed precisely to identify and remove non-specific protein–RNA interactions [1].\n\nWhere regulation is understood mechanistically, it involves modules rather than single contacts. On the switch-region lncRNA SμGLT, m6A is read by the nuclear reader YTHDC1 and handed to the exosome through the adaptor MPP6, recruiting AID and the exosome to the transcribed locus [4]. m6A itself is excluded near splice junctions by the exon junction complex [5]. And on NORAD, multivalent contacts with Pumilio nucleate condensates that control PUM activity [6].\n\nWe propose that this is general: a lone RBP site on a lncRNA is usually non-specific or inert, and functional sites are co-occupied by a partner that executes or stabilises the effect. The hypothesis is testable with existing data: mask non-specific binding in multiplexed eCLIP, define modules as sites with significant signal for two or more co-expressed RBPs or evidence of direct RNA–RNA contact, and ask whether module-bound lncRNAs are enriched among transcripts whose abundance changes after RBP depletion. Substoichiometric lncRNAs [7] make the test demanding but informative, because they are unlikely to act by bulk binding. Context-dependent m6A effectors [8] provide a further control: readers and adaptors should be found together.",
+      "evidence": [
+        {
+          "heading": "Multiplexed CLIP maps and their noise problem",
+          "text": "Antibody-barcode eCLIP uses DNA-barcoded antibodies and proximity ligation to interrogate several RBPs simultaneously, with performance comparable to eCLIP and the material requirement of a single experiment [2]. ENCORI now integrates RBP–RNA and RNA–RNA interactions from rbsSeeker and rriScan and has been used to nominate m6A-associated proteins and target-directed miRNA degradation events [3]. Because multiplex datasets are multivariate and signal-to-noise differs between RBPs, Mudskipper models them with a Dirichlet multinomial mixture and a soft-masking step that removes non-specific protein–RNA interactions [1]."
+        },
+        {
+          "heading": "Mechanistic examples are modules",
+          "text": "On the G-rich lncRNA SμGLT, METTL3-catalysed m6A is recognised through a YTHDC1–MPP6 interaction that brings the exosome and AID, promoting class switch recombination and suppressing chromosomal translocations [4]. m6A placement is itself set by a protein module: the exon junction complex excludes m6A within about 100 nt of splice junctions [5]. On NORAD, multivalent PUM–NORAD and PUM–PUM contacts nucleate PUM condensates that inhibit PUM hyperactivity and maintain genome stability [6]. In each case no single RNA–protein contact accounts for the outcome."
+        },
+        {
+          "heading": "Module occupancy as the unit of prediction",
+          "text": "The prediction is quantitative and can be tested without new data. In multiplexed eCLIP, soft-masked signal shared by co-expressed RBPs should identify modules; lncRNA sites inside modules should show higher cross-species conservation and more disease-associated variants than solitary sites of equal signal strength, and the lncRNAs they occupy should be enriched for changing expression after depletion of one module member [1–3]. Solitary sites should be no more predictive than shuffled sites once non-specific signal is masked. Context-dependent m6A effectors [8] and substoichiometric lncRNAs [7] make the boundary conditions explicit."
+        }
+      ],
+      "limitations": [
+        "Multiplexed CLIP covers a small fraction of RBPs and its library is pooled, so low-abundance RBPs may be under-detected and modules systematically missed.",
+        "Co-occupancy can be coincidental or indirect, for example when two RBPs bind adjacent segments, so module definition must be validated by perturbation rather than by correlation.",
+        "Signal-to-noise masking may remove genuine low-affinity interactions on low-abundance lncRNAs.",
+        "RBP depletion often changes the expression of other RBPs and of cell state, which can create secondary changes in lncRNA abundance.",
+        "Evidence that binding fails to predict function is strongest for mRNA-binding proteins, and lncRNA-specific modules may differ."
+      ],
+      "followups": [
+        "After soft-masking multiplexed eCLIP data, what fraction of lncRNA-bound RBP sites are solitary, and do solitary sites predict response to RBP knockdown?",
+        "Which RBP modules recur on lncRNAs, and do they correspond to known complexes such as YTHDC1–MPP6, the exon junction complex or TREX?",
+        "Are disease-associated or cancer somatic variants in lncRNAs enriched at module-bound sites?",
+        "Does tethering the effector component of a module to a solitary binder site convert it into a functional site?"
+      ],
+      "data_sources": [
+        "ENCORI: integrated RBP–RNA and RNA–RNA interaction maps",
+        "ENCODE: eCLIP datasets for human RNA-binding proteins",
+        "GEO: antibody-barcode eCLIP datasets",
+        "GTEx and gnomAD: variants in lncRNA sites for constraint analysis"
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": ["RNA binding protein", "long noncoding RNA", "CLIP", "m6A", "RNA-protein interaction"],
+      "bridge": "Computation & Engineering: mixture-model deconvolution of multiplexed CLIP signal",
+      "related": ["MOL-12-28", "MOL-12-30"]
+    },
+    {
+      "id": "MOL-12-36",
+      "refs": ["X06026", "C08664", "X25643", "X16850", "X15171", "M08997", "G00671", "K00006"],
+      "title": "Silent lncRNA knockouts are stress-conditional capacitors whose loss emerges only under challenge",
+      "card_short": "Silent lncRNA knockouts are capacitors",
+      "card_text": "Several lncRNAs leave no phenotype when deleted in young or unchallenged animals, yet become essential with ageing, tumour challenge or stress. They may act as reserve-capacity capacitors that buffer an RNA-binding protein or pathway, so their loss is revealed only when that partner is pushed above its operating range.",
+      "significance_if_true": "Most lncRNA knockouts produce no obvious phenotype, which is the field's strongest argument that many lncRNAs are dispensable. If silent knockouts are capacitors that are unmasked by a defined challenge, then negative results from baseline phenotyping have limited meaning, the essential lncRNA repertoire is larger than current screens suggest, and challenge-matched perturbation designs could reveal lncRNAs as disease modifiers for ageing and cancer.",
+      "conjecture": "A class of lncRNAs acts as reserve-capacity capacitors that buffer a specific RNA-binding protein or signalling step; their knockouts are silent at baseline but become essential when the buffered partner is driven above a threshold by ageing, tumour challenge or stress. Pairing lncRNA loss with the matched challenge should uncover phenotypes for a substantial share of otherwise silent knockouts, whereas standard conditions leave them silent.",
+      "summary": "LncRNA knockouts frequently yield no obvious phenotype, even though cancer genomics indicates that lncRNAs act through DNA, protein and RNA partners [8]. The most-cited example, Malat1, is both conserved and abundant, yet knockout mice are viable and develop normally [1]. Even for lncRNAs with clear roles, the phenotype can be conditional. In regulatory T cells, the nuclear lncRNA Altre increases with age; its Treg-specific deletion did not disturb Treg homeostasis or function in young mice, but aged knockout mice developed Treg metabolic dysfunction, an inflammatory liver microenvironment, liver fibrosis and liver cancer, with reduced mitochondrial integrity and respiratory capacity and increased reactive oxygen species [2].\n\nOther examples fit a similar pattern. Malat1 is downregulated during osteoclastogenesis, and its deficiency promotes osteoporosis and bone metastasis of melanoma and mammary tumour cells, a phenotype rescued by add-back [1]. Snhg9, repressed by the gut microbiota in small intestinal epithelial cells, suppresses PPARγ activity; forced expression impairs lipid absorption, reduces body fat and protects against diet-induced obesity [3]. FEDORA, enriched in oligodendrocytes and neurons, is upregulated in the prefrontal cortex of depressed females and produces depression-like behaviour in female mice only [4].\n\nWe propose that these are instances of one design: lncRNAs that set the reserve capacity of an RBP or pathway [5], often through substoichiometric action [6], so that loss is silent until the system is challenged. Genome-wide CRISPRi screens in human induced pluripotent stem cells found that 201 lncRNA loci regulated neural induction, with lncRNA hits roughly 10-fold enriched for differentiation over proliferation and prone to generate diverse cellular states [7], consistent with lncRNAs acting as state-setting rather than household regulators. The hypothesis predicts that a matched challenge converts silent knockouts into phenotypes, and that the relevant challenge is predicted by the expression pattern of the buffered partner.",
+      "evidence": [
+        {
+          "heading": "Silent at baseline, apparent with ageing or challenge",
+          "text": "Malat1-knockout mice are viable and develop normally, yet Malat1 is downregulated during osteoclastogenesis in humans and mice; its deficiency promotes osteoporosis and bone metastasis of melanoma and mammary tumour cells, rescued by genetic add-back [1]. The nuclear lncRNA Altre increases with ageing in regulatory T cells; Treg-specific deletion did not affect Treg homeostasis or function in young mice but caused Treg metabolic dysfunction, inflammatory liver microenvironment, liver fibrosis and liver cancer in aged mice, with loss of mitochondrial integrity and respiratory capacity [2]."
+        },
+        {
+          "heading": "Other inputs unmask lncRNA function",
+          "text": "The gut microbiota represses Snhg9 in small intestinal epithelial cells; Snhg9 inhibits PPARγ by dissociating SIRT1 from CCAR2, and forced expression in conventional mice impaired lipid absorption, reduced body fat and protected against diet-induced obesity [3]. The oligodendrocyte- and neuron-enriched lncRNA FEDORA is upregulated in the prefrontal cortex of depressed females, and its viral expression in neurons or oligodendrocytes promoted depression-like behaviour in female mice only [4]. Such input- and state-dependence is consistent with RNA-nucleated condensates controlling RBP activity [5] and with substoichiometric lncRNAs regulating networks without high abundance [6]."
+        },
+        {
+          "heading": "Why screens may miss capacitors",
+          "text": "In genome-wide CRISPRi screens in human induced pluripotent stem cells, 201 lncRNA loci regulated neural induction, lncRNA hits were enriched about 10-fold for roles in differentiation relative to proliferation, and they generated diverse cellular states rather than simply arresting differentiation [7]. Cancer genomics likewise indicates that lncRNAs drive phenotypes through DNA, protein and RNA partners [8]. If lncRNA function is to set reserve capacity, the modest challenges and heterozygous losses typical of screens will under-detect it; the same logic predicts stronger phenotypes after ageing, tumour challenge or diet."
+        }
+      ],
+      "limitations": [
+        "Phenotypes in aged knockout animals can arise from accumulating secondary damage, so the knockout itself may not be the proximal cause.",
+        "Silent knockouts may be genuinely non-functional, and selecting examples with conditional phenotypes risks publication bias.",
+        "Malat1 acts in many tissues, so bone metastasis could reflect altered immune or vascular function rather than osteoclast-autonomous buffering.",
+        "Altre is a Treg-specific nuclear lncRNA studied in mouse liver, and its ageing effect may not generalise to other lncRNAs or to humans.",
+        "FEDORA's female-only behavioural effect may reflect hormonal state rather than a general stress-conditional mechanism."
+      ],
+      "followups": [
+        "In aged, diet-stressed or tumour-bearing animals, what fraction of lncRNA knockouts that are silent in young unstressed controls acquires a phenotype?",
+        "Is the phenotype of a silent knockout predicted by the expression pattern of its co-expressed RBP partners?",
+        "Does the reserve-capacity model hold for a catalytically acting lncRNA such as a condensate nucleator, where dosage reduction may be tolerated until the partner is overexpressed?",
+        "Are human orthologues of capacitor lncRNAs enriched for variants associated with age-related disease?"
+      ],
+      "data_sources": [
+        "GEO: ageing Treg RNA-seq and Malat1 knockout RNA-seq datasets",
+        "DepMap/CCLE: lncRNA and RBP dependency profiles across cancer cell lines",
+        "GTEx and TCGA: age-related expression of lncRNA–RBP pairs across tissues and tumours",
+        "UK Biobank: genetic variants in capacitor lncRNAs and age-related traits"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["long noncoding RNA", "gene knockout", "ageing", "stress response", "cancer"],
+      "related": ["MOL-12-28"]
+    }
+  ]
+}

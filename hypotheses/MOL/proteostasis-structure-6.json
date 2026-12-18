@@ -1,0 +1,535 @@
+{
+  "chapter": "proteostasis-structure",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "MOL-13-45",
+      "refs": [
+        "T00445",
+        "X12290",
+        "X14317",
+        "M09346",
+        "T00011",
+        "M07960",
+        "X16799",
+        "M10103",
+        "M06030",
+        "K00008"
+      ],
+      "title": "Oncogenic and population-common GTPase mutations act as cell-type-specific allosteric epistasis switches",
+      "card_short": "GTPase mutations as epistasis switches",
+      "card_text": "Allosteric networks of small GTPases and G-alpha subunits carry many natural disease and population variants. Residue pairs within these networks should show much larger mutational coupling in one cell type than another, so their output is set by cellular context, not the mutation alone.",
+      "significance_if_true": "Most clinical interpretation of coding variants is cell-type agnostic: a variant is called damaging or benign once. If allosteric mutations act as conditional epistatic switches, the same mutation could drive signalling in one tissue and be silent in another, and the numerous variants of uncertain significance in GTPases and G proteins would need context-dependent annotation. For drug discovery it would mean that acquired resistance or bypass mutations far from the active site are predictable from the cell state in which a tumour arises, and that combinatorial targeting of two coupled residues could be rational.",
+      "conjecture": "In small GTPases and G-alpha subunits, many disease-associated and population-common allosteric mutations outside the nucleotide pocket act as epistasis switches. Their coupling free energy with a switch-region or effector-interface residue should differ at least twofold between cell types, in a way predictable from the variant's position in the residue-coupling network.",
+      "summary": "Deep mutational scanning in native cellular networks shows that allosteric regulation is widespread: for the GTPase Gsp1/Ran, 28% of 4,315 assayed mutations gave pronounced gain-of-function responses, and 20 of 60 enriched positions lie outside the canonical switch regions yet are kinetically coupled to the active site [1]. In KRAS, more than 26,000 mutations and more than 22,000 inferred free-energy changes mapped allosteric propagation across the central beta-sheet, with some mutations changing binding specificity rather than globally weakening binding [2]. Allosteric mutations are also common in SH3 and PDZ domains [3]. Whether such couplings are conditional on the cellular environment is untested. Two findings make it plausible: in protein kinase A, coupling between nucleotide and substrate sites is tunable by the enzyme's conformational entropy [8]; and in the 26S proteasome, ubiquitin-chain binding stabilises one conformational state over another [7]. If partners and nucleotide turnover reshape a GTPase's free-energy landscape, the same distal variant should couple differently to effectors in different cells. Language-model attention maps rank allosteric residues from sequence alone [5], combinatorial scans resolve epistasis determinants [9], and SINE compounds show that allosteric surfaces can be created, not only disrupted [4]. Test: for 30 to 50 population variants in KRAS, NRAS or GNAQ/GNA11, coupling to a reporter switch mutation should differ reproducibly between two cell backgrounds, in line with predicted network position. If coupling is invariant across cell types, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "Allostery is abundant across the GTPase fold",
+          "text": "Deep mutagenesis of the GTPase Gsp1/Ran within its native yeast network showed that 28% of 4,315 tested mutations produce pronounced gain-of-function phenotypes; 20 of 60 enriched positions lie outside the canonical switch regions, and kinetic analysis showed that these distal sites are allosterically coupled to the active site [1]. In KRAS, quantification of more than 26,000 mutations across folding and binding to six partners inferred more than 22,000 causal free-energy changes; allosteric propagation was strongest across the central beta-sheet, and several surface pockets behaved as allosterically active, including a distal C-terminal-lobe pocket. Some allosteric mutations changed which effectors were bound rather than reducing all binding [2]."
+        },
+        {
+          "heading": "Coupling depends on the energetic state of the protein",
+          "text": "For the kinase PKA, chemically different ATP-competitive inhibitors changed substrate-binding cooperativity by tuning the enzyme's conformational entropy and the populations of excited states, so that binding cooperativity correlated with conformational entropy [8]. For the 26S proteasome, single-molecule FRET showed that ubiquitin-chain binding acts as an allosteric regulator that slows transitions between engagement- and processing-competent conformations and stabilises the engagement state [7]. In the Hsp70 chaperone DnaK, a thermodynamic model of allosteric equilibria between restraining and stimulating ATP states explained how domain-interface residues set substrate affinity and hydrolysis [6]. In all three systems, the allosteric wiring is a function of which ligands and partners are present."
+        },
+        {
+          "heading": "Sequence-level predictors and epistasis determinants exist",
+          "text": "Attention maps from protein language models predicted allosteric residues without structures on a benchmark of 109 allosteric proteins, outperforming structure-based and coevolution-based methods, and correlated more strongly than those comparators with alanine-scanning measurements of allosteric effects in the beta-2 adrenergic receptor [5]. Combinatorial deep mutational scanning of a PIN1 WW-domain peptide library identified two native positions that encode non-linear (epistatic) binding and, when mutated, abolish it, and improved prediction accuracy by 45% over non-epistatic models [9]. Human population variation provides the natural variant set to test: gnomAD aggregates 125,748 exomes and 15,708 genomes and reported 443,769 high-confidence predicted loss-of-function variants [10]."
+        },
+        {
+          "heading": "Ligand-created allosteric surfaces and population variants",
+          "text": "The allosteric wiring of a protein can be created by a ligand rather than only disrupted. SINE compounds such as selinexor conjugate to exportin 1 (XPO1), expose a cryptic XPO1 site and trigger an allosteric mechanism that allows high-affinity recruitment of the Cullin-RING E3 substrate receptor ASB8, leading to XPO1 ubiquitination and degradation; the same degradation is also triggered by the endogenous itaconate derivative 4-octyl itaconate [4]. Human population data provide the natural variant set to test: gnomAD aggregated 125,748 exomes and 15,708 genomes and identified 443,769 high-confidence predicted loss-of-function variants [10]. The causal link between a residue's position in a coupling network and the consequence of natural variants in GTPases has not been established."
+        }
+      ],
+      "limitations": [
+        "Cellular gain-of-function phenotypes can reflect expression level or degradation rather than allostery; coupling energy must be separated from abundance by measuring both phenotypes as in the dual-phenotype approach.",
+        "The number of common coding variants per GTPase in gnomAD is small, and most are rare, so statistical power for the cell-type comparison may need synthetic saturation variants and a few well-characterised alleles.",
+        "Cell-type differences in coupling could arise from different effector expression rather than from the GTPase's intrinsic energy landscape; effector-controlled experiments in matched backgrounds are needed to distinguish the two.",
+        "Predictions from language-model attention are correlative and may reflect coevolution rather than causal energetic coupling."
+      ],
+      "followups": [
+        "Which cell-type-dependent partners (GEFs, GAPs, effectors) shift the coupling energy most, and is the shift explained by partner binding affinity alone?",
+        "Does a distal resistance mutation in a G-alpha subunit become neutral or deleterious depending on the tissue of origin of the tumour?",
+        "Can double-mutant epistasis maps from cell A predict the fitness effect of double variants observed in tumour sequencing of cell type B?",
+        "Are the switch-like allosteric positions enriched for cancer hotspot mutations compared with non-switch positions?"
+      ],
+      "data_sources": [
+        "gnomAD: population allele frequencies and constraint metrics for G-alpha and RAS-family genes",
+        "TCGA and CPTAC: tumour sequencing and proteomics across tissue types to compare variant co-occurrence with activation states",
+        "DepMap: cell-line dependency and expression of effector and GEF genes to define cell backgrounds",
+        "cBioPortal: published GNAS, GNAQ, GNA11, KRAS and NRAS mutation cohorts with tissue annotation"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "epistasis",
+        "GTPase",
+        "variant interpretation",
+        "signal transduction"
+      ],
+      "bridge": "Quantitative-genetics gene-by-environment interaction applied to allosteric epistasis",
+      "related": [
+        "MOL-13-50",
+        "MOL-13-47"
+      ]
+    },
+    {
+      "id": "MOL-13-46",
+      "refs": [
+        "M07960",
+        "X06375",
+        "M07781",
+        "M06316",
+        "M08527",
+        "M10560",
+        "M09501"
+      ],
+      "title": "Human Hsp90's wide conformational ensemble makes its allosteric cycle vulnerable to client-specific stalling",
+      "card_short": "Hsp90 allosteric breadth",
+      "card_text": "Human Hsp90 samples a broader ensemble of states than yeast Hsp90. This breadth lets many clients and co-chaperones engage, but should also make the cycle easier to stall in a client-specific way, and such stalls should be rescued by shifting the conformational equilibrium rather than by blocking the ATPase.",
+      "significance_if_true": "Hsp90 is a therapeutic target across cancer and neurodegeneration, yet ATP-site inhibitors have had limited clinical success, partly because inhibition is toxic and non-selective. If the allosteric cycle of the human chaperone is intrinsically broader and therefore more easily trapped than that of yeast, then the relevant vulnerabilities are state-specific rather than active-site-specific. That would change how Hsp90-targeting drugs are designed and how polymorphisms in co-chaperones are interpreted: from 'how strongly does it inhibit' to 'which conformational state does it populate'. It would also explain why yeast models have systematically under-predicted the effect of human co-chaperone perturbations.",
+      "conjecture": "Human Hsp90's broadened conformational ensemble relative to yeast Hsp90 makes its cycle disproportionately sensitive to co-chaperones that set client dwell time (Sgt1, Hop, p23). Stalling phenotypes that are weak in yeast will be larger in human Hsp90, will map to the two residues that differ in ATP-triggered switching, and will be rescued by narrowing the ensemble rather than by ATPase inhibitors.",
+      "summary": "Hsp90 uses ATP binding and hydrolysis to cycle through open and closed states and to chaperone a large clientele. The conformational transitions are conserved from yeast to human, but human Hsp90 samples broad ensembles of conformations whether or not ATP is present, and the difference in ATPase rate and transitions is attributable to two residues that can be swapped between species [1]. The broader human ensemble is usually read as expanded regulatory capacity. Here we argue it has a cost. Co-chaperones act by controlling client dwell time rather than by changing catalysis: Sgt1 binds the Hsp90 middle domain through a unique mode, stabilises Hsp90-client complexes and prevents their dissociation by Aha1 [2], while Hop and p23 coordinate the hand-off of a stringent client from Hsp70 to Hsp90 and closure of Hsp90 [3]. If the human chaperone spends more time in a broad distribution of intermediate states, these dwell-time regulators should have a larger relative effect on the human cycle, and the effect should depend on which client is bound. This is a hypothesis about distribution of states, not about the ATPase. It predicts that the two yeast-human switch residues [1] should convert a yeast-like insensitivity to an Sgt1/Hop-sensitive phenotype, and that compounds that shift the ensemble (rather than block the nucleotide pocket) should reverse the stall. A supporting observation would be that humanised yeast Hsp90 shows larger Sgt1-dependent client dwell-time effects, traced to the two switch residues, and that the effect is client-specific. A negative result (identical co-chaperone sensitivity of the two orthologues) would falsify the hypothesis.",
+      "evidence": [
+        {
+          "heading": "Human Hsp90 has a wider conformational ensemble than yeast",
+          "text": "Comparative analysis showed that conformational transitions coupled to the ATPase cycle of Hsp90 are conserved from yeast to humans, but that cycle timing and dynamics differ significantly: in contrast to yeast Hsp90, human Hsp90 is characterised by broad ensembles of conformational states irrespective of whether ATP is present [1]. Two residues in otherwise conserved structural elements that trigger ATP-dependent structural changes set both the ATPase rate and the transitions, and exchanging them swaps the ATPase rate and conformational transitions between human and yeast Hsp90 [1]. This identifies a small genetic handle on a species difference in allosteric behaviour."
+        },
+        {
+          "heading": "Co-chaperones act by tuning the state equilibrium and dwell time",
+          "text": "Hsp70 uses ATP to switch between a restraining state that restricts ATP hydrolysis and binds peptides poorly and a stimulating state that hydrolyses ATP quickly and has high intrinsic substrate affinity; domain-interface mutants and structures support this allosteric equilibrium model [4]. In the Hsp70-Hsp90 system, Hop remodels Hsp70/40-client complexes for transfer, and p23 functionally interacts with Hop to relieve a stalling Hsp90-Hop interaction and close Hsp90, allowing folding of the client [3]. Sgt1 adopts a unique binding mode engaging primarily the Hsp90 middle domain, and by binding Hsp90 and client simultaneously it stabilises Hsp90-client complexes and prevents their dissociation by Aha1 [2]."
+        },
+        {
+          "heading": "Chaperone machines are tuned in situ by compartment and partner",
+          "text": "In the endoplasmic reticulum a Ca2+-dependent multichaperone condensate forms around PDIA6 and recruits BiP, the J-domain protein ERdj3, PDIA1 and Grp94, enhancing folding and preventing aggregation of clients such as proinsulin [5]. Using NMR, the solution structure of open-state Hsp90 bound to a disordered client revealed two distinct binding sites that collaborate to capture discrete hydrophobic segments, giving a complex that allows rapid conformational sampling [6]. HSF1, the master regulator of the heat-shock response, shows temperature-dependent phase separation with lower critical solution temperature behaviour and a species-specific sequence grammar [7]. Together these show that the state distribution of chaperones and their clients is set by multiple inputs, including client disorder, compartment and temperature, so a species difference in ensemble breadth should propagate through all of them."
+        }
+      ],
+      "limitations": [
+        "In vitro conformational broadening in purified human Hsp90 may be amplicable in buffers lacking the crowded, co-chaperone-rich environment of the cytosol.",
+        "Dwell-time measurements may be confounded by differences in client expression or stability in yeast and humanised cells rather than by intrinsic Hsp90 allostery.",
+        "The two residues that swap ATPase rate may act on catalysis rather than on state distribution, in which case the proposed rescue by ensemble-shifting ligands would fail.",
+        "Yeast Sgt1 and human SUGT1 have diverged; an effect seen with yeast Sgt1 may not generalize to the human co-chaperone."
+      ],
+      "followups": [
+        "Does swapping the two switch residues in yeast Hsp90 create a client-specific dependence on Sgt1 and Hop/p23?",
+        "Can a small molecule that shifts the conformational ensemble, rather than an ATP-site inhibitor, reproduce the client-specific effects of co-chaperone loss?",
+        "Is the human-vs-yeast difference reflected in patient variants of SUGT1 or in Hsp90beta-specific functions in muscle?",
+        "Does the broader ensemble correlate with the number of co-chaperone partners that human Hsp90 can bind?"
+      ],
+      "data_sources": [
+        "PDB and EMDB: Hsp90 structures in open, closed and client-bound states across species",
+        "gnomAD: constraint and variant distribution in HSP90AA1, HSP90AB1, SUGT1 and AHSA1",
+        "Expression Atlas and PROTAC (protein-protein interaction datasets) for co-chaperone expression across human tissues",
+        "Deep mutational scanning or yeast complementation datasets in yeast HSP82/HSC82"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "chaperone",
+        "Hsp90",
+        "conformational ensemble",
+        "co-chaperone"
+      ],
+      "related": [
+        "MOL-13-48",
+        "MOL-13-52"
+      ]
+    },
+    {
+      "id": "MOL-13-47",
+      "refs": [
+        "M09501",
+        "M08527",
+        "P00441",
+        "M08949",
+        "X29103",
+        "M02064",
+        "X11255"
+      ],
+      "title": "Temperature-responsive condensates act as allosteric regulators of client conformational equilibria",
+      "card_short": "Condensates as allosteric buffers",
+      "card_text": "Condensates that respond to temperature or Ca2+ concentrate chaperones and clients into a chemically distinct phase. We propose that this partitioning shifts the client's conformational equilibrium, acting as an allosteric regulator that needs no binding site and sets the set point of chaperone machines.",
+      "significance_if_true": "Allostery is usually sought at protein-protein interfaces, which are hard to drug for large surfaces. If condensates can act as allosteric regulators simply by changing the environment of a client, then the relevant 'allosteric site' may be a phase boundary rather than a pocket, and the dependence of condensate properties on temperature or ions becomes a therapeutic variable. This would connect the phase behaviour of condensates to the classical allosteric control of enzyme and receptor activity, and would change how aberrant phase separation in disease is interpreted: not only as loss of function through aggregation but as a shift in the allosteric set point of folded clients.",
+      "conjecture": "For clients that partition into temperature-responsive or Ca2+-dependent condensates (HSF1, PDIA6 multichaperone condensates), the client's conformational equilibrium and activity in the dense phase should differ from the dilute phase at equal temperature and ligand, by the equivalent of at least a twofold change in apparent Kd, tracking the condensate's chemical environment rather than a specific contact.",
+      "summary": "Heat shock factor 1 (HSF1) undergoes phase separation with lower critical solution temperature behaviour, and its sequence grammar for this phase behaviour is species-specific and physiologically relevant [1]. In the ER, a Ca2+-dependent multichaperone condensate forms around PDIA6 and recruits BiP, ERdj3, PDIA1 and Grp94, enhancing folding of clients such as proinsulin [2]; in the cytosol, TDP-43 droplets are kept liquid by ATP-dependent HSP70 chaperones and converted to aggregates when ATP falls [5], and HSPB1 partitions into them to prevent fibrillisation [4]. Small molecules partition into condensates by physicochemical properties rather than by high-affinity binding: partitioning of about 1,700 compounds varied nearly a million-fold [3]. Condensates thus provide a distinct chemical environment. We hypothesise that this environment acts allosterically on folded clients that enter the dense phase. The logic: if a condensate changes the effective concentration of water, ions, ATP or a cofactor around a client, the client's conformational equilibrium should shift as it does when an allosteric ligand binds. HSF1 is a natural test because its activation is temperature-dependent and its condensate is its functional state [1]; PDIA6 condensates are a test for a folding client; and the A2A adenosine receptor is known to signal through an allosteric ensemble that depends on nucleotide and G protein [6]. The prediction is a measurable change in apparent Kd or activity of a client when partitioned into a condensate, not attributable to direct binding. If client activity is identical in dense and dilute phases at equal monomer chemical potential, the hypothesis is false.",
+      "evidence": [
+        {
+          "heading": "Temperature- and ion-tuned condensates with defined grammars",
+          "text": "HSF1 shows temperature-dependent phase separation with lower critical solution temperature behaviour, which the authors propose as a conceptual mechanism for HSF1 activation; the residue-level interactions driving phase separation of wild-type and post-translationally modified HSF1 were mapped and validated, and the sequence grammar of this temperature dependence is species-specific and physiologically relevant [1]. In the ER, PDIA6 forms Ca2+-dependent multichaperone condensates that recruit BiP, ERdj3, PDIA1 and Grp94 and enhance folding of proteins such as proinsulin while preventing aggregation [2]. In cells, cytoplasmic TDP-43 droplets provoked by oxidative stress or proteasome inhibition are bound by HSPB1, which partitions into the droplets, inhibits fibril assembly and is required for their disassembly [4]."
+        },
+        {
+          "heading": "Condensates have their own chemical environment",
+          "text": "Quantifying the partitioning of about 1,700 biologically relevant small molecules into condensates with different macromolecular compositions showed that partitioning varied nearly a million-fold across compounds but was correlated among condensates, indicating that disparate condensates are physically similar; for one system the enriched compounds did not generally bind the macromolecules with high affinity where condensates do not form, suggesting partitioning is not governed by site-specific interactions [3]."
+        },
+        {
+          "heading": "Chaperone machines are allosteric; ligands select states",
+          "text": "The adenosine A2A receptor exists in an ensemble of inactive, G-protein-bound intermediate and nucleotide-free states whose populations depend on ligand and G protein, with G-beta-gamma critical for ligand-dependent allosteric transmission [6]. In the cytosol, RNA-free TDP-43 forms intranuclear liquid spherical shells (anisosomes) whose liquid cores are composed of HSP70-family chaperones, whose ATP-dependent activity maintains the liquidity of shells and cores; when ATP is reduced these structures convert to aggregates [5]. Cryptic pockets that open and close dynamically in the SARS-CoV-2 spike can be stabilised by ligands, illustrating that small environmental changes can select conformations in large proteins [7]."
+        },
+        {
+          "heading": "The client is the missing link",
+          "text": "If the dense phase of HSF1 or PDIA6 condensates acts on client conformation, then the temperature at which HSF1 activates should coincide with the transition of its clients' conformational ensembles, not only with the phase boundary of HSF1 itself. Because HSF1 condensates are functional states [1] and PDIA6 condensates enhance folding [2], a client that changes its activity inside the condensate would provide a direct readout of condensate-mediated allostery. The dependence of droplet fate on ATP and HSP70 activity [5] and on HSPB1 [4] shows that the state of a condensate is itself a variable that the cell can set."
+        }
+      ],
+      "limitations": [
+        "A change in client activity in the dense phase could result from direct binding to a condensate scaffold rather than from the chemical environment; the comparison requires an inert crowded control.",
+        "Temperature-dependent HSF1 phase separation may be driven by the same hydrophobic interactions that unfold clients, making the allosteric and denaturing effects hard to separate.",
+        "The PDIA6 condensate is a chaperone machine whose clients fold, so enhanced activity could be mediated by co-recruited BiP/Grp94 rather than by a phase-environment effect on the client itself.",
+        "Dense-phase measurements in vitro may be altered by the absence of the full cytosolic or ER composition."
+      ],
+      "followups": [
+        "Does a folded enzyme such as a kinase or a protease show a different Km or substrate specificity when reconstituted in an inert condensate versus a dilute solution at equal monomer concentration?",
+        "Do disease mutations that alter the temperature-dependent phase boundary of HSF1 also shift the allosteric set point of HSF1 targets?",
+        "Can partitioning into a condensate be used to tune the potency of a covalent or allosteric ligand for a client?",
+        "Is there a generic relationship between the partition coefficient of an allosteric ligand and its apparent IC50 inside condensates?"
+      ],
+      "data_sources": [
+        "PDB and EMDB: structures of HSF1, PDIA6-BiP-Grp94 complexes and client proteins",
+        "PubChem BioAssay and ChEMBL: small-molecule partitioning and activity data for condensate-forming systems",
+        "Human Protein Atlas: tissue expression of PDIA6, HSPA5, HSP90B1, ERdj3 and clients",
+        "PRIDE: proteomics of stress-granule and condensate purifications",
+        "GEO: transcriptomic heat-shock and ER-stress time courses"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "phase separation",
+        "chaperone",
+        "HSF1",
+        "ER proteostasis"
+      ],
+      "related": [
+        "MOL-13-48",
+        "MOL-13-50"
+      ]
+    },
+    {
+      "id": "MOL-13-48",
+      "refs": [
+        "X16265",
+        "X14317",
+        "T00011",
+        "R02178",
+        "P00951",
+        "X17014",
+        "X11062",
+        "M07960",
+        "X04406",
+        "T03228"
+      ],
+      "title": "Disordered regions act as entropic allosteric couplers tuned by chain compaction, not specific contacts",
+      "card_short": "IDRs as entropic couplers",
+      "card_text": "Intrinsically disordered regions are usually treated as flexible linkers or binding motifs. We propose they transmit allosteric signals quantitatively through their conformational ensembles, so that changing IDR length or compaction shifts the folded domain's equilibrium without direct contact.",
+      "significance_if_true": "Roughly a quarter of the proteome is intrinsically disordered, and about 37% of annotated missense variants fall in disordered regions. If IDRs can allosterically couple to folded domains through their conformational ensembles, then many disease variants now classified as benign because they lie in disordered regions are actually allosteric modulators. It would change how variant effects are predicted, how disordered linkers are designed in synthetic biology, and why IDRs are so conserved in length and composition despite sequence variation. It would also connect allostery to the polymer physics of disordered chains, two fields that rarely speak.",
+      "conjecture": "Tethering an intrinsically disordered region to a folded partner biases the partner's conformational equilibrium by a free-energy term that depends on the IDR's ensemble compaction (radius of gyration), not on a specific sequence motif. Shortening or expanding the IDR should shift the partner's ligand-binding affinity at least 1.5-fold, independent of direct IDR-domain contacts.",
+      "summary": "Intrinsically disordered regions exist as dynamic interconverting ensembles [4] and low-complexity prion-like domains phase-separate according to sequence grammars of stickers and spacers [5]. Conventional allostery is thought to act through coupled residue networks: coevolution-driven simulations and free-energy methods showed that binding of stimulatory and inhibitory G proteins reshapes the free-energy landscape of adenylyl cyclase by a population-shift mechanism through multiple information-transfer pathways [1]; deep mutational scanning of SH3 and PDZ domains showed allosteric mutations are abundant, more likely near binding interfaces, and at specific residues connecting to an opposite surface [2]; and language-model attention maps predict allosteric residues from single sequences [3]. Here we propose a distinct allosteric mechanism that involves no residue network: an IDR tethered to a folded domain acts as a polymer brush whose entropic pressure and excluded volume couple to the domain's conformational equilibrium. Two observations support this: ATP can dissolve or modulate FUS condensates in a concentration-dependent way [6], and chirality is inconsequential in fully disordered complexes but essential when binding involves coupled folding [7]; moreover, the dimensions of disordered ensembles are now predictable from sequence [10]. The prediction: a folded reporter domain fused to IDRs of different lengths or compaction, but identical local sequence, will show graded changes in ligand affinity. If affinity is invariant to IDR compaction, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "IDRs form ensembles with measurable global properties",
+          "text": "Intrinsically disordered regions exist in a collection of dynamic interconverting conformations lacking stable structure and contribute to intracellular information processing [4]. For prion-like low-complexity domains, tyrosine is a stronger sticker than phenylalanine, arginine is a context-dependent auxiliary sticker, lysine weakens sticker-sticker interactions, and glycine and serine act as non-equivalent spacers, giving rules for composition-specific phase-separation driving forces [5]. ATP regulates phase separation of FUS in a concentration-dependent, non-monotonic way, acting as a bivalent or trivalent binder, with reentrant phase separation and a dissolving concentration of about 10 mM [6]. For disordered complexes, chirality was inconsequential in a fully disordered complex, but perturbation of the ligand involved in coupled folding required correct stereochemistry [7]."
+        },
+        {
+          "heading": "Allosteric coupling is quantitative and population-based",
+          "text": "Coevolutionary information combined with multiscale molecular simulations and free-energy methods revealed an ON/OFF regulation of adenylyl cyclase dynamics by G proteins, with the binding of G proteins reshaping the free-energy landscape of AC following the population-shift paradigm and multiple pathways of information transfer [1]. Deep mutational scanning that inferred causal biophysical effects of mutations in multiple genetic backgrounds produced comprehensive atlases of allosteric communication for SH3 and PDZ domains; allosteric mutations are abundant, more likely closer to binding interfaces and at glycine residues, and at specific residues that connect to an opposite surface in the PDZ domain [2]."
+        },
+        {
+          "heading": "A quantitative route from ensemble to free energy",
+          "text": "Language-model attention maps predicted allosteric residues across 109 allosteric proteins without structure [3]. For Hsp70, a thermodynamic model of allosteric equilibria between restraining and stimulating states explained the coupling between ATP state and peptide affinity [8]. Crystal structures of the MdmX-p53 complex showed that ligand-binding pocket flexibility determines how well inhibitors mimic the peptide, and that fragments targeting these dynamic regions enhance affinity [9]. The radius of gyration, end-to-end distance and polymer-scaling exponent of disordered regions can now be predicted from sequence at proteome-wide scale [10], giving a quantitative basis for relating IDR compaction to an energetic pull on a folded domain."
+        }
+      ],
+      "limitations": [
+        "Any effect of an IDR on a tethered domain could be caused by local sequence motifs or by direct contacts with the domain surface rather than by ensemble compaction; sequence-scrambled or homopolymer controls are needed.",
+        "The effect may depend on the linker tether position and on the geometry of the fusion, which could dominate over IDR compaction.",
+        "In vitro measurements at low protein concentration may underestimate crowding and oligomerisation effects present in cells.",
+        "Several IDRs become partly folded when near a domain, so the purely disordered-ensemble assumption may not hold."
+      ],
+      "followups": [
+        "Does changing IDR compaction by salt, cosmotropes or phosphorylation shift the ligand affinity of the tethered domain in proportion to the predicted change in radius of gyration?",
+        "Can a homopolymer of the same length and composition as a natural IDR reproduce the effect?",
+        "Do human disease variants that alter IDR length or composition shift the activity of the adjacent domain without changing its abundance?",
+        "Is the effect directional, for example from the C-terminal IDR to the N-terminal catalytic site?"
+      ],
+      "data_sources": [
+        "gnomAD: missense and indel variants in IDR-adjacent disease genes",
+        "PDB and AlphaFold DB: structures of folded domains with tethered IDRs across species",
+        "ALBATROSS-style predictions of IDR ensemble dimensions from sequence (published code)",
+        "ClinVar: variant classification for IDR-linked diseases"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "allostery",
+        "intrinsically disordered protein",
+        "polymer physics",
+        "variant effect"
+      ],
+      "bridge": "Polymer physics of disordered chains applied to allosteric free-energy coupling",
+      "related": [
+        "MOL-13-52",
+        "MOL-13-50"
+      ]
+    },
+    {
+      "id": "MOL-13-49",
+      "refs": [
+        "M09648",
+        "N01818",
+        "M09432",
+        "M11262",
+        "M10919",
+        "X18794",
+        "M08700",
+        "X11122",
+        "M09499"
+      ],
+      "title": "Fibril fuzzy coat allosterically gates cryptic pockets that define alpha-synuclein amyloid strains",
+      "card_short": "Fibril strains and allosteric latch",
+      "card_text": "Alpha-synuclein fibril strains share a similar cross-beta core but differ in their fuzzy coat. We propose the fuzzy coat acts as an allosteric latch gating cryptic pockets in the core, so a small molecule or antibody binds one strain more than another and trimming the coat interconverts them.",
+      "significance_if_true": "Amyloid strains are a central explanation for the clinical heterogeneity of Parkinson's disease and other synucleinopathies, but strain identity is hard to measure and almost impossible to target. If the fuzzy coat allosterically modulates core pockets, then strain identity becomes a druggable allosteric state rather than a structural curiosity. That would let PET tracers such as AV-45 be interpreted as conformational reporters, explain why aggregation inhibitors found in one assay fail in another strain, and open a route to strain-selective therapies tailored to the dominant pathology of a patient.",
+      "conjecture": "The fuzzy coat of alpha-synuclein amyloid fibrils allosterically gates ligand access to strain-specific pockets in the cross-beta core. Strains with similar cores but different fuzzy-coat flexibility will differ at least twofold in affinity or rate for some small molecule or antibody, and trimming the fuzzy coat will convert binding of one strain to that of the other without altering the core.",
+      "summary": "O-GlcNAc modification of alpha-synuclein monomers forces a fibril with a distinct core and notably diminished seeding in neuronal and rodent models, and heat shock proteins interact with the O-GlcNAc fibril to inhibit seeding [1]. Alpha-synuclein fibrils propagated serially in neurons show gradual decline in transmission activity: mini-P fibrils have higher neuronal seeding activity while mini-S fibrils accelerate recombinant aggregation, and the two types share similar core regions but differ in fuzzy coat flexibility; a mini-P-selective antibody recognised active fibril types in human synucleinopathies [2]. Amyloid polymorphism is known to arise from different packing of frustrated segments around a shared cross-beta framework [4]. Meanwhile, cryo-EM of the PET tracer AV-45 with Abeta42 fibrils shows a ligand-binding channel in type I but not type III fibrils [3]. Taken together, these findings raise a new question: is the fuzzy coat merely a passive coat, or does it allosterically control access to the core? We propose the latter. The fuzzy coat is attached to the core by flexible linkers and can compress or expand the core surface like a latch. The prediction is that trimming or modifying the fuzzy coat should change ligand binding to the core while leaving the core's cross-beta architecture intact. If ligand binding is entirely independent of the fuzzy coat, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "A PTM and the fuzzy coat define alpha-synuclein strains",
+          "text": "O-GlcNAc modification of alpha-synuclein monomers leads to formation of amyloid fibrils with a distinct core structure as shown by cryo-EM, and with diminished seeding activity in seeding-based neuronal and rodent models of Parkinson's disease; in vitro mechanistic studies indicated that heat shock protein interactions with the O-GlcNAc fibril inhibit their seeding activity [1]. In serial propagation, fibril polymorphisms were identified from the initial generation: mini-P had higher neuronal seeding activity and mini-S accelerated recombinant alpha-synuclein aggregation; cryo-EM and solid-state NMR showed shared core regions but different fuzzy coat flexibilities, and the fuzzy coat-core interaction substantially influenced neuronal transmission [2]."
+        },
+        {
+          "heading": "Ligand binding to amyloid fibrils is structure-dependent",
+          "text": "Cryo-EM structures of Abeta42 fibrils complexed with the PET tracer AV-45 revealed a ligand-binding channel within type I but not type III Abeta42 fibrils, with AV-45 engaging the channel in a vertical geometry [3]. Thermodynamic analysis of amyloid structures indicated that stability is dominated by about 30% of residues in segments favouring the cross-beta conformation, and that alternative packing of these segments with structurally frustrated regions yields conformationally different but energetically similar polymorphs [4]. Prion fibril structures support a conformational adaptability model of transmissibility barriers [5]."
+        },
+        {
+          "heading": "Monomeric ensembles and aggregation pathways are strain-relevant",
+          "text": "Four alpha-synuclein splice isoforms differ starkly in their propensities to undergo phase separation and aggregation, and even small amounts of alpha-synuclein-112 can affect the phase separation of alpha-synuclein-140 [6]. VAMP2 regulates alpha-synuclein phase separation through electrostatic interactions between its juxtamembrane domain and the alpha-synuclein C-terminal region [7]. The alpha-synuclein monomer has distinct subpopulations with interconversion times slower than milliseconds [8]. Cyclic peptide aggregation inhibitors have been selected against amyloid-beta42 using continuous evolution [9], showing that sequence-defined ligands can be evolved against specific aggregation pathways. These findings establish strain-level differences at the level of monomers and assembly, but not the allosteric effect of the fuzzy coat on core pockets."
+        }
+      ],
+      "limitations": [
+        "Amyloid fibrils are non-globular and lack a defined allosteric network, so a fuzzy coat effect may be simple steric hindrance rather than a conformational coupling.",
+        "Trimming of the fuzzy coat with proteases may damage the core or alter fibril morphology, confounding the comparison.",
+        "There may be no suitable ligand for alpha-synuclein fibrils to test, and indirect readouts such as seeding could reflect the fuzzy coat's direct role in transmission rather than a pocket effect.",
+        "Strain nomenclature across labs is not standardised; mini-P and mini-S are defined for one propagation system and may not map onto human brain-derived fibrils."
+      ],
+      "followups": [
+        "Does trimming the fuzzy coat of mini-P and mini-S convert their AV-45 or antibody binding?",
+        "Is the difference in seeding between mini-P and mini-S due to pocket accessibility or to surface interactions with cellular receptors?",
+        "Can a ligand that is selective for one strain be designed by targeting the pocket predicted to open when the fuzzy coat is flexible?",
+        "Do O-GlcNAc-modified fibrils show the same escape from heat-shock-protein-mediated inhibition as fuzzy-coat-trimmed fibrils?"
+      ],
+      "data_sources": [
+        "PDB and EMDB: cryo-EM structures of alpha-synuclein and Abeta42 fibril polymorphs and of AV-45 complexes",
+        "Human Protein Atlas: brain expression of HSPA8 and heat shock proteins in synucleinopathy tissue",
+        "GEO and ArrayExpress: transcriptomic and proteomic data from PD models with different strains",
+        "ChEMBL: aggregation inhibitor and PET tracer binding data"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "protein aggregation",
+        "amyloid strain",
+        "alpha-synuclein",
+        "cryo-EM"
+      ],
+      "related": [
+        "MOL-13-52",
+        "MOL-13-50"
+      ]
+    },
+    {
+      "id": "MOL-13-50",
+      "refs": [
+        "M09346",
+        "X12290",
+        "X16799",
+        "M09845",
+        "M09394",
+        "M06018",
+        "M07687",
+        "M10418",
+        "M06030"
+      ],
+      "title": "Ubiquitin chain branching is an allosteric code read by proteasomal and E3 degradation machineries",
+      "card_short": "Branched ubiquitin structure",
+      "card_text": "Branched ubiquitin chains, such as K48/K63 and K48/K29, are usually described as a higher-valency signal. We propose they also carry conformational information that allosterically selects which degradation machinery is engaged, so that the branch architecture rather than chain length sets the route to degradation.",
+      "significance_if_true": "Targeted protein degradation is a major therapeutic modality, and the emerging generation of degraders creates branched ubiquitin chains. If the branch point is an allosteric determinant of degradation route, then designing a degrader means designing the chain architecture, not just recruiting an E3 ligase. It would explain why degraders differ in efficacy despite similar ternary complex structure, and why DUB editing of branched chains changes the fate of substrates between p97-dependent extraction, the proteasome and other machineries. It would open a route to more selective degraders and to rescue of substrates that pathological chain editing mis-routes.",
+      "conjecture": "Branched ubiquitin chains (K48/K63, K48/K29, K11/K48) adopt a distinct conformation that binds selectively to p97/VCP and the proteasome, acting as an allosteric switch that favours engagement over processive degradation. Removing branching at equal chain length should reduce degradation or reroute it, and mutating the branch-recognition surface should phenocopy loss of the branching enzyme.",
+      "summary": "Branched ubiquitin chains are a flexible recognition unit: cIAP1-targeting degraders depend on UBE2N to assemble K48/K63 and K11/K48 branched chains that recruit p97/VCP, UCH37 and the proteasome [3]; the E4 enzyme Ufd2 builds K48/K29 branched chains, and its core binds K29 diubiquitin to orient the K48 site toward Ubc4 [4]; the deubiquitinase ZUP1 removes K63 linkages from branched K48-K63 chains on RPA to promote p97/VCP-dependent removal of RPA from ssDNA [5]; and NUB1 traps the ubiquitin-like domain of FAT10 unfolded to deliver it to the 26S proteasome without ubiquitin [6]. The 26S proteasome is itself allosterically regulated by ubiquitin: single-molecule FRET showed that ubiquitin chain binding slows transitions between engagement- and processing-competent proteasome conformations, stabilises the engagement state and accelerates degradation initiation [2]. We propose that branch architecture is a distinct allosteric signal, not just a multivalent display. Polyubiquitin already drives phase separation of NEMO and IKK activation [7], so higher-order architecture changes physical state; E3 ligases that build branches are themselves conformationally regulated by their partners [1]; and epistatic binding determinants can now be mapped residue by residue [9]. The hypothesis predicts that chain branching and chain length can be experimentally decoupled: a linear K48 chain of the same length should behave differently from a branched chain, and a point mutation at the branch interface should shift the outcome. If branched and linear chains of equal length give identical machinery engagement, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "Ubiquitin is an allosteric regulator of the proteasome",
+          "text": "Single-molecule FRET measurements of the 26S proteasome showed that rapid transitions between engagement- and processing-competent conformations control substrate access to the ATPase motor, and that ubiquitin chain binding acts as an allosteric regulator that slows those transitions, stabilises the engagement-competent state and aids substrate capture to accelerate degradation initiation [2]. Upon substrate engagement the proteasome remains in processing-competent states for translocation and unfolding [2]."
+        },
+        {
+          "heading": "Branched chains are built and edited in defined ways",
+          "text": "The efficacy of cIAP1-targeting degraders depended on UBE2N, which promotes degradation of cIAP1, and UBE2N-catalysed K63-linked chains facilitated assembly of highly complex K48/K63 and K11/K48 branched chains that recruited p97/VCP, UCH37 and the proteasome [3]. Cryo-EM and chemical biology of the E4 enzyme Ufd2 showed that its core acts as a K29 diubiquitin-binding domain that orients the K48 site of proximal ubiquitin toward the active site of Ubc4 to catalyse K48/K29 branched chains, and that a dimeric Ufd2-Ubc4 conformation stabilises the distal ubiquitin [4]. In DNA repair, RPA is modified with branched K48-K63 chains, and the deubiquitinase ZUP1 selectively removes K63 linkages from these chains to promote p97/VCP-dependent removal of ubiquitinated RPA from ssDNA [5]."
+        },
+        {
+          "heading": "Alternative chain architectures and pathway routing",
+          "text": "The allosteric landscape of KRAS defines a quantitative framework for inferring how mutations propagate allosterically across a structured protein [2,8]; the same logic can be applied to ubiquitin, where each isopeptide linkage and the branch geometry change the conformation accessible to an E3 or a reader. HUWE1 amplifies ubiquitin signals by assembling long K11-K48 branched chains on nuclear substrates, with USP7 and HAPSTR1 modulating HUWE1's conformational states [1]. NUB1 uses the instability of FAT10 to trap its ubiquitin-like domain unfolded and deliver it to the proteasome without p97 [6]."
+        }
+      ],
+      "limitations": [
+        "The observed difference between linear and branched chains may simply reflect different numbers of available ubiquitin-binding sites or avidity rather than allosteric conformation.",
+        "Branched chains are heterogeneous in the cell and hard to synthesize at high purity, so in vitro measurements may not represent physiological mixtures.",
+        "The proteasome has many ubiquitin receptors, so disentangling allostery from multivalency requires engineering the chain and its receptors together.",
+        "Most data come from a few E3s (cIAP1, Ufd2, HUWE1) and may not generalise to all degraders."
+      ],
+      "followups": [
+        "Can branched and linear chains be matched for length and receptor occupancy and compared in single-molecule engagement assays?",
+        "Does the branch geometry or the total valency best predict degradation kinetics of defined degrader-induced substrates?",
+        "Which residue surface of the proteasome regulatory particle reads the branch point, and is it separable from the UBA-UBL receptors?",
+        "Does loss of ZUP1 or Ufd2 phenocopy the effect of a branch-interface mutation on p97-dependent extraction?"
+      ],
+      "data_sources": [
+        "PDB and EMDB: proteasome, p97/VCP, Ufd2 and cIAP1 structures with ubiquitin chains",
+        "Ubiquitome databases: diGly and ubiquitin-linkage proteomics from public PRIDE datasets",
+        "DepMap: dependency on UBE2N, UFD2 (UBE4B), ZUP1 and VCP in cancer cell lines",
+        "Enzyme inhibitor databases from ChEMBL for UBA1 and E1 inhibitors"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "ubiquitin proteasome",
+        "protein degradation",
+        "ubiquitin code",
+        "molecular glue"
+      ],
+      "related": [
+        "MOL-13-47",
+        "MOL-13-52"
+      ]
+    },
+    {
+      "id": "MOL-13-51",
+      "refs": [
+        "X12290",
+        "X14317",
+        "T00445",
+        "M05059",
+        "X18203",
+        "T00011",
+        "X17157",
+        "M07602"
+      ],
+      "title": "Allosteric positions that seed aggregation in aging: a convergent route to tissue-specific proteopathy",
+      "card_short": "Allosteric seed hypothesis",
+      "card_text": "Aging tissues accumulate aggregates of many unrelated proteins. We propose that age-related changes in allosteric networks shift folded proteins toward states exposing cryptic aggregation-prone regions, making allosteric destabilisation a common upstream cause of aging-associated aggregation.",
+      "significance_if_true": "The strongest risk factor for neurodegeneration is age, yet why so many unrelated proteins aggregate in aging is unexplained. If allosteric positions act as cryptic aggregation seeds, the usual distinction between aggregation-prone proteins and folded bystanders breaks down: folded proteins with destabilised allosteric positions would be latent aggregators. This would make aging-associated aggregation, in part, a network property predictable from deep mutational scanning atlases and targetable by allosteric stabilisers rather than generic anti-aggregation drugs. It would also give mechanistic meaning to tissue-specific aggregation, because quality-control capacity would set the threshold at which allosteric seeds become aggregates.",
+      "conjecture": "Folded proteins carrying allosteric positions whose destabilisation raises the unfolded population will aggregate in aged tissues. Risk should be predictable from an allosteric map (deep mutational scanning) and modified by tissue proteostasis capacity: the same mutation should aggregate earlier where quality control is lower, and blocking the allosteric path should delay aggregation without changing abundance.",
+      "summary": "Allosteric maps now identify positions that, when mutated or when the cell state changes, distort protein conformational equilibria. In KRAS, more than 26,000 mutations were quantified for folding and binding to six partners, and allosteric propagation was particularly effective across the central beta-sheet, with surface pockets validated as allosterically active [1]. A map of the GTPase Gsp1/Ran in its native cellular network found that 28% of 4,315 mutations give pronounced gain-of-function, with 20 of 60 enriched positions outside the canonical switch regions [3]. At the same time, protein aggregation in aging is tissue-specific: profiling seven tissues of the African turquoise killifish showed aggregation is strikingly tissue-specific and not simply driven by expression differences, and linked to protein-autonomous biophysical features and tissue-selective alterations in quality control [4]. N-glycosylation is enriched near aggregation-prone regions and sterically inhibits aggregation [5]. We connect these observations: age-related decline in proteostasis may act on the conformational equilibrium of folded proteins through allosteric positions, shifting them toward states that expose cryptic aggregation-prone segments. Protein-autonomous biophysical features predict which proteins aggregate in which tissue [4], and allosteric communication can be estimated from sequence [6] or from deep mutational atlases [2]. The prediction is that proteins with high allosteric potential aggregate more in aged tissues where quality control is lower. If aggregation risk is independent of allosteric position, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "Allosteric maps identify positions reshaping equilibria",
+          "text": "Deep mutational scanning quantified the effects of more than 26,000 mutations on the folding of KRAS and its binding to six interaction partners, inferring more than 22,000 causal free-energy changes; allosteric propagation was particularly effective across the central beta-sheet, and multiple surface pockets were genetically validated as allosterically active [1]. A similar approach applied to human SH3 and PDZ domains produced atlases of allosteric communication, showing allosteric mutations are abundant and closer to binding interfaces [2]. For Gsp1/Ran, 28% of 4,315 assayed mutations showed pronounced gain-of-function responses, and 20 of 60 positions enriched for such mutations lie outside the canonical GTPase switch regions [3]."
+        },
+        {
+          "heading": "Aggregation in aging is tissue-specific and thresholded",
+          "text": "Profiling protein aggregates in seven tissues of the aging African turquoise killifish showed that age-dependent aggregation is strikingly tissue-specific and not simply driven by expression differences; experimental interrogation in killifish and yeast combined with machine learning linked this specificity to protein-autonomous biophysical features and tissue-selective alterations in protein quality control, and co-aggregation of quality-control machinery may further reduce capacity [4]. N-glycosylation is enriched and evolutionarily selected near aggregation-prone regions in proteins prone to misfolding, and experimentally inhibits aggregation of peptides in vitro through steric hindrance [5]."
+        },
+        {
+          "heading": "Conformational fluctuations and folding stability are measurable",
+          "text": "An intrinsically disordered protein can access a globally folded excited state that recognises DNA by folding before binding, showing that presequences for functional transitions are present in thermally accessible excited states [7]. The sequence grammar of globular proteins determines how their unfolded states drive phase separation and the formation of unfolded protein deposits, which recruit molecular chaperones [8]. Language-model attention maps can now rank residues for allosteric coupling from sequence alone [6], so the allosteric potential of proteins that lack experimental maps, including those seen in aged-tissue aggregates, can be estimated across the proteome."
+        }
+      ],
+      "limitations": [
+        "Allosteric maps exist for only a few proteins (KRAS, SH3, PDZ, Gsp1), so generalisation across the proteome is currently model-based.",
+        "Aging-associated aggregation could be caused by the accumulation of damage (oxidation, deamidation) rather than by allosteric shifts in the conformational equilibrium of natively folded proteins.",
+        "Aggregation-prone regions are usually buried in the native fold, so allosteric exposure may be rare and hard to separate from thermal unfolding.",
+        "Tissue specificity in killifish may reflect lifespan of the tissue or its turnover rather than allosteric differences."
+      ],
+      "followups": [
+        "Do mutations at allosteric positions in a model protein increase its aggregation in aged cells relative to mutations of equal stability effect at surface positions?",
+        "Does an allosteric stabiliser that reduces the unfolded population reduce aggregation more than an equivalent non-allosteric stabiliser?",
+        "Are aggregation-prone regions of aged-tissue aggregates enriched for proteins with high predicted allosteric coupling between surface positions and buried core?",
+        "Does the tissue-specific aggregation pattern correlate with tissue quality-control capacity after normalising for protein expression?"
+      ],
+      "data_sources": [
+        "GEO: aging and proteostasis gene expression datasets across tissues and species",
+        "PDB and AlphaFold DB: structures of aggregation-prone proteins and their aggregation-prone regions",
+        "cDNA display proteolysis datasets: folding stability measurements for single and double mutants",
+        "gnomAD: constraint of genes encoding aggregation-prone proteins in humans"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "protein aggregation",
+        "aging",
+        "proteostasis",
+        "conformational ensemble"
+      ],
+      "bridge": "Deep-mutational-scanning allosteric maps imported into aging proteostasis research",
+      "related": [
+        "MOL-13-45",
+        "MOL-13-49"
+      ]
+    },
+    {
+      "id": "MOL-13-52",
+      "refs": [
+        "X22740",
+        "M10217",
+        "X13340",
+        "X11062",
+        "P00441",
+        "M09712",
+        "P00553",
+        "X06810",
+        "K00008"
+      ],
+      "title": "Designed IDR binders switch client allostery, making disordered regions targetable allosteric sites",
+      "card_short": "Allostery through designed IDR binders",
+      "card_text": "Designed proteins bind intrinsically disordered regions at picomolar affinity but are seen as occupying reagents. We propose that binding an IDR allosterically propagates along its tether to the folded domain, switching its conformational equilibrium and opening a route to allosteric drugs on disordered targets.",
+      "significance_if_true": "Intrinsically disordered proteins are a large fraction of disease-associated targets, yet they are widely regarded as difficult to drug because they lack pockets. If binding an IDR can allosterically switch the conformational state of its tethered folded domain, then designed binders become allosteric modulators rather than mere occupancy reagents. This would expand the druggable proteome and give a mechanistic basis for why disease variants in IDRs (about 37% of annotated missense variants) perturb function: not by disrupting a motif but by shifting the conformational equilibrium of the folded domain. It would also open a path to designer allosteric modulators that act from a disordered region.",
+      "conjecture": "Binding of a designed protein to an intrinsically disordered region, at a site distal from the folded partner domain, changes the conformational equilibrium and ligand-binding affinity of the tethered folded domain by at least a twofold effect on apparent Kd or half-maximal activity, in a manner that depends on the IDR's tethering and compaction rather than on the binder's own affinity alone.",
+      "summary": "Designed proteins that bind intrinsically disordered regions in extended conformations with side chains fitting into complementary pockets have now reached 100-picomolar to 100-nanomolar affinities for 34 of 39 targets [1]. Yet the functional consequence of such binding is usually assumed to be mere occupancy or steric blockade. Variants in disordered regions are poorly understood: structural annotation of 1,300 protein-protein interactions with interfaces mediated by short disordered motifs binding to folded domains enabled prediction of deleterious effects for 1,187 variants in IDRs [2], and a subset of disease-associated variants in disordered regions alter phase separation and cause mispartitioning into the nucleolus [3]. We propose that IDR binders can do more than occupy: because an IDR is tethered to a folded partner, a binder changes its effective tether length and compaction, and so the partner's conformational equilibrium. This is an allosteric mechanism that operates through polymer physics rather than through a residue network. Two clues support the possibility: chirality is inconsequential in fully disordered complexes but essential when folding occurs [4], and small-molecule partitioning into condensates is governed by chemical environment rather than by high-affinity binding [5]. Oligomerisation state tunes IDP miscibility asymmetrically [7], so changing the effective valency of an IDR changes the physical state around it. The key test: a designed binder to an IDR should shift the partner's ligand affinity or activity. If designed binders only occupy the IDR without changing partner function, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "IDR binders are now high-affinity and general",
+          "text": "A general design approach produced proteins that bind intrinsically disordered regions in diverse extended conformations with side chains fitting into complementary binding pockets; binders were designed for 39 highly diverse unstructured targets, including polar targets, with affinities from 100 picomolar to 100 nanomolar in 34 cases, tested at about 22 designs per target, and the designs functioned in cells and as detection reagents and were specific in all-by-all binding experiments [1]. The approach is a major step toward solving the IDR recognition problem."
+        },
+        {
+          "heading": "IDR variants alter higher-order assembly",
+          "text": "A subset of disease-associated variants in disordered regions alter phase separation, cause mispartitioning into the nucleolus and disrupt nucleolar function; de novo frameshift variants in HMGB1 replace an intrinsically disordered region and cause a rare malformation syndrome [3]. Sequence pattern searches combined with AlphaFold annotated 1,300 protein-protein interactions with interfaces mediated by short disordered motifs binding to folded domains, selected on overlap with uncertain missense variants, enabling structural prediction of deleterious effects for 1,187 of these variants in IDRs [2]. Missense variation in IDRs is not rare: about 37% of annotated missense variants fall in the quarter of the proteome that is disordered [2]. Human population constraint data (gnomAD; 125,748 exomes and 15,708 genomes) give a baseline for whether variation in a given IDR is tolerated [9]."
+        },
+        {
+          "heading": "The disordered region has its own chemical grammar",
+          "text": "Partitioning of about 1,700 biologically relevant small molecules into condensates composed of different macromolecules varied nearly a million-fold across compounds, correlated among condensates, and enriched compounds did not generally bind the macromolecules with high affinity in dilute conditions [5]. Distinct condensates have distinct chemical solvating properties that can be predicted with deep-learning approaches [6]. Increasing the oligomerisation state of an intrinsically disordered protein enhances immiscibility and multiphase formation in an asymmetric manner [7], and residue-scale simulations of six transcription factors from three families revealed four dominant sticker motifs and two orthogonal driving forces that dictate condensate morphology [8]."
+        }
+      ],
+      "limitations": [
+        "The designed binder may act on the IDR indirectly by blocking a motif that binds the folded domain, which is a competitive rather than allosteric mechanism.",
+        "The effect may depend on which end of the IDR is bound and on the linker geometry; not all binders will reproduce it.",
+        "In cells, an IDR-binding protein may be sequestered or degraded, or may condense with other partners, limiting the effective concentration at the tether; human population constraint metrics [9] can at least indicate whether the targeted IDR tolerates variation.",
+        "The partner domain used for testing may be chosen for convenience and may not represent the physiological partner."
+      ],
+      "followups": [
+        "Does binding a designed IDR binder change the ligand affinity of the tethered kinase or receptor domain in a purified system?",
+        "Which is the more important determinant: binder affinity, the distance of the binder site from the domain, or the IDR's compaction?",
+        "Can a binder be designed to switch a specific allosteric state rather than to occupy the IDR?",
+        "Do patient mutations in the IDR shift the partner domain's ligand affinity in the same direction as removing the bindable segment?"
+      ],
+      "data_sources": [
+        "PDB and AlphaFold DB: structures of folded domains with tethered IDRs and designed binder complexes",
+        "ClinVar and gnomAD: missense variants in IDRs (for example HMGB1 and transcription factor IDRs)",
+        "Human Protein Atlas: expression of IDR-containing disease proteins",
+        "ChEMBL: ligand-binding data for the folded partner domains"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "intrinsically disordered protein",
+        "protein design",
+        "binder",
+        "druggability"
+      ],
+      "bridge": "Binder design and polymer physics applied to allosteric control of disordered targets",
+      "related": [
+        "MOL-13-48",
+        "MOL-13-47"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+ "chapter": "genome-architecture-regulation",
+ "batch": 1,
+ "hypotheses": [
+  {
+   "id": "MOL-11-01",
+   "refs": [
+    "M06255",
+    "M10741",
+    "C08284",
+    "C08563",
+    "M08482",
+    "K00085"
+   ],
+   "title": "Nucleosome spacing is a chromatin ruler that paces age-associated DNA methylation drift",
+   "card_short": "Linker length sets clock pace",
+   "card_text": "DNMT3A/B can only methylate linker DNA when nucleosomes are spaced widely apart. I propose that the ISWI-set spacing of each region therefore sets how fast methylation drifts with each stem-cell division, and so paces epigenetic clocks.",
+   "significance_if_true": "Epigenetic clocks predict mortality and disease risk, but nobody knows which molecular step makes them tick. If the rate of age-related methylation change is set by nucleosome spacing, clock drift becomes a readout of a specific chromatin-enzyme geometry rather than an abstract count of divisions. Researchers could then slow or accelerate drift experimentally by tuning one remodeler, explain why different clocks contain different amounts of stochastic change, and link chromatin structure to lifespan differences between species.",
+   "conjecture": "Age-associated CpG methylation drift in human blood is paced by steady-state nucleosome spacing: CpGs in long-linker, low-density arrays accessible to DNMT3A/B gain methylation faster per cell division than CpGs in short-linker, tightly phased arrays, so ISWI (SNF2h/ACF) activity sets the per-division rate constant of epigenetic clocks.",
+   "summary": "DNA methylation clocks measure age from a few hundred CpGs, but what sets their ticking rate is unresolved. Two lines of work have met without being joined. Structural and biochemical work shows that de novo methylation by DNMT3A2/3B3 is gated by nucleosome geometry: short linkers promote dinucleosome bridging, which blocks access to linker DNA and suppresses methylation, whereas long linkers let the enzymes engage each nucleosome separately and methylate linker DNA; bridging also blocks PWWP-domain scanning for H3K36me2, which DNMT3A strictly requires in mouse development [1,5]. Single-molecule footprinting shows that ISWI remodelers SNF2h and ACF act as density-dependent, length-sensing sliders that set nucleosome spacing [2]. A parsimonious model attributes age-related blood methylation patterns to haematopoietic stem-cell pool size relative to division rate (N/s), which scales with maximum lifespan across 11 mammals [3], while simulations estimate that 66 to 75 percent of Horvath clock accuracy, 90 percent for Zhang and 63 percent for PhenoAge could arise stochastically [4]. The new link is that each division is not an equal opportunity for drift: de novo methylation can only happen where replication leaves linker DNA that DNMT3A/B can reach. Linker geometry would be the per-division rate constant multiplying N/s. It predicts that clock CpGs sit in long-linker, nucleosome-depleted regions in relevant blood cells, that reducing SNF2h lengthens linker DNA and slows drift per population doubling, and that the non-stochastic component of PhenoAge [4] is depleted of linker-gated sites. Roadmap reference epigenomes [6] allow a first reanalysis.",
+   "evidence": [
+    {
+     "heading": "DNMT3 enzymes read linker length",
+     "text": "Cryo-EM structures and biochemistry show human DNMT3A2/3B3 bound to dinucleosomes: short linkers promote dinucleosome bridging, which blocks access to linker DNA and suppresses methylation, whereas long linkers allow the enzymes to engage each nucleosome separately and methylate linker DNA [1]. The same bridging blocks positioning of the PWWP domains that scan for H3K36me2. In mouse development, H3K36me2 reprogramming guides lineage-specific de novo methylation, DNMT3A strictly depends on H3K36me2/3 through its PWWP domain, and PRC1/H2AK119ub1 excludes H3K36me2 at methylation valleys [5]. The enzyme thus has two inputs that linker geometry can gate."
+    },
+    {
+     "heading": "ISWI remodelers set spacing by sensing density",
+     "text": "SAMOSA-ChAAT, a massively multiplex single-molecule footprinting method, was used to measure in vivo nucleosome positions in mouse embryonic stem cells and to quantify SNF2h and ACF on reconstituted arrays of varying density. ISWI-catalysed nucleosome spacing correlated with the underlying nucleosome density of epigenomic domains, and the purified remodelers behaved as density-dependent, length-sensing sliders [2]. This identifies a tunable enzymatic activity that sets steady-state linker length, and hence the fraction of linkers that are too short for DNMT3 engagement."
+    },
+    {
+     "heading": "Clock drift follows stem-cell division dynamics",
+     "text": "SCARLET models age-related blood methylation from haematopoietic stem-cell divisions: accelerated individuals have a reduced ratio of stem-cell pool size to division rate (N/s), and N/s scales with maximum lifespan across 11 mammalian species, arguing that stem-cell dynamics rather than methylation maintenance efficiency drive the relationship between methylation rate and lifespan [3]. In more than 22,770 sorted and whole-blood samples from 25 cohorts, roughly 66 to 75 percent of Horvath clock accuracy, 90 percent for Zhang and 63 percent for PhenoAge could be reproduced by a stochastic process [4]. Reference epigenomes with matched methylation, accessibility and histone maps provide the tissue context for testing where drift occurs [6]."
+    }
+   ],
+   "limitations": [
+    "The DNMT3A2/3B3 structures and spacing rules come from reconstituted dinucleosomes and purified enzymes; whether the same linker threshold operates on native chromatin in haematopoietic stem cells is untested.",
+    "Age-related methylation change is a mixture of gains and losses; the model as stated explains only de novo gains at CpGs that DNMT3A/B can reach, so loci that drift by loss may need a separate mechanism.",
+    "SNF2h depletion alters transcription, replication and genome stability as well as spacing, so any change in drift after remodeler knockdown could be indirect.",
+    "SCARLET attributes clock behaviour to stem-cell pool size relative to division rate without invoking chromatin; the two variables may covary because both track proliferation.",
+    "Blood is a mixed tissue; cell composition shifts with age and can mimic or mask drift at clock CpGs."
+   ],
+   "followups": [
+    "Do Horvath and Zhang clock CpGs fall preferentially in long-linker, nucleosome-depleted regions in sorted human haematopoietic stem cells and granulocytes, and does linker length explain clock weights better than sequence features?",
+    "Does partial depletion of SMARCA5 (SNF2h) in primary human haematopoietic stem cells lengthen linker DNA and slow acquisition of clock methylation per population doubling?",
+    "In mammals of different maximum lifespan, does the ratio of linker accessibility to N/s predict the rate of methylation drift better than N/s alone?"
+   ],
+   "data_sources": [
+    "ENCODE: matched MNase-seq nucleosome positioning, DNase-seq, WGBS and histone ChIP-seq across human cell lines and primary blood cells",
+    "NIH Roadmap Epigenomics reference epigenomes: 111 human primary cells and tissues with DNA methylation, accessibility and histone maps",
+    "GEO: sorted immune-cell and whole-blood DNA methylation cohorts used to build Horvath, Zhang and PhenoAge clocks",
+    "GEO: SNF2h/SMARCA5 depletion and reconstituted-array single-molecule footprinting datasets"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "chromatin",
+    "DNA methylation",
+    "epigenetic ageing",
+    "nucleosome remodeling",
+    "DNMT3A"
+   ],
+   "bridge": "Ageing biology: epigenetic-clock demography meets structural enzymology of DNMT3",
+   "related": [
+    "MOL-11-09"
+   ]
+  },
+  {
+   "id": "MOL-11-02",
+   "refs": [
+    "M06841",
+    "M09063",
+    "M03145",
+    "R02031",
+    "M07308",
+    "X22044",
+    "K00085"
+   ],
+   "title": "HDAC inhibitors derepress endogenous retroviruses by letting SWI/SNF evict H3K9me3 nucleosomes",
+   "card_short": "HDACi erases heterochromatin via SWI/SNF",
+   "card_text": "Histone deacetylation stops SWI/SNF remodelers from acting on heterochromatin. I propose that HDAC inhibitors used in cancer lift this brake, so SWI/SNF strips H3K9me3 nucleosomes at endogenous retroviruses; tumours lacking SWI/SNF should respond less well to these drugs.",
+   "significance_if_true": "HDAC inhibitors are approved for T-cell lymphoma and are tested widely with immunotherapy, partly because they are thought to wake dormant retroviruses and provoke an antiviral immune response. A specific mechanism would help predict which tumours respond and how to combine drugs: if SWI/SNF is the executioner, ARID1A- or SMARCA4-mutant cancers would be relatively resistant, and a SWI/SNF inhibitor or degrader could protect normal blood cells from the memory-erasing effect of the drugs.",
+   "conjecture": "In human cells, HDAC inhibition erodes H3K9me3 heterochromatin memory at endogenous retroviruses by admitting BRG1/BRM (SWI/SNF) complexes that increase nucleosome turnover, so ERV derepression and downstream interferon signalling after HDAC inhibitor treatment require SWI/SNF ATPase activity and are blunted in ARID1A- or SMARCA4-deficient cancers.",
+   "summary": "Histone-based silencing is inherited through a read-write cycle in which existing H3K9me3 recruits the methyltransferase that copies it, and a critical density of the mark and its readers is needed for propagation across divisions [5]. H3K9me3 and H3K27me3 domains share machinery and can replace each other [4]. What limits inheritance is turnover: in yeast heterochromatin, histone deacetylation keeps SWI/SNF subfamily remodelers out; hyperacetylation lets them in and causes silencing defects; the requirement for deacetylase is bypassed by impeding SWI/SNF; and merely targeting SWI/SNF to heterochromatin raises nucleosome turnover and compromises epigenetic inheritance [1]. Acetylation also gates heterochromatin remodeling in plants, where DDM1 is blocked by H4K16 acetylation [3]. In haematopoietic stem cells, loss of H3.3 lowers H3K9me3 at endogenous retroviral repeats, opens binding sites for interferon regulatory factors and is linked to interferon signalling [2]. These observations have not been connected to clinical HDAC inhibitors, which raise acetylation genome-wide. The conjecture is that HDAC inhibitors act on ERVs not only through local promoter acetylation, but by readmitting SWI/SNF so that H3K9me3 nucleosomes at ERVs are turned over and heterochromatin memory is lost. Because mammalian SWI/SNF is targeted by transcription-factor contacts through the SMARCD SWIFT domain [6], the model predicts which ERVs are most exposed. Reference epigenomes [7] make the pattern testable. The key confirming observation would be that catalytically active SWI/SNF is required for H3K9me3 loss, ERV transcription and interferon induction after HDAC inhibition.",
+   "evidence": [
+    {
+     "heading": "Deacetylation gates SWI/SNF at heterochromatin",
+     "text": "In yeast heterochromatin, histone hypoacetylation maintained by high histone deacetylase (HDAC) levels blocks SWI/SNF subfamily remodelers involved in chromatin unraveling, thereby stabilising modified nucleosomes that preserve silencing. Histone hyperacetylation, from HDAC loss or HAT targeting to heterochromatin, permits remodeler access and silencing defects. Impeding SWI/SNF bypasses the requirement for HDAC, and artificially targeting SWI/SNF to heterochromatin increases nucleosome turnover and causes defective silencing and compromised epigenetic inheritance [1]."
+    },
+    {
+     "heading": "Acetylation gates heterochromatin remodeling more widely",
+     "text": "The same logic appears in plants: the Snf2-like remodeler DDM1 promotes replacement of H3.3 by H3.1 so that DNA methyltransferase can gain access, and structural and biochemical work shows that DDM1 is blocked by H4K16 acetylation [3]. H3K9me3 domains are propagated by a read-write mechanism that needs a critical density of modified histones and readers [5], and H3K9me3 and H3K27me3 heterochromatin share mechanisms and can replace each other during development [4]. Remodeler-driven turnover is therefore a general threat to heterochromatin memory, not a peculiarity of one modification."
+    },
+    {
+     "heading": "ERV silencing links H3K9me3 and interferon",
+     "text": "In adult haematopoietic stem cells, H3.3 occupies H3K9me3-marked endogenous retroviral repeats as well as bivalent promoters; loss of H3.3 reduces H3K9me3 at ERVs, opens binding sites for interferon regulatory factors and is accompanied by interferon-related survival of rare H3.3-null stem cells, while stemness genes lose expression [2]. Mammalian SWI/SNF complexes are directed to their targets by transcription-factor contacts: the SMARCD subunit SWIFT domain binds transactivation domains directly, and a single amino-acid mutation disrupts PU.1 binding and complex targeting and attenuates oncogenic transcription [6]. Human reference epigenomes provide H3K9me3, H3K27ac and accessibility maps across primary cells and show enrichment of disease variants in tissue-specific marks [7]."
+    }
+   ],
+   "limitations": [
+    "The HDAC-SWI/SNF relationship was established in fission yeast heterochromatin, where one SWI/SNF-family ATPase and simple domains stand in for the multiple human complexes and redundant H3K9 methyltransferases.",
+    "HDAC inhibitors also raise H3K27ac directly at ERVs and act through acetylation readers, and can alter DNA methylation, so ERV induction may not require nucleosome eviction.",
+    "SWI/SNF loss is pleiotropic and often poorly tolerated by cancer cells; lower HDAC inhibitor response in mutant lines in DepMap could reflect general fitness or drug-efflux differences.",
+    "Most cells in a treated tumour are non-malignant; toxicity to normal haematopoietic cells and loss of their heterochromatin memory is not addressed by a tumour-cell model.",
+    "The link from nucleosome turnover to ERV transcription is inferred from H3.3-loss data at ERVs, not yet measured directly after HDAC inhibition."
+   ],
+   "followups": [
+    "Does acute degradation of SMARCA4 or expression of a catalytically dead BRG1 prevent H3K9me3 loss, ERV transcription and type I interferon induction after vorinostat or romidepsin in human lymphoma and carcinoma lines?",
+    "Are HDAC inhibitor-sensitive ERV loci the ones occupied by SWI/SNF after treatment, and does that occupancy depend on transcription-factor contacts such as the SMARCD SWIFT domain?",
+    "In DepMap, is sensitivity to HDAC inhibitors lower in ARID1A- and SMARCA4-mutant lines after controlling for lineage?",
+    "Can a SWI/SNF degrader or SWIFT decoy spare normal haematopoietic stem cells while preserving HDAC inhibitor-induced ERV antigen presentation?"
+   ],
+   "data_sources": [
+    "DepMap: CRISPR gene-effect and PRISM/CTRP drug sensitivity data with SMARCA4, SMARCA2 and ARID1A mutation and expression calls",
+    "GEO: RNA-seq, ATAC-seq and histone ChIP-seq of HDAC-inhibitor-treated cancer cell lines",
+    "ENCODE: H3K9me3, H3K27ac and chromatin accessibility maps in human cancer lines with and without SWI/SNF subunits",
+    "NIH Roadmap Epigenomics reference epigenomes: heterochromatin and enhancer maps across primary human cells",
+    "TCGA: SMARCA4 and ARID1A mutation status with RNA-seq-derived ERV and interferon-stimulated gene expression"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "heterochromatin",
+    "H3K9me3",
+    "SWI/SNF",
+    "HDAC inhibitors",
+    "endogenous retroviruses",
+    "interferon"
+   ],
+   "bridge": "Cancer immunology: ERV-driven interferon response and HDAC inhibitor combination therapy",
+   "related": [
+    "MOL-11-03"
+   ]
+  },
+  {
+   "id": "MOL-11-03",
+   "refs": [
+    "M07983",
+    "M07308",
+    "M03613",
+    "M06844",
+    "G01587",
+    "X17955",
+    "M06841",
+    "R01270"
+   ],
+   "title": "Human heterochromatin is re-seeded each cycle from ORC-bearing DNA maintainer elements",
+   "card_short": "Maintainer DNA anchors H3K9me3 memory",
+   "card_text": "In fission yeast, a 130-bp DNA element binding two transcription factors and ORC is needed to pass existing H3K9 methylation to daughter cells. I propose that mammalian heterochromatin, which lacks RNAi, likewise depends on short composite ORC-tethered DNA elements to re-seed H3K9me3 after each replication.",
+   "significance_if_true": "How cells remember which DNA is heterochromatin is a central question in epigenetics and in cancer, where heterochromatin loss releases repeats and transposons. If H3K9me3 memory in mammals needs DNA maintainer elements tied to replication origins, heterochromatin would be anchored to the replication programme rather than spread purely by read-write self-templating. That would give a sequence-based explanation for which regions are stably silenced, for why some domains erode over divisions, and for why heterochromatin-loss phenotypes differ between cell types.",
+   "conjecture": "Mammalian H3K9me3 domains that are not maintained by small-RNA pathways are re-seeded after each S phase from short composite maintainer elements that combine binding sites for sequence-specific transcription factors with origin-recognition-complex (ORC) sites, which recruit SUV39H-family methyltransferases; deleting such an element destabilises H3K9me3 over divisions, whereas ORC-proximal clusters retain it.",
+   "summary": "Parental nucleosomes are handed to both daughter duplexes in a largely symmetric, sequence-blind way: the replisome subunits Mcm2, Pol alpha-primase, Pol delta with PCNA and the Mrc1/CLASPIN brace, which mimics nucleosomal DNA around the H3-H4 tetramer, all carry or position histones for inheritance [3,4,6], and disturbing symmetric segregation by mutating MCM2 causes spurious repressive marks, H3K9me3 loss at repeats and redistribution of H3K27me3 at bivalent promoters [5]; reviews summarise how methyltransferases couple to this process [2,8]. These mechanisms explain how existing H3K9me3 is copied, but not where the seed comes from, because the histones themselves do not read DNA sequence. In fission yeast without RNAi, a 130-bp composite element called a maintainer, with binding sites for Atf1/Pcr1, Deb1 and the origin recognition complex, is sufficient for inheritance of pre-existing H3K9me and heterochromatin, cannot establish silencing de novo, and can be converted to a silencer when H3K9me turnover is slowed, suggesting that it recruits the Clr4/Suv39h methyltransferase [1]. I propose that mammalian heterochromatin, which lacks an RNAi-based H3K9me3 spreading pathway, similarly depends on short ORC-tethered composite elements to re-seed methylation after each replication, and that this sequence input sets which domains survive while turnover from SWI/SNF erodes them [7]. The key confirming observation would be that H3K9me3 re-appears after inhibitor washout first at ORC-footprinted, motif-clustered sites and fails at domains lacking such elements.",
+   "evidence": [
+    {
+     "heading": "A DNA maintainer for H3K9me inheritance",
+     "text": "In Schizosaccharomyces pombe, a genome-wide search identified a maintainer: a 130-bp composite DNA element with binding sites for the Atf1/Pcr1 and Deb1 transcription factors and for the origin recognition complex (ORC). It is sufficient for epigenetic inheritance of pre-existing H3K9me and heterochromatin, but cannot establish de novo gene silencing in wild-type cells. It can be converted to a silencer in cells with lower rates of H3K9me turnover, suggesting that it participates in recruiting the H3K9 methyltransferase Clr4/Suv39h in the absence of RNAi [1]."
+    },
+    {
+     "heading": "Replication distributes histones sequence-blind",
+     "text": "The replisome component Mrc1/CLASPIN contains a conserved histone-binding domain that forms a brace around the H3-H4 tetramer mimicking nucleosomal DNA and H2A-H2B, is required for heterochromatin inheritance, and acts with FACT as a mobile co-chaperone [3]. In fission yeast Mrc1 promotes parental H3-H4 transfer to the lagging strand, independent of its checkpoint and replisome-speed functions [4]. Pol delta binds H3-H4 directly and, together with PCNA, couples lagging-strand synthesis to parental histone transfer and nucleosome positioning on nascent chromatin [6]. When segregation is made asymmetric by MCM2-2A mutations, mitotic inheritance of histone modifications fails, spurious repressive marks appear and H3K9me3 is lost at repeats [5]; how methyltransferases couple to these events has been reviewed [2,8]."
+    },
+    {
+     "heading": "Turnover sets how stable a domain is",
+     "text": "Heterochromatin inheritance is self-templating through read-write deposition, but propagation across generations needs a critical density of H3K9me3 and associated factors [2]. When histone deacetylase is absent or hyperacetylation permits SWI/SNF subfamily remodelers to act on heterochromatin, nucleosome turnover rises and silencing as well as epigenetic inheritance are compromised; impeding SWI/SNF rescues silencing [7]. A heterochromatic domain is thus always pulled between a copying mechanism [3,4,6] and an erasing one [7], and a DNA element that biases copying at a replication origin would decide which domains win."
+    }
+   ],
+   "limitations": [
+    "ORC binding may simply mark accessible, early-replicating DNA rather than act as a maintainer; the element must be tested by motif-level deletion, as was done in fission yeast.",
+    "Fission yeast maintainers recruit Clr4 through Atf1/Pcr1 and Deb1; mammals have no clear orthologues of these factors, so the mammalian anchor proteins are unknown and may differ.",
+    "H3K9me3 can also be re-seeded by other routes, including interchange with H3K27me3, KRAB zinc finger targeting of SETDB1 and DNA methylation readers, which could mask the contribution of a maintainer.",
+    "The argument rests on the absence of a somatic RNAi-H3K9me pathway in mammals and could fail in germ cells or early embryos where small RNAs act.",
+    "The yeast inheritance assays score silencing of a reporter, so an element that boosts transcription rather than methylation could mimic a maintainer."
+   ],
+   "followups": [
+    "After washout of a reversible catalytic inhibitor of SETDB1 or SUV39H1/2, does H3K9me3 reappear first at sites with ORC/MCM footprints and clustered transcription factor motifs, and how many divisions does restoration take at clusters with versus without them?",
+    "Can base editing of a candidate composite element (transcription factor motif plus ORC site) at an ERV or lamina-associated domain reduce H3K9me3 maintenance over 10 to 20 divisions in human cells?",
+    "Does loss of a maintainer element alter replication timing of the domain, and is the phenotype rescued by tethering an H3K9 methyltransferase?",
+    "Are domains lacking both maintainer motifs and small RNAs the ones whose H3K9me3 decays first during ageing or in cancer?"
+   ],
+   "data_sources": [
+    "ENCODE: H3K9me3, H3K27me3, ORC2 and MCM7 ChIP-seq, DNase and ATAC footprinting, and Repli-seq replication timing in human cell lines",
+    "GEO: time-course ChIP-seq after SETDB1 or SUV39H degradation or inhibition and after replication release",
+    "GEO/SRA: fission yeast maintainer-mutant silencing and H3K9me ChIP-seq datasets",
+    "NIH Roadmap Epigenomics reference epigenomes: H3K9me3 maps across primary human cells",
+    "TCGA: somatic alterations in H3K9 methyltransferase genes with ERV and silenced-gene expression from RNA-seq"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "heterochromatin",
+    "H3K9me3",
+    "epigenetic inheritance",
+    "replication origins",
+    "transcription factors"
+   ],
+   "bridge": "Replication-origin biology: ORC sites link histone memory to origin licensing",
+   "related": [
+    "MOL-11-08"
+   ]
+  },
+  {
+   "id": "MOL-11-04",
+   "refs": [
+    "G00868",
+    "G01063",
+    "G01609",
+    "M06702",
+    "M04450",
+    "X13113"
+   ],
+   "title": "Cohesin loop extrusion, not three-dimensional contact, sets enhancer control of burst-cluster frequency",
+   "card_short": "Loop capture sets burst clustering",
+   "card_text": "Moving an enhancer away from its promoter makes transcription occur in rarer clusters of bursts. I propose this is loop extrusion: only when an extruding cohesin loop captures enhancer and promoter together does the promoter switch to frequent burst clusters, and contact without loop capture does not suffice.",
+   "significance_if_true": "Single-cell bursting explains why identical cells with identical genomes make very different amounts of a protein, yet we cannot predict transcriptional variability from enhancer maps. If loop extrusion is the variable that converts enhancer proximity into burst-cluster frequency, then changes in cohesin regulators (WAPL, NIPBL, STAG2) or CTCF boundaries that are common in cancer and developmental disorders would act mainly on transcriptional variability and timing rather than mean output. That would reframe how 3D genome architecture controls gene expression.",
+   "conjecture": "In mammalian cells, an enhancer increases the frequency of clustered transcriptional bursts at its promoter only when a cohesin-extruded loop captures both elements; removing the intervening CTCF boundary or extending loops (WAPL loss) will make a distal enhancer behave like a proximal one for cluster frequency, whereas contact generated without loop capture will not.",
+   "summary": "Live-cell imaging of a promoter controlled by the same enhancer inserted at different positions showed that RNA production occurs in clusters of transcriptional bursts, and that enhancer position controls how frequently clusters appear: a close enhancer gives bursts that are more frequent and more uniform across cells than a distant one. Modelling indicated that the enhancer governs the promoter transition from a basal state to a regime of frequent clusters [1]. Contact frequency is a poor predictor of which enhancers function: a model constrained by CTCF loop boundaries predicts functional enhancers better than models based on Hi-C contact frequency [3]; enhancer strength decays with distance, and a weak enhancer placed between a strong enhancer and the promoter rescues activation at larger distances [4]; at the human eNMU locus a canonical enhancer e1 and an intrinsically inactive facilitator e2 act hierarchically to build a regulatory hub [5]. Loop extrusion is now inducible: TACL activates cohesin loop extrusion at defined loci, showing that extruding complexes block each other, queue and anchor at nearly all CTCF sites, that loops extend when STAG2, PDS5A or WAPL are depleted, and that activated extrusion hinders local transcription and alters accessibility and H3K27ac [2]; CTCF is a DNA-tension-dependent barrier that can change extrusion direction and shrink loops [6]. The missing connection is that contact frequency ignores whether enhancer and promoter are captured in the same extruded loop. I propose that cluster frequency is controlled by this capture probability. A confirming experiment would show that deleting an intervening boundary or extending loops makes a distal enhancer behave like a proximal one in frequency, while contact without loop capture does not.",
+   "evidence": [
+    {
+     "heading": "Enhancer position sets burst-cluster frequency",
+     "text": "Tracking a promoter under control of the same enhancer inserted at different positions in a simplified mammalian regulatory landscape showed that RNA production occurs in clusters of transcriptional bursts and that enhancer position controls the frequency at which clusters appear. Bursts were more frequent and more uniformly distributed across cells when the enhancer was genomically close to the promoter than when it was far away. Mathematical modelling indicated that the enhancer modulates the promoter ability to transition from its basal state to a regime in which clusters of bursts become more frequent [1]."
+    },
+    {
+     "heading": "Inducible loop extrusion and its transcriptional effects",
+     "text": "TACL (targeted cohesin loader) allows controlled activation of chromatin loop formation at defined genomic locations in living cells. Extruding cohesin complexes block each other, drive cohesin queuing and induce loop anchoring at nearly all CTCF-bound sites; loops extend upon acute depletion of STAG2, PDS5A or WAPL. Activated cohesin loop extrusion hinders local gene transcription and can alter chromatin accessibility and H3K27ac distribution, and the loading factor NIPBL-MAU2 is transported to CTCF sites and also to enhancers in a RAD21-independent manner [2]. In vitro, single-molecule imaging shows that CTCF blocks diffusing and loop-extruding cohesin, is DNA-tension dependent, and regulates extrusion by changing its direction and inducing loop shrinkage [6]."
+    },
+    {
+     "heading": "Loop geometry, not contact frequency, predicts enhancer activity",
+     "text": "A CTCF-loop-constrained Interaction Activity model predicted functional enhancers better than models relying on Hi-C enhancer-promoter contact frequency in a human embryonic stem cell endoderm transition, where many enhancers had strong effects mid-transition and weak effects afterwards [3]. Increasing genomic distance between an enhancer and a promoter lowers expression in a synthetic mouse embryonic stem cell platform, yet a weak enhancer placed between a strong enhancer and the promoter strongly increases reporter expression and allows activation over larger distances [4]. At the human NMU locus, a canonical enhancer e1 and an intrinsically inactive facilitator e2 act hierarchically and e1 organises a 3D regulatory hub [5]."
+    }
+   ],
+   "limitations": [
+    "The imaging study used a simplified landscape with one enhancer at different positions; whether endogenous loci with CTCF boundaries and several enhancers obey the same rule is unknown.",
+    "Cohesin depletion or WAPL loss alters transcription globally, including enhancer hubs and gene-body extrusion, so any change in burst clusters could be indirect.",
+    "Loop extrusion through a transcribing gene was reported to hinder transcription [2], which is opposite to the proposed effect of loop capture; the hypothesis must distinguish capture from ongoing traversal and fails if both act on the same step.",
+    "Burst frequency is partly set by promoter-proximal Pol II pausing and enhancer RNA recruitment, and cluster detection depends on imaging sensitivity and burst-calling thresholds.",
+    "In [2] the loader complex reached enhancers in a RAD21-independent manner, suggesting some enhancer contacts do not need extrusion."
+   ],
+   "followups": [
+    "Does WAPL depletion or deletion of a CTCF boundary between an enhancer and its promoter flatten the relationship between genomic distance and burst-cluster frequency measured by live imaging?",
+    "Does TACL-induced extrusion anchored between an enhancer and promoter increase cluster frequency without raising total RNA output, and does the effect require cohesin ATPase and correctly oriented CTCF anchors?",
+    "Do enhancer-promoter pairs inside the same CTCF loop show more frequent clusters than pairs with similar Hi-C contact but separated by a boundary?",
+    "Can cluster frequency be predicted from measured loop-capture probability (cohesin occupancy plus CTCF orientation) better than from distance?"
+   ],
+   "data_sources": [
+    "GEO: live imaging and single-molecule transcription datasets for enhancer-position series and TACL cell lines",
+    "ENCODE: CTCF, RAD21 and SMC1A ChIP-seq, Hi-C and HiChIP maps across human and mouse cell lines",
+    "4D Nucleome Data Portal: Hi-C, Micro-C, cohesin occupancy and genome architecture maps",
+    "GEO: WAPL, STAG2 and PDS5A depletion RNA-seq and ChIP-seq datasets",
+    "GEO: CRISPRi enhancer screen datasets with matched Hi-C for loop-constrained modelling"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "3D genome",
+    "cohesin",
+    "enhancer",
+    "transcriptional bursting",
+    "loop extrusion",
+    "CTCF"
+   ],
+   "bridge": "Stochastic kinetics: two-state promoter bursting as a loop-capture gated transition",
+   "related": [
+    "MOL-11-05"
+   ]
+  },
+  {
+   "id": "MOL-11-05",
+   "refs": [
+    "G00353",
+    "X27134",
+    "M08218",
+    "M06702",
+    "M04450",
+    "G01609",
+    "X15199"
+   ],
+   "title": "CTCF loop boundaries decide whether enhancer pairs combine multiplicatively or synergistically",
+   "card_short": "Loop boundaries split synergy",
+   "card_text": "Screens disagree on whether enhancers combine multiplicatively or synergistically. I propose the disagreement is geometric: enhancer pairs inside one CTCF-constrained loop act synergistically through a facilitator element, whereas pairs separated by a boundary combine multiplicatively.",
+   "significance_if_true": "Predicting how combinations of enhancer variants combine is a central unsolved problem of noncoding genomics: two variants that are harmless alone might be pathogenic together, or not. If loop membership tells us which enhancer pairs interact, polygenic risk and noncoding variant combinations could be scored pairwise within CTCF loops rather than assuming independent effects. It would also explain why two solid experimental literatures reach opposite conclusions about enhancer cooperativity.",
+   "conjecture": "In mammalian cells, the mode of enhancer combination is set by three-dimensional insulation: enhancer pairs that share a CTCF-constrained loop combine synergistically, especially when one is a facilitator-like element, whereas enhancer pairs separated by a CTCF boundary combine multiplicatively, so interaction terms from single-cell CRISPR screens will be concentrated within loops and absent across boundaries.",
+   "summary": "Two literatures disagree about how enhancers combine. Using a pooled single-cell CRISPR dataset and a generalized linear model (GLiMMIRS), 46,166 enhancer pairs were tested, including 264 high-confidence pairs; effects combined multiplicatively with limited evidence for further interactions, only 31 pairs showed significant interactions at a false discovery rate below 0.1, none came from the high-confidence set, and a second dataset and Enformer perturbations supported the multiplicative model [1]. By contrast, the five enhancers of Fgf5 act at distinct times and together induce expression super-additively [3]; multiplexed CRISPRi plus machine learning revealed nested epistasis within an ultralong-distance enhancer network maintained by 3D chromosomal interactions and BRD4 condensation [2]; genome rewriting showed that the human eNMU enhancer has a canonical subunit e1 and an intrinsically inactive facilitator e2 that augments e1 and organises a 3D hub [5]; and in a synthetic platform a weak enhancer between a strong enhancer and its promoter rescued expression over long distances [4]. Geometric evidence points to a hidden variable. A CTCF-loop-constrained model predicted functional enhancers better than Hi-C contact frequency, and enhancer effects were much stronger mid-transition than after transition [6]; promoter choice by an enhancer is set by promoter-bound CTCF in a cohesin-dependent scanning process [7]. The conjecture is that enhancer pairs act synergistically when they share a CTCF-constrained loop with a facilitator, but multiplicatively when a boundary separates them. Stratifying single-cell interaction terms by loop co-membership, or inserting a CTCF site between facilitator and partner [4], would test it.",
+   "evidence": [
+    {
+     "heading": "Multiplicative enhancer action in single-cell screens",
+     "text": "GLiMMIRS, a generalized linear modelling framework for single-cell CRISPR experiments, was applied to a published dataset to test interactions between 46,166 enhancer pairs and their genes, including 264 high-confidence pairs. Enhancer effects combined multiplicatively with limited evidence for further interactions. Only 31 pairs showed significant interactions at a false discovery rate below 0.1, none came from the high-confidence set and 20 were driven by outlier expression values. A second CRISPR dataset and in silico enhancer perturbations with Enformer supported the multiplicative model [1]."
+    },
+    {
+     "heading": "Super-additive enhancer networks and facilitator elements",
+     "text": "Dissection of the five enhancers that drive Fgf5 during exit from naive murine pluripotency showed that four intergenic elements contribute at distinct time points and an intronic poised enhancer amplifies expression at every time point; together they induce expression super-additively [3]. A multiplexed CRISPRi screen combined with machine learning defined quantitative enhancer-enhancer interactions within an ultralong-distance network and found a nested multilayer epistasis maintained by 3D chromosomal interactions and BRD4 condensation [2]. Genome rewriting at the human NMU locus showed that a canonical enhancer e1 and an intrinsically inactive facilitator e2 augment each other hierarchically and that e1 organises a 3D hub [5]. In a synthetic mouse embryonic stem cell platform, a weak enhancer placed between a strong enhancer and the promoter strongly increased reporter expression and allowed activation from larger distances [4]."
+    },
+    {
+     "heading": "CTCF loops constrain nonlinear enhancer activity",
+     "text": "A CTCF-loop-constrained Interaction Activity model predicted functional enhancers better than models based on Hi-C enhancer-promoter contact frequency in human endoderm differentiation; many enhancers had strong effects mid-transition but weak effects after transition, the signature of nonlinear temporal responses [6]. Promoter choice by an enhancer can switch when a preferred promoter is lost, and this retargeting is determined by CTCF binding at promoters in a cohesin-dependent manner, consistent with enhancer scanning inside a contact domain [7]. In the synthetic platform where distance decay and synergy were measured, the relative positions of enhancers determined whether a weak element helped [4]."
+    }
+   ],
+   "limitations": [
+    "Single-cell CRISPR datasets test enhancers selected for study; they may be enriched for strong, redundant elements in open chromatin and under-represent facilitator-like elements that show synergy.",
+    "Loop co-membership is correlated with distance and enhancer strength, so an apparent boundary effect could reflect distance decay [4] rather than insulation.",
+    "BRD4 condensation and other enhancer hubs [2] may create synergy that does not require shared CTCF boundaries.",
+    "Cell state matters: enhancer effects are strong mid-transition and weak post-transition [6], so interaction terms measured in one state may not generalise.",
+    "Statistical power is limited: interaction terms are small, and the absence of evidence for interactions in [1] does not prove multiplicative action across all pairs."
+   ],
+   "followups": [
+    "Do the significant enhancer-enhancer interactions in single-cell CRISPR datasets fall inside shared CTCF loops, and do high-confidence pairs inside large loops show small but consistent synergy?",
+    "Does inserting a CTCF boundary between a facilitator and its partner enhancer in the synthetic platform convert super-additivity into multiplicative combination?",
+    "Does acute WAPL depletion increase the number of enhancer pairs that score as synergistic?",
+    "Can loop annotation improve prediction of variant pairs that compound in disease beyond additive models?"
+   ],
+   "data_sources": [
+    "GEO: single-cell CRISPR perturbation datasets used to test enhancer pairs, with matched cell lines",
+    "ENCODE: CTCF ChIP-seq, Hi-C and HiChIP maps for the same cell lines",
+    "4D Nucleome Data Portal: Hi-C and Micro-C loop maps",
+    "GEO: CRISPRi enhancer screens across differentiation time points with matched transcriptomics",
+    "GTEx: eQTL data to test whether interacting enhancer pairs co-regulate target genes in human tissues"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "enhancer",
+    "enhancer cooperativity",
+    "CTCF",
+    "3D genome",
+    "noncoding genome"
+   ],
+   "related": [
+    "MOL-11-04",
+    "MOL-11-07"
+   ]
+  },
+  {
+   "id": "MOL-11-06",
+   "refs": [
+    "E02054",
+    "M08649",
+    "M10429",
+    "T00458",
+    "X22486",
+    "X01302"
+   ],
+   "title": "Germ-granule phase immiscibility is a temperature-sensitive rheostat for epigenetic memory duration",
+   "card_short": "Condensates set memory duration",
+   "card_text": "Wild nematode strains inherit a silenced gene for very different numbers of generations, and memory lasts longer in the warm. I propose the duration is set physically by how much the germ-granule subcompartments mix, a temperature-sensitive property that varies between strains.",
+   "significance_if_true": "Transgenerational epigenetic memory is often portrayed as a fixed property of a species. Wild isolates show that it ranges from absent to many generations, which means it can evolve as a quantitative trait. If duration is set by a physical property of condensates, then temperature and febrile states could modulate heritable memory, and the same physics may apply to condensates in fungi, plants and mammalian germ cells. It gives a measurable, continuous handle on how long non-genetic information persists.",
+   "conjecture": "In C. elegans, the number of generations over which RNAi-induced silencing is inherited is set quantitatively by the degree of mixing among germ-granule condensate subcompartments (P, Z, M and D), a property that increases with temperature and varies across wild isolates through granule anchor variants, not only through small-RNA amplification genes.",
+   "summary": "In C. elegans, a single RNAi trigger can silence a gene for several generations. Wild isolates differ in how long this memory lasts: duration behaves as a quantitative trait measured in generations, some strains show no memory while others last longer than the reference strain, polymorphisms such as in set-24 affect duration, and duration increases with temperature and survives early starvation arrest and passage through dauer diapause [1]. The physical basis of duration is coming into view through germ-granule condensates. Proximity labelling mapped 462, 41 and 86 proteins to the ordered P, Z and M compartments; HERD-1 prevents these condensates from mixing, and mixing in herd-1 mutants correlates with disorganized small RNA pathways and prolonged inheritance of silencing, while forced mixing with a nanobody extends epigenetic inheritance [2]. A further D compartment, defined by the helicase DDX-19 and anchored to nuclear pores through NPP-14 and GLEL-1, forms between the pore and the other compartments; losing these factors disrupts the other compartments and small RNA-based inheritance programmes [3]. Theory suggests that silencing memory is maintained by self-tuning resource competition near a transition to bistability, producing broad timescales [4]. In plants, stable intermediate CG methylation depends on the balance of maintenance failure and DRM2 de novo activity [6], and recurrent transgenerational hypomethylation epialleles at transposons are constrained by small RNAs from related copies and modulated by genetic factors [5]. The new proposal is that the continuous variable seen across wild strains and temperatures is the degree of phase mixing among granule compartments. Confirmation would be that a mixing index across strains and temperatures predicts duration in generations, and that blocking mixing shortens memory.",
+   "evidence": [
+    {
+     "heading": "Memory duration is quantitative and rises with temperature",
+     "text": "Using RNAi-induced silencing in C. elegans, wild strains were found to vary quantitatively in the number of generations of silencing memory; several wild strains show no memory, while some display longer memory than the reference strain. Natural DNA sequence polymorphisms, such as in set-24, affect duration. Duration increases with temperature and memory is retained upon early starvation arrest and passage through dauer diapause [1]. Related natural variation exists in Arabidopsis, where hypomethylation at transposable-element loci recurs across more than 700 strains, is constrained by small RNAs from related copies, and is modulated in recurrence or persistence by genetic factors [5]. In h1ddm1 mutants, intermediate CG methylation at heterochromatic transposons is stably inherited and quantitatively linked to transposon expression through a dynamic balance of maintenance failure and DRM2-catalysed de novo methylation [6]."
+    },
+    {
+     "heading": "Granule immiscibility sets how long silencing persists",
+     "text": "Optimised TurboID proximity labelling of C. elegans germ granules identified 462, 41 and 86 proteins in the ordered P, Z and M condensates, each enriched for distinct classes of structured and disordered domains. A functional screen identified HERD-1 as a germ-granule protein that prevents mixing of P, Z and M condensates; mixing in herd-1 mutants correlates with disorganised germline small RNA pathways and prolonged epigenetic inheritance of RNAi-induced silencing, and forced mixing of components with a nanobody extends epigenetic inheritance [2]. The DEAD-box helicase DDX-19 defines a fourth, liquid-like D compartment between the outer nuclear pore and other compartments; NPP-14 and GLEL-1 are required for it, and loss of DDX-19, NPP-14 or GLEL-1 perturbs the other compartments, germline immortality and small RNA-based inheritance programmes [3]."
+    },
+    {
+     "heading": "Persistence computed as a near-critical balance",
+     "text": "A theoretical study of transgenerational silencing in C. elegans points out that memory must resist dilution by growth and reproduction and can be maintained indefinitely under selection for silencing; these properties imply fine-tuning of biochemical rates near a transition to bistability, consistent with a generic mechanism of competition for synthesis resources that self-organises around a critical state with broad silencing timescales [4]. Such a system has no fixed memory length: any modest shift in a physical parameter that changes the balance between production and loss could lengthen or shorten memory across generations, which is what a change in mixing among granule compartments could provide."
+    }
+   ],
+   "limitations": [
+    "Mixing of germ-granule compartments in herd-1 mutants may be a consequence rather than a cause of small RNA pathway disorganization; nanobody-mediated forced mixing supports causality only for one manipulation.",
+    "Temperature could act directly on RNAi enzymes, Argonaute stability or RNA polymerase activity rather than on condensate miscibility.",
+    "Duration measured in generations is sensitive to growth rate and temperature; a physical parameter coupled to growth could correlate with duration without causing it.",
+    "Wild isolates differ at many loci, so association of granule-anchor variants with duration may reflect population structure.",
+    "The C. elegans germ granule is anchored to nuclear pores; whether its immiscibility rules apply to plant or mammalian condensates is untested."
+   ],
+   "followups": [
+    "Does a quantitative mixing index of P, Z, M and D markers measured across ten wild isolates and three temperatures predict silencing duration in generations better than set-24 and RNAi genotype?",
+    "Does loss of herd-1 extend memory in every memory-proficient wild strain, and does warming shift the mixing curve with the same slope as the duration curve?",
+    "Can a single amino-acid variant in a granule scaffold or nuclear-pore anchor (herd-1, ddx-19, npp-14, glel-1) recapitulate strain differences in duration when edited into the reference strain?",
+    "Does the mixing index of mammalian germ-cell condensates predict the penetrance of small-RNA-mediated silencing between generations?"
+   ],
+   "data_sources": [
+    "GEO: C. elegans small-RNA-seq and RNA-seq time courses after RNAi trigger across generations",
+    "CaeNDR (Caenorhabditis Natural Diversity Resource): wild-isolate genotypes and phenotypes",
+    "WormBase: genetic variants, gene models and expression data for C. elegans isolates",
+    "GEO/SRA: TurboID proximity-labelling and germ-granule mutant datasets"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "epigenetic inheritance",
+    "condensates",
+    "germ granules",
+    "small RNAs",
+    "natural variation",
+    "C. elegans"
+   ],
+   "bridge": "Soft-matter physics: multiphase liquid immiscibility as a quantitative genetic trait",
+   "related": [
+    "MOL-11-09"
+   ]
+  },
+  {
+   "id": "MOL-11-07",
+   "refs": [
+    "T02035",
+    "X11107",
+    "M06110",
+    "G00823",
+    "X11566",
+    "R01195",
+    "X12984",
+    "T03194",
+    "K00085"
+   ],
+   "title": "Noncoding disease variants act only where nucleosomes keep TF occupancy sub-saturating",
+   "card_short": "Nucleosome gate sets variant penetrance",
+   "card_text": "Most noncoding disease variants are hard to interpret because destroying a transcription factor motif does not reliably change expression. I propose a variant is pathogenic mainly where native nucleosomes keep the site partly occupied, so small affinity changes matter there, while open saturated sites absorb the same change.",
+   "significance_if_true": "Variant interpretation is the bottleneck in clinical genomics: thousands of noncoding variants of unknown significance cannot be classified. If penetrance depends on whether nucleosome architecture keeps transcription factor occupancy sub-saturating, pathogenicity could be predicted from chromatin maps of the relevant cell type together with native-chromatin affinity measurements rather than from sequence alone. It would also explain why so few noncoding monogenic variants have been proven, and guide which enhancer assays need native chromatin.",
+   "conjecture": "A noncoding variant that lowers transcription factor affinity is pathogenic mainly at sites where nucleosome barriers keep baseline occupancy below saturation in the disease-relevant cell type; at nucleosome-depleted, high-occupancy sites the same loss of affinity is buffered, so variant effect size scales with local chromatin accessibility and nucleosome positioning rather than with the motif score alone.",
+   "summary": "Noncoding disease variants in promoters, enhancers and silencers are small, one to a few tens of base pairs, and few have a proven mechanism; assigning pathogenicity remains difficult [4]. Classical views predict that a variant acting through a transcription factor motif matters in proportion to how much affinity it removes. Measurements in native chromatin complicate that view. BANC-seq measures absolute apparent affinities of a factor across native DNA over a range of concentrations and finds that consensus motifs are important for the highest-affinity sites but are not always strictly required to reach nanomolar-affinity interactions [1], while factors vary in their sensitivity to chromatin obstacles such as DNA methylation and nucleosome position, composition and modification [6]. Single-molecule footprinting shows that binding on nucleosome-free DNA is independent, that activation domains recruit cofactors which destabilise nucleosomes and create apparent cooperativity, and that average occupancy sets promoter activity linearly [2]. Position relative to the transcription start site can flip activators such as NRF1, NFY and Sp1 from activating to repressing [5], H3K27 modifications modulate OCT4 DNA positioning and cooperativity [7], and the CHD4 remodelling activity of ChAHP restricts factor access and antagonises CTCF [3]. Disease variants are enriched in tissue-specific epigenomic marks [9], yet CRISPRi screens find that many cis-regulatory elements have variable, often low, effects [8]. The new idea is a saturation gate: where baseline occupancy is already near saturation on open DNA, losing part of a factor affinity barely changes occupancy, whereas where nucleosome barriers hold occupancy below saturation, the same affinity change has a large proportional effect. Penetrance of motif-disrupting variants should therefore track chromatin-encoded occupancy headroom rather than motif score alone; the confirming observation is a larger allele-specific occupancy change in native chromatin at nucleosomal sites than at open sites for the same motif.",
+   "evidence": [
+    {
+     "heading": "Native chromatin changes what a motif is worth",
+     "text": "BANC-seq adds a concentration range of a tagged transcription factor to isolated nuclei and measures concentration-dependent binding per site, giving absolute apparent affinities across native chromatin. Consensus motifs are important for high-affinity sites, but motifs are not always strictly required to generate nanomolar-affinity interactions in the genome, and the approach can predict binding under non-physiological conditions such as disease-associated overexpression of oncogenes [1]. Transcription factors differ widely in their sensitivity to chromatin obstacles, which include DNA methylation and the position, composition and modification of nucleosomes [6]."
+    },
+    {
+     "heading": "Occupancy, cooperativity and nucleosome destabilisation",
+     "text": "Single-molecule footprinting of enhancer-promoter constructs showed that transcription factor binding events on nucleosome-free DNA are independent, but activation domains recruit cofactors that destabilise nucleosomes, producing apparent cooperativity; average transcription factor occupancy linearly determines promoter activity, and factor strength separates into binding and activation terms [2]. In cryo-EM structures, OCT4 binding rearranges nucleosomal DNA, promotes cooperative binding of further OCT4 and SOX2, and is modulated by H3K27 modifications [7]. Many canonical activators such as NRF1, NFY and Sp1 can activate or repress initiation depending on their exact position relative to the transcription start site [5]."
+    },
+    {
+     "heading": "Disease variants are rare and their effects vary widely",
+     "text": "A review of monogenic noncoding disease variants notes that proven examples, small alterations of one to a few tens of base pairs in promoters, enhancers and silencers, remain few and hard to assign to mechanisms [4]. Reference epigenomes showed that disease- and trait-associated variants are enriched in tissue-specific epigenomic marks [9]. Across 108 CRISPRi screens covering more than 540,000 perturbations in ENCODE cell lines, many cis-regulatory elements showed variable, often low, transcriptional effects [8]. The CHD4-containing ChAHP complex restricts transcription factor access: ADNP recruits its remodelling activity sequence-specifically to antagonise CTCF and silence transposons, and remodelling activity is required for this repression [3]. Whether a motif change alters output therefore depends on the chromatin state of the site."
+    }
+   ],
+   "limitations": [
+    "Pathogenic noncoding variants may act by other routes, such as creating a silencer or altering promoters, splicing or 3D contacts, where transcription factor affinity is irrelevant.",
+    "BANC-seq measures binding of added factors to isolated nuclei, which may differ from live-cell occupancy at endogenous factor concentrations.",
+    "Baseline accessibility is correlated with enhancer activity and sequence constraint, so an apparent accessibility effect on penetrance could be confounded by purifying selection.",
+    "Most confirmed noncoding disease variants lie in developmental genes expressed in inaccessible tissues; chromatin maps from adult cell types may misclassify the relevant state.",
+    "The hypothesis predicts that accessible sites are buffered, yet output at some strongly expressed enhancers could be non-saturated even when accessibility is high."
+   ],
+   "followups": [
+    "For heterozygous noncoding variants in ClinVar, does allele-specific native-chromatin footprinting show a larger occupancy difference in the disease-relevant tissue at nucleosomal sites than at open sites?",
+    "For 50 promoter and enhancer variants, does measuring apparent affinity by BANC-seq on both alleles plus chromatin accessibility predict enhancer activity in massively parallel reporter assays better than motif score alone?",
+    "Does removing a nucleosome barrier (loss of ChAHP/CHD4 activity or nucleosome depletion) make a previously penetrant low-affinity variant benign?",
+    "Is penetrance of enhancer variants higher in compacted enhancer classes and lower in open, high-occupancy housekeeping enhancers?"
+   ],
+   "data_sources": [
+    "ENCODE: DNase-seq, ATAC-seq and MNase-seq chromatin maps across human cell lines and primary tissues",
+    "NIH Roadmap Epigenomics reference epigenomes: accessibility and histone maps with variant enrichments by cell type",
+    "GTEx: eQTL and allele-specific expression data to test allele effects by local accessibility",
+    "ClinVar and gnomAD: noncoding variants and allele frequencies for variant interpretation",
+    "GEO: massively parallel reporter assay and CRISPRi noncoding screen datasets"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "noncoding genome",
+    "transcription factors",
+    "chromatin accessibility",
+    "nucleosomes",
+    "variant interpretation"
+   ],
+   "bridge": "Clinical genetics: VUS classification by native-chromatin TF affinity",
+   "related": [
+    "MOL-11-05"
+   ]
+  },
+  {
+   "id": "MOL-11-08",
+   "refs": [
+    "M01160",
+    "M06113",
+    "X18015",
+    "R02031",
+    "M06468",
+    "G01587",
+    "R02285",
+    "M02962",
+    "K00085"
+   ],
+   "title": "Hyperactive PRC2 in cancer can erase Polycomb memory by flooding chromatin with H3K27me3",
+   "card_short": "Too much PRC2 erases Polycomb memory",
+   "card_text": "In mouse oocytes, too little or too much H3K27me3 both erase Polycomb memory because hyperactive PRC2 spreads across the genome and dilutes itself. I propose the same non-monotonic threshold operates in cancers with hyperactive PRC2, where flooding chromatin paradoxically derepresses genuine Polycomb targets.",
+   "significance_if_true": "PRC2 is treated as a monotonic repressor and is targeted with EZH2 inhibitors in lymphoma and sarcoma. If excessive PRC2 activity erases memory at genuine Polycomb targets by drawing the complex away to ectopic sites, then some PRC2 gain-of-function states would behave like loss of function, and the therapeutic window for EZH2 inhibition would be U-shaped rather than one-sided. It would also explain why a maternal PRC2 inhibitor, EZHIP, exists and why its loss is deleterious.",
+   "conjecture": "In human cells, restoration of H3K27me3 at canonical Polycomb targets after replication is maximal at intermediate PRC2 activity: hyperactive PRC2 variants such as EZH1 Q571R, or EZHIP loss, spread H3K27me3 into H3K36me2-marked active chromatin and dilute the complex away from Polycomb targets, derepressing developmental genes despite a global increase in H3K27me3.",
+   "summary": "Polycomb repression is often treated as proportional to the amount of H3K27me3, and PRC2 inhibitors are dosed on that assumption. Work in mouse oocytes shows a more complex relationship. PRC2 binds classic Polycomb targets and noncanonical H3K27me3 domains in growing oocytes, dissociates in fully grown oocytes, and after fertilisation rebinds noncanonical domains before relocating to Polycomb targets in blastocysts. Its activity is restrained by the maternal inhibitor EZHIP; in Ezhip knockouts hyperactive PRC2 deposits H3K27me3 genome-wide, overwrites memories at noncanonical imprinted genes, and paradoxically derepresses H3K27me3 targets, with defective X inactivation, diluted chromatin PRC2 and attenuated restoration of H3K27me3 at Polycomb targets [1]. In human cells, Polycomb silencing induced at developmental genes is inherited through many divisions, and even when H3K27me3 recognition by EED is mutated it persists, less stably, through PRC1-dependent H2AK119ub1 and PRC2 [3]; H2AK119ub1 also guides restoration of H3K27me3 after replication [8]. KDM6B demethylation is blocked by linker histones and H2AK119ub1 [5], asymmetric parental histone segregation redistributes H3K27me3 across bivalent promoters [6], PRC1 and PRC2 reinforce each other through feedback [7], and H3K9me3 and H3K27me3 heterochromatin can stand in for each other [4]. A thyroid-cancer mutation, EZH1 Q571R, enhances chromatin compaction and PRC2 activity and lets PRC2 methylate H3K36me2-marked chromatin normally refractory to H3K27 methylation [2]. The conjecture extends the oocyte principle to somatic cancer: above a threshold, extra PRC2 activity lowers the fraction bound to genuine targets, so H3K27me3 at Polycomb targets is restored more slowly after each replication. Reference epigenomes map these domains across primary human cells [9]. The prediction is a U-shaped dependence of target-specific H3K27me3 restoration and repression on PRC2 activity.",
+   "evidence": [
+    {
+     "heading": "Too little and too much H3K27me3 both erase memory",
+     "text": "In mouse oocytes, PRC2 binds classic Polycomb targets and noncanonical H3K27me3 domains in growing oocytes, dissociates from chromatin in fully grown oocytes, and after fertilisation rebinds noncanonical domains before relocating to Polycomb targets in blastocysts. The maternal inhibitor EZHIP co-binds with PRC2 and restricts its binding and activity. In Ezhip knockouts, hyperactive PRC2 deposits H3K27me3 genome-wide, overwrites H3K27me3 memories at noncanonical imprinted genes, and paradoxically causes derepression of H3K27me3 targets, defective X inactivation, diluted chromatin PRC2, attenuated H3K27me3 restoration at Polycomb targets after implantation and sub-lethality [1]."
+    },
+    {
+     "heading": "A cancer PRC2 variant invades H3K36me2-marked chromatin",
+     "text": "The thyroid cancer-associated EZH1 Q571R mutation enhances chromatin compaction and stimulates PRC2-EZH1 catalytic activity, rewiring PRC2-chromatin interactions. This altered engagement allows PRC2 to act within H3K36me2-marked chromatin that is typically refractory to H3K27 methylation, producing widespread epigenetic and transcriptional reprogramming. Compaction is seen with EZH1 Q571R but not with the corresponding EZH2 Q570R mutant. EZH1 Q571R accelerated tumour growth in vivo and induced pronounced micronuclei ex vivo [2]."
+    },
+    {
+     "heading": "The H2AK119ub1 and demethylase context of Polycomb memory",
+     "text": "Ectopically induced Polycomb silencing at developmental genes in human cells is inherited for many divisions even when the H3K27me3 pocket of EED is mutated; this less stable mode requires intact PRC2 and PRC1 recognition of H2AK119ub1 [3], and recycled H2AK119ub1 guides accurate restoration of H3K27me3 after replication [8]. KDM6B demethylates H3K27 only when it engages wrapped and linker DNA, and linker histones and H2AK119ub1 antagonise it, so eviction events must precede demethylation [5]. H3K9me3 and H3K27me3 domains share mechanisms and can replace each other [4]; PRC1 and PRC2 communicate through feedback to build domains [7]; asymmetric parental histone segregation redistributes H3K27me3 across bivalent promoters [6]. Turnover and dilution of PRC2 therefore act on a buffered, partly redundant system."
+    }
+   ],
+   "limitations": [
+    "The dilution effect was shown in mouse oocytes and pre-implantation embryos, where PRC2 availability and the H3K27me3 landscape are unusual; somatic cancer cells may buffer PRC2 abundance differently.",
+    "EZH1 Q571R also enhances chromatin compaction and catalytic activity, so loss of repression at Polycomb targets could stem from compaction-dependent changes rather than PRC2 dilution.",
+    "EZH2 catalytic gain-of-function mutations in lymphoma increase H3K27me3 and are oncogenic without obvious derepression of developmental genes; those tumours may not cross the proposed threshold.",
+    "Bulk H3K27me3 measurements cannot easily distinguish canonical from ectopic marks, so apparent dilution could be a relative normalisation artefact.",
+    "EZH2 inhibitors at high doses reduce PRC2 activity below the intermediate optimum, so a U-shaped dose response would have to be searched for deliberately."
+   ],
+   "followups": [
+    "Does titrating PRC2 activity (EZHIP knockdown or graded EZH2 inhibition) produce a U-shaped curve for H3K27me3 restoration at canonical targets after replication and for repression of developmental Polycomb targets?",
+    "In cells carrying EZH1 Q571R or EZHIP loss, does PRC2 binding at canonical targets fall while global H3K27me3 rises, and is derepression rescued by blocking H3K36me2 deposition?",
+    "Do PRC2-hyperactive human tumours show lower Polycomb-target occupancy and weaker differentiation than PRC2-wild-type tumours with similar global H3K27me3?",
+    "Does partial inhibition of EZH2 rescue target-specific memory in EZH1 Q571R cells more effectively than full inhibition?"
+   ],
+   "data_sources": [
+    "ENCODE: H3K27me3, H3K36me2, SUZ12/EZH2 and H2AK119ub1 ChIP-seq or CUT&RUN maps in human cell lines",
+    "GEO: EZHIP-knockout and EZH1 Q571R epigenomic datasets (CUT&RUN, RNA-seq)",
+    "TCGA: EZH2 and Polycomb-pathway mutation and expression data with differentiation gene signatures",
+    "DepMap: EZH2 and PRC2 subunit gene-effect data across cancer cell lines",
+    "NIH Roadmap Epigenomics reference epigenomes: H3K27me3 domains across primary human cells"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "Polycomb",
+    "PRC2",
+    "H3K27me3",
+    "epigenetic memory",
+    "cancer epigenetics"
+   ],
+   "related": [
+    "MOL-11-03"
+   ]
+  },
+  {
+   "id": "MOL-11-09",
+   "refs": [
+    "G00907",
+    "G01946",
+    "X22486",
+    "M02959",
+    "M01160",
+    "X16053",
+    "X10409",
+    "G01720"
+   ],
+   "title": "Non-Mendelian methylation inheritance in mice is re-addressed each generation, not carried by gametes",
+   "card_short": "Inherited methylation is re-addressed",
+   "card_text": "Mouse pedigrees show some DNA methylation patterns passing to offspring in non-Mendelian ways. I propose these are not carried in the gamete but written anew each generation by cis-addressing systems (germline H3K27me3 at CpG islands, KRAB zinc fingers, small RNAs), so removing the address removes the inheritance.",
+   "significance_if_true": "Whether mothers or fathers transmit acquired methylation to offspring is one of the most contested questions in genetics, with consequences for epigenome-wide association studies and for claims about intergenerational effects of diet and stress. If non-Mendelian patterns arise from re-addressing rather than gametic memory, we could predict which loci are heritable from the addressing factors a strain carries, and explain why heritable methylation is rare and recurrent rather than random.",
+   "conjecture": "Non-Mendelian DNA methylation inheritance in mice, including paramutation-like patterns at strain-specific transposable elements, is re-established each generation by cis-addressing factors (germline H3K27me3 domains, polymorphic KRAB zinc fingers or small RNAs) acting after reprogramming rather than carried by gametic methylation; removing the addressing factor abolishes inheritance at its target loci.",
+   "summary": "In mice, whether DNA methylation can be inherited between generations independently of DNA sequence is debated. Long-read nanopore sequencing of liver and muscle in pedigrees showed that about 93 percent of autosomal epigenetic inheritance patterns followed Mendel laws, mostly driven by cis-acting methylation quantitative trait loci, but about 7 percent were non-Mendelian: emergent patterns, widespread sex-specific patterns in liver, five seemingly new autosomal and X-linked imprinted genes, and naturally occurring intergenerational paramutation over strain-specific transposable elements within Capn11 and probably Vps37c [1]. A second line of work argues that heritable methylation is erased and rebuilt. Acquired methylation at two CpG islands in mouse embryonic stem cells produced heritable methylation and metabolic phenotypes, yet was reprogrammed in parental primordial germ cells and re-established after implantation [4]. PRC2 binds noncanonical H3K27me3 domains in oocytes, rebinds them after fertilisation, and its maternal inhibitor EZHIP restricts this; loss of EZHIP overwrites memories at noncanonical imprinted genes [5]. In zebrafish, enhancer dememorisation methylates CG-rich adult enhancers, and loss of methylation exposes them to ectopic transcription factor binding and H3K4me3 [6]. Marsupial embryos stay hypermethylated through cleavage [7], and 5hmC generation in the mouse zygote is replication-dependent [8]. Variably methylated IAP retrotransposons are stable across the mouse lifespan and refractory to bisphenol A, obesogenic diet and methyl-donor supplementation, with altered methylation in a folate model likely driven by polymorphic KRAB zinc finger proteins [2]. In Arabidopsis, transgenerational stability of induced hypomethylation at transposable elements is constrained by small RNAs from related copies, and recurrent epialleles are modulated by genetic factors [3]. Synthesis: non-Mendelian methylation inheritance in mice is best explained not by gametic carry-over but by cis-addressing factors that rewrite methylation each generation at their targets; a pattern should track the addressing factor rather than the gametic methylation state and disappear when the factor is removed.",
+   "evidence": [
+    {
+     "heading": "About 7% of mouse methylation inheritance is non-Mendelian",
+     "text": "Genome-wide long-read nanopore sequencing in mouse liver and muscle showed that about 93 percent of autosomal epigenetic inheritance patterns followed Mendel laws, primarily driven by cis-acting methylation quantitative trait loci. About 7 percent were non-Mendelian: emergent patterns, widespread sex-specific DNA methylation patterns localised to liver, five seemingly new autosomal and X-linked imprinted genes, and naturally occurring intergenerational paramutation confirmed over strain-specific transposable elements within Capn11 and highly likely at Vps37c [1]."
+    },
+    {
+     "heading": "Heritable methylation is erased and re-established",
+     "text": "Methylation of two CpG islands in mouse embryonic stem cells was transmitted to offspring with abnormal metabolic phenotypes, but the heritable methylation was reprogrammed in parental primordial germ cells and re-established after implantation [4]. PRC2 binds noncanonical H3K27me3 domains in growing oocytes and rebinds them after fertilisation; EZHIP co-binds with PRC2, and its knockout lets hyperactive PRC2 deposit H3K27me3 genome-wide, overwriting memories at noncanonical imprinted genes [5]. In zebrafish, inherited methylation is accompanied by enhancer dememorisation, and unmethylated CG-rich adult enhancers gain ectopic transcription factor binding and H3K4me3 [6]. Opossum embryos remain hypermethylated through cleavage [7], and 5hmC in mouse zygotes requires DNA replication, especially in the female pronucleus [8]."
+    },
+    {
+     "heading": "Addressing factors: KRAB zinc fingers, small RNAs and enhancers",
+     "text": "Variably methylated IAP retrotransposons are stable across the mouse lifespan and show no significant response to bisphenol A, obesogenic diet or methyl-donor supplementation; altered methylation in a folate-metabolism model is likely driven largely by differential targeting by polymorphic KRAB zinc finger proteins [2]. In Arabidopsis, transgenerational stability of induced hypomethylation at transposable elements is constrained by small RNAs derived from related copies, and recurrent epialleles across more than 700 strains are often near genes and modulated in persistence by genetic factors [3]. Enhancer dememorisation shows that DNA methylation is written onto CG-rich adult enhancers after fertilisation as part of installing an epigenetic gate [6]."
+    }
+   ],
+   "limitations": [
+    "The mouse pedigrees used inbred or strain-cross animals; non-Mendelian patterns could reflect linked cis variants or trans-acting meQTLs not captured by the cis scan rather than addressing factors.",
+    "Paramutation at Capn11 was seen over strain-specific transposable elements; the relevant strain variant could be a cis sequence difference in the element itself rather than a KRAB zinc finger or small RNA.",
+    "KRAB zinc finger repertoires differ between strains, so associations with inheritance could be confounded by strain background.",
+    "Genome-wide erasure in the mouse germline removes most methylation, and the few resistant loci may be exceptions where gametic carry-over does occur.",
+    "Long-read nanopore methylation calls have limited accuracy at some CpGs; apparent emergent patterns may need orthogonal validation."
+   ],
+   "followups": [
+    "In F1 crosses between strains that differ in KRAB zinc finger alleles, does the non-Mendelian methylation pattern at the Capn11 transposable element segregate with the strain that supplies the cognate KRAB zinc finger?",
+    "Does deleting a candidate KRAB zinc finger or the small-RNA-producing transposable element copy abolish transgenerational paramutation at the linked locus?",
+    "In Ezhip knockout oocytes, do noncanonical H3K27me3 domains lose their intergenerational memory as predicted by the overwrite model?",
+    "Do the sex-specific liver methylation patterns map to parental-origin germline H3K27me3 domains or to small-RNA-producing loci?"
+   ],
+   "data_sources": [
+    "GEO/SRA: long-read nanopore methylation and RNA-seq datasets from mouse pedigrees",
+    "GEO: mouse primordial germ cell, oocyte and pre-implantation embryo WGBS and H3K27me3 maps",
+    "GEO: Arabidopsis transposable-element hypomethylation epiallele datasets across wild accessions",
+    "Mouse Genome Informatics and strain SNP data: KRAB zinc finger copy-number and sequence variation between strains",
+    "European Nucleotide Archive: raw nanopore reads for re-analysis of non-Mendelian loci"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "transgenerational epigenetic inheritance",
+    "DNA methylation",
+    "KRAB zinc finger",
+    "imprinting",
+    "small RNAs"
+   ],
+   "related": [
+    "MOL-11-01",
+    "MOL-11-06"
+   ]
+  }
+ ]
+}

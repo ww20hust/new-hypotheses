@@ -1,0 +1,634 @@
+{
+  "chapter": "proteostasis-structure",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MOL-13-01",
+      "refs": [
+        "X11489",
+        "P00979",
+        "M10237",
+        "X12772",
+        "M10547",
+        "M11608",
+        "G01597",
+        "X25544",
+        "K00008",
+        "K00064"
+      ],
+      "title": "Ribosome entropic buffering leaves an N-to-C gradient of purifying selection on destabilizing variants",
+      "card_short": "Ribosome buffers N-terminal variants",
+      "card_text": "Because the ribosome entropically destabilizes the unfolded nascent chain while it is tethered, early-emerging residues receive free folding energy that late-emerging residues do not. Purifying selection on destabilizing missense variants should therefore weaken from the C-terminus toward the N-terminus of cotranslationally folding domains.",
+      "significance_if_true": "Variant interpretation currently treats a domain's folding stability as a property of the isolated, released protein: in vitro stability measurements and predictors trained on them are assumed to apply equally along the sequence. If the ribosome supplies a position-dependent share of folding free energy, that assumption fails in a predictable direction, reordering which population variants are expected to be pathogenic and which are not. It would also give a physical account of why marginally stable natural domains tolerate so many substitutions, and would tell designers of proteins and mRNA therapeutics where stability margins are real and where they are borrowed from the ribosome.",
+      "conjecture": "For domains that fold cotranslationally, purifying selection on stability-lowering missense variants tightens from N- to C-terminus: alleles whose measured Delta-Delta-G is negative are progressively more depleted in the C-terminal third of the domain than in the N-terminal third in constrained human genes, and this positional gradient is absent from domains that fold only after release.",
+      "summary": "The 2020s have shown that the ribosome is not a passive platform for protein folding. Atomistic structures and 19F NMR of a model nascent chain on and off the ribosome show that the ribosome expands and solvates the unfolded state, entropically destabilizing it enough to reduce the entropic penalty of folding by up to 30 kcal/mol, to promote partially folded intermediates and to protect the nascent chain from mutation-induced unfolding [1]. On-ribosome intermediates of an immunoglobulin-like domain have native-like cores with non-native termini [3], and hydrogen-deuterium exchange of dihydrofolate reductase reveals a cotranslational route that denaturant refolding does not reproduce, with destabilizing C-terminal sequences held inside the exit tunnel [5]. Yet the same ribosome surface binds the C-terminal segment of the FLN5 domain and inhibits its folding [2].\n\nThese effects are transient and position-dependent. A residue is buffered only while its chain is tethered and its partners are still emerging, whereas the isolated domains used for stability measurements [4] and for indel-folding sensors [6] have no ribosome. Stability maps covering every single-amino-acid variant of 331 natural and 148 designed domains [4] can therefore be joined to allele frequencies in large population cohorts [9,10] and to predictors trained on them [7,8] to ask whether tolerance varies along the chain.\n\nThe new claim is a positional selection gradient that follows nascent-chain emergence. If true, the decline of allele frequency with increasingly negative Delta-Delta-G should be steeper for substitutions in the C-terminal third of cotranslationally folding domains than in the N-terminal third, with the strongest deviation among residues that emerge last and in genes under strong missense constraint. A stalled-chain experiment carrying matched destabilizing mutations at N- and C-terminal positions would give the same test directly.",
+      "evidence": [
+        {
+          "heading": "Ribosome destabilizes and buffers the nascent chain",
+          "text": "Streit et al. [1] determined atomistic structures of an unfolded model protein on and off the ribosome and found that the ribosome expands the chain and increases its solvation, entropically destabilizing the unfolded state. Quantitative 19F NMR confirmed that this lowers the entropic penalty of folding by up to 30 kcal/mol, promotes partially folded intermediates on the ribosome, extends to other domains and is obligate for some proteins to reach their active conformation. The same thermodynamic effect protected the nascent chain from mutation-induced unfolding, which the authors link to the ribosome supporting protein evolution [1]."
+        },
+        {
+          "heading": "Emergence order gates ribosome-assisted folding",
+          "text": "FLN5 folding is inhibited by binding of its C-terminal segment to the ribosome surface, and mutations that weaken binding shift the cotranslational folding equilibrium toward the native state [2]. Hydrogen-deuterium exchange of E. coli dihydrofolate reductase shows that ribosome-bound intermediates form because otherwise destabilizing C-terminal sequences remain confined in the exit tunnel, and that the chain is poised to finish folding once the C-terminus emerges [5]. On-ribosome intermediates of an immunoglobulin-like domain persist well beyond complete emergence and carry non-native termini [3]. Together these findings show that the ribosome's influence depends on which part of the chain is tethered and where the C-terminus lies."
+        },
+        {
+          "heading": "Variant-level stability maps exist but are ribosome-free",
+          "text": "Tsuboyama et al. [4] used cDNA display proteolysis to record 1.8 million measurements and curate about 776,000 high-quality folding stabilities covering all single-amino-acid variants and selected double mutants of 331 natural and 148 de novo designed domains of 40-72 residues, revealing thermodynamic couplings between sites and a divergence between evolutionary amino-acid usage and folding stability. These stabilities were measured on released domains without a ribosome. The yeast CPOP folding sensor gave a complementary readout: single-residue indels in DHFR were tolerated mainly in internal loops, termini and a central alpha helix, several were temperature sensitive, and folding was rescued by methotrexate [6]."
+        },
+        {
+          "heading": "Population variation and naive predictors",
+          "text": "gnomAD aggregated 125,748 exomes and 15,708 genomes to quantify constraint and allele frequencies across human genes [9], building on ExAC's 60,706 exomes [10]. Protein-language-model and structure-based scores, including ESM1b across roughly 450 million possible missense changes [7] and AlphaMissense for all single amino-acid substitutions [8], are trained to predict pathogenicity from sequence, conservation and structure. None of these resources represents the folding environment of the tethered nascent chain, so they currently provide a de facto null model against which a position-dependent ribosome term can be tested."
+        }
+      ],
+      "limitations": [
+        "N-terminal regions are enriched in disorder and low AlphaFold confidence, which could depress constraint for reasons unrelated to ribosome buffering; the analysis must stratify by secondary structure, disorder and solvent accessibility.",
+        "The stability maps cover small domains of 40-72 residues, whereas ribosome entropic effects were quantified on a few model domains; whether the buffering term scales to large or multidomain proteins is unknown.",
+        "Allele frequency reflects purifying selection on function as well as folding stability, so a positional gradient could arise from domain architecture, active sites or splicing signals rather than from folding energetics.",
+        "The ribosome effect acts on folding yield and kinetics while tethered, not on the equilibrium stability of the released protein, so an alternative explanation is that selection follows translation efficiency rather than stability.",
+        "Genes with low constraint carry little signal, and gnomAD allele counts are sensitive to sequencing depth and to recurrent technical artefacts that must be filtered."
+      ],
+      "followups": [
+        "Measure native-state fractions and folding rates for stall-length series of an immunoglobulin-like domain carrying matched destabilizing mutations in its N- and C-terminal thirds, using 19F NMR.",
+        "Regress log gnomAD allele count on measured Delta-Delta-G stratified by domain third, disorder and missense constraint, and ask whether AlphaMissense or ESM1b residuals recover the missing ribosome term.",
+        "Test whether sites where ribosome binding is strongest, such as basic or aromatic C-terminal segments, show the largest excess of tolerated destabilizing variants."
+      ],
+      "data_sources": [
+        "gnomAD (Genome Aggregation Database): exome and genome allele frequencies and constraint metrics for human genes [9]",
+        "Tsuboyama et al. cDNA display proteolysis stability dataset (Nature 2023 supplementary tables): about 776,000 Delta-G measurements for every single variant of 331 natural and 148 designed domains",
+        "MaveDB: deep mutational scanning datasets for folded domains, usable as validation sets",
+        "AlphaMissense database and ESM1b scores: proteome-wide predictions for every missense variant",
+        "PDB and AlphaFold DB: structures and disorder predictions for domain boundary and exposure annotation"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein folding",
+        "cotranslational folding",
+        "variant effect prediction",
+        "human genetics"
+      ],
+      "bridge": "Evolution: allele-frequency spectrum in gnomAD as a thermodynamic selection readout",
+      "related": [
+        "MOL-13-02",
+        "MOL-13-07"
+      ]
+    },
+    {
+      "id": "MOL-13-02",
+      "refs": [
+        "X11489",
+        "P00979",
+        "M10237",
+        "M10547",
+        "M06887",
+        "X09639",
+        "K00115",
+        "M06232"
+      ],
+      "title": "Ribosome folding modulation turns from stabilizing to inhibitory as the emerging C-terminus adsorbs",
+      "card_short": "Ribosome: from fold catalyst to inhibitor",
+      "card_text": "At short nascent-chain lengths the ribosome destabilizes the unfolded chain and makes folding easier; once a C-terminal segment emerges and adsorbs to the ribosome surface, that same contact inhibits folding. Each domain should therefore have a crossover length beyond which the ribosome stops helping and starts hindering.",
+      "significance_if_true": "Whether the ribosome assists or obstructs folding is usually treated as a fixed property of a protein or of the ribosome. If the sign of the effect is set by the balance between entropic destabilization and surface adsorption, and therefore flips with chain length and with the charge of the emerging segment, then the folding route of a protein depends on where its domain boundaries and charged patches lie in the sequence. That would explain why cotranslational folding phenotypes are so sensitive to silent sequence changes, give a quantitative rule for codon and domain placement in protein and mRNA design, and suggest how ribosome-surface changes could reshape the nascent proteome.",
+      "conjecture": "The ribosome's net contribution to a domain's folding free energy is non-monotonic in nascent-chain length: entropic destabilization of the unfolded chain stabilizes folding at short lengths, whereas adsorption of the emerging C-terminal segment to the ribosome surface inhibits it once that segment is fully outside the tunnel, so each domain has a crossover length that charge-reversal mutations in that segment move.",
+      "summary": "The ribosome was long treated as affecting folding mainly through its exit tunnel. Two 2021-2026 lines of evidence now point in opposite directions. One shows that the ribosome entropically destabilizes the unfolded nascent chain, lowering the entropic penalty of folding by up to 30 kcal/mol and promoting partially folded intermediates [1]; the other shows that the unfolded FLN5 domain binds the ribosome surface through a C-terminal segment that is essential for folding, and that weakening this binding shifts the equilibrium toward the native state [2]. The first is a stabilizing term, the second a destabilizing one.\n\nBoth are measured against the same unfolded-state baseline, so they should be additive. Stabilization comes from expanding and solvating a chain that is still constrained by the tunnel; destabilization comes from an enthalpic contact that grows as more of the C-terminal segment is exposed. Exit-tunnel confinement shows that the C-terminal sequence is the last part to become free [4], and on-ribosome intermediates persist well past emergence [3, 5]. Chaperones are largely excluded from the immediate vicinity of the tunnel exit [6], and the tunnel-exit factor NAC engages the chain there [6], which sets the exposure window.\n\nThe conjecture is that the two terms cross over. Short tethered chains gain more from entropic destabilization than they lose to surface binding; once a complete C-terminal binding segment is exposed, adsorption dominates and the ribosome inhibits folding, as seen for FLN5 [2]. The crossover length should therefore be longer for domains whose C-terminal segments are acidic or otherwise poor binders, and shorter for basic or aromatic ones. A length series of stall constructs combined with charge-reversal mutants would map the sign change directly. Simulations with a force field tuned for disordered and unfolded backbones [7] can then predict which domains lie near the crossover and are therefore most sensitive to translation speed.",
+      "evidence": [
+        {
+          "heading": "Ribosome destabilizes the unfolded chain entropically",
+          "text": "Streit et al. [1] determined atomistic structures of the unfolded state of a model protein on and off the ribosome and found that the ribosome structurally expands the nascent chain and increases its solvation. Quantitative 19F NMR showed that this entropic destabilization of the unfolded state reduces the entropic penalty of folding by up to 30 kcal/mol, promotes partially folded intermediates on the ribosome and is obligate for some proteins to reach their active conformation. The effect extended to other protein domains and protected the nascent chain from mutation-induced unfolding [1]."
+        },
+        {
+          "heading": "Surface binding competes with folding",
+          "text": "Cassaignau et al. [2] used protein engineering and NMR to map interactions between the ribosome surface and unfolded nascent chains of the immunoglobulin-like FLN5 filamin domain. The strongest interactions involved a C-terminal segment essential for folding, and the strength of this interaction agreed quantitatively with the energetics of cotranslational folding. Mutations in that region that reduced binding shifted the cotranslational folding equilibrium toward the native state. The authors concluded that competition between folding and binding provides a dynamic mechanism by which the ribosome modulates folding [2]."
+        },
+        {
+          "heading": "Tunnel confinement and exit timing set exposure",
+          "text": "Hydrogen-deuterium exchange of E. coli dihydrofolate reductase showed that ribosome-bound intermediates form because otherwise destabilizing C-terminal sequences stay confined in the exit tunnel, and the chain is poised to finish folding immediately upon emergence of the C-terminus [4]. Two immunoglobulin-like intermediates resolved by 19F NMR on the ribosome have native-like folded cores with non-native termini and persist beyond complete emergence [3]. For firefly luciferase, force profile analysis revealed quasi-continuous compaction steps rather than a few cooperative transitions [5]."
+        },
+        {
+          "heading": "Chaperones and tunnel-exit factors partition the window",
+          "text": "Biochemical reconstitution and structural proteomics show that chaperone binding is disfavored close to the ribosome, allowing folding to precede recruitment of Trigger factor, DnaJ and DnaK, which then protect incipient structure well beyond the exit tunnel without destabilizing cotranslational intermediates [5]. In C. elegans, NAC binds short nascent chains inside the exit tunnel in a sequence-specific manner and slows early elongation to prevent collisions [6], and in human cells NAC engages hydrophobic, helical segments at the tunnel exit and promotes on-pathway folding [8]. All-atom force fields refined for disordered and unfolded backbones [7] provide the tool for comparing the ribosomal and chaperone-bound surfaces."
+        }
+      ],
+      "limitations": [
+        "The two effects were measured in different model domains and by different methods, so their relative magnitudes on a single polypeptide have not been measured.",
+        "Entropic stabilization and surface adsorption may involve the same residues, making the two terms hard to separate experimentally; salt titration and charge-reversal mutations would be needed.",
+        "In cells the exit surface is occupied by NAC, RAC or Trigger factor, which could mask ribosome-surface binding so that the crossover exists only on naked ribosomes in vitro.",
+        "Nascent chains were studied at equilibrium with stall constructs that lack the full downstream sequence, and a segment that binds the ribosome in an artificial stall may behave differently during processive translation.",
+        "The predicted non-monotonic curve could also be produced by excluded-volume crowding at the surface rather than by specific adsorption, which would alter the predicted charge dependence."
+      ],
+      "followups": [
+        "Assemble a stall-length series of FLN5 and measure native-state populations by 19F NMR, asking where the ribosome changes from stabilizing to destabilizing.",
+        "Repeat the series with C-terminal charge-reversal mutants to test whether the crossover length moves as predicted by adsorption.",
+        "Compare ribosome-alone and NAC- or Trigger-factor-decorated ribosomes to see whether the exit factors shift or abolish the crossover."
+      ],
+      "data_sources": [
+        "BMRB: NMR chemical shift and relaxation data for ribosome-nascent chain constructs",
+        "PDB and EMDB: ribosome-nascent chain complexes and bacterial and eukaryotic exit-site structures",
+        "PRIDE/ProteomeXchange: hydrogen-deuterium exchange mass spectrometry datasets of cotranslational folding",
+        "UniProt: sequence panel for domain and charge annotation across model proteins"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein folding",
+        "cotranslational folding",
+        "ribosome",
+        "nuclear magnetic resonance",
+        "molecular dynamics"
+      ],
+      "bridge": "Matter: polymer adsorption-depletion balance at a charged surface",
+      "related": [
+        "MOL-13-01",
+        "MOL-13-08"
+      ]
+    },
+    {
+      "id": "MOL-13-03",
+      "refs": [
+        "M06089",
+        "X21726",
+        "M06250",
+        "M08263",
+        "X09639",
+        "M08091",
+        "T00129",
+        "M08047",
+        "M06232"
+      ],
+      "title": "Nascent-chain misfolding is triaged by pause duration: transient slowing decays mRNA, collisions recruit RQC",
+      "card_short": "Pause duration triages misfolded nascent chains",
+      "card_text": "A ribosome that slows briefly because its nascent chain is misfolding marks the mRNA for decay; only when such pauses produce collisions does the ribosome-associated quality-control machinery ubiquitinate the nascent chain. The two responses should draw on the same pool of misfolded chains, so disabling one diverts them into the other.",
+      "significance_if_true": "Cells must decide whether a folding problem is the fault of the mRNA or of the polypeptide. If a single kinetic signal, the duration of elongation slowing, is read by two effectors with different thresholds, then transcript decay and nascent-chain degradation are not independent quality-control systems but a graded, two-tier response. This changes how loss-of-function mutants of RQC ligases and mRNA-decay factors should be interpreted in neurodegeneration, predicts that the transcriptome responds to the failure of one tier in the direction opposite to the other, and suggests that partial elongation defects can be buffered by adjusting the other tier.",
+      "conjecture": "Cotranslational misfolding is handled by two tiered kinetic filters: transient Zuo1-Not5- or DHX29-detectable slowing of elongation triggers decay of the misfolding-prone mRNA without ribosome collision, whereas only collision-triggered signalling recruits RQC ubiquitylation by TRIM25 and Ltn1-NEMF; depleting the RQC tier will therefore shorten the half-lives of folding-defective transcripts in a Not5-dependent way.",
+      "summary": "Three recent findings put mRNA decay and nascent-chain quality control on the same kinetic axis. In yeast, Zuo1 is required for selective destabilization of transcripts whose nascent peptides fail to fold, through the ribosome-slowing sensor Not5, and global misfolding induces Zuo1-dependent pausing [1]. In human cells, DHX29 binds the A-site entrance of the translating ribosome, recruits the GIGYF2-4EHP repressor and suppresses non-optimal mRNAs [2]. Separately, the RQC E3 ligase TRIM25 ubiquitinates misfolded nascent chains at the ribosome [3], and Hel2-activated RQC and Gcn2-activated integrated stress response compete for collided ribosomes, with RQC dominating at lower stalling frequency [4].\n\nThe two systems have been studied separately: codon-mediated mRNA decay on one side, collision-mediated ubiquitylation on the other. A shared upstream signal, the dwell time of a ribosome stalled over a folding-defective nascent chain, couples them. NAC slows early elongation in response to intra-tunnel sequence, preventing collisions [5], and human NAC engages emerging hydrophobic and helical segments at the tunnel exit to promote on-pathway folding [9]; bacterial RF3 recognizes misfolded nascent chains and promotes termination [8]; and NEMF alanine-tailing plus C-end rule ligases [6] gives RQC its effector step. Meanwhile slow codons limit protein production per mRNA [7], so cells face a trade-off between slowing for folding and clearing the transcript.\n\nThe conjecture is that the two responses are tiers of one filter. Below the collision threshold, slowing leads to Not5- or DHX29-dependent decay; above it, RQC ubiquitylation takes over. The test is epistasis: in cells lacking RQC, misfolding-prone reporter transcripts should be degraded faster in a Zuo1-Not5-dependent manner, and in cells lacking Not5 or DHX29, more ubiquitin should accumulate on misfolded nascent chains. Confirmatory evidence would be a pulse-chase showing that decay precedes detectable ubiquitylation at low misfolding load and gives way to it as collisions rise.",
+      "evidence": [
+        {
+          "heading": "Folding status feeds back on elongation and decay",
+          "text": "Chang et al. [1] showed that nascent polypeptide folding modulates elongation rates in yeast, with Zuo1 as an essential mediator. Using reporters encoding co-translationally unstructured proteins, 35S labelling and ribosome profiling under proteotoxic stress, they found that Zuo1 is required for selective destabilization of transcripts whose nascent peptides fail to fold properly. The process relies on the co-translational decay factor Not5, which detects slowed ribosomes, and global protein misfolding induces Zuo1-dependent pausing [1]. Earlier, Hel2-dependent RQC was shown to suppress Gcn2-dependent stress signalling on collided ribosomes [4]."
+        },
+        {
+          "heading": "Codon surveillance acts before collision",
+          "text": "In human cells, genome-wide CRISPR screening identified the RNA helicase DHX29 as a regulator of codon-dependent expression [2]. Cryo-EM and selective ribosome profiling showed that DHX29 contacts the A-site entrance, the binding site for the eEF1A-GTP-aminoacyl-tRNA ternary complex, and proteomics showed that it recruits GIGYF2-4EHP to suppress non-optimal mRNAs [2]. In yeast, synonymous reporters whose output varied with elongation speed did so mainly because slow elongation reduced the number of proteins made per mRNA, not primarily through mRNA stability, and weakening initiation attenuated the effect [7]."
+        },
+        {
+          "heading": "What a stalled nascent chain becomes",
+          "text": "NCIP, a metabolic-labelling and crosslinking proteomics method, identified TRIM25 as a co-translational E3 ubiquitin ligase that ubiquitinates misfolded nascent chains for quality control at the ribosome [3]. In mammalian RQC, NEMF adds alanine tails to stalled nascent chains independently of Listerin, and the C-end rule ligases CRL2-KLHDC10 and Pirh2/Rchy1 bind these tails and target the products for degradation [6]. In E. coli, misfolding caused by defective co-translational chaperones or amino-acid analogues recruits the release factor RF3, which cooperates with RF2 in termination and facilitates degradation [8]."
+        },
+        {
+          "heading": "A shared, sequence-triggered elongation brake",
+          "text": "NAC-selective ribosome profiling in C. elegans identified thousands of sequence-specific NAC binding events on nascent chains, including an intra-tunnel mode on very short nascent polypeptides; initial NAC contacts caused an early elongation slowdown that tuned ribosome flux and prevented collisions [5]. In human cells, NAC engages hydrophobic, helical segments emerging at the tunnel exit and promotes on-pathway folding [9]. Because the same slow-ribosome state is read by Not5 for decay and by collision sensors for RQC, the duration of this NAC- and Zuo1-modulated dwell time is the natural variable that separates the two tiers."
+        }
+      ],
+      "limitations": [
+        "Zuo1 and Not5 are yeast factors, whereas DHX29 is a human codon sensor not yet shown to respond to misfolding per se; the proposed exchange between tiers may hold in one species and not the other.",
+        "Loss of RQC could change global translation and induce Gcn2 signalling, so faster decay of a reporter in RQC mutants could be a secondary consequence rather than direct rerouting of the same nascent chain.",
+        "Steady-state mRNA levels confound synthesis and decay; inducible promoters, transcription shut-off and measurements of nascent transcripts are required to attribute the effect to decay.",
+        "It is equally possible that decay and ubiquitylation act sequentially on the same stalled ribosome rather than competing for a shared pool, in which case no epistatic shift would be seen.",
+        "Slow elongation reduces output per mRNA even without misfolding, so reporters must be matched for codon usage to separate folding quality from decoding speed."
+      ],
+      "followups": [
+        "Pulse-chase folding-defective reporters in wild-type, hel2, ltn1, nemf, zuo1 and not5 single and double mutants, and ask whether RQC loss accelerates decay.",
+        "Use ubiquitin-remnant proteomics on nascent chains in not5- or DHX29-deficient cells to test whether misfolded chains become more ubiquitylated.",
+        "Use disome profiling to measure collision frequency across conditions and test whether the decay-to-ubiquitylation switch tracks collision density."
+      ],
+      "data_sources": [
+        "GEO: ribosome profiling and disome profiling datasets under proteotoxic stress",
+        "PRIDE: ubiquitin-remnant and nascent-chain proteomics datasets",
+        "Saccharomyces Genome Database: yeast gene annotation and deletion collections",
+        "ArrayExpress: inducible reporter mRNA half-life datasets"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein folding",
+        "cotranslational quality control",
+        "mRNA decay",
+        "ubiquitin-proteasome system",
+        "translation elongation"
+      ],
+      "bridge": "Control theory: duration-threshold (two-tier) switching between competing effectors",
+      "related": [
+        "MOL-13-07"
+      ]
+    },
+    {
+      "id": "MOL-13-04",
+      "refs": [
+        "X23842",
+        "M07204",
+        "M02597",
+        "M10966",
+        "M07150",
+        "M06308",
+        "K00127"
+      ],
+      "title": "TRiC subunit variants impair folding by client class, following the chamber's charged hemispheres",
+      "card_short": "Client-selective TRiCopathies by chamber hemisphere",
+      "card_text": "The TRiC chaperonin has a positively charged hemisphere that binds unfolded actin strongly and a negatively charged one that binds it weakly. Pathogenic variants in different TRiC subunits should therefore not all act alike: those in the actin-binding hemisphere should preferentially deplete actin-family clients, others a distinct client class.",
+      "significance_if_true": "TRiC/CCT variants have recently been identified as a cause of brain malformations, intellectual disability and seizures, but why variants in seven different subunits produce different clinical pictures is unknown. If the chamber's internal charge asymmetry assigns clients to different subunits, then TRiCopathies are a set of client-selective folding diseases rather than one uniform chaperonin deficiency. That would allow genotype-specific predictions of which cytoskeletal or structural processes fail in each patient, distinguish variants acting through assembly from those acting through client contact, and point to the non-actin clients that depend on the other hemisphere.",
+      "conjecture": "TRiC client folding is subunit-asymmetric: the positively charged chamber hemisphere (CCT1, CCT3, CCT6, CCT8) is specialized for actin and actin-family clients, whereas the negatively charged hemisphere (CCT2, CCT4, CCT5, CCT7) is dispensable for actin and serves a complementary client class, so pathogenic variants in the two groups will produce distinguishable, client-selective proteome losses.",
+      "summary": "TRiC/CCT folds more than 10% of the cytosolic proteome [4] and has recently been linked to human neurodevelopment: pathogenic variants in seven of its eight subunits cause brain malformations, intellectual disability and seizures, with patient-derived fibroblasts showing varied transcriptome and proteome consequences [1]. How eight distinct subunits divide labour among clients has remained unclear, partly because the chamber looks symmetric in static structures.\n\nTwo cryo-EM programmes have changed this. Reconstituted beta-tubulin folding resolved four progressively folded intermediates inside the closed chamber, showing that contacts with the interior wall set the substrate topology and that the disordered CCT C-termini promote folding of tubulin's core and middle domains [3]. Trapped endogenous actin and tubulin complexes showed folded regions anchored at the chamber wall, with substrates engaging different chamber sections during the cycle and the co-chaperone PhLP2A acting as a molecular strut [4]. Gbeta5 folds as a beta-propeller in a trajectory guided by CCT with PhLP1 [5]. Release is also regulated: PDCD5 competes with PhLP2A for open TRiC, and its depletion traps ciliary and flagellar proteins in the chamber [6].\n\nAssembly adds another asymmetry. TRiC assembles hierarchically, with CCT2, CCT4, CCT5 and CCT7 forming an early intermediate that constitutes the negatively charged chamber hemisphere with weak affinity for unfolded actin, while CCT8, CCT1, CCT3 and CCT6 join individually and form the positively charged hemisphere that binds unfolded actin more strongly [2]. The new conjecture is that this charge asymmetry is functional: actin-family clients depend preferentially on the positive hemisphere, while the negative hemisphere serves a different client class.\n\nThe key observation would be that reconstituted rings carrying a single pathogenic variant in a positive-hemisphere subunit fold actin-family proteins less efficiently than negative-hemisphere variants do, and that patient fibroblasts show correspondingly different losses of actin-dependent processes. Unsupervised single-particle cryo-EM analysis [7] now makes such mutant-client structures tractable.",
+      "evidence": [
+        {
+          "heading": "Brain malformations from seven TRiC subunits",
+          "text": "Kraft et al. [1] reported pathogenic variants in the core protein-folding machinery TRiC/CCT in individuals with brain malformations, intellectual disability and seizures. The chaperonin is an obligate hetero-oligomer, and the authors identified variants in seven of its eight subunits, all impairing function or assembly through different mechanisms. Transcriptome and proteome analyses of patient-derived fibroblasts demonstrated varied consequences of TRiC impairment and defined a disease spectrum they named TRiCopathies [1]."
+        },
+        {
+          "heading": "Charged hemispheres in hierarchical assembly",
+          "text": "Betancourt Moreira et al. [2] defined a hierarchical assembly pathway for TRiC. A stable early intermediate arises from small oligomers of CCT2, CCT4, CCT5 and CCT7, the contiguous subunits of the negatively charged chamber hemisphere that has weak affinity for unfolded actin. CCT8, CCT1, CCT3 and CCT6, which form the positively charged hemisphere that binds unfolded actin more strongly, join the ring individually. Unincorporated late-assembling subunits are labile in cells, and recombinant subunits from either hemisphere readily form non-canonical TRiC-like complexes with aberrant functional properties [2]."
+        },
+        {
+          "heading": "Chamber contacts guide client folding",
+          "text": "Reconstituting beta-tubulin folding with human prefoldin and TRiC, Gestaut et al. [3] resolved four near-atomic cryo-EM structures of progressively folded intermediates inside the closed chamber. Electrostatic interactions between the chamber wall and the folded tubulin N domain and C-terminal E-hook tail established the native topology, and intrinsically disordered CCT C-termini promoted folding of core and middle domains [3]. Kelly et al. [4] trapped endogenous human TRiC with actin, tubulin and PhLP2A and showed that folded regions anchor at the chamber wall while substrates engage different chamber sections during the folding cycle, with PhLP2A acting as a molecular strut [4]."
+        },
+        {
+          "heading": "Different co-chaperones, different clients",
+          "text": "Cryo-EM of human CCT with PhLP1 captured a trajectory of Gbeta5 folding from an unfolded molten globule to a beta-propeller [5]. For release, PDCD5 binds only open-state TRiC and competes with PhLP2A; PDCD5 depletion traps flagellum- and cilium-associated proteins inside TRiC and produces malformed sperm flagella and cilia in mice [6]. These client-specific accessory factors indicate that the chamber is not a uniform folding cage, and unsupervised cryo-EM algorithms designed to sort structural heterogeneity [7] now allow similar trajectories to be compared for defined mutant rings."
+        }
+      ],
+      "limitations": [
+        "The stronger actin binding was measured for the positive hemisphere as a whole in vitro; it does not prove that positive-hemisphere subunits are the rate-limiting contacts for actin folding in cells.",
+        "Patient fibroblast proteomes reflect secondary stress responses; the predicted client-selective losses must be confirmed in isogenic cells and reconstituted rings.",
+        "Heterozygous patient variants may act by destabilizing subunit assembly rather than by a specific chamber contact, which would confound client-class predictions.",
+        "Whether the negative hemisphere has a defined client class is an open prediction; failure to find one would leave only the positive-hemisphere claim standing.",
+        "Mouse and human TRiC, and cell-type expression of co-chaperones such as PDCD5 and PhLP1, differ; brain phenotypes may depend on temporal regulation of accessory factors rather than on the chamber itself."
+      ],
+      "followups": [
+        "Reconstitute TRiC rings carrying individual patient variants and compare folding yields of actin, beta-tubulin and Gbeta5 in the prefoldin and PhLP1 systems.",
+        "Reanalyse patient fibroblast proteomes by variant and subunit, testing actin-cytoskeleton and cilia gene sets.",
+        "Test whether positive-hemisphere variants specifically disrupt neuronal migration in organoids or primary neurons.",
+        "Identify negative-hemisphere clients by crosslinking or proximity proteomics with hemisphere-specific tags."
+      ],
+      "data_sources": [
+        "PDB and EMDB: TRiC-CCT complexes with actin, tubulin, Gbeta5 and PhLP2A",
+        "PRIDE: patient-derived fibroblast proteomics",
+        "ClinVar and gnomAD: TRiC subunit variants and gene constraint",
+        "GEO: patient fibroblast transcriptomes from TRiC variant carriers"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein folding",
+        "chaperonin TRiC",
+        "cryo-electron microscopy",
+        "neurodevelopment",
+        "molecular chaperones"
+      ],
+      "related": [
+        "MOL-13-08"
+      ]
+    },
+    {
+      "id": "MOL-13-05",
+      "refs": [
+        "X16799",
+        "X07667",
+        "X14242",
+        "X12772",
+        "X22560",
+        "C08653",
+        "M11608",
+        "K00127"
+      ],
+      "title": "Proteasomal degradation rate falls with domain folding stability, turning stability maps into half-life maps",
+      "card_short": "Stability sets proteasomal degradation rate",
+      "card_text": "Because the 26S proteasome must pull folded domains apart and its motor slips on the most stable ones, the time needed to degrade a ubiquitin-tagged domain should increase with its equilibrium folding stability. Every variant in a large experimental stability map therefore makes a testable prediction about degradation rate and half-life.",
+      "significance_if_true": "Proteasomal degradation is usually predicted from degradation signals and expression, not from the folding energy of the substrate. If processing time is partly set by a domain's folding stability, then stability is a determinant of protein turnover, and naturally occurring or designed stabilizing substitutions become a class of half-life-extending variants that can escape quality control. It would convert large experimental stability maps from tools for interpreting disease variants into predictors of proteasomal flux, and predict that compounds or mutations that lower domain stability accelerate clearance of aggregation-prone proteins.",
+      "conjecture": "The 26S proteasome's rate of processing a ubiquitin-tagged folded domain decreases monotonically with that domain's equilibrium folding stability, because its ATPase motor slips on stably folded domains; therefore experimentally measured Delta-G values for single variants predict their proteasomal degradation rate, and stabilizing substitutions prolong substrate half-life.",
+      "summary": "The 26S proteasome is an ATP-dependent unfoldase as well as a protease. Single-molecule FRET showed that after substrate engagement the proteasome remains in processing-competent states for translocation and unfolding, except for apparent motor slips when it encounters stably folded domains [1]. Cryo-EM of the yeast proteasome showed that pore-1 loops of the Rpt6 and Rpt4 ATPase subunits make distinct contributions to substrate capture and unfolding, and help hold the motor in a static state before engagement [2]. Time-resolved cryo-EM of the human proteasome resolved 13 conformational states, captured the conversion of substrate-engaged into substrate-inhibited intermediates, and showed that ubiquitin-dependent activation of USP14 allosterically reprograms the AAA-ATPase motor [3].\n\nIf pulling a domain apart is the rate-limiting step for folded substrates, its rate should depend on the same free energy that determines how much force is needed to unfold it. For most proteins that quantity has been hard to obtain at variant resolution, but cDNA display proteolysis now provides stabilities for every single-amino-acid variant of 331 natural and 148 designed domains, about 776,000 high-quality values [4]. Quality-control ligases such as LONRF2 ubiquitylate abnormally structured proteins [6], a yeast folding sensor classifies single-residue indels as predominantly destabilizing [7], and the E4 ligase UBR4 amplifies K48 chains on substrates that are pre-ubiquitinated and carry N-degrons [5].\n\nThe conjecture joins the two bodies of work: the stability map becomes a degradation map. For a set of domains spanning the measured stability range, processed in vitro by purified proteasome after ubiquitination, the degradation rate should fall with Delta-G, with an abrupt drop once stability exceeds what the ATPase motor can unfold. Variants from the map offer a clean test because stabilizing and destabilizing substitutions can be compared within the same domain. The prediction also implies that pharmacological chaperones, which stabilize folds, should slow proteasomal degradation, whereas destabilizing ligands should accelerate it.",
+      "evidence": [
+        {
+          "heading": "Motor slips on stably folded domains",
+          "text": "Using single-molecule FRET, Jonsson et al. [1] monitored the conformational dynamics of the 26S proteasome and individual substrates during degradation. Ubiquitin-chain binding slowed transitions between conformations, stabilized the engagement-competent state and accelerated degradation initiation. After engagement the proteasome stayed in processing-competent states for translocation and unfolding, except for apparent motor slips when it encountered stably folded domains [1]."
+        },
+        {
+          "heading": "The motor's grip and its allosteric control",
+          "text": "Lopez-Alfonzo et al. [2] combined biochemistry, single-molecule FRET and cryo-EM to show that the pore-1 loops of Rpt6 and Rpt4 play distinct roles in substrate capture and unfolding and in holding the ATPase motor static before engagement; commitment occurs when pore loops engage a flexible initiation region of the ubiquitinated substrate [2]. Time-resolved cryo-EM captured 13 conformational states of the human proteasome during degradation, showed ubiquitin-dependent USP14 activation reprogramming the motor and opening the core particle gate, and linked USP14 to editing and rejection of substrates [3]. Sorting such heterogeneous states relies on unsupervised cryo-EM algorithms of the cryoSPARC type [8]."
+        },
+        {
+          "heading": "A variant-resolved stability map exists",
+          "text": "Tsuboyama et al. [4] developed cDNA display proteolysis, measuring thermodynamic folding stability for up to 900,000 domains in a one-week experiment. From 1.8 million measurements they curated about 776,000 high-quality stabilities covering all single-amino-acid variants and selected double mutants of 331 natural and 148 de novo designed domains of 40-72 residues, and quantified thermodynamic couplings between sites and the divergence between evolutionary amino-acid usage and folding stability [4]. Because every variant has a stability value, the map supports matched stabilizing and destabilizing pairs within the same domain."
+        },
+        {
+          "heading": "Recognition of misfolded structure and variant stability",
+          "text": "UBR4, an E4 ligase, forms a 1.3-megadalton ring with a central substrate-binding arena and extends K48-specific ubiquitin chains; efficient targeting requires pre-ubiquitination and N-degrons, with KCMF1 acting as a substrate filter [5]. LONRF2 is a quality-control ubiquitin ligase induced in post-mitotic senescent cells that binds and ubiquitylates abnormally structured TDP-43, hnRNP M1 and artificially misfolded proteins [6]. A yeast folding sensor showed that single-residue indels in human DHFR are tolerated mainly in loops, termini and one alpha helix, that some are temperature sensitive, and that methotrexate binding rescues folding, with Rosetta and AlphaFold2 predictions correlating with the effects [7]."
+        }
+      ],
+      "limitations": [
+        "cDNA display proteolysis measures protease susceptibility as a proxy for stability, so the values are not force-spectroscopy unfolding barriers; the correlation may be weaker when the degradation assay uses mechanical pulling.",
+        "Degradation rates in cells depend strongly on ubiquitination efficiency, which itself often tracks the exposure of unfolded regions; in vitro pre-ubiquitinated substrates are needed to isolate the proteasome step.",
+        "The proteasome requires a flexible initiation region to commit to degradation, so domains lacking one may be degraded poorly regardless of stability.",
+        "The stability map covers small domains of 40-72 residues, whereas many proteasomal substrates are large, multidomain or partially disordered proteins in which the rate-limiting unfolding unit is unclear.",
+        "Slower degradation could be compensated by autophagy or by AAA+ segregases, so cellular half-life may not follow stability for all substrates."
+      ],
+      "followups": [
+        "Ubiquitinate purified representatives spanning the stability range and measure degradation kinetics with purified 26S proteasome, testing for monotonic dependence and a breakdown threshold.",
+        "Compare matched stabilizing and destabilizing variants from the map within the same domain in cells using degradation tags and chase assays.",
+        "Test whether USP14 inhibition, which alters substrate editing, preferentially increases degradation of the most stable substrates.",
+        "Ask whether stabilizing mutations in disease genes produce longer-lived, aggregation-prone proteins in patient cells."
+      ],
+      "data_sources": [
+        "Tsuboyama et al. cDNA display proteolysis stability dataset (Nature 2023 supplementary tables): about 776,000 Delta-G values",
+        "MaveDB and ProteinGym: deep mutational scanning and stability datasets for validation",
+        "PDB and EMDB: 26S proteasome conformational states",
+        "PRIDE: proteasome degradomics and ubiquitin-remnant datasets"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein folding",
+        "ubiquitin-proteasome system",
+        "protein stability",
+        "protein quality control"
+      ],
+      "bridge": "Matter: force-dependent unfolding kinetics of single domains under load",
+      "related": [
+        "MOL-13-01",
+        "MOL-13-06"
+      ]
+    },
+    {
+      "id": "MOL-13-06",
+      "refs": [
+        "M08527",
+        "X16579",
+        "M00635",
+        "M07693",
+        "M10173",
+        "M07782",
+        "L00014",
+        "K00128",
+        "G01212"
+      ],
+      "title": "ATF6 rescue of Z-alpha-1-antitrypsin fails once solidified polymers sequester the PDIA6 condensate",
+      "card_short": "ATF6 rescue stalls on solid Z-AAT",
+      "card_text": "Soluble Z-alpha-1-antitrypsin polymers may be dissolved by the PDIA6-scaffolded multichaperone condensate of the ER, which ATF6 activation could feed; but once polymers solidify into a matrix that traps chaperones, the same rescue should fail unless solidification is blocked first.",
+      "significance_if_true": "Alpha-1-antitrypsin deficiency has two faces: lung disease from lost inhibitor activity and liver disease from polymer accumulation. ATF6 activators reduce polymer load for most variants in cell models, yet clinical response might vary with the physical state of the polymer in each hepatocyte. If active dissolution requires a liquid-like client and liquid-to-solid maturation consumes the very condensate that mediates rescue, then the timing and material state of polymer determines therapeutic benefit, and combinations that delay solidification could widen the response.",
+      "conjecture": "Soluble, liquid-like Z-alpha-1-antitrypsin polymers are substrates of the Ca2+-dependent PDIA6 multichaperone condensate, and ATF6 activation reduces polymer load by feeding this condensate; once polymers mature into the solid matrix that immobilizes calreticulin and ER chaperones, ATF6 activation will fail to clear them unless solidification is prevented.",
+      "summary": "Z-alpha-1-antitrypsin (Z-AAT) accumulates as polymers in the hepatocyte endoplasmic reticulum and is a well-known example of a toxic conformational disease. Chambers et al. [2] showed that Z-AAT polymers undergo a liquid-to-solid phase transition, forming a protein matrix that retards ER proteins by size-dependent filtration. Solidification was promoted by ATF6-mediated unfolded protein response signalling, enhanced by calreticulin, began in cells with normal ER morphology, and produced ER-stress hypersensitivity attributed to immobilization of chaperones inside the matrix.\n\nIndependently, Leder et al. [1] discovered a multichaperone condensate in the ER lumen formed around PDIA6 in a Ca2+-dependent manner. It recruits BiP, ERdj3, PDIA1 and Grp94, constitutes an early folding module, enhances folding of proinsulin and prevents misfolding. Chaperone condensates are also emerging as machinery for client remodelling elsewhere: DnaJB1-Hsc70 cocondensates drive stepwise disassembly of alpha-synuclein fibrils, and the condensation propensity of DnaJB1 tunes clearance [5]; yeast disaggregases disperse physiological condensates much faster than misfolded-protein aggregates [6]. General condensate theory [7,8] predicts that client condensation and chaperone condensation must be physically coupled.\n\nThe synthesis is that the PDIA6 condensate is the ER's dissolving compartment for liquid-like Z-AAT polymers, and that the anti-polymer effect of ATF6 activators, which reduce polymer accumulation for most of 71 AATD variants including Z [3], works by expanding the ER folding and condensate capacity [4]. The pathological twist is that solidification physically sequesters that capacity. The conjecture predicts a transition: ATF6 activation should mobilize Z-AAT only in cells whose polymers remain mobile, and reducing calreticulin-dependent solidification should restore responsiveness. Natural somatic escape variants that truncate the AAT C-terminus and reduce polymer accumulation [9] could act by keeping polymers in the soluble regime.",
+      "evidence": [
+        {
+          "heading": "A PDIA6-scaffolded ER chaperone condensate",
+          "text": "Leder et al. [1] discovered a multichaperone condensate in the ER lumen formed around the chaperone PDIA6 during protein folding homeostasis. The condensates assemble in a Ca2+-dependent manner and recruit BiP, the J-domain protein ERdj3, disulfide isomerase PDIA1 and Hsp90 Grp94, together forming essential early folding machinery. The chaperone condensates enhanced folding of proteins such as proinsulin and prevented protein misfolding in the ER lumen, providing a spatial basis for coordination of the dynamic ER chaperone network [1]."
+        },
+        {
+          "heading": "Z-AAT solidification immobilizes ER chaperones",
+          "text": "Chambers et al. [2] showed that Z-alpha-1-antitrypsin polymers undergo a liquid-to-solid phase transition in the hepatocyte ER, forming a protein matrix that retards the mobility of ER proteins by size-dependent molecular filtration. The transition was promoted during ER stress by an ATF6-mediated unfolded protein response and by the chaperone calreticulin, which increased matrix stiffness. Single-particle tracking showed that solidification began in cells with normal ER morphology, and hypersensitivity to ER stress was explained by immobilization of ER chaperones inside the polymer matrix [2]."
+        },
+        {
+          "heading": "ATF6 activation reduces polymer load in most variants",
+          "text": "Sun et al. [3] profiled 71 alpha-1-antitrypsin deficiency variants with Gaussian-process machine learning and found that pharmacological ATF6 activation increased AAT neutrophil elastase inhibitory activity while reducing polymer accumulation for the majority of variants, including the Z variant, pointing to a convertible state of the fold and an unexpected role of a gate region. ATF6 is one of three arms of the unfolded protein response that remodel ER quality control, alongside IRE1 and PERK [4]."
+        },
+        {
+          "heading": "Chaperone condensation as a tunable clearance mechanism",
+          "text": "DnaJB1 nucleates condensates that template discrete Hsc70-enriched hotspots on alpha-synuclein fibrils where ATP-dependent mechanical rupture occurs; condensates then merge into droplets that engulf and dissolve fibril fragments, and mutating DnaJB1 to reduce or enhance phase separation correspondingly diminishes or improves clearance [5]. The yeast disaggregation system directly disperses heat-induced Pab1 condensates orders of magnitude faster than aggregates of misfolded luciferase, with different molecular requirements [6]. Multivalent interactions organize such condensates [7], although their detection in cells requires stringent evidence [8]. Somatic SERPINA1 variants that truncate the C-terminus of AAT are selected in patient livers and reduce Z-AAT polymer accumulation and ER disruption [9]."
+        }
+      ],
+      "limitations": [
+        "ATF6 activators induce many ER chaperones and folding enzymes beyond PDIA6, so any rescue effect cannot be attributed to the condensate without PDIA6 loss- and gain-of-function experiments.",
+        "No direct evidence yet shows that Z-AAT is a client of PDIA6 condensates; BiP and Grp94 are already known to interact with Z-AAT, so the condensate may be bystander rather than mediator.",
+        "Most solidification data come from cell lines and cell-free systems; primary human hepatocytes from PiZ donors may have different solidification thresholds and timescales.",
+        "An alternative explanation is that ATF6 activation simply dilutes polymers by expanding the ER lumen and secretory capacity, which would not require condensates.",
+        "Somatic C-terminal truncation variants are rare clonal events in the liver, and it is not established that they keep polymers liquid rather than preventing their assembly."
+      ],
+      "followups": [
+        "Measure mobility of Z-AAT by FRAP and single-particle tracking in cells treated with ATF6 activators, testing whether only mobile polymers are cleared.",
+        "Deplete PDIA6 or block its condensates and ask whether ATF6-mediated polymer reduction is lost.",
+        "Combine ATF6 activation with calreticulin knockdown and ask whether delaying solidification restores responsiveness in solidified cells.",
+        "Identify the client content of PDIA6 condensates by proximity proteomics in the presence of soluble versus solidified Z-AAT."
+      ],
+      "data_sources": [
+        "PDB, AlphaFold DB and EMDB: PDIA6, calreticulin and SERPINA1 structures",
+        "PRIDE/ProteomeXchange: hepatocyte and ER proteomics datasets under ATF6 activation",
+        "GEO: RNA-seq of AATD hepatocytes and UPR-perturbed cells",
+        "ClinVar and gnomAD: SERPINA1 variant spectrum"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein folding",
+        "ER proteostasis",
+        "unfolded protein response",
+        "biomolecular condensates",
+        "alpha-1-antitrypsin deficiency"
+      ],
+      "bridge": "Matter: liquid-to-solid (glass) transition and percolation of a protein matrix",
+      "related": [
+        "MOL-13-09",
+        "MOL-13-05"
+      ]
+    },
+    {
+      "id": "MOL-13-07",
+      "refs": [
+        "X13076",
+        "T00129",
+        "X21726",
+        "X11489",
+        "M10237",
+        "M10547",
+        "M06293",
+        "X08038",
+        "M06089",
+        "M08047"
+      ],
+      "title": "Codon-optimized mRNA design trades co-translational folding fidelity for decoding speed at domain boundaries",
+      "card_short": "mRNA design can break domain folding",
+      "card_text": "mRNA sequences optimized purely for stability and fast codons raise protein output, but faster decoding shortens the ribosome-tethered window in which multi-domain proteins fold and assemble. Designs that leave brief synonymous pauses at domain boundaries should make more functional protein per mRNA, and less misfolded or aggregated protein.",
+      "significance_if_true": "mRNA therapeutics are engineered for stability and maximal expression, with algorithms that treat faster decoding and more secondary structure as unqualified gains. If the ribosome is an active folding compartment whose benefits depend on dwell time at domain boundaries, then current codon optimization could raise antigen quantity while lowering the fraction that is correctly folded or assembled. A boundary-pause design rule would change how mRNA vaccines and protein-replacement therapeutics are optimized, and would show that synonymous sequence is a folding determinant that clinical variant annotation currently ignores.",
+      "conjecture": "Maximizing mRNA secondary structure and codon optimality accelerates decoding across domain boundaries, shortens the exit-tunnel window in which ribosome-stabilized intermediates form, and so increases misfolded and aggregated species of multi-domain and oligomeric proteins; inserting brief synonymous pauses at predicted domain boundaries will restore specific activity per mRNA without sacrificing expression.",
+      "summary": "mRNA design has become an optimization problem. LinearDesign, borrowing lattice parsing from computational linguistics, simultaneously optimizes secondary structure and codon usage and, for the SARS-CoV-2 spike, produced mRNA with longer half-life, higher protein expression and antibody titres up to 128-fold higher than a codon-optimization benchmark in mice [1]. The assumption is that faster, more structured mRNA is better.\n\nRecent ribosome biology challenges that assumption for multidomain proteins. The ribosome lowers the entropic penalty of folding by up to 30 kcal/mol and promotes intermediates that some proteins require to reach their active conformation [4]. Those intermediates persist only while the chain is tethered [5], and for E. coli dihydrofolate reductase the nascent chain folds through intermediates absent from denaturant refolding, poised to complete folding when the C-terminus emerges from the tunnel [6]. Folding and assembly of the five-domain tetramer beta-galactosidase are obligatorily coupled to synthesis, with a nascent amphipathic helix binding a pocket on uL23, and assembly outpaces monomer folding during refolding [7]. For firefly luciferase, compaction occurs in quasi-continuous steps across a 550-residue chain [8].\n\nDecoding speed is itself monitored. Slow codons limit the number of proteins made per mRNA [2]; DHX29 detects non-optimal codons and recruits GIGYF2-4EHP to suppress them [3]; and transcripts whose nascent peptides misfold are destabilized through Zuo1 and Not5 [9], while chaperone defects in bacteria trigger RF3-mediated termination [10]. The conjecture is that these two bodies of work meet at domain boundaries: an optimized mRNA that decodes too fast across a boundary truncates the tethered folding window. The test is a matched pair of designs with the same amino-acid sequence and similar half-lives, differing only in programmed pauses at boundaries, assayed for specific activity per mRNA and aggregate fraction.",
+      "evidence": [
+        {
+          "heading": "Design algorithms reward stability and speed",
+          "text": "Zhang et al. [1] developed LinearDesign, which reformulates optimized mRNA design as lattice parsing, the computational-linguistics problem of finding the most likely sentence among similar-sounding alternatives. For the SARS-CoV-2 spike the search space is about 2.4 x 10^632 synonymous sequences; their algorithm returned an optimum in 11 minutes while optimizing secondary-structure stability and codon usage together. LinearDesign mRNAs had longer half-life and higher protein expression and raised antibody titres up to 128-fold in mice compared with a codon-optimization benchmark for COVID-19 and varicella-zoster virus vaccines [1]."
+        },
+        {
+          "heading": "Decoding speed is rate-limiting and monitored",
+          "text": "In yeast, synonymous fluorescent reporters spanned a 7-fold range of output that tracked elongation speed; the effect was not primarily due to mRNA stability, but because slow elongation reduced the number of proteins made per mRNA, and impairing initiation attenuated the impact of slow elongation [2]. In human cells, CRISPR screening identified DHX29, which binds the A-site entrance of the 80S ribosome and recruits GIGYF2-4EHP to suppress non-optimal mRNAs [3]. Nascent peptides that fail to fold slow elongation in a Zuo1-dependent manner and destabilize their transcripts through Not5 [9]."
+        },
+        {
+          "heading": "Cotranslational folding requires tethering",
+          "text": "The ribosome structurally expands the unfolded nascent chain and increases its solvation, entropically destabilizing it, reducing the entropic penalty of folding by up to 30 kcal/mol and promoting partially folded intermediates on the ribosome that extend to other domains and are obligate for some proteins [4]. Two on-ribosome intermediates of an immunoglobulin-like domain have native-like cores with non-native termini and persist well beyond emergence [5]. For dihydrofolate reductase, destabilizing C-terminal sequences stay confined in the exit tunnel, and the nascent chain completes folding as the C-terminus emerges [6]."
+        },
+        {
+          "heading": "Multi-domain folding and assembly depend on synthesis",
+          "text": "Efficient folding and assembly of the five-domain homotetramer beta-galactosidase are obligatorily coupled to synthesis on the ribosome: a nascent amphipathic helix binds a cryptic pocket on uL23, assembly initiates cotranslationally, and during refolding from denaturant assembly outpaces monomer folding and non-native oligomers accumulate [7]. Force profile analysis of firefly luciferase revealed quasi-continuous compaction and folding steps across its N-terminal Rossmann folds and beta-roll [8]. In E. coli, misfolding due to defective co-translational chaperones recruits the release factor RF3, which cooperates with RF2 in termination and facilitates degradation [10]."
+        }
+      ],
+      "limitations": [
+        "Codon optimality in mammals affects translation mainly at the initiation-elongation balance and through mRNA stability, and the strong speed effects seen in yeast reporters [2] may be weaker in human cells or in in-vitro-transcribed mRNA with modified nucleosides.",
+        "Whether a pause at a domain boundary helps folding in vivo is not established; slow decoding increases collision risk and can trigger decay [3,9], so the predicted optimum could be narrow or absent.",
+        "Many vaccine antigens are small single-domain proteins for which cotranslational intermediates may not be obligate.",
+        "Designs that increase secondary structure also slow initiation and scanning, so observational comparisons of existing mRNA vaccines cannot separate folding effects from expression effects; matched constructs are required.",
+        "Functional activity per mRNA is hard to quantify for membrane or oligomeric antigens, and small differences in aggregate fraction may be masked by cellular quality control."
+      ],
+      "followups": [
+        "Encode a multi-domain reporter such as firefly luciferase or beta-galactosidase with matched mRNAs differing only in boundary pauses, and compare specific activity, aggregate fraction and polysome profiles.",
+        "Use ribosome profiling to measure dwell time at domain boundaries in optimized versus pause-programmed designs.",
+        "Test whether chaperone or NAC depletion abolishes any advantage of boundary pauses.",
+        "Ask whether synonymous variants in patient exomes that remove natural boundary pauses are enriched in protein-misfolding disease genes."
+      ],
+      "data_sources": [
+        "GenBank: mRNA vaccine and therapeutic coding sequences used for codon optimization",
+        "GEO: ribosome profiling and polysome profiling datasets for codon-optimized transcripts",
+        "PDB and AlphaFold DB: domain architecture of encoded antigens",
+        "gnomAD: synonymous variant allele frequencies for boundary-pause analysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein folding",
+        "cotranslational folding",
+        "mRNA therapeutics",
+        "codon usage",
+        "protein engineering"
+      ],
+      "bridge": "Computation & Engineering: lattice-parsing (computational linguistics) applied to mRNA design",
+      "related": [
+        "MOL-13-01",
+        "MOL-13-03"
+      ]
+    },
+    {
+      "id": "MOL-13-08",
+      "refs": [
+        "X29087",
+        "X12420",
+        "X11489",
+        "M10237",
+        "M10547",
+        "X08038",
+        "P03483",
+        "P00979",
+        "K00115"
+      ],
+      "title": "Ribosome-tethered folding selects which fold a metamorphic protein adopts in the cell",
+      "card_short": "Ribosome sets the fold of metamorphic proteins",
+      "card_text": "Metamorphic proteins such as XCL1 and KaiB can adopt two different folds from one sequence. Which fold wins may be decided while the chain is still on the ribosome, where entropic destabilization and tunnel-confined termini bias early structure, so stalled folding intermediates should show a fold preference that differs from refolding in solution.",
+      "significance_if_true": "Fold switching is usually treated as an equilibrium property of an isolated protein, measured after refolding from denaturant and predicted from evolutionary sequence clusters. If the ribosome and the order of emergence select the fold during biosynthesis, then metamorphic behaviour in cells cannot be inferred from equilibrium measurements alone, and the functional fold of a metamorphic protein could be tuned by translation kinetics or synonymous sequence without changing its amino acids. That would open a new route to engineering fold switches and would explain why in vitro and in silico studies of metamorphs sometimes disagree.",
+      "conjecture": "For metamorphic proteins such as XCL1 and KaiB, the fold populated during biosynthesis is the fold whose native-like core forms first on the ribosome rather than the lowest-free-energy fold in isolation; ribosome-induced entropic destabilization of the unfolded chain and tunnel-confined C-termini will bias the fold ratio relative to refolding from denaturant, and stalling at defined chain lengths will flip the dominant fold.",
+      "summary": "Two classic assumptions of protein folding are that one sequence has one lowest-free-energy fold and that refolding from denaturant recapitulates biosynthesis. Metamorphic proteins break the first: human XCL1 evolved from a chemokine-fold ancestor to populate two distinct folds at near-equal levels through changes in a dimer interface, structural constraints and molecular strain [1], and clustering of multiple-sequence alignments lets AlphaFold2 sample alternative folds, enough for three designed mutations to flip KaiB from its ground to its fold-switched state [2].\n\nThe second assumption has been undercut by work on the ribosome. The ribosome expands and solvates the unfolded nascent chain, lowers the entropic penalty of folding by up to 30 kcal/mol, and promotes partially folded intermediates that are obligate for some proteins to acquire their active conformation [3]. On-ribosome intermediates of an immunoglobulin-like domain have native-like cores with non-native termini and persist well beyond emergence [4]; for dihydrofolate reductase, intermediates absent from denaturant refolding form because destabilizing C-terminal sequences remain in the exit tunnel [5]; and firefly luciferase compacts in quasi-continuous steps as it is synthesized [6]. Extended single-molecule sampling shows that even a simple folding landscape hides rare conformations that only long observation reveals [7], and nascent-chain contacts with the ribosome surface tune the folding equilibrium [8].\n\nNo one has asked which fold a metamorphic protein adopts while it is being made. The conjecture is that fold choice is kinetically decided during synthesis: the fold whose core can nucleate among the earliest emerged residues, while the C-terminal part of the alternate fold is still confined or entropically strained, will dominate. Atomistic simulations with force fields refined for disordered backbones [9] can predict the fold bias for different stall lengths, and NMR or fold-specific labelling on stalled chains can test it. If true, the cellular fold ratio is a property of translation, not only of the sequence.",
+      "evidence": [
+        {
+          "heading": "Fold switching is evolvable and predictable",
+          "text": "Dishman et al. [1] used ancestral reconstruction and NMR to trace the evolution of metamorphic human XCL1, which has two distinct folds with different functions. XCL1 evolved from an ancestor with the canonical chemokine fold; evolution of a dimer interface, altered structural constraints and molecular strain, and changed intramolecular contacts drove metamorphosis, and modern XCL1 populates both folds at near-equal levels [1]. Wayment-Steele et al. [2] showed that clustering a multiple-sequence alignment by sequence similarity enables AlphaFold2 to sample alternative states of known metamorphic proteins, and confirmed predictions by NMR, including three designed mutations that flip KaiB from the ground to the fold-switched state [2]."
+        },
+        {
+          "heading": "The ribosome biases cotranslational folding pathways",
+          "text": "Streit et al. [3] found that the ribosome structurally expands the unfolded nascent chain and increases its solvation, entropically destabilizing it. Quantitative 19F NMR confirmed that this reduces the entropic penalty of folding by up to 30 kcal/mol, promotes partially folded intermediates on the ribosome, extends to other domains and is obligate for some proteins to reach their active conformation [3]. Two intermediates of an immunoglobulin-like domain on the ribosome have native-like folded cores with non-native termini, bind a chaperone differently and suggest parallel folding pathways [4]."
+        },
+        {
+          "heading": "Emergence order and tunnel confinement decide early structure",
+          "text": "Hydrogen-deuterium exchange of E. coli dihydrofolate reductase showed that the nascent chain folds along an unanticipated pathway through intermediates not populated during refolding from denaturant, because otherwise destabilizing C-terminal sequences remain confined in the exit tunnel; the chain is poised to complete folding when the C-terminus emerges [5]. Firefly luciferase compacts through a quasi-continuous series of steps during synthesis [6]. Mutations that weaken binding of a C-terminal segment to the ribosome surface shift the cotranslational folding equilibrium toward the native state [8]."
+        },
+        {
+          "heading": "Rare states and simulation tools",
+          "text": "Tapia-Rojo et al. [7] used single-molecule magnetic tweezers to capture more than a million unfolding-refolding transitions of a single talin protein in equilibrium. At classically probed timescales talin folded in an apparently two-state manner, but as sampling extended from minutes to days the landscape revealed a finite number of well-defined rare conformations, for which fluctuation analysis proposed plausible structures [7]. All-atom force fields refined for folded and intrinsically disordered proteins [9] allow the tethered, tunnel-constrained ensemble of a metamorphic sequence to be compared with its free refolding ensemble."
+        }
+      ],
+      "limitations": [
+        "Metamorphic fold conversion may occur only after release, so a ribosome-imposed bias during synthesis could relax before the functional fold is fixed.",
+        "Stalled ribosome-nascent chain complexes are artificial and lack the native C-terminus; the very terminus that distinguishes the two folds may be the part held in the tunnel.",
+        "XCL1 fold switching is coupled to dimerization, so monomer fold ratios observed on the ribosome may not predict the dimeric states relevant to function.",
+        "Any fold-specific readout on a stalled complex must distinguish genuine two-fold equilibria from non-specific collapse of an incomplete chain; non-metamorphic paralogue controls and orthogonal probes are needed.",
+        "Simulations with current force fields may not accurately capture the small free-energy differences between the two folds, so prediction and experiment may disagree for technical reasons."
+      ],
+      "followups": [
+        "Stall XCL1 and KaiB at several chain lengths and use fold-specific NMR probes or antibodies to measure which fold is populated.",
+        "Compare fold ratios on the ribosome with refolding from denaturant at matched temperatures and with AF-Cluster predictions.",
+        "Test whether synonymous changes that alter elongation across the fold-determining segment shift the cellular fold ratio.",
+        "Use variants that sit near the fold equilibrium to measure the ribosome's bias with the greatest sensitivity."
+      ],
+      "data_sources": [
+        "PDB: XCL1, KaiB and chemokine-family structures in both folds",
+        "BMRB: NMR chemical shift assignments for metamorphic proteins",
+        "AlphaFold DB and AF-Cluster predictions for metamorphic protein families",
+        "EMDB and PDB: ribosome-nascent chain complex structures"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein folding",
+        "metamorphic proteins",
+        "cotranslational folding",
+        "structural biology",
+        "protein evolution"
+      ],
+      "related": [
+        "MOL-13-02",
+        "MOL-13-04"
+      ]
+    },
+    {
+      "id": "MOL-13-09",
+      "refs": [
+        "M07290",
+        "M07782",
+        "M10173",
+        "M05059",
+        "M08527",
+        "M09501",
+        "C08384",
+        "C08653",
+        "K00128",
+        "L00014"
+      ],
+      "title": "Titration of Hsp70/Hsp90 by age-onset aggregates lowers the condensation threshold of wild-type IDRs",
+      "card_short": "Chaperone titration triggers IDR condensation",
+      "card_text": "Hsp90 and Hsp70/Hsp40 keep intrinsically disordered client proteins from condensing at physiological temperature. If age-onset aggregates sequester these chaperones, free chaperone-to-client stoichiometry should fall and wild-type IDR proteins in the affected tissue should condense abruptly once a threshold is crossed.",
+      "significance_if_true": "Aging tissues accumulate diverse protein inclusions, and a long-standing question is whether they reflect random damage or a tipping point in a buffered system. If condensate formation by wild-type IDR proteins obeys a stoichiometric threshold set by free chaperone concentration, then the apparent tissue specificity of aging inclusions could be predicted from chaperone-to-client ratios, and co-aggregation of quality-control proteins with age would be causal rather than a consequence. That would reframe age-related protein aggregation as a titration phenomenon with a definable tipping point and measurable buffering capacity.",
+      "conjecture": "Hsp90 and Hsp70/Hsp40 hold intrinsically disordered clients below their saturation concentration; age-onset co-aggregation of quality-control machinery lowers free chaperone-to-client stoichiometry, so once a threshold is crossed wild-type IDR proteins condense abruptly in the tissues with the lowest buffering ratio, independently of client abundance, and restoring free chaperone levels reverses condensation.",
+      "summary": "Intrinsically disordered regions (IDRs) make up a large part of the cellular proteome and phase separate when their effective concentration or valency crosses a threshold. Chaperones are increasingly found to act directly on such clients. Chemical-biology mapping showed that Hsp90 associates with about 20% of the yeast proteome, using its three domains to target IDRs preferentially, and that it maintains IDR-protein health by preventing the transition to stress granules or P-bodies at physiological temperatures [1]. Heat-induced condensates are also direct chaperone substrates: the yeast disaggregation system disperses Pab1 condensates orders of magnitude faster than misfolded luciferase aggregates, with different molecular requirements [2]; for example, DnaJB1-Hsc70 cocondensates disassemble alpha-synuclein fibrils in a condensation-dependent manner [3]. In the ER, PDIA6 condensates recruit BiP, ERdj3, PDIA1 and Grp94 and enhance proinsulin folding [5], and HSF1 itself responds to heat through temperature-dependent phase separation with lower critical solution temperature behaviour [6].\n\nMeanwhile, profiling seven tissues of the aging killifish found that age-dependent aggregation is strikingly tissue specific and not simply driven by expression differences; it was linked to protein-autonomous biophysical features and to tissue-selective alterations in quality control, and co-aggregation of quality-control machinery was proposed to further reduce proteostasis capacity [4]. Age-associated EPS8/RAC signalling hyperactivation promotes aggregation of polyQ and mutant FUS and TDP-43, and lowering USP-4 extends lifespan in worms [7]. LONRF2 is induced in post-mitotic senescent cells and its loss causes TDP-43 pathology in mice [8].\n\nThe conjecture turns this correlation into a quantitative titration model: free chaperone concentration, not client abundance, sets the threshold. It predicts an abrupt onset, in which condensation of wild-type IDR clients appears sharply below a critical free-Hsp90 or free-Hsp70 level, and rescue by restoring chaperones. Proteomics of aging tissues can order soluble chaperone decline against condensate appearance, and controlled depletion in cells can test whether the saturation concentration of model IDRs shifts. Rigorous criteria for condensates [9] and the multivalent-interaction framework [10] define the needed measurements.",
+      "evidence": [
+        {
+          "heading": "Hsp90 governs IDR clients at physiological temperature",
+          "text": "Kolhe et al. [1] used a chemical-biology approach to characterize the physical interactome of Hsp90 and found that it associates with about 20% of the yeast proteome, using its three domains to preferentially target intrinsically disordered regions of client proteins. Hsp90 selectively used an IDR to regulate client activity and maintained IDR-protein health by preventing the transition to stress granules or P-bodies at physiological temperatures. They also found that Hsp90 controls the fidelity of ribosome initiation that triggers a heat shock response when disrupted [1]."
+        },
+        {
+          "heading": "Chaperones disperse condensates faster than aggregates",
+          "text": "Yoo et al. [2] showed that the yeast disaggregation system directly disperses heat-induced condensates of the endogenous poly(A)-binding protein Pab1 orders of magnitude more rapidly than aggregates of the commonly used misfolded substrate firefly luciferase, and that condensate dispersal differs from aggregate dispersal in its molecular requirements and mechanistic behaviour. DnaJB1 nucleates condensates that template Hsc70 hotspots on alpha-synuclein fibrils where ATP-dependent rupture occurs; changing DnaJB1 condensation propensity by mutation correspondingly reduces or improves fibril clearance [3]. HSF1 shows temperature-dependent phase separation with lower critical solution temperature behaviour [6]."
+        },
+        {
+          "heading": "Tissue-specific aging aggregation and QC decline",
+          "text": "Chen et al. [4] profiled protein aggregates across seven tissues of the aging African turquoise killifish. Age-dependent aggregation was strikingly tissue specific and not simply driven by differences in protein expression; it was linked to protein-autonomous biophysical features and tissue-selective alterations in quality control, and co-aggregation of quality-control machinery during aging was proposed to further reduce proteostasis capacity. Many age-related aggregates arose from wild-type proteins that cause human disease when mutated, and a segmental progeria model showed selectively increased aggregation in the same tissues [4]."
+        },
+        {
+          "heading": "Aging regulators and ER chaperone condensates",
+          "text": "In C. elegans and human cells, age-associated hyperactivation of EPS8/RAC signalling promoted aggregation of polyglutamine repeats and ALS-associated mutant FUS and TDP-43; reducing upregulation of the deubiquitinating enzyme USP-4 during aging prevented EPS-8 accumulation and extended longevity [7]. LONRF2, a quality-control ubiquitin ligase induced in post-mitotic senescent cells, ubiquitylates abnormally structured TDP-43 and hnRNP M1, and its loss causes age-dependent TDP-43 pathology in mice [8]. The PDIA6-scaffolded ER condensate recruits BiP, ERdj3, PDIA1 and Grp94, enhancing folding of proinsulin [5], which shows that chaperone condensation can be beneficial rather than a sign of failure. Multivalent interactions underlie condensates [10], whose study requires stringent controls [9]."
+        }
+      ],
+      "limitations": [
+        "The causal arrow is not established: aggregates may sequester chaperones as a consequence of aggregation, so the proposed titration could be a feedback loop rather than an initiating event.",
+        "Hsp90's preferential binding to IDRs was mapped in budding yeast; the stoichiometry and IDR preference of human Hsp90 and Hsp70/Hsp40 in aged human tissues are not known.",
+        "Aged tissues differ from young tissue in many ways, including proteasome activity, translation and stress signalling, so a correlation between free chaperone levels and condensates could be confounded.",
+        "Not all condensates are pathological; heat shock and stress granules are adaptive, so the conjecture must distinguish protective condensation from aberrant solidification.",
+        "If a single chaperone buffers many clients, the threshold may be diffuse rather than sharp, and the predicted abrupt onset might not be detectable with current imaging sensitivity."
+      ],
+      "followups": [
+        "In aged killifish tissues, measure soluble Hsp70/Hsp90 decline and condensate appearance across ages to establish which comes first.",
+        "Acutely deplete Hsp90 or Hsp70/Hsp40 in cells and measure the saturation concentration of model IDRs such as FUS LC or Pab1 by fluorescence microscopy.",
+        "Test whether moderate Hsp90 overexpression raises the condensation threshold and prevents age-onset IDR condensation in worms or fish.",
+        "Measure the fraction of chaperones that co-aggregate in aged tissues and whether releasing them restores buffering."
+      ],
+      "data_sources": [
+        "ProteomeXchange/PRIDE: killifish aging tissue aggregation proteomics",
+        "GEO: aging killifish multi-tissue transcriptomes and single-cell atlases",
+        "Human Protein Atlas and GTEx: tissue chaperone and IDR-client abundance",
+        "PDB and AlphaFold DB: IDR client disorder predictions"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein folding",
+        "molecular chaperones",
+        "biomolecular condensates",
+        "protein aggregation",
+        "aging"
+      ],
+      "related": [
+        "MOL-13-06"
+      ]
+    }
+  ]
+}

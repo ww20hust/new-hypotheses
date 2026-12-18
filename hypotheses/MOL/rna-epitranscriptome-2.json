@@ -1,0 +1,615 @@
+{
+ "chapter": "rna-epitranscriptome",
+ "batch": 2,
+ "hypotheses": [
+  {
+   "id": "MOL-12-10",
+   "refs": [
+    "M03808",
+    "M06711",
+    "M03712",
+    "M07446",
+    "R01048",
+    "X14095",
+    "X23735",
+    "K00030"
+   ],
+   "title": "Coding sequences are under selection to avoid in-frame m6A sites, shaping synonymous codon use",
+   "card_short": "m6A avoidance shapes codons",
+   "card_text": "Synonymous codons that create an in-frame m6A motif mark an mRNA for rapid, translation-dependent decay. I propose that purifying selection removes such codons, so codon usage partly reflects m6A avoidance and synonymous variants that create m6A sites are a distinct class of deleterious variants.",
+   "significance_if_true": "Codon usage is usually read as a compromise between mutational bias, GC content and translational efficiency. If avoiding in-frame m6A is a third force, then the coding sequence itself carries an epitranscriptomic instruction that has been selected, changing how synonymous variants are interpreted in genetics and how mRNA therapeutics are designed. Clinically, synonymous variants that create m6A sites would join splicing variants as a class of disease-associated non-coding change, prioritising them in variant interpretation and explaining why some tumour suppressors are hit by 'silent' mutations [1].",
+   "conjecture": "Human coding sequences are depleted of in-frame m6A (DRACH) motifs relative to length-, GC- and codon-usage-matched controls, most strongly in long exons more than about 100 nt from splice junctions and in highly expressed genes; synonymous variants that create such motifs are depleted in gnomAD and are associated with lower transcript abundance in carriers.",
+   "summary": "m6A is the most abundant internal mRNA mark and a destabilising one: early work showed that YTHDF2 shortens the lifetime of methylated transcripts while YTHDF1 promotes their translation [8]. Recent studies changed how the mark is decoded. m6A inside the coding sequence triggers a translation-dependent decay pathway involving ribosome pausing, P-bodies and YTHDF2 that acts considerably faster and more efficiently than 3'UTR m6A [2], and m6A is a potent inducer of ribosome stalling and collision, with degradation tracking the degree of stalling [3]. Deposition is also constrained: consensus motifs are methylated by default unless they lie within roughly 100 nt of a splice junction, through exon junction complex exclusion [4]. Somatic synonymous mutations that perturb m6A are enriched in tumour suppressors such as CDKN2A and BRCA2 [1].\n\nWhat is new is to treat these findings as a statement about selection on codon choice. If the most potent m6A decoders are in-frame sites in long exons, and synonymous mutations at such sites can be functional [5,6], then coding sequences should be under purifying selection to avoid in-frame consensus motifs independently of codon optimality [7]. Testably, in-frame DRACH motifs should be depleted outside the EJC-protected zone, synonymous DRACH-creating variants should be rarer in gnomAD than variants matched for codon optimality and GC, and carriers should show lower transcript abundance in GTEx.",
+   "evidence": [
+    {
+     "heading": "CDS m6A is the most potent decay signal",
+     "text": "Zhou et al. mapped m6A sites in the coding region of human transcripts and found that they trigger 'CDS-m6A decay' (CMD), a translation-dependent pathway in which m6A deposition causes ribosome pausing, translocation of the transcript to P-bodies and recruitment of YTHDF2. CDS m6A sites acted considerably faster and more efficiently than 3'UTR sites, which had been considered the main effectors, and the pathway was particularly important for developmental regulators and retrogenes [2]. Murakami et al. showed that m6A markedly alters ribosome dynamics: it is a potent inducer of ribosome stalling, the resulting collided ribosomes adopt a distinct conformation, and the degree of stalling correlates with m6A-mediated degradation [3]."
+    },
+    {
+     "heading": "Location rules: EJC exclusion and the ~100 nt window",
+     "text": "Uzonyi et al. proposed that m6A deposition is not selective but exclusion-based: consensus motifs are methylated by default unless they fall within roughly 100 nt of a splice junction, and a model using only motif presence and exon-intron architecture recapitulates measured m6A profiles. The exon junction complex appears to mediate the exclusion, probably by physical occlusion, and the authors link exon-intron architecture to mRNA decay through m6A [4]. This makes the m6A status of any in-frame motif predictable from exon structure, and it defines a protected zone in which a newly created coding m6A site should have little effect."
+    },
+    {
+     "heading": "Synonymous mutations that rewrite the m6A code",
+     "text": "Lan et al. identified 12,849 cancer-genome mutations with the potential to perturb m6A patterns, classed as synonymous or missense m6A-disruption mutations; synonymous ones were enriched in tumour suppressor genes including CDKN2A and BRCA2. Epitranscriptomic editing showed that changing m6A levels at specific synonymous sites altered mRNA stability, and introducing CDKN2A synonymous m6A-disruption mutations into cancer cells promoted tumour growth while BRCA2 ones sensitised tumours to PARP inhibition [1]. Reviews of synonymous variation now argue that such mutations can be strongly non-neutral [5], and a systematic yeast study of 8,341 mutants found that three-quarters of synonymous mutations reduced fitness [6]."
+    },
+    {
+     "heading": "A competing decay route: codon optimality",
+     "text": "Codon choice already controls mRNA half-life through ribosome velocity: slow decoding recruits the CCR4-NOT deadenylase, and Zhu et al. showed that specific arginine codons in the P-site are strong signals for recruitment of human CNOT3, with the D-arms of select arginine tRNAs contacting CNOT3 [7]. Because the same codons that are rare or slowly decoded could also be the ones that complete a DRACH motif, any test of m6A avoidance must control for codon optimality, tRNA adaptation and GC content. Early m6A work established the template: YTHDF2 reduces the stability of methylated transcripts while YTHDF1 promotes their translation, so the fate of a methylated mRNA is set by readers acting on a mark whose position matters [8]."
+    }
+   ],
+   "limitations": [
+    "Codon usage in human genes is dominated by GC-biased gene conversion and compositional bias, which can create or destroy DRACH-like motifs; residual confounding is likely even with matched controls.",
+    "Purifying selection on synonymous sites could reflect splicing enhancers, RNA secondary structure or codon optimality rather than m6A; a depletion alone is not specific without an m6A-dependent functional readout.",
+    "m6A stoichiometry on most CDS sites is far below one, so the selective cost of a single in-frame motif may be small and restricted to highly expressed genes or specific cell types.",
+    "Most evidence for CDS-m6A decay comes from transformed human cell lines; in vivo in slowly dividing or post-mitotic cells, coupling between m6A and turnover may differ.",
+    "The DRACH consensus from in vitro studies is degenerate, and not every in-frame DRACH will be methylated; mismatch between motif and true methylation weakens power."
+   ],
+   "followups": [
+    "Compare observed versus synonymous-shuffled human CDS for in-frame DRACH density, stratified by exon length, distance to splice junctions and expression level (GTEx), adjusting for codon optimality.",
+    "Test whether rare synonymous DRACH-creating variants in gnomAD are depleted and whether they lower mRNA abundance in GTEx carriers or show m6A-quantitative-trait effects in m6A-SAC-seq data.",
+    "Use base editing to install or remove a single in-frame DRACH motif in a long exon (more than 100 nt from a junction) and measure half-life with SLAM-seq in wild-type and METTL3-depleted cells."
+   ],
+   "data_sources": [
+    "gnomAD (germline allele frequencies for synonymous DRACH-creating variants)",
+    "GTEx (multi-tissue RNA-seq and genotypes for transcript-abundance and sQTL association)",
+    "TCGA Pan-Cancer Atlas (somatic synonymous mutations and tumour expression)",
+    "GEO m6A-SAC-seq datasets (single-base m6A stoichiometry maps in human cells)",
+    "Ensembl/UCSC human codon-aligned CDS and exon annotations"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "m6A",
+    "codon usage",
+    "synonymous mutations",
+    "purifying selection",
+    "RNA decay"
+   ],
+   "bridge": "Evolution: purifying-selection tests for synonymous sites applied to coding m6A motifs",
+   "related": [
+    "MOL-12-12"
+   ]
+  },
+  {
+   "id": "MOL-12-11",
+   "refs": [
+    "X18827",
+    "M07642",
+    "X08921",
+    "M09436",
+    "M04732",
+    "E03513",
+    "K00168"
+   ],
+   "title": "mRNA ac4C is mostly an R-loop by-product; NAT10 controls translation through rRNA and tRNA ac4C",
+   "card_short": "ac4C on mRNA: code or artefact?",
+   "card_text": "Claims that N4-acetylcytidine (ac4C) in mRNA controls translation conflict with evidence that NAT10-dependent ac4C is robust on rRNA and tRNA but low on mRNA. I propose that NAT10's translational effects come from structural RNAs, while sparse mRNA ac4C is a trace of persistent R-loops.",
+   "significance_if_true": "N4-acetylcytidine is being designed into synthetic mRNA therapeutics and pursued as a druggable RNA mark in cancer, yet it is unclear whether endogenous mRNA ac4C is a regulatory code or a low-level by-product. Resolving this decides whether NAT10 inhibitors act by rewriting an mRNA modification or by disturbing ribosome and initiator-tRNA chemistry and R-loop homeostasis, and it sets the right measurement standard (stoichiometry and position) for the field. It also guards the rational design of ac4C-containing mRNA vaccines against extrapolating from bulk mapping data.",
+   "conjecture": "NAT10-dependent ac4C that is stoichiometric and positionally consequential is confined to rRNA and initiator tRNA, where it sets decoding and initiation; endogenous mRNA ac4C is mostly substoichiometric and concentrated at R-loop-derived nascent transcripts, so NAT10's effects on translation and inflammation are separable from a site-specific mRNA ac4C code.",
+   "summary": "NAT10 is the only known mammalian mRNA ac4C acetyltransferase, and ac4C has been described as a mark that both stabilises mRNA and tunes translation. Arango et al. reported that ac4C in coding sequences stimulates translation whereas 5' UTR ac4C shifts initiation, with ac4C at the -1 position next to AUG disrupting an interaction between the C and t6A37 of the initiator tRNA [2]. In synthetic mRNA, ac4C suppressed inflammation as effectively as N1-methylpseudouridine while giving higher protein yields and fewer ribosome collisions than m1Psi [3]; programmed acetylation of single transcripts with dCas13-eNAT10 altered their localisation [4]; and in Arabidopsis ac4C on nascent FLM transcripts impeded a splicing factor and shifted splicing [5].\n\nThese claims sit uneasily with a survey showing NAT10-dependent ac4C is robust in rRNA and specific tRNAs but low or spurious in mRNA, and that NAT10 loss causes an inflammatory signature tied to R-loops, which are themselves ac4C-acetylated [1]. What is new is the reconciliation: stoichiometric NAT10 substrates could account for translation phenotypes while mRNA ac4C is a low-occupancy trace of persistent R-loops. The decisive tests are orthogonal: acetylate one mRNA while holding rRNA and tRNA acetylation constant, and measure site stoichiometry at Kozak -1 positions rather than peak presence. Effector function is strongly context-dependent [7], and ac4C site maps remain unsettled [6].",
+   "evidence": [
+    {
+     "heading": "Bulked-up ac4C maps versus stoichiometry",
+     "text": "Debnath et al. used metabolic labelling, chemical treatment coupled to sequencing and ac4C antibodies. NAT10-dependent acetylation was robust in rRNA and specific tRNAs but low or spurious in mRNA. NAT10-knockout cells showed an inflammatory signature and mutagenesis at transcriptionally active sites; R-loops were ac4C-acetylated in a NAT10-dependent manner, and NAT10 restrained R-loop levels at a subset of genes in a catalytic-activity-dependent way. ac4C-modified RNA was found in endosomal structures, leading to the proposal that unmodified RNA derived from R-loops reaching endosomes drives inflammation [1]."
+    },
+    {
+     "heading": "Position-dependent effects of ac4C on translation",
+     "text": "Arango et al. showed that ac4C has opposite, position-dependent effects: within coding sequences it stimulates translation, while in 5' UTRs it promotes initiation at upstream sequences and competitively inhibits annotated start codons. ac4C in AUG-flanking Kozak sequences reduced initiation in base-resolved transcriptome-wide HeLa data and in vitro with site-specifically acetylated substrates, and cryo-EM of 80S initiation complexes showed that ac4C at -1 adjacent to AUG disrupts a C-t6A interaction with the initiator tRNA [2]. At the other extreme, stoichiometric ac4C in synthetic mRNA suppressed inflammatory responses as effectively as m1Psi while giving higher protein yields, with elongation nearly twofold faster than m1Psi and fewer ribosome collisions [3]."
+    },
+    {
+     "heading": "Programmable acetylation and a plant splicing precedent",
+     "text": "Two lines of evidence keep a causal mRNA-level role alive. Yu et al. engineered a hyperactive NAT10 (eNAT10) fused to dCas13 and showed guide-dependent acetylation of chosen transcripts in human cells and in vivo with dual-AAV delivery, and reported that acetylation can modulate subcellular localisation of modified transcripts [4]. In Arabidopsis, NAT10A and NAT10B are induced by low ambient temperature and raise ac4C on target transcripts including FLM; elevated ac4C on nascent FLM transcripts impedes binding of SPLICING FACTOR 1 and favours the FLM-delta over the FLM-beta splice variant [5]. If mRNA ac4C were functionally inert, programmed deposition of a single site should not change transcript behaviour."
+    },
+    {
+     "heading": "A context-dependent field",
+     "text": "Reviews of the ac4C literature describe it as an evolutionarily conserved mark linked to transcript stability and translation, but stress that writer composition and transcriptome-wide site maps differ between plants and mammals and remain unsettled [6]. More broadly, the functions of RNA methylation writers, readers and erasers depend on cell type, RNA abundance and localisation, so the same modification can carry different meanings in different RNA pools [7]. This context dependence is what makes the rRNA/tRNA versus mRNA attribution of NAT10 phenotypes a question that must be settled by stoichiometry rather than by phenotypes alone."
+    }
+   ],
+   "limitations": [
+    "If dCas13-eNAT10 acetylation of one transcript requires high local enzyme concentration, a null result would not exclude a role for endogenous mRNA ac4C, and a positive result could reflect overexpression.",
+    "The survey by Debnath et al. used metabolic labelling and antibody-based methods that may miss substoichiometric or cell-state-specific ac4C sites; low signal in mRNA may mean below detection rather than absent.",
+    "NAT10 loss alters rRNA and tRNA ac4C simultaneously with R-loops and endosomal inflammation, so attributing translation phenotypes to one substrate needs separation of these activities that current knockdowns do not provide.",
+    "Cross-species differences in NAT10 (two paralogues in Arabidopsis) limit direct transfer of the plant splicing result to mammals.",
+    "ac4C incorporation into synthetic mRNA is stoichiometric by design and does not report on how much ac4C occurs at a given site in endogenous transcripts."
+   ],
+   "followups": [
+    "Measure single-molecule stoichiometry of ac4C at Kozak -1 and coding-sequence sites of endogenous mRNAs with targeted nanopore or mass-spectrometry methods rather than peak calling.",
+    "Acetylate one reporter mRNA with dCas13-eNAT10 in cells where rRNA/tRNA ac4C is held constant and measure translation and localisation.",
+    "Separate NAT10 functions by uncoupling R-loop binding from acetyltransferase activity and testing which activity rescues inflammation and translation."
+   ],
+   "data_sources": [
+    "GEO/ENA nanopore direct RNA-seq datasets for native mRNA modifications",
+    "GEO datasets of transcriptome-wide ac4C mapping and Kozak-site acetylation (from [2])",
+    "GEO NAT10 knockout/overexpression RNA-seq datasets in human and mouse cells",
+    "TCGA (NAT10 expression and survival across tumour types)"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "ac4C",
+    "NAT10",
+    "R-loops",
+    "translation initiation",
+    "mRNA therapeutics"
+   ],
+   "related": [
+    "MOL-12-18"
+   ]
+  },
+  {
+   "id": "MOL-12-12",
+   "refs": [
+    "M06475",
+    "M03712",
+    "M06711",
+    "M07996",
+    "X23735",
+    "M08509",
+    "X04827",
+    "K00030"
+   ],
+   "title": "tRNA modification state sets which coding-sequence m6A sites trigger mRNA decay",
+   "card_short": "tRNA code meets m6A code",
+   "card_text": "Coding-sequence m6A degrades mRNA by stalling ribosomes into collisions. Because hypomodified tRNAs slow decoding, I propose that a CDS m6A site triggers decay mainly when the nearby codon is decoded by a hypomodified tRNA, so tissue and tumour tRNA modification states define which mRNAs m6A destabilises.",
+   "significance_if_true": "m6A is being targeted pharmacologically, and tRNA-modifying enzymes such as METTL1 are overexpressed in several cancers, yet the two systems are modelled as separate layers of translation control. If the decay potency of a CDS m6A site depends on tRNA modification, then tRNA-modification state becomes a biomarker and a resistance mechanism for m6A-directed drugs, and the microbiome-derived metabolite preQ1 becomes a way to tune it. It would also explain why different tissues and tumours show different responses to loss of m6A.",
+   "conjecture": "The decay potency of a coding-sequence m6A site is conditional on tRNA modification: m6A triggers robust ribosome stalling, collision and YTHDF2-mediated decay mainly when the adjacent codon is decoded by a hypomodified tRNA, so cells or tumours with hypomodified tRNAs show stronger CDS-m6A decay for the matching codon set, and METTL1-driven tRNA over-modification buffers it.",
+   "summary": "m6A in coding sequences is the most potent m6A decay signal known: it stalls ribosomes, creates collided disomes and routes the transcript to P-bodies and YTHDF2-dependent degradation [3]. The degree of m6A-induced stalling correlates with degradation, and conditions that suppress translation stabilise m6A-mRNAs [2]. Three studies reviewed together converge on the same principle: CDS m6A induces ribosome stalling and collision to trigger decay, and tRNA modification alleviates these effects [1].\n\nDecoding speed is itself set by tRNA modification. Oligodendrocytes carry tRNAs hypomodified within or near the anticodon relative to progenitor cells, with altered codon-optimality-mediated decay and ribosome transit [7]; METTL1-WDR4-driven m7G tRNA modification is upregulated in intrahepatic cholangiocarcinoma and enhances oncogenic translation [4]; the microbial metabolite preQ1 competes with queuine for the same tRNA modification and its modified tRNAs are degraded by IRE1 on translating ribosomes [6]. Select arginine tRNAs in the P-site contact CNOT3 to recruit CCR4-NOT [5], and the original reader model linked YTHDF2 to decay and YTHDF1 to translation [8].\n\nWhat is new is the coupling: if tRNA hypomodification is an input that makes a ribosome stall, a CDS m6A site should act as a stall-and-collision trigger mainly in a codon context that is already slow. Identical m6A sites should then differ in decay strength with the tRNA modification state of the cell, and tRNA-modifying enzymes should act as modifiers of m6A potency.",
+   "evidence": [
+    {
+     "heading": "The ribosome as the first m6A sensor",
+     "text": "Murakami et al. found that m6A is a potent inducer of ribosome stalling and that the stalls form collided ribosomes with a conformation unlike that seen in other contexts. The degree of stalling correlated with m6A-mediated mRNA degradation, and increasing the persistence of collided ribosomes enhanced degradation. YTHDF readers were recruited after stalling; reducing stalling and collisions (for example by suppressing translation during stress) stabilised m6A-mRNAs and increased their abundance [2]. Zhou et al. showed independently that m6A sites in the coding sequence trigger translation-dependent decay via pausing and P-body localisation, and that these sites act faster and more efficiently than 3'UTR sites [3]."
+    },
+    {
+     "heading": "tRNA modification as the other input to ribosome speed",
+     "text": "Three studies reviewed together by Liu and Zhou showed that CDS m6A induces ribosome stalling and collision to trigger mRNA decay, while tRNA modification alleviates these effects [1]. Direct evidence for tissue-specific tRNA hypomodification comes from the oligodendrocyte lineage: differentiating oligodendrocytes carry tRNAs hypomodified within or near the anticodon compared with progenitor cells, alongside changes in codon-optimality-mediated decay and ribosome transit [7]. In intrahepatic cholangiocarcinoma, METTL1-WDR4-mediated m7G tRNA modification is increased and drives translation of oncogenic transcripts [4]."
+    },
+    {
+     "heading": "Microbiome metabolites and tRNA selection at the ribosome",
+     "text": "Zhang et al. showed that pre-queuosine 1 (preQ1), made in the bacterial queuosine pathway, strongly represses human and mouse cell proliferation; queuine reverses this by competing with preQ1 for the same tRNA. preQ1 is present in mouse plasma and tissues and suppresses tumour growth in a mouse cancer model; it lowers cognate tRNA levels and codon-dependent translation of housekeeping genes, and the ER-resident nuclease IRE1 selectively degrades preQ1-modified tRNAs on translating ribosomes [6]. Zhu et al. add that tRNAs engage decay machinery directly: select arginine tRNAs in the P-site contact CNOT3 to recruit CCR4-NOT, whereas other tRNA D-arms sterically clash [5]."
+    },
+    {
+     "heading": "Readers and the established decay route",
+     "text": "In the foundational model of cytoplasmic m6A function, YTHDF2 recognises m6A and reduces the stability of target transcripts, while YTHDF1 promotes the translation of methylated mRNAs, so the same mark can route a transcript to decay or to enhanced protein synthesis [8]. Ribosome stalling and collision at m6A precede recruitment of YTHDF proteins in Murakami et al. [2], and YTHDF2 recruitment follows pausing in the CDS-m6A pathway described by Zhou et al. [3]. This places the tRNA-decoded stall upstream of reader engagement, which is where the proposed tRNA-modification gate acts."
+    }
+   ],
+   "limitations": [
+    "CDS m6A sites may be placed deliberately at positions that are already slow to decode, so a correlation between hypomodified-tRNA codons and decay could reflect site selection rather than a causal gate.",
+    "Most tRNA modification maps come from bulk tissue or cell lines, whereas the relevant pool is the fraction of charged, available tRNA at the ribosome; total abundance may misstate the effect.",
+    "m6A-induced stalling could be caused by a direct effect of m6A on the ribosome or on decoding geometry independent of tRNA modification, in which case tRNA state would modulate but not determine the effect.",
+    "The preQ1 and oligodendrocyte data are mouse or cell-culture findings; whether IRE1-mediated degradation of preQ1-modified tRNAs operates in human tumours at achievable concentrations is unknown.",
+    "Altered tRNA modification may change overall translation and cell health, making mRNA-specific decay effects hard to separate from global translation suppression."
+   ],
+   "followups": [
+    "Build reporter mRNAs that carry a single DRACH site adjacent to codons read by hypomodified versus fully modified tRNAs and measure half-life by SLAM-seq.",
+    "Compare CDS-m6A decay between oligodendrocyte progenitor cells and oligodendrocytes, or between METTL1-high and METTL1-low cholangiocarcinoma lines.",
+    "Ask whether preQ1 treatment or METTL1 ablation sensitises tumours to METTL3 inhibition in mouse models."
+   ],
+   "data_sources": [
+    "GEO ribosome profiling and RNA stability datasets in oligodendrocyte lineage cells",
+    "DepMap (CRISPR dependency of METTL1, WDR4, METTL3 and YTHDF2 across cancer cell lines)",
+    "TCGA (METTL1/WDR4 and METTL3 co-expression and survival in cholangiocarcinoma and other tumours)",
+    "MODOMICS and GEO tRNA modification sequencing datasets in mammalian tissues"
+   ],
+   "approach": "wet",
+   "difficulty": "high",
+   "topics": [
+    "m6A",
+    "tRNA modifications",
+    "translation",
+    "mRNA decay",
+    "cancer"
+   ],
+   "related": [
+    "MOL-12-10",
+    "MOL-12-18"
+   ]
+  },
+  {
+   "id": "MOL-12-13",
+   "refs": [
+    "S00124",
+    "M08134",
+    "M02787",
+    "X06640",
+    "T02226",
+    "R00790",
+    "M03712",
+    "K00168"
+   ],
+   "title": "Feeding and clock set an m6A cycle: time of day should gate the effects of METTL3 inhibitors",
+   "card_short": "m6A on the clock",
+   "card_text": "Hepatic m6A depends on the circadian regulator HRD1 and on the methyl donor SAM, which mTORC1 raises in the fed state. I propose that m6A stoichiometry, and therefore the decay of methylated transcripts, oscillates with feeding, so the efficacy and toxicity of m6A drugs depend on when they are given.",
+   "significance_if_true": "A METTL3 inhibitor has entered clinical trials, and m6A is studied almost entirely as a static state variable. If the mark is set by a daily, nutrient-driven supply of SAM and by clock-controlled writers, then time of day is a confounder in every m6A comparison between tissues or conditions, and chronotherapy becomes a low-cost lever to widen the therapeutic window. It also links m6A to the physiology of feeding-fasting cycles, shift work and time-restricted eating.",
+   "conjecture": "In mouse liver, m6A stoichiometry at a defined set of coding-sequence sites oscillates over the day in phase with SAM availability: it rises in the fed state through mTORC1-driven MAT2A and WTAP and falls when the clock-controlled HRD1-PPARalpha axis sets METTL14 and YTHDF3 levels, so the half-life of m6A-target transcripts and the response to a METTL3 inhibitor depend on the time of dosing.",
+   "summary": "The methyl donor S-adenosylmethionine (SAM) is an obligatory substrate of m6A writers, and two studies put SAM supply under nutrient and clock control. Villa et al. showed that mTORC1 stimulates SAM synthesis via MAT2A and increases WTAP abundance, raising m6A, protein synthesis and growth; MAT2A inhibition lowered m6A, translation and tumour growth [2]. Kim et al. showed that in mouse liver m6A and transcripts encoding METTL14 and YTHDF3 are under circadian control and inversely correlated with the ER E3 ligase HRD1, which degrades PPARalpha; PPARalpha activates METTL14 and YTHDF3, and HRD1 and METTL14 have opposing effects on m6A and fatty-acid metabolism mRNAs [1]. SAM also gates mitoribosome assembly [4]; site-level stoichiometry can now be measured dynamically with m6A-SAC-seq [5]; and rhythmic translation is actively regulated, for example by oscillating phase separation of ATXN2 and ATXN2L [3].\n\nWhat is new is a diurnal model of m6A stoichiometry: feeding raises SAM and WTAP, the clock sets writer and reader levels, and the two may oscillate. Because the most potent decay route is ribosome stalling and collision at CDS m6A [7], a daily change in methyl-donor supply could change the half-lives of a defined transcript set. A METTL3 inhibitor has entered clinical trials [6], and effector functions are context-dependent [8], making time of dosing a plausible, untested variable. The confirming observation would be a diurnal oscillation of site-specific stoichiometry that is shifted by time-restricted feeding and lost in clock- or HRD1-deficient liver.",
+   "evidence": [
+    {
+     "heading": "A clock-HRD1-PPARalpha axis gates liver m6A",
+     "text": "Kim et al. showed that the ER-localised E3 ubiquitin ligase HRD1 promotes hepatic lipid accumulation by lowering m6A methylation and expression of mRNAs encoding lipid-metabolism factors. In mouse livers, m6A and mRNAs encoding the writer METTL14 and the reader YTHDF3 were under circadian control and inversely correlated with HRD1 abundance. Mechanistically, HRD1 polyubiquitinated and degraded PPARalpha, which transcriptionally activates METTL14 and YTHDF3; HRD1 and METTL14 had opposing effects on m6A and expression of fatty-acid metabolism transcripts in vivo [1]."
+    },
+    {
+     "heading": "mTORC1 couples nutrient state to the methyl-donor pool",
+     "text": "Villa et al. found that mTORC1 stimulates synthesis of SAM through control of MAT2A expression, with c-MYC binding intron 1 of MAT2A downstream of mTORC1, and increases the protein abundance of WTAP. Through MAT2A and WTAP, mTORC1 signalling stimulates m6A RNA modification and protein synthesis, and a fall in SAM upon MAT2A inhibition decreases m6A, protein synthesis rate and tumour growth [2]. Because mTORC1 is activated by feeding and growth signals, the methyl-donor pool available to writers is expected to vary with nutritional state."
+    },
+    {
+     "heading": "Stoichiometry is measurable and dynamic",
+     "text": "m6A-SAC-seq, a quantitative single-nucleotide method requiring about 30 ng of poly(A) or rRNA-depleted RNA, mapped m6A stoichiometries in cell lines and during in vitro monocytopoiesis from human haematopoietic stem and progenitor cells, identifying cell-state-specific sites whose methylation status changed dynamically with differentiation [5]. Independent evidence that SAM availability limits RNA methylation comes from mitochondria: absence of mitochondrial SAM caused failure to process the mitochondrial ribosomal gene cluster and stalled mitoribosome assembly, pointing to methylation potential as a gate on synthesis of the translation machinery [4]."
+    },
+    {
+     "heading": "Rhythmic translation, dynamic m6A and a drug entering the clinic",
+     "text": "Circadian control of translation is an active process: Zhuang et al. identified ATXN2 and ATXN2L as cooperating master regulators of rhythmic translation through oscillating phase separation in the suprachiasmatic nucleus, sequencing events from mRNA processing to translation for clock genes [3]. On the m6A side, Murakami et al. showed that reducing ribosome stalling and collisions, as when translation is suppressed, stabilises m6A-modified mRNAs [7]; a diurnal fall in SAM would act in the opposite direction. An agent inhibiting METTL3 has entered clinical trials [6], and context-dependence of m6A effector function is well documented [8]."
+    }
+   ],
+   "limitations": [
+    "Total SAM may not change enough across the day to alter the activity of the nuclear m6A writer complex, which could be saturated at physiological SAM concentrations.",
+    "The HRD1-PPARalpha axis was studied in the liver and may not generalise to tissues with different clocks or little lipid metabolism.",
+    "Time-of-day effects on drug response could come from pharmacokinetics (absorption, metabolism) rather than from the m6A cycle itself.",
+    "Circadian changes in total m6A could be driven by changes in transcript abundance rather than by deposition or removal, so site-level stoichiometry must be measured with spike-in-normalised methods.",
+    "Mouse-to-human translation is uncertain because nocturnal rodents feed at the opposite phase to humans."
+   ],
+   "followups": [
+    "Measure m6A stoichiometry at individual sites in mouse liver at 4-6 h intervals with spike-in-normalised m6A-SAC-seq or nanopore direct RNA sequencing, with and without time-restricted feeding.",
+    "Compare METTL3 inhibitor dosing at different times of day in mouse tumour and liver-payload models, measuring both efficacy and hepatotoxicity.",
+    "Test whether the oscillation is lost in liver-specific Hrd1 or Bmal1 knockouts and whether it depends on SAM oscillations."
+   ],
+   "data_sources": [
+    "GEO circadian time-series RNA-seq and ribosome profiling of mouse liver",
+    "GEO m6A-SAC-seq stoichiometry datasets in human and mouse cells",
+    "GTEx human liver transcriptomes and genotype data",
+    "SRA/PRJNA mouse circadian liver and feeding-time datasets"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "m6A",
+    "circadian rhythm",
+    "SAM",
+    "liver metabolism",
+    "chronotherapy"
+   ],
+   "bridge": "Biomedicine: chronotherapy (dosing-time optimisation from circadian pharmacology)",
+   "related": [
+    "MOL-12-12"
+   ]
+  },
+  {
+   "id": "MOL-12-14",
+   "refs": [
+    "M10340",
+    "M03390",
+    "C13110",
+    "M07962",
+    "M08997",
+    "K00165"
+   ],
+   "title": "FTO stabilises Xist by blocking m6A-driven turnover, raising the XIST RNP autoantigen load in lupus",
+   "card_short": "FTO, Xist m6A and lupus",
+   "card_text": "m6A on Xist marks the lncRNA for nuclear exosome turnover, and Xist ribonucleoproteins drive female-biased autoimmunity. I propose that FTO, elevated in lupus B cells, strips m6A from Xist and extends its lifetime, increasing the autoantigenic load that fuels SLE.",
+   "significance_if_true": "Systemic lupus erythematosus is far more common in women than in men, and the X chromosome is a leading explanation. If the stability of the female-specific Xist RNA is controlled by an m6A switch and an eraser already implicated in lupus B cells, then a single druggable enzyme governs the amount of autoantigenic Xist ribonucleoprotein and could be modulated in B cells, linking epitranscriptome biology to a major sex-biased disease.",
+   "conjecture": "In B cells, FTO removes m6A from Xist RNA and thereby slows its nuclear-exosome-mediated turnover; FTO overexpression in lupus drives accumulation of Xist ribonucleoprotein and raises the autoantigenic load, so FTO inhibition should lower Xist RNA half-life and anti-XIST RNP autoantibody titres without changing Xist transcription.",
+   "summary": "Xist is the female-specific lncRNA that inactivates one X chromosome in cis, acting at its site of transcription through ribonucleoprotein partners rather than by diffusion [6]. Two findings put Xist m6A and sex-biased autoimmunity on the same path. Wei et al. used rapid degron-mediated depletion of METTL3 to show that acute loss of m6A accelerates Xist-mediated silencing and increases Xist level and stability; Xist turnover is mediated by the nuclear exosome targeting complex, independently of YTHDC1, so the primary role of m6A on Xist is to promote its own turnover [1]. Dou et al. showed that the Xist ribonucleoprotein complex, which contains many autoantigenic components, drives sex-biased autoimmunity: transgenic non-silencing Xist in male mice sufficed to produce autoantibodies and worsened lupus, and patients carry autoantibodies to several XIST RNP components [2].\n\nSeparately, Zeng et al. found that the m6A demethylase FTO is highly expressed in age-associated B cells from SLE patients and correlates with renal immune damage; FTO overexpression exacerbated lupus and FTO ablation ameliorated it, acting through ATP6V1G1 m6A and autophagy [3]. What is new is the direct link: as a reader-independent m6A turnover signal on a female-specific lncRNA, Xist is a candidate substrate for an elevated eraser, and because lncRNAs can act at substoichiometric levels [5], and m6A-driven exosomal processing of a noncoding RNA has precedent [4], a shift in Xist turnover could change the mass of Xist RNP available to the immune system.",
+   "evidence": [
+    {
+     "heading": "m6A promotes Xist RNA turnover via the nuclear exosome",
+     "text": "Wei et al. used rapid degron-mediated depletion of METTL3 to minimise indirect effects from transcriptome-wide loss of m6A. Acute loss of METTL3 and m6A accelerated Xist-mediated gene silencing and correlated with increased levels and stability of Xist transcripts. Xist turnover was mediated by the nuclear exosome targeting complex but was independent of the principal nuclear m6A reader YTHDC1. The authors concluded that the primary function of m6A on Xist RNA is to promote Xist RNA turnover, thereby regulating the dynamics of X-chromosome inactivation [1]."
+    },
+    {
+     "heading": "Xist RNP complexes drive sex-biased autoimmunity",
+     "text": "Dou et al. showed that the Xist ribonucleoprotein complex comprises numerous autoantigenic components and drives sex-biased autoimmunity. Inducible transgenic expression of a non-silencing form of Xist in male mice introduced Xist RNP complexes and sufficed to produce autoantibodies; male SJL/J mice expressing transgenic Xist developed more severe multi-organ pathology in a pristane-induced lupus model than wild-type males. Xist expression in males reprogrammed T and B cell populations and chromatin states to resemble wild-type females, and patients with autoimmune diseases had significant autoantibodies to multiple components of the XIST RNP [2]."
+    },
+    {
+     "heading": "FTO is elevated in lupus B cells",
+     "text": "Zeng et al. reported that FTO was highly expressed in extrafollicular age-associated B cells from patients with SLE and was positively associated with renal immune damage. FTO overexpression in murine and human B cells facilitated age-associated B cell expansion and exacerbated SLE in lupus-prone mice, whereas FTO ablation ameliorated age-associated B cell-driven autoimmunity. FTO was upregulated by TLR7-MyD88 signalling and acted on ATP6V1G1 in an m6A-dependent manner; FTO deficiency impaired lysosomal autophagy and led to damaged mitochondria that limited differentiation [3]. The cell type in which FTO acts in lupus is therefore B cells, where Xist is expressed in females."
+    },
+    {
+     "heading": "Precedents for m6A-controlled lncRNA fate",
+     "text": "m6A directing a nuclear lncRNA to the RNA exosome is established at another locus: the G-rich lncRNA SmuGLT is methylated by METTL3, recognised through the nuclear reader YTHDC1 and adaptor MPP6, and processed by the exosome to promote class-switch recombination in B cells [4]. Xist, meanwhile, is the archetype of a lncRNA acting in cis at its site of transcription, and its low, allele-restricted expression has been used as an argument against function, an argument that the substoichiometric action of lncRNAs does not support [5,6]."
+    }
+   ],
+   "limitations": [
+    "FTO's effect on lupus in the cited study acted via ATP6V1G1 and autophagy; an Xist-dependent component may be small relative to this metabolic mechanism.",
+    "Xist RNPs are proposed to act as presented autoantigens; intracellular Xist turnover may not change the surface-exposed or extracellular Xist fraction.",
+    "FTO has many m6A substrates in B cells, so a catalytic-dead or substrate-trapping mutant would be needed to attribute any phenotype specifically to Xist.",
+    "Xist is expressed in female B cells only; male lupus models with transgenic Xist test sufficiency of Xist but not the endogenous eraser-substrate relationship.",
+    "m6A on Xist was studied in mouse embryonic stem cells during X inactivation; B cells may differ in which m6A sites on Xist are occupied or read."
+   ],
+   "followups": [
+    "Measure Xist m6A stoichiometry and half-life in primary human B cells from SLE patients stratified by FTO expression.",
+    "Test whether FTO inhibition or catalytic-dead FTO changes Xist RNA stability, Xist RNP levels and anti-XIST RNP autoantibodies in lupus-prone mice.",
+    "Use targeted Xist RNA editing to make specific m6A sites unmodifiable and ask whether FTO's effect on Xist stability is lost."
+   ],
+   "data_sources": [
+    "GEO lupus B cell and PBMC transcriptome datasets and single-cell RNA-seq of SLE cohorts",
+    "Human SLE cohorts with matched anti-XIST RNP and anti-RNP autoantibody data (as in [2])",
+    "GEO Xist m6A mapping and METTL3 degron RNA-seq datasets (as in [1])",
+    "UK Biobank (autoimmune disease and FTO variant associations)"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "m6A",
+    "Xist",
+    "lncRNA",
+    "lupus",
+    "autoimmunity",
+    "FTO"
+   ],
+   "bridge": "Immunity & Clinical Translation: sex-biased autoimmunity (Xist RNP as a lupus autoantigen)",
+   "related": [
+    "MOL-12-15"
+   ]
+  },
+  {
+   "id": "MOL-12-15",
+   "refs": [
+    "X15556",
+    "C13303",
+    "M08428",
+    "M00451",
+    "R00790",
+    "I02369",
+    "K00169"
+   ],
+   "title": "METTL3 inhibitors may act as viral-mimicry drugs by releasing retroelement dsRNA",
+   "card_short": "METTL3 blockade as viral mimicry",
+   "card_text": "m6A methylation restricts endogenous retrovirus transcripts, and m6A also speeds their nuclear export. I propose that METTL3 inhibition raises retroelement dsRNA in the cytosol and triggers innate immune sensing, making part of the drug's antitumour effect an on-target viral mimicry.",
+   "significance_if_true": "A METTL3 inhibitor is already in clinical trials, but its mechanism is usually described as lowering the stability or translation of oncogenic m6A-mRNAs. If a substantial component of its activity is innate-immune activation through cytosolic dsRNA, then patient selection by dsRNA-sensing status and by retroelement expression, and combinations with agents that boost export or block the exosome, become rational. It would also predict inflammatory effects of m6A drugs in normal tissues and link epitranscriptomics to immunotherapy.",
+   "conjecture": "Pharmacological METTL3 inhibition in tumour cells raises endogenous retroelement RNA, which upon export forms cytosolic dsRNA and activates MDA5/RIG-I-dependent type I interferon and viral mimicry; the antitumour, immunogenic effect of METTL3 inhibitors therefore scales with retroelement derepression and dsRNA-sensing competence, and is blunted where the RNA exosome or CARM1 limits export.",
+   "summary": "Chelmicki et al. showed in a genome-scale CRISPR screen in mouse embryonic stem cells that m6A restricts endogenous retroviruses: depletion of METTL3-METTL14 or their accessory subunits raised IAP and related ERVK mRNAs through their 5' UTR, m6A reduced IAP mRNA half-life through YTHDF readers, and IAP RNA was inversely correlated with m6A catalysis [1]. Independently, cytosolic dsRNA from nuclear retroelement transcripts triggers a viral mimicry response and antitumour immunity; the mRNA export pathway actively exports these nuclear transcripts, and tumours evade the response through CARM1-driven exosome activity that removes export factors such as DDX39A and ALYREF [2].\n\nAt first sight m6A loss should reduce export, because m6A accelerates nuclear export through a METTL3-NUP93 association at nuclear pores [3], and m6A can shield viral RNA from sensors [4]. What is new is to ask which effect wins when a METTL3 inhibitor is given: if stabilised retroelement RNA still leaves the nucleus, cytosolic dsRNA rises and innate sensing follows. GGNBP2 acts between dsRNA transcription and MDA5 sensing [6], giving a handle on where such a signal is controlled. A METTL3 inhibitor is in clinical trials [5], and m6A acts on coding and non-coding RNAs in cancer [7], so the mechanism is testable now.",
+   "evidence": [
+    {
+     "heading": "m6A restricts endogenous retroviruses",
+     "text": "Chelmicki et al. used a genome-scale CRISPR knockout screen in mouse embryonic stem cells and identified m6A RNA methylation as a way to restrict endogenous retroviruses. Depletion of METTL3-METTL14, or of WTAP and ZC3H13, increased the mRNA abundance specifically of intracisternal A-particle (IAP) and related ERVK elements by acting through their 5' untranslated region. Auxin-dependent degradation showed that IAP RNA and protein are dynamically and inversely correlated with m6A catalysis, and m6A mainly reduced the half-life of IAP mRNA through YTHDF readers [1]."
+    },
+    {
+     "heading": "Export of retroelement RNA drives viral mimicry",
+     "text": "Wang et al. showed that the mRNA export pathway modulates the viral mimicry response by actively exporting nuclear retroelement transcripts for cytosolic dsRNA formation after their induction, and that the strength of this response varies widely across tumour types. Tumours evade it through aberrant CARM1 expression: CARM1 enhances RNA exosome activity, transcriptionally and by methylating EXOSC1, which cleaves transcripts encoding export factors including DDX39A and ALYREF; enhancing the export pathway, for example by CARM1 inhibition, reinforced the response to therapeutic agents [2]."
+    },
+    {
+     "heading": "m6A is also an export accelerator and an immune shield",
+     "text": "Lee et al. used single-molecule imaging to show that m6A markedly accelerates nuclear export of mRNPs by increasing export efficiency and shortening transit time through nuclear pore complexes. METTL3 localises at nuclear pores and associates functionally with NUP93, and a steroid-resistant nephrotic syndrome NUP93 variant (p.Arg388Trp) that fails to bind METTL3 causes defective export of key methylated mRNAs [3]. In infection, m6A controls antiviral innate immunity in two directions, shielding viral RNA from detection by antiviral sensors and influencing the expression of antiviral signalling proteins [4]."
+    },
+    {
+     "heading": "A drug entering the clinic and the sensing step",
+     "text": "An agent inhibiting METTL3 has entered clinical trials [5], and the roles of m6A on coding and non-coding RNAs in cancer make its regulation a therapeutic target [7]. Downstream of dsRNA, Heraud-Farlow et al. showed that GGNBP2, together with CNOT10 and CNOT11, acts between dsRNA transcription and its cytoplasmic sensing by MDA5: GGNBP2 loss prevented type I interferon induction after loss of ADAR1 editing activity by reducing cytoplasmic dsRNA load [6]. This positions the MDA5 step, and its GGNBP2 control, as the place where a METTL3-inhibitor-induced dsRNA signal would be amplified or lost."
+    }
+   ],
+   "limitations": [
+    "m6A accelerates export [3]; if most retroelement RNA is exported in an m6A-dependent way, METTL3 inhibition could reduce cytosolic dsRNA despite increasing nuclear ERV RNA.",
+    "The ERV restriction data are from mouse embryonic stem cells, whereas the viral mimicry data are from human tumour cells; specific retroelement families and their m6A dependence may differ.",
+    "METTL3 inhibitors have pleiotropic effects on translation and mRNA stability; an immunogenic effect could be secondary to cell death and stress rather than to direct dsRNA sensing.",
+    "In immunocompetent models, tumour growth inhibition may involve effects on immune cells themselves; cell-autonomous dsRNA sensing must be separated from non-cell-autonomous effects.",
+    "Exogenous viruses and endogenous elements can differ in m6A site density and sensing; results from viral infection may not transfer to ERVs."
+   ],
+   "followups": [
+    "Test whether METTL3 inhibition induces cytosolic dsRNA and interferon-stimulated genes in tumour cells and whether this is lost in MDA5- or MAVS-deficient cells.",
+    "Combine METTL3 inhibition with CARM1 inhibition or RNA exosome perturbation and ask whether viral mimicry and tumour control are enhanced.",
+    "Profile which ERV families and which export routes mediate drug-induced dsRNA by comparing wild-type and NUP93-variant or ALYREF-depleted cells."
+   ],
+   "data_sources": [
+    "DepMap (CRISPR dependency of METTL3, YTHDF1/2, IFIH1/MDA5 and MAVS across cancer cell lines)",
+    "TCGA/CCLE (retroelement and interferon-stimulated gene expression across tumours)",
+    "GEO retroelement and viral mimicry RNA-seq datasets with interferon signatures (as in [2])",
+    "SRA/PRJNA datasets of METTL3 inhibitor-treated tumours"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "m6A",
+    "METTL3 inhibitor",
+    "endogenous retroviruses",
+    "viral mimicry",
+    "innate immunity",
+    "cancer"
+   ],
+   "bridge": "Immunity & Clinical Translation: viral-mimicry immunotherapy via cytosolic dsRNA sensing",
+   "related": [
+    "MOL-12-14",
+    "MOL-12-16"
+   ]
+  },
+  {
+   "id": "MOL-12-16",
+   "refs": [
+    "X11300",
+    "M07094",
+    "M11099",
+    "M08341",
+    "M06829",
+    "K00169"
+   ],
+   "title": "TET2 loss leaves mRNA m5C unoxidised, creating an SRSF2-dependent splicing vulnerability in myeloid cancer",
+   "card_short": "TET2, m5C and SRSF2 splicing",
+   "card_text": "TET2 oxidises m5C on RNA, and the splicing factor SRSF2 reads m5C on mRNA to direct splicing. I propose that TET2-mutant myeloid cells accumulate unoxidised m5C, which wild-type SRSF2 reads ectopically, so TET2 loss converges with the m5C-blind SRSF2 P95H mutation on the same RNA mark.",
+   "significance_if_true": "TET2 mutations are among the most common drivers of myeloid malignancy, but how loss of a 5-methylcytosine oxidase produces leukaemia has been hard to explain. If TET2 acts on mRNA m5C that is then decoded by the splicing machinery, then epitranscriptomic m5C becomes a mechanistic link between a metabolic enzyme and aberrant splicing, and SRSF2-m5C interaction becomes a candidate dependency in TET2-mutant disease. This would give a rationale for stratifying myeloid patients by RNA m5C state.",
+   "conjecture": "In TET2-deficient myeloid cells, unoxidised m5C accumulates on spliced mRNAs; wild-type SRSF2 reads this excess m5C and shifts splicing, whereas the m5C-blind SRSF2 P95H mutant cannot, so TET2 loss and SRSF2 P95H converge on loss of m5C-directed SRSF2 binding and a shared splicing signature, and TET2-mutant cells with wild-type SRSF2 become dependent on NSUN2.",
+   "summary": "TET2 loss produces an open chromatin state in stem cells, leukaemic cells and haematopoietic progenitors that DNA 5mC oxidation alone does not explain. Zou et al. showed that chromatin-associated retrotransposon RNA m5C is recognised by MBD6, which guides deubiquitination of H2AK119ub and opens chromatin, and that TET2 oxidises this RNA m5C to antagonise MBD6; TET2-mutant human leukaemia became dependent on MBD6 [1]. TET2 also converts tRNA m5C to hm5C and affects tRNA-derived small RNAs [3], and TET1 loss alters RNA m1A in mouse brain [4].\n\nOn the splicing side, Ma et al. identified SRSF2 as a reader of mRNA m5C: NSUN2 knockdown lowered mRNA m5C, reduced SRSF2 binding and altered splicing, the leukaemia mutation SRSF2 P95H impaired m5C reading, and low NSUN2 with SRSF2 P95H predicted poor outcome [2]. SRSF2 mutations join SF3B1 and U2AF1 in recurrently mutating myeloid spliceosome components [5].\n\nWhat is new is the convergence: if TET2 removes mRNA m5C by oxidation, TET2 loss should enlarge the m5C pool SRSF2 can read. The hypothesis is testable by epistasis: the splicing consequence of TET2 loss should depend on SRSF2's m5C-reading ability, and TET2-mutant cells should become dependent on NSUN2. This adds an RNA-level mechanism to the chromatin mechanism of TET2 loss [6].",
+   "evidence": [
+    {
+     "heading": "TET2 oxidises RNA m5C and restrains a chromatin-opening reader",
+     "text": "Zou et al. showed that chromatin-associated retrotransposon RNA m5C can be recognised by the methyl-CpG-binding-domain protein MBD6, which guides deubiquitination of monoubiquitinated Lys119 of histone H2A (H2AK119ub) to promote an open chromatin state. TET2 oxidises m5C and antagonises this MBD6-dependent deubiquitination; TET2 depletion led to globally decreased H2AK119ub, more open chromatin and increased transcription in stem cells. TET2-mutant human leukaemia became dependent on this gene-activation pathway, and MBD6 depletion selectively blocked proliferation of TET2-mutant leukaemic cells [1]."
+    },
+    {
+     "heading": "TET2 also acts on other RNA modifications",
+     "text": "He et al. purified TET2-crosslinked RNAs from mouse embryonic stem cells and found high enrichment for tRNAs; immunoprecipitation with an anti-hm5C antibody recovered overlapping tRNAs, and mass spectrometry showed that TET2 is necessary and sufficient for deposition of hm5C on tRNA. Tet2 knockout altered levels of small noncoding RNAs originating from TET2-bound tRNAs [3]. Peng et al. used spatial mass-spectrometry imaging (DREAMS) on TET-deficient mouse brains and uncovered a TET1-dependent role in modulating N1-methyladenosine (m1A), correlating with transcriptome alterations [4]. These findings establish TET enzymes as modifiers of RNA in vivo."
+    },
+    {
+     "heading": "SRSF2 reads mRNA m5C, and leukaemia mutations break the reading",
+     "text": "Ma et al. identified SRSF2 as an m5C reader on mRNA and mapped residues involved in m5C recognition and the impact of the prevalent leukaemia-associated mutation SRSF2 P95H. SRSF2 binding and m5C colocalised within transcripts; NSUN2 knockdown decreased mRNA m5C, reduced SRSF2 binding and altered RNA splicing. SRSF2 P95H impaired m5C reading and reduced binding to key leukaemia-related transcripts in leukaemic cells, and low NSUN2 expression with SRSF2 P95H predicted poor outcomes in leukaemia patients [2]."
+    },
+    {
+     "heading": "Myeloid spliceosome mutations share a pathway",
+     "text": "Recurrent somatic mutations in the splicing machinery, including SF3B1, U2AF1/2, SRSF2 and RBM10, alter splice-site recognition and are frequent in myeloid cancers; variant forms of small nuclear RNAs may also contribute to splicing dysregulation [5]. m6A and other RNA modifications act on both coding and non-coding RNAs in cancer [6]. If TET2 loss changes the m5C content of spliced mRNAs available to SRSF2, it would join this set of mutations as a way to rewire splicing, but one that acts through an epitranscriptomic mark rather than the spliceosome itself."
+    }
+   ],
+   "limitations": [
+    "TET2 is primarily a DNA modifier; the relative contribution of RNA m5C oxidation to its tumour suppression in haematopoietic cells is unproven.",
+    "Oxidation of m5C by TET2 could form f5C and ca5C as well as hm5C; how SRSF2 reads these oxidised derivatives is unknown, and they might be the species that matters.",
+    "Any splicing change observed in TET2-mutant cells could follow from the open-chromatin and transcriptional effects of TET2 loss rather than from RNA m5C.",
+    "SRSF2 also binds RNA in a sequence-specific manner independently of m5C, so effects of TET2 loss need to be tested on m5C-site reporters.",
+    "TET2-mutant leukaemia is heterogeneous (clonal mutations, haploinsufficiency, clones); dependence may be restricted to particular genotypes."
+   ],
+   "followups": [
+    "Quantify m5C and hm5C on poly(A) RNA (for example by bisulfite or nanopore direct RNA sequencing methods) in isogenic human haematopoietic stem and progenitor cells carrying TET2 loss and re-expression of wild-type or catalytic mutants.",
+    "Perform epistasis: compare splicing in TET2-deficient cells with and without SRSF2 P95H or NSUN2 knockdown to test whether one mechanism underlies both.",
+    "Test whether TET2-mutant myeloid cells are more sensitive to NSUN2 perturbation than TET2-wild-type cells."
+   ],
+   "data_sources": [
+    "TCGA LAML and BeatAML 2.0 (genotypes and RNA-seq of AML/MDS patients for splicing analysis)",
+    "DepMap (dependency on NSUN2 and SRSF2 in TET2-mutant cell lines)",
+    "GEO mouse and human TET2 knockout haematopoietic stem cell RNA-seq datasets",
+    "cBioPortal (TET2, SRSF2 and NSUN2 mutation co-occurrence in myeloid cohorts)"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "TET2",
+    "m5C",
+    "SRSF2",
+    "splicing",
+    "myeloid leukaemia"
+   ],
+   "related": [
+    "MOL-12-15"
+   ]
+  },
+  {
+   "id": "MOL-12-17",
+   "refs": [
+    "M08003",
+    "M06988",
+    "M06766",
+    "M06729",
+    "M06959",
+    "M02021",
+    "M07298",
+    "M07984",
+    "X15262",
+    "K00168"
+   ],
+   "title": "Co-transcriptional m6A in the basal stem of pri-miRNAs gates productive DROSHA cleavage",
+   "card_short": "m6A as a Microprocessor brake",
+   "card_text": "Many human pri-miRNAs are processed unproductively by DROSHA, and m6A is known to block a splicing factor at 3' splice sites. I propose that m6A deposited co-transcriptionally in the basal stem of a pri-miRNA sterically blocks DROSHA, diverting that hairpin to exosomal decay and lowering mature miRNA output.",
+   "significance_if_true": "MicroRNAs are dominant post-transcriptional regulators, yet the processing map of human pri-miRNAs shows that most annotated loci are not confidently cleaved by DROSHA and that unproductive processing is widespread. If a reversible RNA modification controls which hairpins are cleaved productively, then SAM availability, METTL3 activity and differentiation state could reprogramme global miRNA dosage without changing transcription. This opens a way to understand miRNA dosage changes in cancer and to tune small RNA therapeutics.",
+   "conjecture": "m6A deposited co-transcriptionally on nascent pri-miRNAs by the R-loop-DDX21-METTL3 route acts as a repulsive mark: an m6A within the basal stem, at the DROSHA cleavage region shaped by the bulged-GWG element, lowers productive cleavage of that hairpin and diverts it to the DGCR8-linked NEXT-exosome, so raising or lowering METTL3 activity shifts mature miRNA output at the affected loci.",
+   "summary": "The Microprocessor (DROSHA-DGCR8) initiates miRNA maturation. Kim et al. processed the full set of human pri-miRNAs in vitro and found that only 758 are confidently processed by DROSHA, the rest being non-canonical or likely false entries, with widespread alternative and unproductive 'nick' or 'inverse' cleavage; SRSF3 suppressed unproductive processing [1]. Hairpin structure matters: SHAPE-MaP structures of 476 pri-miRNAs diverged from predictions in the basal segment and identified a bulged GWG motif in the lower stem that promotes processing [2]; cryo-EM structures of let-7 pri-miRNAs with Microprocessor defined the flipped-U motif [3]; a noncanonical cleavage mode is conserved across animals [7]. After cleavage, the 5' flank is degraded by a variant NEXT complex tethered to DGCR8 [4].\n\nSeparately, m6A can repel RNA-binding proteins. At the 3' splice site of SAM synthetase pre-mRNA, METT-10/METTL16 m6A physically prevents U2AF35 from recognising the site [6]. m6A is deposited co-transcriptionally on nascent RNA by an R-loop-DDX21-METTL3 route [5], and nascent regulatory-element RNAs are heavily but selectively methylated [8]; DGCR8:DROSHA stoichiometry sets global miRNA dosage [9].\n\nWhat is new is the proposal that co-transcriptional m6A in pri-miRNA basal stems helps separate productive from unproductive hairpins, analogous to repulsion at a 3' splice site; the context-dependence of methyltransferases makes such a structural role plausible [10]. A basal-stem consensus motif mutated in a reporter should switch cleavage from unproductive to productive in a METTL3-dependent way. An alternative is that m6A alters hairpin folding rather than blocking DROSHA directly.",
+   "evidence": [
+    {
+     "heading": "Unproductive processing is the rule for many hairpins",
+     "text": "Kim et al. profiled DROSHA cleavage on a full set of human pri-miRNAs (miRBase 21) in vitro. Only 758 pri-miRNAs were confidently processed by DROSHA, and the majority may be non-canonical or false entries. Among DROSHA-dependent pri-miRNAs, key cis-elements were identified, and widespread alternative processing and unproductive cleavage events such as 'nick' or 'inverse' processing were observed; SRSF3 acted as a broad auxiliary factor that modulated alternative processing and suppressed unproductive processing [1]."
+    },
+    {
+     "heading": "The basal stem is a structural determinant of cleavage",
+     "text": "Baek et al. determined SHAPE-MaP structures for 476 high-confidence human pri-miRNAs. SHAPE-based structures diverged substantially from computational predictions, particularly in the apical loop and basal segments; comparison with processing data identified optimal structural features and an element termed the bulged GWG motif (bGWG) with a 3' bulge in the lower stem that promotes processing [2]. Garg et al. solved cryo-EM structures of human Microprocessor with let-7 pri-miRNAs, defining the flipped-U (fUN) motif, explaining how class-II pri-let-7 members with a bulged nucleotide yield non-canonical precursors with a 1-nt 3' overhang, and showing how SRSF3 engages the CNNC motif and Drosha [3]."
+    },
+    {
+     "heading": "m6A is a repulsive mark deposited on nascent transcripts",
+     "text": "Mendel et al. showed that the C. elegans writer METT-10, ortholog of mouse METTL16, deposits m6A on the 3' splice site (AG) of the SAM synthetase pre-mRNA and inhibits its splicing; the modification physically prevents the essential splicing factor U2AF35 from recognising the 3' splice site, and 3' splice site m6A splicing inhibition is conserved in mammals [6]. Hao et al. identified the helicase DDX21 as a factor that interacts with METTL3 and co-recruits it to chromatin through R-loop recognition, with DDX21 helicase activity required for METTL3-mediated m6A deposition on nascent RNA [5]. Nascent RNAs from promoters and enhancers can likewise be heavily but selectively methylated [8]."
+    },
+    {
+     "heading": "A decay complex is tethered to Microprocessor",
+     "text": "Imamura et al. showed that the 5' flanking regions produced by Microprocessor cleavage are targeted by the RNA exosome in mouse embryonic stem cells through a physical link between DGCR8 and the NEXT component ZCCHC8. The active complex was a variant NEXT containing the helicase MTR4 but lacking RBM7, and it also targeted stem-loop-containing RNAs from other genomic regions such as enhancers [4]. Microprocessor also cleaves through noncanonical dsRNA-recognition sites in a mode conserved across animals [7], and the balance of DGCR8 and DROSHA controls global miRNA dosage through Microprocessor aggregation [9]. These features make a hairpin-level switch between productive cleavage and tethered decay plausible."
+    }
+   ],
+   "limitations": [
+    "No study has yet mapped m6A on pri-miRNAs at base resolution together with DROSHA cleavage; the hypothesis rests on analogy with the 3' splice site case.",
+    "The relevant pri-miRNAs are low-abundance nascent transcripts; m6A mapping may be dominated by the mature mRNA or host gene in which the MIR locus usually resides.",
+    "m6A could alter pri-miRNA structure and thereby processing indirectly rather than blocking DROSHA by steric hindrance; the two predict different motif positions.",
+    "An alternative explanation is that m6A-recognising nuclear proteins such as YTHDC1 recruit other factors rather than excluding DROSHA.",
+    "Effects may be limited to the minority of pri-miRNAs that carry a consensus motif in the basal stem and whose loci generate R-loops."
+   ],
+   "followups": [
+    "Use m6A-SAC-seq or nanopore direct RNA sequencing on pri-miRNA-enriched, chromatin-associated fractions to map m6A in basal stems versus apical loops.",
+    "Mutate single consensus motifs in a basal-stem reporter hairpin (with and without METTL3) and measure DROSHA cleavage sites by in vitro processing.",
+    "Test whether SAM depletion or METTL3 inhibition changes mature levels of miRNAs whose pri-miRNAs carry basal-stem motifs, without changes in pri-miRNA transcription."
+   ],
+   "data_sources": [
+    "GEO SHAPE-MaP and in vitro pri-miRNA processing sequencing datasets (as in [1,2])",
+    "ENCODE (R-loops, Pol II and chromatin data at MIR loci in human cell lines)",
+    "GEO m6A-SAC-seq and nanopore direct RNA-seq datasets in human cells",
+    "miRBase and MirGeneDB (annotated pri-miRNA sequences and conserved families)"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "m6A",
+    "microRNA",
+    "DROSHA",
+    "Microprocessor",
+    "R-loops",
+    "exosome"
+   ],
+   "related": [
+    "MOL-12-10"
+   ]
+  },
+  {
+   "id": "MOL-12-18",
+   "refs": [
+    "M06687",
+    "M11017",
+    "M05297",
+    "X01924",
+    "B01755",
+    "M00623",
+    "M08941",
+    "K00147"
+   ],
+   "title": "Tumour translatomes are tuned by fractional rRNA m6A stoichiometry at METTL5 and ZCCHC4 sites",
+   "card_short": "rRNA m6A stoichiometry as a dial",
+   "card_text": "Individual rRNA m6A sites recruit specific initiation contacts, and rRNA modification patterns differ between tissues and tumours. I propose that the fraction of ribosomes carrying a given modification, not its presence or writer expression, sets how much of the matching mRNA class is translated.",
+   "significance_if_true": "Ribosomes were long treated as uniform machines and rRNA modifications as constitutive. If fractional modification of a few rRNA sites sets the translation efficiency of defined mRNA classes, then ribosome heterogeneity is a quantitative, tunable layer of gene control that can be measured in tumours from a few hundred sequencing reads. That would turn rRNA modification stoichiometry into a biomarker and a drug target, and would explain how cells adapt their translatome without changing ribosome number.",
+   "conjecture": "The translation efficiency of defined mRNA classes is a graded function of fractional rRNA m6A occupancy: the fraction of ribosomes carrying METTL5-installed 18S m6A1832 sets translation of 5' terminal oligopyrimidine mRNAs, and the fraction carrying ZCCHC4-installed 28S m6A sets translation of circularisation-dependent mRNAs; a twofold change in writer activity should measurably shift the matching class.",
+   "summary": "Ribosome heterogeneity is now documented at the level of rRNA modification. Jansson et al. showed by RiboMeth-seq that differential 2'-O-methylation of rRNA is a considerable source of ribosome heterogeneity in human cells, changes with signalling such as MYC expression, and that ablating one methylation altered translation of select mRNAs [2]. Hafner et al. found distinct 2'-O-methylation dynamics across brain regions, cortex development and germ-layer differentiation, with one site affecting FMRP association and WNT-pathway mRNA translation [3]. Milenkovic et al. charted the rRNA epitranscriptome across tissues, stages, cell types and cancer and classified matched lung normal and tumour samples from only 250 reads per sample [1].\n\nSeparately, specific rRNA m6A sites act through defined initiation contacts. METTL5-TRMT112 installs 18S m6A; its depletion impairs 80S assembly and translation of fatty-acid metabolism mRNAs [5], and m6A at 18S position 1832 bridges RPL24-18S rRNA interaction to promote translation of 5' terminal oligopyrimidine mRNAs [6]. ZCCHC4-mediated 28S m6A tethers eIF3G and the mRNA 3' UTR to facilitate circularisation and translation [4]. Tumours also remodel ribosomal protein composition, as in pH-dependent RPL22L1 splicing between glioblastoma core and edge [7].\n\nWhat is new is to treat these marks as graded rather than present or absent: if modification is fractional and saturable, the stoichiometry at a site, not writer abundance, is the variable that tunes the matching mRNA class, which is now measurable in tumours. An enzyme acting at the ribosome toward the initiation machinery has precedent in METTL3 [8].",
+   "evidence": [
+    {
+     "heading": "rRNA modification is heterogeneous, dynamic and tissue-specific",
+     "text": "Jansson et al. used RiboMeth-seq to show that differential 2'-O-methylation of rRNA is a considerable source of ribosome heterogeneity in human cells; modification levels at distinct sites changed dynamically with signalling such as MYC expression, and ablation of one prominent methylation altered translation of select mRNAs and cellular phenotypes [2]. Hafner et al. found distinct alterations between mouse brain regions and during cortex development and germ-layer differentiation of human embryonic stem cells, and identified a methylation site whose modulation affected ribosome association of FMRP and translation of WNT-pathway mRNAs [3]. Milenkovic et al. found multiple rRNA sites differentially modified by tissue, developmental stage and cell type, including previously unannotated sites [1]."
+    },
+    {
+     "heading": "Two rRNA m6A sites act through defined initiation contacts",
+     "text": "METTL5-TRMT112-mediated m6A in 18S rRNA is upregulated in several cancers and, when depleted, impairs 80S ribosome assembly and decreases translation of fatty-acid metabolism mRNAs; ACSL4 mediates the effect in hepatocellular carcinoma [5]. At 18S position 1832, the same m6A facilitates 80S assembly by bridging the RPL24-18S rRNA interaction and promotes translation of mRNAs with 5' terminal oligopyrimidine motifs in nasopharyngeal carcinoma, where METTL5 catalytic activity is required [6]. ZCCHC4-mediated m6A in 28S rRNA is upregulated in cancers and correlates with poor survival; it tethers eIF3G in the translation initiation complex and the 3' UTR of mRNA to facilitate circularisation and translation [4]."
+    },
+    {
+     "heading": "Tumour classification from rRNA modification patterns",
+     "text": "Milenkovic et al. showed that rRNA modification patterns can be used for tissue and cell-type identification, and that in matched normal-tumour samples from lung cancer patients the patterns classified samples into normal and tumour groups from only 250 reads per sample [1]. Ribosome composition is also remodelled at the level of ribosomal proteins: in glioblastoma, acidic pH in the tumour core switches splicing of RPL22L1 toward RPL22L1b, which promotes survival and stemness, while the edge isoform RPL22L1a interacts with ribosomes [7]. This shows that tumours actively select ribosome states."
+    },
+    {
+     "heading": "Enzymes that act at the ribosome set the precedent",
+     "text": "An early mechanistic precedent is that a modification enzyme can act directly on translation: METTL3 associates with ribosomes and promotes translation of mRNAs such as EGFR and TAZ in human cancer cells, and both wild-type and catalytically inactive METTL3 promote translation when tethered to a reporter mRNA through interaction with the translation initiation machinery [8]. Ribosome-affiliated m6A writers such as METTL5 and ZCCHC4 suggest that the installed mark, rather than the enzyme alone, can provide a docking contact that sets which mRNAs are translated efficiently."
+    }
+   ],
+   "limitations": [
+    "Fractional stoichiometry of rRNA m6A sites in tumour samples has rarely been measured directly; the fingerprinting work detected differentially modified sites, but the fraction of ribosomes modified at each site is not established.",
+    "Writer abundance may not correlate with site occupancy because each writer acts on a distinct site and rRNA repeats are many; the hypothesis needs stoichiometry at a site, not mRNA levels of the writer.",
+    "Cancers with high METTL5 or ZCCHC4 may be selected for a different driver rather than for ribosomal translation; the association could be correlative.",
+    "Effects observed for one mRNA class in one tumour type (5'TOP mRNAs in nasopharyngeal carcinoma, HPD in cholangiocarcinoma) may not generalise across tissues.",
+    "Depletion of a writer can reduce ribosome assembly overall, so reduced translation of an mRNA class could simply reflect fewer ribosomes rather than a specific decoding defect."
+   ],
+   "followups": [
+    "Measure per-site rRNA modification stoichiometry in isogenic cell lines and tumours using direct RNA sequencing of rRNA or targeted mass spectrometry, and correlate it with translation efficiency of 5'TOP and circularised mRNAs from polysome profiling.",
+    "Use a degron on METTL5 or ZCCHC4 to titrate writer activity across a linear range and measure the dose-response of translation of the matching mRNA class.",
+    "Test whether rRNA modification fraction predicts sensitivity to translation inhibitors or oncogene dependence across DepMap cell lines."
+   ],
+   "data_sources": [
+    "GEO/ENA nanopore direct RNA-seq datasets of human and mouse rRNA (as in [1])",
+    "DepMap (CRISPR dependency and expression profiles across cancer cell lines)",
+    "TCGA (METTL5, ZCCHC4 and TRMT112 expression and survival across tumours)",
+    "GEO RiboMeth-seq and polysome profiling datasets"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "rRNA modification",
+    "ribosome heterogeneity",
+    "m6A",
+    "translation control",
+    "cancer"
+   ],
+   "related": [
+    "MOL-12-12"
+   ]
+  }
+ ]
+}

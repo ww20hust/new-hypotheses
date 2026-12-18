@@ -1,0 +1,445 @@
+{
+  "chapter": "genome-architecture-regulation",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MOL-11-10",
+      "refs": ["G01729", "M10288", "G01026", "G01063", "G00934", "T02035", "G02064", "K00034"],
+      "title": "Cohesin loss silences genes by slowing transcription-factor target search, not by dissolving loops",
+      "card_short": "Cohesin as a TF search accelerator",
+      "card_text": "Acute cohesin removal barely perturbs most enhancer-promoter contacts yet lowers transcription-factor occupancy. Genes that fail are likely those whose enhancers sit far from the promoter and bind their factors weakly: cohesin would act as a search accelerator, not a bridge.",
+      "significance_if_true": "Whether three-dimensional chromatin architecture instructs gene expression or merely accompanies it is a central dispute in genome biology. If the regulatory role of cohesin is largely kinetic, shortening the time a transcription factor needs to find its targets, then architectural proteins act as catalysts of factor binding. Cohesin dosage in developmental syndromes and cancer would then be read as a limit on search rate, and modulating loop extrusion pharmacologically would be expected to hit distal, low-affinity enhancers first rather than every promoter.",
+      "conjecture": "After acute cohesin or NIPBL loss, the genes that lose output are those whose enhancers lie more than 100 kb from the promoter and carry low-affinity transcription-factor motifs; raising the nuclear concentration of the cognate factor restores enhancer occupancy and transcription at those genes without restoring the loops.",
+      "summary": "Acute depletion of CTCF, cohesin, WAPL or YY1 for 3 h leaves enhancer-promoter contacts and transcription largely unchanged in mouse embryonic stem cells, yet live single-molecule imaging in the same study showed that cohesin depletion lowers transcription-factor (TF) binding to chromatin [1]. Other acute-loss settings are less benign: removing cohesin or CTCF dysregulates hundreds of genes [3], and RAD21 depletion selectively dissolves long-range (>100 kb) enhancer-promoter loops of cell-type-specific genes while short-range (<50 kb) loops persist [2]. During mitotic exit, most loops fail to reform without RAD21 and reactivation of gene expression largely bypasses cohesin, yet differentiation is more sensitive than self-renewal [5]. The discrepancy suggests that cohesin supplies not the contact itself but a kinetic advantage that matters only for some enhancers.\nHere the search hypothesis is extended into a quantitative, enhancer-specific claim. TF binding in native chromatin is spread over a wide affinity range, and nanomolar-affinity sites do not always require a consensus motif [6], so weak enhancers should be concentration-limited. Cohesin is reloaded through a WAPL-dependent cycle to cell-type-specific sites that depend on OCT4 and SOX2 [7], and forced loop extrusion alters local accessibility and H3K27ac [4]. If an extruded loop acts as a one-dimensional antenna along which a factor slides, dissolving it forces three-dimensional diffusion and occupancy should fall first at weak, distal sites.\nConfirming observation: in RAD21-depleted mESC, OCT4 and SOX2 occupancy at enhancers more than 100 kb from the promoter should fall in proportion to motif weakness, and doubling OCT4 concentration should restore occupancy and nascent transcription at those enhancers without restoring loops.",
+      "evidence": [
+        {
+          "heading": "Acute cohesin loss spares contacts but hits some genes",
+          "text": "Three-hour depletion of CTCF, cohesin, WAPL or YY1 in mouse embryonic stem cells leaves enhancer-promoter interactions and nascent transcription largely intact, even though domain-scale folding is perturbed [1]. A separate study found that acute removal of cohesin or CTCF in mouse cells dysregulates hundreds of genes, with cohesin loss mainly downregulating putative enhancer targets that depend on CBP/p300 [3]. After RAD21 depletion, the lost loops are long-range (>100 kb) contacts between distal enhancers or super-enhancers and promoters of cell-type-specific genes that go down in expression, whereas short-range (<50 kb) loops persist [2]. The split between spared and lost genes, rather than folding per se, is what the hypothesis has to explain."
+        },
+        {
+          "heading": "Cohesin depletion lowers factor occupancy on chromatin",
+          "text": "In live-cell single-molecule imaging, cohesin depletion reduced transcription factor binding to chromatin, prompting the proposal that cohesin helps factors search for and bind their targets [1]. BANC-seq measures absolute apparent binding affinities in native chromatin and stratifies genomic targets by transcription factor concentration [6]. Against a catalogue of more than 1,600 human TFs, with motifs for two-thirds of them [8], many enhancer sites are expected to be occupancy-limited. Cohesin is not uniformly distributed: WAPL-driven turnover creates a free pool that reloads cohesin to OCT4- and SOX2-dependent, cell-type-specific sites, and abolishing turnover depletes cohesin there and lowers expression [7]."
+        },
+        {
+          "heading": "Forced extrusion and mitotic exit point to a kinetic role",
+          "text": "The TArgeted Cohesin Loader (TACL) shows that induced extrusion at defined loci changes local transcription, accessibility and H3K27ac distribution, and that the NIPBL-MAU2 loader can be carried by cohesin to enhancers with SMC1 in a RAD21-independent manner [4]. When RAD21 is depleted during mitotic exit, the few loops that still form are linked to active promoters, strong enhancers and H3K27ac mitotic bookmarking, and most gene reactivation bypasses cohesin, yet developmental genes activated during differentiation depend on it [5]. A kinetic search role fits these observations: pre-marked, short-range enhancers need no new search, whereas distal, unbookmarked developmental enhancers do."
+        }
+      ],
+      "limitations": [
+        "Cohesin depletion also changes local accessibility and H3K27ac [4], so weaker binding at low-affinity enhancers could reflect chromatin closure rather than slower target search; the two must be separated experimentally.",
+        "If forced extrusion is used as the test (TACL), it may hinder local transcription directly [4], so any enhanced occupancy at a distal enhancer must be measured independently of changes in output.",
+        "Overexpressing a lineage factor such as OCT4 is pleiotropic and can shift enhancer usage; rescue by concentration is informative only if binding at the same enhancer is restored without restoring loops.",
+        "Most evidence comes from mouse embryonic stem cells and a few cell lines; in cancer cells with amplified or fusion factors, motif quality or cofactor availability may be the limiting variable rather than search time.",
+        "BANC-seq is performed on isolated nuclei [6], so the affinity thresholds it measures may differ from those in living cells."
+      ],
+      "followups": [
+        "In RAD21- or NIPBL-depleted mESC, rank enhancers by motif affinity and linear distance and ask whether OCT4/SOX2 binding loss scales with the two combined.",
+        "Insert a TACL site next to a weak, distal OCT4 enhancer and ask whether forced extrusion raises occupancy and burst frequency at that enhancer.",
+        "Titrate OCT4 or SOX2 with an inducible degron or a doxycycline-driven allele and test whether raising concentration alone rescues the cohesin-loss phenotype at low-affinity enhancers.",
+        "Compare enhancer classes defined by BANC-seq affinity, consensus nanomolar versus non-consensus sites, for sensitivity to acute cohesin removal."
+      ],
+      "data_sources": [
+        "GEO: published RAD21 dTAG Micro-C, CUT&RUN and nascent RNA datasets in mouse embryonic stem cells",
+        "ENCODE: cCRE catalogue, TF ChIP-seq and DNase/ATAC in mouse embryonic stem cells and human cell lines",
+        "JASPAR: motif models for scoring enhancer affinity",
+        "GTEx v8: tissue-matched expression and eQTL data to select cell-type-specific gene sets",
+        "4DN Data Portal: Micro-C and Hi-C maps for enhancer-promoter loop annotation"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["3D genome", "cohesin", "transcription factors", "enhancer", "loop extrusion"],
+      "bridge": "Matter & Energy: polymer target-search kinetics applied to transcription factors",
+      "related": ["MOL-11-11", "MOL-11-14"]
+    },
+    {
+      "id": "MOL-11-11",
+      "refs": ["G00868", "M10229", "G01613", "M06702", "X14152", "X11107"],
+      "title": "Enhancer-promoter distance and enhancer cooperativity act on burst-cluster frequency, not size",
+      "card_short": "Distance tunes burst frequency, not size",
+      "card_text": "Moving an enhancer away from its promoter lowers expression; a weak enhancer placed in between rescues it. The proposal is that both only change how often a productive enhancer-promoter contact produces a cluster of bursts, while the number of RNA molecules per cluster stays the same.",
+      "significance_if_true": "Gene expression noise underlies cell-fate decisions, drug resistance and the penetrance of regulatory variants. If distance and enhancer cooperativity act strictly on the rate of productive enhancer-promoter contacts, enhancers can be compared as frequency modulators and their effects predicted from absolute contact probabilities rather than from proximity maps alone. Clinically, it would mean that structural variants moving an enhancer further away increase cell-to-cell variability at least as much as they lower mean expression, which changes how such variants are interpreted and how synthetic enhancers are tuned.",
+      "conjecture": "Enhancer-promoter distance and enhancer cooperativity alter only the frequency of transcriptional burst clusters, not the number of RNA molecules per cluster: productive contact delivers a fixed quantum of output, whereas linear distance and relay enhancers scale the absolute contact probability, which is below 1% for cis-regulatory loops.",
+      "summary": "A promoter controlled by the same enhancer inserted at different positions across a simplified regulatory landscape produces RNA in clusters of transcriptional bursts, and enhancer position controls how frequently these clusters appear: clusters are more frequent and more uniform across cells when the enhancer is close to the promoter [1]. Calibrating Micro-C against live imaging gives absolute looping probabilities for 65,929 loops in mouse embryonic stem cells, with cis-regulatory loops below 1% on average and CTCF-CTCF loops at 2.2% [2]. Functional enhancer-promoter pairs spend more time in proximity than non-functional pairs [3]. Enhancer and promoter activities combine multiplicatively, explaining 82% of variance in a 1,000 by 1,000 reporter assay [5], and average transcription-factor occupancy is linearly related to promoter activity [6].\nWhat is new is a specific decomposition: if each productive contact is followed by a burst cluster of characteristic size, then linear distance, weak relay enhancers and enhancer cooperativity should all act as multipliers of contact rate. In a synthetic distance series, a weak enhancer placed between a strong enhancer and the promoter raised reporter expression and let the strong enhancer act over greater distance [4], as expected if a relay raises the probability of a productive contact per unit time.\nKey test: combine burst-cluster statistics with calibrated loop probabilities for the same enhancer-promoter pair at several distances. The hypothesis predicts that cluster amplitude (RNA molecules per cluster) is invariant, while cluster frequency scales with absolute contact probability; a change in cluster amplitude with distance or with a relay enhancer would refute it.",
+      "evidence": [
+        {
+          "heading": "Enhancer position sets burst-cluster frequency",
+          "text": "Live-cell imaging of a promoter under the same enhancer placed at different positions in a simplified landscape showed that RNA production occurs in clusters of bursts and that enhancer position mainly controls the frequency of these clusters, which are more frequent and more uniformly distributed across cells when the enhancer is genomically close than when it is far away [1]. Mathematical modelling indicated that the enhancer modulates the promoter's ability to transition from a basal transcriptional state to a regime in which clusters of bursts become more frequent, a frequency-modulation mode rather than a change in the basal burst size [1]."
+        },
+        {
+          "heading": "Absolute looping probabilities are small",
+          "text": "By calibrating Micro-C with live-imaging data, absolute looping probabilities were obtained for 65,929 loops in mouse embryonic stem cells: mean pairwise looping probability 1.2%, maximum 25%, with CTCF-CTCF loops stronger than cis-regulatory loops (2.2% versus below 1%) [2]. Functional enhancer-promoter pairs spend more time in close proximity than non-functional pairs, and promoter-proximal paused RNA polymerase II partly stabilises these interactions [3]. Rare contacts imply that regulatory output is a rate problem: contacts are discrete events, and the yield per event is a separate parameter."
+        },
+        {
+          "heading": "Multiplicative logic leaves room for a per-contact quantum",
+          "text": "In a 1,000 by 1,000 enhancer-promoter reporter assay, intrinsic enhancer and promoter activities multiplied to determine RNA output (R2 = 0.82) [5], and single-molecule footprinting showed that average transcription-factor occupancy linearly determines promoter activity, with activation domains recruiting cofactors that destabilise nucleosomes [6]. In mESC, increasing enhancer-promoter distance lowered expression, and placing a weak enhancer between a strong enhancer and the promoter increased expression, letting the strong enhancer act over larger distances [4]. None of these studies separated how many contacts occur from how much each contact produces."
+        }
+      ],
+      "limitations": [
+        "MS2 or PP7 stem-loops used for live imaging can alter elongation and RNA processing, so measured cluster amplitudes may be reporter-specific.",
+        "A cluster of bursts is defined by imaging thresholds; an apparent frequency change could arise from misclassification of merged or partial clusters unless fitted with an explicit renewal model.",
+        "Absolute loop probabilities were calibrated in mESC with a particular labelling geometry [2] and may not transfer to human cells or to native, multi-enhancer loci.",
+        "The synthetic landscape used in [1] and [4] is minimal; at native loci facilitator elements and additional enhancers may change contact duration rather than only its frequency.",
+        "Contact duration, not only frequency, could differ with distance; if dwell time rises with proximity, the per-contact quantum may appear to change."
+      ],
+      "followups": [
+        "Measure cluster amplitude and inter-cluster interval for one enhancer at three or more distances and test whether only the interval scales with absolute loop probability.",
+        "Insert a weak relay enhancer into the synthetic distance series and ask whether it raises cluster frequency without changing cluster size.",
+        "Use calibrated Micro-C plus live imaging to test whether enhancer strength changes contact probability, per-contact output, or both.",
+        "Test whether promoter class, housekeeping versus variable, sets the per-contact quantum while enhancer strength sets frequency, or the reverse."
+      ],
+      "data_sources": [
+        "GEO: Micro-C and live-imaging-derived burst statistics for mouse embryonic stem cell enhancer-promoter reporter loci",
+        "4DN Data Portal: calibrated loop probability tables and Micro-C maps",
+        "ENCODE: enhancer and promoter annotations across cell types",
+        "GEO or Zenodo: synthetic reporter datasets for enhancer distance series"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["enhancer", "transcriptional bursting", "3D genome", "stochastic gene expression", "promoter"],
+      "bridge": "Computation & Engineering: renewal-process and shot-noise theory of stochastic transcription",
+      "related": ["MOL-11-10", "MOL-11-18"]
+    },
+    {
+      "id": "MOL-11-12",
+      "refs": ["X13113", "T01353", "X15746", "P01245", "M08323", "X18522", "K00192"],
+      "title": "Nuclear deformation tunes CTCF boundary permeability and rewires enhancer contacts through DNA tension",
+      "card_short": "Mechanically gated TAD boundaries",
+      "card_text": "Stretched or confined nuclei deform the chromatin fibre and change tension at CTCF anchors, which are tension-dependent blocks to cohesin. The conjecture is that mechanically deformed nuclei have altered TAD boundary permeability and altered enhancer-promoter contacts, turning matrix mechanics into rewiring of the regulatory landscape.",
+      "significance_if_true": "Matrix stiffness, confinement and contraction shape cell fate, fibrosis and metastasis, but how physical force reaches the regulatory genome is only partly known. If the tension sensitivity of CTCF, observed on single DNA molecules, operates inside intact nuclei, TAD boundaries become mechanically tunable gates rather than fixed genetic elements. That would link nuclear mechanics directly to enhancer choice in cardiomyopathy, immune-cell migration and tumour invasion, and would make boundary insulation a measurable mechanical phenotype.",
+      "conjecture": "In mammalian cells, nuclear deformation from confinement or matrix mechanics is transmitted as DNA-fibre tension to CTCF anchors; stretched, high-tension nuclei should show stronger boundary insulation and more compact loop domains, whereas rounded, low-tension nuclei should lose insulation at single-CTCF boundaries and gain ectopic enhancer-promoter contacts, reversing within about an hour of release.",
+      "summary": "CTCF anchored at convergent sites halts loop-extruding cohesin and so defines TAD boundaries, but single-molecule experiments show that it is more than a passive roadblock: CTCF blocks diffusing and extruding cohesin, depends on DNA tension, changes extrusion direction and can induce loop shrinkage, so boundary permeability is modulated by tension [1]. In cardiomyocytes, nuclear strain maps correlate spatially with H3K9me3-marked chromatin, which moves to the nuclear border during maturation; reducing nuclear deformation by environmental stiffening or by disrupting LINC complexes abrogates this reorganisation [2]. Live imaging across Drosophila tissues and human effector T cells shows active and repressed chromatin forming a peripheral layer, and lamin A/C gain collapses chromatin to the centre while reducing active chromatin [3].\nThe new step is to put these observations on one mechanical axis. DNA tension at a CTCF anchor is set locally by the extruding cohesin and by the state of the chromatin fibre, which is plausibly altered when the nucleus is stretched or compressed. If so, the deformation that repositions heterochromatin should also change the outcome of extrusion at boundaries. Nuclear deformation is locked for about an hour by fibrillar adhesions and a vimentin-plectin 1f tether [4], so the effect should follow that timescale. Confined migration through hydrogel channels deforms nuclei reversibly with a reduction in volume [6], and migrating neural crest cells meet a gradient of confinement and nuclear deformation along the embryo [5]. Boundary disruption rewires enhancers and causes limb malformations [7], so even modest permeability changes could alter developmental enhancer usage.",
+      "evidence": [
+        {
+          "heading": "CTCF is a tension-dependent extrusion barrier",
+          "text": "Single-molecule imaging showed that CTCF is sufficient to block diffusing cohesin and loop-extruding cohesin in vitro, acts asymmetrically, and requires DNA tension; it also regulates extrusion by changing its direction and inducing loop shrinkage [1]. The authors concluded that CTCF is an active regulator rather than a simple barrier, and that the permeability of TAD boundaries can be modulated by DNA tension [1]. This makes tension at the anchor a parameter of boundary strength, not a fixed sequence property."
+        },
+        {
+          "heading": "Nuclear mechanics repositions marked chromatin",
+          "text": "In contracting cardiomyocytes, full-field nuclear strain maps correlated spatially with H3K9me3-marked chromatin, which reorganised towards the nuclear border during maturation; stiffening the environment or disrupting LINC complexes reduced deformation, abrogated the reorganisation and dissociated H3K9me3 chromatin from the periphery [2]. In live Drosophila tissues and in human effector T cells and neutrophils, active and repressed chromatin separate into a peripheral layer, and lamin A/C upregulation collapses chromatin towards the centre while reducing the level of active chromatin [3]."
+        },
+        {
+          "heading": "Deformation is slow, reversible and present in vivo",
+          "text": "Fibrillar adhesions anchored through vimentin and plectin 1f lock the nucleus in a deformed conformation and set the timescale of the mechanical response and YAP signalling to about 1 h, acting as a low-pass filter on mechanotransduction [4]. Mesenchymal cancer nuclei in compliant hydrogel channels deform reversibly with a reduction in volume, and migration speed and transition frequency depend biphasically on channel width, peaking near nuclear diameter [6]. In migrating zebrafish neural crest, tissue confinement scales with nuclear deformation and LaminB2 level tunes deformability [5]. Disrupting a CTCF boundary in the WNT6/IHH/EPHA4/PAX3 locus rewires limb enhancers and causes limb malformations [7], showing how much enhancer assignment depends on boundary integrity."
+        }
+      ],
+      "limitations": [
+        "The tension dependence of CTCF was established on naked DNA with purified components [1]; nucleosomes, CTCF partners and RNA may buffer or reverse the effect inside chromatin.",
+        "Deforming a nucleus also changes cell shape, actin tension and YAP activity [4]; any boundary change could be a downstream transcriptional effect rather than direct mechanotransduction.",
+        "Matrix stiffening and LINC disruption reduce nuclear deformation in cardiomyocytes [2], but other cell types respond differently, so the sign of the effect may be cell-type specific.",
+        "Boundary permeability measured by Hi-C or Micro-C is an ensemble average; a small increase in bypass frequency could be invisible unless single-cell conformation methods are used.",
+        "Confinement and hydrogel models deform nuclei by different geometries [5,6], and one may compress while the other stretches, so they need not produce the same sign of tension change."
+      ],
+      "followups": [
+        "Measure Micro-C and CTCF ChIP-seq in mESC or fibroblasts on soft versus stiff matrices, or compressed in microfluidic channels, and score insulation at single-CTCF boundaries.",
+        "Ask whether the vimentin-plectin axis is required for mechanically induced boundary changes, using the adhesion-timed perturbation that sets the 1 h timescale.",
+        "Test whether a tension-insensitive CTCF variant, or a boundary with multiple CTCF sites, resists mechanically induced bypass.",
+        "Use the zebrafish neural crest confinement gradient to ask whether boundary permeability changes along the anteroposterior axis."
+      ],
+      "data_sources": [
+        "GEO: Hi-C, Micro-C and ChIP-seq datasets from cells on soft versus stiff matrices and under confinement",
+        "4DN Data Portal: Hi-C and Micro-C maps for nuclear-shape perturbations",
+        "ENCODE: CTCF ChIP-seq and ATAC-seq for chosen cell types",
+        "GEO or ArrayExpress: zebrafish neural crest confinement RNA-seq datasets",
+        "GEO: lamin A/C and LINC perturbation datasets for mechanical controls"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["3D genome", "nuclear mechanics", "CTCF", "TAD boundary", "mechanotransduction"],
+      "bridge": "Matter & Energy: nuclear mechanotransduction and tension-gated polymer barriers",
+      "related": ["MOL-11-13", "MOL-11-10"]
+    },
+    {
+      "id": "MOL-11-13",
+      "refs": ["T00051", "X22233", "G01137", "X08911", "K00192", "K00087", "K00085"],
+      "title": "Age-related decline in TAD-scale co-regulation is the accumulating footprint of post-repair chromatin fatigue",
+      "card_short": "TADs accumulate repair fatigue with age",
+      "card_text": "Topologically associating domains are co-regulated gene neighbourhoods whose coherence fades with age. A single repaired double-strand break can leave heritable topological damage within its domain, so the proposal is that repeated breaks, especially after chemotherapy, gradually depress co-regulation domain by domain.",
+      "significance_if_true": "Ageing is accompanied by global changes in gene expression whose causes are disputed between cell-intrinsic programmes, somatic mutation and epigenetic drift. If individual DNA breaks leave durable topological scars that accumulate over a lifetime, genome architecture becomes a record of damage history and a potential ageing biomarker. It would also predict delayed effects of radiotherapy and chemotherapy on developmental and stem-cell programmes, and suggest DNA-repair fidelity as a lever to preserve chromosome-scale regulatory coherence.",
+      "conjecture": "A measurable part of the age-related decline in TAD-scale co-regulation is the cumulative footprint of heritable post-repair chromatin fatigue: within a tissue, TADs whose genes show the steepest loss of co-regulation with age will be those with the highest lifetime double-strand-break burden, and a single DSB in an isogenic cell will lower co-regulation only for genes in the damaged TAD.",
+      "summary": "Using consensus TAD maps for human and mouse and a foundation model trained on 33 million transcriptomes, Liang et al. found that TADs are regions of elevated co-regulation; this TAD-linked enhancement is strongest in early development and declines with ageing, while cancer cells show distinct TAD usage that shifts with chemotherapy [1]. Their interpretation is probabilistic rather than deterministic, leaving open what erodes domain-level coupling. Separately, a single double-strand break (DSB) inside a TAD harbouring conformation-sensitive genes left lasting chromatin alterations after repair, including topological rearrangements and loss of local RNAs, and these features were transmitted to daughter cells as heritable impairment of gene expression, termed post-repair chromatin fatigue [2].\nHere the two findings are connected. Post-repair fatigue shows that repair does not restore the naive domain; the foundation-model result shows that domain-level co-regulation has a measurable decline with age and responds to a treatment that can damage DNA. If fatigued domains persist in stem and progenitor cells, they should be inherited clonally. Long-range topology is also not neutral for damage: replication stress builds CTCF-anchored heterochromatin loops that shield stalled forks, and these are especially important in BRCA2-deficient cells [4], while disruption of TAD hierarchy by NIPBL haploinsufficiency activates cryptic promoters and oncogenes [3]. Domain damage is therefore both generated by replication stress and consequential for expression.\nConfirming observations would be: in aged human and mouse tissues (GTEx [6]; Roadmap epigenomes [7]), TADs with the greatest age-related drop in co-regulation carry more somatic mutation clusters; and in isogenic cells, a single Cas9-induced DSB lowers co-regulation among genes of the damaged TAD but not of flanking TADs, for many divisions.",
+      "evidence": [
+        {
+          "heading": "TAD co-regulation fades with age",
+          "text": "Across human and mouse consensus TAD maps, a foundation model trained on 33 million transcriptomes defined a contextual similarity metric under which TADs are regions of elevated co-regulation [1]. The TAD-linked enhancement was strongest during early development and declined with ageing, while cancer cells showed distinct TAD usage that shifted with chemotherapy [1]. Because the framework is probabilistic, the cause of the age-dependent loss is open, but the shift with chemotherapy shows that the metric responds to treatment that includes DNA-damaging agents [1]."
+        },
+        {
+          "heading": "One break leaves heritable topological damage",
+          "text": "A single DSB within a TAD carrying conformation-sensitive genes produced lasting alterations that persisted after repair: topological rearrangements and loss of local RNA species [2]. These features were passed to daughter cells and manifested as heritable impairments of gene expression, called post-repair chromatin fatigue [2]. The result establishes that a domain can carry a memory of damage independent of the mutation that initiated it."
+        },
+        {
+          "heading": "Topological insults occur often and matter for regulation",
+          "text": "Replication stress induces transient chromatin loops enclosing de novo heterochromatin around stalled forks at convergent CTCF sites, with G9a-dependent H3K9me3 on nascent DNA; these loops protect forks from nucleases and are especially critical in BRCA2-deficient cells [4]. Loss of one NIPBL allele reorganises TAD hierarchy and activates alternative promoters at long terminal repeats of transposable elements, driving oncogene activation [3]. Earlier, disruption of a CTCF-associated boundary was shown to rewire enhancer-promoter contacts and cause limb malformations [5]. Topological insults therefore arise during normal replication and can have large regulatory consequences."
+        }
+      ],
+      "limitations": [
+        "The age-related decline in TAD co-regulation [1] could reflect changing cell-type composition with age rather than damage accumulating within cells.",
+        "TADs are resolution-dependent and boundary definitions vary; a consensus map can dilute changes that occur at sub-TAD scale.",
+        "Most DSBs are repaired faithfully; post-repair fatigue was shown for a single engineered break at particular loci [2], so its frequency and persistence genome-wide are unknown.",
+        "In cancer, chemotherapy-associated TAD usage could reflect selection of pre-existing clones rather than damage-induced change [1].",
+        "GTEx [6] and Roadmap epigenomes [7] are largely adult or postmortem samples, so cross-sectional age differences may not isolate a causal trajectory."
+      ],
+      "followups": [
+        "In isogenic cells, induce a single break per TAD with CRISPR-Cas9 and measure domain-level co-regulation over 20 to 30 divisions using the foundation-model similarity metric.",
+        "Ask whether TADs with the strongest fatigue are those whose repair required error-prone pathways or occurred in late-replicating domains.",
+        "Compare in vitro aged or chemotherapy-pulsed stem cells with untreated controls for TAD-level transcriptional decoupling.",
+        "Test whether improving repair fidelity or shielding replication forks prevents age-related loss of co-regulation."
+      ],
+      "data_sources": [
+        "GTEx v8: 15,201 RNA-seq samples from 49 tissues of 838 donors with ages, for age-stratified co-regulation analysis",
+        "Roadmap Epigenomics: 111 reference epigenomes and chromatin states for TAD annotation",
+        "TCGA: tumour and treated-sample transcriptomes for TAD usage before and after chemotherapy",
+        "GEO: DSB-induction, post-repair chromatin and clonal lineage-tracing datasets",
+        "4DN Data Portal: Hi-C and Micro-C maps for defining consensus TADs"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["3D genome", "TAD", "aging", "DNA repair", "somatic mutation"],
+      "bridge": "Biomedicine: somatic-mutation accumulation and clonal-selection models of ageing",
+      "related": ["MOL-11-12", "MOL-11-17"]
+    },
+    {
+      "id": "MOL-11-14",
+      "refs": ["X19071", "M07778", "G00934", "G00935", "G01667", "G00963", "X02173", "M07401"],
+      "title": "RNA-tethered CTCF anchors form an extrusion-independent class of cell-type-specific chromatin loops",
+      "card_short": "RNA-tethered anchors bypass extrusion",
+      "card_text": "After mitosis, and even without cohesin-driven extrusion, some active promoters and strong enhancers still sit in loops. The proposal is that CTCF sites bound by nascent RNAs, directly or through R-loops, anchor a class of loops maintained by transcription rather than built by NIPBL-driven extrusion.",
+      "significance_if_true": "Most developmental and disease-associated enhancers sit at cell-type-specific loops, but it is contested whether these loops are built by cohesin extrusion or by transcription itself. A class of CTCF anchors that depends on RNA rather than on extrusion would give cells a way to lock in lineage-specific loops when extrusion is limiting, as at mitotic exit, in early development and in oncogene activation. It would also make noncoding RNAs and R-loops at CTCF sites determinants of genome architecture that could be targeted.",
+      "conjecture": "CTCF anchors that bind cell-type-specific nascent RNAs, directly through ZF1 or indirectly through R-loops, maintain chromatin loops independently of NIPBL-driven loop extrusion; consequently, the loops that survive NIPBL or RAD21 depletion during mitotic exit will be enriched for RNA-tethered CTCF sites and will be dissolved by local RNase H treatment.",
+      "summary": "CTCF interacts with endogenous RNAs, and deleting its ZF1 RNA-binding region disrupts chromatin loops in mouse embryonic stem cells; during the transition from embryonic stem cells to neural progenitors, CTCF with a deleted ZF1 fails to maintain cell-type-specific loops and misregulates neuronal genes, and truncating two NPC-specific RNA partners, Podxl and Grb10, disrupts loops in cis [1]. In acute myeloid leukaemia, the lncRNA HOTTIP binds a fraction of CTCF sites and recruits CTCF, cohesin and R-loop machinery; these R-loops reinforce the boundary and TAD, and targeting RNase H to a boundary CTCF site impairs boundary activity and enhancer-promoter interactions [2]. Transcription can also create insulation locally: RNA polymerase II removal produces gained loops with new or rewired CTCF anchors, showing that polymerase antagonises extrusion [5], and in Drosophila embryos inhibiting elongation weakens insulation at active promoters [6].\nThe prevailing view is that cell-type-specific loops are products of cohesin extrusion anchored at CTCF. During mitotic exit, however, most loops fail to reform after RAD21 loss while a minority persists, and these cohesin-independent loops are linked to active promoters, strong enhancers and H3K27ac mitotic bookmarking [3]. When NIPBL is degraded, structural loop formation is impaired in proportion to loop length, yet most cis-regulatory loops, regardless of length, still form, with delayed kinetics only among a subset of weak CRE contacts [4]. What determines which cis-regulatory contacts need extrusion is not known.\nThe hypothesis identifies RNA-tethered CTCF anchors as one such class. It predicts that regenerated cohesin-independent or NIPBL-independent loops after mitosis coincide with transcription restart and R-loop or ZF1-dependent CTCF occupancy at these anchors, and that RNase H targeting or ZF1 deletion removes these short cis-regulatory loops while leaving long structural loops intact. Not every RNA-dependent contact is a CTCF anchor: silencing the Myrlin enhancer RNA leaves the Myb enhancer hub intact [7], and transcription-driven boundaries can arise de novo at switch regions [8].",
+      "evidence": [
+        {
+          "heading": "CTCF uses RNA to keep cell-type-specific loops",
+          "text": "Deletion of the ZF1 RNA-binding region of CTCF disrupts chromatin loops in mouse embryonic stem cells, and during ESC-to-NPC differentiation it fails to maintain cell-type-specific loops, dysregulating neuronal genes [1]. NPC-specific RNAs interacting with CTCF-ZF1 were identified, and truncating two coding RNAs, Podxl and Grb10, disrupted chromatin loops in cis, similar to the disruption seen with CTCF lacking ZF1 [1]."
+        },
+        {
+          "heading": "R-loops reinforce CTCF boundaries",
+          "text": "In AML cells, HOTTIP lncRNA binds and regulates a fraction of CTCF-binding sites, recruiting CTCF, cohesin and R-loop regulators to form R-loops, and HOTTIP-mediated R-loops reinforce the CTCF boundary and TAD [2]. Deleting the boundary CTCF site or targeting RNase H to eliminate R-loops impaired boundary activity, reduced enhancer-promoter interactions and beta-catenin target expression, and mitigated leukemogenesis in xenografts [2]. This shows an RNA-R-loop mechanism that stabilises boundary activity, although cohesin was co-recruited in this setting."
+        },
+        {
+          "heading": "What survives without extrusion",
+          "text": "During mitotic exit, most loops fail to reform after acute RAD21 depletion in mESC; the few cohesin-independent loops are linked to active promoters, strong enhancers and H3K27ac mitotic bookmarking [3]. Upon NIPBL degradation, structural loops fail in proportion to their length, whereas most cis-regulatory loops form normally regardless of length, with delayed kinetics only among a subset of weak CRE contacts [4]. RNA polymerase II antagonises loop extrusion and is required for enhancer-promoter contact formation [5], and inhibiting elongation in fly embryos weakens insulation at active promoters [6]. Transcription also builds boundaries de novo at immunoglobulin switch regions [8], while the enhancer RNA Myrlin can be silenced without disturbing the Ldb1-dependent Myb enhancer hub [7]."
+        }
+      ],
+      "limitations": [
+        "RNase H targeting or ZF1 deletion removes many RNA-dependent interactions at once; specificity requires testing individual anchor RNAs, which is possible for only a few loci.",
+        "The loops that persist after RAD21 or NIPBL loss are a small minority, so enrichment of RNA-tethered anchors could be weak and limited by loop-calling sensitivity.",
+        "CTCF-ZF1 binding and R-loops may overlap, with R-loop formation displacing ZF1, so they may be one mechanism rather than two independent anchors.",
+        "The Myrlin example [7] shows that transcription of an enhancer RNA is not sufficient to explain loop maintenance, so the hypothesis is restricted to CTCF-bound anchors.",
+        "Mitotic bookmarking by H3K27ac and paused polymerase could itself explain persistent loops [3] without any role for RNA at CTCF sites."
+      ],
+      "followups": [
+        "In RAD21- or NIPBL-depleted cells during mitotic exit, overlap residual loop anchors with CTCF-ZF1 binding sites and R-loop mapping.",
+        "Test whether dCas9-targeted RNase H at a CTCF anchor removes the loop, and whether tethering a short nascent RNA restores it.",
+        "Ask whether ZF1 deletion changes short cis-regulatory loops more than long structural loops.",
+        "Check whether RNA-tethered anchors can form in a cell-free system without cohesin."
+      ],
+      "data_sources": [
+        "GEO: RAD21 dTAG and NIPBL dTAG Micro-C and CUT&RUN datasets; CTCF-ZF1 RNA datasets",
+        "ENCODE: CTCF ChIP-seq, eCLIP and nascent RNA data for human cell lines",
+        "GEO: R-loop mapping datasets in AML and in ESC/NPC lines",
+        "4DN Data Portal: Micro-C maps for mitotic exit time courses",
+        "GEO: AML xenograft transcriptome data from HOTTIP perturbation"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["3D genome", "CTCF", "RNA", "R-loop", "enhancer"],
+      "related": ["MOL-11-10", "MOL-11-11"]
+    },
+    {
+      "id": "MOL-11-15",
+      "refs": ["X12458", "G01553", "G01137", "M07220", "M06588", "E02353", "K00192"],
+      "title": "Satellite-repeat divergence creates architectural Dobzhansky-Muller incompatibilities in mammalian hybrids",
+      "card_short": "Satellite repeats as speciation barriers",
+      "card_text": "Hybrid mouse oocytes fail to condense chromosomes because pericentromeric satellites from one species soak up condensin II. The proposal is that rapidly evolving repeats act as sinks for a limited pool of structural-maintenance proteins, so hybrids that inherit different repeat loads mis-segregate chromosomes.",
+      "significance_if_true": "Reproductive isolation is usually studied as incompatibility between protein-coding genes or regulatory sequences. If the repetitive, rapidly evolving parts of the karyotype can cause incompatibility merely by consuming a limiting architectural protein, speciation genetics must take chromosome architecture into account, with consequences for hybrid sterility, aneuploidy and karyotype evolution. It would also suggest that copy-number variation at repeats, such as pericentromeric satellites, could be an under-appreciated modifier of genomic instability in humans.",
+      "conjecture": "Species-specific satellite repeats act as sinks that titrate a limiting pool of condensin or cohesin; in hybrids, or in individuals whose repeats have expanded, the resulting shortage destabilises chromosome condensation or TAD boundaries at specific loci, making repeat divergence an architectural form of Dobzhansky-Muller incompatibility and a source of aneuploidy.",
+      "summary": "F1 hybrid female mice from Mus musculus domesticus and Mus spretus show chromosome decondensation and mis-segregation in oocytes, reducing fertility. Decondensation is most prominent at pericentromeric major satellites, which are highly abundant at M. m. domesticus centromeres; condensin II is reduced on hybrid oocyte chromosomes, NCAPG2 is reduced in the nucleus in prophase, and overexpressing NCAPG2 rescues both decondensation and egg aneuploidy [1]. Major satellites also further reduce condensin II levels locally, explaining why this region is especially prone to decondensation [1]. Comparative single-haplotype cat genomes show that structurally dynamic repeats evolve unusually fast: the X-linked macrosatellite DXZ4 evolves faster than 99.5% of the genome and has been linked to felid hybrid incompatibility [2].\nThese observations suggest a titration model: a repeat array binds or catalyses loading of a structural-maintenance protein and so reduces the pool available elsewhere. SMC complexes share a common DNA-capture logic [5], and a cohesin hinge mutant that still extrudes loops has lost the ability to be stopped by CTCF boundaries [4], showing that one change can uncouple architectural functions. A recent synthesis argues that 3D genome organisation is an underexplored axis of genome evolution [6].\nThe new claim generalises the mechanism: any repeat class that recruits condensin or cohesin can become an architectural incompatibility, and the phenotype should depend on repeat copy number in trans. Predictions: in F1 hybrids, reducing the M. m. domesticus satellite array or increasing NCAPG2 dosage should restore condensation; in humans, large pericentromeric expansions should modify aneuploidy and boundary-dependent expression. Because boundary disruption rewires enhancers [7] and NIPBL haploinsufficiency reorganises TAD hierarchy [3], partial titration of architectural proteins is expected to hit boundaries first.",
+      "evidence": [
+        {
+          "heading": "Hybrid oocytes fail at major satellites",
+          "text": "In F1 hybrid oocytes from M. m. domesticus and M. spretus, species divergence in condensin regulation and centromere organisation drives chromosome decondensation and mis-segregation, reducing female fertility [1]. Decondensation was especially prominent at pericentromeric major satellites, which are abundant at M. m. domesticus centromeres; NCAPG2 was reduced in the nucleus in prophase, and overexpressing NCAPG2 rescued decondensation and egg aneuploidy [1]. Major satellites also lowered condensin II locally [1]."
+        },
+        {
+          "heading": "Repeats that evolve faster than the rest of the genome",
+          "text": "Phasing the genomes of three interspecies F1 hybrids produced near-gapless single-haplotype assemblies for five cat species [2]. Cat genomes showed a paucity of segmental duplications relative to great apes, yet the X-linked macrosatellite DXZ4 evolves faster than 99.5% of the genome, clarifying its role in felid hybrid incompatibility [2]. Repeat arrays are therefore a rapidly diverging component of chromosomal architecture."
+        },
+        {
+          "heading": "Architectural proteins are limiting and their functions separable",
+          "text": "A cohesin hinge mutant can still extrude loops but cannot mediate sister-chromatid cohesion and also cannot be stopped by CTCF boundaries, suggesting that boundary stopping and cohesion share a transient hinge-opening step [4]. Cohesin loop formation may also proceed by topological capture rather than extrusion under some conditions, and the same capture logic may extend to condensin and Smc5-Smc6 [5]. On the regulatory side, losing one NIPBL allele reorganises TAD hierarchy and activates LTR-linked alternative promoters in cancer [3], and disruption of a CTCF-associated boundary rewires limb enhancers [7]. Small reductions in the available pool should therefore show up first at boundary and condensation functions."
+        }
+      ],
+      "limitations": [
+        "The rescue by NCAPG2 overexpression in mouse oocytes [1] occurs in meiosis with many other proteins; overexpression is pleiotropic, so rescue does not prove titration of a single limiting pool.",
+        "M. spretus and M. m. domesticus differ at many loci; satellite copy number is only one contributor to hybrid sterility and other incompatibilities may dominate.",
+        "The DXZ4-hybrid incompatibility link [2] is correlative; how a macrosatellite impairs hybrids is not established.",
+        "Titration predictions are hard to test because satellite arrays are collapsed in most short-read assemblies; only long-read single-haplotype assemblies resolve them.",
+        "Human pericentromeric satellite variation has been linked mainly to cancer and ageing rather than to fertility, so the extension to human disease remains speculative."
+      ],
+      "followups": [
+        "In F1 hybrid oocytes, test whether reducing the M. m. domesticus satellite array or adding NCAPG2 restores chromosome condensation and reduces aneuploidy.",
+        "Ask whether mitotic cells from hybrids, or from cells with engineered satellite expansions, show partial loss of condensin or cohesin from chromosomes.",
+        "Measure whether satellite copy-number divergence between species predicts the severity of hybrid chromosome phenotypes across mammals.",
+        "Use long-read assemblies of human pericentromeric arrays to ask whether expansion carriers show chromosome instability."
+      ],
+      "data_sources": [
+        "GEO: oocyte and embryo transcriptome and ChIP-seq datasets for mouse hybrids",
+        "SRA: long-read assemblies of mouse, cat and human genomes with complete satellite arrays",
+        "Human Pangenome Reference Consortium assemblies: complete centromeric and pericentromeric satellite arrays",
+        "TCGA: tumours with satellite repeat copy-number variation and aneuploidy",
+        "UCSC Genome Browser: satellite repeat annotations and copy-number tracks"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["3D genome", "condensin", "satellite repeats", "speciation", "aneuploidy"],
+      "bridge": "Evolution & Ecology: Dobzhansky-Muller incompatibilities applied to chromosome architecture",
+      "related": ["MOL-11-12", "MOL-11-16"]
+    },
+    {
+      "id": "MOL-11-16",
+      "refs": ["M06684", "G00907", "M02959", "X22486", "X16053", "E02353"],
+      "title": "Trans-homolog contacts license non-Mendelian methylation inheritance at mouse paramutable loci",
+      "card_short": "Trans contacts drive paramutation",
+      "card_text": "In Drosophila, an interchromosomal contact between homologous regulatory elements is enough to transmit an epigenetic state across generations. The proposal is that non-Mendelian methylation inheritance and paramutation mapped in mice require analogous allele pairing, and that breaking the contact restores Mendelian inheritance.",
+      "significance_if_true": "Whether acquired epigenetic states can be inherited in mammals, and by what mechanism, is one of the most contested questions in genetics. Non-Mendelian methylation inheritance accounts for about 7% of autosomal patterns in a recent long-read mouse study, but the mechanism is unknown. If allele pairing is the missing ingredient, paramutation becomes a predictable process that depends on 3D nuclear organisation, with implications for imprinted disease, non-genetic inheritance and crop or animal breeding where epialleles are selected.",
+      "conjecture": "Paramutation and other non-Mendelian methylation inheritance at transposable-element-containing loci in mice requires physical contact between homologous alleles in the germline; deleting the CTCF-anchored contact site or depleting cohesin in germ cells will convert the locus to Mendelian inheritance, whereas tethering the two alleles in trans will suffice to impose the methylated state.",
+      "summary": "In Drosophila, hemizygosity of the Fab-7 regulatory element triggers inheritance of H3K27me3 at the homologous locus on another chromosome, and mutating transcription factor binding sites within Fab-7 showed that Pleiohomeotic and GAGA factor are needed for establishment and maintenance, with GAGA factor mediating interchromosomal contacts [1]. Using an in vivo synthetic biology system to induce contacts, the authors showed that chromatin contacts alone can establish transgenerational epigenetic inheritance [1].\nIn mice, genome-wide long-read nanopore sequencing of liver and muscle showed that about 93% of autosomal epigenetic inheritance patterns followed Mendel's laws, but about 7% were non-Mendelian, with emergent patterns, sex-specific liver methylation, five seemingly new imprinted genes and a naturally occurring case of intergenerational paramutation over strain-specific transposable elements within Capn11 [2]. Engineered methylation at two CpG-island promoters in mouse embryonic stem cells was transmitted across multiple generations, reprogrammed in primordial germ cells and re-established after implantation [3]. In Arabidopsis, hypomethylation at transposable elements is recurrent, constrained by small RNAs from related copies and observed in more than 700 strains [4], while in zebrafish enhancer dememorization erases inherited methylation at CG-rich enhancers [5].\nThe new hypothesis transfers the Drosophila contact mechanism to mammals. Paramutation would require sequence-specific pairing of the homologous locus; in mice the candidates are CTCF-anchored sites at the strain-specific elements in Capn11 and Vps37c. Predictions: allelic pairing in germ cells at these loci, loss of paramutation when pairing is broken, and pairing at loci with emergent but not Mendelian patterns. The broader view that 3D genome organisation is an axis of genome evolution [6] makes trans contacts a candidate mechanism for transgenerational memory.",
+      "evidence": [
+        {
+          "heading": "Contacts alone can transmit epigenetic memory",
+          "text": "Hemizygosity of the Fab-7 regulatory element triggers inheritance of H3K27me3 at the homologous locus on another chromosome, producing heritable differences in eye colour [1]. Mutating transcription factor binding sites in Fab-7 showed that Pleiohomeotic and GAGA factor are needed for establishment and maintenance: Pleiohomeotic recruits PRC2 and GAGA factor mediates interchromosomal contacts between Fab-7 and its homologue [1]. An in vivo synthetic biology system that induces contacts showed that chromatin contacts alone can establish transgenerational epigenetic inheritance [1]."
+        },
+        {
+          "heading": "Non-Mendelian methylation in mice",
+          "text": "Long-read nanopore sequencing of mouse liver and muscle showed that about 93% of autosomal epigenetic inheritance patterns followed Mendel's laws, mainly driven by cis-acting methylation quantitative trait loci, whereas about 7% were non-Mendelian [2]. The study reported emergent patterns, sex-specific methylation in liver, five seemingly new imprinted genes, and intergenerational paramutation over strain-specific transposable elements within Capn11 and probably Vps37c [2]. Separately, engineered methylation at CpG islands of two metabolic genes in mouse embryonic stem cells was inherited across generations and re-established after reprogramming in primordial germ cells [3]."
+        },
+        {
+          "heading": "Epialleles are recurrent but constrained",
+          "text": "In Arabidopsis, transgenerational stability of induced hypomethylation at transposable elements was constrained by small RNAs from related copies, and analysis of more than 700 strains uncovered similar, recurrent hypomethylation at hundreds of such loci, often near genes [4]. Many natural epivariants were inherited without sequence change, although genetic factors modulate their recurrence or persistence [4]. In zebrafish, the methylome is inherited globally, but CG-rich enhancers become fully methylated in a process of enhancer dememorization, and depleting maternal dnmt1 derepresses adult tissue-specific genes and CG-rich enhancers, which gain ectopic TF binding and H3K4me3 [5]."
+        }
+      ],
+      "limitations": [
+        "The ~7% non-Mendelian patterns in mice [2] may partly reflect cis-acting methylation QTLs, genotype calling errors or artefacts at repeats; only Capn11 is a confirmed paramutation case.",
+        "Trans-homolog contact is documented in Drosophila [1]; mammalian somatic pairing is much more limited, and germline pairing may be transient and hard to detect.",
+        "GAGA factor and Pleiohomeotic have no clear mammalian equivalents, so the mammalian pairing factor remains unknown.",
+        "Any pairing observed at Capn11 could be a consequence rather than a cause of shared chromatin state, so loss-of-function pairing experiments are required.",
+        "Arabidopsis epialleles [4] are controlled by small RNAs and often lie near genes, a mechanism distinct from contact-mediated trans-sensing, so cross-species generalisation is uncertain."
+      ],
+      "followups": [
+        "Map contacts between the two Capn11 alleles in mouse germ cells with allele-resolved 4C or Oligopaint, comparing a paramutagenic and a non-paramutagenic cross.",
+        "Test whether deleting candidate CTCF sites at the Capn11 transposable element abolishes paramutation.",
+        "Induce an artificial trans contact between two homologous CpG-island targets, as done for Fab-7, to ask whether methylation can be imposed in trans.",
+        "Search long-read mouse and human cohorts for further paramutation-like behaviour at transposable elements and correlate it with 3D contact maps."
+      ],
+      "data_sources": [
+        "GEO: long-read nanopore methylation and RNA-seq datasets of mouse liver and muscle",
+        "GEO: 4C, Hi-C and allele-specific datasets in mouse germ cells and early embryos",
+        "GEO: Arabidopsis methylome datasets for more than 700 strains",
+        "GEO: zebrafish dnmt1-depletion methylome and ChIP-seq datasets",
+        "GEO: Drosophila Fab-7 synthetic contact datasets"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["epigenetic inheritance", "paramutation", "DNA methylation", "trans-homolog contacts", "transposable elements"],
+      "bridge": "Evolution & Development: trans-sensing from Drosophila Fab-7 transferred to mammals",
+      "related": ["MOL-11-17", "MOL-11-15"]
+    },
+    {
+      "id": "MOL-11-17",
+      "refs": ["X10080", "X11419", "X06528", "M10288", "X28828", "G01965", "G00963"],
+      "title": "The 4-cell replication-timing switch is built on NIPBL-cohesin re-establishment of chromatin domains",
+      "card_short": "Replication timing rides on TAD rebuilding",
+      "card_text": "Early mouse embryos replicate DNA uniformly until the 4-cell stage, when a somatic-like replication-timing program appears together with cohesin-loaded chromatin domains and replication stress. The proposal is that the timing program is built on the same cohesin scaffold that re-establishes TADs, so removing it prevents late replication and the breaks that follow.",
+      "significance_if_true": "Chromosome segregation errors in early embryos are a major cause of miscarriage and of mosaicism in IVF embryos, and they coincide with the emergence of a replication-timing program under slow fork speeds. If the timing program is assembled on the newly rebuilt cohesin scaffold rather than by an independent clock, the fragility of late domains is a direct consequence of how the 3D genome is rebuilt after fertilisation. That would connect architectural proteins to embryonic aneuploidy and suggest that partial attenuation of cohesin loading in this window might reduce replication stress.",
+      "conjecture": "The abrupt switch to a somatic-like replication-timing program at the 4-cell mouse embryo stage requires NIPBL-dependent cohesin loading and domain re-establishment: blocking cohesin loading during the two-to-four-cell transition will leave embryos with a uniform, flat replication program, and late-replicating domains will coincide with the domains that first acquire cohesin-dependent contacts.",
+      "summary": "After fertilisation the mouse embryo dissolves conventional TADs and rebuilds them slowly. CTCF occupies chromatin throughout early development, but cohesin binds poorly in one-cell embryos and then progressively increases from the two- to eight-cell stage, accompanying TAD establishment; transcription is hyperactive in this period and genic cohesin islands emerge over active gene bodies, acting as insulation boundaries that form contact domains with nearby CTCF sites [1]. In parallel, single-cell replication profiling shows that one- and two-cell embryos lack a replication-timing program and replicate the genome uniformly with very slow forks; at the four-cell stage a somatic-like program commences abruptly, forks remain slow, replication-stress markers rise, and break-type segregation errors follow at the four-to-eight-cell division with breakpoints enriched in late-replicating regions [2]. The program emerging in two-cell embryos correlates with transcription and compartmentalisation of both parental genomes, yet maternal Polycomb-modified chromatin replicates early despite being in the typically late B compartment [3].\nHere a causal ordering is proposed that has not been tested: the replication-timing program in the embryo is built on the NIPBL-cohesin scaffold that re-establishes domains. In human cells, RAD21 depletion loses long-range loops, upregulates genes involved in initiating DNA replication and disrupts replication timing [4], and loss of RIF1 eliminates the timing program and alters chromatin modifications and compartmentalisation in a manner magnified with successive cycles [5]. If embryonic chromatin is equally dependent on cohesin for timing, late replication should appear only in domains that have acquired cohesin-dependent contacts.\nNot every embryo uses the same route: in Xenopus, TAD establishment does not require zygotic transcription, but the remodeller ISWI is needed for de novo TAD formation [6], and in Drosophila loops emerge in an ordered way before zygotic genome activation [7]. The coupling to replication timing may therefore be a mammalian specialisation tied to slow fork speeds. Confirming results would be: residual timing in NIPBL-depleted embryos remains flat, and the late-replicating breakpoints of the four-to-eight-cell division map onto domains whose cohesin loading is completed last.",
+      "evidence": [
+        {
+          "heading": "Cohesin loading rebuilds mouse TADs",
+          "text": "In mouse early embryos, CTCF occupies chromatin throughout, whereas cohesin binds poorly in one-cell embryos, coinciding with TAD dissolution; cohesin binding then rises progressively from two- to eight-cell embryos with TAD establishment [1]. Strong genic cohesin islands emerge over active genes in this period; their formation requires hyperactive transcription, and they can act as insulation boundaries forming contact domains with nearby CTCF sites [1]."
+        },
+        {
+          "heading": "A replication-timing switch and break hotspots",
+          "text": "Single-cell replication maps showed that one- and two-cell embryos lack a replication-timing program and replicate gradually and uniformly with very slow forks; in four-cell embryos a somatic-like program started abruptly while forks stayed slow, S phase was extended and replication-stress and DNA-damage markers increased [2]. Break-type chromosome segregation errors then increased at the four-to-eight-cell division, with breakpoints enriched in late-replicating regions [2]. Zygotes also lacked a conventional timing program, which emerged in two-cell embryos and correlated with transcription and compartmentalisation of both parental genomes [3]."
+        },
+        {
+          "heading": "Cohesin and RIF1 couple timing to chromatin state",
+          "text": "In human cells, RAD21 depletion lost long-range loops, upregulated genes involved in initiating DNA replication and disrupted replication timing [4]. Loss of RIF1 nearly eliminated the replication-timing program, with widespread alterations in chromatin modifications and genome compartmentalisation, and the effects were magnified with successive cycles of altered timing [5]. In Xenopus, TAD establishment does not depend on zygotic transcription but requires the remodeller ISWI [6], and in Drosophila chromatin loops emerge before zygotic genome activation in an ordered sequence [7], so the architecture-timing coupling may differ among species."
+        }
+      ],
+      "limitations": [
+        "Cohesin loading and the timing switch both occur during two-to-eight-cell development, so their correlation in timing [1,2] does not establish causality.",
+        "Complete NIPBL removal blocks transcription and development, so partial attenuation is needed to avoid confounding from general transcriptional failure.",
+        "The replication-timing program in somatic cells can be altered by RIF1 loss [5] without direct engagement of cohesin, and embryonic initiation zones may use different mechanisms.",
+        "Early embryos yield limited material for Micro-C and Repli-seq, so single-cell methods bring noise and coverage limits.",
+        "Xenopus and Drosophila rebuild organisation on different schedules [6,7], and human pre-implantation embryos differ in the timing of zygotic genome activation, so the mouse result may not generalise."
+      ],
+      "followups": [
+        "Use maternal Trim-Away or an auxin-inducible degron in zygotes to partially reduce NIPBL between the two- and four-cell stages and measure replication timing by single-cell Repli-seq.",
+        "Compare the timing of cohesin loading and late replication domain by domain using low-input Micro-C and scRepli-seq on the same embryo stages.",
+        "Test whether the four-to-eight-cell division breakpoints [2] coincide with domains that acquire late replication and cohesin-dependent contacts last.",
+        "Ask whether hyperactive transcription or genic cohesin island formation is required for the timing switch using short transcriptional inhibitors."
+      ],
+      "data_sources": [
+        "GEO: single-cell Repli-seq and Micro-C datasets from mouse pre-implantation embryos",
+        "GEO: mouse embryo cohesin, CTCF, NIPBL and H3K4me3 ChIP-seq and nascent RNA datasets",
+        "GEO: auxin-inducible degron and Trim-Away embryo perturbation datasets",
+        "ENCODE: mESC compartment and replication-timing reference data",
+        "4DN Data Portal: mouse embryo Hi-C and Micro-C maps"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["3D genome", "replication timing", "preimplantation embryo", "cohesin", "chromosomal instability"],
+      "bridge": "Biomedicine: replication-stress aetiology of embryonic aneuploidy and IVF mosaicism",
+      "related": ["MOL-11-10", "MOL-11-16"]
+    },
+    {
+      "id": "MOL-11-18",
+      "refs": ["X15199", "X14152", "G00823", "G01609", "X11566", "K00192", "K00087", "K00085"],
+      "title": "Enhancer release and retargeting occurs only at enhancer-responsive, variable-expression promoters",
+      "card_short": "Retargeting is gated by promoter class",
+      "card_text": "When a promoter is lost, its enhancer can loop to a neighbouring promoter and switch it on. The proposal is that this happens only when the neighbour is a variable-expression promoter lacking built-in housekeeping activation motifs; such neighbours gain from the released enhancer, whereas housekeeping promoters stay buffered.",
+      "significance_if_true": "Most disease-associated variants lie in noncoding DNA, yet assigning causality to promoter or enhancer variants remains hard. If a promoter's class and its CTCF anchor determine whether its enhancer will be captured by a neighbour, the consequence of promoter loss becomes predictable from sequence and epigenomic annotations. That would improve interpretation of rare noncoding variants in monogenic disease and of somatic promoter mutations in cancer, and would guide therapies that aim to rewire enhancers.",
+      "conjecture": "Enhancer release and retargeting requires an enhancer-responsive neighbouring promoter: after loss of a preferred promoter, ectopic activation will occur at variably expressed promoters that lack GABPA/YY1-type built-in activation motifs and carry a promoter-proximal CTCF site, but not at neighbouring housekeeping promoters, whose intrinsic motifs make them insensitive to distal enhancers.",
+      "summary": "Functional loss of a preferred promoter can release its partner enhancer to loop to and activate an alternative promoter in the neighbourhood, a process called enhancer release and retargeting; promoter choice is determined by CTCF binding at promoters in a cohesin-dependent manner, and promoter-associated CTCF differs from boundary CTCF [1]. In parallel, a high-throughput reporter assay crossing 1,000 enhancer and 1,000 promoter sequences showed that intrinsic enhancer and promoter activities combine multiplicatively (R2 = 0.82), but promoter classes differ: housekeeping promoters carry built-in activating motifs for factors such as GABPA and YY1 that reduce their responsiveness to distal enhancers, whereas variably expressed promoters lack these motifs and are more responsive [2]. Enhancer effects also depend on cell state, with many enhancers acting strongly only during a differentiation transition [4], and the effect of a TF site on initiation depends on its position relative to the transcription start site [5].\nThe new claim links these strands: retargeting is not a general consequence of promoter loss but a promoter-class-specific event. When a preferred promoter is destroyed, the released enhancer can yield a gain only at a neighbour that is responsive to distal enhancers and competent to receive it, that is, a variable-expression promoter lacking built-in activation motifs and carrying a promoter-proximal CTCF site. Loss of a housekeeping promoter, or of a promoter surrounded only by housekeeping neighbours, should therefore be buffered. This fits the observation that so few noncoding monogenic variants have been assigned concrete mechanisms [3] and that boundary disruption can rewire enhancers during development [6].\nPublic resources such as GTEx v8 [7] and the 111 reference human epigenomes [8] make promoter class, promoter CTCF occupancy and neighbouring expression measurable across tissues. Testable now: promoter-loss eQTLs or sQTLs in GTEx should be accompanied by reciprocal upregulation of a neighbouring variable-expression promoter more often than of a housekeeping promoter, and paired reporter assays can test the rule directly.",
+      "evidence": [
+        {
+          "heading": "Enhancers can be released and retargeted",
+          "text": "Functional loss of a preferred promoter released its partner enhancer to loop to and activate an alternative promoter (or promoters) in the neighbourhood, a process termed enhancer release and retargeting [1]. Deletion, motif perturbation, mutation and dCas9-mediated CTCF tethering showed that promoter choice by an enhancer can be determined by CTCF binding at promoters in a cohesin-dependent manner [1]. Promoter-associated CTCF showed lower affinity than boundary CTCF, often lacked a preferred orientation and lacked a partnering CTCF at the cognate enhancer [1]."
+        },
+        {
+          "heading": "Promoter classes differ in enhancer responsiveness",
+          "text": "ExP STARR-seq crossing 1,000 enhancer and 1,000 promoter sequences in K562 cells found that most enhancers activated all promoters by similar amounts, and that intrinsic enhancer and promoter activities combined multiplicatively (R2 = 0.82) [2]. Two classes showed preferential effects: housekeeping promoters contain built-in activating motifs for factors such as GABPA and YY1 that reduce their responsiveness to distal enhancers, whereas variably expressed promoters lack these motifs and respond more strongly [2]."
+        },
+        {
+          "heading": "Why the rule matters for noncoding disease variants",
+          "text": "Sequence variants in promoters and enhancers are difficult to classify, and a 2026 review notes that the catalogue of noncoding monogenic disease variants still explains few concrete mechanisms [3]. Enhancer activity depends on cell state: a network-guided CRISPRi screen during hESC endoderm differentiation found many enhancers with strong effects mid-transition and weak effects after transition, and a model constrained by CTCF loops predicted functional enhancers better than contact frequency alone [4]. The effect of a TF site depends on its position relative to the transcription start site [5]. TAD boundary disruption that misplaces enhancers relative to promoters causes limb malformations [6], a precedent for large effects when enhancer targeting is altered."
+        }
+      ],
+      "limitations": [
+        "Enhancer release and retargeting was demonstrated for a few promoter deletions [1]; whether it generalises depends on how often neighbouring promoters are positioned to receive the released enhancer.",
+        "Housekeeping promoters are usually already near-maximal in activity, so apparent buffering could reflect an expression ceiling rather than true insensitivity to the released enhancer [2].",
+        "Multiplicative enhancer-promoter compatibility was measured with episomal reporters [2]; native chromatin context with facilitators can change the rules.",
+        "The hypothesis assumes local genomic neighbourhood, yet a released enhancer could act on a distal promoter in another loop and bypass the class rule.",
+        "Promoter-loss variants in GTEx are rare and their effects can be confounded by linkage disequilibrium with coding variants."
+      ],
+      "followups": [
+        "Build paired reporter assays in which a strong enhancer sits next to a housekeeping or a variable promoter, with and without a promoter-proximal CTCF site, and measure retargeting.",
+        "In GTEx and ENCODE, ask whether promoter-loss variants or eQTLs that lower a gene are accompanied by reciprocal upregulation of a neighbouring variable promoter more often than a housekeeping promoter.",
+        "Delete promoters upstream of an enhancer in cell lines and test whether the released enhancer activates a variable-expression or a housekeeping neighbour.",
+        "Ask whether removing the promoter-proximal CTCF site at a candidate recipient blocks retargeting."
+      ],
+      "data_sources": [
+        "GTEx v8: eQTL and sQTL data across 49 tissues for promoter-loss and neighbour expression analysis",
+        "ENCODE: promoter class annotation, CTCF ChIP-seq and enhancer-gene maps",
+        "Roadmap Epigenomics: 111 reference epigenomes and regulatory modules for tissue-specific promoter states",
+        "gnomAD and ClinVar: rare promoter-disrupting variants",
+        "GEO: CRISPRi enhancer perturbation datasets in hESC differentiation"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["enhancer", "promoter", "3D genome", "noncoding variants", "gene regulation"],
+      "bridge": "Biomedicine: GTEx/ClinVar clinical variant interpretation for enhancer retargeting",
+      "related": ["MOL-11-11", "MOL-11-14"]
+    }
+  ]
+}

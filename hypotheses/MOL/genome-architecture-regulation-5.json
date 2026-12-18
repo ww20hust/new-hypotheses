@@ -1,0 +1,553 @@
+{
+  "chapter": "genome-architecture-regulation",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MOL-11-37",
+      "refs": [
+        "G02014",
+        "X12342",
+        "M04319",
+        "G00646",
+        "G00823",
+        "G01563",
+        "X27097",
+        "G01617",
+        "K00008",
+        "K00085"
+      ],
+      "title": "Ultraconserved enhancers are conserved for embedded silencer function, not for their enhancer activity",
+      "card_short": "Constraint from hidden silencers",
+      "card_text": "Ultraconserved enhancers keep activating even after heavy mutagenesis, so perfect conservation must serve something else. Many may carry overlapping, cell-state-specific silencing elements whose disruption, not loss of activation, is what purifying selection removes.",
+      "significance_if_true": "This addresses a long-standing puzzle in comparative genomics: why sequences identical across hundreds of millions of years of vertebrate evolution survive dense mutation without losing tested enhancer activity. If their constraint reflects a second, repression-layer function, variant interpretation that scores only activating activity will misclassify disease variants in the noncoding genome, and silencer annotation becomes as important as enhancer annotation for diagnosing noncoding monogenic disease.",
+      "conjecture": "Most ultraconserved enhancers that keep activating activity after mutagenesis contain an overlapping, position-dependent repression module. Purifying selection depletes human variation across such elements because silencer-breaking variants reduce fitness even when enhancer output is unchanged; silencer-disruption scores should track population constraint better than activation-loss scores.",
+      "summary": "Comparative genomics has treated perfect human-rodent conservation as evidence that an enhancer sequence is finely tuned for activation. That view was challenged when 23 ultraconserved enhancers were mutagenised with 1,547 changes and nearly all (19/23, 83%) still drove reporter expression in transgenic mice, and replacement of endogenous enhancers with mutated alleles corroborated this resilience [1]. If activating output is robust to mutation, the constraint needs another explanation. Constraint scores from 76,156 human genomes show that depleted noncoding regions are enriched for regulatory elements and disease-associated variants, and that constrained regulatory elements tend to regulate constrained genes [2]. Tiling mutagenesis of the 10-kb MYC locus found that 67% of functionally essential base pairs are noncoding and strongly constrained in human populations despite limited cross-species conservation [3]. Massively parallel assays of REST-bound RE1 silencers show a sharp, position-dependent binding threshold, with 1,500 human variants altering silencing [4]. The new claim is that for the mutation-tolerant ultraconserved class, the hidden constraint target is an embedded silencer active in a specific cell state. Confirmation would be paired activation and repression assays of the same mutated elements in permissive and repressing states, with gnomAD depletion matching the silencer footprint rather than core enhancer motifs. Variants at loci whose genes are strongly constrained with complex regulatory landscapes [6] are a first test set.",
+      "evidence": [
+        {
+          "heading": "Mutagenesis leaves ultraconserved enhancers active",
+          "text": "Snetkova et al. subjected 23 ultraconserved enhancers to graded mutagenesis, introducing 1,547 mutations in total, and examined their activities in transgenic mouse reporter assays. Nearly all (19/23, 83%) still functioned as enhancers at one developmental stage, as did 5/9 (56%) of those retested later in development, and replacing endogenous enhancers with mutated alleles in mice corroborated this resilience [1]. Because known enhancer activity does not require perfect conservation, the authors suggested that additional regulatory or other functions contribute to sequence constraint. Which function, and in which cell state it is read out, was left open."
+        },
+        {
+          "heading": "Population constraint marks noncoding function",
+          "text": "Gnocchi, built from 76,156 gnomAD genomes, detects depletion of variation across the noncoding genome; constrained regions are enriched for known regulatory elements and for variants implicated in complex traits and disease, and more constrained regulatory elements tend to regulate more constrained genes [2]. gnomAD itself, with 125,748 exomes and 15,708 genomes and 443,769 high-confidence predicted loss-of-function variants, established tolerance-to-inactivation scoring for coding genes [9]. In the noncoding genome, base-pair resolution is now possible: SpRY-Cas9 tiling mutagenesis of the 10-kb MYC locus showed that 67% of functionally essential base pairs are noncoding, and these are strongly constrained in human populations yet show limited evolutionary conservation across species [3]."
+        },
+        {
+          "heading": "Silencers are precise, position-dependent and variant-sensitive",
+          "text": "A modified massively parallel reporter assay (MPRAduo) defined RE1 silencers genome-wide. REST binding has a minimal motif-intrinsic strength (m-value) above which cofactors colocalise and silence transcription; 1,500 human variants alter RE1 silencing, and non-canonical REST motifs act only when half sites are aligned with specific spacer lengths [4]. Silencer variants matter clinically: in hereditary congenital facial paresis type 1, heterozygous duplications and single-nucleotide variants within a neuron-specific GATA2 regulatory region include SNVs in a silencer that impair NR2F1 binding [8]. Yet a 2026 survey of monogenic promoter, enhancer and silencer variants notes that concrete examples of pathogenic silencer variants remain few and that pathogenicity is usually discussed in terms of activating function [5]."
+        },
+        {
+          "heading": "Trait genes sit in constrained, complex landscapes",
+          "text": "GWAS and cis-eQTL signals are systematically different: eQTLs cluster strongly near transcription start sites while GWAS hits do not; genes near GWAS hits are enriched for key functional annotations, strongly constrained and carry complex regulatory landscapes across tissues, whereas eQTL genes are depleted of most functional annotations and show relaxed constraint [6]. Screening 5,706 Alzheimer's disease and progressive supranuclear palsy GWAS variants by massively parallel reporter assay found 320 functional regulatory variants across 27 loci [7], leaving most trait variants without a molecular explanation. Roadmap Epigenomics showed that disease- and trait-associated variants are enriched in tissue-specific epigenomic marks [10]. If part of the constraint at these loci reflects embedded silencers, variant sets selected for reporter activation in one cell type will be depleted for the alleles under strongest selection."
+        }
+      ],
+      "limitations": [
+        "Population constraint is weaker in ultraconserved elements than in coding exons, so Gnocchi scores for a single element may be too noisy to align with silencer position without aggregating across many elements.",
+        "Ultraconservation may instead reflect functions unrelated to transcription, such as replication timing, nuclear organisation or DNA repair, which this hypothesis does not exclude.",
+        "Overlapping silencer and enhancer motifs could be coincidence rather than design; the prediction needs depleted positions to map specifically onto the repression footprint including its spacing rules, not onto any TF motif.",
+        "Transgenic reporter assays may lack co-repressors or chromatin context of the native locus, so the apparent resilience of activation might itself be an assay artefact.",
+        "Ultraconserved elements by definition lack human-specific sequence changes, so the test depends on mutagenised alleles rather than naturally occurring variation."
+      ],
+      "followups": [
+        "Run MPRAduo-style repression assays on the mutagenised ultraconserved enhancer alleles of Snetkova et al. in permissive and repressing cell states to ask whether activation tolerance coexists with loss of silencing.",
+        "Compare, base by base, Gnocchi depletion with mutagenesis tolerance and predicted silencer footprints across the 23 enhancers and a matched set of non-ultraconserved enhancers.",
+        "Test whether pathogenic noncoding variants in silencers, such as the HCFP1 silencer SNVs in the GATA2 regulatory region, map to positions that are mutation-tolerant for activation.",
+        "Engineer point changes that break the candidate silencer while preserving enhancer activity, and ask whether they produce phenotypes only under the relevant developmental or immune challenge."
+      ],
+      "data_sources": [
+        "gnomAD v4 and Gnocchi base-resolution noncoding constraint scores (76,156 genomes; depletion of variation)",
+        "ENCODE4 noncoding CRISPRi resource with predesigned guides for 3,275,697 candidate cis-regulatory elements",
+        "MPRAduo RE1 silencer dataset (1,500 human variants altering REST-dependent silencing)",
+        "Roadmap Epigenomics 111 reference epigenomes (histone marks and accessibility across tissues)",
+        "GEO: transgenic reporter and knock-in datasets for ultraconserved enhancer mutagenesis series"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "ultraconserved enhancers",
+        "silencers",
+        "purifying selection",
+        "variant interpretation"
+      ],
+      "related": [
+        "MOL-11-44",
+        "MOL-11-43"
+      ]
+    },
+    {
+      "id": "MOL-11-38",
+      "refs": [
+        "G01563",
+        "G01779",
+        "G00430",
+        "G00868",
+        "X11107",
+        "X28654",
+        "K00087"
+      ],
+      "title": "Missing heritability at noncoding loci is carried by transcriptional burst kinetics, not mean expression",
+      "card_short": "Noise QTLs fill the eQTL gap",
+      "card_text": "Most GWAS hits lie in noncoding DNA but mean-expression eQTLs explain few of them. Many risk variants may instead tune how often a promoter fires in bursts or how noisy its output is, effects invisible to averaged expression and missed by standard eQTL mapping.",
+      "significance_if_true": "If a large part of noncoding trait heritability acts through transcriptional dynamics rather than average transcript levels, then two decades of mean-based eQTL mapping have systematically missed causal variants at many GWAS loci. The payoff would be mechanistic: burst frequency and noise can be traced to enhancer number, enhancer-promoter distance and TF occupancy states, giving handles on noncoding risk and explaining why many GWAS genes look unconstrained and simple in expression atlases.",
+      "conjecture": "If a substantial fraction of noncoding trait variants not explained by mean cis-eQTLs acts by changing transcriptional burst frequency or cell-to-cell expression noise, allele-specific burst kinetics in single cells from heterozygous donors will recover trait-associated variants at loci far from transcription start sites, where mean eQTLs are depleted, and at genes with multiple distal enhancers.",
+      "summary": "GWAS signals implicate noncoding variants, yet cis-eQTLs explain only a small fraction of them, and the two signals differ systematically: eQTLs cluster near transcription start sites whereas GWAS hits do not, falling instead near constrained genes with complex regulatory landscapes across tissues [1]. Brain splicing QTLs recover part of the gap: about 61% of sQTL-linked genes for 12 brain traits were not discoverable with eQTL data [2]. Yet both approaches, like GTEx v8 (15,201 RNA-seq samples, 49 tissues, 838 donors) [7], read averaged abundance. Single-cell and single-molecule work shows what averaging hides. During the estrogen response, genes with multiple active enhancers respond faster, active promoters are linked to low noise and active enhancers to high noise [3]. Live imaging shows enhancers tune the frequency of clusters of transcriptional bursts, closer enhancers giving more frequent, more uniform bursting [4]. Single-molecule footprinting shows average TF occupancy linearly sets promoter activity [5]. Noise can be causal: Apex1 amplifies noise through shorter, more intense bursts via DNA supercoiling while keeping the mean constant, potentiating cell-state transitions [6]. The new hypothesis is that distal noncoding variants that change burst frequency or noise without changing the mean form a large class of causal variants invisible to mean-based mapping. Confirmation would be allele-specific burst-frequency differences in single cells from heterozygous donors, and enrichment of GWAS signals at noise QTLs among loci lacking mean eQTLs.",
+      "evidence": [
+        {
+          "heading": "The GWAS-eQTL gap has a spatial signature",
+          "text": "Mostafavi et al. compared GWAS and cis-eQTL hits and found them systematically different: eQTLs cluster strongly near transcription start sites, whereas GWAS hits do not. Genes near GWAS hits are enriched in key functional annotations, are under strong selective constraint and have complex regulatory landscapes across cell types, whereas genes near eQTLs are depleted of most functional annotations, show relaxed constraint and have simpler regulatory landscapes [1]. The gap is not only statistical; it separates proximal regulation seen in averaged expression from distal, constrained regulation. GTEx v8, with 15,201 RNA-seq samples from 49 tissues of 838 donors, gives the reference atlas of mean expression and splicing effects in cis and trans [7]."
+        },
+        {
+          "heading": "Expression dynamics is set by distal enhancers",
+          "text": "In a single-cell RNA-seq estrogen time course, genes with multiple active enhancers responded faster, and manipulation of enhancer activity changed the temporal response of target genes. Active promoters were associated with low noise and active enhancers with high noise [3]. With live-cell imaging, the same enhancer placed at different positions across a simplified regulatory landscape controlled the frequency at which clusters of transcriptional bursts appeared; bursts were more frequent and more uniformly distributed across cells when the enhancer was genomically close to the promoter [4]. Single-molecule footprinting on enhancer-promoter constructs showed that average TF occupancy linearly determines promoter activity, with activation domains recruiting cofactors that destabilise nucleosomes and create apparent cooperativity [5]."
+        },
+        {
+          "heading": "Noise can be a controlled, causal variable",
+          "text": "Noise is not always a passive by-product. Apex1, a base excision repair enzyme, amplifies transcriptional noise while homeostatically maintaining mean expression, acting through shorter-duration, higher-intensity transcriptional bursts generated by DNA supercoiling; this discordant transcription through repair potentiates cellular reprogramming and differentiation [6]. Together with the kinetic microstates measured at single molecules [5], this shows that cells can modulate burst parameters while holding the mean constant. If trait loci evolve under selection to tune dynamics, their human variants should appear as variance QTLs. Splicing-based analyses already show that about 61% of sQTL-linked genes for 12 brain traits were not recoverable with eQTL data [2], indicating how much non-mean regulation remains unmapped."
+        }
+      ],
+      "limitations": [
+        "Noise estimates from single-cell RNA-seq are confounded by cell-cycle stage, ambient RNA and capture efficiency, so apparent noise QTLs could be technical rather than transcriptional.",
+        "Burst-frequency changes may often be a consequence rather than a cause of altered mean expression; the hypothesis needs loci where the mean is unchanged yet the variance differs and the variant is causal.",
+        "Most public cohorts lack the dense donors and cell-type resolution needed for allele-specific burst analysis, and per-variant effects may be small relative to sampling noise.",
+        "Selection on complex traits can hinder discovery of functionally relevant eQTLs [1], so the gap may reflect ascertainment rather than a distinct dynamical class of variants.",
+        "Enhancer-driven noise has mainly been shown in cell lines and engineered constructs; its relevance to primary human tissues is untested."
+      ],
+      "followups": [
+        "Call allele-specific bursts in single cells from heterozygous GTEx or DICE donors, map burst-frequency QTLs, and test colocalisation with GWAS at loci lacking mean eQTLs.",
+        "Use live-cell enhancer-position reporters carrying GWAS risk alleles to ask whether they change burst-cluster frequency or size rather than mean output.",
+        "Split cis-eQTL mapping in GTEx v8 into mean and dispersion components and ask what share of GWAS loci without a mean effect have a variance or bursting effect.",
+        "Test whether noise-QTL genes are enriched for multi-enhancer distal architecture and strong constraint [1], as expected if their variants sit in complex landscapes."
+      ],
+      "data_sources": [
+        "GTEx v8 (15,201 RNA-seq samples, 49 tissues, 838 donors; genotypes, expression and splicing)",
+        "DICE immune-cell eQTL and promoter-interaction resource for allele-specific single-cell validation",
+        "GEO: single-cell RNA-seq estrogen time-course datasets and live-cell enhancer-position reporter imaging data",
+        "gnomAD v4 and Gnocchi noncoding constraint scores for stratifying candidate loci",
+        "GWAS summary statistics via Open Targets Genetics for colocalisation with burst and dispersion QTLs"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "noncoding genome",
+        "GWAS",
+        "burst kinetics",
+        "transcriptional noise",
+        "eQTL"
+      ],
+      "bridge": "Statistical physics: two-state burst kinetics imported into human eQTL genetics",
+      "related": [
+        "MOL-11-39",
+        "MOL-11-43"
+      ]
+    },
+    {
+      "id": "MOL-11-39",
+      "refs": [
+        "M08937",
+        "G00671",
+        "T03206",
+        "R01229",
+        "K00165",
+        "G01449",
+        "X00019"
+      ],
+      "title": "Differentiation-active lncRNA loci act as cis transcriptional stabilisers whose loss yields variegation",
+      "card_short": "lncRNA loci as noise buffers",
+      "card_text": "Genome-wide screens find lncRNA loci that steer differentiation. Many may not act through their RNA; instead their promoter DNA and transcription may stabilise a neighbouring regulator, so loss produces cells with variegated expression and mixed identities rather than a uniform block.",
+      "significance_if_true": "This speaks to why lncRNA loss-of-function phenotypes are mostly subtle, variable or controversial despite thousands of reports. If a large class of developmentally important lncRNAs act through cis promoter or transcription-dependent stabilisation, screens that target transcripts (CasRx) and screens that target promoters (CRISPRi) will disagree in an informative way, and lncRNA annotation for disease will need to move from RNA sequence to the DNA element and its target.",
+      "conjecture": "Among the lncRNA loci required for neural lineage commitment, a majority act in cis through their promoter or transcription rather than through the RNA product. Their loss does not lower the mean expression of a neighbouring regulator but raises its cell-to-cell variance and produces bimodal or variegated expression, explaining the enriched genesis of diverse cellular states after lncRNA perturbation.",
+      "summary": "Thousands of lncRNA genes have been described, but attributing in vivo function to them remains contested because DNA-based perturbation removes promoters and transcripts together [4,5]. The HASTER locus, antisense to HNF1A, showed a way out: its promoter DNA, not the lncRNA, maintains physiological HNF1A concentration in cis through feedback, and Haster-mutant beta cells show variegated HNF1A silencing or overexpression with hyperglycaemia [1]. A dual genome-wide CRISPRi screen of human iPS cells, covering 18,905 coding and 10,678 lncRNA loci, found 201 lncRNA genes required for neural induction, a 10-fold enrichment over proliferation roles; Perturb-seq showed that most coding hits stalled or aborted differentiation, whereas lncRNA hits were enriched for the genesis of diverse cellular states, including non-neural ones [2]. RNA-targeting Cas13d (CasRx) screening of 24,171 lncRNAs [3] and mouse genetics combining deletion, transcription termination and transgene rescue [4] now separate RNA, DNA and transcription-process functions. The new claim is that the differentiation phenotype class in [2] is dominated by cis-acting loci that buffer a neighbouring developmental regulator against transcriptional fluctuations, so their loss yields variance rather than a shifted mean. Confirmation requires single-cell measurement: the neighbour's distribution should become broader or bimodal, CasRx should reproduce the phenotype only for the minority acting in trans, and an RNA transgene at a neutral locus should fail to rescue the cis class. Soybean domestication lncRNAs acting through small RNAs [6] show the RNA-based class is real but distinct.",
+      "evidence": [
+        {
+          "heading": "HASTER: promoter DNA, not RNA, stabilises HNF1A",
+          "text": "Using mouse and human models, Beucher et al. showed that the promoter of HASTER, a lncRNA antisense to HNF1A, keeps the transcription factor within a physiological range through positive and negative feedback loops. In Haster mutants, pancreatic beta cells displayed variegated HNF1A silencing or overexpression and mice became hyperglycaemic; promoter DNA rather than the lncRNA modulated HNF1A promoter-enhancer interactions in cis, and negative feedback prevented HNF1A from binding inappropriate genomic regions [1]. This is a cis-acting element unlike classic enhancers or silencers: it stabilises transcription and the fidelity of a cell-specific transcription factor programme."
+        },
+        {
+          "heading": "lncRNA hits diversify cell states, not just block fates",
+          "text": "In a dual genome-wide CRISPRi screen in human induced pluripotent stem cells, 18,905 coding and 10,678 lncRNA loci were assessed for neural induction. The authors identified 419 coding and 201 lncRNA regulators; lncRNA genes were 10-fold enriched for roles in differentiation compared with proliferation. Perturb-seq showed that most coding hits stalled or aborted differentiation, whereas lncRNA hits were enriched for the genesis of diverse cellular states, including ones outside the neural lineage [2]. The screen used CRISPRi, which blocks transcription at promoters, so DNA element, transcription process and RNA product were not separated."
+        },
+        {
+          "heading": "Tools now separate RNA, DNA and transcription effects",
+          "text": "Cas13d/CasRx targeting degrades lncRNA transcripts without touching the locus and has been used to screen 24,171 lncRNA genes across cancers [3]. The accepted mouse-genetics route starts from whole-gene deletion and follows with transcription termination and transgene rescue to ask whether an RNA product is required [4]; Kopp and Mendell had proposed a cis-versus-trans classification and noted that enhancers and promoters regularly initiate bidirectional transcription [5]. Two contrasting real RNA mechanisms are soybean tandem lncRNAs whose inverted repeats generate small RNAs silencing MYB relatives [6] and DINO, a haplo-insufficient tumour suppressor lncRNA at the CDKN1A locus silenced by focal hypermethylation in human cancers [7]."
+        }
+      ],
+      "limitations": [
+        "CRISPRi at an lncRNA promoter will also silence any divergent or neighbouring coding gene promoter in the same region, so cis phenotypes can be misattributed to the lncRNA locus.",
+        "CasRx knockdown efficiency varies across transcripts and cellular compartments, so failure to reproduce a phenotype with RNA targeting is not proof of a DNA-based mechanism.",
+        "Single-cell variance estimates are sensitive to cell-cycle stage, transcript length and library size; variegation must be shown relative to matched controls.",
+        "The HASTER example concerns a feedback regulator of a dosage-sensitive transcription factor and may not generalise to the 201 hits, many of which could act in trans.",
+        "The Perturb-seq screen was performed in iPS cells during a specific neural induction protocol; other lineages and developmental windows may reveal RNA-dependent or trans roles."
+      ],
+      "followups": [
+        "For the 201 lncRNA hits, compare CRISPRi at the promoter with CasRx transcript depletion and with polyadenylation-termination cassettes, scoring single-cell phenotypes by Perturb-seq.",
+        "Test whether the neighbouring regulator expression becomes bimodal or over-dispersed in perturbed cells, and whether a transgene expressing the lncRNA rescues.",
+        "Map which hits lie near constrained genes with complex landscapes; cis stabilisers should be enriched there.",
+        "Dissect HASTER-like feedback loop structure computationally from single-cell trajectory data to identify additional hits with the same signature."
+      ],
+      "data_sources": [
+        "GEO: dual CRISPRi and Perturb-seq neural induction screen datasets (lncRNA and coding hit matrices)",
+        "The authors' dual-screen resource portal (danlimlab) for lncRNA hit lists and Perturb-seq profiles",
+        "ENCODE4 noncoding CRISPRi screen resource and predesigned guide RNAs",
+        "GTEx v8 and single-cell atlases for expression variance and co-expression of neighbouring regulators",
+        "DepMap CRISPR gene-effect data for dependency profiles of target loci"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "lncRNA",
+        "CRISPR screens",
+        "transcriptional noise",
+        "cell fate"
+      ],
+      "bridge": "Control theory: feedback stabiliser concept applied to lncRNA locus function",
+      "related": [
+        "MOL-11-40",
+        "MOL-11-44"
+      ]
+    },
+    {
+      "id": "MOL-11-40",
+      "refs": [
+        "G00907",
+        "M07983",
+        "E02054",
+        "M06684",
+        "X16053",
+        "X08274",
+        "M03145"
+      ],
+      "title": "Non-Mendelian methylation inheritance at transposable elements is gated by a maintainer motif grammar",
+      "card_short": "Maintainer grammar at TEs",
+      "card_text": "In fission yeast a short composite DNA element lets H3K9 methylation be copied through division. In mice a minority of DNA methylation patterns defy Mendel's laws, including paramutation at specific transposable elements; these may carry the mammalian equivalent of that maintainer grammar.",
+      "significance_if_true": "This would explain which noncoding sequences can carry epigenetic memory across generations and which are reset. A sequence grammar for methylation inheritance would let researchers predict paramutation-like risk from genome sequence, interpret non-Mendelian disease pedigrees, and judge whether epialleles at transposable elements are stable enough to matter for breeding, ageing or environmental exposure, instead of treating each reported case as anecdotal.",
+      "conjecture": "The non-Mendelian minority of mouse autosomal methylation inheritance, including paramutation over strain-specific TEs, concentrates in elements carrying a composite maintainer grammar: clustered binding sites for a transcription factor, a targeting protein and an origin-recognition factor that re-recruit methylation in cis. Editing the grammar should convert an inheriting element into a Mendelian one.",
+      "summary": "Epigenetic inheritance must solve a copying problem: after replication, marks on DNA and histones are diluted, and something must re-deposit them. In S. pombe, Wang et al. identified a 130-bp composite DNA element, a maintainer, with binding sites for the Atf1/Pcr1 and Deb1 transcription factors and the origin recognition complex. It is sufficient for inheritance of pre-existing H3K9 methylation and heterochromatin but cannot establish silencing de novo, and converts into a silencer when H3K9me turnover is lowered, consistent with recruiting the Clr4/Suv39h methyltransferase [2]. In plants, DDM1-dependent replacement of H3.3 by H3.1 is required for DNA methylation inheritance [7]. In mice, nanopore long-read sequencing of liver and muscle showed that about 93% of autosomal methylation inheritance patterns follow Mendel's laws via cis mQTLs, yet about 7% are non-Mendelian, with five apparently new imprinted genes and naturally occurring intergenerational paramutation confirmed over strain-specific transposable elements within Capn11 and likely at Vps37c [1]. Zebrafish dememorise CG-rich enhancers by hypermethylation after fertilisation, while embryonic enhancers are CG-poor [5]; C. elegans wild isolates differ quantitatively in how many generations a small RNA memory persists [3]. The new claim is that the non-Mendelian mammalian minority is not random but depends on TE-internal sequence grammar, analogous to the yeast maintainer and to the transcription-factor- and PRC2-dependent contacts that establish transgenerational H3K27me3 memory at Drosophila Fab-7 [4]. Confirmation would be motif enrichment in inheriting versus non-inheriting TEs and base editing of the grammar.",
+      "evidence": [
+        {
+          "heading": "Most methylation is Mendelian, a stable minority is not",
+          "text": "Using long-read nanopore sequencing of mouse liver and muscle, Davidovich et al. found that about 93% of autosomal epigenetic inheritance patterns followed Mendel's laws, mainly driven by cis-acting methylation QTLs. They also found extensive non-Mendelian inheritance, including emergent patterns, sex-specific methylation localised to the liver and five apparently new imprinted genes, and reported naturally occurring intergenerational paramutation over strain-specific transposable elements within Capn11 and likely Vps37c; about 7% of patterns were non-Mendelian [1]."
+        },
+        {
+          "heading": "A DNA element can specify inheritance of histone marks",
+          "text": "In S. pombe without RNAi, the maintainer is a composite DNA element within 130 bp with binding sites for Atf1/Pcr1 and Deb1 transcription factors and the origin recognition complex. It is sufficient for epigenetic inheritance of pre-existing H3K9 methylation and heterochromatin, yet cannot establish de novo gene silencing in wild-type cells. It converts to a silencer in cells with lower H3K9me turnover, suggesting it recruits Clr4/Suv39h, so H3K9me is heritable only where it collaborates with DNA-binding proteins that help re-deposit it [2]. In Arabidopsis, DDM1 remodelling replaces H3.3 with H3.1 to allow DNA methyltransferase access, and loss of the H3.3 chaperone partly restores methylation in ddm1 mutants [7]."
+        },
+        {
+          "heading": "Inheritance duration is a variable, contact-dependent trait",
+          "text": "In C. elegans, the duration of RNAi-triggered silencing memory varies across wild isolates as a quantitative trait measured in generations; several strains show no memory and some exceed the reference strain, with natural polymorphisms such as in set-24 affecting duration [3]. In Drosophila, hemizygosity of the Fab-7 element triggers heritable H3K27me3 at a homologous locus on another chromosome; mutating transcription factor binding sites showed that pleiohomeotic recruits PRC2 and GAGA factor mediates interchromosomal contacts, and chromatin contacts alone sufficed to establish transgenerational memory [4]. In zebrafish, embryos depleted of maternal dnmt1 derepressed adult tissue-specific genes and CG-rich enhancers, which gained ectopic TF binding and H3K4me3, whereas embryonic enhancers are CG-poor [5]."
+        },
+        {
+          "heading": "Transposable elements as cell-type-specific substrates",
+          "text": "Across 4,867 uniformly processed ChIP-seq experiments for six histone marks in 47 human cell types, transposable elements were generally depleted of active marks but enriched in selected contexts, such as L1 elements in H3K9me3, and 456 cell type-histone-TE triplets showed strong cell-type-specific enrichment [6]. Methylation of TE copies is therefore lineage- and context-dependent, providing a substrate on which sequence-encoded inheritance grammar could act. If grammar rather than strain background determines memory, the same TE subfamily should inherit methylation at one genomic location and be dememorised at another."
+        }
+      ],
+      "limitations": [
+        "Only a handful of non-Mendelian loci were found in one mouse cross, so motif enrichment at Capn11 and Vps37c alone cannot distinguish grammar from strain-specific cis modifiers.",
+        "The yeast maintainer acts on H3K9me systems without RNAi; mammalian paramutation-like methylation at TEs may use different enzymes (DNMT1, DNMT3A/3L, SETDB1) and need not follow the same grammar logic.",
+        "Strain-specific TEs are young and polymorphic, so apparent non-Mendelian inheritance may reflect structural variation, long-read mapping artefacts or parental genotype rather than trans-acting memory.",
+        "Small RNA-based mechanisms, as in C. elegans and plants, can generate paramutation without any DNA grammar and could explain part of the mouse signal.",
+        "Editing a grammar might disrupt TE chromatin or transcription more broadly, so loss of inheritance could be a consequence rather than sequence-specific recruitment."
+      ],
+      "followups": [
+        "Perform de novo motif analysis on strain-specific TEs that show non-Mendelian versus Mendelian methylation inheritance in [1], testing for co-occurring ORC, zinc-finger and CTCF binding sites.",
+        "Build synthetic reporter TEs with and without the inferred grammar and follow their methylation over several generations in mice.",
+        "Compare TE subfamilies that inherit methylation in mouse with those showing paramutation-like behaviour in other mammals or duration variation in C. elegans wild isolates.",
+        "Use base editing to swap the candidate grammar between an inheriting element and a dememorised paralogue."
+      ],
+      "data_sources": [
+        "GEO/SRA: long-read nanopore methylation datasets from mouse liver and muscle crosses",
+        "Mouse Genomes Project strain-specific transposable element insertion catalogues",
+        "C. elegans wild-isolate transgenerational RNAi memory datasets",
+        "IHEC ChIP-seq resource for transposable element histone marks (4,867 experiments, 47 cell types)",
+        "gnomAD structural-variant and mobile-element insertion call sets for human polymorphic TEs"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "epigenetic inheritance",
+        "transposable elements",
+        "DNA methylation",
+        "noncoding genome",
+        "paramutation"
+      ],
+      "bridge": "Synthetic biology: epigenetic latch circuits as design logic for DNA maintainers",
+      "related": [
+        "MOL-11-39",
+        "MOL-11-41"
+      ]
+    },
+    {
+      "id": "MOL-11-41",
+      "refs": [
+        "M08490",
+        "X08274",
+        "E03607",
+        "X13873",
+        "G00964",
+        "K00085"
+      ],
+      "title": "Transposable-element enhancers act as conditional amplifiers unlocked by ecDNA copy gain and KZFP loss",
+      "card_short": "TEs as unlocked amplifiers",
+      "card_text": "Transposable elements are mostly silenced and depleted of active histone marks, yet some act as enhancers on extrachromosomal DNA. Such elements may behave as conditional amplifiers: inert in the chromosome, active only when dosage rises on ecDNA or when the silencing factor that gates them is lost.",
+      "significance_if_true": "If TE-derived regulatory elements are conditional rather than constitutively co-opted, the rules for how repetitive DNA contributes to gene regulation change: enhancer activity would depend on silencing factors and copy number, so repeats could be addressed by unmasking or re-silencing pathways. It would also explain why genome-wide scans find only rare, cell-type-specific TE enhancer marks and point to KRAB zinc-finger proteins as candidate targets on ecDNA.",
+      "conjecture": "Transposable-element enhancer activity in cancer cells is conditional: an element inert as a single copy in its native chromosome becomes an enhancer when amplified on extrachromosomal DNA, and its activity in either state is set by the cognate KRAB zinc-finger protein. TE-derived enhancers should anti-correlate with cognate KZFP levels and depend on copy number above a threshold.",
+      "summary": "Transposable elements make up a large share of mammalian genomes, and many reports describe TE fragments acting as promoters, enhancers or transcription factor binding sites, yet systematic epigenomic data show that TEs are generally depleted of active histone marks across cell types [2]. Deleting the LINE-1 retrotransposon Lx9c11 in mice results in an exaggerated and lethal response to viral infection [4], and KRAB zinc-finger proteins act as epigenetic switches that gate TE-derived cis-regulatory modules in a cell-context-specific way [5]. In colorectal cancer cells, mapping the 3D architecture of MYC-amplified extrachromosomal DNA (ecDNA) identified 68 ecDNA-interacting elements enriched for transposable elements; an L1 fragment co-amplified with MYC functioned only in the ecDNA-amplified context and was required for fitness [1]. In maize, long-read chromatin fibre sequencing found stereotypical accessible-chromatin patterns at young TEs that degenerate with age and mark TE enhancers by simultaneous hyper-CpG methylation and accessibility [3]. These findings suggest that TE enhancer status is not a fixed property of sequence. The new hypothesis is that it is gated twice: by silencing factors that must be absent or displaced, and by local dosage that may be provided by ecDNA or other amplification. It predicts that TE-derived enhancer activity across tumours tracks cognate KZFP levels and co-amplification; releasing a KZFP brake in a normal cell should be insufficient without the copy-number step, and removing ecDNA should silence the element even when the KZFP is absent.",
+      "evidence": [
+        {
+          "heading": "TEs are depleted of active marks across cell types",
+          "text": "Hyacinthe and Bourque analysed 4,867 uniformly processed ChIP-seq experiments for six histone marks across 47 human cell types. Transposable elements showed drastically different enrichment across marks, were generally depleted, and were enriched only in selected contexts such as L1s in H3K9me3; they identified 456 cell type-histone-TE triplets with strong cell-type-specific enrichment [2]. Earlier integrative maps from Roadmap Epigenomics established histone-mark and accessibility modules across 111 reference epigenomes and showed that trait variants enrich in tissue-specific marks [6], but such maps index cell type and mark rather than individual TE copies. Genome-wide, the default state of a TE copy is not enhancer-like, which makes reported TE enhancers exceptions that need a licensing mechanism."
+        },
+        {
+          "heading": "An L1 element active only on extrachromosomal DNA",
+          "text": "Kraft et al. mapped the 3D architecture of MYC-amplified ecDNA in colorectal cancer cells and identified 68 ecDNA-interacting elements, loci enriched for transposable elements and frequently integrated onto ecDNA. An L1M4a1#LINE/L1 fragment co-amplified with MYC functioned only in the ecDNA-amplified context; CRISPR-CATCH, CRISPR interference and reporter assays confirmed its presence on ecDNA, its enhancer activity and its requirement for cancer cell fitness [1]. The same element is therefore a candidate for a dosage-dependent, context-restricted regulator rather than a generic enhancer, although its behaviour when re-integrated into a chromosome at matched copy number has not been reported."
+        },
+        {
+          "heading": "KZFPs gate TE modules; age erodes TE enhancers",
+          "text": "KRAB zinc-finger proteins are the most abundant family of human DNA-binding proteins and mainly induce epigenetic silencing of TEs, yet they can also act as context-specific switches that gate TE-derived cis-regulatory modules, and mutations in KZFP genes have been linked to human disorders [5]. In mice, CRISPR-Cas9 deletion of the LINE-1 retrotransposon Lx9c11 results in an exaggerated and lethal immune response to virus infection [4], showing that a single TE copy can act as a regulatory brake on an immune gene. In maize, long-read chromatin fibre sequencing identified accessible regions at young TEs; stereotypical accessibility patterns degenerate with evolutionary age, and TE enhancers were preferentially marked by simultaneous hyper-CpG methylation and chromatin accessibility [3]. This age decay suggests TEs are optimised for silencing, with residual enhancer potential surfacing only when silencing is lifted or dosage raised."
+        }
+      ],
+      "limitations": [
+        "The ecDNA element in [1] is co-amplified with MYC, so its apparent requirement for ecDNA could reflect enhancer copy number rather than a qualitative change in chromatin context.",
+        "Only one L1 element was dissected functionally; the 68 ecDNA-interacting elements may be heterogeneous and many may not be TE-driven.",
+        "KZFP-TE target relationships are poorly annotated, and the cognate KZFP for most L1 subfamilies is unknown, limiting prediction.",
+        "TE silencing in human cells involves KRAB/TRIM28/SETDB1 and DNA methylation, and the mouse Lx9c11 genetics may not translate directly.",
+        "The ecDNA data come from colorectal cancer cell lines; primary tumours may differ in TE reactivation, immune pressure and extrachromosomal copy number."
+      ],
+      "followups": [
+        "In MYC-amplified ecDNA patient samples, test whether activity of the L1M4a1 enhancer correlates with expression of the cognate KZFP and with ecDNA versus chromosomal amplification.",
+        "Re-integrate the element into the chromosome at matched copy number to ask whether it is quantitatively or qualitatively inactive there.",
+        "Screen ecDNA-interacting TE elements against a KZFP library to identify which silencing factors restrict them.",
+        "Ask whether removing ecDNA with CRISPR-CATCH silences TE-marked enhancers even when KRAB/TRIM28 is depleted."
+      ],
+      "data_sources": [
+        "Cancer whole-genome cohorts with ecDNA calls (PCAWG/TCGA, and extrachromosomal DNA annotations of cancer cell lines)",
+        "DepMap CRISPR fitness screens in MYC-amplified colorectal cancer cell lines",
+        "IHEC ChIP-seq resource for TE-histone-mark enrichments (4,867 experiments, 47 cell types)",
+        "GEO: ecDNA CRISPR-CATCH, CRISPRi and reporter assay datasets at the MYC amplicon",
+        "Genome-wide KZFP ChIP binding maps for transposable element subfamilies"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "noncoding genome",
+        "transposable elements",
+        "ecDNA",
+        "KRAB zinc-finger proteins",
+        "cancer genomics"
+      ],
+      "bridge": "Enzyme kinetics: mass-action threshold (ultrasensitivity) applied to enhancer copy number",
+      "related": [
+        "MOL-11-40",
+        "MOL-11-42"
+      ]
+    },
+    {
+      "id": "MOL-11-42",
+      "refs": [
+        "X27681",
+        "T02183",
+        "X12342",
+        "M04319",
+        "X17022",
+        "K00008",
+        "T03194"
+      ],
+      "title": "Cancer noncoding drivers hide in human-constrained, evolutionarily unconserved sequence",
+      "card_short": "Somatic drivers in human-only constraint",
+      "card_text": "Noncoding somatic driver searches rely on mutation-rate models and cross-species conservation. Yet essential noncoding bases in human cells are strongly constrained in human populations without being conserved across species. Human germline constraint, not conservation, may best predict somatic driver positions.",
+      "significance_if_true": "Noncoding mutations dominate tumour genomes, yet only a handful of noncoding drivers are recognised, such as TERT promoter mutations. If purifying selection in human populations already identifies the regulatory bases that matter to human cells, human-specific constraint maps can guide somatic driver discovery into introns, untranslated regions and repeat-rich enhancers that conservation-based tools cannot score, with direct value for classifying tumours of unknown primary and for noncoding biomarkers.",
+      "conjecture": "Noncoding somatic driver mutations in cancer are enriched at bases depleted of variation in human populations (high Gnocchi constraint), most strongly where cross-species conservation is weak. Combining base-resolution human constraint with tumour cell-of-origin epigenomes will recover noncoding drivers missed by conservation- and mutation-rate-only scans.",
+      "summary": "Somatic noncoding driver discovery needs a local mutation-rate model and a definition of functional positions. Dietlein et al. built a compendium of somatic noncoding events from 3,949 whole cancer genomes across 19 tumour types; besides promoter and enhancer events near genes such as BCL6, FGFR2, RAD51B, SMC6, TERT and XBP1, with XBP1 mutations accumulating outside the promoter, they found tissue-specific mutation patterns near ALB in liver and KLK3 in prostate that reflect tumour cell of origin [1]. Dig mapped cancer-specific mutation rates with deep neural networks across 37 cancer types and found putative drivers in intronic cryptic splice regions and 5' UTRs [2]. Both approaches lean on cross-species conservation to define function. A better yardstick exists. Gnocchi quantifies depletion of variation across the noncoding genome in 76,156 gnomAD genomes; constrained regions are enriched for regulatory elements and disease variants, and constrained regulatory elements tend to regulate constrained genes [3]. Tiling mutagenesis of the 10-kb MYC locus showed that 67% of functionally essential base pairs are noncoding and under strong human-population constraint yet show limited cross-species conservation [4]. OncMTR showed that, in protein space, cancer-driving mutations are enriched in genic subregions depleted of germline variation [5]. Transferred to noncoding DNA, the logic predicts that human-specific, unconserved constrained bases are a blind spot of somatic driver discovery. Confirmation would be enrichment of somatic mutations, after controlling for mutation rate, at high-constraint bases in active cell-of-origin CREs, strongest in unconserved elements.",
+      "evidence": [
+        {
+          "heading": "Somatic noncoding events cluster near a few genes",
+          "text": "Dietlein et al. assembled a genome-wide compendium of somatic mutation events from 3,949 whole cancer genomes representing 19 tumour types. Noncoding events near tissue-specific genes such as ALB in liver and KLK3 in prostate showed localized passenger patterns that may reflect tumour-cell-of-origin imprinting. Noncoding events in regulatory promoter and enhancer regions frequently involved cancer-relevant genes such as BCL6, FGFR2, RAD51B, SMC6, TERT and XBP1 and represent possible drivers; XBP1 mutations accumulated mainly outside its promoter and were validated by CRISPR interference screening and luciferase reporter assays [1]."
+        },
+        {
+          "heading": "Mutation rate maps find cryptic splice and UTR candidates",
+          "text": "Dig uses deep neural networks to map cancer-specific mutation rates genome-wide at kilobase-scale resolution, then compares observed with expected mutation counts to search for positive selection anywhere in the genome. Mutation rates were mapped for 37 cancer types, and the maps were applied to identify putative drivers within intronic cryptic splice regions, 5' untranslated regions and infrequently mutated genes [2]. The method is effective for rate correction, but positive selection can only be detected at positions assumed a priori to have fitness consequences."
+        },
+        {
+          "heading": "Human constraint marks function that conservation misses",
+          "text": "Gnocchi is a whole-genome constraint map from 76,156 gnomAD genomes, built with a refined mutational model that incorporates local sequence context and regional features; constrained noncoding regions are enriched for known regulatory elements and disease-implicated variants, and constrained regulatory elements tend to regulate more constrained genes [3]. In the 10-kb MYC locus, SpRY-Cas9 tiling mutagenesis at base-pair resolution found that 67% of functionally essential base pairs are noncoding; these are strongly constrained in the human population yet show limited evolutionary conservation across species, and one is an ultraconserved 3' UTR RNA element that promotes perinuclear localisation of MYC mRNA [4]."
+        },
+        {
+          "heading": "Germline constraint predicts somatic drivers in protein space",
+          "text": "OncMTR, built on 125,748 gnomAD exomes, identifies genic subregions depleted of germline missense variation relative to somatic variation and significantly predicts driver mutations in haematologic malignancies; divergent OncMTR regions were enriched for cancer-relevant protein domains, and overlaying scores on protein structures highlighted functionally important residues [5]. gnomAD classifies protein-coding genes along a tolerance-to-inactivation spectrum using 443,769 high-confidence predicted loss-of-function variants from 125,748 exomes and 15,708 genomes [6]. Extending this logic to regulatory bases needs a tumour-relevant functional annotation layer, such as the ENCODE4 noncoding CRISPRi resource with 108 screens and more than 540,000 perturbations across 24.85 megabases [7]."
+        }
+      ],
+      "limitations": [
+        "Power differs between germline constraint and somatic selection: gnomAD constraint reflects organismal fitness summed over all cell types, whereas a somatic driver must confer a proliferative advantage only in its cell of origin.",
+        "Constraint scores are influenced by local mutation rate and coverage, so apparent depletion of variation may partly reflect mutational cold spots.",
+        "Tumours often have altered DNA repair, and their mutation-rate models may introduce correlated errors at constrained bases.",
+        "A somatic mutation benefits the tumour clone and need not be deleterious in the germline; overlap may hold only for gain-of-function regulatory lesions.",
+        "The MYC locus finding concerns one well-studied oncogene and may not generalise to other genes or tumour types."
+      ],
+      "followups": [
+        "Compute the enrichment of somatic noncoding mutations above mutation-rate expectation versus base-resolution Gnocchi score, stratified by species conservation and by cell-of-origin enhancer activity.",
+        "Use CRISPRi tiling at high-constraint, unconserved candidate enhancers in matched tumour cell lines to test fitness effects.",
+        "Test whether high-constraint bases in silencers and insulator elements are mutated in tumours, linking to contact-rewiring mechanisms.",
+        "Ask whether hypermutated, mismatch-repair-deficient tumours escape the constraint-specific enrichment through high mutation loads."
+      ],
+      "data_sources": [
+        "gnomAD v4 and Gnocchi base-resolution noncoding constraint scores",
+        "ICGC/PCAWG and TCGA whole-genome cohorts (3,949 tumours across 19 tumour types)",
+        "ENCODE4 noncoding CRISPRi screen resource (108 screens, more than 540,000 perturbations)",
+        "IHEC and Roadmap epigenomes plus single-cell atlases for tumour cell-of-origin annotation",
+        "ClinVar and OMIM noncoding monogenic disease variant catalogues"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "cancer genomics",
+        "somatic mutations",
+        "purifying selection",
+        "enhancers"
+      ],
+      "bridge": "Oncology: OncMTR germline-tolerance metric transferred from protein to noncoding genome",
+      "related": [
+        "MOL-11-37",
+        "MOL-11-41"
+      ]
+    },
+    {
+      "id": "MOL-11-43",
+      "refs": [
+        "G00353",
+        "M04450",
+        "M06702",
+        "M08218",
+        "X27134",
+        "X00170",
+        "M05469"
+      ],
+      "title": "Facilitator enhancers, not autonomous ones, generate enhancer epistasis within nested clusters",
+      "card_short": "Facilitators break multiplicative rule",
+      "card_text": "Some studies find that multiple enhancers combine multiplicatively for a gene; others find epistasis and collapse when one element is lost. The discrepancy may be explained by intrinsically weak facilitator elements whose contribution only appears when an autonomous enhancer neighbour is present.",
+      "significance_if_true": "This determines whether enhancer redundancy is simple or structured, which decides how noncoding variants in the same cis-regulatory landscape combine: pairs of variants in facilitator elements could have disproportionate, non-additive effects on dosage-sensitive genes. It also guides interpretation of saturation CRISPR screens that remove elements one at a time without scoring pairwise interactions.",
+      "conjecture": "Where single-cell CRISPR screens report multiplicative enhancer effects, apparent epistasis arises only when one member of a pair is a cis facilitator: an element intrinsically inactive in reporter assays that augments an autonomous enhancer at a distance. Autonomous-autonomous pairs combine multiplicatively, facilitator-containing pairs interact synergistically, and losing the lead element collapses the cluster.",
+      "summary": "How multiple enhancers combine is unsettled. A generalised linear model applied to single-cell CRISPR enhancer perturbations tested 46,166 enhancer pairs and found effects combined multiplicatively with almost no interactions: only 31 pairs were significant, none from the 264 high-confidence pairs, 20 driven by outliers, and a second dataset and Enformer simulations agreed [1]. Yet a multiplexed CRISPRi screen across a megabase-scale enhancer network found a nested multilayer architecture with three-dimensional contacts and BRD4 condensation [5]. At the INK4a/ARF gene desert, deleting even a single promoter-interacting enhancer collapsed the entire enhancer cluster and caused EZH2 enrichment on the promoters [6]. These results can be reconciled by a division of labour within elements. At the human NMU locus, a long-range enhancer (eNMU) gives 10,000-fold activation through an autonomous canonical enhancer (e1) and an intrinsically inactive facilitator (e2) that strongly augments e1 [2]. In a mouse embryonic stem cell synthetic platform, a weak enhancer inserted between a strong enhancer and the promoter strongly increased reporter expression and allowed activation over increased distances [3]. The Fgf5 super-enhancer contains a poised intronic element of low individual activity that raises expression super-additively [4]. The claim: the contradiction between multiplicative and nested-epistasis networks reflects the element type tested. Re-analysing the 46,166 pairs after classifying elements as autonomous or facilitator by intrinsic reporter activity, accessibility and promoter distance should concentrate synergistic interactions in facilitator-containing pairs.",
+      "evidence": [
+        {
+          "heading": "Most tested pairs combine multiplicatively",
+          "text": "Zhou et al. developed GLiMMIRS, a generalised linear modelling framework for single-cell CRISPR enhancer perturbations, and applied it to 46,166 enhancer pairs and their genes, including 264 high-confidence pairs. Enhancer effects combined multiplicatively with limited evidence for further interactions: only 31 pairs showed significant interactions at false discovery rate below 0.1, none of these came from the high-confidence set, and 20 were driven by outlier expression values. A second CRISPR dataset and in silico Enformer perturbations supported a multiplicative model without interactions [1]."
+        },
+        {
+          "heading": "A facilitator sub-element is intrinsically inactive yet strong",
+          "text": "Using a recombinase-mediated genome-rewriting platform at the native human NMU locus, Zhou et al. dissected eNMU, a long-range enhancer giving 10,000-fold activation of neuromedin U over about 100 kb. It contains an autonomous canonical enhancer, e1, and an intrinsically inactive facilitator, e2, which dramatically augments e1. e1 is functionally hierarchical to e2, additional facilitators and the NMU promoter, and orchestrates a 3D regulatory hub; it is itself bipartite, with a divergently transcribed retroviral LTR enhancer and an adjacent LTR promoter that dampens NMU expression [2]."
+        },
+        {
+          "heading": "Weak enhancers help strong ones over distance, super-additively",
+          "text": "In a synthetic platform in mouse embryonic stem cells that builds regulatory landscapes from the bottom up, the strength of an enhancer determined how strongly its output fell with increasing distance from the promoter, and introducing a weak enhancer between a strong enhancer and the promoter strongly increased reporter expression, enabling activation from greater distances [3]. Dissecting five enhancers of Fgf5, four intergenic elements forming a super-enhancer contributed at distinct time points, while a poised enhancer in the first intron contributed at every time point by amplifying overall expression; despite low individual activity the elements together induced Fgf5 super-additively [4]."
+        },
+        {
+          "heading": "Nested epistasis and cluster collapse in native loci",
+          "text": "Multiplexed CRISPRi screening combined with machine learning showed that an ultralong-distance enhancer network has a nested multilayer architecture that confers robustness, with epistasis maintained by 3D chromosomal interactions and BRD4 condensation, and synergistic pairs predicted computationally [5]. At the INK4a/ARF locus in the 9p21 gene desert, promoters interacted with a subset of enhancers independent of H3K27ac and eRNA levels; those enhancers controlled each other and the promoters as an interdependent unit, and deleting a single interacting enhancer collapsed the whole cluster with EZH2 enrichment [6]. A lead enhancer near PTF1A similarly activates an entire enhancer cluster, and its loss causes pancreas agenesis [7]."
+        }
+      ],
+      "limitations": [
+        "Facilitator and autonomous classes were defined at a few loci (NMU, Fgf5, synthetic reporters) and may not map cleanly onto elements in the GLiMMIRS dataset, which was analysed at enhancer-level rather than sub-element resolution.",
+        "GLiMMIRS tested CRISPRi knockdowns, which create hypomorphic gradients; true null alleles may reveal epistasis that partial knockdowns miss.",
+        "Cell-type differences (iPS cells, mouse embryonic stem cells, cancer lines) could explain discrepancies instead of element class.",
+        "Enhancer fragment length, GC content and low-specificity guides can bias intrinsic activity classifications.",
+        "A multiplicative model on a log scale can mask interactions that are apparent on a linear scale."
+      ],
+      "followups": [
+        "Re-annotate enhancers in the GLiMMIRS high-confidence set by intrinsic reporter activity, distance to promoter, RNA polymerase II occupancy and evolutionary age, then test interaction rate by class.",
+        "Measure pairwise interactions among facilitator-containing pairs at native loci in isogenic cell lines.",
+        "Test predicted epistasis between pairs of human noncoding variants in the same gene desert, such as 9p21, using base editing.",
+        "Ask whether facilitator elements are enriched for retroviral LTRs and transposable-element sequence, connecting to TE co-option."
+      ],
+      "data_sources": [
+        "GEO: single-cell CRISPR enhancer perturbation datasets used by GLiMMIRS and the Fgf5 enhancer Perturb-seq study",
+        "ENCODE4 noncoding CRISPRi resource (108 screens, more than 540,000 perturbations)",
+        "ENCODE MPRA datasets for classifying intrinsic enhancer activity",
+        "Hi-C and Micro-C contact maps for enhancer-promoter contacts at 9p21, NMU and PTF1A",
+        "gnomAD and Gnocchi constraint scores across enhancer elements"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "enhancer",
+        "epistasis",
+        "chromatin architecture",
+        "noncoding genome",
+        "CRISPR screens"
+      ],
+      "bridge": "Statistical physics: percolation and network nestedness applied to enhancer clusters",
+      "related": [
+        "MOL-11-37",
+        "MOL-11-38"
+      ]
+    },
+    {
+      "id": "MOL-11-44",
+      "refs": [
+        "X27097",
+        "X27773",
+        "G02063",
+        "G00797",
+        "X15199",
+        "G01617",
+        "G00823",
+        "X26123",
+        "K00192"
+      ],
+      "title": "Many disease noncoding variants act by creating or destroying CTCF insulators that reroute enhancers",
+      "card_short": "Insulator variants reroute enhancers",
+      "card_text": "Reporter assays and eQTL maps explain only a fraction of disease-associated noncoding variants. Some may create or destroy CTCF binding sites that decide which promoter an enhancer contacts, rerouting regulation across megabases without changing enhancer strength.",
+      "significance_if_true": "This moves variant-to-function analysis beyond enhancer strength, where current assays such as MPRA and CRISPRi enhancer screens are designed. If insulator creation and loop rerouting explain a sizeable part of the noncoding disease burden, they would account for pleiotropic and long-range associations that eQTL colocalisation misses, and would help interpret the many trait variants that show no enhancer activity in reporters.",
+      "conjecture": "A distinct class of disease-associated noncoding variants acts as gain- or loss-of-insulation: creating a CTCF motif that blocks enhancer-promoter contact, or destroying a promoter-associated CTCF site that selects the preferred promoter, reroutes a shared enhancer to another promoter. Such variants show little effect in episomal enhancer reporters yet give long-range, pleiotropic trait associations.",
+      "summary": "Variant-to-function work for noncoding disease variants has concentrated on enhancer strength. Massively parallel reporter assays for 5,706 Alzheimer's and progressive supranuclear palsy GWAS variants recovered 320 functional regulatory variants across 27 loci [1]; MPRA of eQTLs in high linkage disequilibrium found that 17.7% of eQTLs have more than one major allelic effect [2]; promoter-interacting eQTLs captured by H3K27ac HiChIP include signals more than 1 megabase from their target promoters [3]. Pooled single-cell CRISPR screens mapped 124 cis-target genes for 91 noncoding blood-trait loci [8]. Yet many trait variants may act on contacts rather than on the enhancer they sit in. MCCv, a single-allele nanoscale chromatin-mapping platform, analysed 405 immune-mediated inflammatory disease cis-regulatory elements in CD4+ T cells and found a variant that creates a neo-CTCF motif blocking super-enhancer contacts with the SESN3 promoter, increasing autoimmunity risk [4]. Second, enhancer release and retargeting: losing a preferred promoter releases its enhancer to loop to alternative promoters, with promoter choice set by CTCF in a cohesin-dependent way [5]. At the structural-variant scale, TAD boundary disruption rewires contacts only when a CTCF-associated boundary is broken [9]. The new claim is that point-scale insulation variants form a predictable class explaining a disproportionate share of pleiotropic, long-range noncoding associations. Confirmation would be that CTCF-motif-altering variants at GWAS loci with weak enhancer MPRA effects show allelic contact imbalance in single-allele assays.",
+      "evidence": [
+        {
+          "heading": "MPRA and eQTL maps capture only part of noncoding risk",
+          "text": "Cooper et al. screened 5,706 GWAS variants for Alzheimer's disease and progressive supranuclear palsy with massively parallel reporter assays, identifying 320 functional regulatory variants across 27 loci, including the complex 17q21.31 region, and validated loci including C4A and APOC1 in Alzheimer's disease and PLEKHM1 and KANSL1 in PSP by CRISPR interference or excision [1]. Abell et al. applied MPRA to eQTL variants in high local linkage disequilibrium and found that 17.7% of eQTLs show more than one major allelic effect in tight LD across 114 traits and diseases [2]. Chandra et al. mapped promoter-interacting eQTLs with H3K27ac HiChIP in five immune cell types and found ultra-long-distance signals more than 1 megabase from target promoters [3], while pooled single-cell CRISPR screens connected 91 noncoding blood-trait loci to 124 cis-target genes [8]."
+        },
+        {
+          "heading": "A variant-created CTCF site blocks super-enhancer contact",
+          "text": "Micro Capture-C variant-to-function (MCCv) reads single-allele chromatin structure and links cis-regulatory variants to target genes. Testing 405 cis-regulatory elements associated with immune-mediated inflammatory disease in CD4+ T cells, Hamley et al. uncovered a gain-of-function mechanism in which a variant creates a neo-CTCF motif that blocks super-enhancer contacts with the SESN3 promoter and increases autoimmunity risk; SESN3 was shown to regulate mTOR by sensing tryptophan and to have a role in autoimmunity in mouse models [4]. A single motif change is therefore sufficient to rewire which contacts an enhancer makes."
+        },
+        {
+          "heading": "Promoter CTCF sets which promoter an enhancer serves",
+          "text": "Oh et al. showed that functional loss of a preferred promoter releases its partner enhancer to loop to and activate an alternative promoter (enhancer release and retargeting). Genetic deletion, motif perturbation and dCas9-mediated CTCF tethering showed that promoter choice by an enhancer can be determined by CTCF binding at promoters in a cohesin-dependent manner; promoter-associated CTCF had lower affinity than boundary CTCF [5]. In hereditary congenital facial paresis type 1, GATA2 silencer SNVs impair NR2F1 binding [6], and few monogenic noncoding variants have established mechanisms [7]. At larger scale, rearrangements altering the TAD-spanning WNT6/IHH/EPHA4/PAX3 locus cause human limb malformations; in mice and patient fibroblasts they misplace an Epha4 limb enhancer cluster so it drives ectopic expression of another gene, but only when a CTCF-associated boundary is disrupted [9]."
+        }
+      ],
+      "limitations": [
+        "CTCF motifs are common and only a small fraction recruit CTCF or insulate in a given cell type, so predicted motif-creating variants will be dominated by non-functional sites.",
+        "MCCv evidence currently rests on one locus among 405 tested elements; the fraction of disease variants acting this way is unknown.",
+        "The enhancer-release mechanism was mainly established with engineered promoter deletions rather than natural disease variants.",
+        "Rerouting variants may also alter enhancer strength at the same time, so separating insulation from activation needs allelic contact assays rather than eQTL colocalisation.",
+        "Pleiotropy may arise more simply from enhancer reuse across cell types than from loop rerouting."
+      ],
+      "followups": [
+        "Annotate the 320 functional and the remaining variants from the dementia MPRA for CTCF motif changes and test allelic contact effects with MCCv or Micro-C.",
+        "Compile all human variants creating or destroying CTCF motifs at promoters and boundaries and test colocalisation with GWAS across traits and with allelic imbalance in GTEx.",
+        "Use base editing to install a neo-CTCF motif at a distal enhancer and measure redistribution of contacts by Capture-C.",
+        "Ask whether variant-created CTCF sites that block oncogene enhancer contacts are selected against in tumours."
+      ],
+      "data_sources": [
+        "GEO: MCCv single-allele chromatin data and allele-specific promoter-interaction datasets",
+        "GTEx v8 (15,201 RNA-seq samples, 49 tissues) for allelic expression imbalance",
+        "GWAS summary statistics for Alzheimer's disease, progressive supranuclear palsy and immune-mediated disease, plus MPRA functional-variant datasets",
+        "ENCODE candidate cis-regulatory elements and CTCF ChIP-seq across cell types",
+        "gnomAD v4 and Gnocchi constraint scores at CTCF motif sites"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "CTCF",
+        "insulators",
+        "3D genome",
+        "GWAS"
+      ],
+      "bridge": "Network engineering: insulator-as-switch circuit concept for enhancer-promoter wiring",
+      "related": [
+        "MOL-11-37",
+        "MOL-11-42"
+      ]
+    }
+  ]
+}

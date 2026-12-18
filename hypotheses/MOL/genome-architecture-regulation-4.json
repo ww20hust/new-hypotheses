@@ -1,0 +1,572 @@
+{
+  "chapter": "genome-architecture-regulation",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MOL-11-28",
+      "refs": [
+        "T02035",
+        "G01660",
+        "M08999",
+        "X21163",
+        "M10635",
+        "G01339",
+        "X10018",
+        "X11107"
+      ],
+      "title": "Haploinsufficient transcription factors act at an occupancy cliff that BANC-seq affinity predicts",
+      "card_short": "Dose sensitivity sits on the occupancy cliff",
+      "card_text": "Each enhancer has an absolute apparent affinity for its transcription factor in native chromatin. Halving a lineage factor should silence only enhancers whose affinity sits near the nuclear factor concentration, making haploinsufficiency predictable from binding isotherms.",
+      "significance_if_true": "Haploinsufficiency of transcription factors causes congenital malformations and cancer predisposition, yet most target enhancers resist a 50% drop in factor abundance and the rules separating sensitive from buffered loci are unknown. If sensitivity is set by where each enhancer sits on the native-chromatin occupancy isotherm, dosage phenotypes become predictable from quantitative binding measurements, and heterozygous missense variants that merely lower DNA-binding affinity can be classified as haploinsufficient or benign. It would also rationalise why lowering a factor can activate, rather than silence, low-affinity enhancers that normally sit below the binding threshold.",
+      "conjecture": "In human cells, enhancers sensitive to halving a lineage transcription factor are those whose apparent affinity in native chromatin (Kd_app measured by BANC-seq) lies within roughly two-fold of the nuclear free factor concentration; this Kd window also predicts which heterozygous DNA-binding missense variants phenocopy haploinsufficiency.",
+      "summary": "Human genetics gives two opposing pictures of transcription-factor dosage. When SOX9 is titrated in human facial progenitor cells, most SOX9-dependent regulatory elements are buffered against small decreases, whereas elements directly and primarily regulated by SOX9 respond steeply and predict Pierre Robin sequence-like phenotypes [2]. In cardiomyocyte differentiation, reduced TBX5 lowers cohesin at TBX5-bound enhancers dose-dependently and alters 3D chromatin [4].\n\nBANC-seq titrates a tagged factor into isolated nuclei and yields an absolute apparent dissociation constant for each genomic site in native chromatin, showing that consensus motifs are not always required for nanomolar-affinity interactions [1]. Binding is not set by single sites: flanking nucleotides create overlapping low-affinity sites whose summed occupancy determines binding in vivo [7], and pioneer activity is a graded function of occupancy regulated by factor concentration [5]. I propose to read each enhancer as a point on an occupancy isotherm, comparing its Kd_app with the nuclear free factor concentration. Where the two are comparable, fractional occupancy is steepest, so a 50% fall in concentration causes the largest fall in occupancy; average occupancy scales with promoter output [8]. Enhancers with Kd_app far below the concentration are saturated and buffered; those far above it are nearly empty in wild-type cells and become occupied when the factor is redirected from higher-affinity sites [6] or when its concentration changes which sites it favours [3].\n\nDosage-sensitive elements should therefore fall in a narrow Kd_app window rather than carry the strongest motifs.",
+      "evidence": [
+        {
+          "heading": "Affinity across the genome in native chromatin",
+          "text": "BANC-seq adds a concentration range of a tagged transcription factor to isolated nuclei and measures concentration-dependent binding per site, converting occupancy profiles into absolute apparent affinities across the genome [1]. The method was proposed to stratify genomic targets by the factor concentration needed to occupy them and to predict binding under non-physiological conditions such as disease-associated overexpression of oncogenes [1]. Importantly, although consensus motifs establish the highest-affinity sites, they were not always strictly required to generate nanomolar-affinity interactions in the genome [1]. PADIT-seq extends this picture by assaying six factors against all possible 10-bp sequences: flanking nucleotides create overlapping lower-affinity sites, and a model in which occupancy is the sum of overlapping sites explains competition between paralogous factors [7]."
+        },
+        {
+          "heading": "Dosage sensitivity is selective in human cells",
+          "text": "In human facial progenitor cells, precise modulation of SOX9 showed that most SOX9-dependent regulatory elements are buffered against small decreases in SOX9 dosage, but elements directly and primarily regulated by SOX9 show heightened sensitivity; these responses partially predict gene expression responses and preferentially affect chondrogenesis and Pierre Robin sequence-like craniofacial shape variation [2]. In human cardiomyocyte differentiation, reduced TBX5 dosage altered compartments, topologically associating domains and loops, with variation across individual cells, and cohesin binding was reduced at TBX5-bound enhancers in a TBX5 dose-dependent manner [4]. On the other hand, reducing SOX2 levels in epiblast progenitors reconfigures SOX2 and TCF/beta-catenin occupancy from high-affinity pluripotency elements to low-affinity caudal sites [3]."
+        },
+        {
+          "heading": "Occupancy is graded, cooperative and concentration-set",
+          "text": "Pioneer-factor activity is not a binary protein-intrinsic property: in Drosophila, chromatin occupancy levels of Zelda, Grainy head and Twist determine pioneering activity, and occupancy is regulated by motif content, local chromatin and protein concentration [5]. Restricting PU.1 to a subset of its binding sites with a small molecule redistributes it to second-tier motifs and paradoxically activates an alternative gene set, showing that lowering effective occupancy of top sites exposes lower-affinity targets [6]. At the biophysical level, single-molecule footprinting shows that TF binding events on nucleosome-free DNA are independent, but activation domains recruit cofactors that destabilise nucleosomes, producing apparent cooperativity; average TF occupancy linearly determines promoter activity [8]."
+        }
+      ],
+      "limitations": [
+        "BANC-seq measures binding of an added tagged factor to isolated nuclei and cannot capture cofactor recruitment, post-translational modification or presumed nuclear micro-concentration of the endogenous protein.",
+        "Nuclear free TF concentration is not directly measured by ChIP or western blot; an estimate from a single assay could shift the predicted cliff by several-fold.",
+        "SOX9 and TBX5 dose responses could be nonlinear because of indirect network or 3D-chromatin effects, so enhancer affinity may correlate with sensitivity without being its cause.",
+        "Paralogue compensation (for example within the SOX or TBX families) and differences between iPSC-derived progenitors and human tissue could flatten or steepen the apparent isotherm."
+      ],
+      "followups": [
+        "Measure nuclear free concentrations of SOX9 and TBX5 alongside BANC-seq Kd_app values, then test whether their dosage-sensitive elements fall in the predicted Kd_app window.",
+        "Engineer an allelic series of DNA-binding-domain missense variants that raise Kd_app by defined factors and ask whether they shift the sensitive set as predicted.",
+        "Test whether a competing TF or cofactor that shifts apparent affinity also shifts the cliff without changing the factor's concentration."
+      ],
+      "data_sources": [
+        "GEO: BANC-seq concentration-titration datasets (Neikes et al.) - concentration-resolved binding profiles per genomic site.",
+        "ENCODE: cCRE catalogues and TF ChIP-seq/CUT&RUN for human cell types - motif and occupancy annotation.",
+        "gnomAD: allele frequencies of missense variants in transcription-factor DNA-binding domains.",
+        "ClinVar: annotated pathogenic and benign TF missense variants for calibration."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "transcription factor",
+        "dosage sensitivity",
+        "noncoding genome",
+        "biophysics"
+      ],
+      "bridge": "Matter: ligand-receptor occupancy isotherms from physical chemistry applied to TF dosage",
+      "related": [
+        "MOL-11-31",
+        "MOL-11-33"
+      ]
+    },
+    {
+      "id": "MOL-11-29",
+      "refs": [
+        "M04012",
+        "X27681",
+        "X10018",
+        "T03194",
+        "X09533",
+        "G00554",
+        "X11107"
+      ],
+      "title": "Transcription-factor occupancy protects mismatches from MutSalpha, sculpting somatic mutation at motifs",
+      "card_short": "TF occupancy is a mutation footprint",
+      "card_text": "Because bound transcription factors compete with MutSalpha for DNA mismatches, sites they occupy should mutate more in mismatch-repair-proficient tumours than in deficient ones, and the excess should preferentially hit bases whose change weakens factor binding.",
+      "significance_if_true": "Most cancer genomes carry thousands of noncoding mutations, but reading which transcription factors were active in the cell of origin, and whether a tumour retained mismatch repair, is difficult. If factor occupancy leaves a directional mutation footprint at its own binding sites, existing whole-genome sequences become a cell-of-origin TF-activity assay and a functional readout for mismatch repair, and the same mechanism can explain the elevated load of rare human variants at transcription-factor binding sites. It would also mean that regulatory DNA is under a self-generated mutational pressure that erodes the very sites that are most heavily used.",
+      "conjecture": "In mismatch-repair-proficient human tumours, single-base substitutions at transcription-factor binding sites are elevated in proportion to factor occupancy and are biased towards bases whose replacement lowers binding; this excess and bias disappear in mismatch-repair-deficient tumours without a TF-independent shift in the local mutation spectrum.",
+      "summary": "The mismatch repair initiator MutSalpha must recognise a mismatched base to repair it, so a protein occupying that base can shield it. Zhu and colleagues showed in yeast that transcription factors increase mutagenesis at their binding sites by directly competing with MutSalpha, that human cancer mutations from MYC-bound mismatches are enriched in MMR-proficient cells, and that this explains the excess of rare genetic variants at TF binding sites [1]. Whole-genome sequencing of 3,949 cancers from 19 tumour types has catalogued noncoding mutations, including recurrent promoter and enhancer events near TERT, BCL6, FGFR2 and XBP1 that represent possible drivers [2].\n\nThe conjecture joins these literatures. Bound factor, not the motif, is the mutational agent, so the excess at a site should scale with fractional occupancy in that tumour lineage and vanish where MMR is lost. Because a single base change acts on several overlapping binding sites at once [3], mutations should not be spread uniformly over the motif but directed to positions where substitution lowers predicted factor affinity.\n\nIf true, the footprint should be greatly reduced in MMR-deficient tumours and in cells unable to bind the factor. Noncoding mutation compendia [2], CRISPRi-validated regulatory elements [4] and sequence-to-activity models of variant effects on TF binding [5] can test this. It should also appear in the germline, where variants that alter TF occupancy [6] should arise preferentially at bases the factor shields from repair. Single-molecule footprinting, which measures a factor's occupancy at its own binding sites on individual DNA molecules in vivo [7], shows how this occupancy could be quantified site by site for the test.",
+      "evidence": [
+        {
+          "heading": "Transcription factors compete with MutSalpha",
+          "text": "Using a yeast genetic assay that quantifies mutation accumulation in TF binding sites, Zhu et al. showed that transcription factors can increase mutagenesis from replication errors by directly competing with recognition of DNA mismatches by MutSalpha [1]. Analyses of human cancer mutations recapitulated the yeast trends: mutations arising from MYC-bound mismatches were enriched in MMR-proficient cells [1]. The authors implicate TF-MMR competition as a determinant of somatic hypermutation at TF binding sites in cancer and as a mechanism for the higher-than-expected rate of rare genetic variants at TF binding sites [1]."
+        },
+        {
+          "heading": "Noncoding mutation landscapes in thousands of cancer genomes",
+          "text": "Dietlein et al. assembled a genome-wide compendium of somatic mutation events from 3,949 whole cancer genomes representing 19 tumour types [2]. Noncoding events near tissue-specific genes, such as ALB in liver and KLK3 in prostate, showed localized passenger patterns; noncoding mutations in regulatory promoters and enhancers recurrently involved cancer-relevant genes such as BCL6, FGFR2, RAD51B, SMC6, TERT and XBP1, and XBP1 mutations accumulated outside the promoter and altered expression in CRISPRi screening and reporter assays [2]. This resource did not stratify these events by whether a transcription factor was bound to the mutated base."
+        },
+        {
+          "heading": "From single-site hits to a directional footprint",
+          "text": "PADIT-seq, which assayed six transcription factors against all possible 10-bp sequences, showed that binding is not determined by individual sites but by the sum of multiple overlapping, lower-affinity sites, so that a single nucleotide change simultaneously alters several sites and additively influences expression and traits [3]. That makes the sign of each possible substitution predictable with position-specific energy models. Noncoding CRISPRi screens now cover more than 540,000 perturbations across 24.85 Mb with 332 functionally confirmed CRE-gene links in K562 [4], and sequence models such as AlphaGenome score variant effects across chromatin accessibility, TF binding, histone marks and expression [5]: both provide the calibration needed to ask whether mutated bases are biased to those that lower occupancy."
+        }
+      ],
+      "limitations": [
+        "Mismatch-repair-deficient tumours are dominated by indel slippage at microsatellites and have distinct substitution spectra, so tumour-type and replication-timing differences must be controlled before attributing any loss of the footprint to MMR.",
+        "Transcription-coupled repair and chromatin accessibility also shape mutation rates across regulatory DNA and could produce a motif-related pattern without MutSalpha competition.",
+        "The factor bound in the bulk tumour may differ from the factor in the cell of origin, and tumour evolution could purge deleterious motif mutations, offsetting the predicted bias.",
+        "The effect on individual bases may be small relative to replication timing and CpG deamination, so a footprint at the single-motif level may fall below detection without very large cohorts."
+      ],
+      "followups": [
+        "Compare the occupancy-dependent excess and the binding-lowering bias between MMR-proficient and MMR-deficient tumours across tumour types.",
+        "Test whether the strongest excess sits at bases directly contacted by the factor and at positions where substitution most reduces predicted occupancy, using PADIT-seq or energy models.",
+        "Use isogenic MLH1-deficient versus MLH1-restored cell lines with a mutagenesis reporter to test causality."
+      ],
+      "data_sources": [
+        "ICGC/PCAWG: whole-genome sequences with noncoding somatic mutations across tumour types.",
+        "TCGA: clinical MMR/MSI status and mutation calls for stratification.",
+        "ENCODE: TF ChIP-seq, CUT&RUN and cCRE annotations defining bound motifs per cell lineage.",
+        "gnomAD: germline variant counts for the parallel test at rare regulatory variants."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "transcription factor",
+        "noncoding genome",
+        "cancer mutational signatures",
+        "mismatch repair"
+      ],
+      "bridge": "Biomedicine: mutational-signature deconvolution from cancer genomes applied to TF sites",
+      "related": [
+        "MOL-11-34"
+      ]
+    },
+    {
+      "id": "MOL-11-30",
+      "refs": [
+        "M10665",
+        "X12994",
+        "X17445",
+        "M06688",
+        "M10635",
+        "G01660",
+        "M08129",
+        "G01587"
+      ],
+      "title": "Mitotic bookmarking is a cumulative threshold summed across transcription-factor families",
+      "card_short": "Bookmarks add up to a fate-memory threshold",
+      "card_text": "Single bookmarking transcription factors are partly redundant, which has obscured their importance. We propose that the reactivation rate of a gene after mitosis is set by the summed occupancy of several bookmarker families, so fate memory breaks only when that sum falls below a threshold.",
+      "significance_if_true": "Bookmarking factors carry cell identity across mitosis, but knocking out one factor typically deregulates only a few targets, raising doubt about whether bookmarking matters. If reactivation is governed by a summed, redundant occupancy rather than by individual factors, then mitotic memory is quantitative and fragile only at a threshold: this resolves the redundancy paradox, predicts which compound hypomorphic genotypes should cause heritable cell-identity defects, and identifies combinations that would be required to reprogramme or erase a lineage state.",
+      "conjecture": "The G1 reactivation rate of a mitotic target is a monotonic function of total bookmark occupancy summed across distinct bookmarker families (nuclear receptors, NF-Y, TBP/EP400, SWI/SNF), so single bookmarker loss is buffered while simultaneous partial reduction of two or more families crosses a threshold and causes heritable attenuation of reactivation.",
+      "summary": "Mitotic bookmarking factors were proposed to transmit cell identity through cell division, yet loss of an individual bookmarking factor typically deregulates only a small proportion of its mitotic targets [1]. Chervova et al. resolved one layer of this paradox: ESRRB shares mitotic binding with other nuclear receptors, and simultaneous fast degradation of ESRRB and NR5A2 during mitotic exit attenuated reactivation of hundreds of mitotic targets, including pluripotency network genes, whereas loss of one factor alone had limited consequences [1]. Other bookmarkers belong to unrelated families: SWI/SNF subunits SMARCE1 and SMARCB1 remain at promoters during mitosis and are required for reactivation [2]; NF-YA occupies regions that stay open throughout mitosis [3]; and TBP recruits EP400 to deposit H2A.Z in Drosophila neural stem cells [4].\n\nHeat-shock transcriptional memory also persists across mitotic divisions through promoter-proximal pause release [7], and symmetric segregation of parental histones maintains epigenome fidelity, with asymmetric segregation redistributing H3K27me3 across bivalent promoters [8]. The new step is to treat these families as additive contributors to one quantity: total bookmark occupancy at a gene's regulatory elements. Because pioneer activity and chromatin opening are graded functions of occupancy and factor concentration [5], and most dosage-responsive regulatory elements are buffered until a subset becomes limiting [6], the model predicts a threshold. Reactivation rates should track the sum across families, and multivalent partial depletion should unmask bookmark dependence far more strongly than any single knockout.",
+      "evidence": [
+        {
+          "heading": "Redundant nuclear-receptor bookmarking at mitotic exit",
+          "text": "Targeted proteomics of ESRRB in mouse embryonic stem cells revealed extensive redundancy in mitotic binding among nuclear receptors. NR5A2, essential together with ESRRB for pluripotency, co-occupied promoters and enhancers of a large fraction of active genes, especially those reactivated most efficiently in G1; fast simultaneous degradation of ESRRB and NR5A2 during mitotic exit attenuated transcriptional reactivation of hundreds of targets, including key pluripotency genes, whereas loss of individual bookmarking TFs deregulates only a small proportion of mitotic targets [1]."
+        },
+        {
+          "heading": "Bookmarkers from unrelated families and their kinetics",
+          "text": "scATAC-seq of 6,538 mitotic L02 human liver cells showed accessibility declining to metaphase and rising again, with a subset of regions open throughout mitosis whose genes reactivate rapidly on mitotic exit; NF-YA preferentially occupied these bookmarked regions and contributed to reactivation [3]. In mouse embryonic stem cells, the SWI/SNF core subunits SMARCE1 and SMARCB1 are displaced from enhancers but remain bound to promoters during mitosis; ablating SMARCE1 during a single mitosis impaired bookmark occupancy at a subset of targets and caused aberrant neural differentiation [2]. In Drosophila neural stem cells, TBP is retained as discrete mitotic foci after phosphorylation by the super elongation complex and recruits EP400 to deposit H2A.Z; TBP depletion caused stem-cell loss [4]. Heat-shock memory across mitotic divisions acts through promoter-proximal pause release [7]."
+        },
+        {
+          "heading": "Occupancy as a graded, dose-limited contribution",
+          "text": "Pioneer factor activity in Drosophila is a spectrum determined by the level of chromatin occupancy, which is itself regulated by motif content, local chromatin and protein concentration [5]. In human facial progenitors, most SOX9-dependent regulatory elements are buffered against small dosage decreases, with only directly regulated elements showing heightened sensitivity [6]. Reactivation timing is therefore likely to be a nonlinear, buffered function of several weak inputs rather than a binary switch. Consistent with a shareable chromatin substrate, asymmetric segregation of parental H3-H4 in MCM2-2A mutants compromised mitotic inheritance of histone modifications and redistributed H3K27me3 across bivalent promoters [8]."
+        }
+      ],
+      "limitations": [
+        "The families occupy overlapping regulatory elements, so their contributions could be strongly redundant at the same motif rather than additive across families.",
+        "A single-mitosis effect of SMARCE1 ablation could reflect general chromatin perturbation rather than a quantitative bookmark sum.",
+        "Haploinsufficiency of pairs of bookmarking factors is rare, and mouse embryonic stem cell results may not translate to human tissues where paralogue expression differs.",
+        "Reactivation rate after mitosis also depends on promoter-proximal pause release, RNA polymerase II recycling and nuclear envelope re-formation, and bookmark occupancy may be only one of several limiting variables."
+      ],
+      "followups": [
+        "Quantify mitotic occupancy of all bookmarker families at single promoters and test whether summed occupancy predicts G1 reactivation rate across genes.",
+        "Systematically titrate pairs of bookmarking factors at low dose and ask whether reactivation attenuation is predicted by the sum of remaining occupancies.",
+        "Test whether the same buffering holds in human iPSC-derived lineages carrying heterozygous loss-of-function variants in bookmarking TFs."
+      ],
+      "data_sources": [
+        "GEO: mitotic scATAC-seq (L02 cells) and mitotic ChIP/CUT&RUN datasets for ESRRB, NR5A2, NF-YA, SMARCE1 and TBP.",
+        "ENCODE: cCRE catalogues and promoter/enhancer annotations across human cell types.",
+        "gnomAD and ClinVar: loss-of-function variants in bookmarking transcription factors.",
+        "Human Cell Atlas: cell-type expression of bookmarking paralogues across human tissues."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "transcription factor",
+        "epigenetic inheritance",
+        "mitosis",
+        "chromatin"
+      ],
+      "bridge": "Clinical genetics: compound haploinsufficiency applied to mitotic bookmarking",
+      "related": [
+        "MOL-11-28"
+      ]
+    },
+    {
+      "id": "MOL-11-31",
+      "refs": [
+        "G00852",
+        "G00868",
+        "X11107",
+        "G01660",
+        "M08169",
+        "M08274",
+        "M10809",
+        "M06582"
+      ],
+      "title": "Graded transcription-factor dose is decoded by enhancer activation frequency, not burst size",
+      "card_short": "TF dose modulates how many cells respond",
+      "card_text": "Enhancers are accessible only in a fraction of cells at a time. We propose that a cell reads out a graded nuclear concentration of a lineage transcription factor chiefly by changing that fraction, the frequency with which an enhancer switches on, while output per active allele remains fixed.",
+      "significance_if_true": "Dose-response relationships between transcription factor abundance and gene expression underlie congenital malformation risk and oncogene addiction, but whether cells read dose as an analogue or a digital signal is unclear. If TF dose is decoded by changing how many cells activate an enhancer, then population-level graded expression can arise from digital single-cell decisions, enhancers with more weak binding sites become recruited only at high dose, and drugs that partially reduce a factor would shift the fraction of responding cells rather than the output of each. This reinterprets buffering of dosage-sensitive enhancers and predicts how enhancer architecture sets the steepness of dose responses.",
+      "conjecture": "Across a two-fold titration of a lineage transcription factor, target enhancers respond mostly by changing the fraction of cells (and alleles) in which they enter the active state, following cumulative binding at their sites, whereas the burst amplitude and duration of an active allele stay approximately constant.",
+      "summary": "Single-molecule footprinting shows that most transcription factors open chromatin individually in only a small fraction of cells, that cumulative binding of several TFs controls how often an enhancer becomes accessible, and that p300 activity is required for full activation [1]. Live imaging of a promoter controlled by the same enhancer at different positions shows that enhancer position controls how often clusters of transcriptional bursts occur [2]. On engineered enhancer-promoter constructs, average TF occupancy linearly determines promoter activity, with separable binding and activation terms [3].\n\nHere I combine these findings into a coding hypothesis for graded TF dose. If enhancer activation is a stochastic, cumulative event whose per-cell probability is set by occupancy, raising TF concentration increases the number of cells in which the threshold is crossed. Population expression then rises smoothly, but each allele is digital: off or bursting at a characteristic rate. Steepness depends on how many sites must be occupied and on how activation domains recruit p300 condensates [5]. Co-occupied TFs are found at sites of nucleosome competition without direct physical interaction [6]; in yeast, RSC and Gal4 act synergistically to facilitate each burst [7]; and amplified NKX2-1 produces both linear and nonlinear dosage regulation [8]. SOX9 dosage-sensitive enhancers form a distinct, directly regulated set [4].\n\nDecisive test: measure nascent transcription and enhancer footprinting in single cells across a two-fold TF titration; the hypothesis fails if burst size changes in active cells while the fraction of active cells does not.",
+      "evidence": [
+        {
+          "heading": "Enhancer accessibility is stochastic and cumulative",
+          "text": "Using single-molecule footprinting to quantify how often chromatin is accessible at enhancers after TF perturbations, Baderna et al. found that most individual TFs open chromatin in only a small fraction of cells, and that cumulative TF binding controls enhancer activation frequency [1]. Testing hundreds of enhancers inserted at an ectopic location showed that p300 activity is required for their full activation, supporting a model in which activation frequency depends on the cumulative effect of multiple TFs and is modulated by p300 [1]."
+        },
+        {
+          "heading": "Burst clusters and positional frequency modulation",
+          "text": "In live cells, a promoter carrying the same enhancer inserted at different positions across a simplified regulatory landscape produced RNA in clusters of transcriptional bursts; enhancer position controlled the frequency at which clusters appear, with bursts more frequent and more uniform across cells when the enhancer was genomically close to the promoter [2]. Modelling indicated that the enhancer sets the promoter's ability to transition from a basal state into a regime of more frequent burst clusters [2], suggesting that upstream inputs can tune output through transition frequency rather than through the output of an active state."
+        },
+        {
+          "heading": "Occupancy, cofactors and bursting parameters",
+          "text": "On engineered enhancer-promoter constructs, single-molecule footprinting showed that TF binding events on nucleosome-free DNA are independent, but activation domains recruit cofactors that destabilise nucleosomes and generate apparent cooperativity; average TF occupancy linearly determines promoter activity, and TF strength separates into binding and activation terms [3]. Co-condensation of p300 with TF transactivation domains can modulate initiation rate and burst duration of target genes [5], and quantitative footprinting detects high DNA co-occupancy of multiple TFs without direct physical interaction at sites of competition with nucleosomes [6]. Live imaging of GAL10 in yeast showed that the remodeler RSC and Gal4 binding act synergistically to facilitate each burst [7]."
+        }
+      ],
+      "limitations": [
+        "Single-molecule footprinting averages over fixed cells and can report a mixture of slowly interconverting states; the same population heterogeneity could be generated by graded analogue responses within each cell.",
+        "The artificial constructs and the GAL10 system may not capture native enhancer-promoter contacts or the effect of enhancer RNA and 3D loops.",
+        "Burst size and frequency are correlated through promoter refractoriness and transcriptional feedback, so an apparent change in frequency may be a secondary consequence of altered termination or burst size.",
+        "For amplified oncogenes such as NKX2-1 with co-amplified super-enhancers, copy number and indirect network effects could mask the predicted frequency-amplitude separation."
+      ],
+      "followups": [
+        "Titrate endogenous SOX9, TBX5 or NKX2-1 with degron alleles and combine single-molecule footprinting of enhancers with intron-targeted smFISH to measure active-allele fraction and burst size separately.",
+        "Test whether enhancers requiring more cumulative TF sites show narrower dose-response thresholds.",
+        "Ask whether partial pharmacological TF degradation shifts the fraction of responding cells in a digital manner."
+      ],
+      "data_sources": [
+        "GEO: single-molecule footprinting datasets for TF-perturbed enhancers (Baderna et al.; Doughty et al.).",
+        "GEO: live-imaging and single-cell nascent RNA sequencing datasets on transcriptional bursting.",
+        "ENCODE: enhancer annotations and TF ChIP-seq for counting cumulative TF binding sites.",
+        "DepMap: lineage TF dependency data to choose dose-titratable factors."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "transcription factor",
+        "transcriptional bursting",
+        "dosage response",
+        "single-molecule footprinting"
+      ],
+      "bridge": "Computation & Engineering: frequency modulation from radio to cellular signal encoding",
+      "related": [
+        "MOL-11-28",
+        "MOL-11-33"
+      ]
+    },
+    {
+      "id": "MOL-11-32",
+      "refs": [
+        "X02254",
+        "M07400",
+        "X16053",
+        "M02959",
+        "G00907",
+        "X22486",
+        "M08129",
+        "X03372",
+        "K00085"
+      ],
+      "title": "Enhancer DNA demethylation is a slow cis-memory of TF exposure that lowers the reactivation threshold",
+      "card_short": "Demethylated enhancers remember prior TF visits",
+      "card_text": "Enhancer demethylation begins before transcription factors arrive and persists long after the chromatin closes again. This lag should make hypomethylated CpGs a durable cis-record of past TF exposure that reduces the dose of factor needed to reactivate the enhancer on a second stimulus.",
+      "significance_if_true": "Cells must respond differently to a first and a second encounter with the same signal, and enhancers are where such priming is written. If DNA demethylation outlasts transcription-factor occupancy and lowers the activation threshold at previously visited enhancers, then the methylome is a quantitative record of regulatory history rather than only a silencer, and transient signals can leave long-lived enhancer priming that shapes later differentiation and immune responses. It would also explain why methylation state predicts past, present and future accessibility, and why some acquired methylation marks can be transmitted to offspring.",
+      "conjecture": "A pulse of a lineage or stimulus-responsive transcription factor leaves its target enhancers hypomethylated for longer than the factor remains bound; this residual hypomethylation lowers the factor concentration or stimulus dose needed to reactivate those enhancers on a second exposure, compared with matched enhancers that were never exposed.",
+      "summary": "DNA demethylation at enhancers is usually viewed as a permissive step that accompanies activation. A resolved timeline in differentiating neural progenitors shows a more asymmetric picture: for thousands of enhancers, demethylation begins with 5-hydroxymethylation before appreciable accessibility or transcription-factor occupancy, complete demethylation lags short-lived chromatin changes, and hypomethylation persists long after chromatin activities have dissipated; CpG methylation state predicts past, present and future accessibility [1]. Single-molecule footprinting adds that DNA methylation is dispensable for most enhancers but antagonises TF binding at a class of cell-type-specific enhancers, where active demethylation is required [2]. In zebrafish, maternal dnmt1 depletion lets CG-rich adult enhancers acquire ectopic TF binding [3].\n\nThe conjecture is that these properties make enhancer hypomethylation a slow cis-memory. If demethylation persists after the factor leaves, it should hold the enhancer in the methylation-sensitive state of [2], so a second stimulus needs less factor to reactivate it, producing graded, enhancer-specific hysteresis after a transient pulse. This fits transcriptional memory through mitosis after heat shock [7], plant memory-gene expression driven by HSFA2/HSFA3 and H3K4 hypermethylation [8], transgenerational transmission of acquired CpG-island methylation in mice [4], non-Mendelian murine methylation inheritance [5] and inherited transposon epialleles in Arabidopsis [6].\n\nReference epigenomes from 111 human cell and tissue types showed that DNA methylation, accessibility and histone marks jointly define regulatory modules whose tissue-specific marks are enriched for disease variants [9], placing methylation state at the centre of tissue-specific enhancer memory; the prediction is that methylation state tracks past TF exposure rather than current activity alone.",
+      "evidence": [
+        {
+          "heading": "Demethylation precedes accessibility and outlasts it",
+          "text": "Using a resolved timeline of neural progenitor differentiation, Guerin et al. found that complete DNA demethylation appeared delayed relative to shorter-lived chromatin changes for thousands of enhancers, yet demethylation actually began with 5-hydroxymethylation before appreciable accessibility and TF occupancy were observed [1]. Few regions ever gained methylation and the resulting enhancer hypomethylation persisted long after chromatin activities had dissipated; machine-learning models using the methylation status of CpGs (mC/hmC/C) predicted past, present and future chromatin accessibility [1]."
+        },
+        {
+          "heading": "A class of methylation-sensitive enhancers",
+          "text": "Kreibich et al. adapted single-molecule footprinting to measure accessibility and TF binding on the same DNA molecules as a function of methylation, exploiting natural epiallelic heterogeneity at active enhancers across cell lineages [2]. Reduction of DNA methylation appeared dispensable for the activity of most enhancers, but they identified a class of cell-type-specific enhancers where DNA methylation antagonises TF binding; genetic perturbations showed that accessibility and TF binding at these loci require active demethylation [2]. This defines the molecular hinge through which residual hypomethylation could lower the dose of factor needed for binding."
+        },
+        {
+          "heading": "Heritable and inducible methylation states in vivo",
+          "text": "In zebrafish, global methylome inheritance is accompanied by enhancer dememorization; depleting maternal dnmt1 eliminated DNA methylation and led to derepression of adult tissue-specific genes and CG-rich enhancers, which acquired ectopic TF binding and, unexpectedly, H3K4me3, whereas CG-poor embryonic enhancers evaded methylation repression [3]. In mice, edited methylation of CpG islands at Ankrd26 and Ldlr in embryonic stem cells was transmitted across generations and reestablished after reprogramming in primordial germ cells [4]. Nanopore sequencing of mouse liver and muscle found ~93% of autosomal methylation inheritance patterns followed Mendel's laws, with non-Mendelian patterns including sex-specific liver methylation and paramutation-like events at transposable elements within Capn11 [5]. In Arabidopsis, transposon hypomethylation epialleles recur in over 700 natural strains and are inherited without sequence change [6]."
+        }
+      ],
+      "limitations": [
+        "Most enhancers do not require demethylation for activity [2], so any priming effect may be confined to the methylation-sensitive subclass and could be absent at most loci.",
+        "Persistent hypomethylation after a TF pulse could simply reflect passive failure of DNMT1 maintenance at a site that is never remethylated, unrelated to prior factor binding.",
+        "5hmC and its oxidation products could mark enhanced demethylation without encoding a memory that alters the reactivation threshold.",
+        "Priming after a TF pulse could be carried by histone acetylation or TF residence rather than methylation itself, and local CpG editing can change nucleosome positioning, so a threshold shift need not be mediated by TF affinity.",
+        "Reference epigenome maps are bulk-tissue snapshots and do not report 5hmC dynamics, so tissue-level methylation differences could reflect cell composition rather than enhancer history."
+      ],
+      "followups": [
+        "Pulse an inducible TF or cytokine in primary cells, chase for days to weeks, then compare reactivation dose-response at pulsed versus matched unexposed enhancers by single-molecule footprinting and nascent RNA.",
+        "Test whether blocking TET-mediated oxidation or forcing remethylation abolishes priming without altering the first response.",
+        "Use epiallele-specific CRISPR editing to demethylate individual enhancer CpGs and ask whether that alone lowers the reactivation threshold.",
+        "Test whether the heritable class of acquired CpG-island methylation [4] shows the same threshold shift in the F1 and F2 generations."
+      ],
+      "data_sources": [
+        "GEO: epigenome time-course datasets of neural progenitor differentiation (single-molecule footprinting, 5hmC, accessibility).",
+        "GEO: nanopore long-read methylation datasets from mouse liver and muscle.",
+        "ENCODE: cCRE and whole-genome bisulfite sequencing datasets for human cell types.",
+        "Public Arabidopsis epiallele datasets covering more than 700 natural strains."
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": [
+        "epigenetic inheritance",
+        "DNA methylation",
+        "enhancer",
+        "transcription factor"
+      ],
+      "bridge": "Immunology: trained immunity (primed response threshold) applied to enhancer methylation",
+      "related": [
+        "MOL-11-30"
+      ]
+    },
+    {
+      "id": "MOL-11-33",
+      "refs": [
+        "G00852",
+        "X27134",
+        "M08169",
+        "G00353",
+        "G00868",
+        "M06702",
+        "M06582",
+        "X11107",
+        "L00010"
+      ],
+      "title": "p300/CBP is a shared limiting coactivator: acute enhancer induction suppresses other enhancers",
+      "card_short": "Coactivators are shared: enhancers compete",
+      "card_text": "Coactivators such as p300/CBP and BRD4 are finite nuclear resources that many enhancers recruit at once. We propose that acutely switching on a large cohort of enhancers, or amplifying a super-enhancer, transiently lowers the activation frequency of unrelated enhancers that depend on the same coactivator.",
+      "significance_if_true": "Acute transcriptional responses such as heat shock, interferon or NF-kB activation switch on hundreds of enhancers within minutes, yet it is generally assumed that each enhancer acts independently. If enhancers compete for a limiting pool of p300/CBP and BRD4, then activation of one programme necessarily attenuates others, which would explain apparent enhancer epistasis, suggest that super-enhancer-driven cancers are coactivator sinks, and predict transient off-target suppression and rebound during treatments that modulate coactivator availability. It converts enhancer-enhancer interactions from a static architectural property into a dynamic, resource-dependent one.",
+      "conjecture": "p300/CBP is a limiting shared coactivator: acute induction of a large cohort of TF-bound enhancers (for example by heat shock or interferon) transiently lowers the activation frequency of unrelated p300-dependent enhancers in the same nucleus, in proportion to cumulative TF binding at the induced cohort, and this trans-suppression is relieved by p300 overexpression.",
+      "summary": "Most enhancer models assume that each enhancer reads its own TF inputs independently. Several findings strain this assumption. Single-molecule footprinting showed that p300 activity is required for full activation of hundreds of ectopically inserted enhancers, and that enhancer activation frequency depends on cumulative binding of multiple TFs [1]. p300 co-condenses with TF transactivation domains, which switches on p300 catalytic activity in an all-or-none manner and modulates initiation rate and burst duration [3]. BRD4 condensation maintains epistasis in ultralong-distance enhancer networks [2]. Yet systematic single-cell CRISPR analysis of 46,166 enhancer pairs found that enhancer effects combine multiplicatively with little evidence of interactions [4].\n\nThe conjecture resolves this tension by predicting that competition is transient and conditional. At steady state, p300/CBP activity may adjust slowly, so pairwise interactions look multiplicative. When a large cohort of enhancers is newly occupied within minutes, the same pool is shared among many more consumers, and unrelated p300-dependent enhancers should show a fall in the fraction of cells in which they are active. Because an enhancer controls burst-cluster frequency rather than burst size [5], the readout should be a change in frequency; enhancers acting from greater distance, which depend more on synergising cofactors [6], should be most sensitive. Amplified super-enhancers such as that of NKX2-1 [7] would be permanent sinks, and single-molecule footprinting can measure the predicted frequency change [8].",
+      "evidence": [
+        {
+          "heading": "p300 is needed for full enhancer activation",
+          "text": "Baderna et al. used single-molecule footprinting to quantify the frequency at which chromatin is accessible at enhancers after transcription-factor perturbation. Most TFs opened chromatin in only a small fraction of cells, and cumulative TF binding controlled enhancer activation frequency; testing hundreds of enhancers at an ectopic locus showed that p300 activity is required for their full activation [1]. Co-condensation of p300 with TF transactivation domains through intrinsically disordered regions enables spatially defined, all-or-none activation of p300 catalytic activity, primes recruitment of coactivators including BRD4, and modulates initiation rate and burst duration [3]."
+        },
+        {
+          "heading": "Enhancer epistasis beyond a simple independent model",
+          "text": "Multiplexed CRISPRi screening with machine learning revealed a nested, multilayer enhancer network at ultralong distance that confers robustness of expression; experimental characterisation showed that enhancer epistasis is maintained by three-dimensional chromosomal interactions and BRD4 condensation [2]. In a bottom-up synthetic platform in mouse embryonic stem cells, synergy between two enhancers depended on the distance at which they were integrated, and placing a weak enhancer between a strong enhancer and the promoter strongly increased reporter expression and allowed activation from increased genomic distance [6]. Reference ENCODE maps established the combinatorial TF association and disease-variant correspondence of such elements genome-wide [9], without addressing dynamic sharing."
+        },
+        {
+          "heading": "Multiplicative steady state sets a boundary for competition",
+          "text": "A generalised linear modelling framework applied to single-cell CRISPR enhancer perturbations tested 46,166 enhancer pairs, including 264 high-confidence pairs; enhancer effects combined multiplicatively with limited evidence for further interactions (only 31 pairs significant, none high-confidence, and 20 driven by outlier expression values), and a second dataset and in silico enhancer perturbations agreed [4]. At steady state in these assays the coactivator pool is therefore not detectably shared. A burst-frequency readout [5] and single-molecule footprinting [8], which measure the activation frequency of individual enhancer molecules, are sensitive to the transient sharing the hypothesis predicts; amplified dosage of NKX2-1 with its co-amplified super-enhancer [7] would test the chronic case."
+        }
+      ],
+      "limitations": [
+        "Steady-state multiplicative enhancer effects [4] argue that any shared pool is either not limiting or is fully buffered, so the predicted trans-suppression could be too small to detect.",
+        "Acute stress activates global transcriptional and metabolic changes, making it hard to separate coactivator competition from direct TF crosstalk or nucleosome loss.",
+        "p300/CBP availability might be in large excess relative to enhancer demand; the hypothesis presumes limitation when many enhancers are activated at once.",
+        "p300 overexpression itself alters cell state and histone acetylation, so rescue could be non-specific."
+      ],
+      "followups": [
+        "Measure accessibility frequency of p300-dependent reporters by single-molecule footprinting before and after acute heat shock or interferon stimulation, with and without p300 overexpression.",
+        "Ask whether the magnitude of trans-suppression scales with the number and affinity of newly activated enhancers by titrating the induced cohort.",
+        "Test whether super-enhancer-amplified cancer cells show higher sensitivity to reduced p300/CBP dosage than other cells."
+      ],
+      "data_sources": [
+        "GEO: single-molecule footprinting datasets after TF perturbation and ectopic-enhancer tests (Baderna et al.).",
+        "GEO: acute heat-shock or interferon nascent RNA-seq and ATAC-seq time courses.",
+        "DepMap: dependency on EP300 and CREBBP in super-enhancer-driven cancer cell lines.",
+        "TCGA: tumour expression and copy number for EP300, CREBBP, BRD4 and amplified lineage super-enhancers."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "coactivator",
+        "enhancer",
+        "transcriptional bursting",
+        "transcription factor"
+      ],
+      "bridge": "Ecology: consumer-resource competition among enhancers for shared p300/CBP",
+      "related": [
+        "MOL-11-31",
+        "MOL-11-28"
+      ]
+    },
+    {
+      "id": "MOL-11-34",
+      "refs": [
+        "X11566",
+        "X10018",
+        "G00823",
+        "X09533",
+        "T03194",
+        "G00554",
+        "K00087"
+      ],
+      "title": "Position relative to the transcription start site sets the sign of regulatory variants and switches TSS use",
+      "card_short": "Motif polarity flips with distance to the TSS",
+      "card_text": "Many transcription factors activate or repress transcription initiation depending on where they bind relative to the start site. We propose that this positional polarity determines whether a noncoding variant raises or lowers expression, and that dual-polarity variants act by switching which start site is used.",
+      "significance_if_true": "Noncoding variants are usually annotated by which transcription factor motif they disrupt, implicitly treating every motif-disrupting allele as loss of activation. If the same factor can activate or repress depending on its position relative to a transcription start site, many promoter variants are mis-signed, and a class of regulatory variants acts by shifting start-site usage rather than total mRNA level, evading expression QTL mapping. Recognising positional polarity would improve variant-effect prediction and help explain why so few noncoding disease variants have confident mechanistic annotation.",
+      "conjecture": "The directional effect of a sequence-specific transcription factor on transcription initiation reverses with its position relative to the TSS, so a single nucleotide variant lying in overlapping sites of opposite positional polarity has opposite effects on different TSSs, and its net effect is the usage-weighted sum across those TSSs rather than a motif-strength change.",
+      "summary": "Promoters and enhancers contain similar assortments of sequence-specific TF binding sites, yet they produce different outcomes. Duttke et al. analysed TF binding-site occurrences relative to individual transcription start sites using natural genetic variation, perturbation of endogenous TF levels and massively parallel analysis of natural and synthetic regulatory elements [1]. The effect of TF binding on initiation was position dependent: several motifs showed highly preferential positioning, and many TFs, including canonical activators such as NRF1, NFY and Sp1, activated or repressed initiation depending on their precise position relative to the TSS, with TFs and their spacing collectively guiding the site and frequency of initiation [1]. Separately, PADIT-seq showed that flanking nucleotides create overlapping lower-affinity sites, so a single nucleotide change simultaneously alters several sites and additively shapes expression and traits [2].\n\nThis hypothesis joins the two: the sign of a variant is the sum, over the overlapping sites it touches, of each site's positional polarity, weighted by usage of the nearby TSSs. A variant in a promoter-proximal Sp1 or NFY motif would not simply weaken a site; it would alter the balance between competing start sites. That can leave total mRNA unchanged while changing isoform, 5' UTR or initiation site, making such variants invisible to standard eQTLs [7] yet relevant to disease [3]. Allelic TSS usage is measurable in existing data, variant-effect models and CRISPRi screens [4,5] can test the prediction, and fine-mapped TF occupancy QTLs [6] give candidate examples.",
+      "evidence": [
+        {
+          "heading": "The same TF activates or represses by position",
+          "text": "Duttke et al. studied gene regulation from the perspective of individual TSSs using natural genetic variation, perturbation of endogenous TF protein levels, and massively parallel analysis of natural and synthetic regulatory elements [1]. The effect of TF binding on transcription initiation was position dependent; several motifs showed highly preferential positioning, and many TFs, including canonical activators such as NRF1, NFY and Sp1, could activate or repress initiation depending on their precise position relative to the TSS, with TFs and their spacing collectively guiding the site and frequency of initiation [1]."
+        },
+        {
+          "heading": "Overlapping sites make variant sign a sum of parts",
+          "text": "PADIT-seq assayed the binding preferences of six TFs against all possible 10-bp sequences and detected hundreds of novel, lower-affinity sites; nucleotides flanking high-affinity sites create overlapping lower-affinity sites that together modulate in vivo occupancy [2]. The authors' model holds that binding is determined by the sum of multiple overlapping sites, explains paralog competition through flanking nucleotides, and predicts that single nucleotide changes alter several overlapping sites at once to additively influence gene expression and human traits, including disease [2]. If the sign of each site in the sum depends on its position relative to the TSS [1], the additive model becomes a signed, position-weighted one."
+        },
+        {
+          "heading": "Mapping the consequence: start-site switching variants",
+          "text": "Noncoding variants in promoters and enhancers are rare as confident monogenic causes and hard to classify for pathogenicity [3]. Deep sequence-to-activity models such as AlphaGenome now predict expression, transcription initiation, accessibility, histone marks and TF binding at single-base resolution from 1 Mb of input [4], and pooled noncoding CRISPRi screens have tested more than 540,000 perturbations across 24.85 Mb [5]; neither is typically constrained to a signed positional polarity around each TSS. GTEx v8, with 15,201 RNA-seq samples from 49 tissues of 838 donors, characterises cis-regulatory associations for almost all genes [7], and PU.1 occupancy QTLs have nominated motif-altering variants at 51 blood-cell-trait loci [6]. These datasets permit direct testing of whether motif-disrupting alleles reverse sign across TSS-proximal and distal positions."
+        }
+      ],
+      "limitations": [
+        "Position-dependent effects reported by Duttke et al. are population-averaged and could partly reflect nucleosome positioning or promoter GC content rather than an intrinsic positional sign rule.",
+        "Overlapping site models [2] predict additive effects without any change of sign, so positional reversal may be rare or small compared with site-strength effects.",
+        "Alternative TSSs often lie close together, so allelic TSS shifts may be masked by the high correlation of read counts between nearby start sites.",
+        "The sign of a variant may be cell-type-specific, and GTEx tissue samples mix many cell types, diluting TSS-specific signals."
+      ],
+      "followups": [
+        "Use promoter-anchored allelic TSS quantification in heterozygous individuals to test whether motif-disrupting alleles shift TSS usage without changing total expression.",
+        "Compare the sign of effect for matched motif instances at promoter-proximal versus distal positions in fine-mapped eQTLs and reporter assays.",
+        "Extend sequence-to-activity models to predict signed change in initiation at each TSS and test them against CRISPR base editing in the TSS-proximal window."
+      ],
+      "data_sources": [
+        "GTEx v8: RNA-seq and eQTL data from 49 tissues of 838 donors.",
+        "FANTOM5 and ENCODE CAGE: TSS usage and alternative promoter maps.",
+        "ENCODE4 noncoding CRISPRi screen data: more than 540,000 perturbations across 24.85 Mb.",
+        "AlphaGenome: predicted variant effects on expression and transcription initiation tracks.",
+        "gnomAD and ClinVar: motif-disrupting variants in human promoters."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "transcription factor",
+        "promoter",
+        "transcription start site",
+        "variant effect"
+      ],
+      "bridge": "Computation & Engineering: TSS-resolved sequence-to-activity variant-effect models",
+      "related": [
+        "MOL-11-28",
+        "MOL-11-29"
+      ]
+    },
+    {
+      "id": "MOL-11-35",
+      "refs": [
+        "X23196",
+        "G00554",
+        "G01609",
+        "G00355",
+        "X13335",
+        "K00087",
+        "T00313",
+        "K00122"
+      ],
+      "title": "Heritability for a lineage's traits is routed through the chromatin made accessible by its master TFs",
+      "card_short": "TF-sensitive enhancers carry the heritability",
+      "card_text": "Only a tiny fraction of the genome loses accessibility when a master transcription factor is removed. We propose that this TF-sensitive fraction carries most of the heritable variation for traits of that lineage, and that it is stage-specific, defined by whichever factor dominates at that stage.",
+      "significance_if_true": "Most heritable variants for complex traits lie in noncoding DNA, but accessible chromatin is too broad to prioritise them. If heritability is concentrated in the small fraction of enhancers whose accessibility depends on a master transcription factor, then a TF-perturbation map from a single differentiation stage becomes a general resource for prioritising both common and rare variants for every trait of that lineage, and GWAS enrichment can be explained as a readout of which TFs were active in the causal cells at the relevant stage.",
+      "conjecture": "For each lineage, single-nucleotide heritability of lineage traits is concentrated in enhancers whose accessibility requires the stage-specific master transcription factors, so perturbation-defined TF-sensitive regions from one differentiation stage retain heritability enrichment across all traits sharing the causal cell type but lose it for traits specified at other stages.",
+      "summary": "Variants associated with polygenic traits overwhelmingly map to noncoding regulatory regions, yet accessible chromatin is too broad to prioritise them. Martin-Rufino et al. developed Perturb-multiome to profile accessibility and expression in single cells while CRISPR-perturbing master TFs during haematopoietic differentiation [1]. Variants in TF-sensitive accessible regions of erythroid differentiation represented less than 0.3% of the genome but showed a ~100-fold enrichment for blood cell phenotype heritability, far higher than other accessible regions [1]. PU.1 occupancy QTLs colocalise with 69 blood cell trait GWAS loci and nominate PU.1 motif-altering variants as likely causal variants at 51 [2].\n\nTwo questions follow: how much heritability lies in the sensitive set, and is that set a fixed property of the enhancer? Network-guided CRISPRi screening shows that many enhancers act strongly mid-transition but weakly post-transition during cell-state transitions [3]; perturbation-based network inference in primary CD4+ T cells identified 211 regulatory connections linked to immune GWAS genes [4]; and GTEx v8 shows that tissue specificity and cell-type composition shape regulatory effects across 49 tissues [6]. I propose that heritability is routed through whichever master-TF regulon is active when the causal cells are specified, and only later through that of their mature progeny.\n\nThis is testable: TF-sensitive maps built at distinct stages should be exchangeable only for traits whose causal cell type is specified at that stage. Network inference [5,8] suggests where the logic should fail, namely traits whose causal variation acts upstream of the master TF, and transcriptome-only inference shows why perturbation data are needed to avoid unmeasured confounding [7].",
+      "evidence": [
+        {
+          "heading": "TF-sensitive enhancers concentrate blood-trait heritability",
+          "text": "Perturb-multiome simultaneously profiled chromatin accessibility and gene expression in single cells with CRISPR perturbation of master TFs across haematopoietic differentiation [1]. Variants within TF-sensitive accessible chromatin regions of erythroid differentiation, although representing <0.3% of the genome, showed a ~100-fold enrichment for blood cell phenotype heritability, substantially higher than other accessible chromatin regions [1]. The study connects cis-regulatory elements, their target genes and gene regulatory networks and aims at mechanistic interpretation of phenotype-associated noncoding variants [1]."
+        },
+        {
+          "heading": "PU.1 occupancy QTLs colocalise with blood cell traits",
+          "text": "Using TF binding quantitative trait loci for PU.1 in lymphoblastoid cell lines, Jeong and Bulyk performed colocalisation with blood cell trait GWAS data, revealing 69 loci putatively driven by PU.1 occupancy variation and nominating PU.1 motif-altering variants as the likely shared causal variants at 51 loci [2]. This shows that variation in occupancy of a single master TF captures a substantial fraction of complex-trait association signal, consistent with heritability being routed through TF-dependent regulatory elements."
+        },
+        {
+          "heading": "Stage-specific enhancer effects and tissue context",
+          "text": "Network-guided CRISPRi screening during definitive endoderm differentiation showed that many enhancers had strong effects mid-transition but weak effects post-transition, consistent with nonlinear temporal responses during cell-state transitions [3]. GTEx v8 profiles 15,201 RNA-seq samples from 49 tissues of 838 donors and shows that tissue specificity and cell-type composition are key to understanding regulatory effects [6]. Perturbation-based network inference in primary CD4+ T cells knocked out 84 genes and identified 211 regulatory connections linked to immune GWAS genes, including regulation of JAK-STAT members by KMT2A [4]. Because transcriptome-only inference suffers from unmeasured confounding [7], and networks inferred from unperturbed single-cell multi-omics can be simulated in silico [5,8], perturbation-based maps are the appropriate substrate for this conjecture."
+        }
+      ],
+      "limitations": [
+        "Heritability enrichment for TF-sensitive accessible regions is a statistical association: these regions may tag causal variants that act through other mechanisms, such as 3D contacts or cell composition.",
+        "The ~100-fold enrichment applies to one lineage and one differentiation system and may not generalise to tissues that cannot be differentiated from stem cells or to rare variants.",
+        "Stage specificity is hard to separate from cell-type composition because differentiation changes which cell types are present.",
+        "Perturbing a master TF changes expression of other TFs, so TF-sensitive regions may include indirect targets."
+      ],
+      "followups": [
+        "Build TF-sensitive accessibility maps at multiple stages of haematopoiesis and test whether heritability enrichment for the same trait is stage-restricted.",
+        "Ask whether rare variant burden in TF-sensitive regions predicts blood cell traits in population biobanks beyond conventional annotated sets.",
+        "Extend the same perturbation maps to other lineages and compare heritability enrichment for lineage-specific versus shared traits."
+      ],
+      "data_sources": [
+        "GEO: Perturb-multiome single-cell accessibility and expression datasets across haematopoietic differentiation.",
+        "UK Biobank: blood cell traits and whole-genome sequencing data for heritability partitioning.",
+        "GTEx v8: multi-tissue eQTL data for cross-tissue comparison.",
+        "GWAS Catalog: genome-wide summary statistics for blood cell traits and other lineage traits."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "gene regulatory network",
+        "heritability",
+        "noncoding genome",
+        "transcription factor"
+      ],
+      "bridge": "Population genetics: LD-score heritability partitioning applied to TF-sensitive chromatin",
+      "related": [
+        "MOL-11-34"
+      ]
+    },
+    {
+      "id": "MOL-11-36",
+      "refs": [
+        "X22044",
+        "X12984",
+        "X11107",
+        "M10635",
+        "M09098",
+        "M07356",
+        "M10512"
+      ],
+      "title": "Transactivation domains form a code that matches TFs to specific SWI/SNF SMARCD paralogues via SWIFT",
+      "card_short": "TAD-SWIFT matching routes TFs to SWI/SNF",
+      "card_text": "Pioneer transcription factors bind nucleosomes and then need a remodeler to open chromatin. We propose that each transactivation domain binds preferentially one of the paralogue-specific SWIFT domains on SMARCD subunits, so the cellular mix of SWI/SNF paralogues decides which enhancers a given TF can open.",
+      "significance_if_true": "How transcription factors choose and activate the right chromatin remodeller, and why many DNA-binding proteins fail to open chromatin, are central questions in cell fate and cancer. If transactivation domains carry a matching code for specific SMARCD paralogues, then enhancer opening depends jointly on the factor and on which SWI/SNF paralogue the cell expresses, enabling paralogue switches during differentiation or oncogenesis to reroute enhancer usage. It also explains why dominant isolated SWIFT domains can poison TF-addicted cancer cells and suggests that paralogue-selective SWI/SNF modulation, rather than general inhibition, could target specific TF programmes.",
+      "conjecture": "Transactivation domains of sequence-specific transcription factors bind preferentially to SWIFT domains of particular SMARCD paralogues; as a result, whether a TF opens a closed enhancer depends on the match between its TAD and the SMARCD paralogue present in that cell, so paralogue switching reallocates enhancer accessibility to matched TFs.",
+      "summary": "Pioneer transcription factors can bind nucleosomal DNA, but binding alone does not explain opening. Structural work shows that OCT4 binding to nucleosomes repositions nucleosomal DNA, allows cooperative binding of further OCT4 and SOX2, and uses its flexible activation domain to contact the H4 tail and its DNA-binding domain to engage the H3 tail, with H3K27 modifications tuning cooperativity [2]. Single-molecule footprinting showed that activation domains recruit cofactors that destabilise nucleosomes and thereby drive apparent TF cooperativity [3]. How those cofactors are chosen has been a missing link. Jain et al. identified SWIFT, a conserved Ig-fold domain on SMARCD subunits of mammalian SWI/SNF, as necessary and sufficient to engage the PU.1 transactivation domain; one amino-acid mutation disrupted PU.1-SWI/SNF binding and impaired oncogenic transcription in PU.1-dependent cancer cells, and TFs from diverse families interacted with SMARCD-paralogue-specific SWIFT domains [1].\n\nThe conjecture extends this from a tethering mechanism to a selectivity code. Different TF families would then have nonrandom pairings with SMARCD paralogues, so opening of a given enhancer requires the TF to meet its matched paralogue. This fits the finding that regions outside DNA-binding domains are required for pioneering activity and that pioneering is a graded, concentration-dependent property [4], that OCT4's nucleosome engagement can be uncoupled from free-DNA binding and its kinetics tuned [5], and that pioneer factors invade nucleosomes by compensating dissociation rates or by histone-interacting disordered regions that confine the search [6,7].",
+      "evidence": [
+        {
+          "heading": "A TF-binding Ig-fold domain on SMARCD subunits",
+          "text": "Jain et al. identified SWIFT, a conserved transcription-factor-binding Ig-fold domain on SMARCD subunits of mammalian SWI/SNF. It is necessary and sufficient for direct engagement with the transactivation domain of PU.1; a single amino-acid mutation disrupted PU.1-mSWI/SNF binding, impaired complex targeting, and attenuated oncogenic transcription and proliferation in PU.1-dependent human cancer cells [1]. Dominant expression of the isolated SWIFT domain sequestered TFs from mSWI/SNF and poisoned TF-addicted cancer cells, and TFs across diverse families interacted with SMARCD-paralogue-specific SWIFT domains [1]."
+        },
+        {
+          "heading": "Activation domains, nucleosomes and cooperative recruitment",
+          "text": "Cryo-EM structures of human OCT4 bound to nucleosomes containing LIN28B or nMATN1 DNA showed that OCT4 binding changes nucleosome structure and DNA positioning and facilitates cooperative binding of additional OCT4 and SOX2; OCT4's flexible activation domain contacts the H4 tail to promote decompaction, and post-translational modifications at H3K27 modulate cooperativity [2]. Single-molecule footprinting on engineered enhancer-promoter constructs showed that activation domains recruit cofactors that destabilise nucleosomes, driving observed TF binding cooperativity, and that TF strength splits into separable binding and activation terms [3]."
+        },
+        {
+          "heading": "Pioneering is graded, kinetic and can be uncoupled",
+          "text": "In Drosophila, chromatin occupancy levels of Zelda, Grainy head and Twist determine pioneering activity, and regions outside the DNA-binding domain are required for binding and chromatin opening [4]. Dissection of OCT4 showed that nucleosome binding is encoded within the DNA-binding domain yet can be uncoupled from free-DNA binding; more dynamic nucleosome binding allows expansive scanning of closed chromatin, whereas stable OCT4-nucleosome interactions are continuously required to maintain accessibility of pluripotency enhancers [5]. Biophysical work shows how: the Cbf1 HLH region slows dissociation from nucleosomes via histone contacts [6], and histone-interacting disordered regions support confined target search in mesoscale chromatin domains [7]."
+        }
+      ],
+      "limitations": [
+        "SWIFT domains might bind many transactivation domains promiscuously in vitro, with paralogue specificity determined by affinity differences rather than a true code.",
+        "SELEX or pull-down affinities measured in vitro may not translate to chromatin, where cooperativity with other TFs and histone modifications dominate.",
+        "SMARCD paralogue expression may be saturated and vary too little across cell types to act as a switch.",
+        "PU.1 is one well-studied example; generalising to pioneer factors such as FOXA1 and OCT4 requires their TADs to be shown to bind SWIFT.",
+        "Loss of binding in a single amino-acid mutant could reflect impaired overall mSWI/SNF targeting rather than a TAD-specific match."
+      ],
+      "followups": [
+        "Map binding of a panel of TADs from diverse TF families to SMARCD1/2/3 SWIFT domains and test for paralogue preference.",
+        "Test whether paralogue-selective degradation of SMARCD1/2/3 changes accessibility selectively at enhancers bound by TFs whose TADs prefer the depleted paralogue.",
+        "Ask whether TFs predicted to be unmatched to the paralogue expressed in a cancer cell fail to open their enhancers and can be re-activated by forced expression of the matched paralogue."
+      ],
+      "data_sources": [
+        "GEO: SWI/SNF subunit (SMARCD1/2/3) ChIP-seq and degradation or perturbation RNA-seq/ATAC-seq datasets.",
+        "ENCODE: TF ChIP-seq and cCRE annotations to identify TFs and enhancers of interest.",
+        "DepMap: dependency data for SMARCD paralogues and lineage TFs in cancer cell lines.",
+        "PDB/EMDB: cryo-EM structures of SWI/SNF subcomplexes and nucleosome-bound pioneer TFs."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "transcription factor",
+        "chromatin remodelling",
+        "SWI/SNF",
+        "enhancer"
+      ],
+      "bridge": "Evolution: paralogue-specific interaction-code matching between TADs and SWIFT domains",
+      "related": [
+        "MOL-11-28"
+      ]
+    }
+  ]
+}

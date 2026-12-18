@@ -1,0 +1,620 @@
+{
+  "chapter": "genome-architecture-regulation",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MOL-11-19",
+      "refs": [
+        "G00353",
+        "M06702",
+        "X27134",
+        "M08218",
+        "G00868",
+        "M06705",
+        "X14152",
+        "M03422",
+        "G00054",
+        "G01609"
+      ],
+      "title": "Enhancer synergy is a distance phenomenon: distal pairs cooperate, proximal pairs multiply",
+      "card_short": "Distal enhancers cooperate",
+      "card_text": "Two enhancers near a promoter should combine multiplicatively, but once both sit far from the promoter they cooperate super-multiplicatively, so a weak distal enhancer rescues the expression lost to distance.",
+      "significance_if_true": "Whether multiple enhancers of a gene are independent or interacting is contested: genome-wide single-cell perturbations find almost only multiplicative effects, whereas synthetic and locus-specific studies find strong synergy. If the sign of the interaction is set by how far the enhancers sit from the promoter, both bodies of evidence collapse into one rule, the logic of enhancer clusters becomes clearer, and the interpretation of noncoding variant pairs in disease becomes distance-aware. It also tells genome engineers whether to place added enhancers proximal or distal to a promoter.",
+      "conjecture": "Enhancer-enhancer interactions are distance-gated: two enhancers located close to their promoter combine multiplicatively, whereas enhancers lying beyond a distance threshold from the promoter cooperate super-multiplicatively, so that adding a weak partner between a strong distal enhancer and the promoter raises output more at large than at small enhancer-promoter distances.",
+      "summary": "Multiple enhancers control most developmental and cell-identity genes, yet whether they act independently or epistatically is unresolved. A generalized linear model applied to single-cell CRISPR interference data tested 46,166 enhancer pairs (264 high-confidence) and found effects that combine multiplicatively, with significant interactions for only 31 pairs, none high-confidence and 20 driven by outliers [1]; ExP STARR-seq across 1,000 enhancers and 1,000 promoters likewise found that intrinsic activities multiply (R2 = 0.82) [7]. In apparent contradiction, synthetic landscapes in mouse embryonic stem cells show that synergy between two enhancers depends on the distance at which they are integrated, with a weak enhancer enabling a strong distal one to act over greater distances [2]. Ultralong-distance enhancer networks show nested epistasis dependent on 3D contacts and BRD4 condensation [3], the Fgf5 cluster acts super-additively [4], and enhancer position sets the frequency of clustered bursts [5].\n\nWhat is new is the claim that distance is the hidden variable that flips the sign of the interaction. Close to the promoter, each enhancer independently raises the rate of promoter activation, so effects compose multiplicatively [1,7]. At a distance, productive activation should require two or more elements to engage within the lifetime of one condensate-promoter encounter, a coincident-delivery term that makes the pair super-multiplicative [3,8]. The model predicts that stratifying single-cell perturbation data by enhancer-promoter distance will recover positive interactions among distal pairs, and that the gene-specific distance scaling of direct activator recruitment [6] will shift upward when two activator sites are placed in tandem at a distance.",
+      "evidence": [
+        {
+          "heading": "Genome-wide screens find multiplicative enhancer action",
+          "text": "Applying GLiMMIRS to single-cell CRISPR perturbations, Zhou et al. tested 46,166 enhancer pairs and 264 high-confidence pairs and found that enhancer effects combine multiplicatively; only 31 pairs showed significant interactions at FDR < 0.1, none came from the high-confidence set and 20 were driven by outlier expression [1]. A second CRISPR dataset and Enformer-based in silico perturbations agreed. In human K562 cells, ExP STARR-seq across 1,000 enhancers and 1,000 promoters showed that most enhancers activate most promoters by similar amounts and that intrinsic enhancer and promoter activities multiply, explaining RNA output with R2 = 0.82 [7]."
+        },
+        {
+          "heading": "Synergy appears when enhancers are held at a distance",
+          "text": "In a synthetic bottom-up platform in mouse embryonic stem cells, Thomas et al. confirmed that increasing enhancer-promoter distance lowers expression and that stronger enhancers are less affected; crucially, a weak enhancer placed between a strong enhancer and the promoter strongly increased reporter expression and allowed activation from greater distances, so synergy depended on the distance at which the elements were integrated [2]. Using CARGO-VPR recruitment of activators to arbitrary sites in the Prdm8-Fgf5 locus, Jensen et al. found that activator recruitment to any tested region induced at least one gene, but the level depended strongly on the distance between promoter and recruitment site, in a gene-specific manner [6]."
+        },
+        {
+          "heading": "Epistasis, bursts and position in natural loci",
+          "text": "Multiplexed CRISPRi screening and machine learning revealed a nested, multilayer epistasis architecture in ultralong-distance enhancer networks that confers robustness and depends on three-dimensional contacts and BRD4 condensation [3]. Time-resolved dissection of the five-element Fgf5 cluster found that the elements combine super-additively and that RNA polymerase II at enhancers is anti-correlated with their distance to the nearest promoter [4]. Live-cell imaging showed that enhancer position controls the frequency of clusters of transcriptional bursts, with proximal enhancers giving more frequent and more uniform bursts [5]. A CTCF-loop-constrained interaction-activity model predicted functional enhancers better than models relying on Hi-C contact frequency, and many enhancers acted nonlinearly during a cell-state transition [10]."
+        },
+        {
+          "heading": "Condensates and hubs as candidate coincidence devices",
+          "text": "Live-cell super-resolution imaging of the super-enhancer-controlled Sox2 locus showed that basal bursting occurs when the transcriptional condensate is more than 1 um away, whereas burst size and frequency are enhanced when it moves within 1 um; cohesin and local DNA perturbations affected the condensate and its burst enhancement but not basal bursting [8]. Super-enhancer hubs mapped in single mouse embryonic stem cells are rare, promiscuous and neither necessary nor sufficient for transcriptional bursting, although larger hubs weakly increased burst probability [9]. Together these findings suggest that enhancer cooperation requires a transient multi-element assembly, the probability of which should fall as enhancers sit further from the promoter."
+        }
+      ],
+      "limitations": [
+        "Interaction detection power depends on effect size and clone-level noise, so differences between screens could reflect power, perturbation modality (CRISPRi versus reporter assays) or cell type rather than distance.",
+        "Super-multiplicativity has also been explained by cooperativity among enhancers bound to the same transcription factors or by BRD4 condensation independent of distance [3], so distance may be correlated with, rather than the cause of, synergy.",
+        "Inserting a weak enhancer between a strong one and the promoter changes spacing and orientation as well as distance; the effect could arise from relief of steric or topological interference rather than from distance-gated cooperation.",
+        "Genomic distance is not nuclear distance: loop extrusion and TAD boundaries decouple the two, so a physically proximal enhancer may behave like a distal one and blur any simple linear threshold.",
+        "Genome-wide single-cell CRISPRi data were generated in a few cell lines with strong constitutive perturbations, whereas the super-multiplicative effects appear in transient states such as exit from naive pluripotency or mid-transition, so state may confound distance."
+      ],
+      "followups": [
+        "Re-analyse published single-cell CRISPRi enhancer-pair data stratified by enhancer-promoter distance to test whether positive interactions are enriched among pairs that both lie far from the promoter.",
+        "In the synthetic mouse embryonic stem cell platform, build two-element landscapes at matched short and long distances and test whether a weak partner rescues expression only at long distance.",
+        "Use live imaging to test whether adding a proximal relay enhancer changes burst-cluster frequency more than burst size.",
+        "Convert the distance-dependent terms into a quantitative model that predicts expression of natural enhancer clusters from element positions."
+      ],
+      "data_sources": [
+        "GEO: single-cell CRISPRi perturbation datasets reanalysed in [1], with enhancer-gene pairs and single-cell expression.",
+        "ENCODE SCREEN / ENCODE4 noncoding CRISPRi screen data, with guides and effect sizes for candidate cis-regulatory elements across cell lines.",
+        "GTEx v8: eQTLs to identify natural enhancer pairs and their target genes for distance-stratified genetic tests.",
+        "ENCODE cCRE maps with H3K27ac and accessibility to annotate enhancer clusters and their distances to promoters.",
+        "Zenodo: reporter-array and synthetic-landscape count tables in mouse embryonic stem cells."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "enhancer",
+        "enhancer epistasis",
+        "transcriptional bursting",
+        "3D genome",
+        "noncoding variant"
+      ],
+      "related": [
+        "MOL-11-25",
+        "MOL-11-26"
+      ]
+    },
+    {
+      "id": "MOL-11-20",
+      "refs": [
+        "G00888",
+        "X02254",
+        "M07400",
+        "M05862",
+        "X16053",
+        "G01928",
+        "C08609",
+        "M07284",
+        "K00085"
+      ],
+      "title": "Erosion of an enhancer DNA-methylation memory drives stem-like progression of IDH-mutant glioma",
+      "card_short": "Enhancer methylation memory",
+      "card_text": "Enhancer hypomethylation written during lineage commitment is a one-way, heritable memory; in IDH-mutant glioma, relapse to stem-like states begins with selective loss of this methylation memory at developmentally demethylated enhancers.",
+      "significance_if_true": "IDH-mutant gliomas are slow-growing but almost always recur as aggressive tumours whose progression is accompanied by widespread DNA-methylation loss; why this loss occurs and which enhancers it frees is unknown. If methylation loss is ordered by a developmental memory of earlier demethylation rather than by current enhancer activity, the enhancers that drive relapse could be predicted from the cell of origin and targeted before the stem-like transition. It would also explain why enhancer methylation states persist long after the transcription factors that established them have disappeared.",
+      "conjecture": "In IDH-mutant glioma, DNA-methylation loss during progression follows an inherited enhancer memory: the first enhancers to lose methylation are those demethylated during neural lineage commitment, not the enhancers currently most active in the tumour; re-targeting DNMT3A to these enhancers should restore differentiation and block the stem-like transition.",
+      "summary": "Cell-type-specific enhancers are hypomethylated, often ascribed to transcription factors acting at the time, but the demethylated state outlives its authors. During neural progenitor differentiation, 5-hydroxymethylation appears at enhancers before accessibility or factor occupancy, complete demethylation lags short-lived chromatin changes for thousands of enhancers, and residual hypomethylation persists long after enhancer activity dissipates; CpG methylation status predicts past, present and future accessibility [2]. In liver, FoxA-dependent enhancer demethylation established during organogenesis persists in adults after FoxA ablation [4]. In zebrafish, depleting maternal dnmt1 derepresses adult CG-rich enhancers toward ectopic factor binding and H3K4me3 [5]. Methylation directly antagonizes factor binding at a class of cell-type-specific enhancers [3].\n\nIDH-mutant gliomas combine this biology with a natural perturbation of methylation. Longitudinal single-nucleus profiling of 36 samples from 19 patients shows that progression involves more stem-like states, less differentiation and methylation loss that is uniform across malignant cells and marks worse outcome; phylogenies link it to altered cell-state heritability and plasticity [1]. Single-cell methylomes reveal local methylation disorder that is higher in aggressive gliomas and increased by hypoxia or irradiation [6]. Viewing the epigenome as analogue information that decays with damage [7] suggests erasure should be ordered. The hypothesis adds direction: methylation loss is slow erasure of a developmental memory, starting at enhancers demethylated earliest. It predicts that enhancers losing methylation coincide with developmentally demethylated enhancers in reference epigenomes [9], that their accessibility rises, and that re-methylation suppresses the stem-like shift.",
+      "evidence": [
+        {
+          "heading": "Methylation loss tracks progression in IDH-mutant glioma",
+          "text": "Nomura et al. profiled 36 longitudinal IDH-mutant glioma samples from 19 patients using joint-capture single-nucleus DNA methylation, single-nucleus RNA sequencing and bulk exome sequencing. Progression was associated with an increase in malignant stem-like states, decreased differentiation and methylation loss that marked tumours with worse clinical outcome. Methylation loss was uniform across malignant cells within a tumour, suggesting that it may underlie rather than result from the stem-like shift, and phylogenetic analysis linked it to alterations in glioma cell-state encoding, heritability and plasticity [1]."
+        },
+        {
+          "heading": "Enhancer demethylation outlives the transcription factor",
+          "text": "In neural progenitor differentiation, Guerin et al. found that 5-hydroxymethylation initiates at enhancers before appreciable accessibility or transcription-factor occupancy, that complete demethylation is delayed relative to short-lived chromatin changes for thousands of enhancers, and that resulting hypomethylation persists long after chromatin activity dissipates; CpG methylation, hydroxymethylation and unmethylated states predicted past, present and future accessibility [2]. In liver, FoxA-dependent demethylation of enhancers during organ development persisted in adults even after FoxA ablation under massive proliferation [4]. In zebrafish, depleting maternal dnmt1 removed methylation and caused derepression of adult tissue-specific genes and CG-rich enhancers with ectopic factor binding and H3K4me3, whereas CG-poor embryonic enhancers escaped [5]."
+        },
+        {
+          "heading": "Methylation gates a subset of enhancers",
+          "text": "Adapting single-molecule footprinting to measure accessibility and transcription-factor binding on the same methylated or unmethylated DNA molecules, Kreibich et al. found that reduced methylation appeared dispensable for most enhancers but identified a class of cell-type-specific enhancers where methylation antagonizes factor binding; at these loci, accessibility and binding required active demethylation [3]. Single-cell methylome analysis of 11 adult gliomas (914 methylomes, 55,284 transcriptomes) found local DNA methylation disorder elevated in more aggressive tumours, linked to transcriptional disruption and increased by hypoxia or irradiation [6]. Oncogenic IDH mutations produce 2-hydroxyglutarate and cause heterochromatin-related replication stress and fork slowing [8], and reference epigenomes provide maps of tissue- and cell-type-specific enhancer states for comparison [9]."
+        },
+        {
+          "heading": "Ordered erasure of analogue epigenetic information",
+          "text": "The Information Theory of Aging frames the epigenome as digital-analogue information that is progressively lost with damage and whose retrieval can improve aged tissue function [7]. Applied to enhancers, this predicts a decaying but ordered memory whose residual marks carry information about past state, as methylation status predicts future accessibility [2], rather than undirected noise. IDH-mutant glioma, in which progression carries uniform, worse-outcome methylation loss [1], offers a natural test of whether the order of erasure follows developmental history."
+        }
+      ],
+      "limitations": [
+        "Methylation loss in progressing IDH-mutant tumours coincides with falling 2-hydroxyglutarate, which globally relieves inhibition of dioxygenases; it is therefore hard to tell whether loss at specific enhancers is instructive or simply the earliest visible consequence of global demethylation.",
+        "Association between enhancer methylation states and lineage identity could reflect differences in proliferative history or selection of pre-existing epigenetic variants rather than erasure of a memory written in the cell of origin.",
+        "Uniformity of methylation loss across malignant cells within a tumour may reflect a shared clonal event or a global epigenomic change rather than a sequence of enhancer-specific transitions.",
+        "The human IDH-glioma lineage (oligodendrocyte precursor-like) differs from the neural progenitor system in which the accessibility and methylation timelines were mapped, so the timing of 5-hydroxymethylation may not transfer.",
+        "Residual 5-hydroxymethylcytosine is difficult to measure in single nuclei and may reflect transient oxidation rather than a stable memory mark."
+      ],
+      "followups": [
+        "Compare enhancers that lose methylation during progression with maps of enhancers demethylated in fetal neural progenitors and oligodendrocyte precursors, testing whether overlap exceeds expectation from baseline methylation and CpG density.",
+        "Use dCas9-DNMT3A3L to re-methylate the top candidate enhancers in IDH-mutant glioma models and test for restoration of differentiation markers.",
+        "Test whether the same ordered loss occurs in IDH-mutant cholangiocarcinoma and in progression of other methylation-disordered tumours.",
+        "Measure 5-hydroxymethylcytosine to 5-methylcytosine ratios at candidate enhancers at first diagnosis and at relapse."
+      ],
+      "data_sources": [
+        "GEO: single-nucleus DNA methylation, RNA and ATAC libraries of longitudinal IDH-mutant glioma samples.",
+        "Roadmap Epigenomics and ENCODE reference epigenomes: DNA methylation, H3K4me1/H3K27ac and accessibility in fetal brain, neural progenitors and glia.",
+        "TCGA lower-grade glioma and glioblastoma: DNA methylation (array and bisulfite sequencing) and RNA-seq with IDH genotype and survival.",
+        "Human Cell Atlas / developing human brain atlases: cell-type-specific expression and methylation of neural lineages."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "enhancer",
+        "DNA methylation",
+        "IDH-mutant glioma",
+        "epigenetic memory",
+        "cell state plasticity"
+      ],
+      "bridge": "Aging biology: digital-analogue epigenetic information loss (Information Theory of Aging)",
+      "related": [
+        "MOL-11-24"
+      ]
+    },
+    {
+      "id": "MOL-11-21",
+      "refs": [
+        "M07984",
+        "M06596",
+        "M05933",
+        "G01195",
+        "G01478",
+        "X20968",
+        "M10420",
+        "X02173",
+        "K00165"
+      ],
+      "title": "Enhancer RNA m6A marks newly activated enhancers and fades as H3K27ac rises",
+      "card_short": "eRNA m6A times enhancer onset",
+      "card_text": "eRNA m6A is reported to activate and to inhibit enhancers. It may do both in sequence: deposited on newly activated enhancers, then prevented as p300 acetylation of METTL3 rises with H3K27ac, so it times the onset of inducible transcription.",
+      "significance_if_true": "N6-methyladenosine on enhancer RNAs has opposite reported effects: it can recruit YTHDC1 to nucleate BRD4 condensates and activate enhancers, yet forced deposition on p300-bound enhancer and promoter RNAs suppresses transcription. If the sign depends on enhancer age, m6A is a timing mark rather than an on-off switch, explaining why enhancer m6A correlates with high activity and why ALKBH5 promotes acute myeloid leukaemia. It also tells us when m6A writers or erasers should matter clinically: only the induction window of signal-responsive enhancers would respond.",
+      "conjecture": "Enhancer RNA m6A is a transient mark of newly activated enhancers: p300-mediated acetylation of METTL3 on H3K27ac chromatin ends further m6A deposition, so m6A-eRNA-YTHDC1 condensates license the acute phase of inducible transcription and fade as enhancers mature; ALKBH5 inhibition should strengthen early induction but not late, steady-state enhancer output.",
+      "summary": "Enhancer RNA m6A has been reported as an activating mark. MINT-seq shows heavy, selective m6A on enhancer RNAs; m6A-eRNAs recruit YTHDC1 to phase-separate, co-mix with BRD4 condensates, and YTHDC1 depletion diminishes BRD4 condensates and enhancer activation [1]. Yet the same chemistry inhibits when forced: p300 acetylates METTL3 on H3K27ac chromatin, suppressing METTL3 binding there; blocking acetylation increases m6A on RNAs from p300-bound enhancers and promoters and inhibits transcription [2]. At SEMA3B/3F enhancers in acute myeloid leukaemia, m6A stabilises the eRNA: RBM33 recruits ALKBH5, demethylation destabilises the eRNA, weakens enhancer-promoter looping and silences these tumour suppressors [3].\n\nThese findings conflict only if m6A is treated as static. The resolution proposed here is that eRNA m6A reflects enhancer history. An acutely stimulated enhancer must first release an eRNA elongation checkpoint shared by estrogen receptor-alpha, NF-kB, androgen receptor and neuronal depolarisation pathways [4]; during this early, weakly acetylated window METTL3 can methylate the nascent eRNA, which seeds the YTHDC1-BRD4 condensate. As H3K27ac accumulates, p300 acetylates METTL3 and stops deposition [2]. The correlation of m6A-eRNAs with highly active enhancers [1] would then reflect a strong transient after induction, and the inhibitory effect of non-acetylatable METTL3 [2] would follow from marking an enhancer that should have left this phase. Sequential noncoding transcription times gene activation [6], eRNAs such as Myrlin recruit coactivators in cis [8], and enhancer transcription is proposed to communicate with promoters through its products [7]. Time-resolved m6A-eRNA should peak before H3K27ac, and ALKBH5 inhibition should amplify acute induction at ERalpha, NF-kB or MYC-invaded enhancers [5] but not mature output.",
+      "evidence": [
+        {
+          "heading": "m6A-eRNA nucleates activating condensates",
+          "text": "Using MINT-seq, Lee et al. found heavy, selective m6A on nascent RNAs from regulatory elements, including enhancer RNAs and promoter upstream antisense RNAs; deposition correlated with RNA length, motif content and abundance, and m6A-eRNAs marked highly active enhancers. m6A-eRNAs recruited the nuclear reader YTHDC1 to phase-separate, in a manner dependent on its C-terminal disordered region and arginine residues; these condensates co-mixed with and facilitated BRD4 condensates, and YTHDC1 depletion reduced BRD4 condensates at enhancers and inhibited enhancer and gene activation [1]."
+        },
+        {
+          "heading": "p300 acetylation of METTL3 restrains m6A on active chromatin",
+          "text": "Through a genome-wide CRISPR-Cas9 screen in A549 cells, Huang et al. found that the H3K27ac acetylase p300 acetylates METTL3, which suppresses its binding to H3K27ac-marked chromatin by inhibiting its interaction with METTL14. Disruptive mutations at acetylation sites selectively raised m6A on chromatin-associated RNAs from p300-bound enhancers and promoters marked by H3K27ac and inhibited transcription of genes that restrain ferroptosis; PAK2 phosphorylates METTL3 to promote this acetylation [2]. This places an acetylation-dependent brake on m6A deposition precisely at active enhancers."
+        },
+        {
+          "heading": "Demethylation destabilises a looping eRNA in AML",
+          "text": "Yu et al. showed that in acute myeloid leukaemia, RBM33 promotes m6A demethylation of SEMA3B/3F enhancer RNAs by recruiting ALKBH5; demethylation destabilised the eRNA, altered local chromatin, weakened enhancer-promoter looping and suppressed the tumour suppressors SEMA3B and SEMA3F. SND1 and PRMT5 preferentially recognised m6A-modified eRNA and promoted deposition of H3R2me2 and H3R8me2, supporting enhancer-promoter interactions and transcription [3]. Separately, acute signal-dependent enhancers release a shared eRNA transcription checkpoint through DNA-PKcs-phosphorylated KAP1 and P-TEFb [4], and the Myb enhancer RNA Myrlin recruits KMT2A to activate its target [8]."
+        },
+        {
+          "heading": "Timing and oncogenic MYC at enhancers",
+          "text": "MYC expressed at oncogenic levels invades distal enhancers and induces eRNA transcription by recruiting RNA polymerase II, through H3K9 demethylation and acetylation by GCN5 and consequent BRD4 recruitment, driving prognostic programmes [5]. In Drosophila embryos, sequential transcription of noncoding RNAs from distinct regulatory elements underlies gene activation timing, and disrupting enhancer-associated noncoding RNAs causes precocious activation [6]. A transcription-coupling model proposes that enhancer transcription and its products are elementary components of enhancer-promoter communication [7], suggesting that any timing mark on eRNAs would pace target-gene activation. Long noncoding RNAs are classified as acting in cis or in trans, an experimental distinction that applies directly to enhancer RNAs [9]."
+        }
+      ],
+      "limitations": [
+        "METTL3 acetylation was studied in A549 cells and m6A-eRNA condensates mainly in other mammalian models, so the two observations have not been made on the same enhancer over time; the proposed sequence is an inference.",
+        "YTHDC1-bound m6A-eRNA may persist on mature enhancers as well as new ones, which would falsify a simple age limit; the correlation of m6A-eRNAs with highly active enhancers [1] is equally consistent with m6A being required for maintenance.",
+        "Bulk measurements could mask heterogeneity: a transient early peak could be produced by a subset of strongly responding cells rather than by all enhancers.",
+        "ALKBH5 and FTO act on many RNAs besides eRNAs, so any effect of ALKBH5 inhibition on gene induction could reflect mRNA stability or splicing rather than eRNA m6A.",
+        "Antibody-based m6A maps have limited stoichiometry resolution, and the transient may be shorter than the labelling times of available nascent-RNA methods."
+      ],
+      "followups": [
+        "Measure eRNA m6A stoichiometry with time-resolved MINT-seq or chemical m6A mapping after acute estradiol or TNF stimulation, alongside H3K27ac and METTL3 acetylation.",
+        "Compare induction kinetics with acute ALKBH5 inhibition across estrogen receptor, NF-kB and MYC-driven enhancers.",
+        "Test whether METTL3 acetylation-site mutants prolong eRNA m6A and suppress late-phase inducible transcription.",
+        "Test whether depleting or tethering the eRNA changes late-phase enhancer output."
+      ],
+      "data_sources": [
+        "GEO: time-course RNA-seq, 4sU-seq and ChIP-seq datasets after estrogen or NF-kB stimulation.",
+        "GEO: MINT-seq and other m6A maps of nascent and chromatin-associated RNA in mammalian cells.",
+        "TCGA: acute myeloid leukaemia cohorts with ALKBH5, RBM33 and METTL3 expression and survival.",
+        "DepMap: CRISPR dependency data for METTL3, ALKBH5, YTHDC1 and SND1.",
+        "ENCODE: enhancer RNA and H3K27ac annotations across cell lines."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "enhancer RNA",
+        "m6A",
+        "histone acetylation",
+        "METTL3",
+        "enhancer activation kinetics"
+      ],
+      "related": [
+        "MOL-11-27",
+        "MOL-11-20"
+      ]
+    },
+    {
+      "id": "MOL-11-22",
+      "refs": [
+        "X12994",
+        "G00934",
+        "M06034",
+        "M08145",
+        "X17445",
+        "M10665",
+        "G01667",
+        "G01729",
+        "M06952"
+      ],
+      "title": "Post-mitotic enhancer reopening is led by promoter-restarted transcription, not enhancer bookmarks",
+      "card_short": "Promoters lead mitotic bookmarks",
+      "card_text": "Mitotic bookmarks persist at a subset of promoters and enhancers. Enhancers may re-open after mitosis only when RNA polymerase II restarts from the bookmarked promoter, so blocking early G1 elongation should close enhancers while sparing the promoter bookmark.",
+      "significance_if_true": "How a cell transmits its enhancer landscape through mitosis is central to cell identity, yet enhancers lose SWI/SNF and most loops during division while promoters retain bookmarks. If enhancers reopen because transcription restarts at the promoter, mitotic memory is hierarchical rather than distributed, explaining why single bookmarking factors have small effects and why acute cohesin loss impairs differentiation mainly at mitotic exit. It identifies the first minutes of G1 as the window in which the enhancer landscape is rebuilt.",
+      "conjecture": "Enhancer reopening after mitosis is promoter-led: SWI/SNF- and H3K27ac-bookmarked promoters restart elongation in early G1, and the resulting RNA polymerase II reopens enhancers and rebuilds enhancer-promoter contacts; therefore acute CDK9 inhibition during mitotic exit should erase enhancer accessibility and enhancer-promoter loops while leaving the promoter bookmark intact.",
+      "summary": "Cells rebuild their enhancer landscape after mitosis using information retained on mitotic chromosomes. SWI/SNF core subunits SMARCE1 and SMARCB1 are displaced from enhancers but stay on promoters during mitosis, and their binding is required for reactivation of bound genes after mitotic exit; their ablation during a single mitosis disrupts gene expression and causes aberrant neural differentiation [1]. H3K27ac is retained through mitosis, and its depletion impairs early reactivation of bookmarked stem-cell genes without perturbing global 3D reorganisation [4]; a subset of regions stays open throughout mitosis and is enriched for NF-YA [5], and nuclear receptors ESRRB and NR5A2 bookmark promoters and enhancers redundantly [6].\n\nSeveral observations suggest the enhancer side of this memory is downstream of the promoter. Cohesin persists through mitosis, and its acute loss at mitotic exit impairs hundreds of genes, mostly downregulated; Rad21 interacts with CDK9 during the M-G1 transition and its loss reduces elongating RNA polymerase II [3]. RAD21 depletion at mitotic exit leaves most loops unformed; the few cohesin-independent loops that reform are linked to active promoters, strong enhancers and H3K27ac bookmarking, and gene reactivation largely bypasses cohesin [2]. Rapid RNA polymerase II degradation selectively removes enhancer-promoter contacts while sparing promoter-promoter contacts [7], and cohesin depletion reduces factor binding to chromatin [8].\n\nPutting these together, a promoter that restarts elongation should act as the nucleation point for enhancer re-opening in early G1: its polymerase contacts the enhancer and re-recruits SWI/SNF, which binds eRNA in cis [9], leading to H3K27ac. Enhancer-retained bookmarks [4,6] would be permissive rather than sufficient, mattering mainly for genes whose promoters lose their own bookmark. The decisive test is acute CDK9 inhibition within minutes of mitotic exit, read out by nascent transcription, ATAC-seq and Micro-C.",
+      "evidence": [
+        {
+          "heading": "SWI/SNF leaves enhancers but stays on promoters in mitosis",
+          "text": "Zhu et al. showed that the SWI/SNF core subunits SMARCE1 and SMARCB1 are displaced from enhancers but remain bound to promoters during mitosis in mouse embryonic stem cells, and that this binding is required for appropriate reactivation of bound genes after mitotic exit. Ablating SMARCE1 during a single mitosis was sufficient to disrupt gene expression, impair occupancy of several established bookmarks at a subset of targets and cause aberrant neural differentiation [1]. Separately, mitotic retention of H3K27ac marked rapidly resetting genes, and mitotic depletion of H3K27ac impaired early reactivation of bookmarked stem-cell genes while 3D chromatin reorganisation was largely unaffected [4]."
+        },
+        {
+          "heading": "Cohesin and CDK9 gate the first G1 transcription",
+          "text": "Contreras-Perez et al. found that cohesin complexes persist through mitosis and that this inherited pool dominates during telophase-G1; acute depletion of RAD21 at mitotic exit impaired hundreds of genes, mostly downregulated, and reduced chromatin association of CDK9 and elongating RNA polymerase II. During the M-G1 transition, Rad21 interacted directly with CDK9, the kinase of P-TEFb [3]. Lee et al. depleted RAD21 during mitotic exit in mouse embryonic stem cells: most loops failed to reform, the few cohesin-independent loops were linked to active promoters, strong enhancers and H3K27ac mitotic bookmarking, and transcriptional changes were modest under self-renewal but broader during differentiation [2]."
+        },
+        {
+          "heading": "RNAPII makes enhancer-promoter contacts; bookmarks are redundant",
+          "text": "Rapid auxin-mediated degradation of RNA polymerase II showed that lost loops selectively affected enhancer-promoter contacts anchored by polymerase, whereas promoter-promoter interactions were essentially unaffected [7]. Acute depletion of CTCF, cohesin, WAPL or YY1 left enhancer-promoter interactions and transcription largely intact, although cohesin depletion reduced transcription-factor binding to chromatin [8]. In mitotic cells, a subset of regions remained open and genes linked to them reactivated rapidly, with NF-YA preferentially occupying bookmarked regions [5]. ESRRB and NR5A2 bookmark promoters and enhancers of rapidly reactivated genes redundantly, and simultaneous degradation of both attenuated reactivation of hundreds of targets [6]. eRNA recruits SWI/SNF in cis to stage-specific enhancers [9]."
+        }
+      ],
+      "limitations": [
+        "Cohesin depletion at mitotic exit impairs transcription itself, so effects on loop reformation and gene reactivation cannot be assigned to enhancer reopening; acute CDK9 inhibition could block elongation at the target gene as well as any enhancer-opening role of polymerase.",
+        "Live imaging is needed to order events: promoter restart and enhancer accessibility may be near-simultaneous, making promoter-led reopening a matter of minutes that fixed-time-point assays cannot resolve.",
+        "H3K27ac bookmarking at enhancers itself promotes rapid reactivation [4], suggesting some enhancer-autonomous memory; the hypothesis would then hold only for a subset of enhancers.",
+        "Results come mainly from mouse embryonic stem cells and cultured human cell lines, and mitotic bookmarking differs across cell types and between self-renewal and differentiation.",
+        "CDK9 phosphorylates other substrates and is required for pause release at many promoters, so a selective effect on enhancers would need to be shown against that background."
+      ],
+      "followups": [
+        "Degrade or inhibit CDK9 acutely at mitotic exit and measure nascent transcription, ATAC-seq, H3K27ac and Micro-C over the first hour of G1.",
+        "Test whether enhancers whose promoters carry SWI/SNF and H3K27ac bookmarks re-open faster than those whose bookmark is only at the enhancer.",
+        "In cells lacking ESRRB and NR5A2, test whether restoring promoter bookmarks restores enhancer reactivation.",
+        "Live-image eRNA transcription at a strong enhancer and promoter-driven elongation after mitosis to determine which comes first."
+      ],
+      "data_sources": [
+        "GEO: mitotic and cell-cycle-synchronised ATAC-seq, ChIP-seq and Micro-C datasets in mouse embryonic stem cells and human cell lines.",
+        "GEO: single-cell ATAC-seq of mitotic cells and mitotic chromatin accessibility bookmarking data.",
+        "ENCODE: H3K27ac, BRG1/SWI/SNF ChIP-seq and enhancer RNA annotations.",
+        "4D Nucleome Data Portal: mitotic and post-mitotic Hi-C and Micro-C maps.",
+        "GEO: rapid-degradation (dTAG/AID) RNA-seq and nascent transcription datasets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "mitotic bookmarking",
+        "enhancer",
+        "SWI/SNF",
+        "cohesin",
+        "CDK9",
+        "post-mitotic reactivation"
+      ],
+      "related": [
+        "MOL-11-19",
+        "MOL-11-27"
+      ]
+    },
+    {
+      "id": "MOL-11-23",
+      "refs": [
+        "G00916",
+        "X14969",
+        "G01699",
+        "X12342",
+        "M02741",
+        "T03194",
+        "X09663",
+        "G01334",
+        "G00823"
+      ],
+      "title": "Germline-depleted enhancers are under positive somatic selection in aging human epithelia",
+      "card_short": "Enhancers selected in normal tissue",
+      "card_text": "The same enhancers that germline variants avoid because they reduce a dosage-sensitive gene's output should be enriched for somatic mutations that expand clones in aging tissues: germline constraint and somatic selection would be opposite faces of one enhancer map.",
+      "significance_if_true": "Normal human tissues are colonised by mutant clones, and most known drivers are coding loss-of-function alleles such as NOTCH1 in oesophagus. Noncoding somatic mutations are usually dismissed as passengers because they are hard to interpret. If enhancers depleted of germline variation by purifying selection are enriched for somatic mutations in normal-tissue clones, then a public germline resource (gnomAD) becomes a prior for somatic noncoding selection, widening the search for clonal drivers and early cancer risk beyond coding genes.",
+      "conjecture": "Somatic point mutations in enhancers of haploinsufficient genes are under positive selection in aging human epithelia: enhancers depleted of germline variation in gnomAD are enriched for somatic mutations in normal tissue, and this enrichment is restricted to enhancers whose target gene is dosage-sensitive, so germline constraint and somatic selection mark the same enhancers with opposite signs.",
+      "summary": "Aging human tissues accumulate somatic mutations and clones. A body map of 1,737 morphologically normal biopsies from nine organs of five donors found widespread somatic mutation accumulation and clonal expansions [2]. In oesophagus, NOTCH1 mutant clones occupy the majority of normal epithelium by middle age and are commoner in normal tissue than in tumours, with heterozygous mutation conferring a competitive advantage enhanced by loss of the second allele [3]. Statistical work now shows that positive selection is a feature of normal tissue aging: comparing cancer and normal genomes in blood, oesophagus and colon, stronger cancer-causing mutations were enriched at younger patient ages, and the age-dependence of purported causal mutations in acute myeloid leukaemia was largely explained by normal blood evolution [1]. Deep duplex sequencing of 168 cancer-free samples from 16 organs shows abundant somatic mutations at very low variant allele frequencies [7], and epithelioid cultures allow clonal competition to be followed [8].\n\nOn the noncoding side, gnomAD (76,156 genomes) yielded Gnocchi, a whole-genome constraint map: constrained noncoding regions are enriched for known regulatory elements and complex-disease variants, and more constrained regulatory elements tend to regulate more constrained genes [4]. A dosage-sensitivity map from rare copy-number variants in nearly one million individuals defines haploinsufficient genes [5], and pooled noncoding CRISPRi screens link enhancers to genes [6].\n\nThe new step is to treat germline constraint as a prior for somatic positive selection. A germline variant that attenuates an enhancer of a haploinsufficient gene is removed over generations; a somatic variant of the same kind arising in an adult clone should be rewarded by cell competition if reduced output of that gene improves fitness [3]. The prediction is a mirror-image map: enhancers depleted of germline variation should show excess somatic mutations in normal-tissue clones, confined to enhancers regulating dosage-sensitive, Gnocchi-constrained genes.",
+      "evidence": [
+        {
+          "heading": "Somatic selection in normal tissue is ubiquitous",
+          "text": "Cheek et al. developed a statistical framework comparing cancer and normal tissue genomes to separate selection in normal tissue from causation of carcinogenesis; they estimated the effects of mutations on cancer risk in blood, oesophagus and colon, found that stronger cancer-causing mutations were enriched at younger patient ages, and showed that for acute myeloid leukaemia the age-dependence of purported causal mutations can be largely explained by normal blood evolution [1]. A body map of 1,737 normal biopsies from nine organs of five donors found widespread somatic mutation accumulation and clonal expansion, with endogenous SBS1 and SBS5 signatures in normal tissues and macroscopic clones in oesophagus and cardia [2]."
+        },
+        {
+          "heading": "Coding clones expand by partial loss of function",
+          "text": "Sequencing NOTCH1 mutant clones in aging human oesophagus, Abby et al. found frequent biallelic mutations that block NOTCH1 signalling. In mouse oesophagus, heterozygous Notch1 mutation gave a competitive advantage over wild-type cells, enhanced by loss of the second allele; widespread Notch1 loss altered transcription with minimal effects on epithelial structure, and Notch1 mutations were less prevalent in tumours, with Notch1 deletion reducing tumour growth [3]. Deep duplex sequencing at more than 30,000-fold coverage of 168 cancer-free samples from 16 organs of 22 patients identified 305 to 2,854 somatic mutations per sample at low variant allele frequency, with treatment-induced mutational signatures [7]. Epithelioid cultures sustain mutant cell competition and genetic manipulation in three-dimensional epithelia [8]."
+        },
+        {
+          "heading": "Noncoding constraint and dosage maps supply the prior",
+          "text": "Aggregating 76,156 genomes from gnomAD, Chen et al. built Gnocchi: constrained noncoding regions were enriched for known regulatory elements and disease-associated variants, and more constrained regulatory elements tended to regulate more constrained protein-coding genes [4]. Meta-analysis of rare copy-number variants from nearly one million individuals defined 163 dosage-sensitive segments across 54 disorders and a model predicting haploinsufficiency and triplosensitivity for autosomal genes [5]. Pooled noncoding CRISPRi screens by ENCODE4 (108 screens, more than 540,000 perturbations across 24.85 megabases, 332 functionally confirmed CRE-gene links in K562 cells) now supply guide RNAs for millions of candidate elements [6], and a growing catalogue of noncoding monogenic variants shows how rarely enhancer variant effects are resolved [9]."
+        }
+      ],
+      "limitations": [
+        "Somatic mutation rates vary across the genome with nucleosome occupancy, transcription-factor binding and repair, so enhancers of constrained genes may be mutation-rich or mutation-poor for reasons unrelated to selection; local mutation-rate models are essential.",
+        "Clone sizes in normal tissue are tiny and most noncoding somatic mutations occur at very low allele frequency, so power to detect selection at a single enhancer is low and enrichment could be dominated by a few large clones.",
+        "Gnocchi constraint may reflect mutation-rate cold spots or linked coding constraint rather than selection on the enhancer itself, since enhancers of constrained genes are by definition associated with constrained genes [4].",
+        "A somatic mutation in an enhancer may act on any neighbouring gene, not only the presumed target, and some clonal advantages may come from structural or copy-number changes rather than point mutations.",
+        "Available normal-tissue clone maps come from whole-genome sequencing that undersamples noncoding regions at low allele frequency, while duplex sequencing has high depth but small cohorts."
+      ],
+      "followups": [
+        "Compute enrichment of somatic noncoding mutations in normal-tissue clones within Gnocchi-constrained enhancers, stratifying by target-gene haploinsufficiency probability and by local mutation rate.",
+        "Test whether the mirror-image relation holds for germline and somatic mutations separately in oesophagus, skin, colon and blood.",
+        "Build epithelioid or organoid competition assays in which candidate enhancer mutations are introduced by base editing, and measure clonal expansion.",
+        "Test whether enhancer mutations that attenuate a constrained gene are enriched in clones that expand after smoking or cytotoxic therapy."
+      ],
+      "data_sources": [
+        "gnomAD v4 and Gnocchi: germline constraint scores for noncoding regions and regulatory elements.",
+        "GEO/SRA: whole-genome and duplex-sequencing datasets of morphologically normal tissue clones from oesophagus, colon, skin and blood.",
+        "ENCODE SCREEN: candidate cis-regulatory elements and noncoding CRISPRi perturbations.",
+        "DepMap: gene dependency and expression data for dosage-sensitive targets.",
+        "TCGA: tumour mutation and expression data for comparison with somatic selection in cancers."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "noncoding genome",
+        "enhancer",
+        "somatic mosaicism",
+        "clonal selection",
+        "constraint"
+      ],
+      "bridge": "Population genetics: germline constraint map inverted to predict somatic clonal selection",
+      "related": [
+        "MOL-11-20",
+        "MOL-11-24"
+      ]
+    },
+    {
+      "id": "MOL-11-24",
+      "refs": [
+        "X15199",
+        "X14152",
+        "G01172",
+        "G01522",
+        "M06987",
+        "K00192",
+        "G00823",
+        "K00087"
+      ],
+      "title": "Promoter hypermethylation in CIMP tumours acts chiefly by releasing enhancers to TAD neighbours",
+      "card_short": "Silenced promoters release enhancers",
+      "card_text": "Human enhancers activate almost any promoter they reach. When a promoter is silenced by CpG-island hypermethylation, its enhancer may resume scanning and activate the next capturable promoter in the same TAD, upregulating a neighbour gene rather than silencing its own.",
+      "significance_if_true": "CpG-island promoter hypermethylation is one of the most used markers in tumour epigenetics and is almost always read as silencing the methylated gene. If promoter inactivation instead releases the enhancer to alternative promoters in the same loop, then many genes that gain expression in CIMP tumours would be TAD neighbours of hypermethylated promoters, not the methylated genes themselves. This would reframe a classic cancer-epigenetic signature and make the oncogenic consequence of promoter methylation depend on the enhancer landscape around the silenced promoter.",
+      "conjecture": "In tumours with CpG-island methylator phenotypes, hypermethylated promoters act chiefly by releasing their enhancers: because human enhancers activate nearly any promoter they contact, a released enhancer retargets within the same CTCF-bounded loop to the next capturable promoter, so genes upregulated in CIMP tumours are more often TAD neighbours of hypermethylated promoters than the methylated genes themselves.",
+      "summary": "Promoter hypermethylation at CpG islands is common in cancer and is used to infer gene silencing. Two results put enhancer-promoter pairing in a new light. First, enhancers are promiscuous: ExP STARR-seq across 1,000 enhancers and 1,000 promoters in human K562 cells found that most enhancers activate most promoters by similar amounts and that intrinsic activities multiply (R2 = 0.82) [2]. Second, promoter choice can be switched: functional loss of a preferred promoter, by deletion or motif mutation, releases its partner enhancer to loop to and activate alternative promoters nearby, a cohesin-dependent mechanism anchored by CTCF at promoters termed enhancer release and retargeting [1]. Cancer genomes show the same logic at larger scale: noncoding mutations cause super-enhancer retargeting at the PAX5/ZCCHC7 locus during lymphoma transformation [4]; rearrangements, focal amplifications and extrachromosomal DNA reshape the enhancer connectome of over 100 oncogenes across 15 cancer types [3]; and hypermethylated CTCF sites at a TAD boundary in gastrointestinal stromal tumours let an ANO1 enhancer contact and induce FGF3, with induction scaling with contact frequency [5]. TAD disruption rewires limb enhancers in developmental disorders [6].\n\nWhat has not been connected is the most frequent noncoding lesion in cancer epigenetics: focal, dense hypermethylation of CpG-island promoters. If the retargeting model is right, such hypermethylation removes a favoured anchor and forces the enhancer to scan on, so its dominant effect can be activation of another promoter in the loop. This predicts that genes gaining expression in CIMP tumours are enriched for being loop neighbours of hypermethylated promoters rather than the hypermethylated genes, and that deleting or demethylating the methylated promoter should re-route enhancer contact and reverse the neighbour's activation. It builds on the small catalogue of disease-causing variants in promoters and enhancers [7] and can be tested with tumour connectomes and tissue eQTL maps [8].",
+      "evidence": [
+        {
+          "heading": "Enhancers are promiscuous and promoter choice can be switched",
+          "text": "ExP STARR-seq testing 1,000 enhancers against 1,000 promoters in K562 cells found simple rules: most enhancers activated all promoters by similar amounts, and intrinsic enhancer and promoter activities combined multiplicatively to determine RNA output (R2 = 0.82), with only subtle promoter-class preferences [2]. Oh et al. showed that functional loss of a preferred promoter, through deletion or motif perturbation or mutation, released its partner enhancer to loop to and activate alternative promoters nearby; dCas9-mediated CTCF tethering at promoters and cohesin dependence indicated an enhancer-scanning mechanism in which promoter-associated CTCF sets promoter choice [1]."
+        },
+        {
+          "heading": "Retargeting in cancer at TAD boundaries and super-enhancers",
+          "text": "In gastrointestinal stromal tumours, a TAD boundary insulating FGF genes is disrupted by DNA hypermethylation; coordinated disruption of four CTCF motifs fused the adjacent TADs, allowed an ANO1 enhancer to contact FGF3 and caused its robust induction, with high-resolution Micro-C showing contact between transcription initiation sites in the ANO1 enhancer and the FGF3 promoter that scaled with FGF3 induction [5]. In B cell lymphoma, longitudinal whole-genome sequencing identified noncoding transformation-associated mutations at TAD-resident regulatory elements, including a super-enhancer affecting PAX5/ZCCHC7; enhancer retargeting upregulated ZCCHC7 and altered 5.8S ribosomal RNA processing [4]. Across 69 primary tumours of 15 TCGA cancer types, 3D genome profiling identified static, selective-gain and dynamic-rewiring enhancer archetypes for over 100 oncogenes [3]."
+        },
+        {
+          "heading": "Classic boundary rewiring and the noncoding variant gap",
+          "text": "Lupianez et al. showed that deletions, inversions and duplications at the WNT6/IHH/EPHA4/PAX3 locus cause limb malformations by rewiring enhancer-promoter interactions, and that rewiring occurred only when the variant disrupted a CTCF-associated boundary domain [6]. A recent review of small disease-causing variants in promoters, enhancers and silencers highlights how few concrete examples of noncoding pathogenic variants exist and how mechanisms such as loss or gain of function remain to be assigned [7]. GTEx provides expression quantitative trait loci across 49 tissues from 838 donors for testing whether promoter variants redirect enhancer contacts to neighbouring genes [8]."
+        }
+      ],
+      "limitations": [
+        "CIMP tumours also hypermethylate TAD boundaries and CTCF sites [5], which can fuse domains and activate genes by enhancer adoption; enhancer release within intact TADs must be separated from boundary disruption.",
+        "Most CpG-island promoters that become hypermethylated in a tumour were already inactive in the cell of origin, so there may be no enhancer engaged to release; the mechanism would then apply only to methylated promoters that were active in the precursor cell.",
+        "A released enhancer may also contact decoy promoters, other enhancers or silenced genes without producing an expression change, so retargeting may frequently be silent.",
+        "Neighbour-gene upregulation could arise from loss of competition by the silenced promoter's transcription, from copy-number gains or from global methylation effects rather than from enhancer retargeting.",
+        "Bulk tumour connectomes mix cell types and methylation heterogeneity, which can blur the relationship between a specific promoter's methylation status and enhancer contact."
+      ],
+      "followups": [
+        "In TCGA CIMP tumours with matched Hi-C or promoter-capture data, test whether genes upregulated relative to normal are enriched among loop neighbours of hypermethylated promoters.",
+        "CRISPR-delete or dCas9-methylate a single active promoter in a cell model and test whether its enhancer re-loops to a neighbouring promoter and activates it.",
+        "Test whether the effect is abolished by depleting CTCF or cohesin at the released promoter.",
+        "Use allele-specific expression to test whether the allele with a hypermethylated promoter shows reciprocal changes in neighbour-gene expression."
+      ],
+      "data_sources": [
+        "TCGA: DNA methylation arrays and RNA-seq across cancer types, including CIMP subsets, with Hi-C enhancer connectomes for 69 tumours across 15 types.",
+        "ENCODE: cCRE and H3K27ac/H3K4me3 maps to annotate promoters and enhancers.",
+        "GEO: Hi-C, Micro-C and promoter-capture datasets for gastrointestinal stromal tumours and lymphomas.",
+        "GTEx v8: eQTLs for promoter and neighbouring gene expression across 49 tissues.",
+        "Roadmap Epigenomics: normal tissue DNA methylation and histone maps."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "enhancer",
+        "promoter hypermethylation",
+        "CIMP",
+        "enhancer retargeting",
+        "3D genome"
+      ],
+      "related": [
+        "MOL-11-20"
+      ]
+    },
+    {
+      "id": "MOL-11-25",
+      "refs": [
+        "G01660",
+        "I02030",
+        "G00756",
+        "M05469",
+        "G00353",
+        "X27134",
+        "R01272",
+        "T02035",
+        "X11107"
+      ],
+      "title": "Shadow enhancers buffer cis-mutations but amplify sensitivity to transcription-factor dosage",
+      "card_short": "Redundancy and common-cause failure",
+      "card_text": "Duplicate enhancers protect a gene from a cis mutation, but if both depend on the same transcription factor they fail together when its dose falls. Dosage-sensitive genes should rely on single heterotypic enhancers, and deleting one shadow enhancer should make a gene less sensitive to TF dosage.",
+      "significance_if_true": "Human genetics shows that transcription-factor dose is crucial, with SOX9, IRF8 and PTF1A dosage changes altering development, yet enhancer redundancy is widely viewed as robustness. If redundant enhancers that share transcription factors behave as common-cause failure systems, duplicating an enhancer buys protection against cis mutation at the cost of sensitivity to dosage and signalling variation. This would explain why dosage-sensitive genes have few genuine shadow enhancers and predict that removing one enhancer can sometimes reduce, not worsen, a dosage phenotype.",
+      "conjecture": "Enhancer redundancy is a common-cause trade-off: shadow enhancers sharing transcription-factor inputs buffer a gene against cis mutation but multiply its sensitivity to trans-dosage reduction. Elasticity of expression to a shared transcription factor should scale with the number of dependent enhancers, and deleting one shadow enhancer should lessen, not worsen, the drop caused by mild factor haploinsufficiency.",
+      "summary": "Enhancers of the same gene are often present in multiple copies. Shadow enhancers drive overlapping patterns, are abundant, and are thought to buffer gene expression against mutations in noncoding regulatory regions [7]. Consistent with redundancy, genome-wide single-cell perturbation data show that enhancer effects generally combine multiplicatively with few significant interactions [5], and ultralong-distance enhancer networks can show nested epistasis that stabilises expression [6].\n\nA complementary literature shows the other side. Titration of SOX9 in human facial progenitor cells found that most SOX9-dependent regulatory elements were buffered against small decreases in SOX9, but elements directly and primarily regulated by SOX9 were highly sensitive to dosage, and their responses partially predicted Pierre Robin sequence-like craniofacial variation [1]. IRF8 level, set by a single RUNX-CBFbeta-driven enhancer 56 kb downstream, instructs progenitors with high, low or null IRF8 to become type-1 conventional dendritic cells, Ly6C+ monocytes or neutrophils via distinct enhancer sets [2]. The PTF1A enhancer cluster has a lead enhancer whose loss causes pancreas agenesis and neonatal diabetes, so redundancy is precluded where dosage matters [4]. Enhancer syntax determines trans-sensitivity: exhaustive testing of 460,800 ETS and GATA arrangements in Ciona showed that dependent-syntax enhancers are critical for sensitivity to the trans environment, whereas robust syntaxes give broadly active enhancers [3]. Binding affinities measured in native chromatin stratify targets by factor concentration [8], and average factor occupancy linearly determines promoter activity [9].\n\nThe new claim borrows the engineering idea of common-cause failure. Independent parallel components raise reliability against independent failures, but components sharing a common input stay vulnerable to it, and here redundancy increases that vulnerability. If two enhancers are both driven by the same factor, halving factor concentration lowers each contribution; under multiplicative combination [5] the log-fold decrease doubles. Dosage elasticity should therefore scale with enhancer number, and deleting one shadow enhancer should partially rescue sensitivity to mild dosage reduction.",
+      "evidence": [
+        {
+          "heading": "Dosage-sensitive genes have direct, unbuffered enhancers",
+          "text": "Naqvi et al. precisely modulated SOX9 levels in human facial progenitor cells and found that most SOX9-dependent regulatory elements were buffered against small decreases in SOX9 dosage, whereas elements directly and primarily regulated by SOX9 showed heightened sensitivity; these responses partially predicted gene expression responses and affected chondrogenesis and Pierre Robin sequence-like craniofacial shape [1]. Deletion of a RUNX-CBFbeta-driven enhancer 56 kb downstream of Irf8 reduced Irf8 expression throughout the myeloid lineage, and high, low or null IRF8 promoted type-1 conventional dendritic cells, Ly6C+ monocytes or neutrophils through distinct enhancer sets [2]. Loss of a lead enhancer near PTF1A activates an entire enhancer cluster and causes pancreas agenesis and neonatal diabetes, precluding redundancy [4]."
+        },
+        {
+          "heading": "Syntax and affinity set trans-sensitivity",
+          "text": "Solvason et al. tested 460,800 organizations of ETS and GATA binding sites in Ciona embryos; all elements had the same number, type and affinity of sites, yet only 18% were active. Flipping single-site orientation converted 54,000 inert elements into functional enhancers. Whole-embryo reporter assays showed that dependent-syntax enhancers, whose activity depends on placement of differing-affinity sites, maintain sensitivity to the trans environment and tissue specificity, whereas robust syntaxes give broadly active enhancers [3]. BANC-seq measured absolute apparent binding affinities of transcription factors to native DNA across a concentration range, enabling stratification of targets by factor concentration [8], and single-molecule footprinting showed that average factor occupancy linearly determines promoter activity [9]."
+        },
+        {
+          "heading": "Redundancy buffers cis-mutation and nests in networks",
+          "text": "Reviews of enhancer redundancy document that shadow enhancers drive overlapping expression patterns, are remarkably abundant and control most developmental gene expression, and are proposed to buffer against mutations in noncoding regulatory regions [7]. Single-cell CRISPR perturbation data analysed with GLiMMIRS showed that effects of 46,166 enhancer pairs combine multiplicatively with little evidence for interactions, consistent with independent contributions that add in log space [5]. Multiplexed CRISPRi screening and machine learning showed that ultralong-distance enhancer networks have nested, multilayer epistasis that confers robustness and depends on three-dimensional contacts and BRD4 condensation [6]."
+        }
+      ],
+      "limitations": [
+        "Redundancy could buffer trans-dosage reduction rather than amplify it: if each enhancer saturates a shared limiting coactivator pool or the promoter integrates signals nonlinearly, lower factor levels may be compensated.",
+        "The additive log-elasticity argument assumes multiplicative, independent enhancer contributions [5]; where enhancer effects are synergistic [6], the algebra differs.",
+        "Dosage sensitivity of a gene can be driven by its protein's complex stoichiometry or by a single critical enhancer independently of enhancer number, so observed patterns may reflect other constraints.",
+        "Artificial titration of one transcription factor [1] differs from physiological variation, where the factor co-varies with partner proteins and signalling state.",
+        "Most evidence comes from mouse and human developmental systems where shadow enhancer deletions are often mild or silent, so testing partial rescue of dosage phenotypes requires sensitised genetic backgrounds."
+      ],
+      "followups": [
+        "Titrate a shared transcription factor in cells whose target genes carry different numbers of dependent enhancers and test whether log-fold sensitivity scales with enhancer number.",
+        "In a dosage-sensitive model (SOX9, IRF8 or PTF1A targets), delete one shadow enhancer on a heterozygous transcription-factor background and test whether it rescues rather than worsens the phenotype.",
+        "Classify enhancer clusters of haploinsufficient genes by syntax (dependent versus robust) and test for enrichment of dependent-syntax elements.",
+        "Fit a reliability model with common-cause failure to existing multi-enhancer perturbation data."
+      ],
+      "data_sources": [
+        "GTEx v8: eQTLs for genes with multiple enhancers, to estimate sensitivity to natural variation in factor levels.",
+        "gnomAD and Gnocchi: constraint and haploinsufficiency scores for enhancers and their target genes.",
+        "ENCODE SCREEN: noncoding CRISPRi perturbations for enhancer pairs at multi-enhancer genes.",
+        "GEO: enhancer-knockout RNA-seq datasets in mouse developmental models.",
+        "DepMap: transcription-factor expression and gene dependency across cell lines."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "enhancer redundancy",
+        "transcription factor dosage",
+        "enhancer grammar",
+        "robustness",
+        "haploinsufficiency"
+      ],
+      "bridge": "Reliability engineering: common-cause failure of redundant components",
+      "related": [
+        "MOL-11-19"
+      ]
+    },
+    {
+      "id": "MOL-11-26",
+      "refs": [
+        "G00430",
+        "G00868",
+        "M10365",
+        "G00353",
+        "M06702",
+        "M03422",
+        "M05956",
+        "G00054"
+      ],
+      "title": "Enhancer geometry, not enhancer number, sets the speed-noise trade-off of inducible genes",
+      "card_short": "Enhancer position splits speed and noise",
+      "card_text": "Genes with several enhancers respond faster to signals but are noisier, because distal enhancers fire rarely and stochastically. Placing an enhancer close to the promoter should raise burst-cluster frequency uniformly across cells and speed induction without the noise cost.",
+      "significance_if_true": "Cells that must respond quickly to hormones or immune signals face a choice between speed and uniformity: single-cell studies show that multiple active enhancers speed responses but increase cell-to-cell variation. If the noise cost comes from enhancer distance rather than enhancer number, then positioning can decouple the two, which matters for designing inducible enhancers for cell therapy and for understanding how developmental genes stay reliable. It would also connect live-imaging burst theory with single-cell expression-noise measurements.",
+      "conjecture": "The speed-noise trade-off of inducible genes is set by enhancer geometry: adding distal enhancers accelerates signal response only by stochastically raising the frequency of burst clusters, which raises cell-to-cell variability, whereas a weak enhancer placed proximal to the promoter raises cluster frequency more uniformly, accelerating response without increasing noise at matched mean expression.",
+      "summary": "Cis-regulatory elements control not only how much a gene is expressed but when and how uniformly. Single-cell RNA sequencing across an estrogen-response time course showed that genes with multiple active enhancers have faster temporal responses, that manipulating enhancer activity changed the temporal response, and that active promoters are associated with low noise while active enhancers are linked to high noise; the authors described a trade-off between rapid response and low cell-to-cell variation [1]. Live-cell imaging gives a kinetic basis. A promoter under the same enhancer at different positions in a simplified landscape produced RNA in clusters of bursts, and enhancer position controlled cluster frequency: bursts were more frequent and more uniformly distributed across cells when the enhancer was close to the promoter than when it was distant [2]. In Drosophila embryos, ON and OFF durations are tightly coupled, with lowly transcribing alleles adjusting OFF periods and highly transcribing alleles tuning ON periods [3].\n\nTogether these results suggest that enhancer number and enhancer position act through different burst parameters. Multiple distal enhancers each raise the chance per unit time that the promoter leaves its basal state, but rarely and independently in each cell, so speed is gained at the price of heterogeneity [1,2]. A proximal enhancer raises the transition rate to a regime in which clusters occur frequently and uniformly [2], so it should speed response with little added variability. The conjecture makes a design prediction: moving one of several enhancers next to the promoter, or inserting a weak proximal relay enhancer of the kind that rescues expression at distance [5], should accelerate induction while lowering the variance-to-mean ratio at matched mean expression. Condensate data fit: a Sox2 condensate within 1 um raises burst size and frequency [6], MYOCD condensates raise the frequency of active cells [7], whereas multiway super-enhancer hubs are neither necessary nor sufficient for bursting [8]. Independent multiplicative enhancer action [4] makes the prediction quantitative.",
+      "evidence": [
+        {
+          "heading": "Multiple enhancers accelerate response but raise noise",
+          "text": "Using single-cell RNA sequencing during an estrogen treatment time course and machine learning, Ginley-Hidinger et al. found that genes with multiple active enhancers exhibited faster temporal responses, and manipulating enhancer activity changed the temporal response of estrogen target genes. Active promoters were associated with low noise whereas active enhancers were linked to high noise, and co-expression across single cells emerged from chromatin looping, timing and noise. They concluded that there is a fundamental trade-off between a gene's ability to respond quickly to signals and to maintain low variation across cells [1]."
+        },
+        {
+          "heading": "Enhancer position sets burst-cluster frequency and uniformity",
+          "text": "Tunnermann et al. tracked a promoter under the same enhancer inserted at different positions in a simplified mammalian regulatory landscape with live-cell imaging. RNA production occurred in clusters of transcriptional bursts, and enhancer position controlled the frequency at which clusters appeared: bursts were more frequent and more uniformly distributed across cells when the enhancer was close to the promoter than when it was at a large distance. Mathematical modelling indicated that the enhancer modulates the promoter's transition from a basal state to a regime of frequent burst clusters [2]. In Drosophila embryos, ON and OFF durations are tightly coupled; lowly transcribing alleles adjust OFF periods while highly transcribing alleles tune ON periods, across perturbations and species [3]."
+        },
+        {
+          "heading": "Proximity, condensates and their limits",
+          "text": "In a synthetic mouse embryonic stem cell platform, a weak enhancer placed between a strong enhancer and the promoter strongly increased reporter expression and allowed activation from greater distances, on top of a general decline of expression with distance [5]; genome-wide, effects of enhancer pairs on the same gene combine multiplicatively with few interactions [4]. Live-cell super-resolution imaging of the Sox2 locus showed that basal bursting occurs when the transcriptional condensate is more than 1 um away, whereas burst size and frequency are enhanced when it comes within 1 um [6]. MYOCD condensates raise the frequency of transcription, and mutants that shift the condensate threshold shift the concentration at which transcription increases [7]. By contrast, multiway super-enhancer hubs are rare, promiscuous and neither necessary nor sufficient for bursting, though larger hubs weakly increase burst probability [8]."
+        }
+      ],
+      "limitations": [
+        "Speed of response in [1] was estimated from single-cell snapshots; faster responses could reflect higher transcription per se, mRNA turnover or promoter-proximal pause release rather than burst-cluster frequency.",
+        "Estrogen-responsive genes analysed for noise differ in many features besides enhancer number and position (promoter strength, induction amplitude, 3' UTR), so the speed-noise trade-off may not be causal.",
+        "Position effects in the synthetic landscape [2] could depend on the particular minimal promoter and enhancer used and may not generalise to native loci with CTCF boundaries and cohesin-mediated loops.",
+        "Matched mean expression is hard to achieve when moving enhancers; without it, differences in noise could simply reflect different mean levels.",
+        "Live-imaging burst parameters in mammalian cells and single-cell RNA fluctuation measures are not the same quantity, and linking them requires modelling assumptions."
+      ],
+      "followups": [
+        "In an estrogen-inducible cell model, move one of several enhancers next to the promoter and measure response timing and variance-to-mean ratio at matched mean expression.",
+        "Insert a weak proximal relay enhancer between a strong distal enhancer and the promoter and compare induction kinetics and cell-to-cell noise with and without it.",
+        "Use live imaging of nascent RNA at position-varied enhancers to measure whether an induced shift in speed reflects cluster frequency rather than burst size.",
+        "Test with a queued two-state model whether the speed-noise relationship of inducible genes is predicted by enhancer position alone."
+      ],
+      "data_sources": [
+        "GEO: single-cell RNA-seq time courses after estrogen or other hormonal stimulation with enhancer annotations.",
+        "GEO: live-cell imaging and nascent RNA burst datasets for position-varied enhancer-promoter constructs.",
+        "ENCODE: cCRE and H3K27ac annotations across inducible cell lines.",
+        "ArrayExpress: single-cell RNA-seq of cells treated with inducible stimuli.",
+        "GEO: 4sU-seq or TT-seq time courses measuring induction kinetics."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "enhancer",
+        "transcriptional bursting",
+        "transcriptional noise",
+        "inducible gene expression",
+        "live imaging"
+      ],
+      "bridge": "Control engineering: rise-time versus variability (noise) trade-off",
+      "related": [
+        "MOL-11-19",
+        "MOL-11-22"
+      ]
+    },
+    {
+      "id": "MOL-11-27",
+      "refs": [
+        "M03025",
+        "M04450",
+        "M06952",
+        "M07984",
+        "X02173",
+        "X20968",
+        "M10420",
+        "K00165"
+      ],
+      "title": "Super-enhancer facilitators are transcribed cis RNA scaffolds, not sequence-specific enhancers",
+      "card_short": "Facilitators as eRNA scaffolds",
+      "card_text": "Facilitator elements of super-enhancers have no enhancer activity of their own yet are needed for full activation. They may act through the RNA they transcribe, which recruits SWI/SNF and coactivators in cis, making facilitator strength a function of transcription rate.",
+      "significance_if_true": "Super-enhancers contain classical enhancers and facilitator elements that cannot activate on their own but are required by the classical enhancers. What makes a facilitator a facilitator is unknown. If facilitator function is carried by a cis-acting transcript that recruits SWI/SNF through its RNA-binding AT-hook, any transcribed sequence could in principle act as a facilitator, and the widely used eRNA and BRD4 models of super-enhancers would rest on a replaceable RNA module. This would change how super-enhancer elements are annotated: by transcription output, not only by transcription-factor motifs.",
+      "conjecture": "Super-enhancer facilitators act through the RNA they transcribe: a facilitator is a transcription-rate-dependent cis source of noncoding RNA that recruits SWI/SNF through the BRG1 AT-hook and MLL3/4-p300-Mediator to a nearby classical enhancer, so facilitator strength should scale with its transcription rate rather than motif content, and a transcribed, motif-poor neutral sequence should replace it.",
+      "summary": "Super-enhancers are compound elements containing multiple constituent enhancers. Rebuilding the endogenous multipartite alpha-globin super-enhancer showed that it contains bioinformatically equivalent but functionally distinct elements: classical enhancers, and facilitators that have no intrinsic enhancer activity yet are required for classical enhancers to fully upregulate their target genes; without facilitators, classical enhancers show reduced Mediator recruitment, enhancer RNA transcription and enhancer-promoter interactions, and facilitators are interchangeable but display a positional hierarchy [1]. Dissecting the human eNMU enhancer, which confers a 10,000-fold activation of Neuromedin U, similarly identified a canonical autonomous enhancer e1 and an intrinsically inactive facilitator e2 that dramatically augments e1; e1 is hierarchical to e2, additional facilitators and the promoter, orchestrates a 3D hub, and is bipartite, with a retroviral LTR enhancer adjacent to an LTR promoter that dampens NMU expression [2].\n\nWhat determines facilitator activity is unknown, and facilitators are usually described as DNA elements or factor docking sites. A molecular link exists: the AT-hook of SWI/SNF preferentially binds RNA, the esBAF complex associates with eRNAs transcribed from intronic and intergenic regions, and SWI/SNF is globally recruited in cis by eRNA to cell-type-specific enhancers, facilitating recruitment and/or activation of MLL3/4, p300/CBP and Mediator at stage-specific enhancers and super-enhancers [3]. eRNAs also recruit KMT2A to the Myb locus [5] and recruit YTHDC1 and BRD4 condensates in an m6A-dependent way [4]; enhancer transcription couples to target-gene activation with specific timing [6,7].\n\nThe hypothesis is that the facilitator's product, its RNA, is its function: a cis transcription unit whose transcript scaffolds SWI/SNF and coactivators, its strength set by how much RNA it yields. This would explain why position matters, why elements are interchangeable, and why removing a facilitator reduces eRNA transcription and Mediator at neighbouring classical enhancers [1]. Predictably, a transcribed, motif-poor sequence able to bind SWI/SNF should replace a facilitator, and degrading the facilitator RNA in cis should phenocopy its deletion. This fits the cis/trans classification of long noncoding RNAs [8].",
+      "evidence": [
+        {
+          "heading": "Facilitators lack intrinsic activity but are required",
+          "text": "Blayney et al. rebuilt the endogenous multipartite alpha-globin super-enhancer and showed that it contains bioinformatically equivalent but functionally distinct element types: classical enhancers and facilitators. Facilitators had no intrinsic enhancer activity, yet without them classical enhancers could not fully upregulate their target genes, showing reduced Mediator recruitment, eRNA transcription and enhancer-promoter interactions. Facilitators were interchangeable but displayed functional hierarchy based on position within the multipartite enhancer [1]. Zhou et al. dissected the long-range human eNMU enhancer: sub-element e1 was an autonomous enhancer, whereas e2 was intrinsically inactive yet dramatically augmented e1's activity; e1 was hierarchical to e2, additional facilitators and the NMU promoter and organised a 3D regulatory hub [2]."
+        },
+        {
+          "heading": "SWI/SNF binds eRNA in cis",
+          "text": "Saha et al. found that the AT-hook of SWI/SNF preferentially binds RNA and that, as part of the esBAF complex, it associates with eRNA transcribed from intronic and intergenic regions. SWI/SNF was globally recruited in cis by eRNA to cell-type-specific enhancers representative of two early mammalian developmental stages, and not at enhancers shared between stages, facilitating recruitment and/or activation of MLL3/4, p300/CBP and Mediator at stage-specific enhancers and super-enhancers [3]. Independent examples include the Myb enhancer RNA Myrlin, whose CRISPRi silencing left the LDB1 enhancer hub unperturbed yet reduced KMT2A occupancy, CDK9 and RNA polymerase II at Myb [5], and m6A-eRNAs that recruit YTHDC1 to BRD4 condensates [4]."
+        },
+        {
+          "heading": "Enhancer transcription in time and cis/trans classification",
+          "text": "In Drosophila embryos, live imaging showed that sequential transcription of noncoding RNAs from distinct regulatory elements underlies gene activation, that optimal activation requires only moderate enhancer activity, and that disrupting enhancer-associated noncoding RNAs causes precocious activation, indicating that they control timing [6]. A transcription-coupling model proposes that enhancer transcription and its products are elementary components of enhancer-promoter communication [7]. Long noncoding RNAs are classified as cis- or trans-acting according to whether their locus or their transcript carries function, and enhancers regularly initiate bidirectional transcription [8]. In the bipartite e1 sub-element of eNMU, an adjacent LTR promoter dampens NMU expression [2], as expected if transcription is titrated between competing sites in cis."
+        }
+      ],
+      "limitations": [
+        "Facilitator deletion reduces eRNA transcription from neighbouring classical enhancers [1], so the RNA may be a consequence rather than the carrier of facilitator activity; causality needs RNA-level perturbation that leaves transcription intact.",
+        "Many eRNAs are unstable and present at low copy number, which makes a stoichiometric scaffold role hard to reconcile with the abundance of SWI/SNF complexes.",
+        "The BRG1 AT-hook binds RNA without obvious sequence specificity, so a facilitator-specific RNA code may not exist; any abundant transcript might do, weakening the distinction from generic transcriptional activity.",
+        "Evidence comes from two loci (alpha-globin and eNMU) and one developmental stem-cell model; generalisation to other super-enhancers is untested.",
+        "Drugs that inhibit transcription globally, and antisense or CRISPRi silencing of RNA, can disrupt DNA cis-elements or elongation, confounding transcript-specific and transcription-specific effects."
+      ],
+      "followups": [
+        "Replace the alpha-globin facilitator with a transcribed, motif-poor neutral sequence or a synthetic RNA tether (for example lambdaN-boxB) and test rescue of classical enhancer activity.",
+        "Use antisense oligonucleotides or RNase H targeting to degrade the facilitator RNA without altering its transcription, and test whether classical enhancer activation is lost.",
+        "Test whether the eNMU LTR promoter dampens NMU by competing with the LTR enhancer for transcription or for a shared RNA scaffold.",
+        "Map SWI/SNF and Mediator binding across the facilitator in BRG1 AT-hook mutants."
+      ],
+      "data_sources": [
+        "ENCODE: eRNA and GRO-seq/PRO-seq catalogues with H3K4me1/H3K27ac and accessibility across cell lines.",
+        "GEO: CRISPR deletion and antisense or RNAi experiments at alpha-globin, eNMU and other super-enhancers.",
+        "GEO: ChIP-seq and eCLIP datasets for SWI/SNF subunits (BRG1, SMARCD) and Mediator.",
+        "IGVF / ENCODE perturbation datasets for enhancer and promoter deletions.",
+        "GTEx: eQTLs at super-enhancer loci to relate enhancer expression to target-gene expression."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "super-enhancer",
+        "enhancer RNA",
+        "facilitator",
+        "SWI/SNF",
+        "transcriptional coupling"
+      ],
+      "related": [
+        "MOL-11-21",
+        "MOL-11-22"
+      ]
+    }
+  ]
+}
