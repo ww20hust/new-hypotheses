@@ -1,0 +1,552 @@
+{
+  "chapter": "circuits-computation",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "BRN-21-45",
+      "refs": [
+        "N02328",
+        "N02386",
+        "N02207",
+        "N02162",
+        "N00429",
+        "K00129",
+        "N02556",
+        "X08718"
+      ],
+      "title": "Prediction-error sign in L2/3 is set by separate somatostatin and parvalbumin gates",
+      "card_short": "Signed error units, signed inhibitory gates",
+      "card_text": "Negative and positive prediction-error neurons in mouse visual cortex belong to separate transcriptional types. Dendritic somatostatin inhibition may gate negative errors and perisomatic parvalbumin inhibition positive errors, so disinhibition would flip the sign of the error signal.",
+      "significance_if_true": "Predictive processing is among the most influential theories of cortical computation, but its error units have been treated as interchangeable populations shaped by a generic inhibitory blanket. Showing that opposite error signs are addressed by different interneuron classes would give the theory a concrete, cell-type-resolved circuit implementation and predict which inhibitory manipulations alter perception, learning and error-driven plasticity. It would also connect interneuron-subtype diversity directly to a canonical computation, explaining why molecularly defined L2/3 types carry error signs and offering a blueprint for targeting specific interneuron classes in disorders of learning and perception.",
+      "conjecture": "In mouse L2/3 cortex, negative prediction-error neurons (Adamts2-type) are gated by dendritic somatostatin inhibition and positive prediction-error neurons (Rrad-type) by perisomatic parvalbumin inhibition, so selective silencing of the two classes will change the sign of the error signal while leaving the sign of the stimulus response intact.",
+      "summary": "Predictive-processing models split sensory cortex into prediction and error units: positive errors signal input above expectation, negative errors input below it. O'Toole et al. showed that in mouse L2/3 visual cortex the two signs are enriched in different transcriptional types, Adamts2 and Rrad, targetable with AAV vectors [1]. What remains unknown is which inhibitory circuit assigns a sign.\n\nThree facts make distinct gates plausible. Somatostatin subtypes project to specific dendritic compartments and partner classes, including intratelencephalic and pyramidal-tract neurons [2]. Parvalbumin cells inhibit most strongly the pyramidal cells that excite them and share their tuning [3], and parvalbumin lateral inhibition is subtractive whereas somatostatin inhibition changes gain [5]. VIP-SST disinhibition is engaged during expectation-sensitive visual tasks and alters responses to image changes and omissions [4], and inhibitory zona incerta afferents signal learned relevance through disinhibition [7].\n\nThe conjecture is that negative error neurons are released by somatostatin suppression during prediction and positive error neurons by parvalbumin suppression during surprise. A cerebellum-like predictive circuit uses dedicated inhibitory and disinhibitory pathways to cancel predictable input [6,8], suggesting that signed errors need separate inhibitory routes. The decisive test is silencing Sst or Pv cells during omission and surprise trials while recording identified Adamts2 and Rrad neurons subthreshold: if both classes scale both error types equally, the conjecture fails.",
+      "evidence": [
+        {
+          "heading": "Opposite error signs in distinct transcriptional types",
+          "text": "Using the activity-dependent photoconvertible marker CaMPARI2, O'Toole et al. photolabelled L2/3 neurons in mouse visual cortex during stimuli and behaviours designed to evoke prediction errors, then performed single-cell RNA sequencing on the tagged populations [1]. Previously annotated Adamts2 and Rrad L2/3 transcriptional types were enriched when photolabelling occurred during stimuli driving negative or positive prediction-error responses, respectively. The authors validated the result functionally by designing artificial promoters for AAV vectors and recording calcium responses, confirming that transcriptionally distinct, genetically targetable types carry distinguishable negative and positive error responses [1]."
+        },
+        {
+          "heading": "Interneuron subclasses address distinct compartments",
+          "text": "Somatostatin interneurons are not a homogeneous class: genetic targeting of subtypes showed that each has a unique laminar organization and stereotyped axonal projection, and that two Martinotti and one non-Martinotti subtype connect selectively with intratelencephalic or pyramidal-tract neurons, targeting distinct dendritic compartments even when they contact the same pyramidal type [2]. Parvalbumin cells, although densely connected, weight their synapses according to response similarity, strongly inhibiting the pyramidal cells that excite them and share their visual selectivity [3]. Functionally, parvalbumin-mediated lateral inhibition in V1 reduces contrast sensitivity in a uniform, subtractive manner, whereas somatostatin inhibition changes the slope of the contrast response, a difference attributed to its larger spatial footprint [5]."
+        },
+        {
+          "heading": "Disinhibition tracks expectation and top-down relevance",
+          "text": "In a visual change-detection task, mice mixed a visual comparison strategy with a statistical timing strategy, and two-photon calcium imaging revealed strategy-dependent activity differences in excitatory, Sst and Vip cells in response to both image changes and image omissions; task engagement itself had limited effects [4]. These differences were explained parsimoniously by stronger activation of the Vip-Sst disinhibitory circuit during the comparison strategy [4]. Top-down control is also inhibitory: GABAergic afferents from the zona incerta to neocortex form a disinhibitory circuit that is plastic during learning, with rapidly appearing negative-going responses driving changes in stimulus representation [7]. Both observations point to disinhibition as the route by which expectations modify specific error channels."
+        },
+        {
+          "heading": "Separate inhibitory channels in a cerebellum-like predictor",
+          "text": "Cortical interneuron diversity lets a small number of circuit motifs diversify computational operations, including gating of signal flow and shaping of network dynamics [6]. A connectomic and modelling study of a cerebellum-like structure in electric fish, which learns to cancel predictable sensory input, found inhibitory and disinhibitory sensory input pathways positioned to instruct synaptic plasticity, structured connectivity that solves a credit-assignment problem, and recurrent wiring that accelerates prediction and cancellation [8]. If even a simpler predictive circuit allocates separate inhibitory and disinhibitory routes to instruction and cancellation, the two error signs of neocortex are likely to require dedicated interneuron classes rather than a shared pool."
+        }
+      ],
+      "limitations": [
+        "CaMPARI2 photolabelling tags cells by their activity history during a window, so enrichment of Adamts2 and Rrad types does not establish that they are stable, homogeneous adult error units; the tagging may capture state as much as type.",
+        "Silencing a whole cardinal interneuron class changes baseline excitation and may simply scale all responses; a genuine sign flip must be shown with subthreshold measurements of identified error neurons, not somatic calcium signals.",
+        "Somatostatin inhibition is itself subtype-specific; assigning the whole Sst class to negative errors ignores compartment-specific subtypes that could act on both error types and cancel in bulk manipulations.",
+        "Direction of causation is ambiguous: error neurons could drive the interneurons whose activity correlates with error sign, making inhibition a readout rather than a gate.",
+        "Most evidence comes from mouse V1 under specific omission or expectation paradigms; the relationship between transcriptional type and error sign may not hold in other areas or in primate cortex."
+      ],
+      "followups": [
+        "Silence Sst or Pv interneurons transiently in mouse V1 while imaging identified Adamts2-type and Rrad-type neurons during omission and surprise trials, and test for a sign-specific shift in error responses.",
+        "Use voltage imaging or dendritic calcium imaging to measure whether expectation changes perisomatic or dendritic inhibition in each error type during Vip activation.",
+        "Test the same logic in mouse barrel cortex using whisker omission, and in macaque V1 during expectation paradigms, to check generality across modalities and species.",
+        "Model an L2/3 circuit with compartment-specific Sst and tuned Pv inhibition and ask which architecture reproduces both error signs and the observed effects of disinhibition."
+      ],
+      "data_sources": [
+        "GEO single-cell RNA-seq datasets of CaMPARI2-sorted L2/3 visual cortex neurons (O'Toole et al. 2023) for type-specific error signatures.",
+        "Allen Brain Observatory Visual Coding two-photon and Neuropixels datasets (mouse V1 responses to omitted or repeated stimuli and running).",
+        "MICrONS mouse V1 cortical connectome (BossDB) for L2/3 synaptic motifs linking interneuron types to pyramidal subtypes.",
+        "BICCN / Allen Brain Atlas human MTG snRNA-seq for putative human homologues of Adamts2 and Rrad L2/3 types."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "predictive processing",
+        "somatostatin interneurons",
+        "parvalbumin interneurons",
+        "L2/3 visual cortex",
+        "VIP-SST disinhibition"
+      ],
+      "related": [
+        "BRN-21-46",
+        "BRN-21-51"
+      ]
+    },
+    {
+      "id": "BRN-21-46",
+      "refs": [
+        "N01223",
+        "N02523",
+        "N02871",
+        "N02469",
+        "N01350",
+        "K00129"
+      ],
+      "title": "Gamma oscillations are sequences of transient PV-cell handoffs, not one synchronized oscillator",
+      "card_short": "Gamma as rotating PV subnetworks",
+      "card_text": "Gamma oscillations coincide with PV interneurons switching between active and silent states. Because brief inhibition can silence a PV cell for hundreds of milliseconds, PV subnetworks may take turns generating each gamma episode; Alzheimer's-related loss of this turnover would lock PV cells into rigid states.",
+      "significance_if_true": "Gamma rhythms are widely used as a readout of cortical function and are altered in schizophrenia and Alzheimer's disease, yet how fast-spiking cells produce a flexible rhythm remains unclear. If gamma depends on rapid turnover among PV-cell states rather than on one synchronized oscillator, then gamma amplitude and its coupling to stimuli will report the health of an intrinsic PV switching mechanism that might be restored pharmacologically or by gene delivery. This reframes gamma-related biomarkers as markers of interneuron state dynamics and suggests interventions that restore PV-cell turnover rather than merely raising PV activity.",
+      "conjecture": "Neocortical gamma reflects a rotation among transient PV-interneuron states: a brief GABA_A-mediated interruption silences a PV cell for hundreds of milliseconds, releasing its targets while other PV cells take over, so blocking this persistent interruption will freeze PV populations into rigid synchrony and flatten predictability-dependent gamma.",
+      "summary": "Gamma oscillations are a hallmark of active cortical circuits [6], but their cellular basis is usually described as a single population of fast-spiking parvalbumin (PV) cells firing in synchrony. Recent imaging challenges this picture. Simultaneous calcium imaging and electrocorticography in awake mice showed that spontaneous gamma is accompanied by transitions between PV states, with sequential recruitment, transient inactivation and frequent state changes. In a J20 Alzheimer's model these transitions became dysregulated, with abnormal PV recruitment, impaired coupling of PV activity to gamma and hyperexcitability; expressing Nav1.1 in interneurons restored PV dynamics, gamma and network stability [1].\n\nHippocampal recordings suggest a mechanism: brief GABA_A-mediated inhibition can persistently interrupt sustained firing of fast-spiking PV cells for several hundred milliseconds, occasionally after a single action potential and reliably after a burst, holding the cell in a depolarized, quiescent state that is strikingly responsive to excitatory input [2]. Together these findings suggest, without showing, that PV cells cycle through active and quiescent states during gamma.\n\nThe hypothesis is that gamma is built from these handoffs. Because each PV cell can drop out abruptly, no single PV ensemble can dominate an episode; subnetworks alternate, which may allow gamma power and coherence to track stimulus predictability and engagement [3,4,5]. If persistent interruption is blocked, PV cells should stay locked in one state and gamma should become less flexible. Dual-colour voltage imaging with single-cell perturbations in awake cortex can test this.",
+      "evidence": [
+        {
+          "heading": "PV state transitions during gamma and their loss in AD",
+          "text": "Ma et al. combined simultaneous calcium imaging with electrocorticography in awake mice and found that spontaneous gamma oscillations are accompanied by dynamic transitions between PV interneuron states [1]. Rather than acting as a uniformly synchronized population, PV cells showed sequential recruitment, transient inactivation and frequent transitions between activity states, indicating dynamic functional networks. In J20 Alzheimer's disease mice these state transitions became dysregulated, leading to abnormal PV recruitment, impaired coupling between PV activity and gamma oscillations and network hyperexcitability; increasing interneuron excitability by expressing Nav1.1 restored PV cell dynamics, gamma oscillations and network stability [1]."
+        },
+        {
+          "heading": "Brief inhibition persistently silences PV cells",
+          "text": "In CA1 hippocampus, sustained firing of fast-spiking parvalbumin interneurons could be persistently interrupted for several hundred milliseconds after brief GABA_A-receptor-mediated inhibition, both in vitro and in vivo [2]. A single presynaptic neuron could interrupt firing, occasionally with a single action potential and reliably with bursts. Experiments and modelling showed a cell-autonomous mechanism that maintains the interrupted cell in a depolarized, quiescent state, and interrupted PV cells were strikingly responsive to Schaffer collateral input, creating a disinhibitory mechanism that favours pyramidal spike generation [2]."
+        },
+        {
+          "heading": "Gamma scales with predictability and is circuit-defined",
+          "text": "Recordings in awake macaque V1 showed that gamma synchronization increased monotonically with the contextual predictability of low-level image features and emerged only for larger stimuli; natural images with low predictability instead induced prominent, late-onset beta synchronization, likely reflecting cortical feedback [3]. A circuit-level view holds that a gamma rhythm does not by itself implement a cognitive function but reports the cellular substrates and communication channels of its generating circuit [4]. In mouse prefrontal cortex, PV cells dynamically synchronize with mediodorsal-thalamus-projecting neurons locally and contralaterally, forming multiple distinct, behaviourally recruited gamma motifs [5]."
+        },
+        {
+          "heading": "Diverse interneurons sculpt network dynamics",
+          "text": "Cortical networks pair excitatory projection neurons with local GABAergic interneurons that gate signal flow and sculpt network dynamics; although they are a minority of neurons, interneurons are highly heterogeneous and form functional classes that differ in morphology, electrophysiology, molecular profile, connectivity and in vivo activity [6]. The review stresses how multiple cell types diversify the computational operations built from a small number of circuit motifs. This view has treated classes as stable modules; the state-handoff idea adds a temporal dimension in which a single class rotates among functional subnetworks on a sub-second to second scale, so class identity alone does not specify a cell's instantaneous contribution."
+        }
+      ],
+      "limitations": [
+        "The persistent interruption of PV firing was shown in hippocampal CA1 cells firing at high rates in slices and in vivo; whether neocortical PV basket cells enter the same depolarized quiescent state during awake gamma is untested.",
+        "The depolarized quiescent state could be an in vitro consequence of strong stimulation, and in vivo chloride gradients may differ, so the mechanism might not operate at physiological gamma firing rates.",
+        "Sequential PV recruitment during gamma can also arise from slow fluctuations in shared excitatory drive or neuromodulation without any cell-autonomous switching; state transitions do not by themselves show that cells silence each other.",
+        "Optogenetic or electrical perturbation of one PV cell may fail to interrupt it when recurrent excitation is strong during gamma, so a negative result would not kill the hypothesis.",
+        "The link from PV state turnover to predictability-dependent gamma rests on separate studies in different species and areas; the predicted joint manipulation has not been attempted."
+      ],
+      "followups": [
+        "Use dual-colour voltage imaging of PV subsets in awake mouse V1 during repeated natural movies that vary in predictability, and test whether gamma episodes coincide with rotation of active PV subnetworks.",
+        "Trigger a burst in a single PV cell during a gamma episode and test whether another PV subset takes over its pyramidal targets, as predicted by disinhibitory handoff.",
+        "Shift GABA_A reversal potential or chloride handling in PV cells to block persistent interruption, and test whether gamma becomes rigid and loses its predictability scaling.",
+        "Test whether Nav1.1 expression or drugs that raise PV excitability normalise PV state transitions and sleep-wake gamma in J20 and other amyloid models."
+      ],
+      "data_sources": [
+        "Allen Brain Observatory Visual Coding datasets (awake mouse V1 two-photon calcium imaging and Neuropixels with repeated natural movies).",
+        "ModelDB / EBRAINS biophysical models of PV basket cells and hippocampal fast-spiking interneurons for persistent-interruption simulations.",
+        "SEA-AD (Seattle Alzheimer's Disease Brain Study) snRNA-seq and quantitative neuropathology data for PV markers (Nav1.1, parvalbumin) in human AD cortex.",
+        "GEO or Zenodo datasets of J20 and Nav1.1-rescue calcium-imaging plus ECoG recordings (Ma et al. 2026)."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "parvalbumin interneurons",
+        "gamma oscillations",
+        "state transitions",
+        "Alzheimer's disease",
+        "disinhibition"
+      ],
+      "related": [
+        "BRN-21-49",
+        "BRN-21-51"
+      ]
+    },
+    {
+      "id": "BRN-21-47",
+      "refs": [
+        "N00743",
+        "N03015",
+        "N00241",
+        "N01878",
+        "N00159",
+        "R02486"
+      ],
+      "title": "Chandelier-cell weights and axon-initial-segment position form a two-part gain memory per neuron",
+      "card_short": "Axo-axonic and AIS co-plasticity",
+      "card_text": "Chandelier cells redistribute their synapses onto individual pyramidal neurons during learning, and the axon initial segment of pyramidal neurons relocates during fear learning and extinction. The two may be coupled arms of one private gain memory stored at each neuron's spike trigger zone.",
+      "significance_if_true": "Learning must change which neurons fire without destabilizing the excitability of the whole circuit. The axon initial segment and its chandelier-cell input are the last point at which a neuron's output gain can be set individually, yet the two are almost always studied separately. If they co-adapt as a single memory variable, memory storage and extinction, remapping of place fields and stimulation therapies for epilepsy and motor disorders acquire a concrete subcellular target; if they are independent homeostatic responses, the search for where learned gain is stored shifts elsewhere.",
+      "conjecture": "Chandelier (axo-axonic) synaptic weights and axon initial segment (AIS) geometry are the two arms of a private gain memory at each pyramidal neuron: learning redistributes chandelier weights toward rewarded neurons, and the AIS of those neurons shifts to offset the gain change. Blocking AIS remodelling should destabilize chandelier weight refinement and predict which neurons are remapped.",
+      "summary": "Learning changes the gain of individual pyramidal neurons. Two structures set that gain at the spike trigger zone: the axon initial segment (AIS), whose length and position tune action-potential threshold, and chandelier (axo-axonic) cells (ChCs), the only source of GABA onto the AIS.\n\nIn mouse premotor cortex, chandelier cells reorganized axo-axonic synapses during motor learning, redistributing inhibitory weights to individual pyramidal neurons and improving population coding of direction [1]. In hippocampus, axo-axonic cells are activated during locomotion or whisking at rest, inhibit CA1 pyramidal cells in vivo, and their optogenetic inhibition at specific track locations induced remapping of place fields [2]. On the postsynaptic side, longitudinal two-photon imaging in mouse medial prefrontal cortex revealed dynamic AIS remodelling during fear learning and extinction, making AIS plasticity a hallmark of memory formation rather than only homeostatic adaptation [3]; the AIS is built from dynamic components that regulate network homeostasis [4], and it receives excitatory input through axonic spines in several regions [5].\n\nThe hypothesis links these observations: AIS relocation and chandelier weight redistribution are two variables of one private gain memory, with the AIS setting the range and chandelier weights the offset. Control theory calls joint set-point and gain adjustment gain scheduling, and neurons are proposed to combine slow ion-channel adjustment with automatic kinetic feedback [6]. Decisive test: longitudinal imaging of AIS geometry and chandelier boutons on the same pyramidal neurons across learning and extinction.",
+      "evidence": [
+        {
+          "heading": "Chandelier cells redistribute weights during motor learning",
+          "text": "Jung et al. showed that chandelier cells establish cortical microcircuits for organizing neural coding through selective axo-axonic synaptic plasticity [1]. During motor learning, organized control was mediated by enhanced population coding of direction-tuned premotor neurons, with tuning refined through suppression of irrelevant activity. Chandelier cells contributed by providing selective inhibitory control over individual pyramidal neurons rather than global suppression, and quantitative analysis of structural plasticity showed that they redistributed inhibitory weights to individual pyramidal neurons during learning [1]. This establishes that axo-axonic weights are usable as per-neuron learning variables."
+        },
+        {
+          "heading": "Axo-axonic inhibition gates place-field remapping",
+          "text": "Dudok et al. obtained cell-type-specific genetic access to axo-axonic cells in mouse CA1 and found that these cells are synchronously activated by episodes of locomotion or whisking during rest [2]. Bidirectional interventions in head-restrained mice performing a random foraging task showed that axo-axonic cells inhibit CA1 pyramidal cells in vivo, resolving the sign of their action, and optogenetic inhibition of the cells at specific track locations induced remapping of pyramidal-cell place fields [2]. The spatial specificity of that remapping suggests that axo-axonic input can decide which pyramidal neurons acquire a new representation at a given location."
+        },
+        {
+          "heading": "The AIS remodels during learning and receives excitatory input",
+          "text": "In the medial prefrontal cortex of male mice, longitudinal two-photon imaging revealed dynamic axon initial segment remodelling during associative fear learning and extinction, indicating that AIS plasticity is not only homeostatic but a hallmark of memory formation [3]. The AIS is assembled from highly dynamic components and can undergo extensive structural and functional changes after alterations in activity, making it a key regulator of network homeostasis [4]. It is also not purely inhibitory: in adult mice it exhibited axonic spines in about half of the neurons examined in three brain regions, with ionotropic glutamate receptors whose synaptic responses are boosted by voltage-gated sodium channels at the AIS to jump-start action potentials [5]."
+        },
+        {
+          "heading": "A gain-scheduling view from feedback control",
+          "text": "Control theory describes systems that jointly adjust a set-point and a local gain as gain scheduling. Marom and Marder argue that neuronal excitability is resilient across timescales because two classes of mechanisms are complementary instantiations of feedback control: slower regulation of ion-channel number at the membrane and automatic, self-regulating mechanisms arising from the kinetic properties of the channels themselves [6]. Applied to the spike trigger zone, the AIS could supply the slower structural set-point while chandelier synapses supply a fast, input-specific gain that is scheduled by learning. This predicts a division of labour and a coupling between the two that neither field has tested."
+        }
+      ],
+      "limitations": [
+        "The two key observations come from different areas, tasks and layers: chandelier weight redistribution was measured in mouse premotor cortex during a motor task, whereas AIS remodelling was measured in male mouse medial prefrontal cortex during fear conditioning. They may not co-occur in the same neurons.",
+        "AIS relocation is often compensatory and homeostatic; if it is driven only by overall activity, it will correlate with chandelier plasticity without being coupled to it, so correlations alone cannot support the hypothesis.",
+        "Chandelier synaptic weights are extremely hard to measure in vivo; bouton counts from two-photon imaging are an indirect proxy that is confounded by bouton multi-innervation and by AIS relocation changing the available membrane.",
+        "GABA actions on the AIS can differ across systems and developmental stages, so the sign and magnitude of axo-axonic effects may not generalize from adult CA1 to cortex.",
+        "An alternative is reverse causation: AIS relocation alters spike output, which secondarily drives homeostatic chandelier weight changes, rather than the two being jointly scheduled."
+      ],
+      "followups": [
+        "Image AIS geometry (AnkG-GFP) and chandelier boutons on the same medial prefrontal pyramidal neurons longitudinally across fear conditioning and extinction.",
+        "Pin the AIS with ankyrinG or spectrin constructs that block relocation and test whether learning-dependent chandelier weight redistribution, extinction and place-field remapping fail.",
+        "Activate single chandelier cells with brief burst stimulation at the AIS and measure whether AIS length or position shifts in strongly activated target neurons.",
+        "Build a model of AIS plus axo-axonic plasticity and test whether gain scheduling reproduces tuning refinement and remapping aftereffects."
+      ],
+      "data_sources": [
+        "MICrONS mouse visual cortex and H01 human temporal cortex connectomes (BossDB) for 3D measurements of chandelier bouton number and AIS length per pyramidal neuron.",
+        "BICCN / Allen Brain Institute Patch-seq and snRNA-seq datasets for AIS genes (Ank3, Scn2a, Kcnq2) across pyramidal subtypes.",
+        "NeuroMorpho.org and other cortical reconstruction repositories for human and mouse pyramidal neuron AIS reconstructions.",
+        "ModelDB axo-axonic and AIS models for simulating coupled gain control."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "chandelier cells",
+        "axon initial segment",
+        "motor learning",
+        "memory",
+        "inhibitory plasticity"
+      ],
+      "bridge": "Control engineering: gain scheduling, with the AIS as the adjustable set-point",
+      "related": [
+        "BRN-21-50"
+      ]
+    },
+    {
+      "id": "BRN-21-48",
+      "refs": [
+        "N00357",
+        "N01965",
+        "N01301",
+        "R02345",
+        "N01724",
+        "K00174",
+        "M04372"
+      ],
+      "title": "Postnatal Arc-derived interneurons set the tempo of human synaptic neoteny",
+      "card_short": "Late interneuron arrival as neoteny's clock",
+      "card_text": "Gyrencephalic neonates, including humans, have an Arc-like subventricular zone that sends interneurons into frontal and cingulate cortex after birth, and targets gain VIP-positive cells. This late migration may be the clock that keeps human synapses immature for years.",
+      "significance_if_true": "Humans have an exceptionally long window of synaptic plasticity and a uniquely enlarged association cortex, and human-specific SRGAP2 genes are known to delay synaptic maturation. Identifying a late-migrating interneuron cohort as a second pacemaker would link two major facts of human brain evolution, cell-type composition and developmental timing, and explain why human interneurons mature over years. It would also give a cellular target for disorders of developmental timing and practical markers for timing the maturation of human neuronal models.",
+      "conjecture": "Interneurons generated in the postnatal Arc of gyrencephalic brains migrate into frontal and cingulate cortex and delay local excitatory synaptic maturation: blocking or removing Arc-derived interneuron migration will accelerate spinogenesis and shorten the neotenic period in primate or piglet circuits, whereas human Arc-derived interneurons will prolong it in chimeric systems.",
+      "summary": "The human cortex is built on a slow schedule. Human cortical pyramidal neurons xenotransplanted into mouse cortex mature their synapses slowly, and this neoteny depends on human-specific SRGAP2B/C paralogs, which lower synaptic SRGAP2A and raise postsynaptic SYNGAP1 [2]; the same paralogs pace neotenic maturation of human microglia, modifying the timing of synaptic development [3]. Neoteny is therefore a programme shared across cell types, yet which cells set its clock is unresolved.\n\nInterneurons are candidates because they mature on distinct timelines and orchestrate transitions in spontaneous developing network activity [4]. One unexpected contributor: neonatal gyrencephalic brains, including humans, non-human primates and piglets, contain an expanded curved subventricular zone, the Arc, whose diverse interneurons from the medial and caudal ganglionic eminences migrate postnatally into frontal, cingulate and temporal cortex, where targets gain VIP-positive neuron density; the Arc is absent in mouse and marmoset [1]. Human PVALB+ interneurons show protracted postnatal maturation in assembloids [5], and human and mouse cortical types differ extensively in proportions and laminar distribution even when homologous [6].\n\nThe conjecture: Arc-derived interneurons pace neoteny; their late arrival restrains excitatory synapse maturation, and blocking migration accelerates it. Timing shifts (heterochrony) can be cued by extrinsic signals such as embryonic oxygen acting through Hif1a [7]. Key tests: human pyramidal neurons co-cultured with human versus mouse interneurons, and timed blockade of Arc migration in gyrencephalic models.",
+      "evidence": [
+        {
+          "heading": "A postnatal interneuron nursery in gyrencephalic brains",
+          "text": "Kim et al. demonstrated that neonatal gyrencephalic brains, including humans, non-human primates and piglets, harbour an elaborate subventricular zone termed the Arc because of its curved morphology and expanded neuroblast populations; the Arc was absent in lissencephalic marmoset and mouse brains [1]. Transcriptomic and histological approaches revealed that Arc neurons are diverse interneurons from the medial and caudal ganglionic eminences that migrate into frontal, cingulate and temporal cortex, and Arc-cortical targets showed an increase in VIP-positive neuronal density compared with other regions [1]. The structure thus delivers a late, regionally biased interneuron cohort after birth in exactly the species with prolonged cortical maturation."
+        },
+        {
+          "heading": "Neoteny genes work across cell types",
+          "text": "Downregulation of human-specific SRGAP2B/C in human cortical pyramidal neurons xenotransplanted into mouse cortex strongly accelerated synaptic development, showing that these genes are required for neoteny; they act by reducing synaptic SRGAP2A and thereby increasing postsynaptic accumulation of SYNGAP1, with the tempo of synaptogenesis set by reciprocal antagonism between SRGAP2A and SYNGAP1 [2]. Human cortical microglia also undergo neotenic structural and transcriptional maturation relative to mouse microglia, and SRGAP2B/C are both necessary and sufficient for this neotenic microglial maturation, which modifies the timing of synaptic development [3]. Neoteny is therefore not purely a pyramidal-neuron programme."
+        },
+        {
+          "heading": "Interneurons as orchestrators of developing network states",
+          "text": "A review of the developing cortex argues that the relationship between interneurons and network activity is bidirectional: different interneuron subtypes mature on distinct timelines and orchestrate transitions in spontaneous activity from gap-junction-mediated synchronous events to large synaptic bursts and then sparse firing, while activity in turn regulates interneuron wiring, programmed cell death and terminal differentiation [4]. In human forebrain assembloids, a series of isogenic pluripotent stem cell lines carrying schizophrenia-associated structural variants showed variant-specific defects in cortical interneuron migration, in the molecular profile of PVALB+ interneurons and in their ability to regulate network activity including gamma oscillations [5], a system in which the timing of maturation can be measured directly."
+        },
+        {
+          "heading": "Divergent cell types and the evolution of timing",
+          "text": "Single-nucleus RNA sequencing of human middle temporal gyrus found a highly diverse set of inhibitory and excitatory neuron types with an architecture well conserved with mouse, yet homologous types differed extensively in proportions, laminar distributions, gene expression and morphology [6]. In evolution and development, heterochrony, a shift in developmental timing, is a classic mechanism of morphological change: mammalian hindlimb delay relative to birds is evident from limb-bud initiation and depends on differential embryonic oxygen levels acting through cRel and Hif1a rather than on changes in cis-regulatory sequences [7]. If timing shifts can be cued extrinsically and cell-type-specifically, a late-migrating interneuron cohort is a plausible cue for the prolonged human synaptogenic period."
+        }
+      ],
+      "limitations": [
+        "Arc-derived interneurons are so far described anatomically and transcriptomically; no experiment has blocked their migration or removed them, so their causal contribution to neoteny is entirely inferential.",
+        "The neoteny of human neurons is largely cell-autonomous through SRGAP2A/SYNGAP1 and microglia through SRGAP2B/C; interneurons could be late followers rather than pacemakers of this programme.",
+        "Human-specific SRGAP2B/C do not exist in mouse, so chimeras of human neurons with mouse interneurons confound species of neuron with species of interneuron; primate and piglet studies are needed for a fair test.",
+        "Increased VIP-positive density in Arc targets is correlative across regions and does not show that Arc-derived cells are the VIP-positive cells or that their arrival affects synapse maturation.",
+        "Cross-species comparisons are confounded by brain size, overall developmental scaling and age alignment, so a longer synaptogenic period in gyrencephalic species may reflect size rather than the Arc."
+      ],
+      "followups": [
+        "Co-culture human cortical pyramidal neurons with human versus mouse interneurons in assembloids and measure spine density, SYNGAP1 accumulation and synaptic maturation over months.",
+        "Birth-date and transcriptionally profile Arc-derived cells to test whether they express human-specific SRGAP2B/C and VIP, and when they reach frontal cortex.",
+        "Block or ablate Arc emigration in neonatal piglet or non-human primate and test whether excitatory synapse maturation accelerates and the plasticity period shortens.",
+        "Ask whether the postnatal oxygen rise at birth or thyroid hormone, acting through HIF1a-like pathways, times Arc migration, as oxygen cues limb heterochrony."
+      ],
+      "data_sources": [
+        "BICCN / NeMO Archive human fetal and neonatal brain snRNA-seq atlases for Arc-region interneuron types and maturation stages.",
+        "Allen Brain Atlas developing human, macaque and marmoset cortex datasets (in situ hybridization and single-cell data).",
+        "GEO datasets of human cortical pyramidal neuron xenotransplants (Libe-Philippot et al. 2024) and hPSC-derived microglia xenotransplants (Diaz-Salazar et al. 2026).",
+        "Human Cell Atlas (HCA) developmental brain datasets and ArrayExpress primate cortex single-cell datasets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "human brain evolution",
+        "interneuron migration",
+        "synaptic neoteny",
+        "VIP interneurons",
+        "developmental timing"
+      ],
+      "bridge": "Evo-devo: heterochrony (timing shifts) as adaptive mechanism, applied to interneurons",
+      "related": [
+        "BRN-21-49"
+      ]
+    },
+    {
+      "id": "BRN-21-49",
+      "refs": [
+        "N00583",
+        "N01223",
+        "N02343",
+        "N01724",
+        "X22519",
+        "K00174",
+        "N01473"
+      ],
+      "title": "Somatic LINE-1 activity diversifies parvalbumin interneurons and marks those lost in Alzheimer's disease",
+      "card_short": "LINE-1 mosaicism in PV cells",
+      "card_text": "SOX6 lets mouse parvalbumin interneurons mobilise LINE-1 retrotransposons and use their promoters to drive neighbouring genes. This may make genetically identical PV cells functionally different, and the cells with the heaviest LINE-1 activity may be the first to fail in Alzheimer's disease.",
+      "significance_if_true": "Parvalbumin interneurons control gamma rhythms and are thought to fail early in schizophrenia and Alzheimer's disease, but why some PV cells are more vulnerable than others is unknown. If a programmed retrotransposon programme makes each PV cell slightly different, it would explain cell-to-cell variation in PV physiology and point to a modifiable source of vulnerability, with reverse-transcriptase inhibitors as candidate probes and a new route to stratifying which PV cells a treatment needs to protect.",
+      "conjecture": "SOX6-permitted LINE-1 activity gives individual parvalbumin interneurons transcriptomic and physiological differences, through extra L1-promoter-driven isoforms, that set how readily they enter gamma-associated states; PV cells with the highest L1 activity lose state transitions earliest in Alzheimer's disease, and blocking reverse transcription will preserve PV dynamics and gamma coupling.",
+      "summary": "Parvalbumin (PV) interneurons are usually treated as one fast-spiking class, yet during gamma individual PV cells are recruited in sequence and move through distinct activity states; this turnover becomes dysregulated in a mouse model of Alzheimer's disease and is restored by raising PV excitability through Nav1.1 [2]. The source of such cell-to-cell differences is unknown.\n\nOne source is the genome. SOX6, critical for PV development, programmes LINE-1 (L1) retrotransposon activation in mouse PV interneurons, which permit L1 mobilisation in vitro and in vivo and express full-length L1 mRNA and protein; nanopore sequencing identified unmethylated L1s near PV genes, including a novel L1 promoter-driven Caps2 isoform that increases morphological complexity in vitro [1]. SOX6 also maintains subtype identity in a defined window: removing it from migrating somatostatin interneurons eliminated five of eight molecular subtypes, whereas removal at postnatal day 7 did not [3].\n\nThe hypothesis: L1 activity is a designed source of PV-cell individuality. PV cells differ in how much L1 they mobilise, changing their transcriptome, excitability and gamma participation; the highest-L1 cells are most vulnerable to Alzheimer's state dysregulation. The idea extends to human PV cells, where homologous types diverge between species [6], genetic variants alter PVALB+ maturation and gamma regulation in assembloids [4], interneuron families differ in features that shape hippocampal coding [5], and consortium efforts now link interneuron features to cognition [7]. Decisive tests: single-cell long-read sequencing by L1 load, and antiretroviral blockade in amyloid models.",
+      "evidence": [
+        {
+          "heading": "L1 is a SOX6-programmed, cis-acting programme in PV cells",
+          "text": "Bodea et al. reported programmed LINE-1 activation by SOX6, a transcription factor critical for parvalbumin interneuron development [1]. Mouse PV interneurons permitted L1 mobilisation in vitro and in vivo, harboured unmethylated L1 promoters and expressed full-length L1 mRNAs and proteins. Using nanopore long-read sequencing, the authors identified unmethylated L1s proximal to PV interneuron genes, including a novel L1 promoter-driven Caps2 transcript isoform that enhanced neuron morphological complexity in vitro. The work establishes that L1 activity in a defined interneuron class is regulated and can act as an alternative promoter for neural genes."
+        },
+        {
+          "heading": "SOX6 acts in a narrow developmental window",
+          "text": "Conditional removal of Sox6 in migrating somatostatin interneurons showed that five of eight molecular Sst subtypes were nearly absent in the adolescent Sox6-cKO cortex without a reduction in cell number, and subtype identity could already be inferred before cortical integration at embryonic day 18.5 [3]. By contrast, removing Sox6 at postnatal day 7 did not disrupt marker expression in the mature cortex; subtype maintenance therefore requires active transcriptional programmes during migration [3]. Because SOX6 also programmes L1 activation in PV cells [1], the window in which SOX6 is required is the likely window in which PV cells acquire L1-driven differences that persist into adult circuits."
+        },
+        {
+          "heading": "PV cells differ dynamically, and this is disrupted in AD",
+          "text": "Using simultaneous calcium imaging and electrocorticography in awake mice, Ma et al. found that spontaneous gamma oscillations coincide with transitions between PV interneuron states, with sequential recruitment, transient inactivation and frequent state changes [2]. In J20 Alzheimer's mice these transitions were dysregulated, producing abnormal PV recruitment, impaired coupling between PV activity and gamma and network hyperexcitability; expressing Nav1.1 to raise interneuron excitability restored PV dynamics, gamma oscillations and network stability [2]. Cell-to-cell differences in state-transition propensity are thus behaviourally and clinically relevant, but their molecular origin is unexplained."
+        },
+        {
+          "heading": "Interneuron diversity at the level of families and humans",
+          "text": "In human forebrain assembloids, isogenic stem-cell lines carrying schizophrenia-associated structural variants showed variant-specific defects in PVALB+ interneuron migration, molecular profile and their ability to regulate network gamma oscillations [4]. Opto-tagged recordings of all four hippocampal interneuron families showed that physiological features and connectivity motifs differ among families and differentially control place-field features of pyramidal cells [5]. Reviews of human and mouse single-nucleus atlases note that homologous cortical types diverge in proportions, laminar distribution, gene expression and morphology [6], and consortium efforts now aim to link physiological features and connectivity motifs of interneuron types to cognitive function [7]. Yet these frameworks classify cells by type or family and leave within-type, cell-autonomous variation unexplained."
+        }
+      ],
+      "limitations": [
+        "L1 mobilisation has been shown in mouse PV interneurons; the burden of somatic L1 insertions or L1-promoter isoforms in adult human PV cells is unknown and requires single-cell long-read sequencing that is only now becoming feasible.",
+        "The functional consequence of the L1-driven Caps2 isoform was shown only for morphological complexity in vitro; no link to excitability, state transitions or gamma participation has been established.",
+        "Reverse-transcriptase inhibitors such as lamivudine are pleiotropic and affect many cell types; any rescue of gamma in an amyloid mouse could be independent of neuronal LINE-1.",
+        "Alzheimer's state dysregulation was described in the J20 amyloid model; whether PV state transitions depend on cell-intrinsic L1 load in human AD, where tau and loss of excitatory drive dominate, is untested.",
+        "L1 activity might be an age-related passenger rather than a programmed source of functional variation; the idea requires an experiment showing that blocking L1 in development changes PV physiology and gamma."
+      ],
+      "followups": [
+        "Perform single-cell long-read sequencing on human control and Alzheimer's PV interneurons to quantify L1 insertions and L1-chimeric transcripts per cell.",
+        "Test whether the L1-promoter-driven Caps2 isoform changes PV membrane excitability and resonance by patch-clamp recording after isoform-specific perturbation.",
+        "Treat J20 or tauopathy mice with a reverse-transcriptase inhibitor during the SOX6 window or in adulthood and measure PV state transitions, gamma coupling and hyperexcitability.",
+        "Ask whether L1 activity varies across PV cells in synchrony with their participation in gamma, using calcium imaging combined with post hoc labelling of L1 promoter activity."
+      ],
+      "data_sources": [
+        "ROSMAP prefrontal cortex single-nucleus RNA-seq (Mathys et al. 2019; 80,660 nuclei from 48 individuals) for L1 transcript burden and PV marker levels in AD and controls.",
+        "SEA-AD (Seattle Alzheimer's Disease Brain Study) snRNA-seq and quantitative neuropathology datasets for human AD PV cells.",
+        "SRA / NCBI nanopore long-read datasets of mouse PV interneurons (Bodea et al. 2024) for L1 insertions and chimeric transcripts.",
+        "SMaHT Network somatic mutation call sets (Nature 2025) for brain somatic variants as a comparison benchmark."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "parvalbumin interneurons",
+        "LINE-1 retrotransposons",
+        "Alzheimer's disease",
+        "somatic mosaicism",
+        "gamma oscillations"
+      ],
+      "bridge": "Immunology: somatic diversification (V(D)J logic) as generator of cell individuality",
+      "related": [
+        "BRN-21-46",
+        "BRN-21-48"
+      ]
+    },
+    {
+      "id": "BRN-21-50",
+      "refs": [
+        "N00710",
+        "N00656",
+        "N02001",
+        "N01739",
+        "T00117",
+        "T00108",
+        "R02486"
+      ],
+      "title": "Cortical excitation-inhibition balance is held by an antithetic integral-feedback controller",
+      "card_short": "Antithetic integral control of E/I balance",
+      "card_text": "Synthetic biologists build antithetic integral-feedback circuits in which two molecules annihilate each other, so output adapts exactly to any disturbance. Cortical circuits may use this motif: an excitatory-driven brake is removed by a tonic reference, so firing returns to its set-point after any perturbation.",
+      "significance_if_true": "Excitation-inhibition balance is a common organising principle of cortical computation, yet we lack a formal account of how the set-point is chosen and defended over hours to days. Borrowing a controller architecture proven in bacteria would turn qualitative homeostatic observations into quantitative, falsifiable predictions: perfect adaptation, amplitude-independent recovery times and a specific noise signature. Clinically, distinguishing intact from failed set-point control could explain why criticality measures predict symptoms in tauopathy and why sleep restores network function; for technology, it gives a design rule for stable neural interfaces and neuromorphic controllers.",
+      "conjecture": "Waking cortex defends its firing-rate set-point by antithetic integral feedback: a slow inhibitory signal is produced in proportion to pyramidal drive and constantly removed by a tonic reference, so baseline firing returns to the same level after sustained perturbations of any size, with recovery time set by loop rates rather than perturbation size, and the loop is switched down during sleep.",
+      "summary": "Cortex keeps average firing within a narrow range across states, yet the control architecture is unknown. Recent observations suggest an active, fast and reversible controller. Repeated optogenetic activation of excitatory neurons in monkey V1 reduced interaction strength over minutes, only during wakefulness and not rest; modelling attributed this to inhibitory plasticity [1]. In rats recorded for 10 to 14 days, waking experience progressively displaced dynamics from criticality, which sleep restored [2]. In a tauopathy mouse model, single-neuron firing was unaffected, whereas network interactions and criticality were disrupted in a sleep-wake-dependent manner [3]; a meta-analysis of 140 datasets traces a criticality controversy to a methodological artefact [4].\n\nA concrete architecture comes from synthetic biology. Antithetic integral feedback uses two controller species that annihilate each other, giving perfect adaptation: output returns exactly to its set-point whatever the disturbance. A sensor-based antithetic controller built in E. coli by intein-mediated splicing embedded proportional and integral actions in a minimal architecture, showing robust perfect adaptation and strong disturbance rejection [5]; classical antithetic designs can be slow and noisy [6]. Marom and Marder describe neuronal excitability as maintained by complementary feedback loops [7].\n\nTransferred to cortex: excitatory drive produces a slow inhibitory brake that a tonic reference removes, so steady-state inhibition depends on the reference, not on drive. Unlike proportional homeostasis, it predicts exact adaptation and amplitude-independent recovery, testable with closed-loop perturbation.",
+      "evidence": [
+        {
+          "heading": "Fast, wake-specific homeostatic adjustment of inhibition",
+          "text": "Repeated optogenetic activation of excitatory neurons in monkey primary visual cortex induced a population-wide dynamic reduction in the strength of neuronal interactions over the timescale of minutes during the awake state, but not during rest [1]. The reduction was observed only in the correlation structure, with firing rates remaining stable across trials. A computational network model operating in the balanced regime reproduced the findings and revealed that inhibitory plasticity was responsible for the decrease in correlated activity after repeated light stimulation [1]. The authors describe this as rapid homeostatic plasticity that operates mainly during wakefulness to stabilise interactions during strong co-activation."
+        },
+        {
+          "heading": "Sleep restores criticality that waking perturbs",
+          "text": "Recording cortical neuron activity continuously for 10 to 14 days in freely behaving rats, Xu et al. showed that normal waking experience progressively disrupts criticality and that sleep restores critical dynamics [2]. Criticality was perturbed in a context-dependent manner, and waking experience was causal; the degree of deviation from criticality predicted future sleep and wake behaviour more accurately than slow-wave activity, behavioural history or other neural measures [2]. In a mouse tauopathy model, continuous tracking across the lifespan found no effects on single-neuron firing measures, whereas network-level pairwise interactions and criticality were disrupted as disease progressed, in a sleep-wake-dependent manner, and deviations correlated with symptoms and pathology [3]."
+        },
+        {
+          "heading": "Criticality as a set-point with a measurement controversy",
+          "text": "Hengen and Shew argue that criticality is a general computational set-point, a state of marginally stable multiscale dynamics that maximises features of information processing, around which the healthy brain tunes itself through development, plasticity and homeostasis [4]. Their 2025 meta-analysis of 140 datasets published between 2003 and 2024 found that a long-standing controversy is the product of a methodological choice with no bearing on underlying dynamics [4]. The authors propose criticality as a unifying principle for behaviour, cognition and disease. What remains missing is a controller-level, mechanistic account that would explain how the set-point is sensed, what variable is integrated and why recovery has the time course it does."
+        },
+        {
+          "heading": "The antithetic integral controller from synthetic biology",
+          "text": "In control theory, integral feedback guarantees perfect adaptation: any sustained disturbance is eventually cancelled completely. Antithetic integral feedback implements this with two species that annihilate each other, so steady-state controller abundance is fixed by reference production independent of disturbance size. Filo et al. designed a sensor-based antithetic controller embedding proportional and integral action in a minimal genetic architecture; analyses showed that proportional action speeds the dynamic response and counteracts the noise amplification typical of pure integral feedback, and the circuit, implemented in E. coli using intein-mediated splicing, showed robust perfect adaptation and strong disturbance rejection [5]. Classical antithetic implementations can be slow and noisy [6], and Marom and Marder describe neuronal excitability as maintained by complementary feedback loops [7]."
+        }
+      ],
+      "limitations": [
+        "The analogy is functional: the molecular species that would act as controller and reference are unidentified. Putative candidates include inhibitory synaptic resources and tonic inhibitory or neuromodulatory inputs, but no mutually annihilating pair has been shown in cortex.",
+        "Multiple coupled feedback loops (synaptic scaling, intrinsic excitability, inhibitory plasticity) could together mimic integral control, so observing perfect adaptation would not isolate an antithetic motif.",
+        "Most evidence is network-level (criticality, correlation structure); the set-point of an individual neuron or cell type may drift even when population measures adapt, and chronic recordings with stable single-unit isolation across days are technically demanding.",
+        "Antithetic controllers can be slow and noisy without added proportional action, so cortex may use a different motif that produces similar adaptation at different timescales.",
+        "Wake-versus-sleep differences confound state-dependent excitability, neuromodulator levels and arousal; an apparent switch-off of the controller during sleep could reflect changed reference production rather than disengagement."
+      ],
+      "followups": [
+        "Perturb pyramidal excitability optogenetically or chemogenetically at several amplitudes over days with chronic Neuropixels, and test whether firing returns exactly to baseline (integral) or to a displaced level (proportional) and whether recovery time is amplitude-independent.",
+        "Test whether the proposed reference rate can be titrated experimentally, for example by modulating tonic inhibition or neuromodulators, and whether steady-state firing follows the reference.",
+        "Record during sleep and after sleep deprivation to test whether the loop is disengaged in non-REM sleep and re-engaged on waking.",
+        "Simulate the E-interneuron motif with and without an annihilation term and compare adaptation, overshoot and noise signatures with data from the monkey V1 optogenetic paradigm."
+      ],
+      "data_sources": [
+        "CRCNS.org and Hengen-lab public chronic multi-electrode datasets (10-14 day freely behaving rat cortical recordings, Xu et al. 2024).",
+        "DANDI Archive datasets from the monkey V1 repeated optogenetic activation experiments (Andrei et al. 2023).",
+        "ModelDB / EBRAINS spiking network models of cortical excitation-inhibition homeostasis with inhibitory plasticity.",
+        "Allen Brain Observatory and IBL Brain-wide Map for baseline firing-rate distributions across cortical areas and cell classes."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "excitation-inhibition balance",
+        "homeostasis",
+        "integral feedback control",
+        "criticality",
+        "inhibitory plasticity"
+      ],
+      "bridge": "Control engineering: antithetic integral feedback by molecular sequestration",
+      "related": [
+        "BRN-21-52",
+        "BRN-21-46"
+      ]
+    },
+    {
+      "id": "BRN-21-51",
+      "refs": [
+        "N02091",
+        "N02595",
+        "N02958",
+        "N02239",
+        "N02469",
+        "K00032"
+      ],
+      "title": "Inter-areal gamma coherence is an inhibitory timing channel that gates output by release",
+      "card_short": "Gamma coherence times inhibition, not excitation",
+      "card_text": "Attentional increases in gamma phase-locking between V1 and V4 engage fast-spiking interneurons in V4 but not excitatory neurons. Inter-areal gamma coherence may therefore transmit a timed inhibitory signal, opening brief release windows in pyramidal neurons half a cycle later.",
+      "significance_if_true": "Communication-through-coherence is a leading account of how distant cortical areas route information, but it assumes that gamma-band synchrony entrains excitatory target cells. If gamma coherence instead lands on fast-spiking interneurons and gates output through disinhibition, the interpretation of gamma-based functional connectivity and of gamma-synchronising interventions changes: what matters is the relative phase of inhibition in the receiver. This reframes gamma coherence as a marker of inhibitory routing, explains why attention-related gamma often fails to correlate with target firing rates, and offers a phase-specific strategy for brain stimulation.",
+      "conjecture": "Inter-areal gamma-band coherence carries inhibition from a gamma-synchronized sender onto fast-spiking interneurons in the receiver, briefly silencing them and opening release windows for pyramidal output; spike transfer is therefore maximal when sender gamma leads receiver fast-spiking activity by about half a gamma cycle, so shifting receiver interneuron phase gates communication.",
+      "summary": "Communication-through-coherence proposes that gamma-band synchronization makes a sender's spikes arrive when the receiver is excitable, and that attention selects representations by increasing and tuning that synchrony [6]. A direct macaque test complicates this. During attention, LFP gamma phase-locking between V1 and V4 increased, yet V1 gamma engaged only fast-spiking interneurons in layer 4 of V4, not excitatory neurons, while V4 firing rates rose in both classes, most strongly in superficial layers, and the L2/3 rate increase preceded V1 [1]. Inter-areal gamma coherence therefore appears to target the receiver's inhibitory machinery rather than its excitatory output.\n\nOther work supports a timing role for interneuron networks. VIP disinhibitory interneurons linearly scale local gamma power without changing its stimulus tuning but suppress long-range synchronization when two areas process non-matched stimuli, an effect captured by like-to-like connectivity and VIP-to-SST inhibition [2]. In medial prefrontal cortex, VIP stimulation produces a two-phase response in pyramidal and parvalbumin cells: rapid suppression, then activation [3], and attentional modulation of VIP-SOM disinhibition in V1 is orthogonal to attention itself [4]. Gamma is increasingly viewed as a circuit-level motif, not a unitary rhythm [5].\n\nThe conjecture is that gamma coherence is a schedule of inhibition: the sender times GABA release onto receiver fast-spiking cells, creating a window of disinhibition for pyramidal output. It predicts phase-specific transfer, with anti-phase maximizing relay, and identifies the receiver's inhibitory phase, not its firing rate, as the gate attention must control.",
+      "evidence": [
+        {
+          "heading": "Attentive gamma locks only onto receiver fast-spiking cells",
+          "text": "Spyropoulos et al. simultaneously recorded from different cell types and layers in macaque V1 and V4 [1]. While V1-V4 gamma phase-locking between local field potentials increased with attention, the V1 gamma rhythm did not engage V4 excitatory neurons but only fast-spiking interneurons in layer 4 of V4. By contrast, attention enhanced V4 spike rates in both excitatory and inhibitory cells, most strongly in layer 2/3, and the rate increase in L2/3 of V4 preceded that in V1 in time [1]. The authors conclude that enhanced signal transmission with attention does not depend on inter-areal gamma phase-locking and that the endogenous gamma rhythm has cell-type- and layer-specific effects on the postsynaptic side."
+        },
+        {
+          "heading": "Communication-through-coherence and its inhibitory phase",
+          "text": "Fries proposed that gamma-band synchronization modulates excitation rapidly enough to escape the following inhibition and activate postsynaptic neurons effectively, and that synchronization ensures a presynaptic activation pattern arrives at postsynaptic cells in temporal coordination [6]. When a stimulus is attended, its representation shows stronger and higher-frequency gamma and entrains postsynaptic neurons; entrainment creates sequences of short excitation and longer inhibition coordinated between pre- and postsynaptic groups to transmit the attended representation and shut out competing inputs. In this framework, bottom-up gamma is controlled by top-down alpha-beta influences [6]. The precise timing of inhibition is thus central to the theory, but its target has not been specified."
+        },
+        {
+          "heading": "Interneurons scale local gamma and set long-range coherence",
+          "text": "In mouse primary visual cortex, VIP disinhibitory interneurons linearly scaled gamma power locally without changing its stimulus tuning; conversely they suppressed long-range synchronization when two regions processed non-matched stimuli, thus tuning gamma coherence globally [2]. Modelling showed that like-to-like connectivity across space and specific VIP-to-SST inhibition capture these opposing effects, and the authors suggest VIP cells may construct gamma-band filters for spatially extended continuous features such as contours [2]. In addition, a circuit-level definition treats a given gamma rhythm not as implementing a specific function but as an activity motif reporting the cellular substrates and communication channels of its generating circuit [5]."
+        },
+        {
+          "heading": "VIP disinhibition is biphasic and orthogonal to attention",
+          "text": "In mouse dorsomedial prefrontal cortex, activating VIP interneurons or inhibiting parvalbumin interneurons induced winning in a social dominance tube test, and miniature two-photon microscopy with optrode recordings in awake mice showed that VIP stimulation leads directly to a two-phased activity pattern in both pyramidal and parvalbumin neurons, a rapid suppression followed by activation [3]. In mouse V1, all-optical manipulation of VIP cells during a cross-modal attention-switching task showed that attention and VIP-SOM disinhibition were orthogonal: both modulated all cell classes, but through distinct patterns of activity change and interaction reorganization, consistent with multiplexing non-interacting modulations in the same population [4]. Inhibition is thus a separately controllable layer that can act in or out of phase with attentional drive."
+        }
+      ],
+      "limitations": [
+        "In the key macaque study, fast-spiking cells were identified physiologically and by layer; layer 4 fast-spiking cells in V4 may include non-parvalbumin types, so cell-type-specific optogenetic tagging is needed.",
+        "An alternative explanation for the absence of V4 excitatory engagement is simply that V1 gamma-locked input onto excitatory cells is weak or undergoes synaptic depression, not that it is routed through inhibition.",
+        "Whether relay is maximal at anti-phase depends on conduction delays and the kinetics of GABA_A synapses, which differ between macaque V1-V4 and rodent areas; the predicted phase relation is system-specific.",
+        "LFP gamma phase-locking can be inflated by volume conduction or common reference; laminar, bipolar re-referenced recordings or spike-field measures are required.",
+        "The supporting cortical circuit studies are in mouse V1 and prefrontal cortex using different tasks from the macaque attentional paradigm, so the synthesis bridges systems with different gamma generators."
+      ],
+      "followups": [
+        "Drive V4 parvalbumin cells optogenetically at a phase locked to V1 gamma and test whether the V1-gamma-aligned phase suppresses V4 pyramidal firing while the anti-phase releases it.",
+        "Inactivate V4 fast-spiking cells and test whether the behavioural benefit of V1-V4 gamma coherence is abolished even though bulk V4 firing is unchanged.",
+        "Measure spike-field coupling between V1 spikes and V4 inhibitory versus excitatory units with laminar probes during attention.",
+        "Build a pulse-coupled inhibitory-excitatory network model of two areas and compute the phase-response curve that predicts the optimal transfer phase."
+      ],
+      "data_sources": [
+        "DANDI Archive laminar electrophysiology datasets from macaque V1-V4 simultaneous recordings (Spyropoulos et al. 2024).",
+        "Allen Brain Observatory Visual Coding Neuropixels datasets for mouse V1 and higher visual areas with spike and LFP phase relations.",
+        "IBL Brain-wide Map public dataset (14,000+ units across 43 cortical regions) for inter-areal gamma phase relationships.",
+        "ModelDB / EBRAINS PING and interneuron-network gamma models for phase-response simulations."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "gamma oscillations",
+        "communication-through-coherence",
+        "inter-areal coupling",
+        "parvalbumin interneurons",
+        "predictive processing"
+      ],
+      "bridge": "Physics: pulse-coupled oscillators; phase-response curves for entrainment by inhibition",
+      "related": [
+        "BRN-21-46",
+        "BRN-21-45"
+      ]
+    },
+    {
+      "id": "BRN-21-52",
+      "refs": [
+        "N02554",
+        "N01165",
+        "N01724",
+        "M01734",
+        "N00710",
+        "T01919",
+        "M01540"
+      ],
+      "title": "Host excitation-inhibition homeostasis caps interneuron grafts, and subtype matching lifts the ceiling",
+      "card_short": "Why interneuron grafts saturate",
+      "card_text": "Grafted human interneurons suppress seizures without over-inhibiting the host, even at higher doses: host inhibition does not rise with grafted density. Host cortex may be defending an inhibitory set-point, so graft output is compensated; only subtype-matched grafts may replace missing inhibition without being capped.",
+      "significance_if_true": "Stem-cell-derived interneuron grafts are a leading experimental therapy for drug-resistant epilepsy, and their safety depends on not over-inhibiting host circuits. If the apparent safety ceiling is an active homeostatic set-point rather than a property of the graft, then the same mechanism could limit efficacy and could fail in damaged or aged brains. Recognising this would steer graft design toward subtype-matched inhibitory neurons, identify host-state biomarkers that predict graft efficacy, and connect cell-therapy trials to decades of work on cortical homeostasis. It also sharpens safety assessment: genomic surveillance of graft lines is required before dose escalation.",
+      "conjecture": "Host cortical circuits enforce an inhibitory set-point, so grafted interneuron output beyond a low density is met by homeostatic compensation (reduced inhibition onto, or increased excitability of, recipient pyramidal neurons) rather than increased inhibition; subtype-matched grafts, such as PV-basket or SST-Martinotti cells, will evade this ceiling and suppress seizures without causing over-inhibition.",
+      "summary": "Using human pluripotent stem cell-derived chemically matured migratory cortical interneurons in two epilepsy models, Zhu et al. reported lasting seizure control and relief of comorbid deficits, extensive specific host connections resembling developmental specificity, and safety without uncontrolled growth [1]. Strikingly, host inhibition did not increase with grafted interneuron density [1], read by the authors as safety without over-inhibition.\n\nThe hypothesis offers another reading: the host defends an inhibitory set-point, so extra graft output is homeostatically compensated rather than added. Cortex has fast homeostatic machinery: repeated optogenetic activation of excitatory neurons in monkey V1 produced a rapid, wake-specific reduction in interaction strength attributed to inhibitory plasticity [5].\n\nIf the ceiling is homeostatic, it matters for efficacy and translation. Human interneuron biology differs by genotype: assembloids with disease-associated variants show defects in migration, molecular profile and gamma regulation [2,3], and Timothy syndrome assembloids show actomyosin- and GABA_A-linked migration defects, with interneuron migration exacerbating hypersynchronous activity [4]. Stem-cell lines also carry acquired mutations: 22% of over 2,200 transcriptomes from 146 lines had a cancer-related mutation, 64% of them TP53 [6]. Islet replacement faces similar questions of scale, post-transplant loss and rejection [7].\n\nThe prediction: the density ceiling reflects host compensation; across graft doses, pyramidal excitability or excitatory synaptic strength should change before inhibition does, and subtype-matched grafts should escape the ceiling.",
+      "evidence": [
+        {
+          "heading": "Density independence of host inhibition after grafting",
+          "text": "Zhu et al. used human pluripotent stem cell-derived chemically matured migratory cortical interneurons in two models of epilepsy [1]. The grafts produced lasting efficacy against seizures and comorbid behavioural deficits, safety without uncontrolled growth, and host inhibition did not increase with increasing grafted interneuron densities. Closed-loop optogenetic activation of grafted cells aborted seizure activity, and monosynaptic tracing showed that grafted cells made extensive and specific synaptic connections with host neurons resembling developmental connection specificity [1]. The authors concluded that the grafts could be safe and reliable without over-inhibition, but the mechanism of density independence was not identified."
+        },
+        {
+          "heading": "Human interneuron models show genotype-specific wiring defects",
+          "text": "Human medial ganglionic eminence organoids generate abundant parvalbumin-expressing interneurons with fast-spiking capabilities, including putative basket and axo-axonic cells, which migrate into cortical organoids and integrate into excitatory networks [2]; in a model of SLC6A1 developmental and epileptic encephalopathy, migration was impaired and associated with hyperexcitability [2]. In forebrain assembloids from Timothy syndrome, Cav1.2 modulation regulated the saltation length but not the frequency of interneuron migration, and hypersynchronous network activity was exacerbated by interneuron migration [4]. Isogenic lines carrying schizophrenia-associated structural variants exposed variant-specific defects in migration, molecular profile and gamma regulation [3]."
+        },
+        {
+          "heading": "Host circuits can rapidly compensate excessive drive",
+          "text": "Repeated optogenetic activation of excitatory neurons in monkey area V1 induced a population-wide dynamic reduction in the strength of neuronal interactions over minutes during wakefulness but not during rest, with firing rates remaining stable across trials [5]. A balanced-regime network model reproduced the data and attributed the reduction in correlated activity to inhibitory plasticity, providing evidence for rapid homeostatic plasticity during strong network co-activation [5]. This shows that host cortex can detect and offset excessive co-activation on a behaviourally rapid timescale; whether the same homeostatic response is engaged over months by a chronic inhibitory graft is the question the hypothesis raises."
+        },
+        {
+          "heading": "Safety and manufacturing benchmarks from islet cell therapy",
+          "text": "Lezmi et al. surveyed more than 2,200 transcriptomes from 146 human pluripotent stem cell lines and their differentiated derivatives and found that 22% of samples had at least one cancer-related mutation; of these, 64% had TP53 mutations, which conferred a pronounced selective advantage, perturbed target gene expression and altered differentiation [6]. In another replacement therapy, stem cell-derived islet transplantation, the field has identified manufacturing at scale, prevention of early cell loss after transplantation and avoidance of long-term immune rejection as the main barriers [7]. Together these benchmarks show that the clinical reasoning applied to islet replacement, dose-response, host integration and genomic safety, is directly relevant to interneuron grafts."
+        }
+      ],
+      "limitations": [
+        "Density independence in the grafting study could simply reflect a plateau in graft cell survival or engraftment; if the number of graft synapses stops rising with dose, host inhibition would be flat without any homeostatic compensation.",
+        "The homeostatic evidence invoked (rapid reduction of correlated activity in monkey V1) concerns minutes-long changes in correlation structure after optogenetic activation, not months-long adaptation to a chronic inhibitory graft; the timescale gap is large.",
+        "The hypothesis assumes that host compensation involves reduced inhibition or increased excitability; it could instead involve reduced excitatory drive or vascular and metabolic limits, and these alternatives make different predictions about seizure thresholds.",
+        "Subtype-matched grafts may be more dangerous: parvalbumin- or chandelier-enriched grafts could over-inhibit and impair cognition, especially in hosts whose homeostasis is impaired by epilepsy or age.",
+        "The epilepsy models and graft types differ across studies, and human genetic variation in interneuron identity means a graft optimal for one genotype may not generalise."
+      ],
+      "followups": [
+        "Measure host pyramidal input resistance, rheobase, excitatory synaptic strength and perisomatic GABA_A synapse density across graded graft densities to test for homeostatic compensation.",
+        "Compare pooled medial ganglionic eminence grafts with subtype-enriched grafts (PV-basket or chandelier versus SST-Martinotti) at matched total density for seizure suppression and cognitive side-effects.",
+        "Test whether the ceiling is lifted in hosts with genetically impaired inhibitory homeostasis, and whether it is lower in aged or chronically epileptic hosts.",
+        "Quantify graft survival and synapse number per grafted cell across doses to separate a survival plateau from active compensation."
+      ],
+      "data_sources": [
+        "SRA transcriptomes of 146 human pluripotent stem cell lines and derivatives (Lezmi et al. 2024) for cancer-related mutation surveillance before grafting.",
+        "GEO single-nucleus and single-cell datasets of hPSC-derived interneuron grafts and forebrain assembloids (Zhu et al. 2023; Walsh et al. 2025).",
+        "NINDS Human Cell and Data Repository hPSC line records and quality-control data for clinical-grade graft candidates.",
+        "Allen Brain Observatory and IBL Brain-wide Map for baseline distributions of cortical firing rates and E/I interactions used to set the predicted compensation range."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "interneuron grafting",
+        "epilepsy",
+        "homeostasis",
+        "cell therapy safety",
+        "subtype identity"
+      ],
+      "bridge": "Stem-cell therapy: dosing and host-integration lessons from hPSC-derived islet grafts",
+      "related": [
+        "BRN-21-50",
+        "BRN-21-47"
+      ]
+    }
+  ]
+}

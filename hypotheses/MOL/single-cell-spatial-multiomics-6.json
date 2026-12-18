@@ -1,0 +1,569 @@
+{
+  "chapter": "single-cell-spatial-multiomics",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "MOL-19-45",
+      "refs": [
+        "G00989",
+        "G01332",
+        "M04800",
+        "T01621",
+        "T02744",
+        "T02651",
+        "T02298",
+        "T02939",
+        "M02204",
+        "X11672",
+        "K00005",
+        "T01652"
+      ],
+      "title": "Hybrid cell states in imaging spatial transcriptomics are largely segmentation chimeras",
+      "card_short": "Hybrid states may be segmentation chimeras",
+      "card_text": "Many intermediate tumour cell states called from imaging spatial transcriptomics may be chimeric profiles assembled from two neighbouring cells by imperfect segmentation. True intermediates should survive transcript-admixture correction and show coherent epigenomic priming; chimeras should vanish.",
+      "significance_if_true": "Single-cell spatial atlases now name dozens of hybrid and intermediate cell states and use them to argue that tumours pass through plastic intermediates en route to aggressive programmes. If many of these cells are segmentation chimeras, then much of the reported cell-state plasticity, and the drug targets derived from it, is a measurement artefact. Correcting transcript attribution would show which transitions are real and give atlas builders a routine diagnostic before naming new states.",
+      "conjecture": "In imaging spatial transcriptomics of solid tumours such as glioblastoma, at least half of cells annotated as hybrid intermediates between two canonical programmes are chimeras: they lie at boundaries between pure-programme neighbours, are flagged by 3D overlap, and are reclassified as a pure state or doublet after transcript-admixture correction or matched snRNA-seq comparison.",
+      "summary": "Imaging spatial transcriptomics routinely yields 'intermediate' or 'hybrid' malignant states that carry much of the field's narrative of plasticity and drug tolerance. These calls depend on assigning individual transcripts to cells, a step known to be error-prone. Reanalysis across tissues and platforms shows that segmentation errors confound most downstream analyses of cellular state and can dominate results [1]. Lineage-tree studies add a biological expectation: genuine intermediate states are the most plastic [2], and in neuroblastoma they are underpinned by enhancer priming and transcription-factor networks [3].\n\nThe claim here is that, for imaging data, the cell-level evidence for many intermediate states is confounded with admixture. Segmentation is usually two-dimensional, so vertically stacked cells yield segmented 'cells' containing several cell types [4]; transcript spillover in Xenium can be quantified against single-nucleus RNA-seq and reduced by purification [5]; and benchmarks across 11 methods find large trade-offs in expression purity [6]. Transcript-driven and probabilistic segmentation show how much of a profile is borrowed from neighbours [7,8]. Chimeras should concentrate where two programmes touch, exactly where transitional cells are expected.\n\nTest: in public tumour spatial data, score each putative intermediate for 3D overlap, transcript count, neighbourhood composition and proximity to a pure-state boundary, then recount intermediates after admixture correction. A true intermediate persists and is supported by matched snRNA-seq or multiome evidence; a chimera collapses to a pure state.",
+      "evidence": [
+        {
+          "heading": "Segmentation error dominates cell-state analysis",
+          "text": "Reanalysis of imaging spatial transcriptomics across multiple tissues and platforms found that segmentation errors confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions, and that misassigned molecules can frequently dominate results; matrix factorization of local molecular neighbourhoods was able to identify and isolate these admixtures [1]. Benchmarks of 11 image-based, transcriptomics-based and multimodal methods across 15 datasets from 5 technologies and 12 human and mouse tissue types found large variation and trade-offs among segmentation completeness, transcript recovery and expression purity [6]. The Spatial Touchstone dataset, profiled on both Xenium and CosMx across six tissue types, was built to assess reproducibility, false discovery rates, cell-type annotation and congruence with single-cell profiling [12]."
+        },
+        {
+          "heading": "Chimeric cells from 2D slices and transcript spillover",
+          "text": "Because segmentation is usually done in two dimensions, cells that overlap in the vertical dimension produce segmented 'cells' carrying transcripts of several cell types; ovrlpy detects such overlaps, tissue folds and inaccurate segmentation from 3D transcript localisation [4]. In Xenium data from more than 40 breast and lung tumour sections, systematic noise analysis identified transcript spillover and showed that single-nucleus RNA-seq can quantify contamination, and signal purification improved cell-type resolution [5]. Transcript-driven segmentation (Baysor [7]) and probabilistic segmentation (Proseg [8]) exist precisely because boundary stains misattribute transcripts to nearby cells or conjure cells that do not exist."
+        },
+        {
+          "heading": "Do intermediate states have biological support?",
+          "text": "Lineage-tree analysis with PATH found that in a mouse pancreatic cancer model heritability is high at the ends of the EMT spectrum and plasticity is higher at intermediate states, and that in glioblastoma stem-like and mesenchymal-like cells interconvert through an astrocyte-like intermediary [2]. In neuroblastoma, developmental intermediate states in high-risk tumours were linked to extensive enhancer priming and transcription-factor-driven enhancer networks [3]. In pancreatic ductal adenocarcinoma, metastatic biopsies revealed a new intermediate cell state and state-specific microenvironments, and matched organoids showed culture-specific biases that were partly reversible [9]. These studies define what a genuine intermediate should look like in orthogonal data."
+        },
+        {
+          "heading": "Classifying cells without trusting boundaries",
+          "text": "Multiscale topology applied to subcellular spatial transcriptomics classifies cell types from transcriptomic content together with spatial context, improving classification in human kidney without relying on image-based segmentation [10]. Single-cell sequencing has long named transitional populations from dissociated tissue, exemplified by a transitional profibrotic macrophage in bleomycin-induced mouse lung fibrosis [11]. A chimera test can borrow both ideas: treat each putative intermediate as a mixture hypothesis and require that its residual programme after admixture correction be supported by transcript-only spatial classification and by independent data."
+        }
+      ],
+      "limitations": [
+        "Low transcript counts in real transitional cells (for example partial EMT or early responding cells) mimic the admixture signature, so a loss of intermediates after correction could reflect over-correction rather than proof of chimerism.",
+        "Anatomical density is confounded with biology: necrotic, hypoxic or invasive tumour margins have both more cell overlap and more genuine state switching, so enrichment of chimeras at boundaries needs neighbourhood-matched controls.",
+        "Most tumour spatial datasets use targeted panels of a few hundred genes, which weakens the mixed-marker signature of a chimera and could leave the test underpowered.",
+        "Admixture-correction methods [1,5] assume neighbouring expression is known well enough to be subtracted, and they may remove genuine low-level expression from small or infiltrating cells such as lymphocytes.",
+        "Matched snRNA-seq does not capture cytoplasmic transcripts, so a state defined mainly by cytoplasmic or secreted transcripts would be missed and misread as a chimera."
+      ],
+      "followups": [
+        "Apply the chimera test to an imaging dataset where both Xenium/CosMx and matched snRNA-seq exist, such as the Spatial Touchstone dataset [12], and ask what fraction of annotated intermediate states survives.",
+        "Build synthetic ground truth by mixing transcripts of two in silico cells at controlled ratios inside a real tissue field, and measure how often pipeline annotation calls the mixture an intermediate state.",
+        "Test whether a purely transcript-based classifier such as multiscale topology [10] independently assigns putative intermediate cells to one of the two pure neighbours.",
+        "If the conjecture holds, re-annotate tumour atlases and check which published plasticity-associated drug targets lose their cell-state association."
+      ],
+      "data_sources": [
+        "Spatial Touchstone dataset: Xenium and CosMx profiles of six tissue types with centralized sectioning and congruence metrics against single-cell profiling (T01652).",
+        "Xenium breast and lung tumour resource of over 40 sections with matched snRNA-seq for quantifying contamination (T02744).",
+        "Baysor MERFISH benchmark data with immunostained cell boundaries (T02298).",
+        "Neuroblastoma single-cell MultiOmics and human spatial transcriptomics data (M04800)."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "spatial transcriptomics",
+        "cell segmentation",
+        "cell state",
+        "tumour plasticity"
+      ],
+      "bridge": "Spectral unmixing from imaging physics: treating chimeric cells as mixed pixel spectra",
+      "related": [
+        "MOL-19-52",
+        "MOL-19-51"
+      ]
+    },
+    {
+      "id": "MOL-19-46",
+      "refs": [
+        "M08588",
+        "T02809",
+        "T02910",
+        "T01704",
+        "T01582",
+        "T00278",
+        "T02873",
+        "T03229",
+        "M02204",
+        "G00086"
+      ],
+      "title": "Chromatin accessibility of the target cell gates cross-context perturbation prediction",
+      "card_short": "Accessibility gates perturbation transfer",
+      "card_text": "Predicting how a perturbation will act in a new cell type may depend less on the algorithm than on whether the perturbed programme is already open in that cell's chromatin. Models should predict well where the target regulon is accessible and fail where it is closed.",
+      "significance_if_true": "Perturbation screens promise a map from every gene, drug or cytokine to a cell-state change, and foundation models are proposed as the way to transfer that map between cell types, tissues and patients. Benchmarks show that transfer largely fails. If the limit is the accessibility of the perturbed programme in the target cell, failing predictions are predictable in advance from scATAC-seq alone, and a few epigenomically chosen screens could replace exhaustive combinatorial ones.",
+      "conjecture": "Cross-context transfer of perturbation responses is bounded by chromatin accessibility in the target cell: where the downstream regulon is accessible, predictors approach split-half reproducibility, whereas for closed regulons error falls back to the mean. Accessibility should explain at least half of the cross-cell-type variance that expression-only foundation models leave unexplained.",
+      "summary": "Single-cell perturbation screens now measure hundreds to thousands of perturbations [1], and the field's ambition is to predict responses for perturbations, cell types or combinations never tested [2]. Yet five single-cell foundation models and two deep-learning models did not outperform simple linear baselines for single or double perturbations [3]; a benchmark of 27 methods across 29 datasets raised doubts about generalization to unseen contexts [2]; much apparent predictability reflects selection bias rather than perturbation-specific effects [4]; and knowledge-graph transfer approaches split-half reproducibility only for single unseen perturbations [5].\n\nThe missing variable, we propose, is the target cell's epigenome. Perturbation screens recover conserved programmes across six cell lines and five signalling contexts [1], multiome screens link perturbation-induced accessibility changes directly to expression changes [6], and chromatin-accessibility foundation models can encode a cell's regulatory state [7]. If a perturbation acts through enhancers and motifs that are open, the cell can execute the response; if they are closed, expression-space modelling cannot recover it.\n\nThe conjecture is a boundary condition on transfer, not a new model class. Split existing datasets by whether the target regulon is accessible in the target line, then compare cross-context error in accessible and closed strata. The prediction is that this stratum, measurable from scATAC-seq before any screen, explains most of the transfer gap, and that conditioning predictors on a compact accessibility vector closes the gap for accessible perturbations.",
+      "evidence": [
+        {
+          "heading": "Prediction benchmarks show weak transfer",
+          "text": "A comparison of five single-cell foundation models and two deep-learning models against deliberately simple baselines found that none outperformed the baselines for predicting transcriptome changes after single or double perturbations [3]. A benchmark of 27 methods on 29 datasets with six metrics found that claims of generalization to previously unseen cellular contexts and perturbations need caution [2]. The Systema framework showed, across ten datasets spanning three technologies and five cell lines, that common metrics reward 'systematic variation' from selection bias or confounders and overestimate performance [4]. TxPert transfers signals through gene knowledge graphs and approached the performance of split-half experimental reproducibility for single unseen perturbations [5]."
+        },
+        {
+          "heading": "Perturbation effects are shared programmes across lines",
+          "text": "A pooled Perturb-seq resource of more than 1,500 perturbations across six cell lines and five signalling contexts recovered conserved molecular signatures, and statistical modelling was needed to handle cell-to-cell variation in perturbation efficiency [1]. Multiome Perturb-seq in human RPE-1 cells profiled CRISPRi of 13 chromatin remodelers and found that ARID1A and SUZ12 knockdowns induced programmes enriched for developmental features, connecting accessibility changes to expression changes [6]. Together these datasets show that many perturbation outputs are discrete regulatory programmes rather than arbitrary gene lists."
+        },
+        {
+          "heading": "Chromatin state as the permissive context",
+          "text": "EpiAgent, pretrained on a curated Human-scATAC-Corpus, encodes chromatin accessibility as 'cell sentences' and, with external embeddings, enables cellular response prediction [7]. State context also decides what a perturbation can reveal: matched pancreatic cancer organoids showed strong culture-specific biases in cancer-cell transcriptional state that were partly restored by adding back in vivo-relevant factors [9]. Causal interpretation of single-cell CRISPR effects requires additional assumptions, and violating them biases estimated effects [10]."
+        },
+        {
+          "heading": "Why accessibility should bound predictability",
+          "text": "If a perturbation acts by modulating a programme whose cis-elements are closed and whose transcription factors are absent, the causal chain from perturbation to expression cannot run in that cell, so the predicted effect shrinks to the mean. Where the elements are open, the response is largely a redistribution along a pre-existing state manifold and should transfer in direction. The harmonised scPerturb collection of 44 perturbation-response datasets, covering transcriptomic, proteomic and epigenomic readouts [8], provides the conditions to test this prediction stratum by stratum."
+        }
+      ],
+      "limitations": [
+        "Accessibility is a loose proxy for executability: primed or bivalent enhancers may be open yet silent, so a closed-regulon call will misclassify cells and attenuate the predicted effect.",
+        "Most Perturb-seq datasets lack matched scATAC-seq from the same cell line and condition, so accessibility is imputed from baseline atlases and may itself be wrong.",
+        "Perturbations can act indirectly through stress, cell cycle or paracrine signals that are accessible in every cell; these may be well predicted by expression-only models and would weaken the binary accessibility split.",
+        "Systematic variation from guide-RNA selection bias [4] would limit transfer even where the regulon is accessible, so the hypothesis explains only one component of the transfer gap.",
+        "The direction of causality is untested: a perturbation could open chromatin de novo and then act, which an accessibility-before-perturbation predictor would miss."
+      ],
+      "followups": [
+        "Classify single and double perturbations in scPerturb [8] and in the 1,500-perturbation resource [1] by accessibility of their downstream target enhancers in each cell line, then compare cross-line prediction error in accessible versus closed strata.",
+        "Train an expression-only predictor and the same predictor with an accessibility vector from the target cell's scATAC-seq or a multiome atlas, and test whether the vector rescues cross-line error for accessible regulons.",
+        "Run Multiome Perturb-seq style screens in two cell types that differ in regulon accessibility, and test whether the same CRISPRi hit produces the predicted programme only in the permissive cell type.",
+        "If accessibility gates transfer, derive a cheap accessibility biomarker panel that says, before screening, which cell model can report on a given pathway."
+      ],
+      "data_sources": [
+        "scPerturb harmonised collection of 44 single-cell perturbation-response datasets covering transcriptomics, proteomics and epigenomics (T03229).",
+        "Perturb-seq resource of more than 1,500 perturbations across six cell lines and five signalling contexts (M08588).",
+        "Multiome Perturb-seq CRISPRi screen of 13 chromatin remodelers in RPE-1 cells with paired expression and accessibility (T00278).",
+        "EpiAgent Human-scATAC-Corpus curated single-cell chromatin accessibility atlas (T02873).",
+        "Matched PDAC metastatic biopsy and organoid single-cell data with TME factor add-back (M02204)."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "perturbation screen",
+        "foundation model",
+        "chromatin accessibility",
+        "cell state"
+      ],
+      "bridge": "Causal inference: transportability of effects across environments, applied to Perturb-seq",
+      "related": [
+        "MOL-19-50",
+        "MOL-19-51"
+      ]
+    },
+    {
+      "id": "MOL-19-47",
+      "refs": [
+        "G01929",
+        "G01332",
+        "M08836",
+        "M08612",
+        "M06765",
+        "X18145",
+        "X10394",
+        "G01813",
+        "T03012",
+        "T00278"
+      ],
+      "title": "State-specific enhancer methylation sets whether a cancer cell state is heritable or plastic",
+      "card_short": "Enhancer methylation locks or frees cell states",
+      "card_text": "Whether a malignant cell state is inherited through divisions or easily switched may be written in the DNA methylation of its own enhancers. States locked by H3K36me3-coupled methylation should be heritable; states whose enhancers stay unmethylated and acetylated should be plastic.",
+      "significance_if_true": "Tumour cell states differ in how stably they persist: hierarchical stem-like states stay locked within clones, whereas mesenchymal or astrocyte-like states come and go. Which architecture a state adopts decides whether a therapy pushing cells toward a vulnerable state will hold. If enhancer methylation is the lock, then conditions that alter methylation - IDH mutation, H3K36 methyltransferase loss, oncohistones, ageing - become predictable modifiers of plasticity, and methylation could indicate which transitions are reversible.",
+      "conjecture": "In malignant and regenerating cells, heritability of a transcriptional state is predicted by DNA methylation at its core enhancers. States whose enhancers are CpG-methylated through the H3K36me3-H3K9me3 pathway are inherited across divisions; states held at unmethylated, acetylated enhancers switch with a per-division probability that rises with proliferation rate and with H3K36 methylation loss.",
+      "summary": "Single-cell multiomics of diffuse gliomas showed that malignant transcriptional states are encoded epigenetically, that transitions recapitulate neurodevelopmental switches, and that lineage trees can measure state heritability; IDH-mutant and IDH-wildtype tumours differed in hierarchical versus plastic architecture [1]. PATH found heritability at the ends of the EMT spectrum with higher plasticity at intermediate states, and bidirectional stem-like to mesenchymal-like glioblastoma transitions through an astrocyte-like intermediary [2].\n\nMechanistic work gives the lock its chemistry. H3K36 methylation maintains identity: H3K36M makes fibroblasts poised for pluripotency and rewires enhancers from mesenchymal to epithelial and stem-cell programmes [3], and in intestinal epithelium it activates regenerative gene expression [4]. H3.3K36M reduces epigenetic memory and promoter methylation weeks after a KRAB repressor is released, placing H3K36 upstream of converting H3K9me3 into DNA methylation [5]. Methylation marks are propagated through mitosis as an epigenetic cycle [6], act as lineage barcodes when epimutated [7], and change anti-correlated with accessibility along the polyp-to-cancer continuum [8].\n\nThe new link is quantitative: enhancer methylation is proposed to explain the heritable-versus-plastic architecture rather than merely accompany it. It predicts that the plastic astrocyte-like intermediary and EMT intermediates carry unmethylated, H3K27ac-rich enhancers, whereas hierarchical stem-like states carry methylated ones; and that interventions lowering H3K36 or DNA methylation convert locked states into plastic ones at a rate proportional to division.",
+      "evidence": [
+        {
+          "heading": "Heritability differs between tumour states",
+          "text": "Integrated single-cell DNA methylation, transcriptome and genotype profiling of diffuse gliomas showed that distinct malignant cell states have distinct epigenetic profiles, that switches between states recapitulate neurodevelopmental trajectories, and that a lineage-tree framework can measure state heritability; IDH-mutant and IDH-wildtype tumours showed different hierarchical and plastic architectures [1]. In mouse pancreatic cancer, PATH found heritability at the ends of the EMT spectrum and higher plasticity at intermediate states; in glioblastoma it found bidirectional stem-like to mesenchymal-like transitions that use an astrocyte-like state as an intermediary [2]."
+        },
+        {
+          "heading": "H3K36 methylation as a memory lock",
+          "text": "Depleting H3K36 methylation with H3K36M made nearly all fibroblasts competent for pluripotency, decommissioned mesenchymal enhancers and activated epithelial and stem-cell enhancers in a Tet-dependent manner [3]. In mouse small intestinal epithelium, H3K36 methylation reinforced cell-type-associated genes, and its depletion disrupted lineage commitment and activated regenerative gene expression [4]. H3.3K36M reduced epigenetic memory and promoter methylation weeks after release of a KRAB repressor, placing H3K36 methylation upstream of converting H3K9me3 domains into DNA methylation [5]. DNA and histone methylation are propagated through mitosis as part of an epigenetic cycle [6]."
+        },
+        {
+          "heading": "Methylation marks, lineages and accessibility",
+          "text": "EPI-Clone showed that one subset of CpG sites reflects cellular differentiation while another undergoes stochastic epimutations that act as clonal barcodes, and applied this to 230,358 single cells in mouse and human haematopoiesis [7]. MethylTree reconstructed lineage histories from methylation epimutations at nearly 100% accuracy across cell types, developmental stages and species [9]. Across the polyp-to-colorectal-cancer continuum, DNA methylation changes in sporadic cancer were strongly anti-correlated with chromatin accessibility changes in stem-like cells [8]. These tools make state, methylation and lineage measurable in the same cells."
+        },
+        {
+          "heading": "From correlation to perturbation",
+          "text": "Multiome Perturb-seq, which measured expression and accessibility after CRISPRi of chromatin remodelers, showed that perturbations can induce whole developmental programmes and linked accessibility changes to expression changes in single cells [10]. Combined with lineage-heritability frameworks [1,2], this makes it possible to ask whether the enhancer-methylation state of a programme predicts how often cells switch into it per division, and whether removing the methylation lock (H3K36M [3,5], H3K36 methyltransferase loss) raises that switching rate."
+        }
+      ],
+      "limitations": [
+        "Enhancer methylation and heritability could both be consequences of transcription-factor activity rather than cause and effect; locked states may simply express a stable transcription-factor network that also recruits methyltransferases.",
+        "Heritability estimates from lineage trees are confounded when clones share a spatial niche, so part of the apparent lock may be microenvironmental rather than epigenetic.",
+        "Bulk tumour methylation data mix malignant and stromal cells, and deconvolution error could create spurious association between enhancer methylation and state.",
+        "H3K36M has pleiotropic effects on transcription elongation and histone acetylation, so increased state switching after H3K36 depletion may not act through enhancer DNA methylation specifically.",
+        "H3K36me3 is not uniformly coupled to DNA methylation across loci, and many enhancers lack CpG islands, so the proposed lock may apply to only a subset of state-defining enhancers."
+      ],
+      "followups": [
+        "Compute mean DNA methylation at state-specific enhancers from single-cell multiome glioma data and ask whether it predicts state heritability measured in the same patients' lineage trees.",
+        "Express H3.3K36M or knock down SETD2 in glioblastoma stem-cell models carrying lineage barcodes, and measure stem-like, astrocyte-like and mesenchymal transition rates per division.",
+        "Test whether TET inhibition or a demethylating agent shifts the plastic IDH-wildtype architecture toward the hierarchical architecture of IDH-mutant tumours without changing genetic drivers.",
+        "In intestinal organoids, ask whether injury-induced regenerative gene expression after H3K36 depletion depends on enhancer demethylation."
+      ],
+      "data_sources": [
+        "Single-cell DNA methylation, transcriptome and genotype multiome data from human diffuse gliomas (G01929).",
+        "EPI-Clone single-cell DNA methylation datasets of mouse and human haematopoiesis, 230,358 cells (X10394).",
+        "MethylTree benchmark and haematopoiesis and embryo methylation datasets (T03012).",
+        "PATH lineage-tracing datasets from mouse pancreatic cancer, primary glioblastoma and B-ALL (G01332).",
+        "TCGA glioma DNA methylation and expression data stratified by IDH mutation status for orthogonal enhancer-methylation analysis."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "cell state",
+        "DNA methylation",
+        "lineage tracing",
+        "glioma",
+        "enhancers"
+      ],
+      "related": [
+        "MOL-19-52",
+        "MOL-19-51"
+      ]
+    },
+    {
+      "id": "MOL-19-48",
+      "refs": [
+        "M02706",
+        "G01803",
+        "M02204",
+        "T00091",
+        "X18934",
+        "X15749",
+        "X28654"
+      ],
+      "title": "Drug-tolerant persister depth behaves as a hysteretic latch with return-point memory",
+      "card_short": "Persisters remember their worst stress",
+      "card_text": "Persister cells may not simply sense how much drug is present now. Their depth of tolerance could be a memory of the largest sublethal mitochondrial stress the clone has survived, so re-exposure below that level restores the old state and a stronger relapse ratchets it up.",
+      "significance_if_true": "Drug-tolerant persister cells are a major non-genetic barrier to cure: they survive targeted and conventional therapy and can seed relapse and metastasis. If persister depth is a hysteretic memory of the strongest stress survived, rather than a function of current drug level, then intermittent dosing schedules could deepen tolerance without killing more cells, and drug order in a regimen becomes a design variable. Past treatment history would then have to be measured, not assumed, when predicting relapse.",
+      "conjecture": "Persister entry is a hysteretic, return-point-memory process: tolerant-state depth (ISR/ATF4 output, time to regrowth) is set by the largest prior excursion of sublethal MOMP and cytochrome c release in the cell or its ancestors, not by current drug level; re-challenge below that extremum restores the old persister state, whereas a larger exposure ratchets depth up.",
+      "summary": "Persister cells survive BH3 mimetics and other therapies without genetic change. Sublethal mitochondrial outer-membrane permeabilisation and holocytochrome c release generate them through HRI kinase, the integrated stress response and ATF4, independently of caspases, and persisters are sensitised to GPX4 inhibition [1]. In colorectal cancer a fraction of persisters slowly replicates, and targeted therapy switches cells to a drug-tolerant state while temporarily raising their mutation rate 7- to 50-fold [2]. Microenvironment and non-genetic state also shift drug response [3], and B-cell non-genetic states fluctuate during antigen search yet stay stable within clonal bursts [4].\n\nThe proposal transfers a concept from disordered-matter physics. Systems of hysteretic elements, hysterons, store memories of past driving; return-point memory means revisiting a past extremum restores the previous state. Nested memories form under two-sided driving, whereas one-sided driving stores multiple memories only when hysterons interact in a frustrated way [5]. Jammed packings under oscillatory shear localise deformation memory [6]. If the ISR-ATF4 response is a slow variable that resets a transcriptional programme faster than the programme relaxes, persisters become hysterons driven by cytochrome c release.\n\nTests use dose histories, not snapshots: a sublethal BH3-mimetic prime should deepen tolerance to a later, unrelated drug in an HRI/ATF4-dependent way, and re-exposure below the previous extremum should return cells to the same ISR depth. Transcriptional noise amplified by base excision repair [7] may set escape probability.",
+      "evidence": [
+        {
+          "heading": "Persister entry runs through sublethal MOMP and ATF4",
+          "text": "Cells surviving pro-apoptotic BH3 mimetics acquire a persister phenotype that includes colonisation and metastasis in vivo and increased sensitivity to ferroptosis by GPX4 inhibition [1]. The phenotype requires sublethal mitochondrial outer-membrane permeabilisation and holocytochrome c release but not apoptosome formation or caspase activation; cytosolic cytochrome c activates HRI kinase and the integrated stress response, and ATF4 synthesis is required for persistence [1]. The amount of cytochrome c released is thus a graded, cell-level stress variable that could act as the drive of a switch."
+        },
+        {
+          "heading": "Persisters replicate, mutate and inherit state",
+          "text": "A modified fluctuation-test framework showed that a fraction of colorectal cancer persisters slowly replicates, and that clinically approved targeted therapies induce a switch to drug-tolerant persisters and a temporary 7- to 50-fold increase in mutation rate [2]. In pancreatic cancer, non-genetic modulation of cell state strongly influenced drug responses and uncovered state-specific vulnerabilities, and culture models showed plasticity once in vivo-relevant factors were added back [3]. In germinal-centre B cells, modelled non-genetic states were variable during antigen search but stable within proliferative clonal bursts [4]."
+        },
+        {
+          "heading": "Return-point memory in hysteretic systems",
+          "text": "Hysterons are discrete hysteretic elements whose collective behaviour explains memory in far-from-equilibrium disordered systems. With symmetric cyclic driving, return-point memory holds: revisiting a past extremum restores the earlier state, forming nested memories like a combination lock. One-sided driving alone cannot store multiple memories in simple hysterons, but two hysterons with a frustrated interaction can violate return-point memory and store memories of asymmetric driving [5]. In jammed two-dimensional packings under oscillatory shear, a structural metric of crystalline shielding predicted rearrangement propensity and identified regions that retain memory of deformation [6]."
+        },
+        {
+          "heading": "Noise as the escape route",
+          "text": "If persister depth is stored in transcriptional state, noise provides the escape route from the latch. The DNA base excision repair protein Apex1 amplifies transcriptional noise through shorter, higher-intensity bursts generated by DNA supercoiling while homeostatically maintaining mean expression, and this noise potentiates cellular reprogramming [7]. A hysteretic model therefore links noise to exit: cells with higher burst noise or higher epimutation rates should leave the persister latch more readily after drug removal, and the mutation-rate increase seen during therapy [2] may contribute to as well as reflect latch depth."
+        }
+      ],
+      "limitations": [
+        "Persister depth is usually inferred from bulk survival or regrowth time, which aggregates over thousands of cells and could hide a graded, non-hysteretic response at single-cell level.",
+        "Cytochrome c release is largely a single-event, one-way signal in an individual cell; without a negative drive or a frustrated second variable, strict return-point memory may not apply and the analogy could be decorative.",
+        "Drug washout also removes off-target and cell-cycle effects, so hysteresis could arise from slow drug efflux or epigenetic silencing rather than from the ISR.",
+        "The BH3-mimetic persister model [1] differs mechanistically from persisters selected by MAPK inhibitors or chemotherapy [2], and a latch seen in one may not generalise.",
+        "Cell division dilutes any epigenetic component of the memory; slowly replicating persisters [2] would show stronger hysteresis, which could confound the interpretation."
+      ],
+      "followups": [
+        "Prime cells with graded sublethal BH3-mimetic doses, wash out, and challenge with a mechanistically unrelated drug; ask whether tolerance scales with the prime dose and depends on HRI and ATF4.",
+        "Perform two-cycle asymmetric dose histories and measure single-cell ATF4 and ISR reporters and transcriptomes after each cycle to test for return-point behaviour and nested memories.",
+        "Use lineage barcoding to test whether persister depth is transmitted to daughter cells across divisions and decays faster in fast-cycling than in slowly replicating persisters.",
+        "Ask whether an ATF4 inhibitor or a drug holiday that lowers ISR below the previous extremum resets the latch and restores drug sensitivity."
+      ],
+      "data_sources": [
+        "BH3-mimetic persister transcriptomic and proteomic datasets from M02706.",
+        "Colorectal cancer persister fluctuation-test and clonal growth datasets from G01803.",
+        "PDAC organoid and metastatic-biopsy single-cell data with state-specific drug responses (M02204)."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "cell state",
+        "drug tolerance",
+        "persister cells",
+        "hysteresis",
+        "single-cell RNA sequencing"
+      ],
+      "bridge": "Condensed-matter physics: hysteron return-point memory under cyclic driving",
+      "related": [
+        "MOL-19-51",
+        "MOL-19-46"
+      ]
+    },
+    {
+      "id": "MOL-19-49",
+      "refs": [
+        "T00540",
+        "M01672",
+        "M02204",
+        "M04800",
+        "M02506",
+        "E03164",
+        "X05857",
+        "X28720",
+        "X28400",
+        "X16184"
+      ],
+      "title": "Bistable cell states are stabilised by same-state neighbours, like an ecological regime shift",
+      "card_short": "Neighbours lock in bistable cell states",
+      "card_text": "Whether a cell stays arrested or reserve, or switches on injury, may depend on how many neighbours share its state. Positive local feedback would make commitment a property of the patch, so exit should follow a resilience law and start at patch edges.",
+      "significance_if_true": "Cell-fate commitment is usually studied as a cell-autonomous switch. If it is stabilised by neighbouring cells in the same state, then isolation, wound edges and neighbourhood composition become decisive variables, and patches of arrested or reserve cells behave like alternative stable states with measurable resilience. This would link spatial transcriptomics to the ecology of regime shifts, explain why identical cells switch in some positions and not others, and suggest that disrupting neighbour feedback could release cells from senescence or a locked reserve state.",
+      "conjecture": "Commitment to a bistable cell state (senescence arrest versus cycling; reserve p57-high versus activated chief cells) is governed by positive feedback among same-state neighbours: the per-cell probability of exit obeys an exit-time (resilience) law that falls with same-state neighbourhood size and density, and switches occur preferentially at the margins of same-state patches.",
+      "summary": "Two switches illustrate bistability. Imaging 48 cell-cycle proteins showed a continuum in which deeper arrest brings rising CDK and cyclin effectors that can drive re-entry by overcoming p21, with a distinct trajectory into irreversible senescence [1]. In the mouse stomach, p57Kip2 enforces the reserve stem-cell state of chief cells; it vanishes rapidly after injury and proliferation follows, while constitutive p57 impairs the injury response [2].\n\nNeighbourhoods already set malignant states non-cell-autonomously: site- and state-specific microenvironments drive pancreatic cancer transcription, and restoring in vivo-relevant factors restores state heterogeneity in culture [3]; neuroblastoma microenvironments sustain aggressive developmental states [4]; and Perturb-map showed that Tgfbr2 loss in lung cancer cells converts the microenvironment to a fibro-mucinous, T-cell-excluded state via TGF-beta [5]. Ecology supplies the formalism: alternative stable states held by positive density-dependent feedback [6], multistability in small communities [7], exit time as resilience [8], and spatial pattern formation that lets systems evade tipping [9].\n\nThe new claim is that these bistable cell states are regime shifts at the neighbourhood scale. Then spatial transcriptomics should show same-state clustering beyond anatomy; exit (proliferation after injury, escape from senescence) should start at patch margins; a resilience score from local neighbourhood composition should predict persistence better than single-cell state depth; and engineered gaps in a same-state monolayer should lower the exit threshold of remaining cells.",
+      "evidence": [
+        {
+          "heading": "Two bistable switches with known molecular basis",
+          "text": "Multiplexed imaging of 48 core cell-cycle proteins combined with manifold learning revealed the structure of the human cell cycle: progression deeper into arrest was accompanied by increases in proliferative effectors such as CDKs and cyclins, which can drive cell-cycle re-entry by overcoming p21 induction, and the analysis resolved molecular trajectories into senescence and a unique combination of features defining irreversible arrest [1]. In gastric chief cells, p57Kip2 is expressed during homeostasis and rapidly diminishes after injury, followed by proliferation; p57 overexpression in organoids induced a long-term reserve stem-cell state, and constitutive p57 in vivo impaired the injury response [2]."
+        },
+        {
+          "heading": "Microenvironments set malignant cell states",
+          "text": "Matched metastatic biopsies and organoid models of pancreatic ductal adenocarcinoma revealed a new intermediate cell state and site- and state-specific tumour microenvironments; culture-specific biases in cancer-cell state were restored by adding back in vivo-relevant factors, and non-genetic state modulation altered drug response [3]. Neuroblastoma single-cell multiomics and human spatial transcriptomics identified microenvironments that sustain aggressive developmental states [4]. In mouse lung cancer, Perturb-map showed that Tgfbr2 loss in cancer cells raised TGF-beta bioavailability and fibroblast activation, converting the microenvironment and excluding T cells [5]."
+        },
+        {
+          "heading": "Ecology of alternative stable states",
+          "text": "Across thousands of US forest inventory sites, arbuscular and ectomycorrhizal trees showed positive density dependence through shared mycorrhizal networks, creating feedbacks that maintain alternative stable states of forests and their fungi [6]. A six-species cross-kingdom community displayed four alternative stable states, each dominated by a different species, with widespread pairwise bistability and cooperative growth [7]. Analysis of gut microbiome time series found that most taxa fluctuated around stationary levels while a minority showed rapid, time-clustered shifts in mean abundance consistent with alternative stable states [10]."
+        },
+        {
+          "heading": "Resilience, exit time and spatial pattern",
+          "text": "A transition into another state may be triggered by a series of minor synergistic perturbations rather than one large one; a model separating stochastic and deterministic components can estimate the mean exit time from a basin of attraction as a measure of resilience [8]. Spatial self-organisation through pattern formation has been proposed as a route by which complex systems evade tipping, and can signal resilience rather than vulnerability [9]. Read at the tissue level, a cell in a large same-state patch sits in a basin stabilised by neighbours, and its exit time should rise with patch cohesion."
+        }
+      ],
+      "limitations": [
+        "Anatomical zonation can mimic neighbour feedback: chief cells occupy the gland base and senescent cells accumulate in particular regions, so clustering may reflect shared prior history rather than active stabilisation.",
+        "Spatial transcriptomics is a snapshot, and exit times and resilience cannot be estimated directly without time-series data or lineage tracing.",
+        "Neighbour correlations could arise from spatial gradients of a diffusible signal such as oxygen or Wnt rather than from same-state neighbours specifically.",
+        "Shared clonal ancestry can place sister cells together, producing same-state clusters without any ongoing neighbourhood feedback.",
+        "The ecology mapping assumes a well-defined alternative state; if arrest is a continuum [1], patch-size effects may appear as a smooth gradient rather than a bistable shift."
+      ],
+      "followups": [
+        "Use spatial transcriptomics of injured mouse corpus to test whether proliferation of chief cells after injury starts in gland regions with few p57-high neighbours.",
+        "Image organoids expressing a p21 or CDK2 reporter, generate controlled gaps and islands at different densities, and measure exit probability as a function of same-state neighbourhood size.",
+        "Fit an exit-time model to time-series spatial data of therapy-induced senescence after drug washout and compare its prediction with single-cell senescence-depth scores.",
+        "Test whether blocking a candidate paracrine feedback factor from senescent cells changes patch persistence without changing the cell-intrinsic switch."
+      ],
+      "data_sources": [
+        "Spatial transcriptomics and single-cell data of injured mouse gastric corpus and p57 models from M01672.",
+        "Human neuroblastoma spatial transcriptomics and mouse single-cell MultiOmics from M04800.",
+        "Perturb-map spatial transcriptomics of CRISPR-edited mouse lung tumours from M02506.",
+        "PDAC metastatic biopsy and organoid single-cell data from M02204."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "cell state",
+        "spatial transcriptomics",
+        "alternative stable states",
+        "senescence",
+        "stem cell quiescence"
+      ],
+      "bridge": "Ecology: alternative stable states, exit-time resilience and spatial pattern formation",
+      "related": [
+        "MOL-19-51",
+        "MOL-19-52"
+      ]
+    },
+    {
+      "id": "MOL-19-50",
+      "refs": [
+        "G01058",
+        "T02809",
+        "T02910",
+        "T01582",
+        "K00145",
+        "M08588",
+        "T03229",
+        "T00278",
+        "G00086"
+      ],
+      "title": "Response eQTLs are progression-QTLs: variants set how far single cells advance into a response state",
+      "card_short": "reQTLs control response progression speed",
+      "card_text": "Immune response eQTLs may not change how strongly a cell reacts at all. Instead, a variant could control how many cells cross into the response state after infection, so reQTL effects would scale with the fraction of cells that have progressed.",
+      "significance_if_true": "Response eQTLs link genetic variants to how immune cells react to pathogens and are often read as evidence that a variant changes the magnitude of a response. If most are progression-QTLs, they describe how fast cells commit to a shared response state. Their effect then depends on timing and baseline state proportions, and the same variants could be found without stimulation, which changes how reQTLs are mapped, compared between pathogens and interpreted for disease.",
+      "conjecture": "Most response eQTLs are progression-QTLs: the causal variant changes the probability or rate at which single cells advance into a shared induced state, not the magnitude of the fully induced programme. Its reQTL effect should scale with the fraction of cells past the progression threshold, appear as a state-proportion QTL without stimulation, and replicate across pathogens for core states.",
+      "summary": "Response eQTL studies usually model a perturbation as a discrete condition. Re-examining single-cell data from cells challenged with influenza A virus, Candida albicans, Pseudomonas aeruginosa and Mycobacterium tuberculosis showed that modelling per-cell perturbation state detected on average 36.9% more reQTLs than the discrete model, that about 25% of reQTLs were cell-type specific, and that some effects were attenuated, as for PXK with influenza A [1].\n\nSingle-cell perturbation experiments produce graded responses even in clonal populations, and these are hard to predict: deep-learning and foundation models failed to outperform simple baselines [3], a benchmark of 27 methods over 29 datasets questioned generalization to unseen contexts [2], and knowledge-graph transfer approached split-half reproducibility only for single unseen perturbations [4]. RNA velocity, the time derivative of RNA abundance, can indicate the direction of state change in static snapshots [5].\n\nThe hypothesis is that much genetic control acts on position along this continuum. It is a reinterpretation of public data: per-cell progression scores, not mean expression at a fixed time point, become the phenotype for mapping. Three predictions follow. ReQTLs lose effect once progression state is regressed out; a fraction is detectable as baseline state-proportion QTLs without stimulation; and a variant's pathogen-specific effect tracks its effect on progression into a shared core state, so cell-type-specific reQTLs will be enriched for baseline state proportions that differ between cell types.",
+      "evidence": [
+        {
+          "heading": "Per-cell perturbation state reveals more reQTLs",
+          "text": "Standard reQTL models treat each perturbation as a discrete condition, yet single-cell perturbation experiments affect cells heterogeneously. Using single-cell RNA-seq data from cells exposed to influenza A virus, Candida albicans, Pseudomonas aeruginosa and Mycobacterium tuberculosis, modelling per-cell perturbation state increased detected reQTLs by 36.9% on average; about 25% of reQTLs had cell-type-specific effects, such as a stronger RPS26 effect in B cells, and the PXK effect decreased with influenza A [1]."
+        },
+        {
+          "heading": "Why a progression phenotype is plausible",
+          "text": "Single-cell responses to perturbation are graded, and maps of them are hard to predict. Foundation and deep-learning models did not outperform simple linear baselines for single or double perturbations [3], a benchmark of 27 methods over 29 datasets raised doubts about generalization to unseen contexts [2], and knowledge-graph transfer approached split-half reproducibility only for single unseen perturbations [4]. RNA velocity estimates the time derivative of RNA abundance from spliced and unspliced transcripts and uses it to infer the direction of state change from a static snapshot [5]."
+        },
+        {
+          "heading": "Perturbation heterogeneity is a modelled quantity",
+          "text": "A pooled Perturb-seq resource of more than 1,500 perturbations across six cell lines and five signalling contexts required explicit modelling of cell-to-cell variation in perturbation efficiency [6]. Multiome Perturb-seq showed that chromatin-remodeler knockdowns induce coherent programmes whose perturbation-induced heterogeneity can be modelled [8]. Causal interpretation of single-cell CRISPR effects requires assumptions that per-cell progression state could violate if it mediates the effect or is shaped by it [9]. The harmonised scPerturb collection of 44 perturbation-response datasets provides matched readouts for testing [7]."
+        },
+        {
+          "heading": "What progression-QTLs predict",
+          "text": "If variants set how far cells advance into an induced state, then a genotype effect on mean induced expression at a fixed time point is a mixture: fraction progressed times effect size. Measured at later times or higher doses, the mean difference should shrink even though the per-cell difference in final state should not. Conversely, ordering unstimulated cells along the same axis should recover the same variants as state-proportion QTLs. A progression-QTL account therefore explains why reQTL effect sizes depend on time, dose and cell-type proportions."
+        }
+      ],
+      "limitations": [
+        "Per-cell progression scores are inferred from the same expression data used for eQTL mapping, so circularity can create association even when variants act on a distinct programme.",
+        "Progression heterogeneity may be driven by cell cycle, mitochondrial content or technical variation, which themselves have genetic control and could produce spurious progression-QTLs.",
+        "The four pathogen datasets in [1] differ in cell types, time points and donors, so apparent cross-pathogen replication may reflect batch or cell-composition differences.",
+        "Modelling per-cell state increased reQTL discovery [1], but simulation is needed to know whether this reflects power or bias; increased detection does not prove that variants act on progression.",
+        "A variant that changes the final level of the fully induced state could also shift the distribution of inferred progression scores, making the two models hard to separate without time-resolved data."
+      ],
+      "followups": [
+        "Map eQTLs using per-cell progression scores, then test whether reQTLs from the discrete model disappear after conditioning on progression state.",
+        "Take reQTLs detected after stimulation and test whether the same variants are state-proportion QTLs in unstimulated cells from the same donors.",
+        "Use RNA velocity or pseudotime across multiple time points to separate rate of progression from the final response level.",
+        "Check whether cell-type-specific reQTLs [1] coincide with cell types whose baseline distribution of the response state differs."
+      ],
+      "data_sources": [
+        "Per-cell perturbation scRNA-seq datasets for influenza A, Candida albicans, Pseudomonas aeruginosa and Mycobacterium tuberculosis (G01058).",
+        "scPerturb harmonised collection of 44 single-cell perturbation datasets (T03229).",
+        "Perturb-seq resource of more than 1,500 perturbations across six cell lines (M08588).",
+        "Multiome Perturb-seq expression and accessibility data in RPE-1 cells (T00278)."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "response eQTL",
+        "single-cell RNA sequencing",
+        "perturbation state",
+        "immune response",
+        "statistical genetics"
+      ],
+      "related": [
+        "MOL-19-46",
+        "MOL-19-51"
+      ]
+    },
+    {
+      "id": "MOL-19-51",
+      "refs": [
+        "T00540",
+        "G01803",
+        "M02706",
+        "M01672",
+        "M02204",
+        "T00091"
+      ],
+      "title": "Persisters and senescent cells that regrow are the deepest-arrested cells, loaded with CDK and cyclin",
+      "card_short": "Regrowth from the deepest arrest",
+      "card_text": "Cells pushed furthest into arrest may paradoxically carry the highest levels of CDK and cyclin, the machinery needed to re-enter the cycle. If so, escape from therapy-induced arrest or senescence should arise from the deepest-arrested cells, not the shallowest.",
+      "significance_if_true": "Whether an arrested cell stays arrested or resumes division decides the outcome of therapy-induced senescence and of drug-tolerant persister survival. If the propensity to re-enter is highest in cells that appear most deeply arrested, then depth markers such as p21 or p16 will mispredict recurrence, and the ratio of CDK-cyclin to CDK-inhibitor activity becomes the meaningful measurement. This would reframe senescence as a poised rather than terminal state and point to different combination strategies.",
+      "conjecture": "Regrowth after drug-induced arrest or senescence entry is non-monotonic in arrest depth: cells that have progressed furthest in arrest accumulate CDK and cyclin effectors that outweigh p21, and this CDK-high, CKI-high subpopulation seeds re-entry once the drug is removed. The ratio of CDK-cyclin to p21 or p57 activity should predict regrowth better than p21 or ATF4 alone.",
+      "summary": "Combining time-lapse microscopy with multiplexed imaging of 48 core cell-cycle proteins, Stallaert and colleagues mapped a continuum of human cell-cycle states: progression deeper into arrest was accompanied by increases in proliferative effectors such as CDKs and cyclins, which can drive re-entry by overcoming p21 induction, and a distinct set of features defined irreversible arrest [1].\n\nPersisters surviving BH3 mimetics need sublethal mitochondrial outer-membrane permeabilisation, HRI kinase, the integrated stress response and ATF4, and are sensitive to GPX4 inhibition [3]. In colorectal cancer a fraction of persisters slowly replicates, and targeted therapies induce the persister state while transiently raising mutation rate 7- to 50-fold [2]. Non-genetic modulation of cancer-cell state strongly reweights drug response [5]. In gastric chief cells, p57Kip2 imposes a durable reserve state; p57 disappears after injury before proliferation, and constitutive p57 impairs the injury response [4]. Arrest depth is therefore at least two quantities, CKI level and CDK-cyclin level.\n\nThe new prediction is that these two quantities can be high together, and that this poised extreme is the source of regrowth: persister markers such as p21, p57 or ATF4 record arrest but not the covert build-up of re-entry machinery. A small, stably arrested subpopulation with high re-entry potential would contribute disproportionately to relapse, consistent with models in which non-genetic states are stable within clonal bursts [6]. Measuring the CDK-cyclin to CKI ratio in survivors, not arrest depth alone, becomes the test.",
+      "evidence": [
+        {
+          "heading": "Deep arrest accumulates proliferative effectors",
+          "text": "Combining time-lapse microscopy with multiplexed single-cell imaging of 48 core cell-cycle proteins and manifold learning, Stallaert and colleagues mapped a continuum of human cell-cycle states. Progression deeper into arrest was accompanied by increases in proliferative effectors such as CDKs and cyclins, which can drive cell-cycle re-entry by overcoming p21 induction; the analysis also revealed molecular trajectories into senescence and a unique combination of features defining the irreversibly arrested state [1]."
+        },
+        {
+          "heading": "Why p21 or ATF4 alone may mispredict",
+          "text": "Persister cells that survive pro-apoptotic BH3 mimetics require sublethal mitochondrial outer-membrane permeabilisation, HRI kinase, the integrated stress response and ATF4, and they are sensitive to GPX4 inhibition [3]. In colorectal cancer, a fraction of persisters slowly replicates, and targeted therapies induce the persister state and transiently raise mutation rate 7- to 50-fold [2]. Non-genetic modulation of cancer-cell state can strongly reweight drug response and reveals state-specific vulnerabilities [5]. These findings fit a model in which persister markers record stress and arrest but not a covert build-up of re-entry machinery."
+        },
+        {
+          "heading": "CDK inhibitors as locks, not just brakes",
+          "text": "In the gastric corpus, p57Kip2 is constantly present in chief cells, disappears rapidly after injury, and is followed by proliferation; enforced p57 expression in organoids induced a long-term reserve stem-cell state with altered niche requirements, and constitutive p57 in vivo impaired the injury response [4]. A CDK inhibitor can therefore impose a durable, non-permissive state. Read together with [1], arrest depth is not one quantity but at least two: CDK-inhibitor level and CDK-cyclin level, which can rise together with depth without staying balanced."
+        },
+        {
+          "heading": "Clonal stability of non-genetic states",
+          "text": "Non-genetic state stability within proliferative clonal bursts has a functional role: in a model of germinal-centre B cells, non-genetic variability while cells searched for antigen and T helper cells accelerated affinity maturation, whereas stability within clonal bursts amplified high-affinity outliers [6]. The same logic applies to persisters: a small, stably arrested subpopulation with high re-entry potential will contribute disproportionately to relapse. Time-resolved single-cell lineages that identify rare regrowing clones, paired with CDK-cyclin and CKI measurements, are the direct test."
+        }
+      ],
+      "limitations": [
+        "The deep-arrest increase in CDK and cyclin in [1] was observed during reversible arrest; whether it also occurs in drug-treated cancer persisters or senescent cells is untested.",
+        "p21 has both proliferative and anti-apoptotic roles, and its measured level depends on antibody, staining and cell-cycle position, so ratio measurements could be noisy.",
+        "Slowly replicating persisters [2] are a minority and may be rare because they are hard to grow, not because they are deepest in arrest.",
+        "Cell lines differ widely in p53 and RB status, so a general rule may hold only where the p21-pRB axis is intact.",
+        "A CDK-low persister could re-enter after drug removal simply because the drug was inhibiting the same pathway, so non-monotonicity could be drug-specific."
+      ],
+      "followups": [
+        "Combine live CDK2 activity reporters, p21 and p57 reporters and a cell-cycle history marker in drug-treated cancer lines, then track which cells re-enter after washout.",
+        "Sort surviving cells by CDK2 to p21 ratio and measure regrowth and colony formation.",
+        "Test whether forcing deep arrest by p57 overexpression reduces regrowth only when cyclin accumulation is blocked.",
+        "Check in patient scRNA-seq from residual disease whether regrowing clones score higher on the CDK-cyclin relative to CKI axis."
+      ],
+      "data_sources": [
+        "Colorectal cancer persister fluctuation-test and clonal barcoding data (G01803).",
+        "BH3-mimetic persister transcriptomics data (M02706).",
+        "PDAC organoid drug-response scRNA-seq data (M02204)."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "cell state",
+        "cell cycle arrest",
+        "persister cells",
+        "senescence",
+        "single-cell RNA sequencing"
+      ],
+      "related": [
+        "MOL-19-48",
+        "MOL-19-45"
+      ]
+    },
+    {
+      "id": "MOL-19-52",
+      "refs": [
+        "G01929",
+        "G01332",
+        "M02204",
+        "M04800",
+        "K00089",
+        "T02800",
+        "X10394",
+        "T03012"
+      ],
+      "title": "Malignant cell-state heritability is mostly shared-niche confounding, not clonal inheritance",
+      "card_short": "Heritable states travel with the niche",
+      "card_text": "Lineage trees say many cancer cell states are heritable, yet microenvironments are known to drive those same states. If sister cells mostly stay in the same niche, apparent heritability is inflated; within one niche, clonal identity should explain little of state variance.",
+      "significance_if_true": "Heritable versus plastic cell states is a central distinction for understanding tumour evolution and for designing therapies that push cells toward vulnerable states. Current heritability estimates come from lineage trees alone, where shared niche and shared ancestry are confounded. Correcting that confound changes which states are targets for differentiation therapy and which are products of local environment, and it makes spatial position and clone identity inseparable measurements rather than separate lines of evidence.",
+      "conjecture": "In solid tumours, lineage-tree heritability of microenvironment-responsive malignant states (EMT, hypoxic, inflammatory, astrocyte-like) is inflated by shared-niche confounding. Within one niche, non-sister cells should resemble each other as much as clonal sisters, with clonal ancestry explaining under 25% of state-score variance, niche over half, and heritability persisting only for epigenetically locked states.",
+      "summary": "Two literatures are hard to reconcile. Glioma multiomics with lineage trees showed that malignant transcriptional states are heritable, with hierarchical versus plastic architectures in IDH-mutant and IDH-wildtype tumours [1]; PATH measured heritability at the ends of the EMT spectrum in mouse pancreatic cancer and transitions through an astrocyte-like state in glioblastoma [2]. In contrast, matched metastatic biopsies and organoids showed that microenvironments drive malignant states and that culture biases are partly reversed by adding back in vivo factors [3]; neuroblastoma microenvironments sustain aggressive developmental states [4].\n\nThe tension has a simple resolution: clones tend to stay where they were born, so cells sharing a niche are more likely to share a recent ancestor, and heritability attributed to state is partly heritability of location. Classical melanoma single-cell analysis linked intra-tumour heterogeneity to cell cycle, spatial context and a drug-resistance programme [5]. The confound can now be measured: SpaceBar reads clone identity and expression in the same cells by combinatorial barcoding in imaging spatial transcriptomics [6], and epimutation methods give clonal histories in human tissue [7,8].\n\nTest: in a barcoded solid tumour, partition state-score variance into niche, clone and residual components. For microenvironment-responsive programmes niche should dominate, intra-clonal variance across niches should exceed inter-clonal variance within one niche, and apparent heritability should vanish once niche is included. If clones forced to share a niche stay transcriptionally distinct, clonal inheritance is genuine and the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "Lineage trees report heritable tumour states",
+          "text": "Single-cell multiomics of diffuse gliomas integrating DNA methylation, transcriptome and genotype showed that defined malignant states have distinct epigenetic profiles, that transitions recapitulate neurodevelopmental switches, and that a lineage-tree framework can measure state heritability; IDH-mutant and IDH-wildtype tumours showed hierarchical versus plastic architectures [1]. PATH quantified heritability and plasticity from single-cell lineage tracing in mouse pancreatic cancer and primary glioblastoma, finding heritability at EMT endpoints and bidirectional stem-like to mesenchymal-like transitions through an astrocyte-like intermediary [2]."
+        },
+        {
+          "heading": "Microenvironments drive the same states",
+          "text": "In pancreatic ductal adenocarcinoma, matched metastatic biopsies and organoid models revealed a new intermediate cell state and site- and state-specific tumour microenvironments; culture-specific biases in cancer-cell state driven by altered microenvironment signals were partly restored by adding in vivo-relevant factors, and state modulation changed drug responses [3]. In neuroblastoma, single-cell multiomics and spatial transcriptomics identified microenvironments that sustain aggressive developmental states and their enhancer networks [4]. Malignant cells in melanoma already showed heterogeneity associated with cell cycle, spatial context and a drug-resistance programme [5]."
+        },
+        {
+          "heading": "Measuring clones and niches in the same cells",
+          "text": "SpaceBar uses a library of 96 synthetic barcode sequences to combinatorially label each cell and enables simultaneous clone tracing and spatial gene expression with standard imaging-based spatial transcriptomics pipelines, so that clonal dynamics can be separated from environmentally driven transcriptional regulation [6]. EPI-Clone extracts both differentiation-informative and epimutation-barcode information from single-cell DNA methylation across 230,358 cells in mouse and human haematopoiesis [7]. MethylTree reconstructs lineage histories from methylation epimutations at nearly 100% accuracy [8]."
+        },
+        {
+          "heading": "The variance decomposition that decides it",
+          "text": "For each malignant state score, linear mixed models on barcoded tumour sections can partition variance into niche (local neighbourhood composition or spatial domain), clone, and clone-by-niche interaction. Shared-niche confounding predicts that the clone term shrinks sharply after niche adjustment, that sister cells in different niches diverge, and that non-sister cells in one niche converge. Genuine inheritance predicts a persistent clone term across niches and transcriptional differences between clones sharing a niche. The two predictions are mutually exclusive in the same dataset."
+        }
+      ],
+      "limitations": [
+        "Clones may be intrinsically biased to migrate to or survive in particular niches, so niche and clone can be correlated for reasons other than confounding.",
+        "SpaceBar uses synthetic barcodes that must be introduced experimentally; results from barcoded xenografts or organoids may not match spontaneously arising clones in human tumours.",
+        "Some microenvironment-responsive states may become heritable through stable epigenetic memory once induced, so the dichotomy between environmental and clonal is too sharp.",
+        "Niche characterisation from a targeted spatial panel can be incomplete, which biases variance towards the clone term rather than away from it.",
+        "Segmentation errors in imaging spatial transcriptomics blur clonal and niche effects if barcode transcripts are misassigned."
+      ],
+      "followups": [
+        "Introduce SpaceBar barcodes into a glioblastoma or PDAC model, let clones expand in vivo, and profile with imaging spatial transcriptomics to partition state variance.",
+        "Re-analyse published glioma lineage-tree data together with spatial position where available, and ask how much heritability survives adjustment for spatial neighbourhood.",
+        "Use EPI-Clone or MethylTree lineages in human tumours combined with spatial coordinates to test the same prediction without engineered barcodes.",
+        "Ask whether states predicted to be niche-driven respond to niche perturbation, such as Tgfbr2 loss in cancer cells, while epigenetically locked states do not."
+      ],
+      "data_sources": [
+        "SpaceBar clone-tracing imaging spatial transcriptomics datasets (T02800).",
+        "Single-cell multiome and lineage-tree data from human diffuse gliomas (G01929).",
+        "PATH lineage-tracing datasets from mouse pancreatic cancer, glioblastoma and B-ALL (G01332).",
+        "EPI-Clone single-cell methylation lineage data from mouse and human haematopoiesis (X10394).",
+        "Neuroblastoma single-cell MultiOmics and human spatial transcriptomics data (M04800)."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "cell state",
+        "lineage tracing",
+        "spatial transcriptomics",
+        "tumour microenvironment",
+        "clonal barcoding"
+      ],
+      "related": [
+        "MOL-19-45",
+        "MOL-19-47"
+      ]
+    }
+  ]
+}

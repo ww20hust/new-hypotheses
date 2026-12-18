@@ -1,0 +1,617 @@
+{
+  "chapter": "single-cell-spatial-multiomics",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MOL-19-28",
+      "refs": [
+        "X08614",
+        "X10394",
+        "T03012",
+        "G01532",
+        "X25934",
+        "M08290"
+      ],
+      "title": "Ageing identity drift is carried by a minority of expanded clones, not by all cells",
+      "card_short": "Drift lives in expanded clones",
+      "card_text": "Age-related loss of cell identity is usually read as a global, cell-autonomous decline. Single-cell lineage tracing now allows a clone-by-clone test: most of the drift may sit in the few clones that have expanded, while small clones stay young-like.",
+      "significance_if_true": "Cell atlases of ageing tissues describe a progressive erosion of cell identity but cannot say whether every cell drifts or whether a few clones carry the phenotype. If the drift is clonal, interventions should target the expanded clones or the signals that let them take over, and much of the bulk ageing transcriptome is a bystander. It would unite two literatures, epigenetic ageing clocks and somatic clonal haematopoiesis, and change how aged tissue atlases are designed, because donor-level averages would conceal opposing clone-level trajectories.",
+      "conjecture": "In aged human mitotic tissues, the transcriptomic decanalisation signal is concentrated in the small number of epimutation-defined clones that have expanded in size (for example, CHIP-mutant blood clones); clones below the expansion threshold keep young-like identity-gene coherence, and clone size, not chronological age, explains most between-cell variance in drift.",
+      "summary": "Cell atlases of ageing organs describe two robust patterns: a rise in cells with weakened lineage identity and an altered composition of cell states [4,5,6]. The prevailing framework treats identity change as cell-autonomous decay accumulating with biological time in every mitotic cell, with age-related methylation gain at PRC2-bound low-methylated regions as a conserved coordinate of that drift [1]. A separate body of work shows that aged tissues are mosaics of clones whose sizes diverge with age. In mouse and human haematopoiesis, EPI-Clone recovers hundreds of clonal differentiation trajectories across tens of individuals and 230,358 cells and finds that myeloid bias and poor output of old HSCs are restricted to a small number of expanded clones, while many functionally young-like clones persist [2]. MethylTree resolves about 250 HSC clones in native mouse blood [3].\n\nWhat is new here is the proposal that these two pictures are one: the 'aged' transcriptional state is mostly the weight of a minority of expanded clones. If so, bulk drift scores should be largely explained by clone size, small clones should look young, and driver-mutant and non-driver expanded clones, which share lineage biases in humans [2], should drift similarly. The key test is clone-resolved single-cell multi-omics in aged tissue, with epimutation barcodes and transcriptome read from the same cells and a per-cell identity-coherence score plotted against clone size. A strong relation would predict that the geriatric-loss hepatocyte state seen in mouse liver [6] is carried by particular clones, not all hepatocytes.",
+      "evidence": [
+        {
+          "heading": "Drift proposed as universal across mitotic cells",
+          "text": "Yucel et al. propose that ageing is progressive decanalisation of mammalian cell identity: development canalises fates through globally coordinated chromatin programmes, maintenance is local and imperfect, and the balance between PRC2-mediated repression and opposing H3K4/36 methylation and RNA polymerase II binding erodes with age. They note that the vast majority of age-associated DNA methylation gain in somatic mitotic tissues occurs at PRC2-bound low-methylated regions. In this view drift is expected in every mitotic cell and accumulates with biological time [1]."
+        },
+        {
+          "heading": "Old-HSC behaviour sits in a few expanded clones",
+          "text": "EPI-Clone separates CpG sites that track differentiation from those that undergo stochastic epimutations and serve as clonal barcodes, and profiles 230,358 single cells across mouse and human haematopoiesis. In mouse ageing, myeloid bias and the low output of old haematopoietic stem cells were restricted to a small number of expanded clones, whereas many functionally young-like clones persisted in old age. Human clones with and without known driver mutations of clonal haematopoiesis belonged to one spectrum of age-related clonal expansions with similar lineage biases [2]."
+        },
+        {
+          "heading": "Clone-resolved lineage without transgenes",
+          "text": "MethylTree reconstructs lineage histories from epimutations at nearly 100% accuracy across cell types, developmental stages and species; applied to mouse and human blood it recapitulated the haematopoietic hierarchy and, in native mouse blood, identified about 250 haematopoietic stem cell clones. In human embryos it revealed early fate commitment at the four-cell stage [3]. Because the same epimutation barcodes can be read together with the transcriptome of one cell, a clone-stratified drift test is technically possible."
+        },
+        {
+          "heading": "Ageing atlases resolve the phenomenon, not its carriers",
+          "text": "EasySci profiled about 1.5 million single-cell transcriptomes and 400,000 chromatin accessibility profiles across mouse brains, defining over 300 subtypes and finding rare types that expand or deplete with age [4]. The Aging Fly Cell Atlas charted 163 cell types and found distinct cell-type-specific ageing patterns, with ribosomal gene expression the most conserved clock feature [5]. A sex-resolved mouse liver RNA and ATAC atlas across five age groups showed non-linear regulatory dynamics and emerging senotypes that binary young-old contrasts miss [6]. None of these atlases assigns cells to clones."
+        }
+      ],
+      "limitations": [
+        "Clone size and drift could both follow a third factor such as niche occupancy or DNA damage; longitudinal tracking of the same clones in vivo is needed to show that expansion precedes drift.",
+        "Epimutation barcodes may be lost or saturated in long-lived clones, compressing the apparent clone-size range and biasing any correlation with drift.",
+        "Solid tissues are polyclonal and lack the well-characterised driver mutations of blood; a clonal explanation may hold in haematopoiesis and fail in liver or brain, where clones are mostly small.",
+        "Post-mitotic cells such as neurons and oocytes carry no meaningful clone structure, so a cell-autonomous component could dominate there."
+      ],
+      "followups": [
+        "Measure per-cell identity-coherence drift in the EPI-Clone and MethylTree datasets and regress it on clone size and clonal age.",
+        "Transplant old expanded clones and young small clones from the same donor into a common niche and ask whether their drift trajectories diverge.",
+        "Test whether clearing expanded clones, or blocking the signals that favour them, lowers bulk drift scores in aged mice."
+      ],
+      "data_sources": [
+        "EPI-Clone single-cell DNA methylation and transcriptome datasets from mouse and human haematopoiesis (230,358 cells)",
+        "MethylTree benchmark and in vivo mouse and human blood lineage datasets",
+        "EasySci mouse brain ageing atlas (~1.5 million transcriptomes, 400,000 chromatin profiles)",
+        "Aging Fly Cell Atlas (single-nucleus transcriptomes of 163 Drosophila cell types across adult age)",
+        "Sex-resolved mouse liver RNA and ATAC ageing atlas (five age groups)"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "ageing",
+        "lineage tracing",
+        "cell identity",
+        "single-cell atlas",
+        "clonal haematopoiesis"
+      ],
+      "related": [
+        "MOL-19-34",
+        "MOL-19-36"
+      ]
+    },
+    {
+      "id": "MOL-19-29",
+      "refs": [
+        "E02906",
+        "C10764",
+        "X12317",
+        "C10362",
+        "X20778",
+        "K00175",
+        "X09944"
+      ],
+      "title": "Atlas cell-type richness follows an ecology-like Poisson log-normal abundance law",
+      "card_short": "Cell-type abundance as a species curve",
+      "card_text": "Ecology predicts how many species a survey will miss from the shape of the species-abundance distribution. Applied to cell atlases, the same logic says that 'rare cell types' and the total number of cell types are largely a function of how many cells were sampled, and can be extrapolated.",
+      "significance_if_true": "Cell atlases are increasingly judged by how many cell types they catalogue, and new rare types are routinely claimed from modest datasets. If cell-type abundance follows the same Poisson log-normal law that describes species abundance, atlas completeness becomes a quantifiable quantity: one can estimate how many types a tissue still hides, compare atlases fairly and set sampling targets. It also reframes rarity, because many rare types would be expected tail events of one continuous distribution rather than discrete, special cell states. That changes how atlases should be annotated and how human and biodiversity atlases should be compared.",
+      "conjecture": "Within a tissue, cell-type abundances follow a Poisson log-normal distribution, so the number of molecularly defined cell types discovered and the fraction of singleton types are predictable from the number of cells sampled; rarefaction curves of independent atlases of the same tissue should collapse onto one curve, and this curve should extrapolate to the cell-type richness of a much deeper reference of that tissue.",
+      "summary": "Atlas builders count cell types, yet the count depends on scale: 133 cortical types were defined from 23,822 cells in two mouse areas [6], while the whole mouse brain atlas lists 34 classes, 338 subclasses, 1,201 supertypes and 5,322 clusters from about 4.0 million quality-controlled cells plus 4.3 million MERFISH-profiled cells [3]. The Human Lung Cell Atlas integrates 49 datasets, 2.4 million cells and 486 individuals and reports rare and previously undescribed types [2], and the cross-species Brain Cell Atlas pools over 26.3 million cells or nuclei from 70 human and 103 mouse studies [4]. There is no quantitative theory of what such counts mean.\n\nEcology has one. Using more than a billion species observations across 39 taxonomic classes, Callaghan et al. showed that the sampled species-abundance distribution changes shape as sampling grows, revealing an underlying distribution best fitted by a Poisson log-normal for almost all classes; the fraction of species unveiled falls with the true number of species and rises with the number of individuals sampled [1]. The Biodiversity Cell Atlas makes the comparison explicit by treating cell types as units of diversity across the tree of life [7], and a whole-body vertebrate atlas in Danionella cerebrum shows what thorough sampling of one organism looks like [5].\n\nThe new claim is that the same law governs cell types and is testable now. If true, the number of cell types is a sampling-dependent quantity: atlases of one tissue at different depths should share one abundance distribution, and the fitted curve should predict how many new types a deeper atlas will add.",
+      "evidence": [
+        {
+          "heading": "Ecology's sampling-dependent abundance law",
+          "text": "Callaghan et al. analysed more than one billion observations from the Global Biodiversity Information Facility covering 39 taxonomic classes from 1900 to 2019. As sampling effort rose, the shape of the sampled species-abundance distribution changed and revealed the underlying one; the fraction of species unveiled for a class decreased with the total number of species in that class and increased with the number of individuals sampled, with birds fully unveiled. The best statistical fit for almost all classes was the Poisson log-normal distribution [1]."
+        },
+        {
+          "heading": "Atlas counts grow with sampling depth",
+          "text": "Tasic et al. defined 133 transcriptomic cell types from 23,822 cells sampled from two distant areas of adult mouse cortex [6]. The whole mouse brain atlas combined about 7 million single-cell RNA-seq profiles (about 4.0 million after quality control) with roughly 4.3 million MERFISH cells and resolved 34 classes, 338 subclasses, 1,201 supertypes and 5,322 clusters [3]. It also reported a dorsal-ventral asymmetry: dorsal regions contain fewer but highly divergent neuronal types, ventral regions more numerous and closely related types."
+        },
+        {
+          "heading": "Rare types and deep integration",
+          "text": "The integrated Human Lung Cell Atlas combines 49 datasets into 2.4 million cells from 486 individuals and provides a consensus re-annotation that includes rare and previously undescribed cell types [2]. The Brain Cell Atlas integrates 70 human and 103 mouse studies, over 26.3 million cells or nuclei, and identifies rare populations such as PCDH9-high microglia with region-dependent regulatory differences [4]. In both cases the appearance of rare types tracks the number of donors and cells, as a sampling-dependent tail would predict."
+        },
+        {
+          "heading": "One organism, thoroughly sampled",
+          "text": "Danionella cerebrum, a miniature transparent teleost, allowed region-stratified single-cell RNA sequencing across the adult body mapped with spatial transcriptomics, yielding a whole-vertebrate cell-type atlas with conserved neural types and connective-tissue programmes [5]. The Biodiversity Cell Atlas proposes phylogenetically informed standards to compare cell-type diversity across eukaryotic species [7]. Such whole-body references provide the deep-sample anchor needed to extrapolate how many types shallower atlases of the same tissue have missed."
+        }
+      ],
+      "limitations": [
+        "Cell types are not species: annotations depend on clustering resolution, marker choice and platform, so the number of types can be inflated or deflated by technical granularity.",
+        "Log-normal abundance patterns and neutral theory have been debated in ecology; clonal expansion and selection in tissues could produce heavier tails than log-normal.",
+        "Cell sampling in atlases is not random: dissociation and nuclear capture depend on cell size and cell type, which tilts the apparent abundance distribution.",
+        "A mixture of genuinely discrete rare populations, such as specialised neuroendocrine cells, could look like a second mode and violate the single log-normal assumption."
+      ],
+      "followups": [
+        "Fit Poisson log-normal models to cluster-size distributions of the HLCA, the whole mouse brain atlas and the Aging Fly Cell Atlas, and compare predicted unseen-type counts with held-out validation sets.",
+        "Rarefy each atlas to a common depth and test whether clusters that replicate in independent studies are over-represented among residuals from the fitted distribution.",
+        "Ask whether regions with flatter predicted abundance curves, such as ventral brain, show different richness-versus-sampling slopes."
+      ],
+      "data_sources": [
+        "Human Lung Cell Atlas (HLCA): 2.4 million cells, 486 individuals",
+        "Allen Brain Cell Atlas: whole mouse brain scRNA-seq (~4 million cells) and MERFISH (~4.3 million cells)",
+        "Brain Cell Atlas: over 26.3 million cells or nuclei from 70 human and 103 mouse studies",
+        "Danionella cerebrum whole-body atlas (region-stratified scRNA-seq and spatial transcriptomics)",
+        "Aging Fly Cell Atlas (163 cell types across adult age) for a second-species test"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cell atlas",
+        "cell-type diversity",
+        "abundance distribution",
+        "sampling",
+        "rare cell types",
+        "ecology"
+      ],
+      "bridge": "Ecology: species abundance distributions and rarefaction for unsampled diversity",
+      "related": [
+        "MOL-19-35"
+      ]
+    },
+    {
+      "id": "MOL-19-30",
+      "refs": [
+        "G00989",
+        "T01621",
+        "T02651",
+        "T02939",
+        "T02298",
+        "X11672",
+        "K00089"
+      ],
+      "title": "Many 'hybrid' cell states in imaging-based spatial atlases are segmentation admixtures",
+      "card_short": "Hybrid states or segmentation ghosts?",
+      "card_text": "Spatial transcriptomics assigns molecules to cells by segmentation. Where cells overlap or lie in dense tissue, one segmented 'cell' can carry transcripts from two cell types. Some claimed intermediate or hybrid states may therefore be artefacts, testable by re-segmentation.",
+      "significance_if_true": "Hybrid cell states, such as epithelial-mesenchymal intermediates or macrophage-tumour double-positive cells, are often headline findings of spatial atlases and are used to argue for plasticity and drug resistance. If a material share of them are molecular admixtures from segmentation, then claims about differential expression, neighbourhood influence and ligand-receptor signalling in dense tissue are partly channel artefacts. Correcting them would sharpen cell-state biology and set a reporting standard for spatial atlases, much as doublet filtering did for dissociated single-cell data.",
+      "conjecture": "In imaging-based spatial transcriptomics of dense tissues, many cells annotated as transitional, hybrid or cross-lineage states are segmentation admixtures: their state signature is predictable from local cell crowding and neighbouring cell types, scales with the over-merge rate of the segmentation method, and disappears after three-dimensional-aware segmentation or neighbourhood admixture correction.",
+      "summary": "Imaging-based spatial transcriptomics resolves molecules but must decide which cell each molecule belongs to, and recent work shows how much rests on that decision. Re-analysis across tissues and platforms found that segmentation errors confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions, frequently dominating results, and proposed matrix factorization of local molecular neighbourhoods to isolate the admixtures, as in doublet filtering [1]. Two-dimensional segmentation of three-dimensional tissue produces vertical spatial doublets in which one segmented cell contains transcripts of several cell types [2]. A benchmark of 11 methods on 15 datasets across five technologies and 12 tissue types found large variation and showed that segmentation choice shapes cell-type specificity, transcript contamination and ligand-receptor inference [3].\n\nStates first found in dissociated single cells, such as the MITF-high and AXL-high malignant states present in every melanoma analysed by Tirosh et al. [7], cannot be segmentation artefacts; states seen only in imaging-based spatial data have not passed that filter. We conjecture that a measurable share of reported hybrid states falls in the second class and is predictable from geometry. Misassigned transcripts are a mixture drawn from specific neighbours, so an admixture state should carry two coherent programmes in proportions matching the local neighbourhood. Tools to test this exist: probabilistic segmentation from cell simulation [4], transcript-aware segmentation [5], and segmentation-free classification from subcellular transcript topology [6].",
+      "evidence": [
+        {
+          "heading": "Segmentation error shapes downstream biology",
+          "text": "Mitchel et al. re-analysed spatial transcriptomics data from multiple tissues and platforms and found that segmentation errors currently confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions; the impact of misassigned molecules can be striking and frequently dominates results. They showed that matrix factorization of local molecular neighbourhoods can identify and isolate these molecular admixtures, drawing an explicit analogy to doublet filtering in single-cell RNA sequencing [1]."
+        },
+        {
+          "heading": "Vertical doublets from 2D segmentation",
+          "text": "Tiesmeyer et al. noted that although imaging-based spatial transcriptomics localises transcripts in three dimensions, cell segmentation is usually performed in two dimensions. Spatial doublets stacked in the vertical dimension therefore yield segmented cells containing transcripts originating from more than one cell type. Their tool ovrlpy detects such overlapping cells, tissue folds and inaccurate segmentation by analysing the three-dimensional localisation of transcripts [2]."
+        },
+        {
+          "heading": "Method choice changes cell identities",
+          "text": "Martinez-de-Morentin et al. benchmarked 11 image-based, transcriptomics-based and multimodal segmentation methods on 15 datasets from five technologies and 12 tissue types; performance varied substantially across datasets and criteria, and segmentation choice shaped cell-type specificity, transcript contamination and ligand-receptor inference [3]. Proseg, which adapts methods from ab initio cell simulation, improved detection of difficult-to-segment tumour-infiltrating neutrophils and T cells and resolved CXCL13-positive CD8+ T cells as closer to tumour cells than their CXCL13-negative counterparts in renal cell carcinoma [4]. Baysor, which uses transcriptional composition jointly with morphology, could nearly double the number of cells relative to existing tools while reducing segmentation artefacts [5]."
+        },
+        {
+          "heading": "Segmentation-free alternatives and validated states",
+          "text": "Independent of image segmentation, Benjamin et al. classify cells at the subcellular level from transcriptomic and spatial context and use multiparameter persistent homology to find spatial relationships in a mouse model of lupus nephritis, validated by immunofluorescence [6]. By contrast, the MITF-high and AXL-high malignant cell states were found in dissociated single cells from 19 melanoma patients by Tirosh et al., where segmentation admixture cannot arise [7]. The contrast suggests a practical rule: hybrid states should be judged by whether they survive segmentation-free definition."
+        }
+      ],
+      "limitations": [
+        "Some hybrid states are real: macrophage-tumour cell fusion or phagocytosis of tumour material can produce genuine double-positive transcriptomes, so the hypothesis concerns the share attributable to admixture, not all such states.",
+        "Over-segmentation tends to split cells and dilute states rather than create hybrids, so the predicted effect is specific to merged-cell errors and may not generalise to all pipelines.",
+        "Crowding is correlated with real biology such as tumour nests and lymphoid aggregates, so a crowding signature could coincide with genuine niche-driven state transitions.",
+        "Matrix-factorization correction may remove genuine transitional cells that are transcriptionally intermediate; protein-level validation is needed.",
+        "The frequency of admixture varies with platform and tissue geometry, so effect sizes from one technology may not transfer to another."
+      ],
+      "followups": [
+        "Re-annotate a public tumour Xenium or CosMx dataset before and after three-dimensional-aware segmentation or admixture correction and measure the change in hybrid-state frequency.",
+        "Test whether cells of a claimed hybrid state are enriched for spatial overlap, high local transcript density and paired markers of adjacent cell types.",
+        "Compare states discovered only in imaging-based data with those defined by dissociated single-cell RNA-seq of the same tumour, before and after correction.",
+        "Build a hybrid-state audit that reports, for each claimed state, its predicted admixture fraction from local neighbourhood composition."
+      ],
+      "data_sources": [
+        "Imaging-based spatial transcriptomics datasets from the benchmark of 11 segmentation methods (15 datasets, 5 technologies, 12 tissue types)",
+        "Renal cell carcinoma imaging-based spatial transcriptomics data analysed with Proseg",
+        "MERFISH datasets with immunostained cell boundaries used to evaluate Baysor",
+        "Public Xenium and CosMx tumour and lymphoid tissue datasets"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cell segmentation",
+        "spatial transcriptomics",
+        "cell state",
+        "artefact",
+        "tumour microenvironment"
+      ],
+      "related": [
+        "MOL-19-33"
+      ]
+    },
+    {
+      "id": "MOL-19-31",
+      "refs": [
+        "M08290",
+        "X11932",
+        "X21432",
+        "C10764",
+        "X08614",
+        "T03012"
+      ],
+      "title": "Androgen receptor signalling represses female-biased regenerative states such as ASCL1+ hepatocytes",
+      "card_short": "Androgens brake regenerative states",
+      "card_text": "In mice, a pro-neural pioneer factor, ASCL1, marks a female-specific, regenerative-like hepatocyte state that disappears in old age. The hypothesis is that androgens actively suppress this and analogous reserve states in other organs, and that blocking androgen signalling can restore them.",
+      "significance_if_true": "Sex differences in ageing and regeneration are usually attributed to sex hormones acting on reproductive organs or on immunity. If androgens act as a broad brake on developmental-type regenerative programmes in parenchymal cells, then sex differences in tissue repair could be partly a hormonally gated cell state rather than a fixed property of the organ, and could be unlocked in men with existing androgen antagonists. It also gives the Hormone Cell Atlas a functional reading: scattered receptor-positive cells in non-classical organs would be gates on cell-state transitions.",
+      "conjecture": "The female-specific ASCL1+ regenerative-like hepatocyte state belongs to a broader class of developmental reserve states repressed by androgen receptor signalling: castration or androgen receptor blockade in aged male mice will increase ASCL1+ hepatocytes and analogous states in other organs and improve regeneration, whereas androgen exposure will extinguish them in females.",
+      "summary": "A lifespan- and sex-resolved single-cell multi-omic atlas of mouse liver, interrogating five age groups with RNA and ATAC, found continuous, nonlinear regulatory dynamics and a transient, female-specific activation of the pro-neural pioneer factor ASCL1 in hepatocytes entering a regenerative-like cell cycle; these cells were selectively lost in geriatric age [1]. In parallel, a single-cell atlas of over 2.3 million cells from 17 mouse tissues showed that sex-biased immune gene expression and populations such as group 2 innate lymphoid cells are modulated by androgens [2], and the Hormone Cell Atlas mapped 379 hormone and receptor genes across 14 million cells and nuclei from 47 human tissues to define hormone-producing and hormone-receiving cell types, including nonclassical sites of hormone expression [3]. Integrated lung atlases also recover gene modules linked to age, sex and body mass index [4].\n\nThe new step is to join these observations: androgens, through the androgen receptor, actively repress a class of developmental and regenerative cell states in parenchymal cells, of which female mouse ASCL1+ hepatocytes are one instance. This goes beyond the liver atlas, which describes the state without a mechanism, and beyond the sex atlas, which focuses on immune populations. The proposal that ageing is loss of the developmental grammar constraining cell identity offers a broader frame [5], and epimutation-based lineage tracing can test whether reserve states re-use lineage trajectories [6]. The decisive experiments are genetic gain and loss of androgen receptor signalling in aged mice, read out by single-cell transcriptomes of liver and other parenchymal organs.",
+      "evidence": [
+        {
+          "heading": "A female-specific ASCL1+ hepatocyte state",
+          "text": "Sarker et al. generated a lifespan- and sex-resolved single-cell multi-omic atlas of mouse liver integrating RNA and ATAC across five age groups. They found continuous, nonlinear regulatory dynamics that binary young-old contrasts miss, cell type-, zone-, age- and sex-resolved transcription-factor regulation, oscillatory metabolic programmes, emerging senotypes and extensive chromatin plasticity. Notably, they uncovered transient, female-specific activation of the pro-neural pioneer factor ASCL1, marking hepatocytes that enter a regenerative-like cell cycle and are selectively lost at geriatric age [1]."
+        },
+        {
+          "heading": "Androgens modulate sex-biased cell populations",
+          "text": "Li et al. built a single-cell transcriptomic atlas of more than 2.3 million cells from 17 tissues in Mus musculus to dissect sex and androgen effects. Sex-biased immune gene expression and immune cell populations, such as group 2 innate lymphoid cells, were modulated by androgens. Integration with UK Biobank data pointed to cellular targets and risk-gene enrichment in antigen presentation for sex-biased diseases, and the authors proposed the androgen pathway as a broad therapeutic strategy for sex-biased diseases [2]."
+        },
+        {
+          "heading": "The hormone-receiver atlas",
+          "text": "The Hormone Cell Atlas analysed 379 hormone and receptor genes in 14 million single cells and nuclei from 47 human tissues and mapped putative hormone-producing and hormone-receiving cell types, defining tissue-specific and cross-tissue endocrine signatures, nonclassical sites such as secretin in plasmacytoid dendritic cells, convergent hormone action and feedback loops [3]. Integrated lung atlases also find gene modules associated with demographic covariates including age, sex and body mass index [4]. Together these maps identify broad, non-canonical receiver populations that the hypothesis can query."
+        },
+        {
+          "heading": "Ageing as erosion of the identity grammar",
+          "text": "Yucel et al. propose that ageing reflects progressive decanalisation of mammalian cell identity: development writes a regulatory grammar through global chromatin programmes, maintenance is local and imperfect, and the balance between PRC2 repression and opposing H3K4/36 methylation and RNA polymerase II binding erodes with age, with age-associated methylation gain concentrated at PRC2-bound low-methylated regions [5]. MethylTree reconstructs lineage from DNA methylation epimutations at near 100% accuracy and can be read together with phenotype from the same single cell, so the lineage origin of reserve states can in principle be tested [6]."
+        }
+      ],
+      "limitations": [
+        "The ASCL1+ state may reflect chromatin remodelling with no functional regeneration; whether these hepatocytes complete division or restore function after injury is unknown.",
+        "Androgen effects on the liver are partly indirect, through pituitary growth hormone and metabolism, and androgen receptor expression in hepatocytes is low; a castration effect could be mediated systemically.",
+        "Mouse oestrous cycles and the single time point of sampling confound female-specific states; per-cell hormone levels and cycle stage were not resolved in the atlas.",
+        "The state is transient and rare, so a failure to detect it after castration in aged males would not easily distinguish absence from rarity.",
+        "Human translation is untested: human hepatocytes may not activate ASCL1, and antiandrogen therapy in men could produce different hepatic responses."
+      ],
+      "followups": [
+        "Treat aged male mice with castration or an androgen receptor antagonist such as enzalutamide and quantify ASCL1+ hepatocytes by single-cell RNA-seq and immunostaining before and after partial hepatectomy.",
+        "Give dihydrotestosterone to young females and test for loss of ASCL1+ hepatocytes and of regenerative capacity.",
+        "Check androgen receptor binding and chromatin accessibility at the ASCL1 locus in hepatocytes across sex and age using the public ATAC data.",
+        "Survey other sex-resolved ageing atlases for female-biased pro-neural or developmental transcription-factor states and test whether they carry androgen-response elements."
+      ],
+      "data_sources": [
+        "Sex- and lifespan-resolved mouse liver RNA and ATAC atlas (five age groups)",
+        "Mouse single-cell atlas of 17 tissues for sex and androgen effects (2.3 million cells)",
+        "Hormone Cell Atlas (hormonecellatlas.org.uk): 14 million cells and nuclei, 47 human tissues, 379 hormone and receptor genes",
+        "UK Biobank (for sex-biased disease risk-gene enrichment)",
+        "Integrated Human Lung Cell Atlas (age, sex and BMI gene modules)"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "sex differences",
+        "androgens",
+        "cell state",
+        "liver ageing",
+        "hormone atlas",
+        "regeneration"
+      ],
+      "bridge": "Immunoendocrinology: androgen-gated immune states applied to parenchymal reserve cells",
+      "related": [
+        "MOL-19-28"
+      ]
+    },
+    {
+      "id": "MOL-19-32",
+      "refs": [
+        "X14468",
+        "T02248",
+        "T01655",
+        "X26203",
+        "X10394",
+        "T03012"
+      ],
+      "title": "Plasma cell-free RNA reports cell turnover flux, not standing cell abundance in the atlas",
+      "card_short": "cfRNA as a turnover flux meter",
+      "card_text": "Cell-free RNA in blood is assigned to cell types of origin using atlas signatures. But what determines how much a cell type contributes? Likely its rate of death and clearance, its turnover flux, rather than how many cells exist. If true, cfRNA reads the dynamic atlas, not the static one.",
+      "significance_if_true": "Cell-free RNA is promoted as a non-invasive biopsy of the body's cell types. If its cell-type composition is weighted by turnover, then cfRNA and cfDNA are not diluted atlases but complementary measurements: cfRNA would report which cell populations are turning over and could be used to monitor cell loss in organ damage, infection and ageing. It would explain why short-lived cells dominate the plasma transcriptome and would change how disease signals, including early preeclampsia signatures attributed to specific cell types, are interpreted.",
+      "conjecture": "In healthy individuals, the cell-type composition of plasma cell-free RNA is proportional to the absolute turnover flux of each cell type (cells lost per unit time, summed over the body) rather than to its abundance or RNA mass in the atlas; therefore cfRNA cell-type fractions should track known turnover rates across cell types and shift with clearance or tissue injury in a predictable direction.",
+      "summary": "Cell-free RNA (cfRNA) in plasma can be assigned to tissues and to cell types of origin: Vorperian et al. defined cell-type signature scores using the Tabula Sapiens atlas, tissue atlases and the Human Protein Atlas RNA consensus to infer which cell types contribute to cfRNA in disease [2], and a recent review sets out computational frameworks for cell-type inference from cell-free nucleic acids [3]. Clinically, cfRNA from 404 blood samples of 199 pregnant mothers showed marked changes between normotensive and preeclamptic mothers early in gestation, enriched for genes specific to neuromuscular, endothelial and immune cell types, yielding an 18-gene panel measured at 5 to 16 weeks [1].\n\nThese analyses implicitly treat a cell type's contribution to plasma as a proxy for its presence or mass. We propose instead that plasma is a flow-through compartment: transcripts enter mainly from cells that die, are shed or are cleared, so the contribution of a cell type should scale with its turnover flux. The same logic is standard in river ecology, where drifting organisms sample production rather than standing stock. The consequence is testable inside public data: across cell types, cfRNA origin scores should follow a turnover-weighted model rather than a cell-number-weighted model, and perturbed plasma (pregnancy, infection, cytoreduction) should move in the direction predicted by changed turnover. DNA-based lineage tools could extend the inference to clonal turnover, since somatic epimutations barcode blood clones [5,6] and postzygotic mutations are shared across 54 tissue and cell types in 948 donors [4].",
+      "evidence": [
+        {
+          "heading": "Cell-type origin inferred from cfRNA",
+          "text": "Vorperian et al. extended tissue-of-origin analysis of liquid biopsies to cell-type-of-origin analysis: they used the Tabula Sapiens atlas, individual tissue transcriptomic atlases and the Human Protein Atlas RNA consensus dataset to define cell-type signature scores that infer which cell types contribute to cell-free RNA across diseases [2]. A 2025 review describes the respective strengths of cell-free DNA and cell-free RNA by diagnostic use case and the computational frameworks that use single-cell transcriptomic definitions to infer cell-type contributions from cell-free nucleic acids [3]."
+        },
+        {
+          "heading": "Early systemic cfRNA signature in preeclampsia",
+          "text": "Moufarrej et al. analysed 404 blood samples from 199 pregnant mothers and found that cfRNA expression changes between normotensive and preeclamptic mothers were marked and stable early in gestation, well before symptoms. The changes were enriched for genes specific to neuromuscular, endothelial and immune cell types and tissues, and supported an 18-gene panel measured between 5 and 16 weeks of gestation [1]. In a turnover-weighted view, such early signals would indicate altered cell loss or clearance rather than increased cell mass alone."
+        },
+        {
+          "heading": "Two DNA layers: clonal barcodes and shared mutations",
+          "text": "Rockweiler et al. built a multitissue atlas of postzygotic mutations spanning 54 tissue and cell types from 948 donors; nearly half of the variation in mutation burden among tissue samples was explained by measured technical and biological effects and 9% by donor-specific effects, with type and predicted impact varying across tissues and prenatal development [4]. EPI-Clone showed that one subset of CpG sites tracks differentiation while another accumulates stochastic epimutations usable as clonal barcodes, profiling 230,358 single cells in mouse and human haematopoiesis [5]. MethylTree rebuilt the haematopoietic hierarchy from epimutations and found about 250 stem-cell clones in native mouse blood [6]."
+        }
+      ],
+      "limitations": [
+        "Cell-type signature scores depend on marker choice and on reference atlas completeness; a type with a poor signature can be missed irrespective of turnover.",
+        "Cell-free RNA abundance also depends on mRNA stability, ribonuclease protection and input from circulating cells such as platelets and neutrophils, which could mimic turnover weighting.",
+        "Turnover rates for most human cell types are poorly measured, so the predicted ranking rests on sparse lineage-tracing and radiocarbon estimates.",
+        "Plasma cfRNA is dominated by haematopoietic cells and, in pregnancy, trophoblast; tissue-specific cfRNA may need injury to appear.",
+        "The causal direction is ambiguous: failed clearance can raise cfRNA without increased cell death."
+      ],
+      "followups": [
+        "Fit cfRNA cell-type scores from public plasma datasets against cell-turnover rates from lineage tracing and radiocarbon dating, and compare with cell-number-weighted predictions.",
+        "Block phagocytic clearance in mice and test whether cfRNA composition shifts as a turnover-weighted model predicts.",
+        "Test whether early preeclampsia cfRNA signals remit with treatments that reduce syncytiotrophoblast shedding or endothelial damage.",
+        "Use EPI-Clone or MethylTree methylation barcodes in plasma cfDNA to see whether expanded blood clones contribute disproportionately to cfRNA."
+      ],
+      "data_sources": [
+        "Preeclampsia cfRNA dataset (404 plasma samples, 199 pregnant mothers) and its 18-gene panel",
+        "Tabula Sapiens single-cell atlas (reference for cell-type signature scores)",
+        "Human Protein Atlas RNA consensus dataset (cell-type marker reference)",
+        "Multitissue postzygotic mutation atlas (54 tissue and cell types, 948 donors)",
+        "EPI-Clone and MethylTree single-cell methylation datasets (mouse and human blood)"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cell-free RNA",
+        "liquid biopsy",
+        "cell turnover",
+        "cell atlas",
+        "deconvolution"
+      ],
+      "bridge": "Ecology: drift sampling measures production flux, not standing stock",
+      "related": [
+        "MOL-19-28"
+      ]
+    },
+    {
+      "id": "MOL-19-33",
+      "refs": [
+        "X09018",
+        "G01174",
+        "C00051",
+        "G01929",
+        "M01053",
+        "K00089",
+        "T02800"
+      ],
+      "title": "At glioma recurrence, loss of differentiation is a clonal sweep and the mesenchymal shift polyclonal",
+      "card_short": "Clonal sweep vs niche switch",
+      "card_text": "At glioma recurrence, cells either lose lineage differentiation and turn proliferative, or acquire a mesenchymal-like state. Perhaps only the first is driven by expanding genetically altered clones, while the second is a reversible, macrophage-niche switch occurring in many clones at once.",
+      "significance_if_true": "Glioma cell states are candidate therapeutic targets, and it matters whether a recurrent high-grade state marks a clone that has escaped therapy or a plastic response of many clones to a changed microenvironment. Distinguishing a clonal sweep from a polyclonal niche switch predicts different treatments: clone-directed therapy for the first, microenvironment-directed reprogramming for the second. It would also help reconcile conflicting longitudinal studies of glioma recurrence and give a template for reading paired primary-recurrent atlases in other cancers.",
+      "conjecture": "At glioma recurrence, the two malignant state changes have distinct clonal architectures: loss of lineage differentiation with increased proliferation reflects expansion of genetically altered clones, whereas the mesenchymal-like shift arises polyclonally within many clones at macrophage-rich niches; clone-resolved spatial maps will show mesenchymal cells from multiple clones co-localizing with macrophages.",
+      "summary": "Studies of glioma recurrence disagree on whether malignant cell states follow a predictable trajectory. In IDH-mutant gliomas, Johnson et al. profiled 75 temporally separated tumours from 35 patients and identified two transition patterns: at recurrence, some tumours showed reduced lineage differentiation and more proliferative malignant cells, enriched in gliomas with acquired recurrence-associated genetic events, whereas increased mesenchymal-like state abundance occurred independently of acquired genetic alterations and coincided with elevated macrophage expression [1]. In IDH-wild-type glioblastoma, Spitzer et al. examined matched primary and recurrent tumours from 59 patients: the predominant malignant state differed between most pairs, no state was exclusive to either time point and trajectories were inconsistent across the cohort, though malignant state abundance mirrored the tumour microenvironment [2].\n\nIn IDH-mutant glioma, low-grade tumours are organised by brain anatomy, with a white-gray matter junction crossed preferentially by oligodendrocyte-progenitor-like malignant cells, whereas high-grade tumours show hypoxia-associated structure [3]. Glioma states can be heritable along lineage trees, with hierarchical architecture in IDH-mutant glioma and plastic architecture in IDH-wild-type glioblastoma [4], yet clonally related tumour cells can diversify transcriptionally [5].\n\nThe hypothesis: clonal architecture decides the route, a clonal sweep for loss of differentiation and a polyclonal niche switch for the mesenchymal shift. Tests need clone-resolved spatial transcriptomics via CRISPR recording with Slide-seq [5] or combinatorial barcoding [7], with melanoma states as benchmark [6].",
+      "evidence": [
+        {
+          "heading": "Two transition patterns in IDH-mutant glioma",
+          "text": "Johnson et al. integrated single-nucleus transcriptomes, chromatin accessibility and bulk DNA and RNA sequencing from 75 temporally separated gliomas from 35 patients with oligodendroglioma and astrocytoma. Malignant states resembled stages of normal glial-neuronal lineage development or a reactive mesenchymal-like state, with distinct chromatin accessibility profiles. At recurrence, reduced lineage differentiation and more proliferative malignant cells were enriched in tumours that acquired genetic events, whereas increased mesenchymal-like state abundance occurred independently of acquired genetic alterations and coincided with elevated macrophage expression [1]."
+        },
+        {
+          "heading": "No single trajectory across glioblastoma",
+          "text": "Spitzer et al. analysed matched primary and recurrent IDH-wild-type glioblastomas from 59 patients with single-nucleus RNA sequencing and bulk DNA sequencing. The most consistent change was a lower malignant cell fraction at recurrence with a reciprocal increase in glial and neuronal cell types. The predominant malignant cell state differed between most matched pairs, but no state was exclusive to or highly enriched at either time point and there was no consistent longitudinal trajectory across the cohort, although specific trajectories were enriched in subsets of patients [2]."
+        },
+        {
+          "heading": "Anatomy- and hypoxia-driven spatial structure",
+          "text": "Hoefflin et al. combined spatial transcriptomics and spatial proteomics of IDH-mutant gliomas across histological grades. In low-grade tumours, spatial organisation was shaped by brain anatomy: a functional white-gray matter junction restricted cortical invasion and was preferentially traversed by oligodendrocyte-progenitor-like malignant cells. Intermediate-grade tumours were largely disorganized with few recurring interactions, and high-grade tumours showed hypoxia-associated structure resembling IDH-wild-type glioblastoma [3]. The local niche, not only the clone, therefore tracks state."
+        },
+        {
+          "heading": "Heritable states and clone-resolved spatial tools",
+          "text": "Chaligne et al. profiled DNA methylation, transcriptome and genotype within the same glioma cells and measured state heritability from high-resolution lineage trees, finding heritable malignant states with hierarchical architecture in IDH-mutant glioma versus plastic architecture in IDH-wild-type glioblastoma [4]. SPACE-seq combines CRISPR lineage recording with Slide-seq and revealed intratumour transcriptional diversification among clonally related cells [5]. SpaceBar uses a 96-barcode combinatorial library to trace clones within imaging-based spatial transcriptomics [7]. In melanoma, Tirosh et al. found malignant cells in MITF-high and MITF-low/AXL-high states in every tumour [6]."
+        }
+      ],
+      "limitations": [
+        "Bulk DNA sequencing cannot resolve clone-specific states; a mesenchymal shift could look polyclonal when only one or a few clones with subclonal alterations expanded.",
+        "Macrophage-rich niches may be consequences rather than causes, because mesenchymal glioma cells may recruit macrophages.",
+        "Mouse xenograft or organotypic models used for clone-resolved tracing may not reproduce the human glioma microenvironment and immune context.",
+        "Lineage barcodes record history, not regulatory state; a shared barcode does not prove shared chromatin state across cells.",
+        "Radiation and temozolomide alter both clonal composition and myeloid infiltration, confounding the two routes at recurrence."
+      ],
+      "followups": [
+        "Apply SPACE-seq or SpaceBar in patient-derived glioma models and test whether mesenchymal-state cells at invasive edges share barcodes with non-mesenchymal cells in the same tumour.",
+        "Correlate per-clone mesenchymal abundance with local macrophage density across regions of a recurring tumour.",
+        "Deplete macrophages or block candidate ligands in glioma models and test whether mesenchymal-state abundance falls without changes in clonal composition.",
+        "Stratify longitudinal human recurrence data by clonal architecture and test for the predicted route-specific trajectories."
+      ],
+      "data_sources": [
+        "Longitudinal IDH-mutant glioma snRNA-seq and chromatin accessibility cohort (75 tumours, 35 patients)",
+        "Matched primary and recurrent IDH-wild-type glioblastoma cohort (59 patients)",
+        "Spatial transcriptomics and proteomics atlas of IDH-mutant glioma across grades",
+        "SPACE-seq and SpaceBar clone-resolved spatial transcriptomics datasets",
+        "Human glioma DNA methylation and transcriptome lineage-tree datasets"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "glioma",
+        "lineage tracing",
+        "cell state",
+        "spatial transcriptomics",
+        "tumour evolution"
+      ],
+      "related": [
+        "MOL-19-30",
+        "MOL-19-28"
+      ]
+    },
+    {
+      "id": "MOL-19-34",
+      "refs": [
+        "X11079",
+        "G01173",
+        "X25533",
+        "X10394",
+        "M08726",
+        "T03012",
+        "X08614"
+      ],
+      "title": "Organoids accumulate mitotic epimutation age faster than their transcriptomes mature",
+      "card_short": "Organoids: mitotic age vs stage",
+      "card_text": "Organoids are judged mature by how closely they resemble primary fetal or adult cells. If stochastic DNA methylation epimutations tick with cell divisions, organoid cells may be epigenetically old relative to their transcriptional stage. Maturation and mere proliferation would then be separable.",
+      "significance_if_true": "Organoids are used to model human development and, increasingly, ageing, and fidelity is judged by mapping them to primary atlases. If the mitotic epimutation age of organoid cells is decoupled from their transcriptional stage, organoid age becomes ambiguous: a cerebral organoid could be epigenetically old while transcriptionally fetal, which would mislead organoid models of ageing and any use of organoid age as a readout. Measuring both clocks would separate maturation from proliferation and show which protocols truly age cells.",
+      "conjecture": "In human organoids, stochastic DNA methylation epimutations accumulate with cell divisions while the transcriptome stays at the fetal stage of its primary counterpart, so epimutation-clock age and atlas-mapped developmental stage diverge: organoid cells will be old relative to their transcriptional stage, and protocols that advance maturation will move the transcriptome without resetting the epimutation clock.",
+      "summary": "Human organoids are now benchmarked against primary cell atlases. An integrated atlas of 36 datasets spanning 26 neural-organoid protocols, with more than 1.7 million cells, mapped organoid cells to developing human brain references and estimated transcriptomic similarity between primary and organoid counterparts across protocols [1]; an endoderm-derived organoid atlas of 218 samples and nearly one million cells harmonised annotations by mapping to primary tissue counterparts [2]. These maps show degrees of maturity, but maturity is defined only by transcriptomic resemblance to a developmental stage.\n\nEpimutations offer a different axis. In plants, stochastic DNA methylation changes at a subset of cytosines behave as a clock, orders of magnitude faster than DNA-based clocks and able to date branching over years to centuries [3]. In mammals, a subset of CpG sites undergoes stochastic epimutations that serve as digital barcodes of clonal identity, which EPI-Clone extracts together with differentiation-informative methylation from single cells [4]; MethylTree reconstructs lineage from them at near 100% accuracy [6]. If these epimutations tick with divisions, prolonged organoid culture, in which a subpopulation of lineages keeps dividing symmetrically [5], should accumulate epimutation age.\n\nThe new claim is that this mitotic age diverges from transcriptional stage. If so, mature and old become separable in organoids, and epimutation age counts divisions rather than developmental time. Because cell identity may depend on a developmental regulatory grammar that erodes with age [7], the test is whether maturation interventions rewrite that grammar or merely tick the clock.",
+      "evidence": [
+        {
+          "heading": "Organoid atlases score maturity by resemblance only",
+          "text": "He et al. integrated 36 single-cell transcriptomic datasets spanning 26 protocols into a human neural organoid cell atlas of more than 1.7 million cells; mapping to developing human brain references identified which primary cell types and states are generated in vitro and estimated transcriptomic similarity between primary and organoid counterparts across protocols [1]. Xu et al. integrated 218 samples and nearly one million cells across endoderm-derived organoid models, harmonising annotations by mapping to primary tissue counterparts [2]. Both atlases quantify maturity solely as transcriptomic proximity to a primary stage."
+        },
+        {
+          "heading": "Epimutations as clocks and barcodes",
+          "text": "Yao et al. showed that stochastic DNA methylation changes at a subset of cytosines in plant genomes behave as a clock, orders of magnitude faster than DNA-based clocks and able to recapitulate known topologies and branching times in Arabidopsis thaliana and the clonal seagrass Zostera marina [3]. In mammals, EPI-Clone showed that one subset of CpG sites reflects cellular differentiation, while another undergoes stochastic epimutations usable as digital barcodes of clonal identity, read at single-CpG resolution from single cells across 230,358 cells in mouse and human haematopoiesis [4]."
+        },
+        {
+          "heading": "Lineage and time information in epimutations",
+          "text": "MethylTree reconstructed lineage histories at near 100% accuracy across cell types, developmental stages and species from single-cell genome-wide DNA methylation, recapitulating the haematopoietic differentiation hierarchy, identifying early fate commitment at the four-cell stage in human embryos, and resolving about 250 haematopoietic stem cell clones in native mouse blood [6]. Its accuracy shows that epimutation patterns retain quantitative, time-ordered information, which is the property an epimutation clock needs."
+        },
+        {
+          "heading": "Unchecked division in organoids and the identity grammar",
+          "text": "Lindenhofer et al. performed whole-tissue lineage tracing with genomic DNA barcoding in three-dimensional human cerebral organoids and found that individual stem-cell clones produce progeny on a vastly variable scale, because a subpopulation of lineages retains symmetrically dividing cells; lineage sizes then adjusted after chemical ablation or genetic restriction [5]. Such sustained division is the regime in which replication-linked epimutations should accumulate. Separately, ageing has been proposed as erosion of the developmental regulatory grammar constraining cell identity [7], so maturity could be a property of that grammar and need not follow division count."
+        }
+      ],
+      "limitations": [
+        "Whether mammalian epimutations are coupled to cell divisions rather than to chronological time in vitro is not established; if they tick with time, months in culture could still age cells.",
+        "Clock sites identified in blood or plants may not be clock-like in neural or endodermal lineages, so the choice of CpGs could generate an apparent decoupling.",
+        "Differences in cell composition across protocols, such as the fraction of cycling progenitors, confound bulk comparisons; single-cell measurement is required.",
+        "A stalled epigenome could arise because maturation needs missing cues, such as microglia or vasculature, rather than because the clocks are decoupled.",
+        "Mapping organoids to primary references is limited by incomplete sampling of human developmental stages."
+      ],
+      "followups": [
+        "Measure single-cell DNA methylation and transcriptome in neural and intestinal organoids across time points and protocols to compare epimutation-clock age with atlas-mapped stage.",
+        "Test whether in vivo transplantation or microglial co-culture advances the transcriptomic stage with or without a change in epimutation clock age.",
+        "Identify CpG sets that are clock-like in organoid lineages and test whether they tick per division in lineage-traced cultures.",
+        "Compare epimutation-clock age of long-term organoid lines with their bulk DNA-methylation clock age to see whether the two clocks diverge."
+      ],
+      "data_sources": [
+        "Human neural organoid cell atlas (36 datasets, 26 protocols, over 1.7 million cells)",
+        "Human endoderm-derived organoid cell atlas (218 samples, nearly one million cells)",
+        "EPI-Clone single-cell methylation datasets (mouse and human haematopoiesis)",
+        "Epimutation-clock datasets from Arabidopsis thaliana and Zostera marina (plant benchmark)",
+        "Public single-cell multiome methylation and RNA-seq datasets of developing human brain references"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "organoids",
+        "cell atlas",
+        "DNA methylation",
+        "epimutation",
+        "developmental staging"
+      ],
+      "bridge": "Plant evolutionary genetics: epimutation clock as a mitotic age ruler for organoids",
+      "related": [
+        "MOL-19-28",
+        "MOL-19-33"
+      ]
+    },
+    {
+      "id": "MOL-19-35",
+      "refs": [
+        "M05142",
+        "T01824",
+        "G01328",
+        "X14194",
+        "X10394",
+        "T03012"
+      ],
+      "title": "Interindividual cell-type proportion variation is organised by developmental lineage motifs",
+      "card_short": "Lineage motifs shape proportion variation",
+      "card_text": "Across people, the proportions of some cell types rise and fall together, and genetic variants shift the abundance of particular cell states. The hypothesis is that these coordinated shifts follow the developmental lineage tree: cell types born from a shared committed progenitor covary as a module.",
+      "significance_if_true": "Differences in cell-type composition between people are linked to disease risk, but the units of that variation are unknown. If composition varies along developmental lineage motifs rather than one cell type at a time, then genetic effects on cell abundance should be read at the level of a lineage module, and disease risk variants acting on one member should be tested on its clade partners. This would connect developmental lineage trees to population-scale single-cell genetics and change how cell-composition biomarkers and csaQTLs are interpreted.",
+      "conjecture": "Cell-type proportions covary across individuals in modules that match developmental lineage motifs, groups of fates produced together by a committed progenitor, rather than function or tissue: types within a motif will correlate positively across donors and share genetic effects, so a csaQTL acting on one member shifts its motif partners, and inter-individual correlation decays with lineage-tree distance.",
+      "summary": "Single-cell studies of many individuals show that cell-type proportions and states vary coordinately. Using tensor decomposition (scITD) across cell types in 115 people with lupus and 83 with COVID-19, Mitchel et al. found multicellular axes of interindividual variation linked to disease severity and lupus nephritis [2]. Genotype-neighbourhood association analysis in blood from 969 individuals found five loci shifting the abundance of immune cell states; rs3003-T (P = 1.96 x 10-11) associates with more natural killer cells expressing tumour necrosis factor response programmes and colocalises with psoriasis risk [3]. Single-cell eQTL mapping in over 500,000 memory T cells from 259 individuals showed about one-third of 6,511 cis-eQTLs act through continuous states such as cytotoxicity and regulatory capacity [4].\n\nThese observations are usually read by cell function or disease; development offers another unit. Tran, Askary and Elowitz introduced Lineage Motif Analysis to find overrepresented patterns of cell fates on lineage trees as signatures of committed progenitors or extrinsic interactions, applied it to zebrafish and rat retina and early mouse embryos, and linked lineage motifs to adaptive evolutionary variation of retinal cell type proportions [1]. Epimutation-based lineage tracing can now resolve clonal trajectories and lineage biases in human haematopoiesis [5,6].\n\nThe new claim is that the coordinated, heritable component of proportion variation is organised by these motifs: proportion correlations should decay with lineage-tree distance, and a variant shifting one lineage-restricted output should shift its clade partners together rather than map to one state.",
+      "evidence": [
+        {
+          "heading": "Lineage motifs as developmental modules",
+          "text": "Tran, Askary and Elowitz introduced Lineage Motif Analysis, a method that recursively identifies statistically overrepresented patterns of cell fates on lineage trees as candidate signatures of committed progenitor states or extrinsic interactions. Applying it to published datasets revealed spatial and temporal organisation of cell fate commitment in zebrafish and rat retina and early mouse embryonic development, and comparative analysis across vertebrate species suggested that lineage motifs facilitate adaptive evolutionary variation of retinal cell type proportions [1]."
+        },
+        {
+          "heading": "Coordinated multicellular variation across individuals",
+          "text": "Mitchel et al. developed scITD to identify common axes of interindividual variation by considering joint expression variation across cell types, using Tucker tensor decomposition. Applied to single-cell RNA-seq from 115 people with lupus and 83 with COVID-19, it identified coordinated cellular activity linked to disease severity and phenotypes such as lupus nephritis [2]. In memory T cells from 259 individuals, about one-third of 6,511 cis-eQTLs had effects mediated by continuous multimodally defined cell states, notably cytotoxicity and regulatory capacity [4]."
+        },
+        {
+          "heading": "Genetic control of cell-state abundance",
+          "text": "Rumker et al. introduced GeNA to identify cell-state abundance quantitative trait loci without predefining cell states. In a genome-wide survey of peripheral blood single-cell RNA-seq from 969 individuals they identified five independent loci associated with shifts in the relative abundance of immune cell states; rs3003-T (P = 1.96 x 10-11) associated with increased abundance of natural killer cells expressing TNF response programmes and colocalised with increased psoriasis risk [3]. Such loci are typically mapped to a single state, not to a set of developmentally linked states."
+        },
+        {
+          "heading": "Clone-resolved lineages supply the tree",
+          "text": "EPI-Clone extracted clonal differentiation trajectories across tens of individuals and 230,358 single cells in mouse and human haematopoiesis; in humans, clones with and without driver mutations formed a spectrum of age-related clonal expansions with similar lineage biases [5]. MethylTree reconstructed lineage at near 100% accuracy, recapitulated the haematopoietic differentiation hierarchy in mouse and human blood, and identified about 250 haematopoietic stem cell clones in native mouse blood [6]. Both provide the lineage structure needed to test whether proportion variation follows lineage trees."
+        }
+      ],
+      "limitations": [
+        "Lineage motifs were defined in retina, brain and embryos; for adult human tissues the trees are only partly resolved, so mapping of types to motifs may be ambiguous.",
+        "Proportion estimates from single-cell RNA-seq are noisy and depend on dissociation and capture; correlated technical noise can create apparent covariation across similar cell types.",
+        "Functional modules such as cytotoxic lymphocytes are also related by lineage, so lineage distance and function are confounded.",
+        "A variant acting on one cell state could shift its partners through niche competition or feedback rather than through a shared progenitor.",
+        "Cell-type proportion heritability may be small relative to technical variability, limiting power in cohorts of a few hundred donors."
+      ],
+      "followups": [
+        "Estimate the correlation matrix of cell-type proportions across donors in large PBMC cohorts and test whether its blocks match haematopoietic lineage clades or functional groups.",
+        "For csaQTLs such as rs3003-T, test whether the same allele shifts the abundance of lineage-sister states of the associated natural killer state.",
+        "Use EPI-Clone or MethylTree lineage trees from the same individuals to test whether proportions of cells within a clade covary.",
+        "Extend Lineage Motif Analysis to adult human tissues with clone-resolved trees, such as skin and colon, and test whether motifs predict variant effects on proportions."
+      ],
+      "data_sources": [
+        "GeNA peripheral blood scRNA-seq cohort (969 individuals) with csaQTL summary statistics",
+        "scITD lupus (115 persons) and COVID-19 (83 persons) multi-cell-type scRNA-seq datasets",
+        "Memory T-cell single-cell eQTL dataset (over 500,000 cells, 259 individuals)",
+        "EPI-Clone and MethylTree clonal lineage datasets in mouse and human haematopoiesis",
+        "Zebrafish, rat retina and mouse embryo lineage-tree datasets used for Lineage Motif Analysis"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cell atlas",
+        "cell-type proportions",
+        "lineage tracing",
+        "genetics",
+        "single-cell eQTL"
+      ],
+      "bridge": "Developmental lineage motifs applied to population single-cell genetics",
+      "related": [
+        "MOL-19-36",
+        "MOL-19-28"
+      ]
+    },
+    {
+      "id": "MOL-19-36",
+      "refs": [
+        "G01328",
+        "X14194",
+        "T01824",
+        "C10764",
+        "X23196",
+        "G01929"
+      ],
+      "title": "Many cell-state abundance QTLs act by shifting expression-defined states, not cell numbers",
+      "card_short": "State QTLs that are expression shifts",
+      "card_text": "Genetic studies now report variants that change the abundance of a cell state. But states are defined by marker expression. A variant that changes state markers can move cells across the state boundary without changing how many cells exist, masquerading as a composition effect.",
+      "significance_if_true": "Cell-state abundance QTLs are being colocalised with disease risk to argue that genetic risk acts through cellular composition. If a sizeable share of these signals are expression-defined reclassification rather than changed cell numbers, then some disease mechanisms inferred from cell composition are misassigned, and the design of single-cell genetic studies must include state-invariant anchors. The result would set a standard for causal interpretation of cell-atlas genetics and affect which variants are followed up as cell-number targets.",
+      "conjecture": "Many cell-state abundance QTLs change where cells sit along continuous, expression-defined state axes rather than how many cells exist; because states are defined by marker expression, such regulatory variants masquerade as abundance effects. Re-anchoring states to state-invariant markers will abolish or invert a sizeable share of reported csaQTLs and their disease colocalisations.",
+      "summary": "Single-cell cohorts now link genetic variants to shifts in cell-state abundance. In blood from 969 individuals, GeNA found five independent loci associated with shifts in the relative abundance of immune cell states, including rs3003-T, associated with more TNF-programme natural killer cells and colocalising with psoriasis risk [1]. scITD likewise finds coordinated interindividual axes of variation across cell types in lupus and COVID-19 [3].\n\nThese results assume that a state is a discrete entity whose count changes. Yet single-cell eQTL mapping in over 500,000 memory T cells from 259 individuals showed around one-third of 6,511 cis-eQTLs are mediated by continuous, multimodally defined cell states such as cytotoxicity and regulatory capacity; at some loci independent eQTL variants had opposing cell-state relationships; and continuous states explained more eQTL variation than discrete CD4 versus CD8 categories [2]. If a variant changes expression of genes that define a state, cells can be reclassified without any change in survival or proliferation.\n\nThe conjecture is that this misclassification is a large, quantifiable share of csaQTLs, not a minor caveat. Atlases linking gene modules to age, sex or body mass index face the same concern [4]. Master transcription factors reshape chromatin and expression across haematopoietic differentiation, and their sensitive regions are strongly enriched for blood cell phenotype heritability [5]; glioma states are epigenetically encoded and heritable [6]. A genetic effect on the state axis is plausible. The test is to re-estimate state abundance with independent anchors and count how many csaQTLs and colocalisations survive.",
+      "evidence": [
+        {
+          "heading": "Cell-state abundance QTLs in blood",
+          "text": "Rumker et al. introduced Genotype-Neighborhood Associations (GeNA) to identify cell-state abundance QTLs without predefined cell states. In a genome-wide survey of peripheral blood single-cell RNA-seq from 969 individuals it found five independent loci associated with shifts in the relative abundance of immune cell states. For example, rs3003-T (P = 1.96 x 10-11) associated with increased abundance of natural killer cells expressing TNF response programmes, and this csaQTL colocalised with increased risk for psoriasis, an autoimmune disease that responds to anti-TNF agents [1]."
+        },
+        {
+          "heading": "One-third of cis-eQTLs are state-mediated",
+          "text": "Nathan et al. modelled eQTLs at single-cell resolution in more than 500,000 unstimulated memory T cells from 259 Peruvian individuals. Around one-third of 6,511 cis-eQTLs had effects mediated by continuous, multimodally defined cell states such as cytotoxicity and regulatory capacity; at some loci independent eQTL variants had opposing cell-state relationships; and continuous states explained more variation than conventional categories such as CD4+ versus CD8+. Autoimmune variants were enriched in cell-state-dependent eQTLs, including risk variants near ORMDL3 and CTLA4 [2]."
+        },
+        {
+          "heading": "Coordinated multicellular axes across individuals",
+          "text": "Mitchel et al. developed scITD, a Tucker tensor decomposition that identifies common axes of interindividual variation from joint expression variation across cell types. In single-cell RNA-seq from 115 persons with lupus and 83 with COVID-19 it identified coordinated cellular activity linked to disease severity and phenotypes such as lupus nephritis, and implicated signalling pathways likely to mediate coordination between cell types [3]. Such axes are often read as cell-intrinsic state shifts, which could equally arise from movement along a continuous state manifold."
+        },
+        {
+          "heading": "Atlas modules, TF-sensitive heritability, epigenetic states",
+          "text": "The Human Lung Cell Atlas, spanning 2.4 million cells from 486 individuals, recovered gene modules associated with age, sex and body mass index [4]. Perturb-multiome profiling across haematopoietic differentiation showed that variants within transcription-factor-sensitive accessible chromatin regions, although representing under 0.3% of the genome, are enriched roughly 100-fold for blood cell phenotype heritability [5]. In gliomas, transcriptional cell states are encoded epigenetically and show measurable heritability, with hierarchical versus plastic architecture in IDH-mutant versus IDH-wild-type tumours [6]. Genetic effects on the state axis are therefore biologically plausible."
+        }
+      ],
+      "limitations": [
+        "Not all csaQTLs are false: clonal haematopoiesis and survival genes certainly change true cell abundance; the hypothesis concerns the fraction mediated by state-boundary reclassification.",
+        "State definitions vary with clustering resolution and marker set, and the true state structure is itself uncertain.",
+        "Independent anchors such as surface protein can also be state-dependent in expression, so an apparent rescue may still be confounded.",
+        "Single-cell genetic cohorts comprise hundreds to about a thousand donors, so many csaQTLs are underpowered for reclassification analyses.",
+        "Colocalisation with disease risk is not causality; reclassification could remove colocalisation even when the variant acts on the same pathway."
+      ],
+      "followups": [
+        "Re-derive state abundance from CITE-seq protein markers and from state-invariant gene modules in the GeNA and comparable blood cohorts, and compare csaQTL signals before and after.",
+        "Test at rs3003-T whether the TNF-response state shift is accompanied by a change in natural killer cell number measured with lineage markers independent of TNF programme expression.",
+        "Simulate genotypes that act on state-defining gene expression and quantify the fraction of spurious csaQTLs as a function of state-boundary sharpness and cohort size.",
+        "Ask whether disease colocalisations such as psoriasis at rs3003-T survive state re-anchoring."
+      ],
+      "data_sources": [
+        "GeNA peripheral blood single-cell RNA-seq cohort (969 individuals) and csaQTL summary statistics",
+        "Population-scale PBMC scRNA-seq cohorts with genotypes, such as OneK1K (982 donors)",
+        "Single-cell eQTL summary statistics for memory T cells (over 500,000 cells, 259 individuals)",
+        "Integrated Human Lung Cell Atlas (2.4 million cells, 486 individuals; age, sex and BMI modules)",
+        "Perturb-multiome chromatin accessibility and expression datasets in haematopoietic differentiation"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cell state",
+        "single-cell eQTL",
+        "cell composition",
+        "genetics",
+        "causal inference"
+      ],
+      "bridge": "Epidemiology: exposure misclassification applied to cell-state abundance QTLs",
+      "related": [
+        "MOL-19-35",
+        "MOL-19-30"
+      ]
+    }
+  ]
+}

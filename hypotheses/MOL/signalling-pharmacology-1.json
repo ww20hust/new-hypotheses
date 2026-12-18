@@ -1,0 +1,591 @@
+{
+  "chapter": "signalling-pharmacology",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MOL-20-01",
+      "refs": [
+        "M05454",
+        "M05329",
+        "S00122",
+        "R01055",
+        "X07911",
+        "T00265"
+      ],
+      "title": "ERK pulse frequency or cumulative dose? The downstream memory time constant decides",
+      "card_short": "ERK code set by memory constant",
+      "card_text": "Whether cells read ERK pulses by counting frequency or by summing dose may depend on one number: how long ERK-dependent transcriptional memory lasts relative to the gap between pulses. Below a critical interval, pulses summate and frequency information is lost.",
+      "significance_if_true": "Resolves why the same MAPK cascade appears to use frequency coding in one epithelium and dose integration in stem cells and T cells: it would turn ERK dynamics from a descriptive phenomenon into a quantitative decoder with a measurable parameter. Clinically, it predicts when intermittent or pulsatile ERK-directed dosing will be decoded differently from continuous exposure, and when frequency-selective schedules gain an advantage. It also gives a general rule for how transcriptional condensates filter temporal signals.",
+      "conjecture": "At fixed total ERK dose, cells read pulses by frequency only when the inter-pulse interval exceeds the decay constant of ERK-dependent transcriptional memory; shorter intervals summate and only cumulative dose matters. The crossover interval, not cell identity, separates frequency-governed mammary acinar fate from dose-governed pluripotency exit and T cell activation.",
+      "summary": "ERK activity is pulsatile in single cells, and several studies tie pulse pattern to fate, yet the literature disagrees on which feature of the pattern matters. In MCF10A acini the average frequency of non-periodic ERK pulses separates proliferation, quiescence, survival and death, and forcing pulse frequency optogenetically changes whether inner cells survive [1]. In mouse embryonic stem cells, by contrast, the duration, amplitude or oscillatory character of ERK activity alone did not govern exit from pluripotency; the sum of ERK activity over time did, and cells retained a memory of earlier pulses whose duration depended on the pulse [2]. In T cells, activation likewise tracked the cumulative amount of ERK activity, while the frequency of ERK pulses scaled with LCK activity at the plasma membrane [3].\n\nWe propose that these are two regimes of one decoder. A downstream accumulator with a finite memory time constant will integrate pulses whose spacing is shorter than that constant and will resolve individual pulses only when spacing exceeds it. Transcriptional condensates have been proposed to provide exactly such adaptation, memory and persistence [4], and a dual-fidelity analysis of RAS-MAPK relay shows that mutual information alone misses distributional features of the output [5]. The prediction is that the crossover interval is a molecular property: it should shift with perturbations of the memory mechanism and should be the same across cell types once their memory constants are matched. Measurement caveats matter too: ERK translocation reporters partly sense CDK2 and inflate apparent pulsing unless corrected [6].",
+      "evidence": [
+        {
+          "heading": "Frequency governs fate in mammary acini",
+          "text": "In MCF10A acini, single-cell imaging showed that proliferation, quiescence, survival and death map onto the average frequency of non-periodic ERK pulses: high frequency during early growth with rapid motility and proliferation, lower frequency with quiescence, and during lumen formation coordinated multicellular ERK waves with high frequency in outer surviving cells and low frequency in inner dying cells [1]. Optogenetic entrainment of ERK pulses causally linked high frequency to inner-cell survival, and acini carrying PIK3CA H1047R had increased ERK pulse frequency and inner-cell survival [1]."
+        },
+        {
+          "heading": "Dose integration and pulse memory in stem cells and T cells",
+          "text": "In mouse embryonic stem cells, long-term quantification of ERK and AKT dynamics with optogenetic manipulation showed that duration, amplitude or type of ERK dynamics alone did not predict exit from pluripotency, whereas the sum of ERK activity over time did; cells retained memory of previous ERK pulses for a time depending on pulse length, and FGF receptor/AKT dynamics counteracted ERK-induced exit [2]. In T cells activated through defined TCR-antigen affinities, intermediate-affinity antigens elicited pulsatile ERK activity at different frequencies, yet activation correlated with cumulative ERK activity; ERK pulsing frequency depended on LCK activity at the plasma membrane, amplitude was set by MEK, and MLKs and RAFs shaped upstream LAT-containing signalling condensates [3]."
+        },
+        {
+          "heading": "Decoding, fidelity and reporter caveats",
+          "text": "Transcriptional condensates are proposed as temporal signal integrators that could decode amplitude, duration and frequency through adaptation, memory and persistence, but a mechanistic account of decoding is still missing [4]. An information-theoretic analysis distinguishing informational fidelity (mutual information) from geometric fidelity (inverse 2-Wasserstein distance) found that coherent feed-forward loops can score well on both, whereas feedback architectures reduce informational fidelity to improve geometric fidelity, and that joint consideration of the two better characterises RAS-MAPK relay than mutual information alone [5]. On the measurement side, the widely used ERK kinase translocation reporter also partially reports CDK2 activity, unlike the FRET sensor EKAREN5, so cell-cycle progression can masquerade as ERK pulses unless corrected computationally [6]."
+        }
+      ],
+      "limitations": [
+        "The three datasets come from different cell types, species and reporters; cell-type differences in ERK-responsive transcription factors could mimic a change in memory time constant.",
+        "Reporter artefacts differ between studies: kinase translocation reporters carry CDK2 crosstalk, whereas FRET sensors such as EKAREN5 do not, so part of the apparent frequency difference may be technical [6].",
+        "Memory demonstrated over minutes to hours in optogenetic stem-cell experiments need not correspond to the slower transcriptional or condensate memory proposed as the decoder [2,4].",
+        "Optogenetic ERK activation bypasses upstream Ras and may generate pulse shapes and durations that differ from physiological growth-factor-driven pulses.",
+        "A fixed total ERK dose may not be achievable experimentally across very different frequencies, so dose and pattern can remain partly confounded."
+      ],
+      "followups": [
+        "Measure the decay of ERK-dependent transcriptional memory by pulse-chase in MCF10A acini, mouse embryonic stem cells and T cells, and test whether the measured constant predicts the frequency-versus-integral crossover interval.",
+        "Perturb candidate memory effectors (immediate-early gene products, ERK phosphatases, condensate-forming transcription factors) and ask whether the crossover interval shifts accordingly.",
+        "Deliver pulse trains of identical total ERK dose but varying interval in one cell type and score fate, to remove cell-identity confounds.",
+        "Test whether intermittent MEK inhibitor dosing creates inter-pulse intervals that fall on either side of the measured constant, and whether this predicts rebound versus sustained suppression."
+      ],
+      "data_sources": [
+        "GEO: single-cell time-lapse imaging and RNA-seq datasets from MCF10A acinar morphogenesis, mouse ESC ERK/AKT optogenetic and T cell TCR-activation studies",
+        "BioImage Archive (EBI): raw live-cell imaging datasets of ERK biosensor experiments",
+        "Expression Atlas and Human Protein Atlas: cell-type expression of ERK phosphatases and immediate-early genes used to estimate candidate memory constants"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "kinase signalling",
+        "ERK dynamics",
+        "signal decoding",
+        "optogenetics",
+        "information theory"
+      ],
+      "bridge": "Computation & Engineering: information theory; Brain, Mind & Behaviour: neural coding",
+      "related": [
+        "MOL-20-03"
+      ]
+    },
+    {
+      "id": "MOL-20-02",
+      "refs": [
+        "X09716",
+        "M00527",
+        "S00185",
+        "X06585",
+        "M00832",
+        "K00097"
+      ],
+      "title": "Inhibitor-induced kinase degradation filters which resistance mutations can establish",
+      "card_short": "Degradation filters kinase resistance",
+      "card_text": "Some kinase inhibitors make their target kinase easier for the cell to destroy. This hidden activity may select against a class of resistance mutations that activate the kinase, so resistance to degrading inhibitors must arise from different variants than resistance to purely competitive ones.",
+      "significance_if_true": "Anticipating resistance before it appears in patients is a central aim of kinase drug discovery. If inhibitor-induced degradation actively removes the most easily selected resistance variants, then the propensity of a compound to destabilise its target is a design parameter that predicts the breadth and durability of the resistance spectrum. It would join two literatures, deep mutational resistance profiling and drug-induced protein turnover, and suggest that abundance readouts, not only proliferation, belong in resistance screens.",
+      "conjecture": "Inhibitors that destabilise their kinase will select resistance away from variants that increase catalytic-domain dynamics or the active state, because those same variants speed inhibitor-triggered clearance. Resistance will instead arise from variants that rigidify the inhibited conformation or disable degradation.",
+      "summary": "Two recent lines of work describe opposite faces of the same kinase-ligand interaction. A chemical-proteomic survey showed that kinase inhibitors frequently cause selective loss of their target kinase: profiling 98 kinases against 1,570 inhibitors uncovered 160 instances of inhibitor-induced destabilisation, and study of LYN, BLK and RIPK2 showed that the inhibitor drives the kinase into a state that endogenous degradation machinery clears more efficiently [1]. Deep mutational profiling of about 3,500 Src variants against four ATP-competitive inhibitors showed that resistance arises throughout the catalytic domain, including a top-face cluster in the N-terminal lobe whose mutation relieves autoinhibition by increasing catalytic-domain dynamics, lowers inhibitor affinity and hyperactivates the kinase [2].\n\nEach study treated the other's dimension as noise: the mutational scan scored net proliferation, not kinase abundance, and the degradation survey did not map resistance. We connect them. If the state that triggers clearance is a destabilised or active-biased conformation, then the very mutations that erode inhibitor binding by loosening the domain will also mark the kinase for destruction, so resistant clones emerge only from variants that escape both inhibition and clearance. A precedent for state-gated drug binding is asciminib and TEL-ABL, where identical ABL sequences differ in sensitivity because oligomerisation-driven autophosphorylation at Tyr89 dismantles the autoinhibited conformation the drug engages [3]. Confirmation would be a resistance screen against a destabilising inhibitor in which resistant variants cluster away from the dynamics-increasing class.",
+      "evidence": [
+        {
+          "heading": "Kinase inhibitors can trigger target degradation",
+          "text": "A dynamic abundance screen of 98 kinases after perturbation with 1,570 kinase inhibitors revealed 160 selective instances of inhibitor-induced kinase destabilisation [1]. Kinases prone to this effect were frequently annotated as HSP90 clients, implicating chaperone deprivation, but detailed dissection of LYN, BLK and RIPK2 showed a shared logic in which the inhibitor induces a kinase state that endogenous degradation machinery clears more efficiently, through ligand-induced changes in cellular activity, localisation or higher-order assemblies, from direct engagement or network effects [1]."
+        },
+        {
+          "heading": "Resistance mutations act through catalytic-domain dynamics",
+          "text": "Profiling about 3,500 single-site Src kinase mutants against four ATP-competitive inhibitors placed resistance mutations throughout the catalytic domain, not only at inhibitor contact residues [2]. Residues that regulate phosphotransferase activity were prone to resistance; notably, a resistance-prone cluster on the top face of the N-terminal lobe contributes to autoinhibition by reducing catalytic-domain dynamics, and mutating it conferred resistance by lowering inhibitor affinity while promoting kinase hyperactivation [2]. Part of the resistance landscape therefore rests on excursions away from the autoinhibited, low-dynamics state."
+        },
+        {
+          "heading": "Conformation, ubiquitylation and chaperones set clearance",
+          "text": "In TEL-ABL and BCR-ABL the ABL kinase sequence is identical, yet the allosteric inhibitor asciminib is much less effective against TEL-ABL, which forms higher-order oligomers and trans-autophosphorylates Tyr89 in the SH3 domain; unphosphorylated TEL-ABL is intrinsically sensitive, and Tyr89 phosphorylation dismantles the autoinhibited conformation that asciminib engages [3]. Cell-intrinsic signalling pathways also counteract targeted degradation of BRD4 and CDK9: PARG inhibition promotes TRIP12-mediated K29/K48-branched ubiquitylation of BRD4 by aiding chromatin dissociation and ternary-complex formation, whereas HSP90 inhibition acts after ubiquitylation [4]. HSP90 inhibitors ganetespib and luminespib carry distinctive off-target kinase pharmacology that changed across the optimisation series [5], and dependency screens found expression-based features to be the top biomarkers in most predictive models [6]."
+        }
+      ],
+      "limitations": [
+        "The four ATP-competitive inhibitors used in the Src scan [2] may not lie among the 160 destabilising inhibitor-kinase pairs [1], so the predicted depletion may be absent simply because those ligands do not induce degradation.",
+        "HSP90-client status is a competing explanation: kinases whose stability depends on HSP90 may be depleted globally by any perturbation, which would not require an inhibitor-specific conformational state.",
+        "Inhibitor-induced loss measured in one cell background and at fixed concentrations may reflect altered translation or cell health rather than selective proteasomal clearance.",
+        "The proliferation-based Src scan cannot distinguish a variant that is inhibited but degraded from one that is resistant and stable; abundance must be measured directly.",
+        "Network effects, such as degradation of an interacting partner, could reduce kinase abundance indirectly and would not be variant-specific."
+      ],
+      "followups": [
+        "Repeat the Src deep mutational scan with kinase abundance readouts for both a destabilising and a non-destabilising inhibitor, and ask whether resistance variants are depleted in the dynamics-increasing top-face class.",
+        "Ask whether resistance mutations to a destabilising inhibitor (for example LYN or RIPK2 ligands) lie in the ubiquitin-proteasome system or are stability-enhancing variants rather than dynamics residues.",
+        "Test whether a stabilising, inactive-state inhibitor protects the kinase from clearance induced by a second, destabilising ligand.",
+        "Check in patient-derived resistance samples whether mutations at inhibitor-induced degradation targets mirror the class predicted by the screen."
+      ],
+      "data_sources": [
+        "PRIDE/ProteomeXchange: quantitative proteomics datasets from the 98-kinase x 1,570-inhibitor abundance screen",
+        "MaveDB: deep mutational scanning fitness scores for Src catalytic-domain variants",
+        "DepMap and PRISM: dependency and drug-sensitivity profiles for kinase inhibitor-treated cancer cell lines",
+        "TCGA and gnomAD: somatic and germline variation at kinase-domain dynamics residues across cancers"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "kinase signalling",
+        "drug resistance",
+        "targeted protein degradation",
+        "conformational dynamics",
+        "HSP90"
+      ],
+      "related": [
+        "MOL-20-05",
+        "MOL-20-07"
+      ]
+    },
+    {
+      "id": "MOL-20-03",
+      "refs": [
+        "M03668",
+        "X13632",
+        "S00382",
+        "M00606",
+        "X04470",
+        "X08600"
+      ],
+      "title": "GRK-biased beta2-adrenergic agonists may lower glucose through an endosomal ERK pool",
+      "card_short": "Endosomal ERK behind GRK-biased agonists",
+      "card_text": "New beta2-adrenergic agonists that prefer GRK coupling improve glucose handling without the cardiac cAMP burden. Their metabolic effect may come from a spatially separate endosomal ERK pool, not from the plasma membrane, which would make receptor internalisation essential to their activity.",
+      "significance_if_true": "Biased agonism at GPCRs is usually framed as a choice between G protein and beta-arrestin. If GRK-preferring agonists work because they route the beta2-adrenergic receptor into an endosomal ERK pool, then location bias is the operative dimension, not transducer bias alone. This would explain how a beta2 agonist can lower blood glucose while avoiding cardiac and muscular side effects, provide a screenable biomarker (endosomal ERK) for next-generation agonists, and suggest that drugs blocking receptor internalisation can antagonise a pathway they were not designed to touch.",
+      "conjecture": "The GRK-preferring beta2-adrenergic receptor agonists that improve hyperglycaemia and obesity act through an endosome-restricted receptor-Gs-RAF-MEK-ERK pool rather than plasma-membrane signalling; blocking receptor endocytosis or removing the relevant GRK will abolish their glucose-lowering activity while leaving plasma-membrane cAMP signalling and the cardiac risk profile unchanged.",
+      "summary": "beta2-adrenergic receptor agonists modulate glucose uptake, but clinical development in type 2 diabetes and obesity has been limited by Gs/cAMP-driven cardiac effects and beta-arrestin-dependent desensitisation. Using virtual screening and chemical evolution, a recent study developed beta2-adrenergic receptor agonists that preferentially couple to GRKs; they performed well in preclinical models of hyperglycaemia and obesity, showed lower potential for cardiac and muscular side effects than standard beta2 agonists and incretin mimetics, and a lead candidate was well tolerated in a placebo-controlled trial [1]. GRK2 was reported to be essential for receptor-mediated glucose uptake, but the route from GRK coupling to glucose transport was left open.\n\nWork on the same receptor suggests a route. Targeted ERK biosensors showed that beta2-adrenergic receptor signalling produces ERK activity at endosomes but not at the plasma membrane, requiring endosome-localised Gs and ligand-stimulated endocytosis; this axis feeds nuclear ERK, MYC expression and proliferation [2]. GRKs translocate to endosomes after GPCR stimulation, and GRKs restricted to plasma membrane or endosomes give different ERK profiles depending on the biased ligand [3]; phosphorylation barcodes can encode such differences [4], and GRK-knockout cells place GPCRs under distinct GRK subsets [5].\n\nThe conjecture is that GRK-preferring agonists owe their metabolic efficacy to the endosomal pool: they should engage the internalised receptor and drive glucose uptake through endosomal ERK. Confirmation would be an endocytosis-deficient receptor in adipocytes or hepatocytes showing loss of glucose uptake despite intact cAMP.",
+      "evidence": [
+        {
+          "heading": "GRK-biased agonists separate glucose uptake from cardiac risk",
+          "text": "GRK2 is essential for beta2-adrenergic receptor-mediated glucose uptake, but beta2-receptor agonists are poor clinical candidates for glycaemic management because of Gs/cyclic AMP-induced cardiac effects and beta-arrestin-dependent desensitisation [1]. Ligand-based virtual screening and chemical evolution yielded pathway-selective beta2-adrenergic receptor agonists that prefer GRK coupling; they performed well in preclinical models of hyperglycaemia and obesity, showed a lower potential for cardiac and muscular side effects than standard beta2-receptor agonists and incretin mimetics, and the lead candidate had favourable pharmacokinetics and was well tolerated in a placebo-controlled clinical trial [1]."
+        },
+        {
+          "heading": "The beta2-adrenergic receptor produces ERK only from endosomes",
+          "text": "Using subcellularly targeted ERK activity biosensors, beta2-adrenergic receptor signalling was found to induce ERK activity at endosomes but not at the plasma membrane [2]. This pool depended on active, endosome-localised Gs and required ligand-stimulated receptor endocytosis; the endosomal Gs-RAF-MEK axis propagated activity into the nucleus, and selective inhibition of endosomal receptor and Gs signalling blunted nuclear ERK activity, MYC gene expression and cell proliferation [2]. The endosomal pool is therefore a distinct, pharmacologically separable output of the same receptor."
+        },
+        {
+          "heading": "GRKs, location and phosphorylation barcodes",
+          "text": "GRK2, GRK3, GRK5 and GRK6 translocated to endosomes after stimulation of CXCR3 or other GPCRs, with distinct recruitment patterns to plasma membrane and endosomes depending on the biased ligand; engineered plasma-membrane- or endosome-restricted GRKs produced different signalling profiles, and each GRK had a distinct effect on beta-arrestin engagement, internalisation and downstream ERK activation [3]. At CXCR3, different chemokines generated different phosphorylation barcodes that altered beta-arrestin 2 conformation, and phosphosite-deficient receptor mutants produced distinct chemotactic profiles [4]. In HEK293 cells lacking combinations of GRK2/3/5/6, twelve GPCRs separated into GRK2/3-regulated and GRK2/3/5/6-regulated subsets [5]."
+        },
+        {
+          "heading": "Degrading the receptor as an orthogonal test",
+          "text": "Bispecific GPCR-TfR1 targeting chimeras (GTACs) drive endocytosis and lysosomal degradation of several GPCRs, including BILF1, RXFP1 and CCR6, achieving complete inhibition of receptor signalling, including constitutive signalling, with one to two orders of magnitude greater potency than conventional antibody antagonists [6]. Applied to the beta2-adrenergic receptor, such degraders would remove both surface and endosomal pools and therefore separate hypotheses that depend on the endosomal receptor from those that depend on loss of surface cAMP signalling."
+        }
+      ],
+      "limitations": [
+        "Endosomal receptor-Gs-ERK signalling was demonstrated in cultured cells with targeted biosensors [2]; adipocytes and hepatocytes, the relevant metabolic cells, may route the receptor differently.",
+        "GRK preference is a spectrum; GRK-biased compounds may still produce enough plasma-membrane Gs/cAMP signalling to drive glucose uptake through canonical cAMP pathways.",
+        "The published agonists were selected for GRK coupling, not for endosomal localisation; their bias could reflect reduced phosphorylation at other sites rather than enhanced endosomal signalling.",
+        "The receptor is also reported to signal from other compartments and to transactivate other receptors, which could supply ERK without receptor endocytosis.",
+        "A lower cardiac side-effect potential in preclinical models and a small clinical trial does not establish absence of cardiac effects in patients."
+      ],
+      "followups": [
+        "Express endocytosis-deficient receptor mutants or use dynamin inhibitors in primary adipocytes and hepatocytes and ask whether GRK-preferring agonists still stimulate glucose uptake.",
+        "Image an endosome-targeted ERK biosensor together with GLUT4 translocation in metabolic cells exposed to GRK-biased agonists versus standard agonists.",
+        "Test whether endosomal Gs inhibition (for example with a nanobody) or lysosome-targeted receptor degradation phenocopies or abolishes the metabolic effect.",
+        "Compare the phosphorylation barcode written by GRK-biased agonists on the receptor and ask which phosphosites are required for endosomal retention."
+      ],
+      "data_sources": [
+        "GPCRdb: ligand bias, receptor mutation and G-protein coupling data for the beta2-adrenergic receptor and other class A GPCRs",
+        "ChEMBL: pharmacology and selectivity data for beta2-adrenergic agonists and GRK-biased series",
+        "GEO: transcriptomic datasets from adipose tissue, hepatocytes and skeletal muscle treated with beta2-adrenergic agonists",
+        "PDB and EMDB: receptor-Gs complex structures for modelling endosomal-state conformations"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "GPCR",
+        "biased agonism",
+        "GRK",
+        "ERK",
+        "location bias",
+        "type 2 diabetes"
+      ],
+      "related": [
+        "MOL-20-01"
+      ]
+    },
+    {
+      "id": "MOL-20-04",
+      "refs": [
+        "U00535",
+        "X00557",
+        "C09288",
+        "M08472",
+        "E02382",
+        "E03279"
+      ],
+      "title": "Tumour-resident bacteria set the capacity for adaptive resistance to KRAS inhibitors",
+      "card_short": "Bacteria gate KRAS-inhibitor resistance",
+      "card_text": "Adaptive reactivation of wild-type RAS limits KRAS G12C inhibitors, and the RTKs that drive it are not always EGFR. An intratumoral bacterium, Peptostreptococcus stomatis, activates ERBB2 independently of EGFR and may supply that missing input in colorectal cancer.",
+      "significance_if_true": "Adaptive feedback reactivation is the main reason most patients derive little durable benefit from KRAS G12C inhibitors, and current explanations invoke RTKs from the tumour cell's own genome and stroma. If a specific resident bacterium provides the reactivating input, then resistance has an external, modifiable source. That would link tumour microbiome composition to the durability of a targeted therapy, suggest microbiome biomarkers for patient selection, and open combination strategies in which antibacterial or adhesin-blocking agents act as adjuvants to KRAS inhibitors.",
+      "conjecture": "Intratumoral Peptostreptococcus stomatis supplies an EGFR-independent ERBB2-MAPK input that feeds wild-type RAS reactivation during KRAS G12C inhibitor treatment, so colorectal tumours with high P. stomatis load will show a shorter duration of response, and blocking the bacterial FBA-integrin alpha6/beta4 interaction will delay adaptive resistance and extend inhibitor efficacy.",
+      "summary": "KRAS G12C inhibitors give promising initial responses, but most patients fail durably; adaptive feedback reactivation of RAS-MAPK signalling is a leading explanation. Mechanistic work showed that upstream feedback activation of wild-type RAS, rather than a shift of KRAS G12C into its GTP-bound state, is sufficient to restore MAPK signalling, and that multiple RTKs, not only EGFR, can supply this input even in colorectal cancer [1]. Separately, KRAS G12C inhibitors promote mislocalisation of Scribble, suppress Hippo-YAP signalling and induce MRAS, which complexes with SHOC2 to reactivate MAPK [2]. A third identified a KRAS-miR-222-ETS1-miR-301a-RASH3D19 loop that promotes EGFR dimerisation and showed that deleting RASH3D19 sensitises pancreatic and colorectal models to mutant KRAS inhibitors [3].\n\nWhich RTK inputs dominate in patients is unclear. The colorectal-cancer-enriched bacterium Peptostreptococcus stomatis adheres to CRC cells through surface fructose-1,6-bisphosphate aldolase binding integrin alpha6/beta4, activating ERBB2 and MEK-ERK-p90 signalling; this bypassed EGFR blockade and abrogated BRAF inhibitor efficacy [4]. Because ERBB2 is one of the RTKs capable of driving wild-type RAS reactivation, we conjecture that P. stomatis colonisation sets the adaptive-resistance capacity of KRAS-mutant colorectal cancer.\n\nConfirmatory observations would be: P. stomatis accelerates ERK reactivation under KRAS G12C inhibition in CRC organoids; antibiotic ablation or FBA blockade delays resistance in xenografts; and baseline P. stomatis abundance correlates with progression-free survival in a KRAS G12C inhibitor cohort.",
+      "evidence": [
+        {
+          "heading": "Bacterial ERBB2 activation bypasses RTK blockade",
+          "text": "Peptostreptococcus stomatis is enriched in colorectal cancer, accelerates colonic tumorigenesis in ApcMin/+ and AOM-DSS models, and adheres to CRC cells through surface protein fructose-1,6-bisphosphate aldolase (FBA) binding integrin alpha6/beta4; this activates ERBB2 and the downstream MEK-ERK-p90 cascade [4]. Blockade of FBA-integrin alpha6/beta4 abolished ERBB2-MAPK activation and the protumorigenic effect, and P. stomatis-driven ERBB2 activation bypassed EGFR inhibitors cetuximab and erlotinib in KRAS-wild-type CRC models and abrogated vemurafenib efficacy in BRAF V600E-mutant CRC xenografts [4]."
+        },
+        {
+          "heading": "Wild-type RAS is the convergence node of adaptive feedback",
+          "text": "In KRAS G12C-mutant models, upstream feedback activation of wild-type RAS, as opposed to a shift of KRAS G12C to the GTP-bound state, was sufficient to drive RAS-MAPK reactivation in a KRAS G12C-independent manner [1]. Multiple RTKs could drive this reactivation, and even in colorectal cancer, where the feedback was thought primarily to be EGFR-mediated, alternative RTKs limited inhibitor efficacy; convergent upstream or downstream blockade enhanced activity [1]. This identifies wild-type RAS reactivation as a shared node fed by any sufficiently active RTK."
+        },
+        {
+          "heading": "Druggable feedback loops downstream of KRAS inhibition",
+          "text": "Scribble mislocalisation induced YAP nuclear translocation and expression of MRAS, which formed a complex with SHOC2 and precipitated feedback activation of MAPK after KRAS G12C inhibitor treatment; abrogating YAP activation or MRAS induction improved efficacy in vivo [2]. A separate positive feedback loop, KRAS-miR-222-ETS1-miR-301a-RASH3D19, promoted EGFR dimerisation and interaction with SOS2, GRB2, SHP2 and GAB1; genetic deletion of RASH3D19 suppressed feedback reactivation and sensitised pancreatic and colorectal cells, organoids and xenografts to mutant KRAS inhibitors [3]. Both studies establish that interrupting a single feedback loop can re-sensitise tumours."
+        },
+        {
+          "heading": "Eco-evolutionary and fitness-landscape lessons",
+          "text": "In yeast populations grown from single cells, intermittent treatment pulses transiently reorganised the resource landscape and spatial growth zones and could let resistant mutants escape spatial confinement and drive therapy failure; a dynamic phase-transition-like boundary in schedule space defined a balance between population control and resistance confinement [5]. A metabolic fitness model predicted growth rates and resistance levels of E. coli mutants from their metabolic effects at different drug dosages, with low-dosage defence mounted by regulation and target mutations emerging at successive threshold dosages [6]. Bacteria in tumours are spatially structured communities, so the distribution and metabolic activity of intratumoral bacteria, not only their average abundance, should control how often feedback reactivation succeeds."
+        }
+      ],
+      "limitations": [
+        "The ERBB2-MAPK effect of P. stomatis was shown in KRAS-wild-type and BRAF V600E CRC models [4]; in KRAS-mutant cells, ERBB2 may be less able to restore ERK signalling or may already be saturated.",
+        "Many RTKs and tumour-cell-intrinsic loops can provide the feedback input [1-3]; the bacterial contribution could be minor or redundant in tumours with high RASH3D19 or MRAS expression.",
+        "Antibiotic or adhesin-blocking interventions disturb the whole microbiome, so any delay in resistance could be indirect.",
+        "Bacterial load may correlate with tumour stage, inflammation or microsatellite status, confounding associations with inhibitor response.",
+        "Whether FBA is expressed and accessible on tumour-resident bacteria during KRAS inhibitor therapy is unknown."
+      ],
+      "followups": [
+        "Colonise KRAS G12C-mutant CRC organoids and xenografts with P. stomatis and ask whether reactivation of phospho-ERK under KRAS G12C inhibition is faster and resistance emerges earlier.",
+        "Test whether antibiotic ablation or FBA-integrin alpha6/beta4 blockade delays resistance to KRAS G12C inhibitors in vivo.",
+        "Sequence baseline tumour microbiomes from patients receiving KRAS G12C inhibitors and ask whether P. stomatis abundance predicts progression-free survival.",
+        "Ask whether other ERBB2-activating bacteria converge on the same mechanism and whether adhesin-targeted, antibiotic-sparing strategies work."
+      ],
+      "data_sources": [
+        "TCGA-COAD and TCGA-READ: tumour RNA-seq and microbiome profiles for correlative analyses",
+        "SRA/PRJNA: 16S rRNA and shotgun metagenomic datasets of colorectal cancer cohorts",
+        "GEO: RNA-seq datasets from CRC cells and organoids exposed to P. stomatis and RTK inhibitors",
+        "cBioPortal: genomic and clinical response data from KRAS G12C-mutant colorectal cancer cohorts"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "kinase signalling",
+        "KRAS G12C",
+        "tumour microbiome",
+        "feedback resistance",
+        "CRC"
+      ],
+      "bridge": "Ecology & the Living Planet: microbial ecology and eco-evolutionary resistance dynamics",
+      "related": [
+        "MOL-20-02"
+      ]
+    },
+    {
+      "id": "MOL-20-05",
+      "refs": [
+        "M09937",
+        "M09880",
+        "M00602",
+        "M09710",
+        "M00527",
+        "K00097"
+      ],
+      "title": "Mutational constraint at a covalent handle predicts how long kinase drugs evade resistance",
+      "card_short": "Essential cysteines resist mutational escape",
+      "card_text": "Covalent kinase drugs invite simple resistance mutations at the targeted cysteine or lysine. Whether such mutations sweep may depend on how much the cell needs that residue: ligandable residues whose substitution is tolerated offer an easy escape route, whereas functionally constrained ones do not.",
+      "significance_if_true": "Covalent inhibitors are often presented as a way around resistance because they bind non-catalytic residues. This idea is only as strong as the cell's dependence on the targeted residue. If residue-level constraint predicts escape, chemoproteomics atlases and base-editing maps can be combined before clinical development to prioritise covalent handles that cannot easily be lost, and early warning lists of likely resistance mutations can be produced for any covalent kinase programme.",
+      "conjecture": "Resistance mutations removing a covalently targeted kinase cysteine or lysine will arise predominantly at ligandable residues whose substitution is tolerated and rarely at constrained residues; the constraint score of the targeted residue, measurable by base editing, will predict the mutational barrier of a covalent or reversible-covalent kinase drug.",
+      "summary": "Covalent chemistry has expanded the ligandable kinome beyond the ATP site: chemoproteomic probes now engage hundreds of kinases, and a reversible lysine-targeted scaffold can produce sustained, quasi-irreversible occupancy of individual kinases such as Aurora A in vivo [1]. Allosteric cysteines can also be used for selectivity: ligands engaging C817 in the pseudokinase domain of JAK1 block JAK1 trans-phosphorylation without impairing JAK2-dependent signalling and are inactive in cells expressing a C817A mutant [2].\n\nThe simplest resistance route is a missense change removing the attacked residue. Two resources allow a sharper question. The cysteine chemoproteome has been curated across studies, with annotations of functionality, druggability, disease relevance, genetic variation and structure [3]. Base editing across cancer dependency genes has quantified how each cysteine substitution affects proliferation, covering more than 13,800 cysteines on more than 1,750 dependency proteins and identifying essential ligandable cysteines in more than 160 [4]. Resistance mutations act through regulatory dynamics as well as direct contacts [5], and gene essentiality varies across cell lines and is often predicted by expression [6].\n\nWe propose to couple these maps: the loss-of-handle mutation is a bypass route whose probability is set by the fitness cost of the substitution in the tumour's lineage. If correct, handle mutations should appear in relapsed tumours only where constraint is low. Confirmation would be an inverse correlation between constraint score and resistance frequency across covalent kinase programmes.",
+      "evidence": [
+        {
+          "heading": "Covalent engagement of kinases beyond conserved residues",
+          "text": "Linking benzaldehydes to a promiscuous kinase-binding scaffold produced chemoproteomic probes that reversibly and covalently engage more than 200 protein kinases in cells and mice; residence time was strongly enhanced by a hydroxyl group ortho to the aldehyde, and only a few kinases, including Aurora A, showed sustained quasi-irreversible occupancy in vivo, with the structural basis resolved by crystallography [1]. Separately, electrophilic compounds engaging an isoform-restricted allosteric cysteine in the non-catalytic pseudokinase domain of JAK1 (C817) blocked JAK1-dependent trans-phosphorylation and cytokine signalling, did not impair JAK2-dependent signalling, and were inactive in cells expressing a C817A mutant [2]."
+        },
+        {
+          "heading": "Maps of cysteine ligandability and functional constraint",
+          "text": "CysDB is a curated repository derived from nine high-coverage chemoproteomics studies covering 62,888 cysteines (24% of the cysteinome), annotated for functionality, druggability, disease relevance, genetic variation and structural features [3]. A base-editing strategy quantified the proliferation impact of missense mutation of more than 13,800 cysteines on more than 1,750 cancer dependency proteins; combined with chemoproteomics it identified essential, ligandable cysteines in more than 160 cancer dependency proteins, and a stereoselective ligand targeting an essential cysteine in TOE1 inhibited its nuclease activity, apparently allosterically [4]."
+        },
+        {
+          "heading": "Resistance mutations are not limited to contact residues",
+          "text": "Deep mutational profiling of about 3,500 Src mutants against four ATP-competitive inhibitors showed that resistance mutations are spread throughout the catalytic domain, including residues regulating phosphotransferase activity and a top-face cluster that lowers inhibitor affinity while promoting hyperactivation [5]. Large-scale dependency screens similarly showed that gene essentiality is context-specific and often predicted by expression: of 501 genome-scale screens, 769 genes were differentially required, and predictive models were found for 426 dependencies [6]. Together these results indicate that the fitness cost of a mutation, not only its effect on drug binding, shapes whether a resistance variant can expand."
+        }
+      ],
+      "limitations": [
+        "Constraint scores from base editing are measured in a limited panel of cancer cell lines; the fitness cost of losing a cysteine may be lower or higher in the patient's tumour.",
+        "The large resistance dataset [5] concerns non-covalent ATP-competitive inhibitors; direct mutational-scanning evidence for covalent kinase handles is sparse.",
+        "Covalent drugs can fail by routes other than handle loss (efflux, pathway bypass, E3 rewiring, and for reversible ligands metabolic inactivation), so handle mutations may be absent for reasons unrelated to constraint.",
+        "A tolerated handle mutation in cell lines may not pre-exist or may have a lower fitness in vivo, especially during treatment.",
+        "Some essential cysteines are essential for protein folding rather than for the drug-binding function, which weakens the simple constraint argument."
+      ],
+      "followups": [
+        "Compile all reported clinical resistance mutations to covalent kinase inhibitors that remove the targeted cysteine or lysine and ask whether they are enriched at low-constraint sites.",
+        "For a panel of covalent kinase handles, introduce the handle-loss mutation and measure both drug sensitivity and cellular fitness to estimate the escape barrier directly.",
+        "Test whether JAK1 C817A confers resistance to the allosteric ligands and whether primary cells tolerate it.",
+        "Use base-editing maps of essential cysteines to nominate handles whose loss is likely deleterious and screen electrophiles against them."
+      ],
+      "data_sources": [
+        "CysDB (Backus lab): human cysteine chemoproteomics with druggability and functional annotations",
+        "DepMap (Broad Institute): CRISPR dependency and base-editing fitness data for cancer cell lines",
+        "TCGA and gnomAD: somatic and germline missense variation at cysteine and lysine residues",
+        "cBioPortal: clinical sequencing data from patients relapsing on covalent kinase inhibitors"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "chemoproteomics",
+        "covalent inhibitors",
+        "drug resistance",
+        "cysteine",
+        "kinase pharmacology"
+      ],
+      "related": [
+        "MOL-20-02",
+        "MOL-20-09"
+      ]
+    },
+    {
+      "id": "MOL-20-06",
+      "refs": [
+        "N00036",
+        "N01997",
+        "X19307",
+        "T00445",
+        "M02162",
+        "R01055"
+      ],
+      "title": "SIK3-phosphorylated GluN1 sets a synaptic NMDAR store that may encode sleep need",
+      "card_short": "NMDAR store of sleep need",
+      "card_text": "Sleep need rises during wakefulness and dissipates during sleep, but where it is stored is unknown. SIK3 phosphorylation of the NMDA receptor subunit GluN1 controls how many receptors sit at synapses; this number may itself be the homeostatic variable.",
+      "significance_if_true": "Sleep need is a fundamental regulatory variable whose molecular basis is unresolved and whose measurement is only indirect. If the number of synaptic NMDA receptors is its physical store, sleep homeostasis becomes measurable at a defined protein site and modifiable by a small-molecule kinase inhibitor. This connects sleep research to synaptic receptor trafficking, offers a rationale for why sleep loss alters learning and cortical excitability, and implies that the Sleepy mutation raises the gain of a phosphorylation switch rather than acting through a distinct pathway.",
+      "conjecture": "Prolonged wakefulness increases synaptic NMDAR content through SIK3-dependent phosphorylation of GluN1, and this increase is the homeostat that drives slow-wave rebound: a phospho-null GluN1 knock-in or a brief post-deprivation SIK3 inhibitor will prevent the rise in synaptic NMDARs and abolish the rebound in slow-wave activity without changing baseline sleep.",
+      "summary": "Sleep homeostasis is usually inferred from sleep need accumulating during wakefulness and the compensatory rise in slow-wave activity in subsequent sleep, but its molecular store is unknown. A recent study placed a phosphorylation event at the centre of synaptic NMDA receptor (NMDAR) abundance: SIK3 localises to synapses and phosphorylates the obligatory subunit GluN1 at a single site [1]. Deleting SIK3 lowered synaptic GluN1 by about 60% without altering AMPA receptors or transcription; SIK3 inhibition impaired synaptic NMDAR responses within 45 minutes; mutating the site blocked GluN1 recruitment; and the Sleepy mutation, which increases sleep, raised synaptic NMDARs via GluN1 phosphorylation [1].\n\nThe missing step is whether prior wakefulness acts on this switch. We conjecture that wakefulness biases the SIK3-GluN1 switch toward phosphorylation, increasing synaptic NMDAR content, and that this increase is the molecular carrier of sleep pressure rather than a side effect. Precedents: PKA and PKC phosphorylation of Piezo1 at serine-1612 potentiates mechanosensitivity, and mice lacking that site show activity-dependent raised blood pressure and reduced endurance [2]. Channel surface number is also an external checkpoint: astrocyte-secreted PCYOX1L enables plasma-membrane ASIC1a expression and hippocampal long-term potentiation [3]. Deep mutagenesis showed that gain-of-function sites of a GTPase are distributed through its structure [4], and single switches can redefine a channel's operating mode [5] or hold a temporal trace of signalling history [6]. The key test is whether sleep deprivation changes GluN1 phosphorylation in a SIK3-dependent manner.",
+      "evidence": [
+        {
+          "heading": "SIK3 phosphorylation of GluN1 sets synaptic NMDARs",
+          "text": "SIK3 localises to synapses, where it phosphorylates the obligatory NMDAR subunit GluN1 at a single site that controls receptor recruitment to synapses [1]. Genetic deletion of SIK3 selectively decreased synaptic GluN1 levels by about 60% without altering AMPA receptor levels or inducing major transcriptional changes; pharmacological SIK3 inhibition impaired synaptic NMDAR responses within 45 minutes; mutating the phosphorylation site inhibited synaptic recruitment; and the Sleepy gain-of-function mutation, which increases sleep, selectively enhanced synaptic NMDAR levels by increasing GluN1 phosphorylation [1]."
+        },
+        {
+          "heading": "Kinase phosphorylation sets an ion-channel set point",
+          "text": "PKA potentiated the mechanosensitivity of Piezo1 and slowed its inactivation; the major phosphorylation site, serine-1612, also responds to PKC activation and shear stress, and mutating it abolished PKA and PKC regulation [2]. Endothelial cells from Piezo1-S1612A knock-in mice lost PKA- and PKC-dependent functional potentiation, and the mice showed activity-dependent elevation of blood pressure and compromised exercise endurance, resembling endothelial-specific Piezo1 knockout mice [2]. A single channel phosphorylation site can therefore define a physiological set point that is revealed by activity."
+        },
+        {
+          "heading": "Channel surface number is a regulated, plastic checkpoint",
+          "text": "Proteomic analysis identified the secreted protein PCYOX1L as an interaction partner required for assembly and plasma-membrane expression of the acid-sensing ion channel ASIC1a; PCYOX1L was indispensable for ASIC1a expression in the plasma membrane and synaptosomes, deletion of PCYOX1L severely impaired hippocampal long-term potentiation, and PCYOX1L secreted from astrocytes induced ASIC1a activity in neurons [3]. Deep mutagenesis of the GTPase Gsp1/Ran in its native cellular network found that 28% of 4,315 mutations produced pronounced gain-of-function responses, and 20 of 60 enriched positions lay outside canonical switch regions [4]. Distributed regulatory sites and external checkpoints make synaptic channel number a plausible plastic, quantised store."
+        },
+        {
+          "heading": "Auxiliary switches and temporal memory",
+          "text": "KCNE1, the auxiliary subunit of KCNQ1 that generates the cardiac IKs current, is also a bona fide auxiliary subunit of the TMEM16A chloride channel; assembly with KCNE1 switches TMEM16A from calcium-dependent to voltage-dependent gating, and inherited mutations in the KCNE1 region that regulates TMEM16A abolish this modulation [5]. A review of transcriptional condensates argues that adaptation, memory and persistence in gene-regulatory condensates provide mechanisms for storing and decoding the temporal history of signalling [6]. These examples show how a single protein-protein or phosphorylation switch can redefine a channel's operating mode and hold a persistent trace of past activity."
+        }
+      ],
+      "limitations": [
+        "The SIK3-GluN1 findings were made in mouse neurons [1]; whether sleep deprivation changes GluN1 phosphorylation has not been shown, and SIK3 phosphorylates other substrates that could mediate sleep phenotypes.",
+        "SIK3 belongs to the AMPK-related kinase family and has many roles in metabolism and transcription, so systemic SIK3 inhibition will be pleiotropic; a GluN1 phospho-site knock-in is the cleaner test.",
+        "A 60% reduction in synaptic GluN1 in the knockout does not establish that the Sleepy phenotype is caused by raised NMDAR levels rather than by altered channel kinetics or synapse number.",
+        "NMDAR trafficking depends on activity, so any effect of wakefulness on synaptic NMDARs could be secondary to wake-induced neural activity rather than to a sleep-need signal.",
+        "Sleep need is multi-dimensional (duration, depth, slow-wave activity), and a single receptor pool may report only part of the homeostatic state."
+      ],
+      "followups": [
+        "Measure GluN1 phosphorylation and synaptic NMDAR content after sleep deprivation and after recovery sleep in wild-type and Sleepy mice.",
+        "Ask whether a GluN1 phospho-null knock-in or a short post-deprivation SIK3 inhibitor treatment blocks the rebound in slow-wave activity.",
+        "Test whether sleep deprivation alters SIK3 activity or its synaptic localisation in sleep-regulatory neurons.",
+        "Determine whether the Sleepy phenotype requires the GluN1 phosphosite by epistasis (Sleepy mutation on a phospho-null GluN1 background)."
+      ],
+      "data_sources": [
+        "GEO: sleep deprivation and sleep rebound transcriptomic and phosphoproteomic datasets from mouse cortex and hypothalamus",
+        "PRIDE/ProteomeXchange: quantitative phosphoproteomics of synaptic fractions after sleep and wake",
+        "Mouse Genome Informatics: SIK3 and Grin1 alleles and sleep phenotypes",
+        "Allen Brain Atlas: expression of SIK3 and NMDAR subunits across sleep- and wake-regulatory brain regions"
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": [
+        "ion channel",
+        "NMDAR",
+        "SIK3",
+        "sleep homeostasis",
+        "synaptic plasticity"
+      ],
+      "bridge": "Brain, Mind & Behaviour: sleep homeostasis and synaptic scaling of NMDA receptors"
+    },
+    {
+      "id": "MOL-20-07",
+      "refs": [
+        "X04460",
+        "M00918",
+        "X04085",
+        "M00527",
+        "S00185",
+        "K00118"
+      ],
+      "title": "In-cell kinase inhibitor residence time is set by the cell's conformational ensemble",
+      "card_short": "Crowding and ensembles shift drug kinetics",
+      "card_text": "Slow-off kinase inhibitors are optimised on purified proteins, yet cells are crowded and full of binding partners. The fraction of kinase molecules already in the drug-receptive conformation may set cellular duration of action and produce resistance mutations that change kinetics rather than affinity.",
+      "significance_if_true": "Drug discovery routinely ranks kinase inhibitors by equilibrium IC50 and purified-enzyme kinetics. If the cellular duration of action is governed by a population balance that shifts with crowding, scaffolding and activating mutations, then compounds are mis-ranked before reaching the clinic, and a class of resistance mutations that alters dynamics rather than contacts will be missed by binding assays. Measuring dissociation in cells would make residence time a designable property and explain why some inhibitors fail in tumours despite potent biochemical activity.",
+      "conjecture": "For inhibitors whose dissociation requires a kinase conformational transition, cellular duration of action is set by the fraction of kinase in the receptive conformation, which crowding, scaffold binding and dynamics-changing mutations alter. Such mutations will cause kinetic resistance stronger in cells than equilibrium affinity predicts.",
+      "summary": "Kinase inhibitor optimisation relies on affinity and in vitro kinetics, yet the cell is not a dilute tube. Three observations define the gap. Two structurally similar p38alpha inhibitors with nearly identical low-nanomolar IC50 values, type I and type I-half, differ sharply in residence time; molecular dynamics simulations (about 400 microseconds) attributed this to conformational stability, solvent exposure, buried surface area and resolvation energy [1]. Slow dissociation of FAK inhibitors depends on their inducing a helical structure at the DFG motif of FAK, a property absent in PYK2 [2]. Macromolecular crowding with bovine serum albumin reduced binding and efficacy of the Src inhibitor PP1 and changed its binding pathway through a population shift of local conformations [3].\n\nIf the drug-bound state is a rare conformation, the cell's own macromolecules and interaction partners change the free-energy landscape that sets on- and off-rates. Activating mutations that increase catalytic-domain dynamics, such as the top-face cluster in Src that lowers inhibitor affinity and hyperactivates the kinase [4], should then yield a cellular phenotype out of proportion to their equilibrium effect; assembly or phosphorylation stabilising an inactive conformation could do the same [5]. Molecular dynamics is now a practical tool for generating such predictions [6].\n\nThe decisive experiment is measuring in-cell dissociation rates for matched inhibitors and mutants. Confirmation would be an activating mutation that barely changes affinity but accelerates dissociation in cells, or a cellular potency ranking of slow-off inhibitors that tracks the receptive-conformation population.",
+      "evidence": [
+        {
+          "heading": "Residence time is governed by dynamics and resolvation",
+          "text": "Two structurally similar p38alpha MAPK inhibitors, a type I and a type I-half compound with short and long residence times but nearly identical inhibitory activities in the low-nanomolar IC50 range, were compared by all-atom molecular dynamics simulations totalling about 400 microseconds [1]. Protein conformational stability, solvent exposure, buried surface area of the ligand and binding-site resolvation energy accounted for the difference in residence time, and simulations of the structurally diverse short-residence-time inhibitor SB203580 supported the conclusion [1]. Duration of target engagement is therefore encoded in the dynamics of the kinase-ligand complex, not in equilibrium potency alone."
+        },
+        {
+          "heading": "Slow dissociation requires an induced kinase conformation",
+          "text": "Slowly dissociating inhibitors of focal adhesion kinase (FAK) induce a helical structure at the DFG motif of FAK but not of the closely related kinase PYK2 [2]. Binding kinetics, high-resolution structures and mutagenesis supported a role for hydrophobic interactions with the DFG-helical region, providing a structural rationale for slow dissociation from FAK and for kinetic selectivity over PYK2, and computed relative residence times from molecular simulations correlated with the experimental data [2]. Where an induced conformation is required for slow off-rates, anything that shifts the conformational landscape is expected to alter the off-rate."
+        },
+        {
+          "heading": "Crowding and mutation reshape the conformational ensemble",
+          "text": "In atomistic molecular dynamics simulations, adding bovine serum albumin as a crowder reduced the population of the Src inhibitor PP1 in bulk solution and on the surface of c-Src and changed its major binding pathway, explained by a population-shift mechanism of local conformations near the binding site; experimentally, PP1 efficacy in c-Src assays fell as BSA concentration increased [3]. In cells, macromolecular crowding and binding partners are ubiquitous, and mutations can act on the same landscape: in Src, a top-face cluster in the N-terminal lobe constrains catalytic-domain dynamics, and mutations there caused inhibitor resistance by lowering affinity and promoting hyperactivation [4]."
+        },
+        {
+          "heading": "State gating and pragmatic simulation",
+          "text": "The principle extends to allosteric inhibitors: in TEL-ABL and BCR-ABL, identical ABL kinase sequences differ in sensitivity to the allosteric inhibitor asciminib because oligomerisation-driven trans-autophosphorylation at Tyr89 in the SH3 domain disassembles the autoinhibited conformation that the drug engages, whereas ATP-competitive inhibitors are equally effective against both fusions [5]. Molecular dynamics simulations of biomolecules have become fast and accessible enough that ensemble populations and dissociation pathways can be computed systematically for mutant and scaffold-bound kinases before cellular testing [6], making the hypothesis testable on existing structural data."
+        }
+      ],
+      "limitations": [
+        "Simulations of crowding rely on idealised crowding agents such as bovine serum albumin; the composition, viscosity and ionic environment of the cytoplasm differ substantially.",
+        "Residence time measured in biochemical assays or by washout may not reflect target engagement in cells, especially for reversible covalent inhibitors.",
+        "Activating mutations often change ATP affinity and cellular phosphorylation state, so kinetic resistance could be confounded by changed nucleotide competition.",
+        "For many slow-off inhibitors the rate-limiting step may be a chemical or hydration step rather than a kinase conformational transition, which would weaken the ensemble argument.",
+        "In-cell measurements of dissociation rates remain technically demanding, and fluorescent tags used for them can alter the conformational ensemble."
+      ],
+      "followups": [
+        "Measure in-cell dissociation of slow-off p38alpha or FAK inhibitors for wild-type and dynamics-changing mutants, and compare with purified-enzyme and equilibrium-binding data.",
+        "Use molecular dynamics to predict which Src top-face mutations change the population of the inhibitor-receptive conformation and test whether they accelerate off-rates in cells.",
+        "Test whether scaffold binding or dephosphorylation that shifts the kinase ensemble changes the cellular duration of action without changing equilibrium affinity.",
+        "Ask whether active-site ATP concentration in cells shifts the conformational equilibrium and thereby the rank order of inhibitors."
+      ],
+      "data_sources": [
+        "PDB and EMDB: kinase-inhibitor complex structures in multiple conformations for ensemble modelling",
+        "KLIFS: curated kinase domain structural alignments and pocket annotations",
+        "PRIDE/ProteomeXchange: cellular thermal shift and chemoproteomic datasets measuring kinase engagement in cells",
+        "DepMap and PRISM: cellular drug sensitivity data to compare with biochemical potency"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "kinase signalling",
+        "residence time",
+        "conformational dynamics",
+        "molecular dynamics",
+        "drug resistance"
+      ],
+      "bridge": "Matter & Computation: statistical-mechanical population shift; molecular dynamics",
+      "related": [
+        "MOL-20-02"
+      ]
+    },
+    {
+      "id": "MOL-20-08",
+      "refs": [
+        "X05981",
+        "T01537",
+        "X11835",
+        "M07722",
+        "S00699",
+        "T02745"
+      ],
+      "title": "Pathogenic phosphosite variants act mainly by rewriting short linear interaction motifs",
+      "card_short": "Phosphosite variants rewrite docking motifs",
+      "card_text": "Many disease mutations hit phosphorylation sites, but the consequence is usually sought in kinase signalling. For sites in disordered regions the more direct effect may be on the binding of reader proteins such as 14-3-3: losing or gaining a phospho-dependent docking motif can mislocalise or destabilise the protein.",
+      "significance_if_true": "Variants of uncertain significance in disordered regions are among the hardest to interpret clinically. If many pathogenic phosphosite variants act through phospho-dependent docking motifs rather than through kinase specificity, variant classification should combine kinase-motif scores with reader-motif and structural-accessibility models, and interaction-predicting language models can triage them. The principle also offers a mechanism by which a single serine mutation can cause diseases as different as cardiomyopathy and neurodegeneration, and suggests that motif-mimetic peptides could be developed to restore or block the lost interaction.",
+      "conjecture": "Most pathogenic missense mutations at phosphorylation sites in disordered regions act by destroying or creating phosphorylation-dependent docking motifs that recruit readers such as 14-3-3, rather than by changing kinase recognition; pathogenicity is predicted jointly by phosphorylatability and reader-motif accessibility and is classifiable by interaction-language models.",
+      "summary": "About 20% of pathogenic missense mutations lie in intrinsically disordered regions, where phosphorylation-regulated short linear motifs mediate interactions [1]. Peptide-based interaction proteomics of 36 disease-associated mutations at phosphorylation sites found significant interactome differences between phosphorylated and non-phosphorylated peptides, often through disrupted phosphorylation-dependent motifs [1]. For a serine phosphosite mutation in GATAD1 that causes dilated cardiomyopathy, the phosphorylated site mediated 14-3-3 binding, which appeared to mask a nuclear localisation signal and affect nucleocytoplasmic transport [1].\n\nThese observations raise a general question: when a disease mutation hits a phosphosite, is the pathogenic event loss of phosphorylation by a kinase, or loss of recognition by a reader? An atlas integrating about 20,000 predicted structures with kinase motifs assigned phosphorylation potential to about 567,000 structurally phospho-competent residues and showed that kinases achieve specificity partly through structural scarcity or accessibility of their motifs [2]. Human tyrosine kinase specificity is conserved from worms to humans [3], and autophosphorylation can rewire CK1 specificity [4]. A language model predicts mutation-driven interaction changes from sequence alone [5], and phosphorylation of a scaffold gates partner binding [6].\n\nWe conjecture that the reader-motif layer dominates for disordered phosphosites. Testably, pathogenic phosphosite variants should be enriched for motif-destroying mutations, and adding reader-motif and accessibility features should improve classification of variants of unknown significance.",
+      "evidence": [
+        {
+          "heading": "Disease mutations at phosphosites alter interactomes",
+          "text": "Peptide-based interaction proteomics was applied to 36 disease-associated mutations affecting phosphorylation sites, revealing significant differences in interactomes between phosphorylated and non-phosphorylated peptides, often due to disrupted phosphorylation-dependent short linear motifs [1]. For a serine phosphosite mutation in the transcription factor GATAD1 that causes dilated cardiomyopathy, the phosphorylated site mediated binding to 14-3-3 proteins; structural analysis suggested that 14-3-3 binding masks a nuclear localisation signal and affects GATAD1 nucleocytoplasmic transport [1]. The relevant consequence of a phosphosite variant can therefore be a changed protein interaction rather than a changed phosphorylation."
+        },
+        {
+          "heading": "Kinase specificity is constrained by sequence and structure",
+          "text": "KinoPlex integrated predicted structures and kinase recognition motifs to assign phosphorylation potential across all serine, threonine and tyrosine residues, using about 20,000 AlphaFold models and positive-unlabelled transfer learning to identify about 567,000 structurally phospho-competent residues and about 250,000 high-confidence candidates [2]. It described a sequence-structure selective coupling in which kinases achieve specificity through structural scarcity of their preferred motif (negative-selecting kinases) or through structural accessibility (positive-selecting kinases) rather than by motif discrimination alone [2]. Profiling of all human tyrosine kinases with peptide arrays showed that intrinsic specificity is conserved from worms to humans and matches the topology of tyrosine signalling networks [3]."
+        },
+        {
+          "heading": "Phosphorylation can rewire kinase and reader interactions",
+          "text": "Autophosphorylation of a conserved threonine near helix alphaG (T220 in human CK1delta) increased plasticity of the substrate-binding cleft, decreased activity toward many substrates while accelerating phosphorylation of a high-affinity substrate, and rewired CK1 signalling in Schizosaccharomyces pombe [4]. Phosphorylation can also gate reader binding directly: in the pseudokinase scaffold PEAK3, dimerisation and phosphorylation on Tyr24, likely by a Src family kinase, were required for binding Grb2 and ASAP1, and dephosphorylation by PTPN12 contributed to contrasting interaction dynamics upon EGF stimulation [5]. A single phosphosite can therefore change interaction grammar in both directions."
+        },
+        {
+          "heading": "Sequence-based models can predict edgetic rewiring",
+          "text": "eSIG-Net is an interaction language model that integrates protein sequence embeddings with syntax-aware, evolution-aware mutation encoding and contrastive learning to predict mutation-driven interaction changes from sequence alone; it outperformed sequence-based and structure-based methods, nominated causal variants and generalised across biological contexts [6]. Such models make it feasible to score every phosphosite variant for its predicted effect on reader interactions, and to test whether the predicted edgetic consequences, rather than predicted effects on kinase phosphorylation, track with pathogenicity."
+        }
+      ],
+      "limitations": [
+        "The 36-mutation dataset is small and biased toward well-studied phosphosites; the dominance of reader-motif effects may shrink in larger, less biased variant sets.",
+        "Peptide-based interaction assays detect binding to short sequences, which may overestimate the number of interactions that occur in full-length proteins in cells.",
+        "Pathogenic phosphosite mutations may act by preventing phosphorylation entirely, so loss of reader binding could be secondary to loss of phosphate rather than to loss of the motif.",
+        "Language-model predictions of edgetic effects are not yet calibrated on phosphosite variants specifically and may be confounded by training-set bias.",
+        "Whether a motif change is pathogenic depends on tissue-specific expression of the reader, such as 14-3-3 isoforms, and on genetic background."
+      ],
+      "followups": [
+        "Compile ClinVar and gnomAD variants at phosphosites in disordered regions and test whether motif-destroying and accessibility-changing features improve pathogenicity classification beyond phosphorylation-motif scores.",
+        "For a set of phosphosite variants of unknown significance, test binding to 14-3-3 and other readers in phosphorylated and non-phosphorylated peptide pull-downs.",
+        "Apply eSIG-Net to all human phosphosite missense variants and compare predicted edgetic effects with experimental interactome data.",
+        "Test whether phosphomimetic replacement or a motif-stabilising peptide rescues the localisation or transport defect caused by the GATAD1 variant."
+      ],
+      "data_sources": [
+        "ClinVar: annotated pathogenic and benign missense variants including those at phosphorylation sites",
+        "gnomAD: population allele frequencies to identify depleted phosphosite variants",
+        "PhosphoSitePlus: curated human phosphorylation sites and kinase-substrate assignments",
+        "AlphaFold Protein Structure Database and PDB: predicted and experimental structures for motif accessibility scoring",
+        "BioGRID and IntAct: protein interaction data for validation of predicted edgetic effects"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein interaction",
+        "intrinsically disordered regions",
+        "phosphorylation",
+        "14-3-3",
+        "variant interpretation"
+      ],
+      "bridge": "Computation & Engineering: interaction language models for edgetic rewiring"
+    },
+    {
+      "id": "MOL-20-09",
+      "refs": [
+        "M11924",
+        "M00060",
+        "M11351",
+        "S00699",
+        "M09880",
+        "R00749"
+      ],
+      "title": "Pseudokinase ATP-site ligands are directional allosteric switches of partner kinase output",
+      "card_short": "Pseudokinase ligands as directional switches",
+      "card_text": "Pseudokinases cannot phosphorylate, but they bind nucleotides and switch partners. Ligands at their ATP site could therefore nudge them into conformations that either promote or block associated kinases, turning the same pocket into a source of activators as well as inhibitors.",
+      "significance_if_true": "Pseudokinases make up a substantial fraction of the kinome and remain largely undrugged because they lack catalysis. If they are ligand-gated conformational switches, then the same ATP pocket that yields inhibitors can be exploited for activators, and every nucleotide-binding RTK pseudokinase becomes a candidate for allosteric modulation of its partner kinase. This would extend the logic that made LKB1 activatable through STRAD to other pseudokinase-kinase pairs, and could give new routes to modulate receptor tyrosine kinase signalling at nodes that do not depend on catalytic activity.",
+      "conjecture": "Ligands binding the ATP site of nucleotide-retaining pseudokinases act as directional allosteric switches: in RTK pseudokinases such as ErbB3, ligand-specific conformational changes in the pseudokinase domain will either promote or inhibit assembly with the active kinase partner and the resulting AKT and ERK output, with the sign predictable from hydrogen-deuterium exchange signatures.",
+      "summary": "Pseudokinases lack key catalytic residues but are not inert. They have been proposed to function by switching between conformations that bind different signalling partners, a model that implies their signalling could be biased with small molecules [1]. Focusing on the three pseudokinase domains in receptor tyrosine kinases that retain nucleotide binding, ErbB3, EphB6 and EphA10, a recent study used hydrogen-deuterium exchange mass spectrometry to ask whether different ligands promote distinct conformational changes; different small molecules binding the ATP site produced distinct conformational and dynamical effects in different regions of the domains [1].\n\nTwo lines of evidence suggest these changes are functional and directional. In the LKB1 complex, the pseudokinase STRAD binds but does not metabolise ATP, providing a pocket that has been targeted with compounds that activate LKB1 and reduce viability in cancer cell lines [2]. In TRIB2, nanobodies binding the N-terminal lobe recognised an activated conformation, and one stabilised a face-to-face dimer whereas another bound a similar epitope without promoting dimerisation [3]. Pseudokinase scaffolds also oligomerise and are phosphorylated: PEAK3 dimerisation and Tyr24 phosphorylation are required for Grb2 and ASAP1 binding [4]. An allosteric cysteine in the JAK1 pseudokinase domain permits selective inhibitors [5].\n\nWe conjecture that ATP-site ligands on RTK pseudokinases alter partner-kinase output in both directions, with HDX-MS signatures predicting which. The decisive test is a matched ligand panel with distinct footprints assayed for heregulin-driven ERK and AKT signalling and pseudokinase-kinase association.",
+      "evidence": [
+        {
+          "heading": "Pseudokinase ATP-site ligands change conformation",
+          "text": "Pseudokinase domains (PsKDs) are conformationally dynamic and thought to switch between conformations that bind different signalling partners, suggesting that small molecules could bias these transitions [1]. Using hydrogen-deuterium exchange mass spectrometry on the three PsKDs in receptor tyrosine kinases that retain nucleotide binding, ErbB3, EphB6 and EphA10, different small molecules binding their respective ATP sites produced distinct conformational or dynamical changes in different locations within the PsKDs [1]. The pocket therefore transmits ligand-specific information to distal surfaces rather than being an inert nucleotide-binding remnant."
+        },
+        {
+          "heading": "Activating a kinase through its pseudokinase partner",
+          "text": "LKB1 signals as part of an obligate trimer with the scaffolding protein MO25 and the pseudokinase STRAD; because STRAD binds but does not metabolise ATP, it provides a defined nucleotide-binding pocket that has been targeted for allosteric activation [2]. STRAD-binding compounds were developed that activate LKB1, augment tumour-suppressive signalling and reduce viability in cancer cell lines [2]. This establishes that an ATP-site ligand on a pseudokinase can switch on, rather than inhibit, its associated kinase, and that the direction depends on the ligand-stabilised state."
+        },
+        {
+          "heading": "Oligomerisation and partner binding are conformation-gated",
+          "text": "Tribbles pseudokinases recruit substrates to the COP1 ubiquitin ligase; TRIB2 was the first Tribbles ortholog implicated as a myeloid leukaemia oncogene because it recruits C/EBPalpha for ubiquitination [3]. Nanobodies bound the TRIB2 pseudokinase domain with low-nanomolar affinity; Nb4.103 bound the N-terminal lobe, recognised an activated conformation similar to the C/EBPalpha-bound state of TRIB1 and stabilised a face-to-face TRIB2 dimer, whereas Nb4.101 bound a similar epitope without promoting dimerisation [3]. PEAK3 forms homotypic and heterotypic complexes, and dimerisation and Tyr24 phosphorylation, likely by a Src family kinase, are required for Grb2 and ASAP1 binding, with PTPN12 dephosphorylation modulating interactions after EGF [4]."
+        },
+        {
+          "heading": "Pharmacologically responsive pseudokinases and the gap",
+          "text": "Chemical proteomics identified a druggable allosteric cysteine in the non-catalytic pseudokinase domain of JAK1 (C817), shared with TYK2 (C838) but absent from JAK2 and JAK3; electrophilic compounds engaging it blocked JAK1-dependent trans-phosphorylation and cytokine signalling, acted largely as silent ligands for TYK2 and were inactive in C817A JAK1 cells [5]. Kinase drug discovery has expanded to more than 2,100 agents in more than 23,000 clinical trials, with nearly half of canonical human kinases having a clinical-stage agent [6], yet pseudokinases remain largely outside this effort. The hypothesis is that their ATP pockets can be used to tune partner-kinase output in either direction."
+        }
+      ],
+      "limitations": [
+        "HDX-MS detects changes in dynamics and solvent accessibility but does not show that any particular change alters signalling; the conformational footprints described so far [1] are not yet linked to a cellular phenotype.",
+        "ErbB3, EphB6 and EphA10 differ in whether they retain nucleotide binding and in their partners, so a ligand effect in one may not generalise.",
+        "ATP-site ligands may act simply by competing with nucleotide binding that is needed for pseudokinase stability, rather than by biasing a signalling conformation.",
+        "The LKB1-STRAD example involves an obligate activating pseudokinase [2]; RTK pseudokinases such as ErbB3 instead allosterically control the paired active kinase, so directions may not transfer.",
+        "Ligand concentrations needed for HDX-MS may exceed those achievable in cells or in tumours."
+      ],
+      "followups": [
+        "Assay a panel of ATP-site ligands with distinct HDX-MS footprints for effects on heregulin-driven HER2-HER3 dimerisation, AKT and ERK signalling, and cell proliferation.",
+        "Test whether any ligand converts ErbB3 into a dominant-negative partner that blocks HER2-driven growth.",
+        "Ask whether the HDX-MS signature at the pseudokinase domain predicts activation versus inhibition across ligands.",
+        "Extend the panel to EphB6 and EphA10 and to pseudokinase scaffolds such as TRIB2 that lack catalysis but bind nucleotide."
+      ],
+      "data_sources": [
+        "KLIFS: kinase domain structural alignments including pseudokinase domains such as ErbB3, EphB6 and EphA10",
+        "PDB and EMDB: structures of pseudokinase-kinase complexes such as HER2-HER3",
+        "ChEMBL: ligand activity data for ErbB family and other RTK inhibitors that may include pseudokinase-binding compounds",
+        "DepMap: dependency profiles for ERBB3 and other pseudokinase genes across cancer cell lines",
+        "PRIDE/ProteomeXchange: HDX-MS and chemoproteomic datasets for pseudokinase ligand engagement"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "pseudokinase",
+        "allostery",
+        "protein interaction",
+        "RTK signalling",
+        "drug discovery"
+      ],
+      "related": [
+        "MOL-20-05"
+      ]
+    }
+  ]
+}

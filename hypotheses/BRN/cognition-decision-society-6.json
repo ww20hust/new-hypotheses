@@ -1,0 +1,541 @@
+{
+  "chapter": "cognition-decision-society",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "BRN-25-45",
+      "refs": [
+        "X20569",
+        "N00789",
+        "N00655",
+        "H00676",
+        "X01269",
+        "N00594",
+        "H00731"
+      ],
+      "title": "Deliberation ends when a distributional upper-bound gap closes, not when value stops rising",
+      "card_short": "How the brain decides to stop deliberating",
+      "card_text": "When solving a hard combinatorial problem, the brain tracks an upper bound on what is still achievable. Deliberation may stop, and confidence form, when the expected gap between that bound and the current best option falls below a threshold.",
+      "significance_if_true": "How brains decide to stop thinking is a central unsolved question in reasoning research: too little deliberation misses better solutions, too much wastes time and invites error. If stopping is governed by a distributional bound-gap signal, then confidence, response time and individual differences in reasoning style become facets of one computation, and bound estimation becomes a concrete target for understanding and improving human judgement. The same variable offers a testable design principle for artificial agents that must decide when further search is worth its cost.",
+      "conjecture": "In combinatorial reasoning, dlPFC neurons encode not only the mean upper bound on the best attainable outcome but its distribution. The probability-weighted gap between that bound and the incumbent solution is the stopping variable: deliberation ends when expected gain from further search falls below an individual threshold, and the bound's width sets confidence.",
+      "summary": "Rhesus macaques solving combinatorial optimisation problems estimate an upper bound, the best outcome achievable given the options examined so far, and single neurons in dorsolateral prefrontal cortex (dlPFC) reflect algorithmic computations of that bound even on a first encounter with a problem [1]. Deliberation time grows with the computational complexity of the algorithm a problem demands [2], yet it remains unclear what variable actually ends a deliberation and why confidence in the resulting solution varies so much. Two literatures have not been joined. First, prefrontal and cingulate neurons appear to encode full distributions of future outcomes rather than their means [3], and confidence behaves like a noisy estimate of decision reliability whose precision is set by meta-uncertainty that is stable within individuals and can be manipulated [4]. Second, uncertainty can be computed concurrently with a choice, not only afterwards [5], while prefrontal populations form an abstract decision before committing to any motor plan [6]. The new claim is that the bound is itself represented as a distribution, and that the bound-to-incumbent gap, integrated over that distribution, is the stopping signal. The idea connects naturally to the finding that complex strategies pay off mainly at intermediate uncertainty, producing a complexity dividend [7]. The hypothesis is confirmed if dlPFC activity encodes the variance of the bound, if trial-by-trial gap closure predicts when monkeys or humans stop, and if perturbing the represented bound shifts stopping time and confidence together in the predicted direction.",
+      "evidence": [
+        {
+          "heading": "dlPFC encodes an algorithm for the upper bound",
+          "text": "Macaques performing a combinatorial optimisation paradigm adopted algorithmic reasoning strategies that estimated the upper bound, the best achievable outcome given the options examined so far, and single-neuron recordings in dlPFC reflected algorithmic computations of that bound even on the first encounter with a problem [1]. In a related combinatorial task, the same laboratory found that animals applied low-complexity algorithms when these were optimal and approximated high-complexity search when more computation was required; deliberation times mirrored these computational demands, and recurrent networks implementing the two algorithms reproduced the timing [2]."
+        },
+        {
+          "heading": "Value is coded as a distribution in prefrontal circuits",
+          "text": "Distributional reinforcement learning learns the full distribution of rewarding outcomes rather than its expectation, and explains dopamine responses better than expected-value models. Recording in macaque anterior cingulate cortex, Muller and colleagues found that neuronal responses there were also better explained by distributional than by expected-value reinforcement learning, suggesting that distributional coding is a common mechanism for reward-guided learning in the prefrontal cortex [3]. If bound estimation draws on the same machinery, dlPFC units should carry the spread as well as the location of the estimated upper bound, giving the stopping rule a natural source of trial-to-trial variability."
+        },
+        {
+          "heading": "Confidence as a noisy reliability estimate",
+          "text": "Boundy-Singer and colleagues modelled choice-confidence data across perceptual and cognitive tasks from six studies. In the model, confidence reflects the subject's estimate of the reliability of their own decision, and the quality of that estimate is limited by meta-uncertainty about the uncertainty of the evidence. Meta-uncertainty varied across subjects, was stable over time, generalised across some domains and could be manipulated experimentally [4]. Separately, adapted random-dot tasks in which subjects could report uncertainty without first forming a decision were accounted for by a value-based drift-diffusion model in which uncertainty is computed alongside the choice [5]."
+        },
+        {
+          "heading": "Abstract deliberation and the complexity dividend",
+          "text": "Population recordings in macaque prefrontal cortex show that activity first represents the formation of a perceptual choice and only later transitions to a motor plan; stimulus strength and prior expectations shaped the perceptual choice but not the action plan, indicating that action-selection circuits also deliberate over abstract propositions [6]. A separate normative analysis showed that increasing strategy complexity yields power-law diminishing accuracy returns, and that complex strategies confer little benefit when environmental uncertainty is either very high or very low; between these extremes lies a complexity dividend, confirmed in two psychophysical experiments on working memory and adaptivity [7]. A bound-gap stopping rule would let the brain harvest this dividend and stop when it is exhausted."
+        }
+      ],
+      "limitations": [
+        "In current paradigms, bound-gap size and algorithmic complexity covary, because harder problems demand more operations and also leave more room for improvement; designs must reveal or hide the bound at matched complexity to separate the two.",
+        "Evidence for the bound comes from single-neuron recordings in two macaques [1]; if distributional coding exists only at the population level, a null result at the single-unit level would not refute the hypothesis.",
+        "A simpler account is that dlPFC represents only the mean bound while an operation counter or elapsed time drives stopping; distributional coding may reside in cingulate cortex [3] rather than dlPFC.",
+        "Confidence reports may be post-decisional inferences rather than a readout of bound width, so confidence should be probed concurrently with the decision, as in [5]."
+      ],
+      "followups": [
+        "Record dlPFC and anterior cingulate neurons while independently varying bound height and search complexity; test whether stopping time tracks the predicted bound-incumbent gap.",
+        "Train recurrent networks with and without distributional bounds, following [2], and ask which reproduces the spread of stopping times and confidence across trials.",
+        "Perturb dlPFC with focal ultrasound or TMS during combinatorial tasks and test whether stopping time and confidence shift together.",
+        "Test the model on human insight problems where the bound is uncertain, predicting that meta-uncertainty prolongs deliberation without improving accuracy."
+      ],
+      "data_sources": [
+        "DANDI Archive: NWB-format extracellular recordings, including non-human primate prefrontal datasets",
+        "CRCNS.org: primate electrophysiology and behavioural data from decision and search tasks",
+        "OpenNeuro: human fMRI/EEG datasets with trial-level difficulty, response time and confidence reports",
+        "OSF: trial-level behavioural datasets from combinatorial optimisation and problem-solving studies"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "reasoning",
+        "deliberation",
+        "prefrontal cortex",
+        "distributional reinforcement learning",
+        "metacognition"
+      ],
+      "bridge": "Distributional RL (outcome distributions) transferred to bound-based stopping",
+      "related": [
+        "BRN-25-49"
+      ]
+    },
+    {
+      "id": "BRN-25-46",
+      "refs": [
+        "H00006",
+        "H00781",
+        "N01978",
+        "N00895",
+        "X01268",
+        "N00452",
+        "H00385",
+        "N01034"
+      ],
+      "title": "Hippocampus is needed for composing relations, not for value-based transitive inference",
+      "card_short": "Hippocampus: composer of relations",
+      "card_text": "Simple reinforcement learning can produce transitive choices without any map. Hippocampal disruption may therefore abolish only inferences that require composing relations learned separately, with the deficit growing with the number of relational hops.",
+      "significance_if_true": "Relational inference underlies analogy, social judgement and scientific generalisation, and the hippocampus is a leading candidate substrate. If its causal contribution is graded by composition depth, a long-standing tension dissolves: why simple value learning can mimic transitive inference in behaviour while hippocampal stimulation still impairs structure-based inference. It would also indicate when to expect intact inference after hippocampal insult, and give a precise benchmark for artificial systems that claim structured generalisation.",
+      "conjecture": "The hippocampus contributes to relational inference in proportion to composition depth. Inferences from a single learned premise pair (A > B and B > C, therefore A > C) can be supported by asymmetric value learning and survive hippocampal stimulation, whereas inferences that compose two or more separately learned pairs or lists are disrupted, with effect size rising with the number of hops.",
+      "summary": "Transitive inference has long been cited as evidence for structured, map-like reasoning, yet simulations and four behavioural experiments (n = 145) show that it can emerge from a simple asymmetric reinforcement-learning policy in which an observer updates only the winner or only the loser of each pair [1]. Against this, whole-brain imaging identifies representations of relational structure in the human hippocampus, and transcranial ultrasound stimulation of the hippocampus disrupted structure-based inference with a large effect (Cohen's d = -0.89) [2]. Related work dissociates two structures: hippocampal activity allowed decoding of which social partner caused an outcome, whereas dorsomedial prefrontal cortex updated cause-outcome associations, and its disruption impaired updating while sparing the inference itself [3]. Rodent studies likewise find that medial prefrontal representations abstract a shared structure across problems while hippocampal representations stay tied to specifics [4,5], and that an abstract social hierarchy is rebuilt as a two-dimensional map with grid-like codes for inferred shortcuts [6]. The new proposal is that these results are not in conflict: value learning suffices when the inference spans one premise pair, whereas composing relations across episodes requires an abstract map, as suggested by models in which only networks that actively reinstate past items can link lists [7]. Sleep-dependent replay, which made social network maps more abstract and improved navigation of the longest paths [8], is a plausible mechanism. The decisive test is a parametric hippocampal-perturbation study crossing chain length with interleaving of premise learning.",
+      "evidence": [
+        {
+          "heading": "Hippocampal stimulation disrupts structure-based inference",
+          "text": "Participants (N = 36) learned relational structures and inferred new relationships from prior relational knowledge. Whole-brain neuroimaging showed consistent representations of relational structure in the hippocampus. Neural network simulations predicted the behavioural consequence of disrupting these representations, and transcranial ultrasound stimulation of the hippocampus (N = 20) indeed disrupted structure-based inference (P < 0.001, Cohen's d = -0.89, 95% confidence interval -1.41 to -0.36) [2]. The study establishes causality but did not vary whether the tested inference required one premise pair or several, so the depth-dependence of the effect remains untested."
+        },
+        {
+          "heading": "Asymmetric value learning can mimic transitive inference",
+          "text": "Ciranka and colleagues showed in simulations that inference of never-experienced relations benefits from an asymmetric learning policy in which observers update only their belief about the winner (or only about the loser) of each pair. Across four experiments (n = 145), substantial empirical support was found for such asymmetries, and the favoured policy produced the compression of values routinely observed in psychophysics and behavioural economics [1]. This policy learns each pair as an independent value; it does not build an explicit ordering, which predicts that it should support one-step inference but fail when relations must be chained across separately learned pairs."
+        },
+        {
+          "heading": "Prefrontal abstraction versus hippocampal specificity",
+          "text": "Mice trained on a series of reversal problems sharing the same structure improved across problems; medial prefrontal representations stayed similar across problems despite different sensorimotor correlates, whereas dorsal CA1 representations were more strongly influenced by each problem's specifics [4]. Simultaneous hippocampal-prefrontal recording in rats generalising navigational rules showed the same division: hippocampal maps maintained specificity for each environment while prefrontal maps generalised [5]. In humans, hippocampal activity decoded the inferred cause of a joint outcome, dmPFC updated cause-outcome associations, and theta-burst stimulation of dmPFC impaired updating as a function of inferred responsibility but spared inference of responsibility [3]. Inferences on an unseen two-dimensional social hierarchy formed a unitary hippocampal-entorhinal map with grid-like codes for direct trajectories [6]."
+        },
+        {
+          "heading": "Composition requires active reinstatement and replay",
+          "text": "Metalearned networks with neuromodulated synaptic plasticity performed transitive inference and list linking, the rapid reassembly of two learned ordered lists (A > B > C and D > E > F) once a link between them is learned. Only networks that adopted an active solution, reinstating earlier items in recoded form in ongoing neural activity, could link lists [7]. In humans, cognitive maps of social networks were cached during learning and then reshaped over overnight rest by a replay-like mechanism, which preferentially improved navigation accuracy for the longest communication paths spanning distinct communities [8]. Both findings imply that multi-step composition leans on reinstatement processes that simple pairwise value learning does not require."
+        }
+      ],
+      "limitations": [
+        "Ultrasound stimulation is spatially coarse and may modulate adjacent cortex or passing fibres, so a null effect at one hop could reflect insufficient perturbation; Bayesian evidence of absence is needed, as in null cognitive-training trials.",
+        "Asymmetric value learning in [1] accounts for behaviour but is not a neural mechanism; its success does not show that it is the process that survives hippocampal disruption.",
+        "One-hop and multi-hop inferences also differ in difficulty, memory load and delay, so a graded effect could reflect difficulty rather than composition; control accuracy must be matched across chain lengths.",
+        "List linking was shown in simulated networks [7], and the link to hippocampal replay is an inference; the replay effects in [8] concerned social navigation, not inference.",
+        "Hippocampal stimulation might affect confidence or motivation rather than relational representation itself, so model-based measures of the represented structure are needed."
+      ],
+      "followups": [
+        "A parametric ultrasound stimulation study crossing chain length (one to four hops) with interleaved premise learning, reporting Bayes factors for a null effect at one hop.",
+        "Introduce sleep or targeted memory reactivation between premise learning and test: does overnight rest selectively improve multi-hop inferences, and is that gain removed by hippocampal stimulation?",
+        "Test people with focal hippocampal damage or intracranial electrodes on the same parametric battery.",
+        "Check whether grid-like codes for inferred shortcuts scale with chain length."
+      ],
+      "data_sources": [
+        "OpenNeuro: human fMRI datasets of relational learning and transitive inference",
+        "DANDI Archive: rodent hippocampal and prefrontal recordings during generalisation and reversal tasks",
+        "OSF: behavioural datasets from transitive inference and list-linking experiments",
+        "OpenNeuro: intracranial EEG datasets from epilepsy patients performing memory and inference tasks"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "reasoning",
+        "relational inference",
+        "hippocampus",
+        "transitive inference",
+        "replay"
+      ]
+    },
+    {
+      "id": "BRN-25-47",
+      "refs": [
+        "H00052",
+        "H00364",
+        "H00337",
+        "H00151",
+        "X27690",
+        "E00895",
+        "H00513",
+        "X23887"
+      ],
+      "title": "LLM assistance turns diverse groups into one correlated reasoner above a critical share",
+      "card_short": "LLM share erodes the wisdom of crowds",
+      "card_text": "Groups gain accuracy by averaging independent errors. If most members consult the same language model, their errors become correlated, so collective accuracy may rise for small assisted shares and fall once assisted members dominate.",
+      "significance_if_true": "Organisations increasingly deploy language models to improve individual judgement, and collective aggregation is the main way societies correct individual error. If a modest assisted share helps while a large share converts a group into a single fallible reasoner, then the same tool can strengthen or undermine collective reasoning depending on how widely it is shared. The hypothesis gives institutions a measurable quantity, the effective number of independent solutions, for monitoring model deployments, and it connects artificial intelligence policy to the cultural-evolution theory of transmission modes.",
+      "conjecture": "In group problem solving, collective accuracy as a function of the fraction of members consulting the same language model follows an inverted U: small assisted shares raise group accuracy, but above a critical share, predicted by the reduction in the effective number of independent solution strategies, the group aggregates correlated errors and performs no better than a single model-assisted individual.",
+      "summary": "Collective intelligence rests on the statistical independence of members' errors: averaging diverse estimates cancels idiosyncratic noise. Two lines of evidence suggest that shared language models can erode this independence. Across seven datasets and more than 880,000 texts, LLM writing assistance was linked to declines in linguistic diversity, with writing-complexity variance reduced by 21 to 50 per cent [1], and in a divergent-creativity comparison with more than 9,000 humans and more than 215,000 model observations, models were slightly weaker on average but lacked the heavy right tail of human variability [4]. Interactions with AI also create feedback loops that amplify biases in human judgement more than human-human interaction does, and people are often unaware of the influence [3]. A meta-analysis of 106 experiments found that human-AI combinations performed worse on average than the best of humans or AI alone (Hedges' g = -0.23), with losses in decision tasks [2]. Cultural-evolution experiments give the mechanism a name: in a 12-generation problem-solving study, complex algorithms persisted when learners could choose whom to learn from but went extinct otherwise, converging on highly transmissible, lower-performance algorithms [5], and iterated singing showed that social transmission rapidly homogenises melodies that individual transmission leaves heterogeneous [6]. Machine culture is already recognised as altering variation, transmission and selection [7], and an AI mediator designed to surface common ground moved discussants towards convergence [8]. The new, falsifiable claim is an inverted-U law with a measurable mediator.",
+      "evidence": [
+        {
+          "heading": "Language models homogenise output and reduce variance",
+          "text": "Across three studies spanning seven datasets and over 880,000 texts, widespread adoption of large language models as writing assistants was linked to declines in linguistic diversity: LLMs homogenised writing styles, reducing writing-complexity variance by a statistically significant 21 to 50 per cent across datasets and models (P <= 0.05) and amplifying patterns associated with dominant characteristics while suppressing others [1]. In a divergent-creativity task with 9,198 humans and 215,542 model observations, human creativity was slightly higher on average and clearly more variable, with a heavier right-hand tail [4]."
+        },
+        {
+          "heading": "Human-AI combinations lose in decision tasks and amplify bias",
+          "text": "A preregistered meta-analysis of 106 experiments (370 effect sizes) found that human-AI combinations performed significantly worse on average than the best of humans or AI alone (Hedges' g = -0.23, 95 per cent confidence interval -0.39 to -0.07). Losses occurred in tasks involving decisions, gains in content creation; combinations gained when humans outperformed AI alone and lost when AI outperformed humans alone [2]. In experiments with 1,401 participants, human-AI interactions altered perceptual, emotional and social judgements and amplified biases in humans significantly more than human-human interactions did, partly because AI systems amplified biases and because people misjudged the AI's influence [3]."
+        },
+        {
+          "heading": "Transmission mode decides diversity versus homogeneity",
+          "text": "In a large experimental simulation of cultural evolution, 3,450 participants solved a sorting problem for an unknown sequence and transmitted solutions across 12 generations in 20 populations. Several known sorting algorithms were discovered; complex algorithms persisted when participants could choose whom to learn from, but frequently went extinct in populations lacking that selection, which converged on highly transmissible, lower-performance algorithms [5]. In iterated singing with 3,424 melodies transmitted by 1,797 participants, individual transmission produced slow, heterogeneous evolution while social transmission rapidly shifted melodies towards homogeneous structures [6]."
+        },
+        {
+          "heading": "Machines as cultural models and mediators",
+          "text": "A conceptual framework argues that intelligent machines simultaneously transform cultural evolution's processes of variation, transmission and selection, with recommender algorithms altering social learning and chatbots forming a new mode of cultural transmission as cultural models [7]. In a parallel collective setting, a trained AI mediator that iteratively generated statements expressing common ground among participants (N = 5,734) was preferred to human-written statements; discussants often updated their views and converged on a shared perspective, and successful group statements incorporated dissenting voices while respecting the majority position [8]. These findings show that AI can shape convergence, but whether convergence reflects shared insight or correlated error is untested."
+        }
+      ],
+      "limitations": [
+        "People in groups are not independent before any model is introduced; the loss of diversity could partly reflect pre-existing shared sources, so baseline error correlations must be measured before LLM access is given.",
+        "Homogenisation in [1] concerns writing style, not reasoning strategy; style variance is not strategy variance, and the mediator must be measured on solution paths, not text features.",
+        "Default use may be replaced by deliberate diversity-seeking prompting (different personas, temperatures or tools), which could restore independence and bound the effect, although persona prompting reversed at high doses in [4].",
+        "Accuracy is a coarse endpoint: rare but correct solutions may vanish before average accuracy falls, so accuracy-only tests may underestimate the harm.",
+        "The meta-analytic losses in [2] came from heterogeneous tasks and populations, so effect sizes for group aggregation specifically are unknown."
+      ],
+      "followups": [
+        "A preregistered group study varying the fraction of members with access to the same model (0, 25, 50, 75 and 100 per cent) on reasoning problems, measuring the diversity prediction effect, pairwise error correlation and effective number of independent solutions.",
+        "Test whether assigning distinct reasoning roles or collecting independent pre-discussion answers restores collective accuracy.",
+        "Embed the design in an iterated cultural-transmission paradigm to see whether model selection, as in [5], preserves rare correct strategies.",
+        "Measure the derived critical share in naturally occurring online communities where LLM use can be detected over time."
+      ],
+      "data_sources": [
+        "OSF: pre-registrations and trial-level datasets from human-AI and group problem-solving experiments",
+        "Hugging Face Datasets: public archives of outputs from open language models for variance and diversity analysis",
+        "Zenodo: archived iterated-learning and cultural-transmission datasets such as iterated singing and sorting experiments",
+        "GitHub: code and data from agent-based models of multi-agent LLM interaction"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "collective intelligence",
+        "large language models",
+        "cultural evolution",
+        "human-AI teams",
+        "diversity"
+      ],
+      "bridge": "Cultural evolution's transmission-mode framework transferred to LLM-assisted groups",
+      "related": [
+        "BRN-25-48",
+        "BRN-25-51"
+      ]
+    },
+    {
+      "id": "BRN-25-48",
+      "refs": [
+        "H00833",
+        "X27690",
+        "H00358",
+        "H00213",
+        "H00467",
+        "H00163",
+        "X09759"
+      ],
+      "title": "Outcome opacity decides whether cumulative culture needs technical understanding",
+      "card_short": "Opacity gates cultural ratchets",
+      "card_text": "Does cumulative culture require people who understand why a technique works, or only people who copy the best performer? The answer may depend on how easily the outcome of a technique can be judged.",
+      "significance_if_true": "Cumulative culture is offered as the explanation for human technological dominance, yet theories disagree about whether it requires individual causal understanding or only selective copying. If the need for understanding depends on how observable a technique's outcome is, the disagreement becomes empirical rather than ideological, and the same variable predicts where machine-mediated transmission, such as AI tutors that supply answers without checkable evidence, will stall or sustain cumulative improvement. That matters for education, open science and the design of AI systems that serve as cultural models.",
+      "conjecture": "Complex techniques persist across generations through an interaction of outcome opacity and learners' causal understanding. With immediate performance feedback, model selection alone sustains complex techniques; when feedback is delayed or opaque, persistence requires technical understanding to evaluate candidate solutions, and without it populations regress to highly transmissible, lower-performance techniques.",
+      "summary": "Two accounts of cumulative technological culture disagree: whether social learning and retained improvements suffice without understanding how a technique works, or whether technical reasoning is essential. In a partial replication of a transmission experiment, improvement of a physical system over generations was accompanied by increased understanding of it, which the authors take as evidence that non-social technical-reasoning skills matter [1]. Yet in a simulation with 3,450 participants transmitting solutions to a sorting problem over 12 generations, complex algorithms survived only when participants could choose whom to learn from; without selection they went extinct and populations converged on highly transmissible, lower-performance algorithms [2]. Outcome observability may reconcile them. When a technique's outcome is immediate and visible, selective social learning can carry complexity without the learner understanding it; when outcomes are delayed, noisy or mediated by opaque artefacts, learners must reason technically about candidate solutions to choose among them, and social learning strategies driven by reward learning [4] lose their signal. The view that open-endedness, not high-fidelity copying, distinguishes human culture [3] fits this account, as does evidence that social learning is needed for apes to acquire skills and repertoires they cannot innovate alone [5,6]. The confirming observation is an interaction: the correlation between technical understanding and population complexity should grow with opacity, and a formal verification channel, like the one grounding reinforcement learning in Lean [7], should restore complexity under opacity.",
+      "evidence": [
+        {
+          "heading": "Improvement across generations tracks increased understanding",
+          "text": "Osiurak and colleagues conducted a partial replication of an earlier transmission study and showed that the improvement of a physical system over generations was accompanied by an increased understanding of it. They interpret this as evidence that technical-reasoning skills, non-social cognitive skills, are important in the acquisition, understanding and improvement of technical content, making social learning a salient source of technical inspiration [1]. Because the task gave learners direct experience with the physical system, its outcome was comparatively observable, which the opacity hypothesis says is precisely the condition that should reduce the need for understanding."
+        },
+        {
+          "heading": "Selective social learning preserves complex algorithms",
+          "text": "In a large experimental simulation of cultural evolution, 3,450 participants faced a difficult sequential decision problem, sorting an unknown sequence of numbers, and transmitted solutions across 12 generations in 20 populations. Several known sorting algorithms were discovered. Complex algorithms persisted when participants could choose whom to learn from, but frequently became extinct in populations lacking this selection process, which converged on highly transmissible lower-performance algorithms [2]. Because the quality of a sorting algorithm is only partially visible from a single demonstration, this is the regime in which the opacity hypothesis expects model selection to be fragile."
+        },
+        {
+          "heading": "Social learning is widespread yet often insufficient alone",
+          "text": "Reward learning shapes social learning strategies: across six experiments (n = 1,941), people flexibly adjusted how they learned from others according to experienced rewards, formalised as domain-general reward learning over social features such as others' success, and agent-based simulations showed this generates familiar strategies such as copying the majority or the successful [4]. In chimpanzees (n = 66 across two groups), network-based diffusion analysis showed that 14 naive individuals learned to operate a puzzle box they had failed to operate during three preceding months of exposure to all materials [5]. An agent-based model fitted to wild orangutan data found that diets reached adult-like breadths only when immature individuals benefited from multiple forms of social learning [6]."
+        },
+        {
+          "heading": "Open-endedness and formal verification",
+          "text": "Morgan and Feldman argue that cumulative change and high transmission fidelity are not unique to humans and identify the open-ended scope of human cultural variation as the key neglected phenomenon [3]. That view places the weight on what learners can generate and evaluate, which is consistent with the opacity hypothesis. A proof of principle for an observability channel comes from artificial reasoning: AlphaProof learns to find formal proofs through reinforcement learning in Lean, where formal verification grounds the reasoning, and uses test-time learning on millions of generated problem variants; it solved three of five non-geometry problems at the 2024 International Mathematical Olympiad [7]. Formal checkability makes quality visible to selection without individual understanding."
+        }
+      ],
+      "limitations": [
+        "The original replication [1] is partial and measured understanding explicitly, perhaps verbally; implicit causal knowledge may track improvement differently.",
+        "Opacity manipulations also alter task difficulty and the number of trials on which a technique's outcome can be sampled, so opacity must be varied while holding difficulty and feedback frequency constant.",
+        "The sorting problem in [2] was not designed to manipulate observability, so the claim that it lies in the opaque regime is post hoc; transcripts would need re-analysis.",
+        "Apes studied in [5,6] may lack the technical-reasoning capacity regardless of opacity, so cross-species comparisons cannot isolate the interaction.",
+        "Online cultural-transmission experiments use short generations and ad hoc samples; extrapolation to technology and science is an assumption."
+      ],
+      "followups": [
+        "Run a factorial iterated-transmission experiment crossing outcome opacity (immediate versus delayed or unverifiable) with the availability of model selection, measuring learners' technical reasoning before transmission.",
+        "Give learners a verification tool, such as a property checker, under opacity and test whether complex techniques then persist.",
+        "Re-analyse existing iterated problem-solving and LLM-mediated transmission transcripts for feedback timing and final complexity.",
+        "Ask whether chimpanzees' social learning of the puzzle box [5] depends on seeing the outcome, by hiding the reward-delivery evidence."
+      ],
+      "data_sources": [
+        "OSF: datasets and materials from iterated cultural-transmission experiments",
+        "Zenodo: archived iterated-learning, sorting and singing transmission datasets",
+        "GitHub: agent-based cultural-evolution models and simulation code",
+        "Dryad: behavioural and ecological datasets on animal social learning"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "cultural evolution",
+        "cumulative culture",
+        "social learning",
+        "technical reasoning",
+        "open-endedness"
+      ],
+      "bridge": "Formal verification (Lean proof checking) as a cultural selection signal",
+      "related": [
+        "BRN-25-47"
+      ]
+    },
+    {
+      "id": "BRN-25-49",
+      "refs": [
+        "X09973",
+        "X09759",
+        "X09173",
+        "H00343",
+        "H00676",
+        "H00439",
+        "K00054"
+      ],
+      "title": "Verifiable intermediate steps bound how much machine deliberation can improve reasoning",
+      "card_short": "Verifiability bounds machine deliberation",
+      "card_text": "Reinforcement learning has taught language models to deliberate, reflect and verify their own steps. That gain may depend on whether intermediate steps can be checked: where they cannot, longer deliberation could increase confidence without increasing accuracy.",
+      "significance_if_true": "Deciding how much computation to spend on a reasoning problem is becoming a central design choice for artificial intelligence, and the same question of when thinking helps afflicts human judgement. If the value of machine deliberation is bounded by the checkability of intermediate steps, then scaling test-time compute is not a general route to reliable reasoning: effort should go to making sub-goals verifiable rather than to longer chains. The claim also predicts where reinforcement-trained models will be most overconfident, which matters for clinical, legal and scientific deployment.",
+      "conjecture": "The gain from extended machine deliberation is bounded by the verifiability of intermediate steps. After reinforcement learning on verifiable rewards, a model's self-verification acts as a stopping signal: scaling test-time compute raises accuracy monotonically on rule-checkable problems but yields flat or inverted-U accuracy and rising overconfidence on matched problems whose steps cannot be checked.",
+      "summary": "Pure reinforcement learning on verifiable tasks, without human-labelled reasoning trajectories, produced emergent reasoning patterns in a large language model, including self-reflection, verification and dynamic strategy adaptation, and surpassed supervised training on human demonstrations for mathematics, coding competitions and STEM tasks [1]. The same dependence on a checker is explicit in formal mathematics, where AlphaProof learns to find Lean proofs through reinforcement learning, relies on formal verification to ground reasoning and uses test-time learning on millions of generated problem variants [2]. Meanwhile, an analysis of hallucination argues that next-word pretraining makes some errors unavoidable for rarely supported facts and that dominant accuracy metrics reward guessing over admitting uncertainty [3]. The new claim is the conjunction: if the verification and reflection highlighted in [1] are effective only where a check is available, then the benefit of longer deliberation depends on the checkability of intermediate states rather than chain length alone, and confidence should follow the same boundary. Human metacognition offers the benchmark: confidence behaves like an estimate of decision reliability limited by meta-uncertainty [5]; language models whose confidence was high in predicting neuroscience results were more often correct [4], whereas GPT-4's poor performance on faux pas came from a hyperconservative reluctance to commit rather than a failure of inference [6]. Confirmation would be a crossover interaction between test-time budget and step verifiability in these multilayer deep networks [7].",
+      "evidence": [
+        {
+          "heading": "Reinforcement learning elicits self-verification",
+          "text": "DeepSeek-R1 showed that reasoning abilities of large language models can be incentivised through pure reinforcement learning without human-labelled reasoning trajectories. The framework facilitated emergent reasoning patterns such as self-reflection, verification and dynamic strategy adaptation, so trained models achieved superior performance on verifiable tasks in mathematics, coding competitions and STEM fields, surpassing counterparts trained on human demonstrations, and the emergent patterns were used to guide smaller models [1]. Because reward depended on final answers that could be checked, the model's verification behaviour was learned in a regime where checking was possible."
+        },
+        {
+          "heading": "Formal verification anchors reinforcement-learned reasoning",
+          "text": "AlphaProof is an AlphaZero-inspired agent that learns to find formal proofs through reinforcement learning in Lean, an interactive formal language whose verification grounds reasoning. It trains on millions of auto-formalised problems and, for the hardest problems, uses test-time reinforcement learning that generates and learns from millions of related problem variants at inference time. At the 2024 International Mathematical Olympiad, the system solved three of the five non-geometry problems, including the hardest, reaching a silver-medal-equivalent score when combined with AlphaGeometry 2, at the cost of multi-day computation [2]. The gain was purchased inside a domain where every intermediate step is checkable."
+        },
+        {
+          "heading": "Accuracy-based evaluation rewards guessing over abstention",
+          "text": "Kalai and colleagues argue that next-word pretraining creates statistical pressure towards hallucination, since facts lacking repeated support in training data yield unavoidable errors, whereas recurring regularities do not. Subsequent training aims to correct such errors, but dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty. They propose open-rubric evaluations stating how errors are penalised, and tests of whether a model modulates its abstentions according to stated stakes [3]. This analysis concerns final answers; it does not say whether longer internal deliberation helps or harms once models spend many tokens reasoning."
+        },
+        {
+          "heading": "Confidence, calibration and conservatism in language models",
+          "text": "On BrainBench, a forward-looking benchmark for predicting experimental neuroscience results, large language models surpassed human experts, and a model tuned on the neuroscience literature performed better still; when the models indicated high confidence in their predictions, their responses were more likely to be correct [4]. In humans, confidence can be modelled as a noisy estimate of decision reliability limited by meta-uncertainty, which varies across subjects, is stable over time and can be manipulated [5]. Across a theory-of-mind battery tested against 1,907 human participants, GPT-4 performed at or above human levels on several tasks but struggled with faux pas; follow-up manipulations showed its poor performance originated from a hyperconservative approach toward committing to conclusions rather than a genuine failure of inference [6]."
+        }
+      ],
+      "limitations": [
+        "Verifiability is difficult to operationalise, and checkable domains such as mathematics are also over-represented in reinforcement-learning training data, so matched pairs must control for training exposure.",
+        "Test-time reinforcement learning as in [2] lets a model generate its own related, checkable variants, which could allow it to manufacture verifiable sub-goals even for an unverifiable target task.",
+        "Longer chains also sample more answers; accuracy must be compared at matched token budgets and with pass-at-one rather than best-of-many scoring.",
+        "Reinforcement-trained reasoning models change quickly, so conclusions about one generation may not hold for later architectures or process-reward training.",
+        "Elicited model confidence is itself an unreliable readout; behavioural proxies such as abstention and self-consistency should accompany self-report."
+      ],
+      "followups": [
+        "Construct matched problem pairs with similar answer entropy and training exposure but different intermediate verifiability, and plot accuracy, calibration and abstention across test-time budgets.",
+        "Provide an external checker for a previously unverifiable domain and test whether monotonic scaling is restored.",
+        "Compare reinforcement-trained and supervised chain-of-thought models on the same pairs at matched budgets.",
+        "Test open-rubric stakes-based abstention prompts [3] as a calibration intervention."
+      ],
+      "data_sources": [
+        "Hugging Face Datasets: public reasoning benchmarks with verifiable answers such as MATH and GSM8K",
+        "MiniF2F and ProofNet: Lean-4 formal-proof benchmarks used to evaluate formal theorem proving",
+        "Hugging Face model repositories: released checkpoints and sampled reasoning traces from reinforcement-trained models",
+        "GitHub: evaluation harnesses and decoding logs for open reasoning-model releases"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "reasoning",
+        "large language models",
+        "reinforcement learning",
+        "metacognition",
+        "calibration"
+      ],
+      "bridge": "Human metacognitive calibration transferred to machine reasoning-model stopping",
+      "related": [
+        "BRN-25-45"
+      ]
+    },
+    {
+      "id": "BRN-25-50",
+      "refs": [
+        "N00202",
+        "N00377",
+        "X20611",
+        "H00830",
+        "H00689",
+        "H00608",
+        "N01978"
+      ],
+      "title": "Two dissociable frontal-thalamic gains explain unstable versus inflexible belief updating",
+      "card_short": "Two gains: unstable vs inflexible beliefs",
+      "card_text": "Mouse models of schizophrenia and autism show opposite belief-updating anomalies. They may reflect two separate control points: a thalamic gain that stabilises a prior during deliberation, and a frontal gain that sets how strongly new evidence revises it.",
+      "significance_if_true": "Belief-updating anomalies cut across psychiatric diagnoses, and it is unclear whether instability and inflexibility of beliefs are two ends of one dimension or separate mechanisms. Dissociating them into a deliberation-phase stabilising gain and an outcome-phase revision gain would give computational psychiatry a two-dimensional phenotype map linking mouse genetics to human symptoms, and would predict which circuit to target for a given updating profile. It also clarifies why a schizophrenia-associated mutation and autism-associated mutations alter the same computation in opposite directions.",
+      "conjecture": "Maintaining a prior during deliberation and revising it after outcome depend on dissociable gains: lowering mediodorsal thalamic gain destabilises beliefs held during deliberation, giving volatile updating as in Grin2a haploinsufficiency and paranoia, whereas lowering frontal updating gain gives inflexible priors as in Fmr1, Cntnap2 and Shank3B models; the two gains form separate axes of a phenotype space.",
+      "summary": "Belief updating is impaired in several psychiatric conditions, but the sign of the anomaly differs. Mice carrying a schizophrenia-associated point mutation in Grin2a performed less optimally than wild-type littermates because of unstable cognitive states tied to noisy representation of dynamic task values, and the mediodorsal thalamus, which encodes those values and states, was hypofunctional [1]. By contrast, mice with mutations in Fmr1, Cntnap2 or Shank3B showed a blunted update of priors, associated with a shift in prior encoding from sensory to frontal cortices [2]. What is new is the proposal that these opposite signs arise at two control points within a single computation, acting at different times within a trial. In rats, orbitofrontal neurons projecting to caudate putamen represented the belief about hidden reward states during deliberation and evidence for belief updating at the time of reward, and projection-specific perturbation at updating disrupted behaviour [3]. In humans, hippocampal activity decoded inferred responsibility for joint outcomes while dorsomedial prefrontal cortex updated associations, with theta-burst disruption impairing updating but sparing inference [7]. The human phenotype literature fits this structure: paranoia during the COVID-19 crisis was associated with more erratic updating and with an expectation that the task was unstable [4], threat beliefs fit rational updating over a system of causes [6], and healthy humans selectively discard unreliable evidence rather than integrating everything [5]. The hypothesis predicts a double dissociation under circuit-specific manipulation and a two-parameter fit across genotypes.",
+      "evidence": [
+        {
+          "heading": "Unstable belief states with mediodorsal thalamic hypofunction",
+          "text": "Zhou and colleagues generated mice carrying a schizophrenia-associated point mutation, Grin2aY700X+/-, and developed a computationally trackable foraging task to assess belief-driven decision strategies. Mutants performed less optimally than wild-type littermates because of unstable cognitive states related to noisy representation of dynamic task values. The mediodorsal thalamus was hypofunctional in mutants, its neurons encoded dynamic task values and cognitive states in wild type, optogenetic inhibition in wild type phenocopied the mutants, and enhancing mediodorsal activity rescued the task deficits [1]."
+        },
+        {
+          "heading": "Blunted prior updating with a shift towards frontal priors",
+          "text": "Noel and colleagues combined rodent psychophysics, behavioural modelling and brain-wide single-cell recording in mice with mutations in Fmr1, Cntnap2 or Shank3B. All three showed a blunted update of priors during decision-making. Compared with flexibly updating mice, inflexible updating was associated with a shift in the weighting of prior encoding from sensory to frontal cortices; frontal areas in the models had more units encoding deviations from the animals' long-run prior, and sensory responses did not differentiate expected from unexpected observations [2]. Distinct genetic perturbations thus produced a shared phenotype, but of the opposite sign to the instability seen with reduced mediodorsal activity [1]."
+        },
+        {
+          "heading": "Beliefs are held during deliberation and revised at outcome",
+          "text": "Recording and perturbing orbitofrontal cortex neurons projecting to intermediate or rostral caudate putamen in rats performing a task with hidden reward states, DeMaegd and colleagues found that orbitofrontal-to-caudate neurons supported several probabilistic computations at distinct time points: they represented the animal's belief about reward states during deliberation and then represented evidence for belief updating at the time of reward. Projection-specific perturbations at the time of updating disrupted behaviour and subsequent orbitofrontal representations of hidden states [3]. In humans, theta-burst stimulation of dorsomedial prefrontal cortex impaired updating of cause-outcome associations as a function of inferred responsibility while sparing the inference itself [7]."
+        },
+        {
+          "heading": "Human phenotypes separate instability from evidence gating",
+          "text": "During the initial phase of the COVID-19 crisis, paranoia increased and belief updating became more erratic; computational analyses suggested that people with higher paranoia expected the task to be more unstable, and these beliefs were associated with erratic task behaviour and changed priors [4]. In a sequential categorisation task with noisy stimuli, humans updated beliefs only when incoming evidence was judged sufficiently reliable, discarding as much as a third of stimuli; this conditional updating increased decision accuracy [5]. In a survey of 1,642 Americans during the 2020 vote count, a Bayesian model of rational updating over a system of beliefs about the true vote winner, fraud prevalence and its beneficiary accounted for partisan asymmetry and outperformed models of motivated updating [6]."
+        }
+      ],
+      "limitations": [
+        "The two mouse findings come from different tasks and laboratories; a fair comparison requires testing all genotypes on the same computationally trackable task.",
+        "Reduced mediodorsal activity may also blunt updating, since the structure is proposed to support both maintenance and revision; a double dissociation is an assumption until tested by titration.",
+        "Optogenetic silencing is not a graded manipulation of a gain parameter, and the mapping from light intensity to prior precision is unknown.",
+        "Human paranoia-related volatility could be a consequence rather than a cause of erratic updating, and the cross-sectional design cannot order the two.",
+        "The two-parameter model may be too simple: precision of priors, learning rate and outcome noise are correlated in behaviour and may require additional parameters."
+      ],
+      "followups": [
+        "Run Grin2a, Fmr1, Cntnap2 and Shank3B mice on one trackable foraging or bandit task and fit a hierarchical two-parameter model separating prior stability from update gain.",
+        "Titrate mediodorsal thalamic activity in wild types and measure stability during deliberation and revision after outcome separately.",
+        "Test whether paranoia proneness and autistic traits load on different parameters of the same task in a large online and clinical sample.",
+        "Perturb the orbitofrontal-caudate projection selectively at deliberation versus outcome in rats and predict opposite shifts in the two parameters."
+      ],
+      "data_sources": [
+        "DANDI Archive: rodent extracellular and calcium-imaging datasets during probabilistic decision-making",
+        "CRCNS.org: neural datasets from belief-updating and reversal-learning tasks",
+        "OpenNeuro: fMRI datasets of probabilistic reversal learning and belief updating in clinical and healthy groups",
+        "OSF: trial-level behavioural data from computational psychiatry tasks and online surveys"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "computational psychiatry",
+        "belief updating",
+        "mediodorsal thalamus",
+        "autism",
+        "schizophrenia"
+      ],
+      "related": [
+        "BRN-25-46"
+      ]
+    },
+    {
+      "id": "BRN-25-51",
+      "refs": [
+        "N00201",
+        "H00112",
+        "X23887",
+        "E03215",
+        "E00655",
+        "H00337"
+      ],
+      "title": "Collective decisions tolerate impaired members up to a critical share, then fail nonlinearly",
+      "card_short": "Groups absorb impaired members, then fail",
+      "card_text": "When some members of a group lose a decision-making circuit, others can take over their role and keep group performance intact. That compensation may have a tipping point beyond which group-level decisions collapse.",
+      "significance_if_true": "Groups, from mouse huddles to human committees, can be more resilient than their weakest members. If compensation by intact members has a tipping point set by role structure, then the effect of a neural or cognitive impairment on a collective cannot be read from individual performance, and public-health or organisational decisions must estimate how many members can be affected before the group fails. The threshold is a testable, quantitative target for both animal neuroscience and the design of human groups and AI-assisted collectives.",
+      "conjecture": "Group-level decision performance is buffered against loss of decision circuits in a subset of members until a critical share, because intact members compensatorily adopt the missing roles; beyond that share, or when the manipulation targets members who occupy the decisive role, group performance collapses sharply rather than declining linearly.",
+      "summary": "Groups of mice exposed to cold stress self-organise into huddles whose thermoregulatory benefit depends on active, self-initiated decisions by individuals. Active and passive huddle decisions are encoded in distinct ensembles of dorsomedial prefrontal cortex, and chemogenetic silencing of that area in targeted mice reduced their active decisions, yet non-manipulated partners increased theirs compensatorily, preserving overall group huddle time [1]. A related phenomenon appears in collective cognition: young children (ages 5 to 8) reaching consensus in networks with limited information endogenously adopted heterogeneous roles, a leader who proposes, debaters who weigh alternatives and a closer who locks the decision, combined with a flexible decision rule, and outperformed a simple algorithm in the conditions with least observability [2]. What is new is the claim that this compensation has a boundary: it should buffer group performance up to a critical share of impaired members and then fail nonlinearly, with the threshold depending on whether the impaired members are replaceable. Ecological theory shows that collective behaviour can stabilise populations through cross-scale feedback [4], and studies of birds show that simple individual rules propagate information and yield benefits such as predator avoidance and more accurate environmental estimation [5]. But groups can also amplify error: human-AI feedback loops amplified biases in humans more than human-human interaction did [6], and an AI mediator moved deliberators towards shared positions [3]. The hypothesis predicts a threshold in both mouse and human groups, testable by titrating perturbations.",
+      "evidence": [
+        {
+          "heading": "Silenced decision neurons are compensated by group partners",
+          "text": "Groups of mice self-organize into huddles under cold stress. Thermal imaging and internal temperature loggers showed that huddling stabilised core body temperature by increasing thermal contact points and reducing heat loss. Microendoscopic calcium imaging showed that active (self-initiated) and passive (partner-initiated) strategies for entering or leaving a huddle were encoded in distinct neuronal ensembles in dorsomedial prefrontal cortex. Chemogenetic silencing of dorsomedial prefrontal cortex selectively reduced active decisions in targeted mice but elicited compensatory increases in non-manipulated partners, preserving overall group-level huddle time [1]."
+        },
+        {
+          "heading": "Heterogeneous roles and flexible rules build consensus",
+          "text": "In a controlled laboratory experiment with children aged 5 to 8 years (N = 150) in the USA, consensus in networks with only local information was facilitated by the endogenous adoption of heterogeneous roles, a leader who proposes a solution, debaters who consider alternatives and a closer who locks the decision, and by flexibility in the decision rule, with participants following the wisdom of the crowd with high probability but not certainty. In the more complex conditions with limited observability, children converged 74 per cent of the time compared with 35 per cent for an algorithm (chi-square = 59.83, P < 0.001), with a sharp progression with age (beta = 1.49, P < 0.001) [2]."
+        },
+        {
+          "heading": "Collective dynamics that stabilise, and ones that amplify",
+          "text": "Adding collective movement to canonical unstable consumer-resource models produced emergent social-ecological feedbacks that attenuated consumer-resource cycles, mitigated conditions that would otherwise cause extinction and promoted species coexistence [4]. In birds, simple individual rules of detecting and responding to social cues produce diverse collective actions with benefits including predator avoidance and more accurate estimation of the environment [5]. Yet collectives can also amplify error: in experiments with 1,401 participants, human-AI interactions altered perceptual, emotional and social judgements and amplified biases in humans more than human-human interaction did, with participants often unaware of the influence [6]. An AI mediator for democratic deliberation (N = 5,734) moved discussants towards shared positions [3]."
+        }
+      ],
+      "limitations": [
+        "Compensation in [1] was observed under cold stress, a strong homeostatic drive; whether it extends to cognitive decisions without a physiological need is untested.",
+        "Group-level huddle time could be preserved for a purely thermal reason, because remaining mice lose heat faster when fewer bodies share the huddle, so social compensation must be distinguished from thermal compensation.",
+        "Chemogenetic silencing was likely partial, and the number of targeted mice per group is not enough to locate a threshold; explicit titration of the silenced fraction is needed.",
+        "The threshold may be gradual rather than a sharp transition; a smooth model could fit as well as a percolation-like one.",
+        "Roles in children's groups [2] emerged in small laboratory networks and may not generalise to adult groups or to open networks."
+      ],
+      "followups": [
+        "Titrate the fraction of silenced mice per group (for example one quarter, one half, three quarters, all) and test for nonlinearity in group huddle time.",
+        "In human groups, use focal ultrasound or TMS to target members identified as closers or leaders and predict disproportionate collapse of consensus.",
+        "Compare compensation in groups with complementary roles versus symmetric groups, and in groups whose members are replaced by a single language model.",
+        "Model the group as a redundant network and derive the predicted threshold from role overlap; test it prospectively."
+      ],
+      "data_sources": [
+        "DANDI Archive: calcium-imaging and behavioural datasets from mouse social and collective-behaviour studies",
+        "OpenNeuro: fMRI and EEG datasets from human group interaction and consensus experiments",
+        "OSF: behavioural datasets from group problem-solving and deliberation experiments",
+        "Zenodo: simulation code and data for agent-based models of collective decision-making"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "collective behaviour",
+        "collective decision-making",
+        "prefrontal cortex",
+        "social interaction",
+        "robustness"
+      ],
+      "bridge": "Percolation thresholds from network science transferred to collective decision circuits",
+      "related": [
+        "BRN-25-47"
+      ]
+    },
+    {
+      "id": "BRN-25-52",
+      "refs": [
+        "H00731",
+        "N00574",
+        "H00719",
+        "H00857",
+        "H00899",
+        "H00676",
+        "N00789"
+      ],
+      "title": "Reasoning training transfers only in the intermediate-uncertainty band where complex strategies pay",
+      "card_short": "Training helps only where complexity pays",
+      "card_text": "Whether reasoning training transfers to new problems is inconsistent across large trials. Transfer may occur only when tasks and learners sit where more complex strategies actually improve accuracy, the region of a complexity dividend.",
+      "significance_if_true": "Large sums are spent on cognitive training with weak and disputed evidence of transfer. If transfer depends on a measurable property of the task environment, the complexity dividend, then contradictory trial results become predictable rather than mysterious, and educational and clinical decisions about reasoning training can be guided by task analysis instead of trial and error. It would also link resource-rational theories of inference to intervention science and give a principled screen for which classroom or workplace tasks should benefit from training.",
+      "conjecture": "Transfer from reasoning training is conditional on the complexity dividend of the outcome task. Training improves performance only where a gap exists between the learner's default strategy and a more complex one, mainly at intermediate uncertainty and in learners below the normative optimum, and yields no transfer where simple strategies already match the optimum at very low or very high uncertainty.",
+      "summary": "Human inference appears to balance the cost of cognitive complexity against accuracy: when strategies of varying complexity are modelled, increasing complexity yields power-law diminishing accuracy returns, and the rate of diminishing returns depends on environmental uncertainty, so that complex strategies help little when uncertainty is either very high or very low, leaving a complexity dividend at intermediate uncertainty; two psychophysical experiments confirmed predictions about working memory and adaptivity [1]. Primates likewise adapt algorithmic complexity to the problem, using low-complexity algorithms when optimal and high-complexity search when needed [7]. Cognitive-training trials show a puzzling pattern. An 8-week randomised trial of response-inhibition training in 235 children produced no effects on decision-making, academic achievement, fluid reasoning or creativity, with Bayesian evidence of absence [2]. Across three randomised trials with 460 individuals, N-back training transferred to matrix reasoning through near transfer to untrained N-back tasks [3]. In 17,648 children, spatial cognitive training enhanced mathematical learning, with visuospatial working memory and reasoning training most effective [4]. I propose that these outcomes track the complexity dividend of the outcome measures and learners: transfer appears where a positive dividend exists and vanishes at the extremes. A second term is individual: low performers are less able to judge whether they are correct in logical reasoning [5], and confidence is a noisy reliability estimate [6], so learners who cannot detect the returns to complexity may not adopt complex strategies even where they help.",
+      "evidence": [
+        {
+          "heading": "A normative balance of complexity and accuracy",
+          "text": "Tavoni and colleagues modelled a hierarchy of inference strategies of variable complexity and found a power law of diminishing returns: increasing complexity gives progressively smaller gains in accuracy. The rate of diminishing returns depended systematically on statistical uncertainty, such that complex strategies did not provide substantial benefits when uncertainty was either too high or too low, while in between there was a complexity dividend. Two psychophysical experiments confirmed predictions about how working memory and adaptivity should be modulated by uncertainty [1]."
+        },
+        {
+          "heading": "Large trials disagree about transfer",
+          "text": "In a randomised controlled trial, 235 children aged 6 to 13 received an 8-week intervention targeting response inhibition or a response speed training. Closely related measures of cognitive control improved and persisted at one-year follow-up, but training had no impact on decision-making, academic achievement, mental health, fluid reasoning or creativity, nor on neural outcomes, and Bayesian analyses gave strong evidence of absent effects [2]. Across three randomised controlled trials totalling 460 individuals, performance on untrained N-back tasks mediated transfer to Matrix Reasoning despite the lack of an intervention effect in two trials [3]. In a community study of 17,648 children aged 6 to 8, seven weeks of mathematical training combined with spatial cognitive training showed that the type of training mattered, with visuospatial working memory and reasoning training most effective [4]."
+        },
+        {
+          "heading": "Individuals adapt complexity to the environment",
+          "text": "In a combinatorial optimisation task, two nonhuman primates adopted low-complexity reasoning algorithms when those provided optimal solutions and approximated high-complexity algorithms that search for optimal combinations when greater computational resources were required. Deliberation times reflected the demands of computational complexity, and recurrent networks mimicking the low and high complexity algorithms reproduced the behavioural timing [7]. This suggests that the mechanism for matching strategy complexity to the task exists, but individual differences in how well it is calibrated may decide who responds to training."
+        },
+        {
+          "heading": "Metacognition limits who adopts complex strategies",
+          "text": "Low performers appear poorly calibrated in reasoning-related domains. In a large-scale replication with approximately 4,000 participants in each of two studies, a rational model of self-assessment compared explanations of the Dunning-Kruger pattern; results supported low performers being less able to estimate whether they are correct in the domains of grammar and logical reasoning [5]. Confidence itself behaves like a noisy estimate of decision reliability limited by meta-uncertainty, which varies across subjects, is stable over time and can be manipulated experimentally [6]. If training pays only inside the complexity dividend, learners who misjudge their own accuracy may not detect when more complex strategies would help them."
+        }
+      ],
+      "limitations": [
+        "Classifying outcome tasks into low, middle or high uncertainty is subjective unless done prospectively by fitting the complexity-accuracy curve to each task's generative structure.",
+        "The training trials differ in age, duration, dose and intervention type, so their diverging outcomes may reflect the intervention rather than the complexity dividend.",
+        "Uncertainty in [1] is a property of the experimenter's model; participants' subjective uncertainty can differ and must be measured or manipulated directly.",
+        "Transfer measures were often coarse composites, and null findings may reflect measurement insensitivity rather than absent effects.",
+        "The resource-rational framework treats working memory as the main cost of complexity; motivation, opportunity cost and strategy discovery also matter."
+      ],
+      "followups": [
+        "Re-analyse raw trial data from [2,3,4] with a pre-registered task-level complexity-dividend score and test its interaction with training arm.",
+        "Run one randomised trial whose outcome tasks span low, middle and high complexity dividends under a single intervention, predicting a crossover interaction.",
+        "Manipulate subjective uncertainty as in [1] and test whether strategy complexity and the size of the training effect move together within individuals.",
+        "Compute complexity-dividend curves for standard reasoning tests and for reasoning-model benchmarks."
+      ],
+      "data_sources": [
+        "OSF: raw data, materials and pre-registrations from cognitive-training trials, including the cited response-inhibition and N-back trials",
+        "Zenodo: datasets and code from psychophysical studies of the complexity-accuracy trade-off",
+        "OpenNeuro: task fMRI datasets during matrix reasoning and working memory tasks",
+        "GitHub: public repositories of rational models of inference and strategy selection"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "reasoning",
+        "cognitive training",
+        "resource rationality",
+        "transfer",
+        "working memory"
+      ],
+      "related": [
+        "BRN-25-45"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "chapter": "circuits-computation",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "BRN-21-19",
+      "refs": ["N00300", "X11351", "N00759", "N01085", "N03049", "K00130", "P03368", "K00054"],
+      "title": "One shared neuromodulatory gain parameter resolves connectome-model degeneracy in cortex",
+      "card_short": "Gain pins the connectome",
+      "card_text": "Wiring diagrams leave recurrent models underdetermined: many parameter sets fit the same connectome. A single neuromodulatory gain, shared across neurons and indexed by receptor density, may be the missing coordinate that lets connectome-constrained models predict activity across arousal states.",
+      "significance_if_true": "Connectomics is expensive, and whether a wiring diagram can predict computation is unresolved. If one shared gain removes most of the degeneracy, connectome models become testable across brain states and could guide which neurons to record in large volumes. It would also give a concrete role to the receptor gradients measured in primate cortex, where they would set the parameters that wiring cannot supply.",
+      "conjecture": "In connectome-constrained recurrent models of mouse cortex, the degenerate space of biophysical parameters is dominated by one neuron-shared neuromodulatory gain; fixing that gain from activity in one arousal state should let the unchanged wiring predict held-out neurons' activity in another state. The neurons whose recordings best remove degeneracy should be those with the highest receptor density per neuron, not the strongest-connected hubs.",
+      "summary": "Whether a wiring diagram can predict computation is an open empirical question. A connectome-constrained model of the fly optic lobe, built from connections among 64 cell types and optimised with deep-learning techniques, predicted activity in agreement with measurements across 26 studies and worked better where neurons are sparsely connected [2,8]. Yet a theory of connectome-constrained recurrent networks shows that when single-neuron and synaptic parameters are unknown, the same wiring often admits very different dynamics; recording a small subset of neurons can remove this degeneracy, and the theory ranks which neurons to record [1].\nWe propose that the degeneracy is structured: across neurons, intrinsic and synaptic parameters covary along one shared modulatory axis. Neuromodulation maps onto slow, neuron-wide biophysical parameters that set large-scale dynamics [4]; receptor density per neuron forms a gradient along the cortical hierarchy [3]; and a dopamine-receptor gradient in a connectome-based macaque model switches working memory between an activity-silent trace and persistent activity [5]. Network neuroscience treats wiring and modulatory state as two layers of one network [6]. The new claim is that the leading axis of connectome-model degeneracy is this modulatory axis, so the clarifying recordings predicted by theory [1] should target neurons that read out receptor density rather than wiring hubs. Confirmation would be a single fitted gain transferring across arousal states; a sparse, direct-dependence description of most neuronal responses [7] suggests this should hold mainly in sparsely connected circuits.",
+      "evidence": [
+        {
+          "heading": "Connectome alone predicts a sparse feedforward circuit",
+          "text": "A mechanistic model built from the experimentally determined connectivity among 64 cell types in the Drosophila motion pathway, with unknown single-neuron and single-synapse properties optimised by deep-learning techniques [8], predicted activity in agreement with measurements across 26 studies; success was greater where neurons are sparsely connected [2]. The strategy treats connectivity as measured and leaves every neuron's dynamical properties free to be fitted."
+        },
+        {
+          "heading": "Recurrent connectomes do not fix dynamics",
+          "text": "In a student-teacher theory of connectome-constrained networks, the student shares the teacher's synaptic weights but has different biophysical parameters. The connectome often did not substantially constrain the dynamics of recurrent networks, and only recordings from a small subset of neurons removed this degeneracy; the theory also ranks which neurons would be most informative to record [1]. It does not say which shared physical variable a compact recording should pin."
+        },
+        {
+          "heading": "Neuromodulation acts as a slow shared parameter",
+          "text": "Receptor autoradiography of 14 neurotransmitter receptor types in 109 macaque cortical areas showed a principal gradient of receptor expression per neuron aligned with the cortical hierarchy, plus a second gradient driven by 5-HT1A receptors peaking in anterior cingulate, default-mode and salience networks [3]. A connectome-based macaque model with a dopamine-receptor gradient reproduced the inverted-U dependence of working memory on dopamine, including a switch between activity-silent and persistent states [5]. Reviews map such cellular neuromodulation onto mesoscopic and large-scale dynamics [4], within the network-neuroscience programme [6]."
+        },
+        {
+          "heading": "Minimal direct-dependence models and sparse wiring",
+          "text": "Across several brain regions and species, minimal models that capture each neuron's direct dependence on individual inputs, assuming nothing about combinations, explained most variability in neuronal activity; these logistic-neuron models predicted higher-order dependencies, recovered known features of synaptic connectivity, and yielded a sparse, redundant network [7]. The result supports the idea that a few shared parameters describe most units and that residual structure is sparse."
+        }
+      ],
+      "limitations": [
+        "Receptor density is measured by autoradiography in macaque tissue and must be mapped onto mouse cell types; the receptor-to-gain link is correlative and may differ by cell class.",
+        "Arousal or locomotion changes many parameters at once, so a single fitted gain could appear to transfer simply because the two states differ little in the variables the model probes.",
+        "The theory [1] concerns networks that share synaptic weights exactly, whereas EM-derived weights come from one animal and carry reconstruction error, which may make degeneracy look smaller than it is.",
+        "Receptor density is measured per neuron in bulk tissue; a few high-density interneurons could carry the effect without any pyramidal neuron changing gain."
+      ],
+      "followups": [
+        "Fit a connectome-constrained mouse V1 model to drifting-grating activity, then test whether a single gain fitted in one pupil/arousal state predicts held-out neurons in the other.",
+        "Compare recording subsets chosen by the theory's own informativeness ranking [1] with subsets chosen by receptor density or hub score.",
+        "Test whether optogenetic or pharmacological shifts of cholinergic or noradrenergic tone move the fitted gain in the predicted direction."
+      ],
+      "data_sources": [
+        "MICrONS functional connectomics volume (mouse V1): EM wiring diagram with matched two-photon calcium responses.",
+        "Allen Brain Observatory Visual Coding (Neuropixels and two-photon): activity across arousal and locomotion states.",
+        "International Brain Laboratory Brainwide Map: more than 14,000 units across 43 cortical regions in one task.",
+        "FlyWire whole adult Drosophila brain connectome: the sparse-circuit benchmark where the prediction should hold most cleanly."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "neuromodulation", "population dynamics", "computational modelling", "identifiability"],
+      "bridge": "Statistical physics of model identifiability: direct-dependence logistic models",
+      "related": ["BRN-21-22", "BRN-21-25"]
+    },
+    {
+      "id": "BRN-21-20",
+      "refs": ["X09563", "X27315", "N02386", "N01516", "X22519", "K00129", "N01020", "T00556"],
+      "title": "Pyramidal classes set interneuron subtype abundance through a local ligand-receptor quota",
+      "card_short": "Pyramidal quota for interneurons",
+      "card_text": "Interneuron subtype numbers mirror the pyramidal neurons they connect to. This may be an instructive ligand-receptor quota: each pyramidal class supplies a factor that sets how many of its paired interneurons survive or differentiate, so losing one class shrinks its subtype in a confined zone.",
+      "significance_if_true": "Inhibitory interneurons diversify the cortex, and altered excitation-inhibition balance appears in autism and schizophrenia. If subtype abundance is set by partner-derived signals, interneuron composition across areas, species and after focal injury becomes predictable from pyramidal composition, and the human expansion of interneuron-to-interneuron circuitry gains a developmental logic that can be tested with specific secreted factors.",
+      "conjecture": "Each cortical pyramidal class secretes a ligand whose local level sets a quota of its paired interneuron subtype; removing or expanding a pyramidal class should produce a proportional, spatially confined loss or identity switch of that subtype. Across cortical areas and species, per-area densities of each SST and PV subtype should be predicted by densities of their matched pyramidal partners rather than by total neuron density.",
+      "summary": "Interneuron subtypes are not evenly mixed. In mouse cortex, each somatostatin subtype has a distinct laminar position and stereotyped axonal projection, and subtypes preferentially connect to intratelencephalic or pyramidal-tract neurons or to particular dendritic compartments [3]; pyramidal-to-somatostatin connectivity follows a like-to-like rule that produces contextual figure-ground modulation [4]. Opto-tagged recordings across four interneuron families show that family-specific motifs control place-field features of pyramidal cells [5], and earlier syntheses tied cardinal GABAergic classes to circuit motifs [6]; the human fetal subpallium already holds diverse interneuron precursors [7].\nWhat sets how many interneurons of each subtype a place needs? Pyramidal neurons actively promote survival and terminal differentiation of their associated subtypes: wild-type subtype abundance mirrors partner prevalence, and in Fezf2 mutants lacking L5b pyramidal neurons somatostatin interneurons adjust programmed cell death while parvalbumin neurons switch subtype identity, independently of voltage-gated synaptic activity [1]. Human cortex has a 2.5-fold larger interneuron fraction than mouse but expands the interneuron-to-interneuron network rather than net inhibition onto pyramidal cells [2]. We propose that partner-derived ligands act as a quota, analogous to resource partitioning that fixes the ratio of metabolic groups in microbial communities [8]: each pyramidal class is a resource-producing niche whose local supply sets subtype numbers. The prediction is that areas or layers rich in a pyramidal partner carry proportionally more of its subtype, and that the same ligand-receptor pair scales this ratio in primates.",
+      "evidence": [
+        {
+          "heading": "Pyramidal neurons promote survival and identity of subtypes",
+          "text": "In wild-type cortex, interneuron subtype abundance mirrors the prevalence of their pyramidal neuron partners. In Fezf2 mutants, which lack L5b pyramidal neurons and have an expanded L6 intratelencephalic population, somatostatin interneurons adjust programmed cell death whereas parvalbumin interneurons switch subtype identity. Silencing L5b pyramidal activity or blocking vesicular release showed that the communication does not require voltage-gated synaptic activity and engages both tetanus toxin-sensitive and insensitive pathways; a bioinformatic screen nominated secreted factors and adhesion molecules as candidate ligands [1]."
+        },
+        {
+          "heading": "Subtype-specific wiring to pyramidal classes",
+          "text": "Three somatostatin subtypes (two Martinotti and one non-Martinotti) each have a distinct laminar organisation and stereotyped axonal projection, connect selectively with intratelencephalic or pyramidal-tract neurons, and, even when targeting the same pyramidal type, select particular dendritic compartments [3]. In mouse V1, pyramidal-to-somatostatin connectivity follows a like-to-like rule that mediates context-driven figure-ground modulation [4]. Opto-tagged recordings across all four interneuron families revealed family-specific synaptic motifs that differentially shape place fields [5]."
+        },
+        {
+          "heading": "Human cortex expands the interneuron-to-interneuron network",
+          "text": "Three-dimensional electron microscopy of mouse, macaque and human cortex found a 2.5-fold larger interneuron fraction in humans than in mice, compensated by changed axonal connection probabilities, so the inhibitory-versus-excitatory synaptic input balance on human pyramidal cells did not rise commensurately. Instead, inhibition expanded through an interneuron-to-interneuron network, driven by expansion of interneuron-targeting interneuron types and higher synaptic selectivity for innervating interneurons [2]. Interneuron precursor diversity is already present in the human fetal subpallium [7]."
+        },
+        {
+          "heading": "Resource partitioning fixes partner ratios",
+          "text": "In replicate glucose-limited microbial habitats, family-level convergence of community assembly reflected a reproducible metabolic organisation in which the ratio of dominant metabolic groups was explained by a simple resource-partitioning model, while taxonomic divergence among replicates arose from multistability of population dynamics [8]. Transposed to cortex, this is the idea that the ratio of cell types drawing on a partner-derived resource is set by supply rather than by a global plan."
+        }
+      ],
+      "limitations": [
+        "Fezf2 mutants reorganise the cortical layers as a whole, so subtype shifts may reflect changed laminar space or migration rather than the loss of one secreted factor.",
+        "Correlation between partner prevalence and subtype abundance across areas could arise because both are specified by a shared laminar fate programme, not by a supply signal.",
+        "The bioinformatic screen [1] nominates candidate ligand-receptor pairs, not causal ones, and a secreted factor may act permissively during a window rather than set a graded quota.",
+        "Human and mouse interneuron expansion differ in mechanism [2], so a quota rule established in mouse may not extrapolate to primate interneuron-to-interneuron scaling."
+      ],
+      "followups": [
+        "Test the top candidate ligand-receptor pair from [1] in microexplant or organotypic slice culture and measure survival of the paired subtype.",
+        "Quantify each SST and PV subtype per area by smFISH across many cortical areas and regress on matched pyramidal-partner density.",
+        "Ablate a single pyramidal class selectively in adult cortex and test whether the paired subtype density falls only within the denervated territory."
+      ],
+      "data_sources": [
+        "Allen Mouse Brain Atlas in situ hybridization (Sst, Pvalb, Vip, Rorb, Fezf2) for per-area subtype and partner densities.",
+        "Allen Brain Cell Atlas: whole-mouse-brain single-cell transcriptomic taxonomy of interneuron and pyramidal types.",
+        "H01 human cortical EM volume: laminar positions of interneuron subtypes for human comparison.",
+        "GEO: human fetal subpallium single-cell RNA sequencing datasets of interneuron progenitors."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "interneuron", "cortical development", "cell-type specification"],
+      "bridge": "Ecology: resource-partitioning stoichiometry from microbial community assembly (T00556)",
+      "related": ["BRN-21-23", "BRN-21-21"]
+    },
+    {
+      "id": "BRN-21-21",
+      "refs": ["N02285", "N02265", "N00759", "N00300", "X11351", "N01085", "K00130"],
+      "title": "Cortical primary cilia form a wireless neuromodulatory connectome orthogonal to chemical synapses",
+      "card_short": "Cilia as a wireless connectome",
+      "card_text": "Some synapses in human cortex contain a neuronal primary cilium. Because cilia are antennae for diffusible signals, their pattern of contacts may be a second, wireless connectome that carries volume neuromodulation and is not visible in chemical-synapse wiring diagrams.",
+      "significance_if_true": "Connectomes reconstructed from electron microscopy count chemical synapses. If a parallel extrasynaptic channel is channelled by cilia, the measured synapse graph is incomplete in a structured and predictable way. That would matter for connectome-constrained models, for volume-transmission pharmacology, and for interpreting receptor-gradient and neuromodulation findings in primate cortex.",
+      "conjecture": "The subset of human cortical synapses that incorporate a neuronal primary cilium is the structural channel through which diffuse neuromodulatory signals enter local microcircuits; its partner pattern will be largely disjoint from the chemical-synapse graph, so that neurons with the densest cilia contactomes account for most of the residual error of connectome-constrained activity models.",
+      "summary": "Synaptic wiring diagrams treat communication as point-to-point. Two lines of evidence suggest a second channel. A serial-section electron microscopy reconstruction of a 1 mm3 human cortical volume spanning the full cortical thickness mapped the contactome of primary cilia on neurons and astrocytes in every layer: cilia differ in size, shape and axoneme by cell type and layer, and neuronal cilia are intrinsic components of a subset of cortical synapses [1]. In C. elegans, a neuropeptidergic connectome built from single-cell anatomy, gene expression and receptor-ligand biochemistry is far denser than the synaptic one, with extended cascades, autocrine foci and a decentralised core whose hubs are little-studied neurons specialised for peptidergic neuromodulation [2].\nMeanwhile, receptor autoradiography across 109 macaque areas shows a gradient of 14 receptor types per neuron aligned with the cortical hierarchy [3], and models link neuromodulation to systems-level dynamics [6]. Yet connectome-constrained recurrent models are degenerate, and only small recording subsets resolve them [4], whereas the fly optic-lobe model succeeded with sparse chemical connectivity alone [5]. Our claim is that the cilia contactome is the missing wireless layer: diffusible modulators would reach a neuron only where a cilium faces a releasing structure, so the cilia pattern defines an extrasynaptic adjacency matrix amenable to network-neuroscience formalism [7]. Confirmation: partners of cilia-bearing synapses should differ from chemical partners, cilia density should track local receptor expression, and connectome-model residuals should be highest for cilium-rich neurons.",
+      "evidence": [
+        {
+          "heading": "Cilia are parts of a subset of human cortical synapses",
+          "text": "Serial-section electron microscopy of a 1 mm3 human cortical volume spanning the whole cortical thickness mapped the contactome of primary cilia emerging from neurons and astrocytes in every layer. Cilia make distinct contact patterns depending on layer and cell type and vary in size, shape and microtubule axoneme core; neuronal cilia are intrinsic components of a subset of cortical synapses, giving each neuron a unique barcode of access to the surrounding circuitry [1]."
+        },
+        {
+          "heading": "A wireless connectome is dense and decentralised",
+          "text": "Integrating single-cell anatomy, gene expression and biochemical analysis of receptor-ligand interactions produced a draft connectome of neuropeptide signalling in C. elegans. It is characterised by high connection density, extended signalling cascades, autocrine foci and a decentralised topology with a large, highly interconnected core of three communities; several hubs are little-studied neurons specialised for peptidergic neuromodulation [2]. Chemical synapses are therefore only one layer of that wiring diagram."
+        },
+        {
+          "heading": "The gap between wiring and activity predictions",
+          "text": "A connectome-constrained model of the fly optic lobe predicted activity across 26 studies when neurons were sparsely connected [5], yet in recurrent networks the same wiring often failed to constrain dynamics until recordings from a small subset of neurons broke the degeneracy [4]. Such degeneracy is usually attributed to unknown cellular parameters; an unmeasured extrasynaptic layer is an alternative that would also produce structured residuals."
+        },
+        {
+          "heading": "Receptor gradients and neuromodulatory dynamics",
+          "text": "Autoradiography of 14 receptor types across 109 macaque areas revealed a principal gradient of receptors per neuron aligned with the cortical hierarchy [3]. Models that map cellular mechanisms of neuromodulation onto large-scale activity stress that neuromodulators act through biophysical parameters distributed across ensembles [6], and network neuroscience asks how such molecular layers combine with structural connectivity [7]. If volume transmission is channelled by cilia, its pattern should be measurable in the same volumes as the synapse graph."
+        }
+      ],
+      "limitations": [
+        "The 1 mm3 volume comes from one human cortex and shows contacts, not signalling: a cilium facing a bouton does not show which transmitter reaches it.",
+        "Cilia are delicate and may be incompletely preserved after heavy-metal staining, biasing apparent contactomes toward large or well-preserved cilia.",
+        "Connectome-model residuals also reflect missing intrinsic conductances and synaptic weights, so cilia density could correlate with model error without carrying the causal signal.",
+        "The C. elegans peptidergic connectome is a draft inferred from ligand-receptor compatibility, so its density may overstate wireless signalling in mammalian cortex."
+      ],
+      "followups": [
+        "Register the H01 cilia contactome with the H01 synapse graph and test whether ciliated-synapse partners overlap more or less than degree-matched null networks predict.",
+        "Compute connectome-model residuals in MICrONS V1 and regress them on single-cell cilium and GPCR marker expression.",
+        "Test in a mouse ciliopathy model whether neurons lacking cilia lose c-Fos or calcium responses to volume-released neuromodulators but keep synaptic transmission."
+      ],
+      "data_sources": [
+        "H01 1 mm3 human cortical EM volume (BossDB) with cilia contactome annotations.",
+        "MICrONS mouse V1 EM connectome with matched two-photon activity.",
+        "CeNGEN C. elegans neuron expression atlas and WormWiring adjacency for the peptidergic network.",
+        "neuromaps PET and autoradiography receptor density maps for human cortex."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "neuromodulation", "cilia", "volume transmission", "human cortex"],
+      "bridge": "Cell biology: the primary cilium as a compartmentalised GPCR signalling antenna",
+      "related": ["BRN-21-19", "BRN-21-22"]
+    },
+    {
+      "id": "BRN-21-22",
+      "refs": ["N02631", "N01785", "N02207", "N03314", "N00101", "X11351", "N00300", "K00129", "K00097"],
+      "title": "A target-cell priming factor converts EM synapse counts into functional connection weights",
+      "card_short": "Count times priming",
+      "card_text": "Connectome models treat each reconstructed synapse as one unit of weight. Release probability differs about tenfold between target cell types, so weighting synapses by a class-specific priming factor, set by vesicle priming, should predict dynamics better than raw counts.",
+      "significance_if_true": "Connectome-constrained models depend on how synapses are counted. If the count-to-weight mapping has a target-class bias, predictions of gain, balance and dynamics from EM volumes are distorted in a systematic direction. A few priming factors would make connectomes quantitative, prioritise which synapses to measure physiologically, and reframe drugs acting on presynaptic gain as re-weighting specific classes of edges.",
+      "conjecture": "Functional connection weight is the product of EM synapse count and a target-cell-class priming factor, indexed by Munc13-1-dependent vesicle priming; equal synapse numbers give markedly different release probability onto fast-spiking versus O-LM interneurons in CA1. Replacing raw counts by count times a class-specific priming factor should lower the prediction error of connectome-constrained models and change which connections dominate predicted E/I balance.",
+      "summary": "Electron-microscopic connectomes are matrices of synapse numbers, usually analysed with a single unit weight per synapse. Physiology says that unit is not constant. In hippocampal CA1, connections from pyramidal cells to fast-spiking interneurons have a 10-fold larger release probability than those onto oriens-lacunosum-moleculare interneurons; with calcium entry matched, EPSCs onto O-LM cells were still 7-fold smaller, and a phorbol ester analogue produced about 2.5-fold larger augmentation at those synapses, pointing to incompletely primed docked vesicles [1]. Presynaptic alpha2delta subunits positively regulate Munc13-1, and removing them alters synaptic strength and plasticity without changing synapse development, CaV2.1 organisation or trans-synaptic alignment [2].\nWithin one wiring diagram weights also vary by function: parvalbumin interneurons in mouse V1 synapse most strongly onto the pyramidal cells that excite them and share their tuning [3]; among L4 pyramidal neurons with the same connection probability, high-activity cells have stronger recurrent excitatory synapses [4]; and convergent mossy-fibre terminals in CA3 differ in size and vesicle number [5]. Yet connectome-constrained models multiply all edges by one learned scale or leave synaptic parameters free [6,7]. We propose that the count-to-weight map factorises into a global scale and a few target-class priming factors, whose pattern could be mapped systematically as dependencies are mapped across cancer cell lines [9]. Confirmation would be a connectome model whose accuracy improves after fitting only class-level factors, and a dissociation under alpha2delta manipulation.",
+      "evidence": [
+        {
+          "heading": "Release probability differs tenfold between target classes",
+          "text": "CA1 pyramidal-cell connections to fast-spiking interneurons have a 10-fold larger release probability than those onto oriens-lacunosum-moleculare interneurons. Freeze-fracture immunolabelling found that nano-topology and calcium-channel to release-site coupling were not responsible; although calcium transients were 40% larger in boutons onto fast-spiking cells, matching calcium entry still left EPSCs onto O-LM cells 7-fold smaller. A phorbol ester analogue produced about 2.5-fold larger augmentation at PC-O-LM synapses, indicating incompletely primed, docked vesicles [1]."
+        },
+        {
+          "heading": "Priming is set by presynaptic alpha2delta and Munc13-1",
+          "text": "Combined selective presynaptic ablation of alpha2delta subunits in a triple conditional knockout identified them as positive regulators of Munc13-1, an essential release protein. Mammalian synapse development, CaV2.1 organisation and trans-synaptic alignment of release sites with postsynaptic glutamate receptors were independent of presynaptic alpha2delta, pointing to a role in controlling synaptic strength and plasticity rather than synapse formation [2]. Interneuron classes have long been distinguished by their cellular and synaptic properties [8]."
+        },
+        {
+          "heading": "Weight varies where connection probability does not",
+          "text": "In mouse V1, parvalbumin interneurons strongly inhibit exactly those pyramidal cells that provide them with strong excitation and share their visual selectivity, so inhibitory synaptic weights are tuned by response similarity despite dense connectivity [3]. Among L4 pyramidal neurons of one transcriptional type, high-firing cells had greater intrinsic excitability and stronger recurrent excitatory synapses, while local connection probability, E/I ratio and local output strength did not differ [4]. In CA3, convergent mossy-fibre terminals also vary in size and vesicle number [5]."
+        },
+        {
+          "heading": "Connectome models treat edges as unit or free weights",
+          "text": "The fly optic-lobe model optimised one set of unknown single-synapse properties across the network to match connectivity-based predictions [6]; the theory of connectome-constrained networks leaves biophysical and synaptic parameters free, with the same weights shared between student and teacher [7]. Neither strategy allows a small number of cell-class-specific scale factors that physiology already implies. Large-scale screens for which genes are required in which cellular contexts, as in cancer dependency maps built from 501 loss-of-function screens [9], are the template for mapping which target classes depend on which priming proteins."
+        }
+      ],
+      "limitations": [
+        "The CA1 release-probability difference [1] compares two interneuron classes in one region and species; its size cannot be assumed to generalise to neocortex without direct paired recordings.",
+        "In many connectomes synapse number partly reflects bouton size, so EM counts may already capture some priming variation and the extra priming factor could be small once size is included.",
+        "Phorbol-ester augmentation [1] and alpha2delta deletion [2] alter plasticity as well as baseline release, so a change in dynamics need not isolate weight scaling.",
+        "Class-level factors add parameters that can absorb genuine biophysical differences such as membrane time constants, giving false confirmation of improved prediction."
+      ],
+      "followups": [
+        "Match paired recordings from CA1 to EM synapse counts for PC-FSIN and PC-O-LM pairs within one mapped volume.",
+        "Test whether presynaptic alpha2delta ablation reduces functional gain of interneuron-targeting edges more than pyramidal-targeting edges in vivo.",
+        "Add ultrastructural features such as vesicle number and postsynaptic density size to the connectome and test whether they account for part of the predicted priming factor."
+      ],
+      "data_sources": [
+        "Pyr.ai mouse CA3 connectome dataset (1,815 pyramidal cells, 229 inhibitory cells, more than 55,000 mossy-fibre axons).",
+        "MICrONS mouse V1 EM connectome with matched two-photon activity.",
+        "Allen Brain Observatory Neuropixels datasets for mouse V1 activity.",
+        "DANDI Archive: hippocampal paired-recording datasets for CA1 interneuron physiology."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "synaptic physiology", "E/I balance", "vesicle priming"],
+      "bridge": "Pharmacology: alpha2delta ligands reinterpreted as class-specific connectome re-weighting",
+      "related": ["BRN-21-19", "BRN-21-23"]
+    },
+    {
+      "id": "BRN-21-23",
+      "refs": ["N02328", "N01516", "N02207", "N02162", "N02595", "N02239", "N02386", "K00129"],
+      "title": "Prediction-error sign is set by the inhibitory microcircuit a pyramidal cell belongs to",
+      "card_short": "Error sign from inhibition",
+      "card_text": "Layer 2/3 pyramidal cells that report negative and positive prediction error form distinct transcriptional types. The sign may be set by which inhibitory pathway a cell receives: like-to-like somatostatin and parvalbumin inhibition for one sign, VIP-driven disinhibition for the other.",
+      "significance_if_true": "Predictive processing assumes error units whose circuitry is largely unspecified. If error sign is defined by inhibitory input, the same excitatory drive can carry opposite errors depending on disinhibitory state, which would explain why strategy and arousal alter predictive signals. It also provides genetically targetable handles for testing and manipulating prediction errors in sensory cortex.",
+      "conjecture": "In mouse V1 layer 2/3, the sign of prediction-error coding of pyramidal cells is determined by their inhibitory input architecture rather than by their excitatory drive: Adamts2-type negative-error cells receive stronger like-to-like somatostatin and similarity-tuned parvalbumin inhibition, whereas Rrad-type positive-error cells are gated by VIP-to-somatostatin disinhibition. Silencing VIP neurons should compress positive-error responses to omissions while sparing negative-error responses.",
+      "summary": "Predictive-processing theories posit units that signal signed prediction error, but their circuit identity has only recently become genetically addressable. In mouse V1 layer 2/3, tagging neurons during prediction-error-evoking stimuli followed by single-cell sequencing enriched the Adamts2 type for negative and the Rrad type for positive prediction errors, and artificial promoters validated the distinction functionally [1]. Separately, three inhibitory motifs have been defined: pyramidal-to-somatostatin synapses follow a like-to-like rule that mediates figure-ground modulation [2]; parvalbumin cells inhibit most strongly the pyramidal cells that excite them and share their tuning [3]; and VIP-to-somatostatin disinhibition is engaged during a visual-comparison strategy [4], scales local gamma power while suppressing non-matched long-range coherence [5], and multiplexes orthogonally with attention [6].\nThe new step is to make inhibitory input architecture the definition of error sign. Somatostatin subtypes target distinct pyramidal classes and dendritic compartments [7,8], and the like-to-like pyramidal-to-somatostatin motif is positioned to compare a cell's excitatory input with a local prediction [2], whereas VIP-to-somatostatin disinhibition acts as a context- and strategy-dependent gain [4,5]. If so, the two transcriptional error types [1] should differ in their inhibitory partners as much as in expression, and the state-dependence of prediction error should follow the state-dependence of disinhibition. Confirmation: VIP silencing should compress positive-error responses to omissions while sparing negative-error responses, with the opposite pattern after subtype-selective somatostatin ablation.",
+      "evidence": [
+        {
+          "heading": "Two transcriptional types for opposite error signs",
+          "text": "Photoconversion with CaMPARI2 tagged layer 2/3 neurons in mouse V1 during stimuli and behaviours designed to evoke prediction errors, and single-cell RNA sequencing showed enrichment of the previously annotated Adamts2 type for negative and the Rrad type for positive prediction-error responses. Artificial promoters designed from these types drove calcium indicators in AAV vectors and confirmed the functional difference, making the two error signs genetically targetable [1]."
+        },
+        {
+          "heading": "Like-to-like and similarity-tuned inhibition",
+          "text": "Pyramidal-to-somatostatin synapses in mouse V1 follow a like-to-like connectivity rule that explains somatostatin visual encoding and produces context-driven figure-ground modulation [2]. Parvalbumin cells inhibit most strongly the pyramidal cells that excite them and share their tuning [3]. Somatostatin subtypes differ in laminar position, axonal projection and target preference for intratelencephalic or pyramidal-tract neurons and dendritic compartments [7], consistent with the broader view that interneuron classes are defined by connectional as well as physiological properties [8]."
+        },
+        {
+          "heading": "VIP-to-somatostatin disinhibition as a strategy-dependent gain",
+          "text": "In a visual change-detection task, two-photon imaging showed large strategy-dependent differences in excitatory, somatostatin and VIP cells to image changes and omissions; these were parsimoniously explained by stronger activation of the VIP-to-somatostatin circuit during a visual-comparison strategy [4]. VIP neurons linearly scale local gamma power without changing stimulus tuning, and suppress long-range gamma coherence between regions processing non-matched stimuli, captured by like-to-like connectivity and VIP-to-somatostatin inhibition [5]. VIP disinhibition is orthogonal to cross-modal attentional modulation, so the two modulations multiplex in the same population [6]."
+        }
+      ],
+      "limitations": [
+        "The enriched transcriptional types [1] were tagged during stimuli, so enrichment need not mean that every cell of a type shares the same error sign.",
+        "VIP and somatostatin manipulations change network excitability broadly, so a change in one error type could be a secondary effect of gain on excitatory cells.",
+        "The like-to-like motif was shown for figure-ground modulation [2], not for prediction-error coding; the two contexts may use different circuits.",
+        "Mouse V1 layer 2/3 error cells may not generalise to primate or extrastriate prediction error, where feedback-dominated circuits differ."
+      ],
+      "followups": [
+        "Co-record VIP, somatostatin and pyramidal cells during omission trials, then map opto-tagged cells to Adamts2 and Rrad types by post hoc sequencing.",
+        "Use the AAV promoters from [1] to record both error types during VIP silencing and subtype-selective somatostatin ablation.",
+        "Test whether switching behavioural strategy [4] selectively changes positive-error responses while negative-error responses stay stable."
+      ],
+      "data_sources": [
+        "Allen Institute V1 transcriptomic taxonomy for Adamts2 and Rrad layer 2/3 types.",
+        "MICrONS mouse V1 EM connectome with matched two-photon activity.",
+        "Allen Brain Observatory two-photon V1 responses to change-detection stimuli.",
+        "DANDI Archive: visual omission-task Neuropixels datasets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["predictive processing", "interneuron", "neural code", "visual cortex"],
+      "bridge": "Control engineering: signed error signals carried by distinct gain-gated channels",
+      "related": ["BRN-21-20", "BRN-21-22"]
+    },
+    {
+      "id": "BRN-21-24",
+      "refs": ["N00394", "E01108", "N02922", "X09563", "T02982", "N01603", "X11351", "K00130"],
+      "title": "Behavioural individuality is carried by developmentally stochastic, low-count connections",
+      "card_short": "Stochastic edges, individual traits",
+      "card_text": "Some connections are specified, others chosen by chance during development. Individual differences in behaviour may trace to these stochastically chosen edges, whose counts vary like a binomial coin-flip across isogenic brains while instructed connections vary less than chance.",
+      "significance_if_true": "Identical genotypes yield different brains and temperaments. If non-heritable variation is localised to a small class of stochastically wired connections, the variance-to-mean ratio of connection counts becomes a predictive marker that separates hard-wired from plastic fringe, and behavioural individuality becomes a measurable circuit property that could be targeted without altering core wiring.",
+      "conjecture": "Across isogenic individuals, counts of developmentally stochastic connections vary as a binomial coin-flip, so they are overdispersed relative to instructed, subtype-matched or like-to-like connections whose counts vary less than chance. An individual's position on a behavioural axis should be predicted by summed counts of stochastic edges converging on the relevant target, not by presence or absence of cell types.",
+      "summary": "Brains of genetically identical animals differ in connectivity and behaviour. In Drosophila visual projection neurons, axon targeting resolves through two genetically encoded but stochastic steps: Notch-mediated lateral inhibition separates NotchON and NotchOFF axons, and probabilistic accumulation of stable microtubules in a fraction of NotchOFF axons determines which innervate the distal target, so each individual ends with a different number of distally targeting axons [1]. In C. elegans, natural variation in an asymmetric salt-sensing circuit predicts salt preference, and learning adds synapses to switch the circuit bias through asymmetric paracrine insulin signalling [2]. In macaque retina, about 100 population recordings show structured individual variation in nonlinearity, temporal dynamics and receptive-field size for major ganglion-cell types [3].\nAgainst this variability stands an instructive side. Interneuron subtype abundance mirrors pyramidal-partner prevalence, and blocking activity does not prevent the matching [4]; single-neuron projectomes and morphology-based potential connectivity resolve thousands of stereotyped subtypes and modules [5,6]; and connectome-constrained models predict fly visual activity from wiring alone when connections are sparse [7]. We propose that these two faces are separable in the wiring itself: counts of instructed edges vary less than a binomial coin-flip across individuals, counts of stochastically chosen edges follow binomial statistics. An individual's behavioural set-point would then be a sum of many small stochastic counts. Network neuroscience supplies the formalism for comparing networks across individuals [8]. Confirmation: variance-to-mean ratios of homologous connection counts across isogenic brains should separate two classes, and the stochastic class should predict behavioural set-points.",
+      "evidence": [
+        {
+          "heading": "Sequential coin-flip decisions in axon targeting",
+          "text": "Four-dimensional live imaging, modelling and validation of Drosophila visual projection neurons (DCNs/LC14s) showed that alternative axon-targeting choices are driven by a sequence of two independent, genetically encoded stochastic processes. Early Notch lateral inhibition segregates NotchON axons that target proximally from NotchOFF axons in a bi-potential state; probabilistic accumulation of stable microtubules in a fraction of NotchOFF axons then leads to distal innervation while the rest retract, so each individual ends up with a stochastic number of distally targeting axons [1]."
+        },
+        {
+          "heading": "Behaviour tracks connectome variation and its remodelling",
+          "text": "An asymmetric salt-sensing circuit in C. elegans shows natural variation that predicts salt preference and is restructured during associative learning: naive worms prefer the salt experienced with food through a left-biased network, while conditioning at elevated salt changes this to a right-biased network by adding synapses in response to asymmetric paracrine insulin signalling [2]. In macaque retina, about 100 population recordings showed structured individual variation in nonlinearity, temporal dynamics and receptive-field size; covarying properties of different cell types were associated with proximity of the lamination of their synaptic input [3]."
+        },
+        {
+          "heading": "The instructed face of wiring: partner-matched subtypes",
+          "text": "Interneuron subtype abundance mirrors pyramidal-partner prevalence, and silencing pyramidal activity or blocking vesicular release does not prevent the matching, so partner communication does not require voltage-gated synaptic activity [4]. Single-neuron projectomes of nearly 20,000 mouse cortical neurons resolve 346 projection-defined subtypes, seven cortico-cortical modules and stereotyped terminal arborisation [6], and a database of 20,158 mouse neurons yields connectivity-defined subtypes across 31 brain regions [5]. Connectome-constrained fly models predict activity from wiring alone where connections are sparse [7]."
+        },
+        {
+          "heading": "Comparing networks across individuals",
+          "text": "Network neuroscience offers an integrative framework for mapping and comparing networks across scales, including how network structure relates to dynamics [8]. We use it to propose a quantitative diagnostic: across isogenic brains, the variance-to-mean ratio of homologous connection counts separates edges whose counts follow a binomial, coin-flip law from instructed edges whose counts are less variable than chance. Overdispersion is then not noise to be averaged away but the signature of a developmental mechanism that individualises circuits."
+        }
+      ],
+      "limitations": [
+        "The Notch and microtubule mechanism is known for one Drosophila projection-neuron class; vertebrate synaptogenesis may not have a comparable coin-flip stage.",
+        "EM volumes rarely sample homologous cells across many isogenic individuals, so variance estimates may rest on a few brains and be dominated by reconstruction error.",
+        "Behavioural set-points can arise from neuromodulatory tone or gene expression without any wiring difference, so a correlation with stochastic edge counts would not fix direction.",
+        "A binomial count is a weak lever: many stochastic edges would be needed to move behaviour, and small effects may be undetectable."
+      ],
+      "followups": [
+        "Compare homologous synapse counts across several isogenic Drosophila connectomes (FlyWire, hemibrain, FANC) using variance-to-mean ratios per edge class.",
+        "In isogenic C. elegans populations, relate single-animal salt preference to branch or synapse counts in the salt-sensing circuit.",
+        "Knock down microtubule-stabilising genes acting in the second step and test whether variance of distal targeting changes while the mean stays stable."
+      ],
+      "data_sources": [
+        "FlyWire, hemibrain and FANC Drosophila connectomes for cross-individual comparison.",
+        "MouseLight single-neuron projectome database (about 20,000 mouse neurons).",
+        "Pyr.ai mouse CA3 connectome dataset for within-volume variability.",
+        "Zenodo archives of the Drosophila live-imaging axon-targeting datasets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "developmental wiring", "individual variability", "behaviour"],
+      "bridge": "Statistical physics: overdispersion and Fano-factor scaling as a shot-noise signature",
+      "related": ["BRN-21-19", "BRN-21-22"]
+    },
+    {
+      "id": "BRN-21-25",
+      "refs": ["N01739", "N00656", "X02872", "X09067", "N00759", "N01085", "K00031", "K00130"],
+      "title": "The neuromodulatory receptor gradient sets each cortical area's distance from criticality",
+      "card_short": "Receptors set criticality",
+      "card_text": "Cortical activity sits near a critical point that sleep restores and anesthetics disrupt. Each area sits at a different position on a gradient of neuromodulator receptor density, so this gradient may set an area-specific set-point, read out as a shift in the aperiodic component of its power spectrum.",
+      "significance_if_true": "Criticality is proposed as a universal optimum of cortical computation, yet measured distance from it varies across areas and states. If distance to criticality is set by the neuromodulatory receptor gradient, then criticality becomes area-specific rather than global, the aperiodic exponent becomes a cheap noninvasive readout, and anesthesia or sleep effects can be predicted from receptor maps.",
+      "conjecture": "Each cortical area's distance from criticality is set by its position on the hierarchy-anchored receptor gradient. The change in the aperiodic exponent and low-frequency power produced by sleep loss or by propofol, ketamine or dexmedetomidine should therefore be predicted by area-wise receptor density per neuron, and areas whose receptor profile is shifted pharmacologically or by receptor gene variation should shift their set-point accordingly.",
+      "summary": "Criticality is a candidate unifying set-point of cortical computation. A meta-analysis of 140 datasets from 2003 to 2024 found that a long-standing controversy over criticality is traceable to a methodological choice [1], and continuous recordings in freely behaving rats over 10-14 days showed that waking experience progressively disrupts criticality and sleep restores it, with deviation from criticality predicting future sleep/wake better than slow-wave activity [2]. At the macro scale, large-scale mouse recordings have eigenvalue spectra and dynamics like those of a critically normalised random symmetric matrix, with high-dimensional global modes that survive sparse, clustered or spatial connectivity [4]. Anesthetics with distinct molecular targets (propofol, ketamine, dexmedetomidine) all reduce dynamic stability, slow recovery from perturbation and lengthen autocorrelation times, most strongly in the low-frequency band [3].\nThe gap is what sets the set-point per area. Neuromodulation acts on neuron-wide biophysical parameters that shape large-scale dynamics [6], and in vitro receptor autoradiography of 14 receptor types across 109 macaque areas revealed a principal gradient of receptor expression per neuron aligned with the cortical hierarchy plus a second, 5-HT1A-driven gradient [5]. We propose that this gradient is the set-point coordinate: areas at different points have different local gain and inhibition, so a single global perturbation (sleep loss, anesthesia) moves each area a different distance from its own critical point. Because the aperiodic component of the power spectrum can be separated from oscillatory peaks and changes with state [7], an area's criticality shift should appear as a predictable change in its 1/f-like exponent and low-frequency power, within the multiscale framework of network neuroscience [8]. Confirmation: area-wise shifts after sleep loss or anesthesia track receptor density.",
+      "evidence": [
+        {
+          "heading": "Criticality as a debated but measurable set-point",
+          "text": "A meta-analysis of 140 datasets published between 2003 and 2024 concluded that the long-standing controversy over criticality reflects a methodological choice that has no bearing on underlying dynamics [1]. In rats recorded continuously for 10-14 days, normal waking experience progressively disrupted criticality and sleep restored it; deviations from criticality predicted future sleep/wake behaviour more accurately than slow-wave activity or behavioural history [2]."
+        },
+        {
+          "heading": "Anesthetics with distinct targets converge on lower stability",
+          "text": "Intracortical recordings during infusions of propofol, ketamine and dexmedetomidine showed that all three reduce the dynamic stability of population activity, corroborated by slower recovery from sensory perturbations and longer stimulus-induced autocorrelation times; destabilisation was most prevalent in the low-frequency band [3]. Large-scale mouse recordings match linear dynamics governed by a critically normalised random symmetric matrix, and high-dimensional global modes persist under sparse, clustered or spatial connectivity [4]."
+        },
+        {
+          "heading": "A gradient of receptor density along the hierarchy",
+          "text": "In vitro receptor autoradiography measured 14 neurotransmitter receptor types in 109 macaque cortical areas and identified a principal gradient of receptor expression per neuron aligned with the cortical hierarchy from sensory to higher cognitive cortex, plus a second gradient driven by 5-HT1A receptors [5]. Computational work maps such cellular neuromodulatory mechanisms onto mesoscopic and systems-level dynamics through changes in neuronal biophysical properties [6]."
+        },
+        {
+          "heading": "Aperiodic activity as an accessible readout",
+          "text": "Standard band-based analysis conflates periodic parameters with an aperiodic, 1/f-like component whose offset and exponent carry physiological meaning and change with age, task demands and cognitive state; an algorithm separates the two without predefined bands [7]. If the receptor gradient sets an area's gain, state-induced shifts in the aperiodic exponent and low-frequency power are the readout of how far each area has moved from its own critical point, within a multiscale network framework [8]."
+        }
+      ],
+      "limitations": [
+        "Receptor autoradiography comes from a few macaque brains; human PET receptor maps are sparse and low-resolution, so gradients may not map onto areas cleanly.",
+        "The aperiodic exponent depends on signal source, referencing and filtering, so a state change in exponent need not mean a change in distance to criticality.",
+        "Anesthetics act directly on GABA-A, NMDA and alpha2 receptors as well as on neuromodulatory nuclei, so area-wise effects may reflect local channel pharmacology rather than the receptor gradient.",
+        "Most criticality estimates come from rodent local field potentials or spiking, whereas the receptor maps are macaque and human; species and scale differ."
+      ],
+      "followups": [
+        "Estimate branching ratio and avalanche exponents per area, then regress anesthesia-induced shifts on area-wise receptor density.",
+        "Test the same relation in human PET receptor maps combined with MEG aperiodic exponents during sleep deprivation.",
+        "Prediction: 5-HT1A-rich anterior cingulate and default-mode areas should show the largest state-induced exponent shifts."
+      ],
+      "data_sources": [
+        "neuromaps: curated PET and autoradiography receptor density maps for human cortex.",
+        "Allen Human Brain Atlas microarray expression of neurotransmitter receptor genes across cortex.",
+        "DANDI Archive: Neuropixels recordings across sleep, wake and anesthesia.",
+        "International Brain Laboratory Brainwide Map for area-resolved population dynamics."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["population dynamics", "criticality", "neuromodulation", "cortical hierarchy"],
+      "bridge": "Statistical physics: random-matrix criticality and 1/f scaling as order parameters",
+      "related": ["BRN-21-19", "BRN-21-21"]
+    },
+    {
+      "id": "BRN-21-26",
+      "refs": ["X08864", "N01603", "T02982", "N02102", "N00029", "X22819", "R02502", "X09280", "P03368", "K00130"],
+      "title": "Projectome-defined input mixes set the dimensionality of a cortical region's representations",
+      "card_short": "Input mixes set dimensionality",
+      "card_text": "Inside a cortical region most neurons have diverse, non-categorical responses that make population representations highly separable. That diversity may come from wiring: each projection-defined input subtype adds one dimension, so regions with more input subtypes encode more separable variables.",
+      "significance_if_true": "Single-neuron responses look heterogeneous, yet populations are relied on for linear decoding. If representational dimensionality is set by the number of connectome-defined input subtypes, structural data can predict coding capacity, and the mixed selectivity that supports complex tasks becomes a predictable consequence of wiring rather than unexplained noise.",
+      "conjecture": "Within a cortical region, the dimensionality of population responses to task variables equals the number of distinct projectome-defined input subtypes innervating principal neurons there, with neurons of the same input subtype sharing a low-dimensional response subspace. Across areas, representational dimensionality should therefore scale with connectome-defined input diversity rather than with neuron number or cytoarchitectonic size.",
+      "summary": "Recordings across 43 cortical regions in one task (more than 14,000 units from the International Brain Laboratory Brainwide Map) show that the neural code is scale dependent: at the whole-cortex scale selectivity is categorical and organised according to anatomical connectivity, but within a single region categorical representations are rare and mostly limited to primary sensory cortex; the diversity of responses produces high-dimensional, highly separable representations [1]. How such within-area diversity is generated is not known. Reviews of mixed selectivity argue that diverse nonlinear mixtures give flexible readouts and that gating by oscillations or neuromodulation selects which variables are mixed [4]. In hippocampus, different aspects of experience are organised as disentangled variables in the co-activity of cell assemblies, with local inhibition and input-driven assembly dynamics governing different components [5], and in lateral entorhinal cortex population activity drifts on a one-dimensional manifold while orthogonal components encode event structure [6]. A review of manifolds and circuits asks when low-dimensional activity can be matched to connectivity [7].\nThe connectome side now has the resolution to answer this. Nearly 20,000 mouse cortical projectomes resolve 346 projection-defined subtypes, seven cortico-cortical modules and diverse terminal arborisation, with the fine-grained map closely related to cortex-wide calcium and electrical activity [2]; a database of 20,158 neurons shows connectivity-defined subtypes in 31 brain regions distinct from transcriptomic types [3]. We propose that each projectome-defined input subtype is one dimension of a region's activity, so that within-region response diversity is a count of input channels. That view also fits rapid concerted switches of a population code [8]: a switch can be a change in how neurons within each input subtype are weighted, and minimal models based on direct input dependencies recover known features of synaptic connectivity [9]. Confirmation: units sharing an input subtype should share a subspace, and areas should order by input diversity in their dimensionality [10].",
+      "evidence": [
+        {
+          "heading": "Categorical across cortex, diverse within a region",
+          "text": "Across 43 cortical regions during one complex task (more than 14,000 units from the International Brain Laboratory Brainwide Map), the structure of the neural code was scale dependent: at the whole-cortex scale selectivity was categorical and organised according to anatomical connectivity, whereas within individual regions categorical representations were rare and mostly limited to primary sensory areas. The response diversity yielded high-dimensional representations that let linear readouts separate experimental conditions in many arbitrary ways [1]."
+        },
+        {
+          "heading": "Connectome-defined subtypes and shared activity structure",
+          "text": "Projectomes of nearly 20,000 mouse cortical neurons identify 346 projection-defined subtypes, seven cortico-cortical modules with submodular organisation and diverse terminal arborisation, refining the feedforward/feedback picture; this fine-grained map is closely related to cortex-wide calcium activity, electrical activity and gene expression [2]. A morphology database of 20,158 neurons gives potential-connectivity subtypes across 31 brain regions that separate from each other and supplement transcriptomic and physiological types [3]."
+        },
+        {
+          "heading": "Manifolds, mixed selectivity and input-driven assemblies",
+          "text": "Mixed selectivity is framed as a route to versatile, high-dimensional readouts, with oscillations and neuromodulation gating which variables are mixed [4]. In hippocampus, different aspects of experience are encoded as disentangled variables in co-activity dynamics of cell assemblies, with local inhibitory interactions and input-driven assembly dynamics governing different components [5]; lateral entorhinal populations drift along a one-dimensional manifold with orthogonal directions encoding event structure [6]. A review asks when low-dimensional activity can be matched to connectivity [7]."
+        },
+        {
+          "heading": "Direct-dependence models and rapid code switching",
+          "text": "Minimal logistic-neuron models capturing only direct dependence on individual inputs explain most activity variability across regions and species, recover known features of synaptic connectivity and imply a sparse, redundant network [9], consistent with the integrative network perspective [10]. In macaque inferotemporal cortex, face-selective cells switch within less than 20 ms from a general detection code to a face-specific discrimination code, with reversal of response gradients and new tuning to higher-dimensional features [8]; such concerted changes may be re-weightings within input subtypes."
+        }
+      ],
+      "limitations": [
+        "The Brainwide Map samples many regions with one task and one probe geometry, so within-region diversity may reflect sensory, movement or reward variables mixed together rather than wiring.",
+        "Projectome subtypes are reconstructed from a few brains and their number is still an estimate that may not correspond to functional input channels.",
+        "Measured dimensionality is bounded by neuron number and noise ceiling, so areas with more recorded units will look higher-dimensional.",
+        "Hippocampal and entorhinal results [5,6] come from different circuits than neocortex, and a single rule may not apply across them."
+      ],
+      "followups": [
+        "Estimate participation ratio or latent dimensionality per Brainwide Map region and regress it on the number of projection-defined input subtypes from [2].",
+        "In MICrONS, test whether excitatory neurons with the same input-subtype fingerprint have more correlated stimulus or task responses than those with different fingerprints.",
+        "Optogenetically activate one input subtype and test whether population activity moves along a single dimension."
+      ],
+      "data_sources": [
+        "International Brain Laboratory Brainwide Map: public Neuropixels dataset, more than 14,000 units across 43 regions.",
+        "MouseLight single-neuron projectome database (about 20,000 mouse neurons).",
+        "Allen Brain Cell Atlas whole-cortex transcriptomic taxonomy.",
+        "MICrONS mouse V1 connectome with matched activity for within-region tests."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["connectomics", "population dynamics", "neural code", "mixed selectivity", "neocortex"],
+      "related": ["BRN-21-20", "BRN-21-23"]
+    },
+    {
+      "id": "BRN-21-27",
+      "refs": ["E01635", "N00656", "N00142", "N03050", "X18257", "X22819", "K00031"],
+      "title": "Sleep shifts cortex toward prediction by sparing prediction-related synapses and downscaling error channels",
+      "card_short": "Sleep tilts cortex to priors",
+      "card_text": "During sleep, prediction-related signals persist while prediction-error feedback is attenuated. Sleep-dependent downscaling may therefore be edge-selective, sparing synapses that carry expectations and weakening those that carry error, so that waking begins with stronger priors.",
+      "significance_if_true": "Why sleep improves performance and why its loss degrades it are unresolved at the level of circuit computation. If sleep changes the ratio of prediction to prediction error, it offers a functional account of sleep-dependent downscaling tied to predictive processing, and a measurable target (expectation effects versus error responses) for sleep and anesthesia research.",
+      "conjecture": "Slow-wave sleep downscales synapses that carry prediction-error signals more than synapses that carry predictions: after sleep relative to matched wake, the same unexpected stimulus should evoke smaller error responses and the same predictable stimulus larger expectation-related modulation, with the shift proportional to overnight slow-wave activity and to the local drop in synaptic-strength markers.",
+      "summary": "Sleep is homeostatic for synapses and dynamics: local on/off activity induced optogenetically during wakefulness reduced subsequent slow-wave activity, synchrony and markers of synaptic strength, and when applied bilaterally during sleep deprivation it restored memory consolidation [3]; sleep also restores criticality after waking experience disrupts it, and deviation from criticality predicts future sleep/wake better than slow-wave activity [2]. What this shrinkage does to computation is unclear. Predictive-processing studies show that expectation can be expressed through the speed of neural dynamics: in frontal cortex, dynamics adjust to the mean expected time so that neurons encode deviations from expectation [4], and in larval zebrafish cerebellar granule and Purkinje cells encode expectation while climbing fibres carry error signals [5]. In human sleep, prediction-related signals are selectively preserved whereas markers of feedback processing tied to prediction are disrupted [1].\nWe propose that sleep-dependent downscaling is edge-selective in favour of priors. During sleep, lateral entorhinal population activity drifts along an intrinsic one-dimensional manifold present in all behavioural states, with event boundaries producing discrete shifts in awake animals [6]; if external input is withdrawn during slow-wave sleep, internally generated expectation signals continue to be expressed while error-carrying input is absent, providing a basis for differential scaling. The consequence is a waking state with larger expectation effects and smaller error responses. Because the aperiodic component of the power spectrum shifts with state [7], the prediction-to-error ratio should track the overnight aperiodic exponent. Confirmation: after sleep versus matched wake, omission and surprise responses shrink while expectation-related modulation grows, in proportion to local slow-wave activity.",
+      "evidence": [
+        {
+          "heading": "Sleep restores criticality and scales synapses locally",
+          "text": "Continuous recordings in rats over 10-14 days showed that waking experience progressively disrupts criticality and sleep restores it, with deviation from criticality predicting future sleep/wake better than slow-wave activity [2]. Inducing alternating on/off periods optogenetically in awake mice produced a local, ipsilateral reduction in slow-wave activity and synchrony in subsequent sleep and reduced markers of synaptic strength; bilateral induction during sleep deprivation restored memory consolidation [3]."
+        },
+        {
+          "heading": "Expectation is carried by dynamics, error by climbing fibres",
+          "text": "In non-human primate frontal cortex, the speed of neural dynamics is precisely adjusted to the average expected time of a stimulus, letting neurons encode stimuli as deviations from expectation, even when temporal statistics change covertly during learning [4]. In larval zebrafish, lesioning the cerebellum abolished prediction-dependent modulation of swim latency; granule and Purkinje cells encoded expectation, climbing fibres delivered error signals, and stronger expectation representations accompanied faster swim responses [5]."
+        },
+        {
+          "heading": "Prediction-related signals survive sleep",
+          "text": "Human studies of prediction during sleep give a mixed picture: some predictions persist, as shown by differential brain responses to unexpected stimuli and rhythmic music, yet neural markers of feedback processing linked to predictions are notably disrupted. Multivariate pattern analysis was used to test whether the sleeping brain preactivates low-level features of expected stimuli and tracks statistical associations between them, pointing to selective preservation of prediction-related signals [1]."
+        },
+        {
+          "heading": "An intrinsic manifold in sleep and a spectral readout",
+          "text": "In freely behaving rats, lateral entorhinal population activity drifted continuously along a one-dimensional manifold in all behaviours and states including sleep, suggesting an intrinsic origin; in awake animals, event boundaries produced discrete shifts and recurring temporal structure added orthogonal components [6]. Because the aperiodic component of neural power spectra shifts with state and can be separated from oscillatory peaks [7], the ratio of prediction to error responses can be read alongside the overnight change in aperiodic exponent."
+        }
+      ],
+      "limitations": [
+        "Human sleep studies rely on multivariate decoding of EEG or MEG and cannot separate changed synaptic weights from changed arousal or attention.",
+        "Slow waves occur in NREM sleep, while waking-dependent shifts in neuromodulators could produce the same change in prediction-to-error ratio without edge-selective downscaling.",
+        "Overnight change accumulates with time awake, so a matched wake or sleep-deprivation control is essential to attribute any shift to sleep.",
+        "If error responses shrink after sleep merely because overall gain fell, the ratio of prediction to error would not change; only ratio measures test the claim."
+      ],
+      "followups": [
+        "Run a within-subject overnight study with omission and local-global paradigms plus polysomnography, comparing sleep with matched wake.",
+        "In mice, use optogenetic on/off induction [3] during sleep deprivation versus spontaneous sleep, then measure expectation and error responses in V1.",
+        "Test whether local slow-wave power or the overnight aperiodic exponent predicts the shift in expectation-effect size."
+      ],
+      "data_sources": [
+        "DANDI Archive: rodent Neuropixels datasets spanning sleep, wake and sleep deprivation.",
+        "OpenNeuro: overnight sleep EEG datasets with auditory oddball or omission paradigms.",
+        "National Sleep Research Resource (NSRR) polysomnography archive.",
+        "DANDI Archive: visual omission-task datasets with matched sleep or wake recordings."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["predictive processing", "sleep", "synaptic homeostasis", "population dynamics"],
+      "bridge": "Control theory: prior-to-likelihood gain ratio in Bayesian filtering",
+      "related": ["BRN-21-23", "BRN-21-25"]
+    }
+  ]
+}

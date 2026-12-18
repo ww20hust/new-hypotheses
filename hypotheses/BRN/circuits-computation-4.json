@@ -1,0 +1,601 @@
+{
+ "chapter": "circuits-computation",
+ "batch": 4,
+ "hypotheses": [
+  {
+   "id": "BRN-21-28",
+   "refs": [
+    "N02405",
+    "N02404",
+    "N00416",
+    "N00375",
+    "N00527",
+    "N00834",
+    "R02513",
+    "K00129",
+    "N00029"
+   ],
+   "title": "Inhibitory plasticity is the restoring force that confines experience-driven tuning drift in CA1",
+   "card_short": "Two drift modes, one stabilizer",
+   "card_text": "Representational drift splits into a time-driven change in firing rates and an experience-driven change in spatial tuning; inhibitory spike-timing plasticity repeatedly prunes the shifted maps, so blocking it should speed tuning drift without touching rate drift.",
+   "significance_if_true": "Stable memory and reliable brain-computer interfaces both depend on population codes that stay decodable for weeks, yet single-neuron tuning drifts continually. If the experience-driven component of that drift is held in check by inhibitory plasticity, then inhibitory synapses become a pharmacological and genetic lever for stabilising cortical codes, and the failure of map stability after inhibitory neuron loss in ageing or neurodegeneration gains a specific synaptic explanation. It would also give a functional reason why cortical interneurons retain diverse long-term plasticity throughout life.",
+   "conjecture": "In CA1, the experience-driven displacement of place fields is a behavioural-timescale-plasticity shift of excitatory tuning that is continuously opposed by inhibitory spike-timing-dependent plasticity on the same pyramidal cells. Blocking inhibitory plasticity should accelerate tuning drift and erode population-code stability while leaving the time-driven drift of firing rates intact.",
+   "summary": "Place codes change continuously even in familiar environments. Longitudinal imaging shows that time and experience act on different facets of drift: time drives changes in neuronal activity rates, whereas active experience drives changes in spatial tuning [1,2]. At the synaptic level, behavioural-timescale synaptic plasticity (BTSP), not Hebbian spike-timing-dependent plasticity, best accounts for trial-by-trial place-field shifting in CA1; BTSP-triggering events are rare but more frequent during new experiences and sustain population-level drift [3]. We propose that the tuning component is not free diffusion but a displacement opposed by inhibitory plasticity acting on the same pyramidal cells. Ablating excitatory neurons in auditory cortex is followed by recovery of the sound map within days, whereas ablating inhibitory neurons produces prolonged destabilisation [4]. Hebbian spike-time-dependent plasticity at inhibitory synapses explains why some representations accumulate inhibition during sharp-wave ripples and are excluded from replay [5], and network models show that receptive fields can drift as a coordinated random walk while population similarity remains stable [6]. Interneurons express diverse long-term plasticity rules [7], and hippocampal population analyses attribute the temporal component of disentangled representations to local inhibitory interactions [9]. GABAergic interneurons gate signal flow and sculpt network dynamics [8]. Key test: chronic CA1 imaging with blockade of inhibitory synaptic plasticity should raise the diffusion constant of place-field shifts while leaving the time-driven rate component intact.",
+   "evidence": [
+    {
+     "heading": "Two drift axes: time acts on rates, experience on tuning",
+     "text": "In mice revisiting two familiar environments at different intervals over weeks, the passage of time drove changes in neuronal activity rates while experience drove changes in spatial tuning; tuning changes were context-specific and largely independent of rate changes [1]. Within a single day, the more time animals spent actively traversing a familiar track, the greater the drift of dorsal CA1 place fields, regardless of elapsed time between visits [2]. Modelling place-field shifting with different plasticity rules showed that behavioural-timescale synaptic plasticity, not Hebbian STDP, best reproduced the shifting dynamics; BTSP-triggering events were rare but more frequent during new experiences and continually drove population-level drift [3]."
+    },
+    {
+     "heading": "Inhibition is what makes a cortical map recover",
+     "text": "Two-photon imaging with targeted microablation of 30-40 sound-responsive layer 2/3 neurons in mouse auditory cortex showed that the sound map was disturbed only temporarily and recovered over the following days, chiefly through neurons that were initially unresponsive to sounds. In contrast, selective microablation of inhibitory neurons caused a prolonged disturbance with destabilised sound responses [4]. A separate line of work found that a Hebbian spike-time-dependent plasticity rule at inhibitory synapses explains why salient or artificially implanted representations accumulate inhibition during sharp-wave ripples and are suppressed from replay, allowing replay to generalise [5]."
+    },
+    {
+     "heading": "Coordinated drift and the interneuron plasticitome",
+     "text": "In Hebbian/anti-Hebbian network models whose objective has a degenerate solution space, noisy synaptic updates make single-neuron receptive fields drift as a coordinated random walk, with effective diffusion constants set by learning rate, noise amplitude and input statistics, yet the representational similarity of population codes stays stable [6]. Interneurons were once considered non-plastic, but cortical GABAergic cells show diverse long-term, intrinsic and homeostatic plasticity rules, captured by the idea of a plasticitome [7]. GABAergic interneurons gate signal flow and sculpt network dynamics [8], and analysis of hippocampal population dynamics attributes the temporal component of disentangled representations to local inhibitory interactions [9]."
+    }
+   ],
+   "limitations": [
+    "Microablation removes cell bodies rather than a defined plasticity rule; the prolonged destabilisation after inhibitory ablation [4] could reflect loss of tonic inhibition or of interneuron survival signals, not plasticity at inhibitory synapses.",
+    "BTSP involves dendritic plateau events, whereas the inhibitory synapses proposed as the restoring force are often perisomatic; the two processes may act on different compartments and not interact directly.",
+    "Longitudinal calcium imaging confounds true drift with changes in field of view, z-plane sampling and cell segmentation; matched extraction quality across weeks is essential before any drift-rate comparison.",
+    "Faster drift after blocking inhibitory plasticity could be a non-specific consequence of raised network excitability rather than loss of a restoring force.",
+    "The evidence is from mouse CA1 and auditory cortex; primate and human place-cell drift may use different stabilisers."
+   ],
+   "followups": [
+    "Measure the diffusion constant of place-field shifts and of firing-rate changes separately in CA1 of mice in which inhibitory long-term plasticity is genetically disrupted, for example by interfering with inhibitory synapse stabilisation, versus controls.",
+    "Test whether inhibitory plasticity selectively targets recently shifted place fields by combining two-photon imaging with local pharmacology that blocks plateau-driven plasticity during exploration.",
+    "Extend the Hebbian/anti-Hebbian drift model [6] with an inhibitory STDP term and ask whether it raises the predicted diffusion constant of tuning drift while leaving rate drift unchanged.",
+    "Ask whether the prolonged destabilisation seen after inhibitory ablation [4] is prevented by constitutive stabilisation of inhibitory synapses."
+   ],
+   "data_sources": [
+    "DANDI Archive: Neurodata Without Borders files of longitudinal two-photon calcium imaging in mouse hippocampus and cortex.",
+    "Allen Brain Observatory (Visual Coding 2P and ecephys): public population recordings in mouse visual cortex with cell-type labels and behavioural variables.",
+    "BossDB: volumetric calcium-imaging segmentation and trace outputs that allow place-field drift to be re-estimated with matched extraction quality.",
+    "Zenodo: deposited simulation code for Hebbian/anti-Hebbian network models of representational drift."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "representational drift",
+    "hippocampal CA1",
+    "inhibitory plasticity",
+    "BTSP",
+    "population coding"
+   ],
+   "bridge": "Control theory: integral set-point feedback holding a collective output against drift",
+   "related": [
+    "BRN-21-29",
+    "BRN-21-33"
+   ]
+  },
+  {
+   "id": "BRN-21-29",
+   "refs": [
+    "N00450",
+    "N02220",
+    "T01454",
+    "X02872",
+    "N00658",
+    "N01085",
+    "X03330",
+    "K00130"
+   ],
+   "title": "Microstimulation can only move cortical population activity along its dominant intrinsic modes",
+   "card_short": "Stimulation stays in the intrinsic modes",
+   "card_text": "Electrical microstimulation does not write arbitrary patterns into cortex: its evoked population response lies mostly in the span of the few intrinsic modes that dominate spontaneous dynamics. The reachable subspace, not the electrode, sets what stimulation can impose.",
+   "significance_if_true": "Stimulation therapies for movement, sensory restoration and psychiatric disease all assume that injected current can drive neural populations toward a chosen state. If reachable states are bounded by the span of intrinsic dynamical modes, then targeting an arbitrary activity pattern is limited by biology rather than by electrode design, and therapeutic stimulation should aim at shifting the dynamics between modes instead of writing patterns. It would also explain why stimulation effects vary with behavioural state and why some protocols fail to generalise across subjects.",
+   "conjecture": "In motor and visual cortex, microstimulation-evoked population responses occupy the same low-dimensional subspace as the dominant modes of spontaneous activity, up to a gain per mode. This reachable subspace expands when network stability is lowered (for example by anaesthetics that reduce dynamic stability), and a target pattern orthogonal to the top modes should be poorly evoked at any current.",
+   "summary": "Stimulation is usually treated as a direct input that can push a recorded population toward any pattern. Three findings challenge that view. Monkeys driving a brain-computer interface could not make motor-cortex activity follow unnatural time courses or natural trajectories in reverse [1]. In awake mouse visual cortex, single-cell responses to electrical stimuli depended strongly on pre-stimulus activity, and excitatory and inhibitory neurons were recruited in distinct patterns [2]. Input-output models of macaque brain networks during microstimulation showed that responses depended on amplitude and frequency and displayed damping and oscillatory dynamics [3]. Control theory states the constraint: for a linear dynamical system, states reachable by an input are spanned by the system's own modes. We hypothesise that cortical microstimulation obeys this bound, so evoked responses largely re-weight dominant intrinsic modes. The bound may be plastic: three anaesthetics with distinct targets all reduced cortical dynamical stability [4]; the brainstem respiratory network reconfigures from rotational to all-or-none dynamics in severe hypoxia [5]; and neuromodulation maps onto systems-level parameters that set the balance of large-scale dynamics [6]. Controllability is limited in human working-memory networks [7], and network neuroscience frames brain function in terms of control [8]. Key test: variance of evoked responses captured by the top spontaneous modes should change with manipulations of stability.",
+   "evidence": [
+    {
+     "heading": "Intrinsic dynamics constrain both behaviour and stimulation",
+     "text": "Monkeys challenged through a brain-computer interface to reproduce or reverse the natural time course of motor-cortex population activity were unable to violate those time courses, even when directly challenged to do so [1]. This indicates that the temporal structure of population activity reflects network-level dynamics rather than a pattern that any arbitrary control signal can impose. In a complementary preparation, two-photon imaging in awake mouse visual cortex showed that single-cell responses to electrical stimuli depended strongly on pre-stimulus activity, with distinct recruitment and response patterns for excitatory and inhibitory neurons [2]."
+    },
+    {
+     "heading": "Stimulation responses obey input-output dynamics",
+     "text": "In two awake rhesus macaques, dynamic input-output models predicted multiregional brain-network responses to temporally varying microstimulation; responses depended on both stimulation amplitude and frequency, showed damping and oscillatory dynamics, and inter-regional variability in response strength was explained by a resting functional-connectivity measure computed without stimulation [3]. Control-theoretic analysis of human working-memory networks found that functional controllability decreased with working-memory load and was highest in salience-network nodes [7]. Network neuroscience has proposed manipulation and control of brain networks as a core frontier opened by new recording tools and network theory [8]."
+    },
+    {
+     "heading": "The intrinsic modes and their state dependence",
+     "text": "Intracortical recordings during propofol, ketamine and dexmedetomidine infusion showed that all three anaesthetics reduced the estimated stability of population dynamics, slowed recovery from sensory perturbations and lengthened stimulus-induced autocorrelation times, most strongly in the low-frequency band [4]. The ventral respiratory column shows rotational low-dimensional trajectories that persist under opioid-induced respiratory depression but reconfigure to all-or-none ballistic dynamics during severe hypoxia-induced gasping [5], showing that the intrinsic repertoire is not fixed. Computational models map cellular neuromodulatory effects onto systems-level parameters that set the balance of neural dynamics [6]."
+    }
+   ],
+   "limitations": [
+    "Evoked responses may contain a stimulus-locked feedforward component shared across trials that is invisible in spontaneous covariance; comparing evoked and spontaneous subspaces could therefore reflect signal-to-noise rather than a hard reachability bound.",
+    "Microstimulation activates axons of passage as well as local somata, so its effective input direction is unknown and may vary between sites; the projection test must estimate the input vector from a model rather than assume it.",
+    "The reachable subspace of a nonlinear network is not fixed by its spontaneous modes; state-dependent switching between modes could mimic a change in reachability.",
+    "Anaesthetics also change arousal, temperature and vascular signals; observed changes in subspace could reflect global state rather than dynamical stability itself.",
+    "The control-theory formalism assumes linearity near a fixed point, whereas cortex is rarely at a fixed point."
+   ],
+   "followups": [
+    "Project single-pulse evoked responses onto the top principal modes of spontaneous activity across sessions and current amplitudes; the hypothesis predicts a steep drop in captured variance once k falls below the number of dominant spontaneous modes.",
+    "Test whether anaesthetic-induced reductions in stability [4] shrink the rank of evoked responses, and whether neuromodulatory manipulations that raise stability expand it.",
+    "Ask whether the failure to violate natural time courses [1] is relieved when a manifold-expanding manipulation, such as local disinhibition of apical dendrites, is applied.",
+    "Fit a linear state-space model with an explicit input matrix to stimulation data and test whether the input matrix is low-rank and aligned with the dominant eigenvectors."
+   ],
+   "data_sources": [
+    "DANDI Archive: intracortical microstimulation and population-recording datasets in rodents and non-human primates in NWB format.",
+    "International Brain Laboratory Brainwide Map: public Neuropixels recordings (14,000+ units, 43 cortical regions) for estimating spontaneous modes across cortex.",
+    "Allen Brain Observatory ecephys: spontaneous and stimulus-evoked population activity in mouse visual cortex for spectral and subspace estimates.",
+    "Zenodo: deposited state-space model code for input-output analysis of brain stimulation."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "microstimulation",
+    "population dynamics",
+    "reachability",
+    "dynamical stability",
+    "brain-computer interface"
+   ],
+   "bridge": "Control theory: reachability Gramian and controllable subspace of linear systems",
+   "related": [
+    "BRN-21-34",
+    "BRN-21-36"
+   ]
+  },
+  {
+   "id": "BRN-21-30",
+   "refs": [
+    "N00864",
+    "N03170",
+    "N01503",
+    "N01085",
+    "N00759",
+    "N02102",
+    "K00129",
+    "N02239"
+   ],
+   "title": "Layer-1 NDNF interneurons convert heterogeneous cholinergic transients into a column-wide arousal gain",
+   "card_short": "NDNF cells as the arousal-gain hub",
+   "card_text": "Acetylcholine is released in patches across the cortex, yet arousal raises the gain of whole columns. Layer-1 NDNF interneurons are placed to integrate these patches and, by inhibiting apical dendrites while disinhibiting somata, turn local cholinergic transients into a column-wide, dendrite-selective gain.",
+   "significance_if_true": "It is unclear how a neuromodulator released in spatially heterogeneous bursts produces coherent, column-wide changes in cortical processing. If a single interneuronal class is the integrating hub, then arousal, attention and cholinergic drugs act on cortical population gain chiefly through dendrite-targeting inhibition rather than through receptors on pyramidal cells. This would single out layer-1 NDNF interneurons as a target for treating attentional and arousal disorders, and would predict which aspects of cholinergic pharmacology (feedback amplification versus feedforward gain) can be dissociated.",
+   "conjecture": "Layer-1 NDNF interneurons are the common path through which patchy cholinergic transients produce a column-wide arousal gain: silencing them should abolish the arousal-related increase in large-scale cortical correlations and remove the dendritic gain modulation seen at high arousal, while leaving the local, transient cholinergic effect on pyramidal somata intact.",
+   "summary": "Arousal involves both acetylcholine release and changes in cortical population activity, but the link is unclear. Dual-colour mesoscopic imaging of acetylcholine and calcium in awake mouse neocortex showed that higher arousal comes with spatiotemporally dynamic, heterogeneous cholinergic patterns and enhanced large-scale network correlations [1]. In visual cortex, layer-1 NDNF interneurons are strongly activated during arousal and gain-modulate whole columns: they inhibit apical dendrites of excitatory neurons while disinhibiting their somata via parvalbumin interneurons [2]. All-optical electrophysiology in CA1 showed that locomotion reduced pyramidal and VIP firing, increased SST and PV activity, and divisively reduced the gain of pyramidal bursting [3]. What is new is the claim that the NDNF population is the spatial integrator converting heterogeneous cholinergic patches into a coherent state variable. Because NDNF cells are evenly spread in layer 1 [2], patches they sample can be broadcast as a column-wide change in dendritic gain, whereas direct cholinergic action on pyramidal cells would inherit the patchiness. Models linking cellular neuromodulation to systems dynamics [4] and gating theory [6] predict that this integration is separable from local gain. Receptor densities for 14 neurotransmitter types across 109 macaque areas form a hierarchy gradient [5], so gain machinery differs by area. Interneuron diversity provides the substrate for class-specific gating [7], and VIP-SOM disinhibition was shown to be orthogonal to attention in the same population [8]. Key test: dual-colour imaging during arousal with NDNF silencing.",
+   "evidence": [
+    {
+     "heading": "Cholinergic release is patchy, arousal correlations global",
+     "text": "Simultaneous dual-colour mesoscopic imaging of acetylcholine and calcium across awake mouse neocortex found that higher arousal, categorised by different motor behaviours, was associated with spatiotemporally dynamic patterns of cholinergic modulation and with enhanced large-scale network correlations; the authors concluded that acetylcholine provides a highly dynamic and spatially heterogeneous signal linking behaviour to functional reorganisation of cortical networks [1]. Models that map cellular neuromodulatory actions onto systems-level dynamics show that changes in cognitive function are mediated by population dynamics in mesoscopic ensembles rather than directly by modulation of individual neurons [4]."
+    },
+    {
+     "heading": "Layer-1 NDNF cells gain-modulate whole columns",
+     "text": "In mouse visual cortex, the ongoing and sensory-evoked activity of layer-1 NDNF interneurons is strongly enhanced during arousal. Active NDNF cells inhibit the apical dendrites of excitatory neurons while disinhibiting their somata via parvalbumin interneurons, shifting inhibition toward dendrites; because NDNF cells are evenly spread in layer 1 and can affect excitatory neurons across all layers, they gain-modulate sensory processing in whole cortical columns [2]. Combined voltage imaging and optogenetics in CA1 similarly found state-dependent gain changes: locomotion reduced pyramidal and VIP firing, increased SST and PV activity, and produced divisive gain reduction of pyramidal bursting [3]."
+    },
+    {
+     "heading": "Gating is cell-class specific and orthogonal",
+     "text": "All-optical manipulation of VIP interneurons in mouse V1 during a cross-modal attention task showed that attentional modulation and VIP-SOM disinhibition modulated the same cell classes but in orthogonal ways, consistent with multiplexing strong yet non-interacting modulations in one population [8]. Theory proposes that gating mechanisms such as oscillations and neuromodulation select which variables are mixed and transmitted to readout circuits [6]. Interneurons are highly heterogeneous in morphology, connectivity and in vivo activity despite being a minority of cortical neurons [7], and receptor densities measured for 14 neurotransmitter types across 109 macaque areas form a principal gradient along the cortical hierarchy [5], implying that neuromodulatory gain differs systematically by area."
+    }
+   ],
+   "limitations": [
+    "Gain modulation by NDNF cells was shown in visual cortex during arousal [2]; whether these cells integrate cholinergic input or are driven by other arousal pathways such as noradrenaline or locomotion-related feedback is untested.",
+    "NDNF interneurons inhibit other interneurons as well as pyramidal dendrites, so silencing them may change disinhibition as well as dendritic gain, making the predicted pattern hard to attribute to one mechanism.",
+    "Large-scale correlation increases measured by mesoscopic calcium imaging may partly reflect neurovascular or motion artefacts of arousal.",
+    "Acetylcholine was imaged with a sensor of finite kinetics; patchy cholinergic transients could be temporally smeared and appear more homogeneous than they are.",
+    "Rodent layer 1 is thin and pial, and laminar organisation differs in primate cortex, limiting generalisation."
+   ],
+   "followups": [
+    "Silence layer-1 NDNF cells while performing dual-colour acetylcholine and calcium imaging in awake mouse cortex at low and high arousal, and test whether the arousal-related increase in large-scale correlation is abolished.",
+    "Separate feedforward from feedback sensory responses during arousal with and without NDNF silencing; the hypothesis predicts a selective loss of the feedback gain component.",
+    "Test in slices or in vivo whether cholinergic agonists directly depolarise NDNF cells and whether their activation requires nicotinic or muscarinic receptors.",
+    "Ask whether other modulators whose release is similarly punctate, such as noradrenaline, converge on the same NDNF hub or use a distinct interneuron class."
+   ],
+   "data_sources": [
+    "Allen Brain Observatory (Visual Coding 2P): awake two-photon calcium imaging in transgenic lines including Vip, Sst and Pvalb Cre lines with running and pupil measures.",
+    "DANDI Archive: dual-colour acetylcholine-sensor and GCaMP mesoscopic cortical imaging datasets in awake mice.",
+    "Allen Institute OpenScope and Visual Behavior Neuropixels datasets: cortical activity with arousal and behavioural-state variables.",
+    "Allen Human Brain Atlas / EBRAINS receptor density maps: neurotransmitter receptor distributions for cross-area comparison."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "neuromodulation",
+    "acetylcholine",
+    "interneurons",
+    "cortical gain",
+    "arousal"
+   ],
+   "bridge": "Signal processing: averaging patchy local inputs into a common-mode column signal",
+   "related": [
+    "BRN-21-31",
+    "BRN-21-33"
+   ]
+  },
+  {
+   "id": "BRN-21-31",
+   "refs": [
+    "N02469",
+    "N01223",
+    "N00350",
+    "N01152",
+    "N02102",
+    "N01406",
+    "X22519",
+    "N01473",
+    "K00129"
+   ],
+   "title": "Gamma cycles are a time-division schedule of parvalbumin states that multiplex pyramidal ensembles",
+   "card_short": "PV states time-share the gamma cycle",
+   "card_text": "Spontaneous gamma oscillations are accompanied by sequenced transitions among parvalbumin interneuron states rather than uniform synchrony. Each state may open a brief time slot for one pyramidal ensemble and close it for others, so gamma acts as a routing schedule that keeps simultaneously active ensembles separable.",
+   "significance_if_true": "Gamma oscillations have been tied to attention, working memory and sensory binding, but their causal role has remained contested because frequency alone predicts little. If gamma is a time-division schedule of inhibitory states, then its function is to keep co-active pyramidal ensembles from interfering, the gamma deficit in Alzheimer's models becomes a routing failure rather than a loss of rhythm power, and gamma entrainment therapies should be judged by whether they restore the state sequence rather than the spectral peak.",
+   "conjecture": "Within a gamma cycle, parvalbumin interneurons cycle through overlapping activity states that each silence a specific pyramidal ensemble; this time-division schedule is what keeps simultaneously represented items separable. Disrupting PV state transitions, as in Alzheimer's-model mice, should therefore raise crosstalk between concurrent stimuli more than it changes gamma power or single-stimulus tuning.",
+   "summary": "Gamma oscillations are widespread correlates of circuit function, but whether they implement specific operations or merely report a mode of activity is unresolved; one proposal defines gamma by its generating circuit rather than peak frequency [1]. Two observations make a specific mechanism testable. In awake mice, spontaneous gamma oscillations accompanied dynamic transitions between parvalbumin (PV) interneuron states: sequential recruitment, transient inactivation and frequent switching; in J20 Alzheimer's-model mice these transitions became dysregulated and PV-gamma coupling impaired, and raising interneuron excitability with Nav1.1 restored PV dynamics, gamma and network stability [2]. In CA1, voltage imaging during a working-memory task showed brief PV spiking at odour onset followed by widespread hyperpolarisation and theta-paced rebound spiking, with PV cells silencing most pyramidal cells while SST interneurons suppressed other interneurons [3]. We propose that this state structure is the content of gamma: each PV state defines which pyramidal ensemble is silent, and the ordered succession of states lets several ensembles occupy the cycle in turn without mutual excitation. This extends gating theory [5] from a trial-level to a cycle-level router, and predicts that gamma's functional signature is the predictability of the PV state sequence, not power. Substrates include strong inhibitory-to-inhibitory coupling [4], winner-take-all effects of dentate gyrus interneurons [6] and cooperative motifs among interneuron families [7], whose diversity diversifies circuit operations [9]; a consortium now proposes linking interneuron recordings to cognition [8].",
+   "evidence": [
+    {
+     "heading": "PV populations are not uniformly synchronised",
+     "text": "Simultaneous calcium imaging and electrocorticography in awake mice showed that spontaneous gamma oscillations accompany transitions between PV interneuron states, with sequential recruitment, transient inactivation and frequent switching. In J20 Alzheimer's-model mice the transitions were dysregulated, with abnormal PV recruitment, impaired PV-gamma coupling and network hyperexcitability; expressing the voltage-gated sodium channel Nav1.1 restored PV cell dynamics, gamma oscillations and network stability [2]. Gamma oscillations have been reviewed as activity motifs reporting the cellular substrates and computational operations of their generating circuit rather than a specific cognitive function [1]."
+    },
+    {
+     "heading": "Inhibitory sequences structure pyramidal spiking",
+     "text": "Longitudinal voltage imaging of CA1 PV and SST interneurons in mice performing an odour-cued working-memory task found that interneurons encoded odour delivery but not odour identity or delay time; brief PV spiking at odour onset was followed by widespread hyperpolarisation and synchronised theta-paced rebound spiking. Electrophysiology, optogenetics and calcium imaging corroborated that PV interneurons silenced most pyramidal cells during odour delivery, whereas SST interneurons suppressed other interneurons, and the few odour-selective pyramidal cells spiked together with the rebound [3]."
+    },
+    {
+     "heading": "Circuit substrates for a state schedule",
+     "text": "Strong inhibitory-to-inhibitory connections in a spiking recurrent network model were critical for long neuronal timescales and working-memory maintenance [4]. In dentate gyrus, optogenetic stimulation of interneurons did not simply suppress the network but exacerbated winner-take-all dynamics, including polysynaptic excitation of some excitatory neurons [6]. A classifier trained on opto-tagged interneurons reconstructed connectivity motifs across interneuron families and showed that they differentially control place-field features of pyramidal cells [7]. Theory proposes that oscillatory or neuromodulatory gating selects which variables are mixed for readout [5]. The IN-CODE consortium proposes combining large-scale recordings of interneuron types with machine-learning tools [8], and inhibitory cell types diversify the operations of cortical circuits [9]."
+    }
+   ],
+   "limitations": [
+    "Sequential PV state transitions observed with calcium imaging [2] are slow compared with gamma cycles; the hypothesis requires that the same structure exists on the gamma timescale, which calcium indicators cannot resolve.",
+    "Co-active ensembles might be separated by excitation-inhibition balance and feature tuning without any temporal schedule; crosstalk could rise in Alzheimer's models simply because inhibition is weakened.",
+    "PV cell state could be a consequence rather than a cause of pyramidal firing patterns, since PV cells receive strong recurrent excitation.",
+    "The J20 model has amyloid pathology and network hyperexcitability, so a specific routing failure is hard to separate from general homeostatic compensation.",
+    "Time-division multiplexing assumes downstream readout integrates over a gamma cycle; the decoding timescale of the relevant downstream area is unknown."
+   ],
+   "followups": [
+    "Perform simultaneous voltage imaging of PV interneurons and pyramidal ensembles during presentation of two concurrent stimuli; test whether which pyramidal ensemble fires at a given gamma phase is predicted by the complementary PV state.",
+    "Test whether J20 mice show elevated crosstalk between simultaneously presented stimuli, and whether Nav1.1 expression restores separability in step with PV state transitions.",
+    "Simulate a spiking network with slow state switching among PV subnetworks and ask whether gamma power or state-sequence entropy predicts single-stimulus separability.",
+    "Ask whether SST or VIP interneurons carry analogous state structure on slower timescales, and how the schedules nest."
+   ],
+   "data_sources": [
+    "DANDI Archive: simultaneous voltage-imaging or calcium-imaging and LFP/ECoG datasets from awake mouse cortex and hippocampus in NWB format.",
+    "Allen Brain Observatory: Visual Coding 2P and Neuropixels data with running and pupil measures for relating gamma to behavioural state.",
+    "Zenodo: deposited simulation code and spike data for inhibitory-to-inhibitory recurrent network models.",
+    "BossDB: volumetric imaging datasets of PV and SST interneuron populations for re-analysis of state sequences."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "gamma oscillations",
+    "parvalbumin interneurons",
+    "time-division multiplexing",
+    "population dynamics",
+    "Alzheimer's disease"
+   ],
+   "bridge": "Communications engineering: time-division multiplexing of a shared channel",
+   "related": [
+    "BRN-21-30",
+    "BRN-21-34"
+   ]
+  },
+  {
+   "id": "BRN-21-32",
+   "refs": [
+    "N00989",
+    "N02981",
+    "N00152",
+    "X19831",
+    "X05857",
+    "T00556",
+    "X16184",
+    "U01571"
+   ],
+   "title": "Decision strategy states are alternative stable states held by cooperative feedback and show hysteresis",
+   "card_short": "Strategy states as alternative attractors",
+   "card_text": "Mice and humans switch between engaged and biased decision strategies that persist for tens to hundreds of trials. Like alternative stable states in ecosystems, these states may be maintained by cooperative positive feedback, so switching should be discontinuous and hysteretic rather than graded.",
+   "significance_if_true": "Lapses and strategy switches are usually treated as noise or as slow drift in motivation and arousal. If they are alternative stable states, then switching is governed by threshold dynamics that can in principle be predicted and deliberately triggered, with consequences for how perceptual performance is measured, for interpreting rodent variability, and for psychiatric conditions in which maladaptive states persist. It would also connect cognitive state dynamics to a mature body of theory and inference tools from community ecology.",
+   "conjecture": "Engaged and biased decision strategies are alternative stable states sustained by cooperative positive feedback among task-relevant assemblies, not by mutual inhibition alone. Switching should be hysteretic: a brief perturbation that crosses a separatrix should produce a switch outlasting it by tens to hundreds of trials, and weakening cooperativity should collapse biased states.",
+   "summary": "Animals and humans do not hold a single decision policy. Hidden-Markov analyses of mouse and human choice data show that behaviour relies on several interleaved strategies, one engaged state and several biased states, that persist for tens to hundreds of trials, switch several times within a session and are consistent across individuals [1]. Metastable attractors produced by a loop between a high-dimensional recurrent network and a low-dimensional feedforward one explain reliable action-sequence structure with variable transition timing in rat secondary motor cortex [2], and brainstem infraslow fluctuations of opposing subpopulations gate state transitions [3]. Psychedelics such as psilocybin and ketamine increase decision thresholds and shift mice toward sensory-engaged states, reorganising orbitofrontal population dynamics [4]. What is new is to treat these states with the theory of alternative stable states developed for ecosystems. In a six-species microbial community, four alternative stable states emerged, each dominated by a different species; bistability arose from cooperative growth rather than antagonism, and glutamate supplementation reduced cooperativity and collapsed multistability [5]. Community assembly showed taxonomic divergence from multistability despite functional convergence [6], gut microbiome time series show a minority of taxa with clustered rapid shifts [7], and Bayesian dynamical inference for microbiome time series identifies interaction modules and stability [8]. Key observation: hysteresis, or its absence, after a fast perturbation.",
+   "evidence": [
+    {
+     "heading": "Discrete strategies persist and switch",
+     "text": "Analysing mouse and human decision-making experiments with hidden Markov models, researchers found that choice behaviour relies on multiple interleaved strategies, characterised by states that persist for tens to hundreds of trials before switching, often switching multiple times within a session. The strategies were highly consistent across mice and comprised one engaged state, in which decisions relied heavily on the sensory stimulus, and several biased states in which errors were frequent [1]. Using hidden Markov models to map activity patterns to actions in secondary motor cortex, researchers showed that metastable attractors produced by reciprocally coupling a high-dimensional recurrent network and a low-dimensional feedforward one explain reliable sequential structure with variable transition timing [2]."
+    },
+    {
+     "heading": "Alternative stable states are built by cooperation",
+     "text": "A cross-kingdom community of six respiratory-tract species displayed four alternative stable states, each dominated by a different species, and widespread bistability between pairs. Contrary to the common association of bistability with antagonism, experiments revealed many positive interactions and cooperative growth that modelling predicted could drive multistability; glutamate supplementation reduced or eliminated cooperativity in the growth of several species and reduced bistability and multistability [5]. In replicate glucose-limited habitats, taxonomic divergence among communities arose from multistability in population dynamics, whereas metabolic organisation converged [6]."
+    },
+    {
+     "heading": "Inference tools and pharmacology of state transitions",
+     "text": "Long time series of human gut microbiomes showed that most taxa fluctuate around stationary levels, while a minority show rapid changes in average abundance that cluster in time, consistent with alternative stable states [7]. MDSINE2 learns compact ecosystem-scale dynamical-systems models from microbiome time series, modelling dynamics as stochastic processes driven by interaction modules, and reports stability, interaction topology and keystoneness [8]. In mice, acute psilocybin or ketamine slowed decisions while improving accuracy, increased decision thresholds and shifted a GLM-HMM toward sensory-engaged states, with preserved task selectivity but altered temporal structure and shifted population correlations in orbitofrontal cortex [4]. In the brainstem, NREM-to-REM transitions followed a stereotypic trajectory preceded by an increase in an infraslow component that gates the ability of upstream circuits to induce REM sleep [3]."
+    }
+   ],
+   "limitations": [
+    "A slow latent variable such as motivation or arousal can generate HMM state persistence without any multistability; hysteresis tests distinguish bistability from a slowly wandering threshold only if the perturbation is fast and behaviour after return to baseline is measured.",
+    "Cooperative growth in microbes is metabolic cross-feeding; the neural analogue is unspecified and might be recurrent excitation, disinhibition or neuromodulatory feedback, each implying different pharmacological tests.",
+    "Psychedelics act on many receptors and brain regions [4]; a shift toward engaged states could reflect a change in decision threshold rather than a transition between stable states.",
+    "Alternative stable states in gut microbiomes are inferred from time-series statistics, which may be confounded by diet and other environmental fluctuations.",
+    "Mice may not hold the same stable strategies as humans; species differences in state dwell times limit generalisation."
+   ],
+   "followups": [
+    "Deliver brief optogenetic perturbations to task-relevant cortical regions at a fixed point in biased states and measure whether a switch to the engaged state persists for tens to hundreds of trials after stimulation ends.",
+    "Fit a double-well potential model and compare dwell-time distributions and transition matrices with the predictions of cooperative-feedback versus mutual-inhibition models.",
+    "Apply MDSINE2-style dynamical inference [8] to longitudinal neural population time series from public brain-wide datasets to estimate interaction modules and the stability of behavioural states.",
+    "Test whether drugs that change decision thresholds [4] shift the position of the separatrix or the depth of the wells."
+   ],
+   "data_sources": [
+    "International Brain Laboratory Brainwide Map: public Neuropixels recordings (14,000+ units, 43 cortical regions) with trial-by-trial choice and stimulus data from mice on a perceptual decision task.",
+    "Figshare: public International Brain Laboratory behavioural choice datasets used for hidden-Markov state analyses.",
+    "Zenodo and GitHub: MDSINE2 open-source package and deposited mouse and human choice datasets with GLM-HMM fits.",
+    "DANDI Archive: Neuropixels and two-photon datasets in which choice strategies and neural population states were tracked across trials."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "decision strategies",
+    "metastability",
+    "alternative stable states",
+    "cognitive flexibility",
+    "hidden Markov models"
+   ],
+   "bridge": "Ecology: alternative stable states, cooperative feedback and hysteresis",
+   "related": [
+    "BRN-21-36",
+    "BRN-21-33"
+   ]
+  },
+  {
+   "id": "BRN-21-33",
+   "refs": [
+    "N00549",
+    "N00260",
+    "N01483",
+    "E01995",
+    "N00798",
+    "N02386",
+    "N01152",
+    "X11351",
+    "K00129"
+   ],
+   "title": "Dynamical motifs are implemented by somatostatin-subtype subcircuits and can be lesioned one at a time",
+   "card_short": "Motifs live in SST-subtype subcircuits",
+   "card_text": "Recurrent networks reuse a small set of dynamical motifs such as rotations and attractors across tasks. Cortical somatostatin subtypes selectively innervate distinct pyramidal classes, so each motif may be housed in a subtype-defined subcircuit that can be disrupted without disturbing the others.",
+   "significance_if_true": "If motifs are the units of flexible computation, the next question is what puts them there and how they are selected. If interneuron subtypes define motif boundaries, then inhibitory diversity becomes the organising principle of compositional computation, cell-type-specific manipulations can switch individual motifs on or off, and diseases that affect particular interneuron subtypes would produce selective loss of particular computations rather than generic disinhibition.",
+   "conjecture": "Each dynamical motif reused across tasks (rotation, ring attractor, decision boundary) is implemented by a cluster of pyramidal neurons that share a preferred somatostatin-interneuron subtype and its dendritic compartment. Silencing one SST subtype should abolish its motif while sparing others.",
+   "summary": "Artificial recurrent networks trained on multiple tasks learn modular strategies: recurring activity patterns such as attractors, decision boundaries and rotations (dynamical motifs) are reused across tasks, implemented by clusters of units when activity is non-negative, and cluster lesions cause modular performance deficits [1]. In cortex, recurring population events are not explained by strongly interconnected neurons but by hierarchical modularity, with core neurons at module interfaces funnelling activity [2]; circuit structure constrains the manifold while distinct topologies can generate equivalent low-dimensional dynamics [3]. Motor learning requires CaMKII-dependent plasticity within M1 to produce reproducible spatiotemporal activity patterns [4], and schemas can be stored in a low-dimensional subspace of population activity and reused [5]. We propose that the unit clusters of motif theory correspond to biological subcircuits defined by somatostatin interneuron subtypes. SST subtypes have unique laminar organisation and axonal patterns, and three subtypes examined showed selective connectivity with intratelencephalic or pyramidal-tract neurons, targeting distinct dendritic compartments even when contacting the same pyramidal type [6]. Strong inhibitory-to-inhibitory connections stabilise long timescales [7]. A connectome-constrained fly optic-lobe model predicted activity across 26 studies, working best with sparse connectivity [8], and interneuron heterogeneity diversifies the computations of a small number of motifs [9]. Key observation: subtype-specific silencing should produce a double dissociation between motifs.",
+   "evidence": [
+    {
+     "heading": "Motifs are reused units of computation",
+     "text": "In multitasking artificial recurrent networks, dynamical systems analysis revealed recurring activity patterns, such as attractors, decision boundaries and rotations, that were reused across tasks; for example, tasks requiring memory of a continuous circular variable repurposed the same ring attractor. Motifs were implemented by clusters of units when the activation function was constrained to be positive, cluster lesions caused modular performance deficits, and motifs were reconfigured for fast transfer learning after initial learning [1]. Recurrent networks trained on sensorimotor mappings formed schemas in a low-dimensional population subspace, through weight-driven changes of the vector field, that could be reused in new problems [5]."
+    },
+    {
+     "heading": "Circuit structure and plasticity shape motifs",
+     "text": "Using two-photon imaging, electrophysiology and electron microscopy, recurring cortical population events were traced not to strongly interconnected neurons but to networks with hierarchical modularity, in which core neurons at module interfaces funnel activity; distance-dependent connectivity was necessary and sufficient for the observed transient reproducible events [2]. Spiking network models showed that topologically distinct circuit structures can produce equivalent low-dimensional dynamics while still constraining single-neuron properties [3]. Blocking CaMKII-dependent plasticity in pyramidal neurons with an optical tool showed that local plasticity in M1 is needed for the emergence of reproducible spatiotemporal activity patterns that encode movements [4]."
+    },
+    {
+     "heading": "SST subtypes as subcircuit architects",
+     "text": "Genetic strategies targeting the breadth of somatostatin subtypes showed that each subtype has a unique laminar organisation and stereotyped axonal projections; two Martinotti subtypes and one non-Martinotti subtype showed selective connectivity with intratelencephalic or pyramidal-tract neurons and targeted distinct dendritic compartments even when contacting the same pyramidal cell type [6]. Strong inhibitory-to-inhibitory connections in a spiking network were critical for long neuronal timescales and working-memory maintenance [7]. Connectome-constrained modelling of the fly optic lobe, using measured connectivity for 64 cell types, predicted neural activity in agreement with 26 studies and worked best with sparse connectivity [8]. Interneuron heterogeneity diversifies the computations of a small number of circuit motifs [9]."
+    }
+   ],
+   "limitations": [
+    "SST subtypes were defined molecularly and anatomically in sensory cortex [6]; whether the correspondence between subtype and a functional motif holds in association areas or hippocampus is untested.",
+    "Motif clusters in artificial networks were defined when units were constrained to be non-negative [1]; biological motifs may be distributed across many cell types rather than aligned with one subtype.",
+    "Silencing an SST subtype changes network excitability broadly, so a lost motif could be a non-specific consequence of disinhibition rather than removal of a computation.",
+    "Distance-dependent connectivity alone reproduced recurring events in models [2], which weakens the need for subtype-specific wiring.",
+    "CaMKII-dependent plasticity was blocked in all M1 pyramidal neurons [4]; regional rather than cluster-specific effects cannot be excluded."
+   ],
+   "followups": [
+    "Silence each SST subtype, Martinotti versus non-Martinotti, in mouse cortex during a task set requiring multiple computations and test for a double dissociation between motifs using dynamical systems analysis.",
+    "Combine electron-microscopy connectivity with recordings and ask whether pyramidal neurons participating in the same motif are preferentially innervated by the same SST subtype.",
+    "Train multitask recurrent networks in which unit clusters are selectively coupled to distinct inhibitory subnetworks, and ask whether motifs segregate by inhibitory target.",
+    "Block CaMKII plasticity only in pyramidal cells contacted by one SST subtype and test whether transfer learning of only the corresponding motif is impaired."
+   ],
+   "data_sources": [
+    "MICrONS: cubic-millimetre electron-microscopy connectome with functional calcium imaging in mouse visual cortex, allowing motif-related pyramidal cells to be matched to inhibitory subtype innervation.",
+    "Allen Institute for Brain Science cell-types resources: transcriptomic, morphological and Cre-line definitions of SST subtypes.",
+    "DANDI Archive: multimodal datasets in which interneuron subtypes were opto-tagged or imaged in behaving animals.",
+    "International Brain Laboratory Brainwide Map: public Neuropixels recordings for detecting recurring population events across cortical areas."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "dynamical motifs",
+    "recurrent networks",
+    "somatostatin interneurons",
+    "cell-type-specific circuits",
+    "compositional computation"
+   ],
+   "bridge": "Machine learning: compositional reuse of dynamical primitives",
+   "related": [
+    "BRN-21-31",
+    "BRN-21-29"
+   ]
+  },
+  {
+   "id": "BRN-21-34",
+   "refs": [
+    "X09067",
+    "X02872",
+    "N01085",
+    "N01223",
+    "N00222",
+    "X08864",
+    "P03368",
+    "K00031"
+   ],
+   "title": "Cortical eigenvalue spectra are held at a critical normalisation that anaesthesia lowers and arousal raises",
+   "card_short": "Spectra held at critical normalisation",
+   "card_text": "Large-scale brain activity has an eigenvalue spectrum close to that of a critically normalised random symmetric matrix. Rather than being a by-product of wiring, this operating point may be a homeostatically defended set-point that anaesthesia departs from and that arousal or neuromodulators restore.",
+   "significance_if_true": "If the most global statistical features of brain activity sit at a norm that is actively defended, then the relevant control variable for consciousness and arousal is the position of the entire eigenvalue spectrum relative to that norm, not the strength of any one oscillation or the mean firing rate. It would give a single quantity for comparing anaesthetics, sleep stages and disorders of consciousness, and a principled target for how neuromodulatory drugs and stimulation-based therapies should be titrated.",
+   "conjecture": "The eigenvalue spectrum of mesoscopic cortical population dynamics is actively held at a critical normalisation. Anaesthetics that reduce dynamic stability push it below this point, whereas arousal-promoting neuromodulators and manipulations that expand high-dimensional modes restore it; the distance from the norm should predict recovery of sensory responsiveness better than gamma power does.",
+   "summary": "Large-scale mouse recordings show that the eigenvalue spectrum and dynamical properties of neural activity resemble linear dynamics governed by a critically normalised random symmetric matrix: macroscopic coordination persists beyond single-neuron timescales, high-dimensional global modes emerge in such networks, and they help solve time-dependent tasks. Hippocampal CA1 was an exception, resembling an efficient, uncorrelated code [1]. By contrast, propofol, ketamine and dexmedetomidine, with distinct molecular targets, all reduced the estimated stability of intracortical population dynamics, slowed recovery from sensory perturbations and lengthened stimulus-induced autocorrelation times, most strongly in the low-frequency band [2]. Computational models map cellular neuromodulatory actions onto systems-level parameters that set the balance of neural dynamics [3], and raising interneuron excitability with Nav1.1 restored network stability in an Alzheimer's model [4]. What is new is to treat critical normalisation as a regulated set-point rather than a generic property of biological networks, maintained by inhibitory cell types. Separating periodic peaks from the aperiodic 1/f-like component, whose exponent changes with task demands and cognitive state, is needed to estimate that set-point without conflating it with oscillations [8]. Population geometry governs linear readout generalisation [5]; cortical regions prioritise high-dimensional separability [6]; and sparse direct input dependencies explain most neuronal variability [7]. Key test: the distance from critical normalisation during anaesthesia should track behavioural recovery.",
+   "evidence": [
+    {
+     "heading": "Cortical spectra sit at critical normalisation",
+     "text": "The eigenvalue spectrum and dynamical properties of large-scale neural recordings in mice are similar to those produced by linear dynamics governed by a random symmetric matrix that is critically normalised. Intrinsically generated activity displays macroscopic coordination among large populations that persists beyond the biophysical timescales of individual neurons. High-dimensional global activity modes emerged in critically normalised artificial networks and persisted under sparse, clustered or spatial connectivity, and these dynamics were useful for time-dependent tasks such as a zero-shot working-memory task. Hippocampal area CA1 was an exception, resembling an efficient, uncorrelated neural code [1]."
+    },
+    {
+     "heading": "Anaesthetics converge on lower stability",
+     "text": "Intracortical electrophysiological recordings during infusions of propofol, ketamine and dexmedetomidine were analysed with a method that estimates the stability of population dynamics. All three anaesthetics similarly reduced dynamic stability despite their distinct molecular mechanisms, a result corroborated by slower recovery from sensory perturbations and longer stimulus-induced autocorrelation times; the destabilisation was most prevalent in the low-frequency band, linking it to the increase in low-frequency power during anaesthesia [2]."
+    },
+    {
+     "heading": "Neuromodulatory and inhibitory control of the operating point",
+     "text": "Computational models parametrically map classic neuromodulatory processes onto systems-level models of neural activity and show that the resulting critical balance supports perception and action [3]. In awake mice, spontaneous gamma oscillations accompany dynamic transitions between parvalbumin interneuron states; in J20 Alzheimer's-model mice these became dysregulated with impaired PV-gamma coupling and hyperexcitability, and Nav1.1 expression restored PV dynamics, gamma and network stability [4]. Population geometry, including dimensionality, factorisation and correlation structure, determines linear readout generalisation [5]; and simple direct input dependencies with a sparse inferred network explain most neuronal variability across regions and species [7]."
+    }
+   ],
+   "limitations": [
+    "Eigenvalue spectra estimated from finite recordings are biased by noise, neuron sampling and preprocessing; apparent deviations from critical normalisation can be estimation artefacts unless tested with held-out or model-based estimators.",
+    "Reduced stability under anaesthesia [2] and critical normalisation in waking recordings [1] were measured in different preparations, so comparing them assumes they lie on the same scale.",
+    "Anaesthetics lower body temperature, blood pressure and arousal; spectral change may reflect global physiological state rather than a causal effect of stability on consciousness.",
+    "CA1 is an exception to the critical normalisation pattern [1], so a single set-point cannot apply to all areas and region-specific norms may be needed.",
+    "The claim that the spectrum is actively defended requires showing that perturbations are corrected; without that, normalisation is an observation, not a set-point."
+   ],
+   "followups": [
+    "Estimate distance from critical normalisation from intracortical recordings across doses of propofol, ketamine and dexmedetomidine and test whether it tracks time to recovery of behavioural responsiveness better than low-frequency power or gamma power.",
+    "Test whether manipulations of inhibitory excitability, such as Nav1.1 overexpression or PV cell silencing, shift the spectrum along the same axis as anaesthetics, in opposite directions.",
+    "Apply the same spectral analysis to public International Brain Laboratory Brainwide Map data [6] to ask whether distance from critical normalisation varies along the sensory-to-association hierarchy.",
+    "Ask whether a mean-field or random-matrix model in which inhibitory plasticity sets the spectral radius reproduces both the waking spectrum and its anaesthetic collapse."
+   ],
+   "data_sources": [
+    "International Brain Laboratory Brainwide Map: public Neuropixels recordings (14,000+ units, 43 cortical regions) with trial-by-trial behavioural measures.",
+    "DANDI Archive: intracortical electrophysiology datasets during propofol, ketamine and dexmedetomidine infusion in NWB format.",
+    "Allen Brain Observatory ecephys: spontaneous and evoked activity in mouse visual cortex across behavioural states.",
+    "Zenodo: deposited model code for critically normalised networks and spectral estimation."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "criticality",
+    "eigenvalue spectra",
+    "population dynamics",
+    "anaesthesia",
+    "neuromodulation"
+   ],
+   "bridge": "Statistical physics: random-matrix criticality as a regulated operating point",
+   "related": [
+    "BRN-21-29",
+    "BRN-21-36"
+   ]
+  },
+  {
+   "id": "BRN-21-35",
+   "refs": [
+    "X11351",
+    "N01483",
+    "N01152",
+    "P03368",
+    "X08864",
+    "N01289",
+    "N00346"
+   ],
+   "title": "Connectome-constrained models will fail for working memory, where inhibitory-inhibitory coupling dominates",
+   "card_short": "Where connectome models must fail",
+   "card_text": "Connectome-constrained models predict fly visual activity when connectivity is sparse. Mammalian working-memory circuits rely on strong inhibitory-to-inhibitory coupling the connectome does not specify, so connectivity-only models should mispredict them until that coupling is added.",
+   "significance_if_true": "Large investments are being made to map mammalian connectomes and to build models constrained by them. Knowing where connectivity alone is sufficient and where it is not would set realistic expectations and direct effort: if working-memory attractors depend on inhibitory-inhibitory conductance strengths that wiring diagrams cannot reveal, then interpreting dense connectomes of association cortex requires activity measurements and cell-type physiology at the same time. The same boundary marks where cell-type-specific pharmacology, rather than connectomics, is the route to understanding persistent activity.",
+   "conjecture": "Connectome-constrained models predict activity in the sparsely connected fly optic lobe, but will mispredict mammalian working-memory circuits, whose manifolds depend on inhibitory-to-inhibitory conductance strengths that wiring diagrams do not specify and that are degenerate with topology. Adding one inhibitory-to-inhibitory conductance parameter should restore the prediction.",
+   "summary": "Connectome-constrained models have shown that measured wiring can predict activity: a model built from the experimentally determined connectivity of 64 cell types in the fruit-fly motion pathway, with single-neuron parameters optimised, agreed with measurements across 26 studies, and was more likely to succeed where neurons are sparsely connected [1]. For mammalian association cortex the situation may differ. Spiking recurrent-network models show that topologically distinct circuits can produce equivalent manifolds while structure still imposes constraints [2]. In prefrontal cortex, strong inhibitory-to-inhibitory connections form a disinhibitory microcircuit critical for long neuronal timescales and working-memory maintenance; enhancing those connections stabilised temporal dynamics and improved task performance [3]. Meanwhile, categorical structure is rare inside individual cortical regions, which prioritise high-dimensional separability [5]. We predict a boundary: connectivity-constrained models will succeed where shared input drives sparse feedforward computation and will fail where persistent activity depends on the gain of inhibitory-to-inhibitory synapses, because that gain trades off against connectivity to give the same manifold [2]. Data-constrained recurrent models inferring inter-regional interactions from activity [6] can supply the missing conductance, and the manifold framework notes that low-dimensional structure arises from intrinsic and extrinsic constraints [7]. Simple direct input-output dependencies explain most neuronal variability with a sparse inferred network [4]. The boundary tells us when a wiring diagram is enough.",
+   "evidence": [
+    {
+     "heading": "Connectome-only prediction works in the fly optic lobe",
+     "text": "A network built from the experimentally determined connectivity of 64 cell types in the fruit-fly optic lobe, with unknown single-neuron and single-synapse parameters optimised by deep-learning techniques to detect visual motion, made predictions that agreed with experimental measurements of neural activity across 26 studies. The authors reported that the strategy is more likely to be successful when neurons are sparsely connected, a feature observed across species and brain regions [1]. Neurons across multiple brain regions and species were also well described by minimal models that capture dependence on each input individually without interactions, with an inferred network that is sparse [4]."
+    },
+    {
+     "heading": "Strong inhibitory-inhibitory coupling sustains working memory",
+     "text": "Analysing a spiking recurrent neural network trained on a working-memory task alongside primate prefrontal recordings, researchers found that strong inhibitory-to-inhibitory connections underlying a disinhibitory microcircuit were a critical component for long neuronal timescales and working-memory maintenance. Enhancing inhibitory-to-inhibitory connections led to more stable temporal dynamics and improved task performance, and the network could perform other tasks without disrupting its timescale architecture [3]. In such circuits the relevant parameter is a synaptic gain, not a connection, and it is invisible to connectome reconstruction."
+    },
+    {
+     "heading": "Degeneracy of structure-to-dynamics mapping",
+     "text": "Spiking recurrent-network models explained how topologically distinct circuit structures can produce equivalent low-dimensional dynamics; despite this degeneracy, circuit structure imposed specific constraints on the dynamics and on single-neuron properties, yielding criteria for comparing models with recordings [2]. The manifold framework describes low-dimensional structure as the set of possible collective states given intrinsic and extrinsic constraints on the circuit [7]. Analyses of 14,000+ units across 43 cortical regions found categorical representations rare within individual regions, with diverse responses enabling high-dimensional, highly separable representations [5], and data-constrained recurrent models infer directional inter-regional interactions from recordings in zebrafish, mice, macaques and humans [6]."
+    }
+   ],
+   "limitations": [
+    "The fly model succeeded with optimised single-neuron parameters [1]; mammalian connectome-constrained models could also succeed if fitted to enough activity data, making the predicted failure a matter of parameter count rather than of inhibitory-inhibitory coupling.",
+    "Strong inhibitory-to-inhibitory coupling was shown to stabilise timescales in one spiking model of working memory [3]; whether primate prefrontal cortex uses this mechanism in vivo is not established.",
+    "Mammalian connectomes such as the mouse visual cortex dataset are incomplete, especially for inhibitory synapses, so a failed prediction could reflect missing connections rather than missing physiology.",
+    "Degeneracy between topology and conductance strengths [2] is a modelling result; biological circuits may constrain conductance strengths tightly enough that topology effectively determines them.",
+    "Working memory can also be sustained by activity-silent synaptic mechanisms, which would reduce the role of inhibitory-inhibitory coupling."
+   ],
+   "followups": [
+    "Build connectome-constrained models of mouse primary visual cortex, where wiring data exist, and of a prefrontal working-memory circuit, and compare variance explained by connectivity alone versus connectivity plus fitted inhibitory-to-inhibitory conductances.",
+    "Test whether enhancing inhibitory-to-inhibitory synaptic gain in vivo lengthens temporal timescales without changing connectivity, as the model predicts.",
+    "Ask whether the accuracy of connectome-constrained predictions across mouse cortical areas correlates with the local density of inhibitory-to-inhibitory connections.",
+    "Use cell-type-specific transcriptomics to estimate markers of inhibitory synapse strength as priors for connectome models."
+   ],
+   "data_sources": [
+    "MICrONS: mouse visual cortex electron-microscopy connectome with paired functional calcium imaging for connectome-constrained modelling.",
+    "FlyWire and Hemibrain connectomes of the adult Drosophila brain for benchmarking connectome-only prediction.",
+    "Allen Brain Observatory and International Brain Laboratory Brainwide Map: functional recordings to fit and test data-constrained recurrent models.",
+    "DANDI Archive: NWB datasets of multi-region Neuropixels recordings for data-constrained model fitting."
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "connectomics",
+    "recurrent networks",
+    "working memory",
+    "inhibitory microcircuits",
+    "neural manifolds"
+   ],
+   "bridge": "Engineering: structural identifiability of network models from topology alone",
+   "related": [
+    "BRN-21-31",
+    "BRN-21-29"
+   ]
+  },
+  {
+   "id": "BRN-21-36",
+   "refs": [
+    "X02872",
+    "N00152",
+    "N00658",
+    "N01302",
+    "N01085",
+    "X09067",
+    "N01223"
+   ],
+   "title": "Diverse anaesthetics converge on one infraslow brainstem gating signal that sets cortical stability",
+   "card_short": "One infraslow gate under anaesthesia",
+   "card_text": "Propofol, ketamine and dexmedetomidine all reduce the stability of cortical population dynamics. The convergence may occur because each drug disables the same slow brainstem ascending signal that gates transitions between states, making infraslow coherence the shared final pathway to unconsciousness.",
+   "significance_if_true": "General anaesthesia is a major clinical tool whose mechanism at the level of population dynamics is still unclear, and anaesthetic depth is monitored with EEG indices that are indirect. If distinct drugs converge on one slow gating signal, then depth, individual susceptibility to awareness under anaesthesia, and recovery time could be estimated from infraslow brainstem-cortical coherence, and arousal-promoting drugs or brainstem-targeted stimulation could be used to accelerate emergence.",
+   "conjecture": "Propofol, ketamine and dexmedetomidine converge on reduced cortical dynamical stability because each disables the same infraslow brainstem gating signal that normally organises state transitions. Equivalent loss of responsiveness across doses and drugs should mean equivalent loss of infraslow brainstem-cortical coherence, and restoring that coherence should restore stability.",
+   "summary": "Different anaesthetic classes produce unconsciousness despite distinct molecular mechanisms. Intracortical recordings during infusion of propofol, ketamine and dexmedetomidine show that all three similarly reduce the estimated stability of population dynamics, with slower recovery from sensory perturbations and longer autocorrelation times, most prevalent in the low-frequency band [1]. The convergence demands a shared target. Brainstem recordings provide a candidate: mouse midbrain and pontine population activity is dominated by two components, one capturing strong infraslow fluctuations, and NREM-to-REM transitions follow a stereotypic trajectory preceded by an increase in that infraslow component; activating REM-promoting medullary neurons enhanced the infraslow component, whose strength gated the ability of upstream circuits to induce REM sleep [2]. In the ventral respiratory column, low-dimensional dynamics are robust under opioids but reconfigure under severe hypoxia from rotational to all-or-none gasping [3]. VTA dopamine neurons enter a synchronised ~0.8 Hz bursting state after ingestion whose synchrony is sufficient to drive learning [4]. Models mapping cellular neuromodulatory actions onto systems-level dynamics [5], the critically normalised global modes of cortical activity [6], and evidence that dysregulated parvalbumin interneuron state transitions destabilise networks [7] suggest how an infraslow gate could set cortical stability. Key test: infraslow brainstem-cortical coherence should predict recovery of responsiveness across drugs and doses.",
+   "evidence": [
+    {
+     "heading": "Distinct anaesthetics, same destabilisation",
+     "text": "Analysis of intracortical electrophysiological recordings during infusions of propofol, ketamine and dexmedetomidine, using a method to estimate the stability of population dynamics, found that all three anaesthetics similarly reduced dynamic stability despite acting through distinct molecular mechanisms. The destabilisation was corroborated by slower recovery from sensory perturbations and longer stimulus-induced autocorrelation times, and was most prevalent in the low-frequency band of population dynamics, linking it to the well-known increase in low-frequency power during anaesthesia [1]. Models mapping cellular neuromodulatory actions onto systems-level parameters show that the resulting critical balance of systems-level activity supports perception and action [5], and cortical eigenvalue spectra resemble those of a critically normalised random symmetric matrix [6]."
+    },
+    {
+     "heading": "Infraslow brainstem signals gate state transitions",
+     "text": "Combining mouse Neuropixels recordings with dimensionality reduction, researchers found that midbrain and pontine population activity is dominated by two components, one capturing strong infraslow fluctuations. NREM-to-REM transitions followed a stereotypic trajectory preceded by an increase in the infraslow component; REM-activated and REM-inhibited subpopulations showed opposing infraslow dynamics with diverging ramping between episodes, and activation of REM-promoting medullary neurons rapidly enhanced the infraslow component, whose strength gated the ability of upstream circuits to induce REM sleep [2]."
+    },
+    {
+     "heading": "Low-dimensional brainstem and neuromodulatory states",
+     "text": "In the ventral respiratory column, characterisation of over 15,000 medullary units revealed consistent rotational trajectories through a low-dimensional manifold; these rotations were robust to opioid-induced respiratory depression but during severe hypoxia-induced gasping reconfigured from rotational to all-or-none ballistic efforts [3]. In the midbrain, VTA dopamine neurons enter a distinct network state of synchronised ~0.8 Hz bursting tens of seconds after ingestion begins, extending the integration window for nutrient learning, and optogenetic stimulation mimicking the synchrony was sufficient to drive learning without nutrients [4]. In J20 Alzheimer's-model mice, dysregulated PV interneuron state transitions impaired coupling to gamma and produced network hyperexcitability, and raising interneuron excitability with Nav1.1 restored PV dynamics, gamma and network stability [7]."
+    }
+   ],
+   "limitations": [
+    "Ketamine was studied at an anaesthetic dose in [1], whereas the synchrony-state evidence [4] comes from sub-anaesthetic nutrient learning; whether anaesthesia lowers or raises infraslow synchrony in particular brainstem nuclei is unknown.",
+    "Slow electroencephalographic changes during anaesthesia can arise from cortical mechanisms alone; a brainstem source is plausible but not established for propofol or dexmedetomidine.",
+    "Dexmedetomidine acts on alpha-2 adrenergic receptors and propofol on GABA-A receptors; a shared infraslow pathway would have to lie downstream of both, which requires anatomical identification.",
+    "Infraslow signals are sensitive to motion, respiration and vascular artefacts, especially under anaesthesia.",
+    "Species, dose and induction-regimen differences could account for part of the reported convergence."
+   ],
+   "followups": [
+    "Record simultaneous brainstem and cortical population activity across induction of and emergence from anaesthesia with propofol, ketamine and dexmedetomidine, and test whether infraslow coherence predicts time to recovery of righting and sensory responses.",
+    "Optogenetically activate REM-promoting medullary neurons or other brainstem arousal nuclei during anaesthesia and ask whether this restores cortical stability and accelerates emergence.",
+    "Test whether drugs acting at different levels of the putative pathway dissociate cortical stability from infraslow coherence.",
+    "Apply the same stability estimator [1] to sleep recordings to ask whether REM and NREM differ along the same inferred axis."
+   ],
+   "data_sources": [
+    "DANDI Archive: intracortical and brainstem Neuropixels recordings during anaesthesia and sleep in mice in NWB format.",
+    "Allen Brain Observatory and International Brain Laboratory Brainwide Map: awake Neuropixels datasets for baseline spectral and stability estimates.",
+    "Zenodo: deposited code for stability estimation from population dynamics.",
+    "OpenNeuro: human EEG datasets during propofol sedation for infraslow coherence analyses."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "anaesthesia",
+    "infraslow dynamics",
+    "brainstem",
+    "consciousness",
+    "neuromodulation"
+   ],
+   "bridge": "Sleep neurobiology: brainstem infraslow gating of REM transitions applied to anaesthesia",
+   "related": [
+    "BRN-21-34",
+    "BRN-21-32"
+   ]
+  }
+ ]
+}

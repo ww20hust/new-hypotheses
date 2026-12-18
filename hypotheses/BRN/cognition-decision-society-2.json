@@ -1,0 +1,618 @@
+{
+  "chapter": "cognition-decision-society",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "BRN-25-10",
+      "refs": [
+        "X10338",
+        "N00637",
+        "N01899",
+        "N01302",
+        "N02344",
+        "N00927",
+        "X21437",
+        "N00216"
+      ],
+      "title": "Dopamine timescales are re-tuned in each striatal target, producing a delay-matched credit ladder",
+      "card_short": "Delay-matched striatal credit ladder",
+      "card_text": "Single dopamine neurons carry their own discount time constant, yet dopamine dynamics accelerate from ventral to dorsolateral striatum. If the gradient is set at axon terminals, delayed outcomes can be credited only through ventral striatal dopamine, while dorsal striatal reinforcement stays confined to short lags.",
+      "significance_if_true": "Reinforcement learning in the brain must assign credit to actions whose outcomes arrive seconds to minutes later, yet dopamine teaching signals decay within seconds. If the time horizon of dopamine is set locally in each striatal target, a single ascending neuron can teach different horizons in different circuits, and the ventral-to-dorsal gradient becomes a routing device that sends delayed outcomes to ventral striatal learning and immediate ones to dorsal habit circuits. This would explain why habits are built from immediate feedback, why delayed-feedback therapies so often fail, and how to design learning algorithms with target-specific discounting.",
+      "conjecture": "Dopamine neurons show cell-specific discount constants, yet dopamine transients accelerate from ventral to dorsolateral striatum. We conjecture that this gradient arises at axon terminals: collaterals of one neuron carry different effective horizons in different striatal tiers, so delayed outcomes are learned only through ventral striatal dopamine, whereas dorsal D1R reinforcement stays confined to short lags.",
+      "summary": "How can a dopamine signal that decays over seconds teach associations whose outcomes arrive tens of seconds later? Temporal-difference models have strong support: dopamine responses shift gradually backwards from reward to cue over learning [6], and individual dopamine neurons encode prediction errors with a diversity of discount time constants, a cell-specific property correlated across tasks that explains non-exponential discounting [1]. Separately, dopamine dynamics accelerate from ventral to dorsolateral striatum, via dorsomedial striatum, in fluctuations, reward integration and future discounting [2]. How these fit together is unresolved.\n\nWe propose the gradient is implemented locally at each terminal field, so one neuron can broadcast a longer horizon in nucleus accumbens and a shorter one in dorsolateral striatum. Accumbens dopamine ramps with location value and supports temporal-difference propagation along taken paths and model-based inference across a maze [5]. Delayed nutrient signals recruit a distinct ~0.8 Hz VTA dopamine state that extends the learning window by tens of seconds [4]. D1 receptor photoactivation in dorsomedial striatum reinforces preceding cortical ensembles only when it follows them after a short interval [3], and hippocampal behavioural-timescale plasticity supplies a dedicated second-scale mechanism where long credit is needed [8]. Large rewards prolong ventral striatal dopamine release and improve learning efficiency [7].\n\nThe key test is a within-cell dissociation: the same neuron's terminals in two striatal tiers should show different effective discount constants, and silencing ventral striatal dopamine should selectively abolish learning from delayed outcomes.",
+      "evidence": [
+        {
+          "heading": "Cell-specific discount constants in dopamine neurons",
+          "text": "Dopamine neurons in mice performing two tasks encoded reward prediction errors with a diversity of discount time constants; the model explained both cue-evoked transients and slower dopamine ramps, and a neuron's measured discount factor correlated across the two tasks, indicating a cell-specific property [1]. Over learning, dopamine signals shift gradually backwards from the reward to the cue, as temporal-difference learning predicts [6]. These results show that separate dopamine neurons operate on different exponential horizons, but they leave open whether a neuron's horizon is fixed or re-tuned at each of its targets."
+        },
+        {
+          "heading": "A ventral-to-dorsal gradient of time horizons",
+          "text": "In rats, dopamine transients recorded across striatal subregions conveyed prediction errors with distinct time horizons: dynamics accelerated from ventral to dorsomedial to dorsolateral striatum in the tempo of spontaneous fluctuations, the temporal integration of prior rewards and the discounting of future rewards [2]. In accumbens, dopamine carried brief prediction-error pulses at reward receipt and ramps proportional to location value, and its evolution revealed two update processes, temporal-difference propagation along traversed paths and model-based inference across the maze [5]. These recordings establish a regional gradient but cannot tell whether it arises from different neurons, local clearance or the terminal environment."
+        },
+        {
+          "heading": "Delay limits of striatal reinforcement",
+          "text": "A cell-specific D1 receptor photo-agonist showed that D1R activation in D1-expressing neurons of dorsomedial striatum is sufficient to reinforce preceding firing patterns in defined layer 5 cortico-striatal ensembles of mouse motor cortex; reinforcement was cumulative, time dependent and optimal when D1R activation followed the pattern after a short interval, without any behavioural outcome or reward [3]. For interoceptive nutrients arriving minutes after eating, ventral tegmental dopamine neurons enter a synchronized ~0.8 Hz bursting state tens of seconds after ingestion, and silencing them during the oral-gastric overlap blocks nutrient learning [4]. The short-interval dorsal requirement and the long-interval ventral requirement suggest matched, not general, windows."
+        },
+        {
+          "heading": "Reward magnitude as an endogenous horizon extender",
+          "text": "Across five behavioural paradigms in naive mice, especially large rewards improved learning efficiency, with dissociable effects on within-session learning, across-session learning and task engagement. Ventral striatal dopamine release scaled in duration and magnitude with reward size, and prolonged optogenetic enhancement of dopamine reward responses reproduced much of the benefit [7]. Hippocampal behavioural-timescale synaptic plasticity shows that a single dendritic plateau potential can assign credit over many seconds, a dedicated long-window mechanism absent from classical spike-timing rules [8]. If horizons are tier-specific, large rewards should extend them most in dorsal targets."
+        }
+      ],
+      "limitations": [
+        "The striatal gradient was recorded as population dopamine dynamics; it may reflect different projection neurons, local clearance or release machinery rather than terminal-level re-tuning, so a within-cell test is essential.",
+        "Cell-specific discount constants were measured in tasks with simple cue-reward contingencies; they may partly track the local reward distribution, which itself changes dopamine gain and apparent horizon.",
+        "Optogenetic D1R photoactivation bypasses phasic release; the short optimal interval for dorsal reinforcement may not generalise to endogenous transients or to human feedback delays.",
+        "The ~0.8 Hz sync state is a specialised interoceptive mechanism for nutrients; it may not transfer to exteroceptive delayed outcomes such as delayed monetary feedback in people.",
+        "Most evidence comes from rodents; whether a ventral-to-dorsal horizon gradient exists in human striatum is inferred mainly from non-invasive stimulation and imaging."
+      ],
+      "followups": [
+        "Image dopamine release with a genetically encoded sensor in ventral and dorsal striatal targets of identified single dopamine neurons to test whether effective kernels differ within one cell.",
+        "Train mice on delayed reinforcement from a few seconds to tens of seconds with pathway-specific dopamine silencing or D1R blockade in nucleus accumbens versus dorsomedial striatum; the account predicts a double dissociation in the delay at which learning fails.",
+        "Test whether large rewards or local prolongation of dorsal dopamine transients rescues learning from delays that normally only ventral striatal circuits bridge.",
+        "In humans, combine striatal temporal interference stimulation (see BRN-25-15) with immediate versus delayed feedback to test whether dorsal striatal contributions are delay-limited."
+      ],
+      "data_sources": [
+        "DANDI Archive: open rodent electrophysiology and dopamine-sensor photometry datasets, including striatal recordings during learning.",
+        "CRCNS.org: extracellular recording and behavioural datasets from rodent striatal dopamine and maze foraging experiments.",
+        "MouseLight (Janelia): single-neuron axonal reconstructions that could map dopamine neuron collaterals across striatal tiers.",
+        "International Brain Laboratory public data: standardised mouse decision-making behaviour with Neuropixels recordings."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "dopamine",
+        "credit assignment",
+        "striatum",
+        "timescales",
+        "reinforcement learning"
+      ],
+      "related": [
+        "BRN-25-11",
+        "BRN-25-16"
+      ]
+    },
+    {
+      "id": "BRN-25-11",
+      "refs": [
+        "N00566",
+        "N01386",
+        "N01112",
+        "N00655",
+        "N00555",
+        "X21437"
+      ],
+      "title": "Reward-distribution width tunes dopamine gain, which sets the accumbens learning rate",
+      "card_short": "Distribution width sets learning rate",
+      "card_text": "Dopaminergic prediction-error neurons scale their gain to the width of the reward distribution, and accumbens dopamine carries a dynamic global learning rate during foraging. We propose these are one mechanism: distribution-shaped gain is the learning rate, higher for narrow distributions and heavy upper tails.",
+      "significance_if_true": "The learning rate is the central free parameter of reinforcement-learning accounts of choice, and variation in it is invoked to explain individual differences in learning, addiction and psychopathology. If the learning rate is simply the gain that efficient coding imposes on prediction-error neurons, it is not arbitrary but predictable from the statistics of recent rewards and measurable in single-neuron tuning. This would connect sensory efficient coding to reward learning, tell experimentalists when to expect fast or slow updating, and give a principled rule for agents that must adapt their step size across environments.",
+      "conjecture": "We conjecture that the dynamic global learning rate carried by nucleus accumbens core dopamine [2] is the multiplicative gain prescribed by efficient coding of the reward distribution [1]. It should rise when the recent reward distribution narrows and fall when it widens, produce rare-reward amplification for heavy upper tails [3], and change prediction-error slope without altering integration time.",
+      "summary": "The efficient-coding view of dopamine and the foraging literature on learning rates have developed separately. Dopaminergic prediction-error neurons in mouse and macaque resemble the optimal population code for a reward distribution: neurons with higher thresholds have higher gains, more convex tuning and lower slopes, and slopes are higher when the distribution is narrower [1]. Distributional reinforcement learning better explains macaque anterior cingulate responses than expected-value learning [4], and rare rewards amplify dopamine responses even when conventional prediction errors are identical [3]. Behaviourally, mice foraging among six options learn quickly; a model with separate stay and leave states and a dynamic global learning rate fits them, nucleus accumbens core dopamine, but not dorsomedial striatal dopamine, reflects that learning rate, and optogenetic manipulation of accumbens dopamine alters learning bidirectionally in quantitative agreement with the model [2].\n\nWhat is new is equating the two quantities. A gain that rises as the distribution narrows and at high thresholds is a variance-normalised step size, so the dynamic global learning rate should be predictable from the running reward distribution and observable as single-neuron slope. Individual ventral tegmental neurons report prediction errors for different features of the situation [5], so the efficient code is a population property. Absolute reward magnitude also scales dopamine release and learning efficiency [6].\n\nWith reward distributions of equal mean but different width, estimated learning rates should vary inversely with width while accumbens dopamine tuning slopes shift in parallel.",
+      "evidence": [
+        {
+          "heading": "Efficient coding predicts distribution-shaped gain",
+          "text": "Using efficient-coding principles from sensory neuroscience, Schutt and colleagues derived the optimal neural population for encoding a reward distribution and compared it with dopaminergic prediction-error neurons in mouse and macaque. The neurons had a broad distribution of midpoints covering the reward distribution; neurons with higher thresholds had higher gains, more convex tuning functions and lower slopes; and slopes were higher when the reward distribution was narrower. Learning rules that converge to this code resemble distributional reinforcement learning [1]."
+        },
+        {
+          "heading": "Distributional coding and rare-reward amplification",
+          "text": "Macaque anterior cingulate cortex responses were also better explained by distributional reinforcement learning than by expected-value learning, suggesting a common mechanism for reward-guided learning beyond dopamine [4]. In dopamine recordings using symmetrical reward distributions with differently weighted tails, rare rewards amplified dopamine responses even when conventional prediction errors were identical [3]. Under efficient coding, high-threshold neurons have higher gains, so heavy upper tails should produce exactly such amplification without any change in the underlying prediction error."
+        },
+        {
+          "heading": "A dynamic global learning rate in accumbens dopamine",
+          "text": "Water-restricted mice freely sampling six reward options in a large arena matched their choices to integrated reward probabilities within tens of minutes. A reinforcement-learning model with separate stay and leave states and a dynamic global learning rate reproduced their behaviour; fibre photometry showed that nucleus accumbens core, but not dorsomedial striatum, dopamine reflected this learning rate, and optogenetic manipulation of accumbens dopamine changed learning bidirectionally in quantitative agreement with model predictions [2]. This identifies a dopamine-carried learning rate but not the statistic that sets it."
+        },
+        {
+          "heading": "Population heterogeneity and reward magnitude",
+          "text": "Individual ventral tegmental dopamine neurons report prediction errors for different aspects of the moment-to-moment situation in the feature-specific prediction-error model, which reconciles scalar prediction-error theory with neuronal heterogeneity [5]. Large rewards also improved learning efficiency in naive mice across five paradigms, with ventral striatal dopamine release scaling in duration and magnitude with reward size, and prolonged optogenetic enhancement of dopamine responses reproducing much of the benefit [6]. Gain is therefore multidimensional: width, threshold and absolute magnitude can each change it."
+        }
+      ],
+      "limitations": [
+        "The efficient-code slopes were measured in simple conditioning tasks, not during the six-option foraging task in which the dynamic learning rate was reported, so the link across paradigms is still inferential.",
+        "Distribution width covaries with volatility and surprise; the dynamic learning rate could reflect a Bayesian or Weber-like uncertainty estimate rather than efficient coding of the distribution.",
+        "Optogenetic manipulation of accumbens dopamine changed learning as the model predicted, but it may have altered transient duration or baseline as well as gain; a gain-specific manipulation is needed.",
+        "Rare-reward amplification could reflect salience, state-dependent coding or novelty rather than the upper tail of an efficient code.",
+        "The single-neuron evidence comes from mice and macaques, whereas human learning-rate variation is inferred only from behaviour and pharmacology."
+      ],
+      "followups": [
+        "Compare learning rates across reward distributions equated for mean and volatility but differing in width; the hypothesis predicts an inverse relation between width and learning rate mirrored in dopamine tuning slopes.",
+        "Record accumbens dopamine tuning and single-unit slopes during the multi-option foraging task and test whether the population slope predicts between-session learning rates.",
+        "Test whether skewing the reward distribution preserves rare-reward amplification when width is held constant.",
+        "Simulate an efficient-code agent on multi-option bandits to derive the exact relation between width and the dynamic global learning rate, and fit that relation to existing behavioural datasets."
+      ],
+      "data_sources": [
+        "DANDI Archive: dopamine photometry and single-unit datasets from rodent reward-learning tasks.",
+        "CRCNS.org: extracellular recordings of midbrain dopamine and striatal neurons during probabilistic reward tasks.",
+        "OSF and Zenodo: behavioural and model-fitting materials from published multi-option bandit and foraging studies.",
+        "OpenNeuro: human fMRI datasets of probabilistic reward learning."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "dopamine",
+        "distributional reinforcement learning",
+        "efficient coding",
+        "learning rate",
+        "foraging"
+      ],
+      "bridge": "Computation & Engineering: distributional RL plus efficient coding as dopamine gain",
+      "related": [
+        "BRN-25-10",
+        "BRN-25-16"
+      ]
+    },
+    {
+      "id": "BRN-25-12",
+      "refs": [
+        "H00611",
+        "H00740",
+        "N03308",
+        "X00327",
+        "H00911",
+        "N02503",
+        "N01518"
+      ],
+      "title": "Instructed task graphs, not arbitration, explain model-based control and are spared in OCD",
+      "card_short": "Instruction replaces model-free arbitration",
+      "card_text": "Model-free prediction errors in ventral striatum have been hard to reproduce, and instructions shift behaviour to model-based control while lowering effort. We propose that instructed task structure installs a prefrontal task graph that pre-empts model-free learning and is spared in obsessive-compulsive disorder.",
+      "significance_if_true": "The distinction between goal-directed and habitual control underpins research on addiction, obsessive-compulsive disorder and economic choice, and the standard account assumes that an effortful model-based system competes with an automatic model-free one. If model-based control instead rests on an instructed or inferred task graph that pre-empts model-free updating, then effort-based arbitration accounts need revision and clinical interventions should target comprehension of task structure. It would also explain why patients with obsessive-compulsive disorder, who build experiential models poorly, can nevertheless use explicit structure normally.",
+      "conjecture": "Model-based control need not compete with a model-free learner: an instructed or inferred prefrontal task graph may set a prior over transitions that pre-empts one-step model-free updating in ventral striatum. Explicit instruction should then erase ventral striatal model-free prediction-error signatures, and obsessive-compulsive disorder should impair experience-based graph building while sparing instructed control.",
+      "summary": "Two assumptions dominate the field: model-free learning is automatic, and a costly model-based system is recruited only when it pays. Both have been questioned. A reanalysis found no evidence of model-free prediction errors in ventral striatum, and instructions that produced more correct model-based behaviour reduced rather than increased mental effort [1]. In a more complex task, participants behaved initially in a model-free way; model-based control emerged with experience in only a minority and less in obsessive-compulsive disorder, yet explicit information about task structure strongly increased it across all groups [2].\n\nWe propose that instructed and experienced routes differ in what they install. Instruction delivers a transition graph directly. Entorhinal representations are preserved across reinforcement-learning problems only when task structure is preserved, and prediction errors in ventromedial prefrontal cortex and ventral striatum depend on task structure [3]; hippocampus and lateral orbitofrontal cortex differentiate context-determined from context-invariant structure [4]; and subgoals are decoded in insula and ventromedial prefrontal cortex while model-based hierarchical decision values appear in frontal cortex [7]. Humans reuse learned policies in new tasks rather than only approximating value functions [5], and theory-based learning updates prefrontal theories through factored prediction errors in visual cortex [6].\n\nThe hypothesis predicts that after instruction, before any reward, structure is decodable in prefrontal and entorhinal-hippocampal regions while ventral striatum shows no one-step prediction errors for unrewarded transitions; in obsessive-compulsive disorder, experiential graph building should fail while instructed control remains intact.",
+      "evidence": [
+        {
+          "heading": "No model-free prediction errors in ventral striatum",
+          "text": "Feher da Silva and colleagues argued that previous reports of combined model-free and model-based prediction errors in ventral striatum contain analytical flaws; with more appropriate analyses they found no evidence of model-free prediction errors in this region. They also found that task instructions producing more correct model-based behaviour reduced rather than increased mental effort, which is inconsistent with cost-benefit arbitration between the two strategies. They conclude that model-free learning may not be automatic and that people can reduce effort by using a model-based strategy alone [1]."
+        },
+        {
+          "heading": "Instruction dominates model-based control",
+          "text": "In a computationally complex decision task, healthy volunteers began with model-free behaviour, in which rewards directly reinforced preceding actions. Model-based control, which uses predictions of the states resulting from each action, emerged with experience only in a minority of participants and less in those with obsessive-compulsive disorder. Providing information about task structure strongly increased model-based control, similarly across all groups, leading the authors to conclude that explicit structural knowledge is a primary determinant of model-based reinforcement learning in humans [2]."
+        },
+        {
+          "heading": "Structure is represented apart from value",
+          "text": "In a task-remapping fMRI paradigm in which participants solved reinforcement-learning problems differing in structural or sensory properties, entorhinal representations generalised across problems only if task structure was preserved, and prediction-error representations in ventromedial prefrontal cortex and ventral striatum depended on task structure [3]. In a separate associative-learning study, human hippocampal and lateral orbitofrontal representations differentiated context-determined from context-invariant structure, and the degree of differentiation in the two regions was highly correlated [4]."
+        },
+        {
+          "heading": "Policy reuse, theories and subgoals",
+          "text": "Behavioural evidence shows that people who learn a multi-feature task with changing reward functions map previously learned policies onto novel scenarios rather than approximate value functions across tasks [5]. During learning of Atari-style games, theory representations were found in prefrontal cortex and theory updating in prefrontal, occipital and fusiform cortex, with information flowing from prefrontal theory-coding regions to posterior updating regions [6]. During sequential-subgoal decisions, the current subgoal was decoded in insula and ventromedial prefrontal cortex, and model-based hierarchical decision values were identified in frontal cortex [7]."
+        }
+      ],
+      "limitations": [
+        "The absence of ventral striatal model-free prediction errors is a null result from one task family; it may reflect limited sensitivity rather than the absence of the computation.",
+        "Instructed behaviour may still be model-free in a broad sense, with instruction sentences acting as stimuli that trigger cached responses; the distinction between an instructed graph and habits needs representational evidence.",
+        "The clinical sample in the instruction study combined obsessive-compulsive and other disorders, so differences may reflect medication, comorbidity or motivation rather than the disorder itself.",
+        "The claim that a task graph pre-empts model-free updating is a mechanistic step from studies that compared different paradigms rather than manipulating structure within one task.",
+        "Decoding abstract structure before reward experience is a demanding fMRI prediction, and null striatal effects may be hard to interpret in small samples."
+      ],
+      "followups": [
+        "Give participants full task instructions before scanning, then measure entorhinal, prefrontal and ventral striatal responses during unrewarded transitions; the hypothesis predicts decodable structure without one-step prediction-error signals in striatum.",
+        "In obsessive-compulsive disorder, compare instruction-based and experience-based model-based control in the same paradigm and test whether instruction normalises behaviour.",
+        "Perturb the putative structure store after instruction, for example with non-invasive stimulation of ventromedial prefrontal cortex, and test whether behaviour reverts to model-free updating.",
+        "Examine whether individual differences in the model-based weight track explicit knowledge of transitions rather than mental effort or working-memory capacity."
+      ],
+      "data_sources": [
+        "OpenNeuro: public fMRI datasets of two-step and instructed decision-making tasks.",
+        "OSF: task code, trial-level data and analysis scripts from published two-step and devaluation studies.",
+        "Zenodo: replication materials for reanalyses of model-based and model-free prediction errors.",
+        "UK Biobank: cognitive task measures suitable for large-sample individual differences in planning."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "model-based control",
+        "instruction",
+        "ventral striatum",
+        "obsessive-compulsive disorder",
+        "task structure"
+      ],
+      "related": [
+        "BRN-25-14",
+        "BRN-25-17"
+      ]
+    },
+    {
+      "id": "BRN-25-13",
+      "refs": [
+        "N01009",
+        "N02396",
+        "N02919",
+        "N00820",
+        "H00213",
+        "X08458"
+      ],
+      "title": "Observing a conspecific's reward drives vicarious dopamine prediction errors and directed replay",
+      "card_short": "Vicarious dopamine prediction errors",
+      "card_text": "VTA dopamine neurons encode prediction errors for social interaction, ACC-amygdala coherence tags vicarious reward, and observation steers replay. We propose that observers compute prediction errors on another's outcomes with their own dopamine system, gated by whether the other's choice seems voluntary.",
+      "significance_if_true": "Social learning, imitation, cultural transmission and much online imitation depend on learning from outcomes that one did not personally experience. If vicarious learning reuses the observer's own dopamine prediction error, then social learning is off-policy reinforcement learning with a gating signal for agency, and its failures may be targeted at a specific computation rather than at motivation or attention in general. It would give a mechanistic basis for why observing voluntary rather than coerced success is more instructive, and suggest how off-policy reinforcement learning could be implemented in artificial agents.",
+      "conjecture": "In an observer, ventral tegmental dopamine transients should encode a social prediction error on the demonstrator's outcome relative to the observer's expectation, without movement or direct reward. They should emerge only for voluntary demonstrator choices and steer later choices and replay; silencing dopamine during observation should abolish observational learning but spare direct learning.",
+      "summary": "Social learning requires that an animal's own value system register outcomes it did not produce. In mice, ventral tegmental dopamine neurons increase activity during interaction with an unfamiliar conspecific, and in a social instrumental task their activity encodes a social prediction error and drives social reinforcement learning [1]. In monkeys choosing for themselves or a partner, coherence between anterior cingulate gyrus spikes and basolateral amygdala local field potentials rose in gamma frequencies for vicarious reward and in alpha/beta frequencies for experienced reward, only after voluntary choices, with directional influence from cingulate to amygdala [2]. In observer rats, place-cell patterns from self-running were replayed remotely while watching a demonstrator, preferentially at the maze's reward sites and reflecting the observer's future correct trajectories [3].\n\nThe new step is to put dopamine itself at the centre of observational credit assignment. Observation recruits subcortical networks that mimic those activated by experienced behaviour, and shared changes in inhibition in a core aggression network are necessary for adaptive behavioural change after either experience or observation [6]. Humans learn social learning strategies themselves through reward learning [5] and weight well-connected neighbours during network observation according to dorsal anterior cingulate activity [4].\n\nThe decisive observation is a dopamine transient in an observer that scales with the demonstrator's prediction error rather than the observer's own reward or movement, and whose silencing blocks observational learning and remote replay.",
+      "evidence": [
+        {
+          "heading": "Social prediction error in ventral tegmental dopamine",
+          "text": "In freely moving mice, ventral tegmental area dopamine neurons increased their activity during interaction with an unfamiliar conspecific and showed heterogeneous responses. In a social instrumental task, their activity encoded a social prediction error and drove social reinforcement learning. This establishes dopamine as a substrate for a social learning signal during the animal's own social interaction, but not yet for outcomes delivered to someone else [1]."
+        },
+        {
+          "heading": "Agency tags vicarious reward in ACC-amygdala",
+          "text": "Monkeys made social choices that led either to vicarious or to experienced reward. Coherence between anterior cingulate gyrus spikes and basolateral amygdala local field potentials increased selectively in gamma frequencies for vicarious reward and in alpha/beta frequencies for experienced reward; the enhancements were observed only after voluntary choices, and reward outcomes exerted consistently strong directional influence from cingulate to amygdala. Social agency thus appears to be tagged by interareal coordination frequency [2]."
+        },
+        {
+          "heading": "Observation directs remote replay and shared plasticity",
+          "text": "Observer rats watching a demonstrator's spatial trajectories from a separate box showed remote awake replay of place-cell patterns from their own self-running in the maze. Replay preferentially targeted the maze's reward sites in forward and reverse directions and reflected the observer's future correct trajectories; without a demonstrator, replay was significantly reduced and the preferences disappeared [3]. Animals trained by observing aggression recruited subcortical networks that mimicked experienced behaviour, and a widespread reduction in inhibition was necessary for adaptive behavioural change [6]."
+        },
+        {
+          "heading": "Humans learn whom to learn from by reward",
+          "text": "Across six experiments (n = 1,941), people flexibly adjusted social learning strategies in response to experienced rewards, formalised as reward learning over social features such as others' behaviour or success [5]. In a real-time distributed learning task on seven-node networks, humans observing others' decisions learned through an error-driven process supported by an action prediction error in lateral prefrontal cortex, and weighted learning toward well-connected neighbours according to dorsal anterior cingulate activity only when observations were secondhand [4]."
+        }
+      ],
+      "limitations": [
+        "The mouse dopamine evidence concerns a primary social reward during the animal's own interaction; treating another animal's outcome as a prediction-error term is an extrapolation that no study has yet tested.",
+        "Gamma-band ACC-amygdala coherence in monkeys is correlational and could reflect arousal, attention or motor preparation rather than the agency tag the hypothesis requires.",
+        "Remote replay in observers occurred in animals that also ran the maze themselves, so the replay bias may reflect general motivational salience or spatial memory rather than value updating.",
+        "The shared inhibitory plasticity shown for aggression concerns a dedicated hypothalamic aggression network and may not generalise to appetitive observational learning.",
+        "Humans may infer others' outcomes through theory-based motive learning rather than through a dopaminergic prediction error, and the two accounts have not been separated."
+      ],
+      "followups": [
+        "Record dopamine with a genetically encoded sensor in observer mice watching a demonstrator obtain rewards; test whether transients track the demonstrator's prediction error and vanish for non-voluntary delivery.",
+        "Silence ventral tegmental dopamine neurons only during observation blocks and test observational learning, later choices and remote replay toward rewarded sites.",
+        "Use closed-loop disruption of gamma-band ACC-amygdala coupling during observation to test whether the coupling is necessary for vicarious learning.",
+        "In humans, test whether striatal responses to others' outcomes carry a signed prediction-error signal modulated by cues of the other's agency."
+      ],
+      "data_sources": [
+        "DANDI Archive: rodent electrophysiology and photometry datasets during social and observational learning.",
+        "CRCNS.org: hippocampal replay and striatal recordings suitable for reanalysis of observational learning.",
+        "OpenNeuro: human fMRI datasets of observational learning and social decision-making.",
+        "OSF: trial-level data and materials from social learning experiments in large samples."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "vicarious learning",
+        "dopamine",
+        "social prediction error",
+        "observational learning",
+        "hippocampal replay"
+      ],
+      "bridge": "Computation & Engineering: off-policy RL and inverse RL moved to social learning",
+      "related": [
+        "BRN-25-10",
+        "BRN-25-11"
+      ]
+    },
+    {
+      "id": "BRN-25-14",
+      "refs": [
+        "X10613",
+        "E00089",
+        "H00740",
+        "N01518",
+        "N03308",
+        "H00611"
+      ],
+      "title": "Dorsal raphe serotonin supplies the prospective value term of model-based control",
+      "card_short": "Serotonin as prospective value",
+      "card_text": "Dorsal raphe serotonin neurons carry a prospective code for near-future reward, and silencing them disrupts model-based devaluation. We propose that this prospective value is the value-of-next-state term that model-based choice requires, making serotonin a planning signal rather than a mood or punishment signal.",
+      "significance_if_true": "Serotonin has many competing functional accounts, including punishment, patience, salience and mood, and none explains why dorsal raphe neurons respond to both rewards and punishments. Model-based control, meanwhile, requires a forward-looking value term: the expected value of the states that an action is predicted to reach. If dorsal raphe serotonin supplies exactly this term, the prospective-code account gains a computational role, model-based control gains its missing signal, and antidepressant and tryptophan-depletion effects on planning become predictable rather than paradoxical.",
+      "conjecture": "The dorsal raphe serotonin population may implement the value-of-next-state term of model-based control: its signal should report expected reward in states predicted by the animal's transition model and be required for outcome devaluation. Suppressing dorsal raphe serotonin should therefore flatten devaluation in proportion to coded future value while sparing model-free habit and learning about outcome value.",
+      "summary": "Serotonin's function has resisted a single explanation. A recent account merges reinforcement learning with dorsal raphe filtering properties and proposes a prospective code for value: serotonin neurons are activated by both rewards and punishments, are more strongly activated by surprising rewards but show no such surprise preference for punishments, and a model of near-future reward predicts population activity better than reward, surprise, salience or uncertainty theories [1]. Separately, optogenetic silencing of dorsal raphe, but not median raphe, serotonin neurons disrupted model-based decision making in lithium-induced outcome devaluation, without locomotor, anxiolytic or working-memory explanations [2].\n\nWhat is new is the proposal that these are the same computation seen from two sides. Model-based control requires a forward-looking value: the expected value of the states an action is predicted to reach. In humans, explicit task-structure knowledge is a primary determinant of model-based control and is most readily acquired from instruction [3]; during sequential-subgoal decisions the current subgoal is decoded in insula and ventromedial prefrontal cortex while model-based hierarchical decision values appear in frontal cortex [4]; and entorhinal and ventromedial prefrontal representations generalise reinforcement-learning structure, with prediction errors depending on task structure [5]. Model-based strategy can also be the less effortful one [6], consistent with a single prospective computation rather than a costly add-on.\n\nThe hypothesis predicts that choice-time dorsal raphe serotonin tracks the value of the predicted next state and the size of the devaluation effect, and that silencing these neurons leaves habit and basic outcome learning intact.",
+      "evidence": [
+        {
+          "heading": "A prospective value code in dorsal raphe serotonin",
+          "text": "The in vivo responses of dorsal raphe serotonin neurons to emotionally salient stimuli fit no single earlier theory. Merging reinforcement-learning theory with the filtering properties of the dorsal raphe, the authors describe a prospective code for value, a biological code for near-future reward that explains why serotonin neurons are activated by both rewards and punishments and why they are more strongly activated by surprising rewards but show no surprise preference for punishments. The model quantitatively predicted in vivo population activity better than previous theories [1]."
+        },
+        {
+          "heading": "Dorsal raphe serotonin is needed for model-based choice",
+          "text": "Optogenetic silencing of serotonin neurons in the dorsal raphe nucleus, but not the median raphe nucleus, disrupted model-based decision making in lithium-induced outcome devaluation tasks, a one-shot test in which trial-and-error learning is neutralised. The effect was not attributable to increased locomotor activity, anxiolytic effects or working-memory deficits. The authors interpret this as insight into the neural weighting between model-free and model-based strategies [2]."
+        },
+        {
+          "heading": "Model-based control is prospective and structure-based",
+          "text": "In humans, explicit task-structure information strongly increased model-based control across groups, and model-based control emerged with experience in only a minority [3]. During sequential-subgoal decisions, fMRI decoding recovered the current subgoal in insula and ventromedial prefrontal cortex, and a model-based hierarchical reinforcement-learning model identified decision-value signals in frontal cortex [4]. Entorhinal and ventromedial prefrontal representations generalised across reinforcement-learning problems only when task structure was preserved, and prediction errors in ventromedial prefrontal cortex and ventral striatum depended on task structure [5]."
+        },
+        {
+          "heading": "Model-based control need not be costly",
+          "text": "Reanalysis found no evidence of model-free prediction errors in ventral striatum, and task instructions that produced more correct model-based behaviour reduced rather than increased mental effort, arguing against cost-benefit arbitration [6]. If model-based control is a unified prospective computation rather than an expensive supplement, it needs a value-of-next-state signal available at choice time; the dorsal raphe prospective code is a candidate for that signal."
+        }
+      ],
+      "limitations": [
+        "The prospective code was inferred from dorsal raphe population activity in mice; no study has yet shown that the same neurons carry the signal required for devaluation.",
+        "Lithium-induced devaluation produces malaise and interoceptive signals, so the silencing effect could reflect serotonin's role in processing aversive internal states rather than planning.",
+        "Dorsal raphe neurons are heterogeneous in projection target and molecular identity; population silencing may mix planning, vigour and affect-related functions.",
+        "Serotonin could instead signal average reward rate or opportunity cost, which would also alter vigour and choice without being a value-of-next-state term; experiments must dissociate these.",
+        "The human evidence for structural model-based control is correlational, and the link from mouse dorsal raphe to human prefrontal planning is indirect."
+      ],
+      "followups": [
+        "Combine dorsal raphe serotonin photometry with an outcome devaluation task and test whether choice-time serotonin signals track predicted next-state value and predict devaluation size across trials.",
+        "Design a task that dissociates value of the next state from average reward rate and opportunity cost, then silence dorsal raphe serotonin during each.",
+        "Test whether enhancing serotonin availability extends planning depth in multi-step decision tasks in humans.",
+        "Manipulate dorsal raphe projections to striatum versus cortex separately to see which pathway supports devaluation."
+      ],
+      "data_sources": [
+        "DANDI Archive: dorsal raphe and striatal recording datasets during devaluation and multi-step tasks.",
+        "CRCNS.org: rodent neural and behavioural datasets on outcome devaluation.",
+        "OpenNeuro: human fMRI datasets of multi-step model-based decision making.",
+        "OSF: trial-level data and analysis code from model-based control studies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "serotonin",
+        "dorsal raphe",
+        "model-based control",
+        "prospective value",
+        "outcome devaluation"
+      ],
+      "bridge": "Computation & Engineering: model-based RL's prospective value term mapped to serotonin",
+      "related": [
+        "BRN-25-12",
+        "BRN-25-10"
+      ]
+    },
+    {
+      "id": "BRN-25-15",
+      "refs": [
+        "H00433",
+        "N00702",
+        "X05558",
+        "N01752",
+        "H00428",
+        "N02287",
+        "N00627"
+      ],
+      "title": "Temporal pattern, not age, sets whether striatal stimulation helps or harms reinforcement learning",
+      "card_short": "Pattern sets the sign of striatal tTIS",
+      "card_text": "Continuous 80 Hz striatal stimulation abolished reinforcement benefits on motor learning; theta-burst patterned stimulation enhanced performance, especially in older adults. We propose that temporal pattern, not age or baseline ability, sets the sign by preserving or overriding endogenous striatal value signals.",
+      "significance_if_true": "Non-invasive temporal interference stimulation can reach the human striatum, and trials of striatal stimulation for motor recovery, psychiatric disorders and learning are being proposed. If the temporal pattern of stimulation, rather than age or baseline ability, decides whether reinforcement learning improves or fails, then protocols that seem contradictory are in fact predictable, and stimulation can be designed to match the temporal structure of endogenous striatal value signals. It would also give a principled reason why theta-burst and continuous high-frequency protocols diverge, and how to test them against each other in the same participants.",
+      "conjecture": "The sign of striatal stimulation on reinforcement learning should depend on its temporal pattern relative to endogenous striatal value signals. Burst-patterned stimulation matched to low-frequency (4-12 Hz) value oscillations should enhance learning at every age, whereas continuous high-frequency stimulation should impair it; age effects would be a proxy for weaker endogenous signals rather than the cause.",
+      "summary": "Temporal interference stimulation can modulate deep structures non-invasively, and two striatal protocols have yielded opposite results. In a randomised, sham-controlled, double-blind study with concurrent neuroimaging, striatal stimulation at 80 Hz, but not at 20 Hz, abolished the benefit of reinforcement on motor learning; 80 Hz selectively modulated striatal activity and increased the neuromodulatory influence of striatum on frontal areas [1]. By contrast, theta-burst patterned striatal stimulation increased striatal and motor-network activity and enhanced motor performance, especially in healthy older participants, who have lower natural learning skills than younger subjects [2].\n\nThe two studies differ in pattern and population at once, so the field cannot tell whether age or waveform matters. Human intrathalamic recordings show that low-frequency (4-12 Hz) oscillations in anterior and dorsomedial thalamus correlate positively with expected value and negatively with outcomes during reinforcement learning, signalling both components of a prediction error [3]. Decision uncertainty also acts as a context for motor memory [5]. Stimulation effects are state-dependent: at high feature uncertainty, striatal stimulation improved adaptive learning by improving value updating while anterior cingulate stimulation impaired learning [4].\n\nThe hypothesis predicts that burst-patterned stimulation should also help young adults, that continuous high-frequency stimulation should also harm older adults, and that the behavioural effect of either protocol should be predicted by the change in striatal low-frequency value signals. Striatal stimulation is entering clinical use [6,7].",
+      "evidence": [
+        {
+          "heading": "Same target, opposite outcomes",
+          "text": "Striatal temporal interference stimulation was applied during reinforcement motor learning with concurrent neuroimaging in a randomised, sham-controlled, double-blind design; 80 Hz, but not 20 Hz, abolished the benefits of reinforcement on motor learning, an effect related to selective modulation of neural activity within the striatum, and 80 Hz increased the neuromodulatory influence of striatum on frontal areas [1]. In contrast, theta-burst patterned striatal stimulation increased striatal and motor-network activity and enhanced motor performance, especially in healthy older participants with lower natural learning skills [2]."
+        },
+        {
+          "heading": "Low-frequency value signals in the human thalamus",
+          "text": "Intra-thalamic electrophysiological recordings from eight participants performing a reinforcement-learning task showed that low-frequency oscillations (4-12 Hz) in anterior and dorsomedial thalamus correlated positively with model-estimated expected value and negatively with outcomes, so that both components of reward prediction error were signalled in the human thalamus [3]. These oscillations provide a physiological reference against which the waveform of non-invasive stimulation can be matched or mismatched."
+        },
+        {
+          "heading": "State, uncertainty and motor memory",
+          "text": "Gaze-contingent electrical stimulation in a feature-based attention task affected adaptive reinforcement learning in anterior cingulate cortex and striatum in opposite ways at high feature uncertainty: anterior cingulate stimulation impaired learning, while striatal stimulation improved it, with modelling showing impaired use of prediction errors to reduce uncertainty in the first case and improved updating of value expectations in the second [4]. Decision uncertainty also acts as a context for motor memory, so that distinct motor programs are acquired for the same movement according to preceding uncertainty [5]."
+        },
+        {
+          "heading": "Striatal stimulation is reaching clinical use",
+          "text": "Responsive deep brain stimulation of the ventral striatum, guided by ventral striatal electrophysiology, durably ameliorated compulsions in a first-in-human application in treatment-refractory obsessive-compulsive disorder [6]. Analysis of 534 deep brain stimulation electrodes implanted for four different disorders segregated frontal cortex into distinct dysfunctional circuits, with obsessive-compulsive disorder mapping to connections with ventromedial prefrontal and anterior cingulate cortices [7]. As striatal and fronto-striatal stimulation moves into clinical practice, the sign rule for its effects on learning becomes consequential."
+        }
+      ],
+      "limitations": [
+        "The two stimulation studies differ in task (motor reinforcement learning versus motor skill), waveform, current intensity and sample, so waveform cannot yet be isolated from these factors.",
+        "Theta-burst stimulation in the older participants may have acted on general motor performance or arousal rather than on reinforcement learning, which was not modelled trial by trial.",
+        "The 4-12 Hz thalamic signals were recorded in a different structure and task from the stimulated striatum, so the proposed endogenous reference is an analogy.",
+        "A regression-to-the-mean or baseline-dependence account predicts the same age effect without any role for pattern; it must be ruled out with a baseline-stratified design.",
+        "Small samples in both studies make interaction claims fragile, and blinding for active stimulation is imperfect."
+      ],
+      "followups": [
+        "Run a factorial crossover study with burst-patterned versus continuous high-frequency striatal stimulation in young and older adults, with model-based estimates of learning rate as the primary outcome.",
+        "Measure striatal and thalamic low-frequency value signals before and after each protocol and test whether their change predicts the change in learning.",
+        "Stratify participants by baseline learning and test whether baseline ability or waveform explains more variance.",
+        "Tune burst timing to individual endogenous oscillation phase and test whether phase-locked stimulation enhances learning more than fixed-phase stimulation."
+      ],
+      "data_sources": [
+        "OSF and Zenodo: behavioural and neuroimaging data and modelling code from published tTIS studies.",
+        "OpenNeuro: human MRI and electrophysiology datasets of motor learning and striatal tasks.",
+        "CRCNS.org: thalamic and striatal extracellular recordings during reinforcement learning."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "striatum",
+        "temporal interference stimulation",
+        "reward prediction error",
+        "oscillations",
+        "motor learning"
+      ],
+      "related": [
+        "BRN-25-10",
+        "BRN-25-18"
+      ]
+    },
+    {
+      "id": "BRN-25-16",
+      "refs": [
+        "X10338",
+        "N00637",
+        "H00707",
+        "N02246",
+        "N00343",
+        "X21437"
+      ],
+      "title": "Non-exponential discounting is a mixture of striatal dopamine time horizons, not a preference",
+      "card_short": "Discounting as mixed dopamine horizons",
+      "card_text": "Humans and animals discount future rewards more steeply than exponential functions imply, yet individual dopamine neurons use a range of exponential time constants that accelerate from ventral to dorsal striatum. We propose this curvature is a mixture of exponential horizons rather than a preference for immediacy.",
+      "significance_if_true": "Temporal discounting, the weight given to future over present rewards, is central to economics, public health and addiction research, and hyperbolic-like curvature is usually treated as a preference for immediacy. If that curvature arises from a mixture of exponential dopamine horizons distributed across the striatum, present bias is not a single psychological trait but a readout of how short-horizon and long-horizon circuits are weighted. The curvature and the long-run discount rate could then vary independently across people and countries, and interventions could target a specific horizon rather than patience in general.",
+      "conjecture": "Hyperbolic-like discount functions may be a weighted mixture of exponential components carried by dopamine terminals with different time constants in ventral, dorsomedial and dorsolateral striatum. Curvature and long-run discount rate should then dissociate: present bias should track the weight of short-horizon dopamine, while the long-run rate tracks the ventral component and is stable across contexts.",
+      "summary": "Discount functions are typically better described by hyperbolic-like forms than by a single exponential, and this curvature is usually read as a preference for immediacy. A different explanation comes from dopamine recordings. Dopamine neurons in mice performing two tasks encode reward prediction errors with a diversity of discount time constants; the model accounts for cue-evoked transients and slower dopamine ramps, a neuron's discount factor is correlated across tasks, and mixtures provide a mechanistic basis for non-exponential discounting [1]. In rats, dopamine transients in distinct striatal subregions convey prediction errors with distinct horizons that accelerate from ventral to dorsomedial to dorsolateral striatum [2].\n\nThe new claim is that human and cross-national discounting data should be re-read as mixtures. In 61 countries (N = 13,629), temporal discounting and five intertemporal choice anomalies were robust, lower-income groups did not differ significantly, and economic inequality and broader financial circumstances correlated clearly with population choice patterns [3]. A mixture account predicts that curvature and long-run rate dissociate. Striatal dopamine encodes cost, benefit and motivation over different timescales [4]; accumbens dopamine reflects future value during change-of-mind [5]; and reward magnitude scales the duration and amplitude of ventral striatal dopamine release [6], a route to the magnitude effect.\n\nRefitting existing discounting datasets with two or three exponential components, and testing whether component weights predict present bias while the slow component predicts the long-run rate, would decide between this and a preference-based account.",
+      "evidence": [
+        {
+          "heading": "A diversity of discount time constants in dopamine",
+          "text": "Dopamine neurons in mice performing two behavioural tasks encoded reward prediction errors with a diversity of discount time constants. The model explained heterogeneity in both cue-evoked transient responses and slower dopamine ramps, and the measured discount factor of individual neurons correlated across the two tasks, suggesting a cell-specific property. The authors propose this as a mechanistic basis for the non-exponential discounting seen in humans and animals [1]."
+        },
+        {
+          "heading": "A striatal gradient of reward time horizons",
+          "text": "In rats, transient dopamine increases in distinct striatal subregions conveyed prediction errors based on distinct time horizons. Dopamine dynamics systematically accelerated from ventral to dorsomedial to dorsolateral striatum in the tempo of spontaneous fluctuations, the temporal integration of prior rewards and the discounting of future rewards. This spectrum of timescales was proposed to support efficient learning and adaptive motivation across behaviours ranging from seconds to hours [2]."
+        },
+        {
+          "heading": "Cross-national discounting and its context dependence",
+          "text": "Temporal discounting and five intertemporal choice anomalies were measured with local currencies in 61 countries (N = 13,629). Choice anomalies were consistent and robust across the diverse sample; lower-income groups were not significantly different from others, but economic inequality and broader financial circumstances clearly correlated with population choice patterns [3]. A mixture-of-horizons account predicts that such population differences concentrate on the short-horizon weight, leaving the slow component, and thus the long-run discount rate, comparatively stable across contexts and income."
+        },
+        {
+          "heading": "Dopamine encodes cost, past and future value, and magnitude",
+          "text": "Striatal dopamine release in nucleus accumbens and dorsolateral striatum incorporated both reward magnitude and sunk cost while motivation was inversely correlated with reward-evoked release, and the signals varied over different timescales [4]. Accumbens core dopamine in mice reflected decision confidence during evaluation and both past and future value during re-evaluation and change-of-mind [5]. Across five behavioural paradigms, large rewards improved learning efficiency, with the duration and magnitude of ventral striatal dopamine release scaling with reward size [6]."
+        }
+      ],
+      "limitations": [
+        "A mixture of exponentials is only one of several functional forms that fit hyperbolic-like discounting; many-component models can fit almost any curve unless the number of components is constrained by neural evidence.",
+        "The dopamine time constants were measured in rodents in simple conditioning tasks, while human discounting involves real money and long delays; scales differ by orders of magnitude.",
+        "The cross-national data are observational, and the correlation of choice patterns with inequality could reflect norms, income insecurity or institutions rather than neural mixture weights.",
+        "The gradient across striatal tiers could arise from different projection populations rather than from different horizons acting on one decision, so mapping it onto individual discount functions assumes a common currency.",
+        "The link between reward magnitude and dopamine release was found for learning efficiency, not for intertemporal choice, so the magnitude-effect prediction is indirect."
+      ],
+      "followups": [
+        "Fit hierarchical mixtures of two or three exponentials to individual discount functions in existing large datasets and compare fit with hyperbolic and quasi-hyperbolic models.",
+        "Test whether the short-horizon weight predicts present bias and the slow-component weight predicts the area under the discount curve, and whether both are stable at test-retest.",
+        "Ask whether large rewards lengthen the effective horizon in mice, as a dopamine-horizon account predicts for the magnitude effect.",
+        "Use striatal stimulation or pharmacological manipulation to shift one horizon and test which parameter of the fitted discount function changes."
+      ],
+      "data_sources": [
+        "OSF: data and materials from the 61-country temporal discounting study.",
+        "UK Biobank: large-sample intertemporal choice measures with genetic and imaging data.",
+        "Human Connectome Project: delay discounting and related decision tasks.",
+        "OpenNeuro: fMRI datasets of intertemporal choice and reward learning."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "temporal discounting",
+        "dopamine",
+        "striatum",
+        "economic choice",
+        "timescales"
+      ],
+      "bridge": "Economics: hyperbolic discounting and present bias re-read as dopamine time mixtures",
+      "related": [
+        "BRN-25-10",
+        "BRN-25-11"
+      ]
+    },
+    {
+      "id": "BRN-25-17",
+      "refs": [
+        "X20569",
+        "N00789",
+        "N01702",
+        "N00343",
+        "H00825",
+        "X09173"
+      ],
+      "title": "Combinatorial deliberation obeys a patch-leaving rule, with the DLPFC upper bound as its value",
+      "card_short": "Deliberation as internal foraging",
+      "card_text": "Deliberation slows as combinatorial problems get more complex, and prefrontal neurons estimate an upper bound on the best solution from the first encounter. We propose that the brain treats a train of thought as a depleting patch, leaving it when the marginal gain from further search falls below its opportunity cost.",
+      "significance_if_true": "How people decide when to stop thinking is a central question for reasoning, bounded rationality and the design of AI systems that spend test-time compute. If deliberation obeys the same patch-leaving logic as foraging, then the timing of decisions and the confidence that ends them are value computations, not fixed rules, and can be predicted from reward size, opportunity cost and persistence traits. It would connect the neuroscience of economic foraging to the study of reasoning, explain why incentives change how long people think without necessarily changing what they find, and suggest stopping rules for artificial reasoners.",
+      "conjecture": "Deliberation may obey a patch-leaving rule: a line of reasoning is treated as a depleting patch, and search stops when an upper-bound value estimate in dorsolateral prefrontal cortex no longer justifies the marginal gain of further search. Deliberation time should then scale with reward size and opportunity cost, and the upper-bound signal at quitting should equal the predicted marginal value.",
+      "summary": "Reasoning about economic problems often requires building and evaluating combinations of options, which is computationally costly. In a combinatorial optimization task, nonhuman primates adopted low-complexity strategies when these were optimal and approximated high-complexity search when more resources were needed, with deliberation times rising with computational complexity [2]. Single-neuron recordings from dorsolateral prefrontal cortex in rhesus macaques showed algorithmic computation of an upper bound, the best achievable outcome given the options examined so far, even on the first encounter with a problem [1].\n\nWhat has not been proposed is that the ending of deliberation is itself a value-based decision governed by the rules ecology developed for leaving resource patches. Mice foraging in virtual patches vary their residence with patch value, and their behaviour is captured by models that integrate time and reward antagonistically, scaled by a latent patience state, with frontal ramping signals that respond oppositely to time and reward [3]. Accumbens core dopamine reflects decision confidence during evaluation and future value during change-of-mind [4]. Humans deliberate more in a socially framed reinforcement-learning task when socially anxious [5]. In language models, accuracy-only evaluation rewards guessing over abstention [6].\n\nThe hypothesis predicts that paying more for accuracy lengthens deliberation and raises the quitting threshold, that social-evaluative costs shorten it, and that the upper-bound signal at quitting and accumbens signals around change-of-mind will predict stopping better than elapsed time.",
+      "evidence": [
+        {
+          "heading": "Upper-bound coding in dorsolateral prefrontal cortex",
+          "text": "In a combinatorial optimization paradigm, rhesus macaques adopted algorithmic reasoning strategies that estimate the upper bound, the best achievable outcome given the options examined so far. Single-neuron recordings from the dorsolateral prefrontal cortex reflected algorithmic computations of this upper bound, even on the first encounter with a problem. The authors identify this as a neural correlate of combinatorial reasoning supporting real-time analysis of complex economic problems [1]."
+        },
+        {
+          "heading": "Deliberation time tracks computational complexity",
+          "text": "Two nonhuman primates performed a combinatorial optimization task in which they had to identify valuable subsets and satisfy constraints. When low-complexity algorithms considering items one at a time were optimal, animals used simple strategies; when more computational resources were required they approximated high-complexity algorithms that search for optimal combinations, and deliberation times increased with complexity. Recurrent networks that mimicked these algorithms reproduced the behavioural deliberation times [2]."
+        },
+        {
+          "heading": "Foraging mice integrate time and reward with patience",
+          "text": "In a virtual foraging task, mouse behaviour varied systematically with patch value and was explained by models that integrate time and rewards antagonistically, scaled by a slowly varying latent patience state; these models captured deviations from optimal foraging theory. Neuropixels recordings across frontal areas revealed distributed ramping signals that grew gradually, responded oppositely to time and reward, and from which integrator decision variables could be decoded [3]."
+        },
+        {
+          "heading": "Confidence, change-of-mind, anxiety and incentives",
+          "text": "Accumbens core dopamine in mice performing an economic foraging task reflected decision confidence during evaluation and both past and future value during re-evaluation and change-of-mind [4]. In a socially framed reinforcement-learning task, self-reported social anxiety was associated with increased deliberative evaluation, an effect stronger for upward counterfactual feedback in one experiment [5]. In language models, accuracy-based evaluation rewards guessing over admitting uncertainty, and open-rubric evaluations that state how errors are penalised have been proposed to reverse this incentive [6]."
+        }
+      ],
+      "limitations": [
+        "The upper-bound code and the patch-foraging model come from different species, tasks and brain regions, and no experiment has yet recorded upper-bound signals while animals forage in problem space.",
+        "Deliberation time is also driven by non-value factors such as attention lapses, working-memory limits and response caution, which a patch-leaving model could absorb without being explanatory.",
+        "The foraging model's ramping signals in frontal cortex may be a general decision variable rather than a value of continuing to think.",
+        "Social anxiety effects on deliberation were found in one specific task and were stronger for only one feedback type in one experiment, so the affective modulation is not yet robust.",
+        "The analogy to language-model abstention incentives is motivational rather than mechanistic; model behaviour need not map onto human metacognition."
+      ],
+      "followups": [
+        "Record dorsolateral prefrontal upper-bound signals in monkeys performing a combinatorial task while varying reward for accuracy and a time cost for deliberation, and test whether quitting is predicted by the upper-bound signal relative to the marginal gain.",
+        "In humans, manipulate reward size and opportunity cost independently in a combinatorial reasoning task and compare deliberation-time curves with patch-leaving models.",
+        "Test whether a patience or fatigue manipulation changes the stopping threshold or the quality of search.",
+        "Examine whether the same prefrontal stopping signal is present when people must decide whether to continue deliberating or abstain under accuracy-only scoring."
+      ],
+      "data_sources": [
+        "DANDI Archive: rodent electrophysiology datasets from foraging and frontal-cortex recording studies.",
+        "CRCNS.org: primate prefrontal single-unit recordings during decision and reasoning tasks.",
+        "OpenNeuro: human fMRI datasets of reasoning, deliberation and effort-based choice.",
+        "OSF: behavioural data and modelling materials from combinatorial reasoning experiments."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "reasoning",
+        "deliberation",
+        "foraging",
+        "prefrontal cortex",
+        "reinforcement learning"
+      ],
+      "bridge": "Ecology: marginal value and patch-leaving rules transferred to deliberation",
+      "related": [
+        "BRN-25-12",
+        "BRN-25-18"
+      ]
+    },
+    {
+      "id": "BRN-25-18",
+      "refs": [
+        "X07319",
+        "H00825",
+        "H00687",
+        "N01752",
+        "N02287",
+        "K00099"
+      ],
+      "title": "Tonic dopamine set-point links depression polygenic risk to asymmetric reward and punishment learning",
+      "card_short": "Dopamine set-point and learning bias",
+      "card_text": "Tonic dopamine shifts the balance between learning from positive and negative prediction errors through the different receptor affinities of D1 and D2. We propose that an individual's baseline dopamine level is partly heritable, predicted by depression polygenic risk, and sets the direction of asymmetric learning.",
+      "significance_if_true": "Computational psychiatry aims to ground psychiatric symptoms in specific learning parameters, but the parameters are usually treated as psychological traits without a biological set-point. If the balance between learning from positive and negative prediction errors is a function of where tonic dopamine sits on D1 and D2 dose-occupancy curves, then common genetic risk for depression and related traits should predict that balance in the general population, and the same dopaminergic drug should have opposite effects in people with low and high baseline dopamine. That would turn a descriptive parameter into a mechanistic, stratifiable and druggable phenotype.",
+      "conjecture": "The balance between learning from positive and negative prediction errors is a non-monotonic function of tonic dopamine, set by where baseline dopamine sits on the D1 and D2 dose-occupancy curves. Individuals with low versus high baseline dopamine should show opposite shifts in learning asymmetry under the same dopaminergic manipulation, and polygenic risk for depression should predict the baseline position.",
+      "summary": "Learning is often described by how much a person updates from better- than from worse-than-expected outcomes. A biologically inspired reinforcement-learning model derives this asymmetry from receptor pharmacology: tonic dopamine alters the balance between learning from positive and negative prediction errors because D1 and D2 dose-occupancy curves are sigmoidal and differ in affinity, so tonic changes alter their slopes, and thus sensitivities, at baseline. The model explained biased value learning in mice and humans and may contribute to psychiatric symptoms [1].\n\nThis set-point probably varies between people and is partly genetic. In a socially framed reinforcement-learning task, social anxiety was associated with increased and biased deliberation, more strongly for upward counterfactual feedback in one experiment [2]. Trait somatic anxiety, in two samples totalling 985 participants, correlated inversely with directed and undirected exploration and with underestimation of relative uncertainty [3]. Major depression is polygenic: a meta-analysis of 135,458 cases and 344,901 controls identified 44 risk loci, implicated brain regions showing anatomical differences, and found antidepressant targets enriched for smaller association signal [6].\n\nWhat is new is that these strands meet at the baseline position on the D1-D2 occupancy curves: depression polygenic risk should predict baseline learning asymmetry in unaffected people, and the same drug should push asymmetry in opposite directions in low and high baseline individuals. Causal leverage exists in striatal circuits: at high feature uncertainty striatal stimulation improved adaptive learning while anterior cingulate stimulation impaired it [4], and responsive ventral striatal deep brain stimulation durably ameliorated compulsions in treatment-refractory obsessive-compulsive disorder [5].",
+      "evidence": [
+        {
+          "heading": "Tonic dopamine sets the balance of prediction-error learning",
+          "text": "A reinforcement-learning model incorporating synaptic plasticity and opponent-circuit mechanisms of the basal ganglia showed that variations in tonic dopamine alter the balance between learning from positive and negative reward prediction errors, producing biased value predictions. The bias arises because D1- and D2-type receptors have sigmoidal dose-occupancy curves with distinct affinities, so tonic dopamine changes their slopes and sensitivities at baseline. The model explained biased value learning in mice and humans and may contribute to psychiatric symptoms [1]."
+        },
+        {
+          "heading": "Anxiety traits track learning and exploration parameters",
+          "text": "In a socially framed reinforcement-learning task, self-reported social anxiety was associated with increased and biased deliberative evaluation, an effect that was stronger for upward counterfactual feedback in one of the experiments [2]. Across two studies (total N = 985), trait somatic anxiety was inversely correlated with directed and undirected exploration and was associated with underestimation of relative uncertainty [3]. Such findings place internalising traits on learning parameters, but the biological set-point that would connect them to a drug target is not identified."
+        },
+        {
+          "heading": "Genetic risk for depression is polygenic and anatomical",
+          "text": "A genome-wide association meta-analysis of major depressive disorder in 135,458 cases and 344,901 controls identified 44 independent and significant loci, implicated brain regions showing anatomical differences in cases, and found that targets of antidepressant medications were enriched for smaller association signal. Genetic risk showed important relationships with educational attainment, body mass and schizophrenia, and the authors concluded that a continuous measure of risk underlies the clinical phenotype [6]."
+        },
+        {
+          "heading": "Causal entry points in striatal and cingulate circuits",
+          "text": "In a feature-based attention task, gaze-contingent electrical stimulation at high feature uncertainty impaired adaptive reinforcement learning in anterior cingulate cortex while striatal stimulation improved it, with modelling attributing the first to poorer use of prediction errors to reduce uncertainty and the second to better updating of value expectations [4]. Responsive deep brain stimulation of the ventral striatum, guided by ventral striatal electrophysiology, durably ameliorated compulsions in a first-in-human application in treatment-refractory obsessive-compulsive disorder [5]."
+        }
+      ],
+      "limitations": [
+        "The tonic-dopamine model has been fitted mainly to animal and behavioural data; direct measurement of tonic dopamine in humans is indirect, through PET receptors or pharmacologic challenge.",
+        "Polygenic risk scores for depression explain little variance in any single phenotype, so an association with learning asymmetry may require very large genotyped samples and careful control of depression status itself.",
+        "Depression is heterogeneous and often comorbid with anxiety, and the genetic correlation with other traits could generate a spurious link to any dopamine-related parameter.",
+        "Manipulations proposed to shift tonic dopamine also act phasically and on other systems, so opposite effects at low and high baseline may be hard to isolate.",
+        "Striatal and cingulate stimulation studies were small and concerned motor or attention tasks, not the probabilistic learning tasks that define the asymmetry parameter."
+      ],
+      "followups": [
+        "Collect probabilistic reward and punishment learning in a large genotyped cohort and test whether polygenic risk for major depression predicts the positive-negative asymmetry parameter.",
+        "Run a within-subject dopaminergic challenge with measurement of baseline dopamine markers and test whether the effect on learning asymmetry has opposite signs above and below the predicted set-point.",
+        "Compute the exact tonic dopamine value at which the D1 and D2 slope balance reverses and use it to stratify participants before randomisation.",
+        "Test whether clinical anxiety or depression treatments that alter tonic dopamine normalise the same asymmetry parameter."
+      ],
+      "data_sources": [
+        "Psychiatric Genomics Consortium: major depression GWAS summary statistics.",
+        "UK Biobank: genotyped cohort with cognitive and neuroimaging measures suitable for reinforcement-learning paradigms.",
+        "OpenNeuro: fMRI and behavioural datasets of probabilistic reward and punishment learning.",
+        "OSF: trial-level data and modelling code from computational psychiatry learning studies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "computational psychiatry",
+        "dopamine",
+        "depression",
+        "reinforcement learning",
+        "polygenic risk"
+      ],
+      "bridge": "Biomedicine: polygenic risk scores from psychiatric genetics mapped to RL phenotypes",
+      "related": [
+        "BRN-25-12",
+        "BRN-25-17"
+      ]
+    }
+  ]
+}

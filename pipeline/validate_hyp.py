@@ -75,6 +75,7 @@ def check_hyp(h, ctx, errs, warns, seen_titles, seen_ids):
             NONRES = {'News','Editorial','Comment','Interview','Portrait','Video-Audio Media','Published Erratum','Introductory Journal Article','Historical Article','Case Reports','Letter'}
             for r in refs:
                 if NONRES & set(C[r].get('ptypes') or []): W(f'ref {r} is a non-research item ({C[r].get("ptypes")}): {C[r]["title"][:60]}')
+                if any('retract' in str(x).lower() for x in (C[r].get('ptypes') or [])): W(f'ref {r} is a retracted publication: {C[r]["title"][:60]}')
             if sum(1 for r in refs if C[r]['ref'][0] in 'KL') == 0: W('no classic (K/L) ref')
     nref = len(refs) if isinstance(refs, list) else 0
     # citation numbering

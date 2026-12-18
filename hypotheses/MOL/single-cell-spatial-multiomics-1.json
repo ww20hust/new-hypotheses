@@ -1,0 +1,577 @@
+{
+  "chapter": "single-cell-spatial-multiomics",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MOL-19-01",
+      "refs": [
+        "G00084",
+        "T00412",
+        "G00315",
+        "G00989",
+        "E02617",
+        "M03272",
+        "G01971",
+        "K00191"
+      ],
+      "title": "The droplet ambient RNA pool is a quantitative census of cells lost to dissociation",
+      "card_short": "Ambient RNA as cellular eDNA",
+      "card_text": "Ambient RNA in droplet scRNA-seq is discarded as noise, yet it comes from cells that lyse during dissociation. Read as cellular environmental DNA, the ambient pool should quantify which cell types were lost; correcting for that loss should reconcile droplet proportions with single-nucleus or spatial assays.",
+      "significance_if_true": "Cell-type proportions are among the most-cited outputs of single-cell atlases, and differences between droplet scRNA-seq and single-nucleus or spatial measurements are usually attributed to biology or to poorly captured cell types. If the ambient pool records the missing cells quantitatively, every droplet dataset carries an internal audit of its own compositional bias. Disease-associated loss of fragile cells would become measurable rather than invisible, and atlases could report corrected proportions with per-donor uncertainty.",
+      "conjecture": "The ambient RNA pool of a droplet scRNA-seq experiment is a biased but quantifiable sample of the cells lysed during dissociation; per-cell-type ambient abundance, deconvolved against reference profiles, predicts the shortfall of droplet proportions relative to matched single-nucleus or spatial measurements of the same tissue.",
+      "summary": "Droplet scRNA-seq co-encapsulates ambient RNA released from damaged or lysed cells [8], and current tools treat it as contamination to subtract: SiftCell separates cell-free from cell-containing droplets and quantifies each droplet's ambient contribution [2]; CellBouncer quantifies ambient contamination per cell, infers each donor's contribution to the ambient pool and estimates consensus doublet rates [1]; CLEANSER filters ambient guide RNAs that cause excess false-positive guide assignments in perturb-seq [3]. In spatial data the analogous problem, molecules misassigned by segmentation, frequently dominates downstream results [4].\n\nHere we invert the view. The ambient pool is the only part of a droplet experiment that directly samples cells that failed to survive dissociation, so its composition should encode which cell types were lost. Ecology provides the template: airborne environmental DNA recovers biodiversity, population-genetic variation and pathogen presence from shed material [5], and eDNA has been proposed as a standardised, cost-efficient monitoring layer [6]. The ambient RNA pool is a droplet-scale eDNA sample whose reference database is the same experiment's cell-containing droplets.\n\nThe prediction is quantitative: deconvolving the per-donor ambient profile against a tissue reference should give an ambient share per cell type that tracks its deficit (single-nucleus or spatial proportion minus droplet proportion) across types and donors. Observed counts combine expression and measurement error [7], so a Poisson measurement baseline is needed. If confirmed, the ambient fraction becomes the missing denominator of droplet atlases.",
+      "evidence": [
+        {
+          "heading": "Ambient RNA is now measurable per cell and per donor",
+          "text": "CellBouncer provides a unified toolkit for demultiplexing and ambient RNA analysis of pooled single-cell experiments; it quantifies ambient RNA contamination per cell, infers individual donors' contributions to the ambient RNA pool and determines a consensus doublet rate harmonised across data types [1]. SiftCell identifies cell-free droplets that capture ambient RNAs released from damaged or lysed cells and, through SiftCell-Mix, quantifies the ambient RNA contribution for each droplet [2]. CLEANSER shows that ambient guide RNAs cause excess false guide assignments in perturb-seq screens, fits a mixture model with guide- and cell-specific normalisation, and finds that ambient filtering changes differential-expression outcomes [3]. All three treat ambient RNA as nuisance only."
+        },
+        {
+          "heading": "Lysis is unequal, and admixture already dominates spatial data",
+          "text": "Dissociation exposes cells to different enzymatic, mechanical and thermal stress, so lysis is expected to be cell-type biased, but the bias is rarely measured. The spatial counterpart shows why this matters: re-analysis of several tissues and platforms found that segmentation errors confound most downstream analyses, including differential expression, neighbour influence and ligand-receptor interactions, and frequently dominate results; matrix factorisation of local molecular neighbourhoods can isolate such admixtures, analogous to doublet filtering [4]. Ambient contamination is the droplet version of the same molecular admixture. Separating true expression from measurement error, and starting from a Poisson measurement model, is needed before ambient counts can be converted into cell-type shares [7]. Droplet barcoding itself showed that high-throughput counts are reproducible enough to deconstruct cell populations [8], a precondition for reading a low-abundance ambient signal."
+        },
+        {
+          "heading": "Environmental DNA as the template for a lost-cell census",
+          "text": "Shotgun long-read environmental DNA from outdoor air recovers biodiversity, population-genetic variation and pathogen distributions, with comparison against water and soil eDNA and a two-day turnaround from air sample collection to completed analysis by a single investigator [5]. eDNA is proposed as a standardised, cost-efficient route to global biodiversity monitoring [6]. In these surveys the measurable signal is material shed by organisms that were never captured, and composition is inferred against reference databases. The ambient RNA pool is the same kind of sample at the scale of a droplet experiment: material released from cells that were never profiled, inferred against the cell-type reference built from the same tissue. Unlike an eDNA survey, paired ground truth exists in the same run, so the method can be calibrated directly."
+        }
+      ],
+      "limitations": [
+        "Ambient RNA is biased toward abundant, short and highly expressed transcripts, so the pool reflects both how many cells lysed and how many transcripts each type contributes; deconvolution must separate abundance from fragility, for example with markers not expressed by the lysed type or with total RNA content.",
+        "Most droplet datasets lack matched single-nucleus or spatial measurements from the same donors, so deficits may have to be taken from atlases of different donors, ages or handling, which could create the predicted correlation.",
+        "Shared handling is an alternative explanation: a harsh dissociation protocol could both raise ambient contamination and damage specific cell types, inflating the correlation without the ambient pool carrying independent information.",
+        "Annotation differences between assays, including intronic read content of nuclei and different cell-type labels, can produce apparent shortfalls that are technical rather than losses.",
+        "Deconvolution is unreliable for closely related states, so the hypothesis may hold only for cell types with distinct transcriptional profiles."
+      ],
+      "followups": [
+        "In tissues profiled by both droplet scRNA-seq and snRNA-seq, regress each cell type's proportion difference on its deconvolved ambient share, adjusting for total RNA content.",
+        "Spike purified cells of a fragile type into a suspension at known proportions and test whether their ambient-signature share rises before their recovered proportion falls.",
+        "Compare ambient-derived deficit estimates with an orthogonal loss measure such as pre- and post-dissociation flow cytometry or histological counts.",
+        "Ask whether a disease state changes the ambient profile before it changes the proportions of cell-containing droplets."
+      ],
+      "data_sources": [
+        "GEO and ArrayExpress droplet scRNA-seq datasets with matched snRNA-seq from the same tissues (lung, liver, kidney and brain atlases)",
+        "Human Lung Cell Atlas (HLCA; 49 datasets, over 2.4 million cells from 486 individuals) as a multi-donor cell-type reference",
+        "HCA Data Portal and CZ CELLxGENE collections for matched tissue assays",
+        "10x Genomics public datasets providing raw droplet barcodes, including empty droplets that processed count matrices usually remove"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell RNA-seq",
+        "ambient RNA",
+        "cell-type proportions",
+        "dissociation bias",
+        "deconvolution"
+      ],
+      "bridge": "Ecology & the Living Planet: cellular environmental-DNA census of lysed cells",
+      "related": [
+        "MOL-19-04"
+      ]
+    },
+    {
+      "id": "MOL-19-02",
+      "refs": [
+        "K00145",
+        "T02029",
+        "T03310",
+        "T01982",
+        "M10365",
+        "M08668",
+        "G01875",
+        "T03012",
+        "X10394"
+      ],
+      "title": "Burst kinetics predict where RNA velocity contradicts clonal lineage",
+      "card_short": "Velocity collides with lineage at bursty genes",
+      "card_text": "RNA velocity infers direction from spliced and unspliced RNA assuming shared, steady kinetics. Where lineage tracing gives the true direction, velocity reversals should concentrate in genes with long OFF periods and large bursts, notably lncRNAs, and excluding those genes should restore concordance.",
+      "significance_if_true": "RNA velocity is widely used to assign direction to differentiation, reprogramming and tumour evolution, yet in most systems it has no ground truth. Clone-resolved lineage from barcoding or somatic epimutations now supplies that ground truth. If velocity errors are a predictable consequence of burst kinetics, they can be removed by design, velocity fields can be reconciled with lineage, and disagreements between velocity methods can be explained by which gene classes they weight.",
+      "conjecture": "In lineage-traced single-cell datasets, genes whose RNA velocity points against the clonal direction are enriched for low burst frequency and long OFF periods, including lncRNAs; removing that gene class, or estimating kinetics from newly transcribed RNA, restores agreement between velocity and lineage.",
+      "summary": "RNA velocity estimates a time derivative of expression from unspliced and spliced mRNA under a shared kinetic model [1]. Conventional models infer universal kinetics and perform unpredictably in multi-stage or multi-lineage transitions, motivating per-cell local kinetics [2]; gene-specific dynamical models now quantify velocity uncertainty transcriptome-wide [3]. PhyloVelo instead anchors velocity in lineage information and in monotonically expressed genes [4]. Single-molecule measurements show that transcription is bursty and tightly structured: ON and OFF durations are coupled [5], synthesis rate sets burst size [6], and lncRNAs burst less often but in larger bursts than mRNAs [7].\n\nThe new step is to treat lineage discordance not as a failure of a particular algorithm but as a predictable outcome of bursting. A velocity model that assumes continuous transcription reads the unspliced-to-spliced ratio as a production rate. For a gene with a long OFF period, most cells sit in an OFF state and the few cells seen in a burst dominate the ratio, so the sign of the inferred derivative can follow the burst phase rather than the population trend. Genes whose burst size is tuned through ON duration or synthesis rate should be most exposed.\n\nThe prediction is testable wherever clones and transcriptomes are measured in the same cells: genes discordant between velocity and clone direction should be enriched for low burst frequency, and velocity computed from high-frequency genes or from monotonic genes should agree better with clones. Epimutation-based lineage tracing makes this feasible in blood [8,9].",
+      "evidence": [
+        {
+          "heading": "Velocity models and their known fragilities",
+          "text": "RNA velocity estimates the time derivative of gene expression from unspliced and spliced mRNAs, predicts future states on a timescale of hours, and was validated in the neural crest lineage and the developing hippocampus [1]. cellDancer showed that conventional models infer universal kinetics from all cells and perform unpredictably in multi-stage or multi-lineage transitions, and instead infers velocity locally for each cell from its neighbours [2]. veloVI learns a gene-specific dynamical model and provides transcriptome-wide velocity uncertainty, using posterior uncertainty to judge whether velocity analysis suits a dataset [3]. PhyloVelo integrates scRNA-seq with lineage information and monotonically expressed genes, validated against C. elegans ground truth and seven lineage-traced datasets [4]."
+        },
+        {
+          "heading": "Bursting parameters are gene-specific and coupled",
+          "text": "Real-time single-mRNA measurements in early Drosophila embryos show that ON and OFF durations are tightly coupled: lowly transcribing alleles mainly adjust OFF periods (burst frequency), while highly transcribing alleles tune ON periods (burst size), across developmental stages, body-axis positions, cis- or trans-regulatory perturbations and other species [5]. Profiling 4sU-labelled new RNA in 10,000 primary mouse fibroblasts showed that synthesis rate, not the transcriptional off rate, controls burst size, and that co-bursting is rarely more frequent than chance [6]. Allele-sensitive scRNA-seq showed that lncRNAs have twice as long an interval between bursts as mRNAs and greater cell-to-cell variability from lower-frequency, larger bursts [7]."
+        },
+        {
+          "heading": "Clonal lineage supplies the orthogonal direction",
+          "text": "MethylTree reconstructs lineage histories from frequent DNA methylation epimutations at nearly 100% accuracy across cell types, developmental stages and species, recapitulates the haematopoietic hierarchy in mouse and human blood, and identified about 250 native mouse blood HSC clones [8]. EPI-Clone extracts clonal identity from stochastic epimutations at single-CpG resolution and, across mouse and human haematopoiesis, captured hundreds of clonal differentiation trajectories in 230,358 single cells [9]. In such datasets each lineage edge gives an ancestry direction that is independent of splicing kinetics, so genes can be classified as concordant or discordant with velocity and then tested against burst parameters."
+        }
+      ],
+      "limitations": [
+        "Clone-resolved datasets are still concentrated in blood and development, and clonal ancestry is a population-level direction that need not equal the instantaneous direction of an individual cell.",
+        "Low burst frequency is correlated with low expression, so discordance may reflect sparsity or dropout; genes must be matched for detection rate and fraction of expressing cells.",
+        "Unspliced reads in droplet data are noisy and partly reflect intronic pre-mRNA or ambient RNA, which could mimic long OFF periods.",
+        "Velocity sign depends on smoothing, k-nearest-neighbour graphs and the velocity method; an enrichment must be shown across methods rather than for one.",
+        "The kinetic argument assumes constant degradation and first-order splicing; for stable transcripts or regulated splicing, discordance could arise without bursting."
+      ],
+      "followups": [
+        "Score each gene for agreement between its velocity direction and the clone-tree direction in lineage-traced datasets, then regress this score on published burst-frequency and burst-size estimates.",
+        "Test whether velocity computed only from high-frequency or monotonic genes agrees better with clones than full-transcriptome velocity.",
+        "Use 4sU new-RNA labelling in a lineage-barcoded system to ask whether discordance disappears when ongoing synthesis is measured directly."
+      ],
+      "data_sources": [
+        "Lineage-traced scRNA-seq datasets analysed by PhyloVelo (CRISPR-Cas9, lentiviral barcoding and immune-repertoire lineage)",
+        "MethylTree and EPI-Clone single-cell DNA methylation and transcriptome data from mouse and human blood",
+        "GEO and SRA lineage-barcoded developmental datasets with spliced and unspliced count matrices",
+        "Published burst-parameter estimates from 4sU new-RNA profiling of primary mouse fibroblasts"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell RNA-seq",
+        "RNA velocity",
+        "transcriptional bursting",
+        "lineage tracing",
+        "lncRNA"
+      ],
+      "related": [
+        "MOL-19-08"
+      ]
+    },
+    {
+      "id": "MOL-19-03",
+      "refs": [
+        "M03069",
+        "M06846",
+        "M07569",
+        "M07885",
+        "M10542",
+        "G00573",
+        "T02228"
+      ],
+      "title": "Cell-size dilution of the genome is a hidden axis in tissue single-cell transcriptomes",
+      "card_short": "Cell size as a hidden axis in scRNA-seq",
+      "card_text": "Cells of one type vary in size and ploidy. Growing larger dilutes the genome and reprograms expression in a starvation-like way. This size axis should appear within labelled cell types in scRNA-seq, and be altered in single-nucleus data, where it may be mistaken for a cell state.",
+      "significance_if_true": "Within-cell-type variation in single-cell atlases is usually read as cell state, differentiation or senescence. If a large part of it is a conserved transcriptional response to cell size and genome concentration, then many reported states in polyploid or hypertrophic tissues, such as liver, heart, skeletal muscle and megakaryocytes, need reinterpretation. It would also mean that scRNA-seq and snRNA-seq state maps are not directly comparable, and that cell size should be an obligatory covariate in atlas analysis.",
+      "conjecture": "In mammalian tissues with heterogeneous cell size, an expression module homologous to the yeast and hepatocyte genome-dilution response orders cells of the same annotated type from small to large; the module tracks cell diameter or ploidy in whole-cell data, is attenuated in single-nucleus data, and explains part of the within-type differential expression attributed to cell state.",
+      "summary": "Cell size is not a neutral property. In budding yeast, RNA polymerase II is the limiting factor that scales mRNA transcription with cell size [1]. In yeast and mouse cells, growth rate is a non-monotonic function of cell volume, and the transcriptome undergoes a relative inversion with cell size linked to diversity in RNAPII promoter affinity [2]. In mammalian cells, increasing size remodels the proteome and promotes senescence unless it comes with higher ploidy [3]; histones and Whi5 are sub-scaling transcripts matched to genome content rather than size [4]. In hepatocytes and yeast, the ploidy-to-cell-size ratio sets proteome composition, and genome dilution produces a starvation-like state [5].\n\nThe new claim is that the same axis exists cell by cell within annotated tissue cell types and differs between modalities. Whole-cell droplet scRNA-seq samples cytoplasmic mRNA, whose amount scales with cell size, whereas single-nucleus RNA-seq samples nuclear RNA rich in nascent, purely intronic transcripts [7]; a response driven by the genome-to-cell-mass ratio should therefore follow different rules in the two assays.\n\nConcretely, within hepatocytes or other size-variable types, an RNAPII-affinity, growth-limited module should correlate with measured diameter or ploidy in whole-cell data and be weaker or differently ordered in nuclei. The disease-associated hepatocyte state found by snRNA-seq in pre-malignant liver, which becomes more prevalent with disease progression and predicts hepatocellular carcinoma risk [6], is a candidate for partial reinterpretation, because hepatocyte size and ploidy also change in chronic liver disease.",
+      "evidence": [
+        {
+          "heading": "Transcription scales with cell size",
+          "text": "In budding yeast, Swaffer et al. identify RNA polymerase II as the limiting factor scaling mRNA transcription with cell size; transcription is highly sensitive to RNAPII dosage but not to other components of the transcriptional machinery, global transcription increases sub-linearly with size, and a decrease in mRNA decay rates in larger cells partly compensates [1]. In yeast and mouse cells, growth rate is a non-monotonic function of cell volume with a maximum near the critical size of wild-type yeast, and the transcriptome undergoes a relative inversion in response to cell size, which the authors link to genome-wide diversity in RNAPII affinity for promoters [2]. Both studies predict that size changes the balance among gene classes, not just total RNA."
+        },
+        {
+          "heading": "Size and ploidy reshape the mammalian proteome",
+          "text": "Increasing cell size in proliferating human cells remodels the proteome through widespread concentration changes predicted by subcellular localisation, size-dependent mRNA concentrations and protein turnover, and large cells are prone to replicative, DNA-damage-induced and CDK4/6i-induced senescence; these changes are not seen when size increases together with ploidy [3]. Histones are the major class of sub-scaling transcripts, matched to genome content rather than cell size, and Whi5 sub-scales through transcriptional control and chromatin binding [4]. In hepatocytes, which naturally vary in ploidy, and in yeast, the ploidy-to-cell size ratio is a conserved determinant of proteome composition, and genome dilution elicits a starvation-like phenotype [5]."
+        },
+        {
+          "heading": "Nuclei and whole cells measure different pools",
+          "text": "Single-nucleus RNA-seq characterises cell types at the gene level, but compared with single-cell approaches many single-nuclei cDNAs are purely intronic and lack barcodes; SnISOr-Seq increased barcoded, exon-spanning long reads 7.5-fold [7]. A module driven by the genome-to-mass ratio should therefore be expressed differently when the sampled pool is nuclear rather than cytoplasmic. On the tissue side, snRNA-seq of healthy and pre-malignant mouse liver revealed a disease-associated hepatocyte state absent from healthy liver and increasingly prevalent with disease progression, with CNV-rich microdissected regions and high levels predicting hepatocellular carcinoma risk [6]. Whether part of this state's signature is a cell-size axis is directly testable."
+        }
+      ],
+      "limitations": [
+        "Cell size correlates with cell-cycle stage and ploidy, so a size axis must be separated from cell-cycle programs and DNA content using cycle scores and ploidy measurements.",
+        "Droplet scRNA-seq does not measure cell size directly, and library-size normalisation may partly cancel or artificially create the abundance component of the predicted axis.",
+        "The RNAPII-dosage mechanism may not generalise from yeast to mammalian tissues, so homology should rest on the observed mammalian hepatocyte data rather than on the yeast model.",
+        "Tissue zonation programs, such as metabolic zonation in liver, covary with hepatocyte size and could masquerade as a size axis.",
+        "In cross-sectional disease data, size and disease state change together, so correlation cannot show that size drives the state."
+      ],
+      "followups": [
+        "Sort hepatocytes or cardiomyocytes by size or ploidy and profile sorted fractions with both scRNA-seq and snRNA-seq.",
+        "Test whether measured cell diameter explains within-type differential expression in snRNA-seq atlases of liver disease.",
+        "Ask whether the module is reversed in nuclei relative to whole cells, as the genome-dilution mechanism predicts.",
+        "Test whether genetic or pharmacological manipulations that change cell size or ploidy shift the same module."
+      ],
+      "data_sources": [
+        "GEO liver scRNA-seq and snRNA-seq datasets from healthy and chronically diseased tissue",
+        "GEO datasets of hepatocytes sorted by DNA content (2N, 4N, 8N) and profiled by RNA-seq",
+        "FACS index-sorted scRNA-seq datasets that record forward-scatter cell size",
+        "Human Lung Cell Atlas (2.4 million cells, 486 individuals) for testing within-type axes across tissues"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell RNA-seq",
+        "single-nucleus RNA-seq",
+        "cell size",
+        "polyploidy",
+        "genome dilution"
+      ],
+      "related": [
+        "MOL-19-06"
+      ]
+    },
+    {
+      "id": "MOL-19-04",
+      "refs": [
+        "G00989",
+        "T01621",
+        "T02651",
+        "T02298",
+        "T00559",
+        "E02867",
+        "X25800"
+      ],
+      "title": "Segmentation spillover, not signalling, creates the hubs of spatial communication networks",
+      "card_short": "Spillover hubs in spatial interactomes",
+      "card_text": "Spatial transcriptomics assigns molecules to cells by segmentation, and spillover between neighbours distorts ligand-receptor inference. Ecology shows most co-occurrence is not interaction. A spillover-matched null should collapse the hub-heavy degree distribution of inferred communication to a sparse genuine network.",
+      "significance_if_true": "Cell-cell communication maps from spatial transcriptomics underpin claims about tissue organisation, tumour microenvironments and therapeutic targets. If their network topology is largely produced by molecules assigned to the wrong cell, then hub ligands, sender-receiver pairs and spatially variable colocalisation may be artefacts of segmentation, and communication inference needs a proper null model rather than better segmentation alone.",
+      "conjecture": "In imaging-based spatial transcriptomics, most high-degree hubs and pairwise ligand-receptor links inferred from cell-type colocalisation lose support under a null model that preserves the spillover measured for that segmentation; genuine signalling networks should therefore be sparse and should not show scale-free hubs.",
+      "summary": "Imaging-based spatial transcriptomics assigns molecules to cells by segmentation. Re-analysis of several tissues and platforms showed that segmentation errors confound most downstream analyses and frequently dominate the results [1]. Two-dimensional segmentation of three-dimensional data creates vertical spatial doublets whose segmented cells contain transcripts from several cell types [2], and benchmarking 11 segmentation methods across 15 datasets showed that segmentation choice shapes transcript contamination and ligand-receptor inference [3].\n\nEcology has faced the same inference problem. In ten bipartite networks with empirically sampled interactions and species distributions, only about 20% of co-occurrences corresponded to actual interactions, and the degree distribution shifted from exponential in co-occurrence networks to power laws in interaction networks [6]. Pairwise outcomes also fail to predict community context: many microbial species that coexist in stable multispecies communities cannot coexist pairwise [7]. The transfer is direct: a cell-cell communication network is a co-occurrence network contaminated by spillover.\n\nThe hypothesis predicts that hubs in naive communication maps sit at error-prone cell types and abundant ligands, and shrink once a spillover-preserving null is applied or a segmentation such as Baysor, which can nearly double recovered cell numbers while reducing artefacts [4], is used. STANN's finding that colocalisation and communication vary strongly within one anatomical layer of mouse olfactory bulb [5] is a pattern that heterogeneous spillover would also generate.",
+      "evidence": [
+        {
+          "heading": "Segmentation errors dominate downstream communication",
+          "text": "Re-analysis of imaging-based spatial transcriptomics data from multiple tissues and platforms found that segmentation errors currently confound most downstream analysis of cellular state, including differential expression, neighbour influence and ligand-receptor interactions, and that the impact of misassigned molecules can be striking and frequently dominates results; matrix factorisation of local molecular neighbourhoods isolates these admixtures, analogous to doublet filtering in scRNA-seq [1]. A benchmark of 11 image-based, transcriptomics-based and multimodal segmentation methods across 15 datasets from 5 technologies and 12 human and mouse tissue types found substantial variation in performance and showed that segmentation choice shapes cell-type specificity, transcript contamination and ligand-receptor inference [3]."
+        },
+        {
+          "heading": "Vertical doublets, alternative segmentation, local variation",
+          "text": "Because cell segmentation is usually performed in two dimensions, spatial doublets in the vertical dimension produce segmented cells containing transcripts from multiple cell types; ovrlpy identifies overlapping cells, tissue folds and inaccurate segmentation from three-dimensional transcript localisation [2]. Baysor optimises cell boundaries using the joint likelihood of transcriptional composition and morphology and, in some cases, nearly doubles the number of cells compared with existing tools while reducing segmentation artefacts across five protocols [4]. STANN, integrating mouse olfactory bulb spatial data with scRNA-seq references, found that cell-type proportions are consistent within morphological layers but that cellular colocalisation and intercellular communication vary strongly even within a layer [5]."
+        },
+        {
+          "heading": "Ecology: co-occurrence is mostly not interaction",
+          "text": "Analysing ten bipartite networks of empirically sampled biotic interactions and associated species spatial distributions, Galiana et al. found that approximately 20% of co-occurrences correspond to actual interactions; the degree distribution shifts from exponential in co-occurrence networks to power laws in interaction networks, reflecting interplay between species' biotic partners and abiotic niches [6]. Chang et al. performed hundreds of pairwise competition experiments among stably coexisting members of 12 enrichment communities and found competitive exclusion to be common, strongly hierarchical and transitive, with many species that coexist in community failing to coexist pairwise [7]. Both results show that association structure cannot be read as an interaction network without an explicit null."
+        }
+      ],
+      "limitations": [
+        "Real juxtacrine signalling and shared microenvironments also produce neighbouring cell-type pairs, so removing all spillover-like colocalisation could erase genuine contact-dependent signalling.",
+        "Degree-distribution shape depends on the number of cell types and the threshold used to call a link, and power-law claims in small networks are fragile.",
+        "The 20% figure comes from ecological bipartite networks and should not be treated as a quantitative prediction for tissues.",
+        "Public datasets often lack per-molecule cell assignments, so spillover rates must be inferred indirectly and may be biased.",
+        "After correction, hubs could still reflect differences in cell abundance rather than signalling; composition must be normalised."
+      ],
+      "followups": [
+        "Rebuild communication networks from the same imaging datasets using segmentations of differing purity and test whether hub identity is stable.",
+        "Simulate tissues with known contacts and measured spillover to calibrate the null model.",
+        "Test whether hub ligands are enriched for highly expressed, abundant transcripts, as spillover predicts.",
+        "Ask whether admixture-corrected communication networks predict perturbation outcomes such as receptor blockade better than naive networks."
+      ],
+      "data_sources": [
+        "MERFISH and other imaging-based spatial transcriptomics datasets with molecule-level coordinates and released cell assignments (for example mouse olfactory bulb and human kidney)",
+        "Public Xenium, MERSCOPE and CosMx datasets with matched segmentation variants",
+        "The segmentation benchmark collection of 15 datasets across 5 spatial technologies",
+        "Human Lung Cell Atlas as a single-cell reference for mapping cell types onto spatial data"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "spatial transcriptomics",
+        "cell segmentation",
+        "cell-cell communication",
+        "network topology"
+      ],
+      "bridge": "Ecology & the Living Planet: co-occurrence null models for species interaction networks",
+      "related": [
+        "MOL-19-01"
+      ]
+    },
+    {
+      "id": "MOL-19-05",
+      "refs": [
+        "C08442",
+        "G00387",
+        "X10394",
+        "T03012",
+        "T02800",
+        "N00985",
+        "T02265"
+      ],
+      "title": "Age-related X-chromosome reactivation is clone-restricted and patches female tissues",
+      "card_short": "Clonal patches of X reactivation in aging",
+      "card_text": "Aging raises escape from X inactivation across mouse organs, mostly at distal X regions. Because the inactive X is inherited, reactivation should affect whole clones, producing spatial patches of X-linked dosage excess in aging female tissues that follow lineage, not cell state.",
+      "significance_if_true": "X-chromosome dosage is a major contributor to sex differences in disease, and escape from inactivation is now mapped gene by gene across tissues. If age-related reactivation is clonal, its consequences, including dosage of X-linked disease genes and susceptibility to autoimmune disease and cancer in females, are concentrated in patches of cells sharing ancestry, and could affect clonal selection and tissue function. Single-cell estimates of escape would then mix clone identity with cell state and need correction for clone structure.",
+      "conjecture": "Age-associated reactivation of distal X-linked genes in female mammalian tissues occurs predominantly within coherent clones marked by the inactive X and by somatic lineage marks, so spatial transcriptomics of aged female tissues should show clone-sized patches of elevated X-linked expression that do not align with transcriptional cell-type or cell-state boundaries.",
+      "summary": "Silencing of one X chromosome in female mammals is established in early development and then inherited through cell division, so the inactive X is itself a clonal marker. Using allele-specific multi-omics across mouse development and aging, Hoelzl et al. found substantially elevated escape from X inactivation during aging in multiple organs and cell types, concentrated at distal chromosome regions, with increased chromatin accessibility across multiple megabases at chromosome ends [1]. In human single-cell data, escape is stronger in lymphocytes than myeloid cells at both RNA and chromatin-accessibility levels [2].\n\nThese studies measure escape per gene and per cell type. The missing variable is clone identity. If elevated escape reflects a cis change at distal X regions, it occurs on a specific inactive X in a specific cell and is transmitted to its descendants. Reactivation would therefore appear clone-wide, and cells of one annotated type from different clones would differ. Pooling cells by type would attribute this clone-level variance to cell state.\n\nThe hypothesis is now testable. Single-cell DNA methylation methods recover clonal identity from stochastic epimutations at single-CpG resolution [3] and reconstruct lineage histories accurately [4]. SpaceBar enables simultaneous clone tracing and spatial gene expression [5], and barcoding with spatial transcriptomics showed that clonally related cells follow defined migration patterns in tissue [6]. The prediction is that allele-resolved reactivation is concordant within clones and that aged female tissues show patches whose sizes match clonal patches rather than cell-type domains; methylation clocks measure turnover independently [7].",
+      "evidence": [
+        {
+          "heading": "Escape from X inactivation rises with age",
+          "text": "Using allele-specific multi-omics, Hoelzl et al. captured a catalogue of genes escaping X-chromosome inactivation throughout mouse development and aging. They found substantially elevated escape rates during aging across organs, occurring in multiple distinct cell types and concentrated at distal chromosome regions; chromatin accessibility was increased across multiple megabases at chromosome ends, affecting regulatory elements of escapees, and several age-specific escapees are linked to human diseases [1]. Tomofuji et al. developed scLinaX to quantify relative expression from the inactivated X in droplet scRNA-seq and found stronger escape in lymphocytes than myeloid cells, a difference also seen at the chromatin-accessibility level with 10x multiome data and across multiple-organ datasets [2]."
+        },
+        {
+          "heading": "Clonality can be read from methylation and barcodes",
+          "text": "EPI-Clone profiles DNA methylation at single-CpG resolution and shows that one subset of CpGs reflects differentiation while another undergoes stochastic epimutations that serve as digital clonal barcodes; applied to mouse and human haematopoiesis it captured hundreds of clonal differentiation trajectories across tens of individuals and 230,358 single cells [3]. MethylTree reconstructs lineage histories at nearly 100% accuracy across cell types, developmental stages and species from frequent DNA methylation epimutations [4]. SpaceBar uses a library of 96 synthetic barcode sequences that combinatorially label each cell, enabling simultaneous clone tracing and spatial gene expression with standard imaging-based spatial transcriptomics [5]."
+        },
+        {
+          "heading": "Clonal descendants occupy tissue space",
+          "text": "In vivo barcoding of early progenitors combined with single-cell and spatial transcriptomics reconstructed thousands of clones in the mouse brain, identified fate-restricted progenitors in hippocampal neuroepithelium, showed that microglia derive from few primitive myeloid precursors that expand widely, and disentangled migration patterns of clonally related cells in tissue sections [6]. Fluctuating CpG sites identified from standard methylation arrays act as clocks of cell turnover, showing slightly more stem cells and slower replacement in small intestinal crypts than colon, and increased replacements per crypt with germline APC mutation [7]. X inactivation is fixed in early development and needs no engineering; in aged female tissues it should coincide with such clonal patches."
+        }
+      ],
+      "limitations": [
+        "Reactivation might be an independent event in each cell, permitted by a clone-level permissive state rather than deterministically clone-wide, giving only moderate intra-clone concordance.",
+        "Allele-resolved single-cell data need expressed heterozygous SNPs; lowly expressed escapees are prone to allele dropout that can mimic monoallelic or biallelic states.",
+        "Most evidence for age-related reactivation is from mice; human clonal architecture differs and would need matched allele-specific and lineage information.",
+        "In self-renewing epithelia, clonal patches can coincide with cell-type patches, so clonality and identity must be separated by joint barcoding.",
+        "Selection of pre-existing clones with reactivated distal X genes could produce the same pattern as de novo reactivation during aging."
+      ],
+      "followups": [
+        "Jointly profile single-cell DNA methylation and allele-specific X-linked expression in aged female mouse tissues to estimate the intra-clone correlation of reactivation.",
+        "Apply SpaceBar or another clone-barcoding spatial method to aged female liver, intestine or brain and compare patch sizes with clonal patch sizes from lineage studies.",
+        "Test whether clones with distal-X reactivation expand over time, linking reactivation to clonal selection.",
+        "Compare high-turnover and low-turnover tissues to separate replication-linked from time-dependent reactivation."
+      ],
+      "data_sources": [
+        "GEO single-cell multiome and allele-specific scRNA-seq datasets of aging mouse organs",
+        "Tabula Muris Senis and other aging mouse cell atlases",
+        "EPI-Clone and MethylTree single-cell DNA methylation datasets from mouse and human blood",
+        "MERFISH-based spatial atlases of aged mouse liver, intestine and brain"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "X chromosome inactivation",
+        "single-cell multi-omics",
+        "lineage tracing",
+        "spatial transcriptomics",
+        "aging"
+      ],
+      "related": [
+        "MOL-19-02"
+      ]
+    },
+    {
+      "id": "MOL-19-06",
+      "refs": [
+        "M02204",
+        "G01929",
+        "G01472",
+        "T00278",
+        "X10394",
+        "T03012"
+      ],
+      "title": "Epigenetic heritability predicts which tumour cell states survive dissociation and culture",
+      "card_short": "Which cell states survive the dish",
+      "card_text": "Some tumour cell states are heritable across divisions; others depend on the microenvironment. Which states survive dissociation and culture should depend on that heritability: stably encoded states persist in models, whereas plastic states collapse and return only when in vivo signals are added back.",
+      "significance_if_true": "Every in vitro model, organoid and dissociated single-cell experiment on solid tumours samples a filtered subset of the states present in vivo. If the filter is predictable from a state's epigenetic heritability, models can be matched to the question, whether drug response of plastic or of stable states, and cross-model comparisons can be corrected. The hypothesis also links two literatures that have developed separately: cancer cell-state epigenetics and preclinical model fidelity.",
+      "conjecture": "Across tumours, the capacity of a malignant transcriptional cell state to persist after tissue dissociation and outside its native microenvironment is predicted by its measured epigenetic heritability: stably inherited, chromatin- and methylation-encoded states are retained in scRNA-seq and culture, whereas plastic states are underrepresented until in vivo microenvironmental factors are restored.",
+      "summary": "Raghavan et al. profiled metastatic pancreatic ductal adenocarcinoma (PDAC) biopsies and matched organoid models at single-cell resolution. In vivo they identified a new intermediate transcriptional cell state and site- and state-specific tumour microenvironments; benchmarking models against this reference revealed strong culture-specific biases in cancer-cell state representation driven by altered TME signals, and adding back in vivo-relevant factors restored heterogeneity [1].\n\nIn diffuse gliomas, Chaligne et al. integrated DNA methylation, transcriptome and genotype in the same single cells and developed a framework to measure cell-state heritability and transition dynamics from high-resolution lineage trees. Malignant states were heritable, with hierarchical architecture in IDH-mutant glioma and plastic architecture in IDH-wildtype glioblastoma [2]. Together they suggest a rule: a state whose identity is encoded in chromatin and methylation should survive dissociation and culture, whereas a state that depends on microenvironmental signals should not.\n\nSeveral tools make the rule testable. SCARlink predicts single-cell expression from chromatin accessibility [3]; Multiome Perturb-seq couples CRISPRi perturbations to joint accessibility and expression readouts [4]; EPI-Clone and MethylTree recover clonal identity from epimutations [5,6]. States can thus be scored for encoding and clonal heritability and compared with retention in matched in vivo and in vitro datasets. Confirmation would be a positive relation across tumours between heritability score and representation in organoids, with the intermediate PDAC state as the predicted casualty of culture.",
+      "evidence": [
+        {
+          "heading": "Microenvironment drives states that culture loses",
+          "text": "Raghavan et al. profiled metastatic PDAC biopsies and matched organoid models at single-cell resolution. In vivo, they identified a new intermediate PDAC transcriptional cell state and uncovered distinct site- and state-specific tumour microenvironments. Benchmarking models against this reference map revealed strong culture-specific biases in cancer-cell transcriptional state representation driven by altered microenvironmental signals; adding back in vivo-relevant factors restored expression-state heterogeneity. Non-genetic modulation of cell state strongly influenced drug responses and uncovered state-specific vulnerabilities [1]. This establishes that at least some malignant states are lost in culture and can be restored by extrinsic signals, without saying which states are intrinsically stable."
+        },
+        {
+          "heading": "Malignant states differ in heritability and encoding",
+          "text": "Chaligne et al. performed multiomics single-cell profiling integrating DNA methylation, transcriptome and genotype within the same cells of diffuse gliomas. Comparing epigenetic profiles of distinct cell states revealed key switches for state transitions recapitulating neurodevelopmental trajectories, and they developed a quantitative framework to measure cell-state heritability and transition dynamics from high-resolution lineage trees in human samples, demonstrating heritability of malignant cell states with hierarchical architecture in IDH-mutant glioma versus plastic architecture in IDH-wildtype glioblastoma [2]. Heritability, in this framework, is a measurable property of a state, which is what turns the culture-bias observation into a prediction."
+        },
+        {
+          "heading": "Tools to score encoding and heritability in any tumour",
+          "text": "SCARlink predicts single-cell gene expression from tile-level chromatin accessibility in multiome data, outperforming existing gene-scoring methods for imputing expression from accessibility, and links enhancers to target genes; its enhancers are enriched in fine-mapped eQTLs and GWAS variants [3]. Multiome Perturb-seq extends single-cell CRISPR screens to simultaneous expression and chromatin accessibility and, in a CRISPRi screen of 13 chromatin remodellers in human RPE-1 cells, found that ARID1A and SUZ12 knockdowns induce programs enriched for developmental features [4]. EPI-Clone recovers clonal identity from stochastic DNA methylation epimutations in 230,358 single cells [5], and MethylTree reconstructs lineage histories at nearly 100% accuracy [6]."
+        }
+      ],
+      "limitations": [
+        "Culture and dissociation also select strongly for proliferation and survival, which can change state composition independently of epigenetic heritability.",
+        "Direct heritability measurements come mainly from glioma and blood; whether lineage-tree heritability generalises to epithelial tumours such as PDAC is untested.",
+        "State definitions differ across cohorts and platforms, so retention can be compared only after harmonised annotation against a common reference.",
+        "Adding back a cocktail of in vivo factors could restore states by selecting proliferating cells rather than by direct induction; the experiment does not distinguish these.",
+        "States that survive explanation may acquire heritability during culture, so cross-sectional in vivo-versus-model comparisons could be confounded by time in culture."
+      ],
+      "followups": [
+        "Score each PDAC state for clonal heritability in patient samples and test whether low-heritability states are the ones underrepresented in matched organoids.",
+        "Perturb the chromatin encoding of a heritable state and measure its retention after dissociation and culture.",
+        "Compare tumours with hierarchical versus plastic architectures, such as IDH-mutant and IDH-wildtype glioma, for the relation between heritability and model retention.",
+        "Ask whether drug response of a state is predicted by its heritability, given that non-genetic state modulation changes response."
+      ],
+      "data_sources": [
+        "GEO and SRA paired in vivo and patient-derived organoid scRNA-seq datasets from PDAC and other solid tumours",
+        "Single-cell multiome (scATAC plus scRNA) and DNA methylation datasets from IDH-mutant glioma and glioblastoma",
+        "DepMap cell-line dependency and expression data for cross-model comparison",
+        "Human Tumor Atlas Network (HTAN) single-cell datasets from metastatic biopsies"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "single-cell RNA-seq",
+        "cancer cell state",
+        "epigenetics",
+        "multi-omics",
+        "preclinical models"
+      ],
+      "related": [
+        "MOL-19-09"
+      ]
+    },
+    {
+      "id": "MOL-19-07",
+      "refs": [
+        "G00952",
+        "G01530",
+        "G00770",
+        "G01469",
+        "G00277",
+        "T02228",
+        "M08668",
+        "G01971"
+      ],
+      "title": "Single-nucleus eQTL atlases are blind to variants that act after transcription",
+      "card_short": "Nuclear eQTL miss post-transcriptional variants",
+      "card_text": "Most single-cell eQTL atlases use single nuclei, which sample nascent nuclear transcripts. Disease variants acting on mRNA stability, 3' processing or polyadenylation should show little effect in nuclear eQTL maps; recovering them needs whole-cell or newly transcribed RNA readouts.",
+      "significance_if_true": "Large single-nucleus eQTL studies are increasingly used to link GWAS risk loci to genes and cell types, and their yield is often treated as the ceiling of genetic regulatory architecture in tissues such as brain. If nuclei see transcription but not decay, a class of post-transcriptionally acting risk variants is systematically absent and disease colocalisation underestimates their contribution. Comparing nuclear and whole-cell readouts would reveal which molecular step each risk locus perturbs.",
+      "conjecture": "A substantial class of cis-acting disease risk variants acts on mRNA stability, 3' processing or polyadenylation rather than transcription; their allelic effect on nuclear and unspliced transcripts is near zero, so they are missed or strongly attenuated in single-nucleus eQTL maps relative to whole-cell or newly transcribed RNA measurements in the same cell types.",
+      "summary": "Single-nucleus RNA-seq now dominates human tissue eQTL mapping. A meta-analysis integrating snRNA-seq and genotype data from four cohorts, 5.8 million nuclei from 983 individuals, mapped cis- and trans-eQTLs across brain cell types and observed up to tenfold more cis-eQTLs than bulk studies [1]. HLA eQTLs mapped across 1,073 individuals and 1,131,414 single cells revealed cell-type-specific effects for every classical HLA gene [2]. Modelling single-cell counts directly recovered 48.8% more eGenes than pseudobulk in 1.2 million immune cells [3], and lung eQTL mapping in 66 individuals with pulmonary fibrosis and 48 unaffected donors found that disease-interaction eQTLs are more likely to be cell-type-specific [4].\n\nThese advances address detection power and cellular resolution, not which molecular step a variant changes. Many single-nuclei cDNAs are purely intronic and lack barcodes [6], and newly transcribed RNA profiling shows that synthesis rate, not the off rate, controls burst size [7]. Nuclear RNA is therefore closer to transcription and processing than to the steady-state cytoplasmic pool, where decay determines abundance. A variant that changes mRNA half-life will leave little allelic imprint on nuclear reads while altering cytoplasmic allelic ratios.\n\nGenome-wide allele-specific expression in 11 tissues from 12 baboons showed that ASE is quantifiable across most protein-coding genes and differs by tissue and genotype [5], and a Poisson measurement model can describe observed counts [8]. The prediction is that variants with strong cytoplasmic but weak nuclear allelic imbalance will be enriched among GWAS-colocalised eQTLs yet absent from nuclear-only maps.",
+      "evidence": [
+        {
+          "heading": "Nuclear transcriptomes are nascent-biased",
+          "text": "Single-nucleus RNA sequencing characterises cell types at the gene level, but compared with single-cell approaches many single-nuclei cDNAs are purely intronic, lack barcodes and hinder study of isoforms; SnISOr-Seq increased barcoded, exon-spanning long reads 7.5-fold [6]. Profiling of newly transcribed, 4sU-labelled RNA across 10,000 primary mouse fibroblasts showed that new-RNA profiles separate the kinetic parameters that specify burst size, and that synthesis rate, not the transcriptional off rate, controls burst size [7]. Nuclear or newly transcribed counts and steady-state cytoplasmic counts therefore measure different steps of RNA metabolism and should not be used interchangeably as readouts of gene expression in regulatory genetics."
+        },
+        {
+          "heading": "eQTL mapping has moved to single nuclei",
+          "text": "SingleBrain integrated snRNA-seq and genotype data from four cohorts totalling 5.8 million nuclei from 983 individuals of European ancestry, mapped cis- and trans-eQTLs across brain cell types and subtypes including disease- and sex-specific eQTLs, and observed up to tenfold more cis-eQTLs [1]. HLA eQTL mapping across 1,073 individuals and 1,131,414 single cells from three tissues identified cell-type-specific cis-eQTLs for every classical HLA gene, with effects dynamic across cell states within a cell type [2]. SAIGE-QTL, a Poisson mixed model of single-cell counts, found 48.8% more eGenes than pseudobulk in 1.2 million immune cells [3]. These gains concern power and resolution, not which molecular step the variant perturbs."
+        },
+        {
+          "heading": "Allelic readouts can separate transcription from decay",
+          "text": "Genome-wide allele-specific expression across 11 tissues from 12 healthy male olive baboons, with variants phased across the coding regions of 96.5% of assayable protein-coding genes, quantified ASE across 72% of annotated protein-coding genes and identified genes with tissue- and genotype-specific ASE [5]. Lung eQTL mapping across 38 cell types from 66 individuals with pulmonary fibrosis and 48 unaffected donors identified disease-interaction eQTLs that were more likely to be cell-type-specific [4]. Because observed single-cell counts reflect both true expression and measurement error, a Poisson measurement model is the appropriate starting point [8]. Comparing allelic ratios of nuclear and cytoplasmic reads in the same cells would classify each cis variant by the step it acts on."
+        }
+      ],
+      "limitations": [
+        "Nuclei do contain some mature spliced mRNA, so attenuation should be quantitative rather than absolute, and its size is unknown.",
+        "Variants affecting nuclear export or processing would also change nuclear ratios, so the separation of transcription from decay is an idealisation.",
+        "Most nuclear eQTL discoveries rely on brain tissue and European-ancestry cohorts; transfer to other tissues and ancestries is untested.",
+        "Apparent nuclear-blind variants could simply be enhancer variants inactive in the sampled cell types.",
+        "Droplet scRNA-seq is biased toward 3' ends and has its own allelic sampling noise, so whole-cell and nuclear comparisons need matched SNP coverage and UMIs."
+      ],
+      "followups": [
+        "Fit a kinetic model to allelic ratios of intronic and exonic reads in the same heterozygous cells to estimate per-allele synthesis and decay.",
+        "Test whether bulk-tissue eQTLs for genes with cytoplasmic-only allelic imbalance are absent from nuclear-only eQTL catalogues.",
+        "Profile the same donors with whole-cell scRNA-seq and snRNA-seq to compare eQTL discovery for post-transcriptionally acting loci.",
+        "Check whether disease colocalisations missed by nuclear eQTL are enriched for 3' UTR and polyadenylation variants."
+      ],
+      "data_sources": [
+        "SingleBrain single-nucleus eQTL summary statistics (four brain cohorts, 983 individuals)",
+        "Public single-cell PBMC eQTL cohorts with paired genotypes, such as OneK1K",
+        "GTEx bulk tissue eQTLs for comparison of nuclear-blind loci",
+        "GEO droplet scRNA-seq datasets with matched snRNA-seq from the same donors and tissues"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "single-cell RNA-seq",
+        "single-nucleus RNA-seq",
+        "eQTL",
+        "post-transcriptional regulation",
+        "GWAS"
+      ],
+      "related": [
+        "MOL-19-03"
+      ]
+    },
+    {
+      "id": "MOL-19-08",
+      "refs": [
+        "M10365",
+        "M08668",
+        "G01875",
+        "M06620",
+        "G00054",
+        "G00277",
+        "G01971"
+      ],
+      "title": "Single-cell allelic imbalance partitions cis-regulatory effects into burst frequency and burst size",
+      "card_short": "Allelic single-cell counts tell burst mode",
+      "card_text": "Cis-regulatory variants change mean expression, but whether they alter how often a gene bursts or how big each burst is stays hidden in bulk data. In single cells, heterozygous alleles act as internal replicates: frequency shifts add biallelic cells; size shifts enlarge bursts.",
+      "significance_if_true": "Genetic effects on expression are summarised as a single number per gene and cell type. Burst frequency and burst size are distinct molecular levers with different consequences for cell-to-cell variability, noise and developmental switching. If single-cell allelic counts can separate them, regulatory variants can be assigned a mechanism, and the relation between expression level, effect size and disease association gains a kinetic explanation.",
+      "conjecture": "At heterozygous regulatory variants, single-cell allele-resolved counts separate cis effects on burst frequency from effects on burst size: variants at genes in the low-expression, frequency-tuned regime shift the fraction of cells transcribing both alleles, whereas variants at highly expressed, size-tuned genes change burst magnitude without altering the fraction of monoallelic cells.",
+      "summary": "Transcription occurs in bursts whose parameters are gene-specific. Real-time single-mRNA measurements in early Drosophila embryos showed that ON and OFF durations are tightly coupled: lowly transcribing alleles mainly adjust OFF periods, that is burst frequency, while highly transcribing alleles tune ON periods, that is burst size [1]. Profiling newly transcribed RNA in 10,000 mouse fibroblasts showed that synthesis rate, not the off rate, sets burst size [2]. Allele-sensitive scRNA-seq showed that lncRNAs have twice as long an interval between bursts as mRNAs, and that knockdown of cis-acting lncRNAs changes a neighbouring gene's burst frequency or size [3].\n\nGenetic association studies collapse these parameters into mean expression. Yet genome-wide allele-specific expression is measurable across tissues and genotypes [6], and in single cells a heterozygous SNP provides two alleles within one shared cellular environment. A variant that raises burst frequency should make bursts occur in more cells, increasing the fraction of cells in which both alleles are detected. A variant that raises burst size alone should enlarge bursts in cells already transcribing, leaving the fraction of monoallelic cells roughly unchanged.\n\nThis partitions cis-regulatory effects: for low-expression genes, mean effects should track the biallelic-cell fraction; for highly expressed genes, per-cell transcript counts. Protein acetylation, including of the Integrator complex, modifies burst frequency and size in human cells [4], and super-enhancer hubs are neither necessary nor sufficient for bursting [5], so chromatin state alone should not predict which parameter a variant changes.",
+      "evidence": [
+        {
+          "heading": "ON and OFF periods are coupled and gene-specific",
+          "text": "Real-time measurements of endogenous transcriptional bursting with single-mRNA sensitivity in early Drosophila embryos show that ON and OFF durations are tightly coupled; lowly transcribing alleles primarily adjust OFF periods (burst frequency), while highly transcribing alleles tune ON periods (burst size), and these relationships persist across developmental stages, body-axis positions, cis- or trans-regulatory perturbations and other species [1]. Profiling 4sU-labelled new RNA in 10,000 primary mouse fibroblasts showed that synthesis rate, not the transcriptional off rate, controls burst size, and that co-bursting is rarely more frequent than chance except for certain gene pairs such as closely spaced paralogues [2]."
+        },
+        {
+          "heading": "Allele-sensitive counting exposes bursting parameters",
+          "text": "Allele-sensitive single-cell RNA-seq showed that lncRNAs have twice as long a duration between transcriptional bursts as mRNAs and greater cell-to-cell variability due to lower-frequency bursting producing larger numbers of RNA molecules; knockdown of cis-functioning lncRNAs modulated a nearby protein-coding gene's burst frequency or size [3]. A high-throughput imaging screen of native genes in human cells identified protein acetylation as a prominent effector of burst frequency and burst size, acting through decreased off-times and gene-specific on-time changes, with acetylation of the Integrator complex as a key determinant [4]. Single-cell 3D genome imaging found super-enhancer hubs rare, nonspecific and neither necessary nor sufficient for bursting [5]."
+        },
+        {
+          "heading": "Allelic expression is quantifiable across tissues",
+          "text": "Ramasamy et al. generated genome-wide allele-specific expression data from 11 tissues of 12 age-matched healthy male olive baboons, phased variants across the coding regions of 96.5% of assayable protein-coding genes and quantified ASE across 72% of annotated protein-coding genes, identifying tissue- and genotype-specific ASE [6]. Such data give one allelic ratio per gene and tissue. Single-cell RNA-seq from heterozygous donors turns this into a distribution over cells, in which a frequency shift and a size shift make distinguishable predictions for the fraction of cells expressing both alleles. Because observed counts combine expression with measurement error, a Poisson sampling baseline is needed to call monoallelic cells [7]."
+        }
+      ],
+      "limitations": [
+        "Detecting both alleles in one cell depends on depth and on captured heterozygous SNPs; monoallelic appearance is common at low expression from sampling alone, so frequency effects need a Poisson-binomial baseline.",
+        "Linkage disequilibrium or multiple causal variants in one gene can produce both frequency and size shifts, and allelic counts cannot identify which SNP is causal.",
+        "Coupling of bursting parameters was shown in Drosophila embryos, and the frequency and size regimes may overlap in mammalian tissue cells.",
+        "Allelic detection within a cell also depends on mRNA half-life and capture kinetics, so long-lived transcripts blur the burst signature.",
+        "Many human single-cell datasets lack donors heterozygous for expressed SNPs in the relevant genes, which limits power."
+      ],
+      "followups": [
+        "In single-cell eQTL cohorts, model per-cell allelic counts with a bursting-informed model and classify cis variants by whether they shift frequency or size.",
+        "Use 4sU new-RNA labelling in heterozygous cells to link allele-specific synthesis pulses to single-cell allelic patterns.",
+        "Test whether disease-associated regulatory variants are enriched for frequency-shifting rather than size-shifting effects.",
+        "Check whether genes with single-cell monoallelic expression are enriched for lncRNAs and low-expression genes."
+      ],
+      "data_sources": [
+        "Single-cell eQTL cohorts with genotypes and allele-level counts, such as OneK1K PBMCs and the lung eQTL donors",
+        "GTEx and baboon multi-tissue allele-specific expression data for tissue-level ratios",
+        "GEO datasets with 4sU new-RNA labelling in single cells",
+        "SingleBrain nuclei cohorts with phased genotypes for allele-specific single-nucleus analysis"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "single-cell RNA-seq",
+        "transcriptional bursting",
+        "allele-specific expression",
+        "eQTL",
+        "statistical genetics"
+      ],
+      "related": [
+        "MOL-19-02",
+        "MOL-19-07"
+      ]
+    },
+    {
+      "id": "MOL-19-09",
+      "refs": [
+        "T01946",
+        "T00278",
+        "G01472",
+        "G00315",
+        "G00402",
+        "G01929"
+      ],
+      "title": "Compressed Perturb-seq should fail for chromatin remodellers that act non-additively",
+      "card_short": "Where compressed Perturb-seq breaks",
+      "card_text": "Compressed Perturb-seq pools several perturbations per cell and decompresses them assuming sparse circuits and additive effects. Chromatin remodellers reconfigure enhancer landscapes; their effects should be switch-like and non-additive, so compressed designs should mis-reconstruct them.",
+      "significance_if_true": "Compressed designs promise order-of-magnitude cheaper screens and broader coverage of gene function. If their assumptions fail for a defined class of regulators, screens built on them will be biased against the epigenetic regulators now pursued as drug targets, and genetic interactions among them will be mis-called. Knowing where compression breaks tells designers which perturbations need single-guide designs or multimodal readouts.",
+      "conjecture": "Linear decompression of compressed Perturb-seq is accurate for perturbations with additive log-expression effects but systematically fails for chromatin remodellers whose effects are switch-like and non-additive across loci; the failure is predictable from the non-linearity of the accessibility-to-expression mapping and from genetic interactions measured in multiome screens.",
+      "summary": "Compressed Perturb-seq measures multiple random perturbations per cell, or multiple cells per droplet, and decompresses these random, low-dimensional observations by leveraging the sparsity of regulatory circuits. Applied to 598 genes in the immune response to lipopolysaccharide, it reached the same accuracy as conventional Perturb-seq with an order of magnitude cost reduction and greater power to learn genetic interactions [1]. Chromatin remodellers act differently: in Multiome Perturb-seq, knocking down ARID1A or SUZ12 in RPE-1 cells induced broad developmental programs, and modelling perturbation-induced heterogeneity connected accessibility changes to expression changes [2].\n\nThe decompression is a linear inverse problem: expression is treated as a sum of per-guide effects, with few nonzero terms. That holds when two perturbations in one cell do not interact. Remodellers act on shared enhancer landscapes, so two of them in one cell should interact strongly, and expression responds to accessibility through a joint, non-sparse function of many regulatory tiles per gene [3]. Ambient guide RNAs already cause excess false-positive assignments in conventional screens [4], and doublets are a known confounder [5].\n\nThe prediction is a boundary of validity: compressed decoding should recover the main effects of near-additive perturbations but mis-estimate effect sizes and interactions for remodellers that flip discrete states, a phenomenon seen in glioma, where cell states are epigenetically encoded [6]. The test is available now: build in silico compressed mixtures from single-guide Multiome Perturb-seq profiles and compare reconstructions.",
+      "evidence": [
+        {
+          "heading": "Compression assumes additivity and sparsity",
+          "text": "Compressed Perturb-seq incorporates algorithms applied to random, low-dimensional observations: it measures multiple random perturbations per cell or multiple cells per droplet and decompresses these measurements by exploiting the sparse structure of regulatory circuits. Applied to 598 genes in the immune response to bacterial lipopolysaccharide, it achieved the same accuracy as conventional Perturb-seq with an order of magnitude cost reduction and greater power to learn genetic interactions [1]. Compressed designs deliberately create cells carrying several guide identities, which must be separated computationally; synthetic DNA barcodes have been used to extract ground-truth singlets and evaluate doublet detection, showing that coalesced cells are a substantial concern [5]."
+        },
+        {
+          "heading": "Chromatin remodellers act through switch-like programs",
+          "text": "Multiome Perturb-seq extends single-cell CRISPR screens to simultaneous measurement of perturbation-induced changes in gene expression and chromatin accessibility; in a CRISPRi screen of 13 chromatin remodellers in human RPE-1 cells, ARID1A and SUZ12 knockdowns induced coherent programs enriched for developmental features, and modelling perturbation-induced heterogeneity connected accessibility changes to expression changes [2]. SCARlink links enhancers to target genes by regularised Poisson regression on tile-level accessibility, with enhancers validated by promoter capture Hi-C and enriched in fine-mapped eQTLs and GWAS variants [3]. Expression is thus a joint function of many regulatory tiles, not a sum over a few sparse features, and remodellers act on shared programs."
+        },
+        {
+          "heading": "Ambient guides and state switches complicate multi-guide cells",
+          "text": "CLEANSER characterised ambient guide RNAs in perturb-seq with CRISPR barnyard assays and showed they are a major source of noise, causing excess false-positive guide assignments; its mixture model with guide- and cell-specific normalisation returns the probability that an assignment is native rather than ambient, and ambient filtering changes differential-expression outcomes [4]. In compressed designs, where several guide identities share each droplet, ambient cross-contamination and real multi-guide occupancy are harder to separate. In diffuse gliomas, malignant transcriptional states were epigenetically encoded through switches recapitulating neurodevelopmental trajectories, differing between hierarchical IDH-mutant and plastic IDH-wildtype tumours [6], showing that chromatin perturbations can flip states rather than shift expression smoothly."
+        }
+      ],
+      "limitations": [
+        "No compressed screen of chromatin remodellers has been published, so the failure is predicted rather than observed; existing interaction models may already absorb some non-additivity.",
+        "Non-additivity is a matter of degree, and remodellers with modest, near-additive effects would decompress well.",
+        "Compressed designs differ in detail, such as random guide subsets versus multiple cells per droplet, and failure in one design may not generalise.",
+        "Ambient guide contamination confounds any design and could imitate the predicted failure, so CLEANSER-style filtering should be applied to both arms.",
+        "Expression readouts may appear additive even when accessibility does not, so the failure might be visible only in multimodal data."
+      ],
+      "followups": [
+        "Apply compressed decoding in silico to mixtures built from single-guide Multiome Perturb-seq profiles of chromatin remodellers and compare reconstructions with single-guide effects.",
+        "Run a direct compressed versus conventional comparison on a chromatin-remodeller library with expression and accessibility readouts.",
+        "Define a compressibility score from chromatin-to-expression non-linearity, such as SCARlink residuals, and test whether it predicts per-perturbation reconstruction error.",
+        "Test whether ambient-guide filtering changes the apparent non-additivity."
+      ],
+      "data_sources": [
+        "GEO datasets from Multiome Perturb-seq (CRISPRi of 13 chromatin remodellers in RPE-1 cells with paired expression and accessibility)",
+        "Compressed Perturb-seq datasets for the lipopolysaccharide response (598 genes) as a positive control",
+        "Public Perturb-seq screens with multiple guides per cell and chromatin accessibility readouts",
+        "CRISPR barnyard assay datasets used to characterise ambient guide RNAs"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "perturbation screen",
+        "Perturb-seq",
+        "multi-omics",
+        "chromatin remodeling",
+        "compressed sensing"
+      ],
+      "bridge": "Computation & Engineering: compressed-sensing sparsity and additivity assumptions",
+      "related": [
+        "MOL-19-06"
+      ]
+    }
+  ]
+}

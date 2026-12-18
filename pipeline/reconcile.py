@@ -14,7 +14,7 @@ for mp in glob.glob(D + '/*.meta.json'):
     if m2:
         d, b = m2.group(1), int(m2.group(2))
         for r0 in st:
-            if r0['slug'] == d or (len(d) >= 8 and r0['slug'].startswith(d)): inflight.add((r0['slug'], b))
+            if (r0["slug"] == d or r0["slug"].startswith("sensation-perception") and d == "sensation-perception") or (len(d) >= 8 and r0["slug"].startswith(d)): inflight.add((r0['slug'], b))
 for r in st:
     r['batch'] = int(r['batch']); r['n'] = int(r['n'])
     r['done'] = os.path.exists(os.path.join(ROOT, r['out']))
