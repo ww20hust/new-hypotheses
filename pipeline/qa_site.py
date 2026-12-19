@@ -52,6 +52,21 @@ def main():
         if t.count('<main') != 1: errs.append(f'{p}: main count {t.count("<main")}')
         if t.count('<h1') != 1: warns.append(f'{p}: h1 count {t.count("<h1")}')
     # required pages
+    # script<->stylesheet contract: every class the JS adds/removes toggles must be backed by a CSS rule
+    jsp = os.path.join(SITE, 'assets', 'site.js'); cssp = os.path.join(SITE, 'assets', 'site.css')
+    if os.path.exists(jsp) and os.path.exists(cssp):
+        js = open(jsp, encoding='utf-8').read(); css = open(cssp, encoding='utf-8').read()
+        toggled = set(re.findall(r"classList\.(?:add|remove|toggle)\('([\w-]+)'", js))
+        for c in sorted(toggled):
+            if not re.search(r'\.' + re.escape(c) + r'(?![\w-])', css):
+                errs.append(f'assets/site.js toggles class "{c}" that has no CSS rule in site.css')
+        # every element id the script looks up must exist on at least one page that loads the script
+        for i in sorted(set(re.findall(r"getElementById\('([\w-]+)'\)", js))):
+            if not any(re.search(r'id="' + re.escape(i) + r'"', t) for t in pages.values()):
+                errs.append(f'assets/site.js looks up #{i} which exists on no page')
+        for g in sorted(set(re.findall(r"querySelectorAll\('\.([\w-]+)'\)", js))):
+            if not re.search(r'\.' + re.escape(g) + r'(?![\w-])', css):
+                errs.append(f'assets/site.js queries .{g} that has no CSS rule')
     for req in ['index.html', 'catalog/index.html', 'methods/index.html', 'about/index.html', '404.html', 'assets/site.css', 'assets/site.js']:
         if not os.path.exists(os.path.join(SITE, req)): errs.append(f'missing {req}')
     for e in errs[:60]: print('ERROR', e)

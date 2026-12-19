@@ -380,11 +380,10 @@ def row_html(root, h):
 
 def build_catalog():
     root = '../'
-    ch_chips = ''.join(f'<option value="{c["slug"]}">{esc(c["title"])}</option>' for c in CHS)
     f_chips = ''.join(f'<button class="chip {fc(f)}" type="button" data-filter="field" data-val="{f}" aria-pressed="false"><i class="sw"></i>{esc(FIELD_META[f]["short"])}</button>' for f in FIELD_ORDER)
     ch_opts = ''
     for f in FIELD_ORDER:
-        ch_opts += f'<optgroup label="{esc(FIELD_META[f]["short"])}">' + ''.join(f'<option value="{c["slug"]}">{esc(c["title"])}</option>' for c in CHS if c['field'] == f) + '</optgroup>'
+        ch_opts += f'<optgroup label="{esc(FIELD_META[f]["short"])}">' + ''.join(f'<option value="{c["slug"]}" data-field="{f}">{esc(c["title"])}</option>' for c in CHS if c['field'] == f) + '</optgroup>'
     rows = ''.join(row_html(root, h) for h in H)
     body = f'''<section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="../index.html">Home</a><span class="sep">/</span><span>Catalog</span></div>
