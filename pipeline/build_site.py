@@ -321,9 +321,9 @@ def build_home():
         feat_html = '<div class="hcards">' + hcard(root, big, big=True) + ''.join(hcard(root, h) for h in rest) + '</div>'
     body = f'''<section class="hero"><div class="wrap">
   <div class="kicker">An open catalog of testable conjectures · {n_fields} fields · {n_ch} chapters</div>
-  <h1>New hypotheses from <span class="thin">everyday unpadded research</span></h1>
+  <h1><span class="num">{n_h:,}</span> new hypotheses from <span class="thin">everyday unpadded research</span></h1>
   <div class="deck">
-    <p class="lead"><strong>{n_h:,} new scientific hypotheses</strong>, each grounded in the 2021–2026 literature of <em>Nature</em>, <em>Science</em>, <em>Cell</em> and the major medical journals — and in the older classics they stand on. They were written to be important, specific and falsifiable: a claim a specialist can test, and a clear statement of what changes if it is true.</p>
+    <p class="lead">Each is grounded in the 2021–2026 literature of <em>Nature</em>, <em>Science</em>, <em>Cell</em> and the major medical journals — and in the older classics they stand on. They were written to be important, specific and falsifiable: a claim a specialist can test, and a clear statement of what changes if it is true.</p>
   </div>
   <div class="actions"><a class="btn" href="catalog/index.html">Browse all {n_h:,} hypotheses</a><a class="btn ghost" href="catalog/index.html?bridge=yes">Cross-field bridges ({n_bridge})</a><a class="btn ghost" href="methods/index.html">Method</a></div>
   {build_plate(root)}
