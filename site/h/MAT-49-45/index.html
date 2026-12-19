@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memorisation risk in medical generative models is concentrated in rare-phenotype patients · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="In medical image generators, the patients whose scans get copied should be mostly those with rare phenotypes; mitigations that lower the average copy rate leave this tail exposed.">
+<meta property="og:title" content="Memorisation risk in medical generative models is concentrated in rare-phenotype patients · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-45/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-45</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Memorisation risk in medical generative models is concentrated in rare-phenotype patients</h1>
+      <p class="lede">In medical image generators, the patients whose scans get copied should be mostly those with rare phenotypes; mitigations that lower the average copy rate leave this tail exposed.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Medical imaging cohorts are increasingly released through generative models or used to train diagnostic networks. If per-patient copy risk is concentrated in patients whose phenotype is rare, then the dataset-level memorisation rates now used to certify synthetic data describe the average patient and systematically understate risk for patients already under-represented in the cohort. Privacy assessments, and the augmentation and architecture choices they justify, would need per-stratum reporting; otherwise the patients with the least clinical representation would also carry the highest re-identification risk.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-45</span>In medical image generators, per-patient memorisation probability falls with the training-cohort frequency of the patient&#x27;s imaging phenotype: the rarest quartile should show several-fold higher copy-detection and membership-inference scores than the modal patient, and mitigations that halve the mean copy rate should leave rarest-quartile exposure nearly unchanged or raise its relative share.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Patient-level privacy audits and generative-model memorisation studies have developed separately, leaving a gap between the scales at which risk is reported. A patient-level audit found that membership inference can reach near-perfect success for individual patients even when aggregate attack performance is close to random guessing, that the number of high-success patients rises with model capacity, and that groups under-represented by disease status, race, insurance, sex or imaging protocol face disproportionately high attack success <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Latent diffusion models trained on patient imaging memorised about 37.2% of patient data and 68.7% of synthetic samples were copies; augmentation, smaller architectures and larger datasets reduced memorisation, overtraining increased it <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p>
+<p>The new claim is that both observations share one driver: phenotype frequency in the training cohort. Memorisation should be highest for records in low-density regions of the learned distribution, and rare phenotypes are such regions; existing mitigations are scored by mean copy rate and would reward removing common-phenotype copies. The prediction is a frequency-by-intervention interaction: augmentation or capacity limits cut copy scores for modal patients but not for the rarest quartile, so between-stratum risk ratios widen even as the dataset-level rate falls.</p>
+<p>Confirming it requires per-patient copy and membership scores stratified by phenotype frequency, including intersecting strata as urged in fairness work <a class="cite" href="#ref-3" data-ref="ref-3">3,4</a>. Proportional reductions across strata and no association between phenotype frequency and attack success would falsify the hypothesis.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Aggregate attacks hide individual patient risk</span></summary><div class="ev-body"><div class="prose"><p>Knolle et al. audited medical diagnostic AI at the level of individual patients rather than datasets. Membership inference attacks, which test whether a given patient&#x27;s data were used in training, achieved near-perfect success rates for individual patients even when the aggregate attack performance did not substantially deviate from random guessing. The number of patients with high attack success increased substantially with model capacity. Patients in under-represented groups, stratified by disease status, self-reported race, insurance, sex or imaging protocol, faced disproportionately high attack success. The authors conclude that aggregate privacy metrics can severely underestimate individual privacy risk <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Diffusion models copy a large share of patient data</span></summary><div class="ev-body"><div class="prose"><p>Dar et al. trained unconditional latent diffusion models on several patient imaging datasets and detected memorisation with a self-supervised copy-detection approach. They report that approximately 37.2% of patient data were detected as memorised and 68.7% of synthetic samples were identified as copies of patient data. Latent diffusion models were more susceptible to memorisation than autoencoders and generative adversarial networks while producing higher-quality synthetic images. Data augmentation during training, smaller architecture size and larger datasets reduced memorisation, whereas overtraining enhanced it. All rates reported are dataset-level averages, not stratified by patient characteristics <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Why rare phenotypes should carry the risk</span></summary><div class="ev-body"><div class="prose"><p>Memorisation is expected where a record occupies a low-density region of the learned distribution; rare diseases, uncommon imaging protocols and intersecting under-represented attributes define such regions. Fairness analyses of clinical AI document bias entering through data acquisition, genetic variation and labelling variability and note that model assessments have so far been stratified across subpopulations <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, while intersectionality theory holds that individuals sit in interacting systems of disadvantage that single-axis group comparisons miss <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Synthetic cancer genomes are validated by concordance with a downstream classifier and donor privacy is asserted rather than quantified per donor <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Deep networks learn multi-level representations from large datasets <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, and the same capacity growth raised the number of high-risk patients in <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Phenotype frequency is not directly observable and must be proxied by label counts, embedding density or subgroup membership; a negative association with a proxy could reflect label noise rather than rarity per se.</li><li>Patient-level membership inference scores depend on the attacker&#x27;s shadow-model design and on how many records each patient contributes; repeat-scan patients could appear high-risk simply because they have more, and more similar, records.</li><li>Copy detection with a self-supervised similarity measure may flag near-duplicates from the same scanner or protocol rather than identity-revealing memorisation, confounding rarity with acquisition artefacts.</li><li>The hypothesis is drawn from diagnostic imaging and may not transfer to single-cell or genomic generative models, where the covariate analogous to phenotype frequency is defined differently.</li><li>Large tertiary-centre cohorts over-represent rare conditions relative to the population, so the rare quartile in one training set may be common in another.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Do copy scores and membership-inference scores for the same patient correlate across strata after conditioning on scan count and scanner protocol?</li><li>Does frequency-balanced sampling of the training cohort equalise per-patient copy risk at fixed dataset size?</li><li>Can a per-patient risk score computed before training predict which records a diffusion model will copy?</li><li>Does the same rarity gradient appear in single-cell transcriptomic generators trained on atlas data?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>MIMIC-CXR: de-identified chest radiographs and reports with view and scanner metadata.</span></li><li><span>CheXpert: chest X-ray dataset with labelled observations and uncertainty labels suitable for phenotype-frequency strata.</span></li><li><span>The Cancer Imaging Archive (TCIA): multi-institution imaging collections with diagnosis and demographic metadata.</span></li><li><span>fastMRI: raw k-space and reconstructed MRI data for public knee and brain cohorts.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Disparate privacy risks from medical AI</span> <span class="rm">Knolle MA, Menten MJ, Jungmann F et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10688-0" rel="noopener">doi:10.1038/s41586-026-10688-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42343130/" rel="noopener">PMID 42343130</a></li><li id="ref-2"><span class="rt">Unconditional latent diffusion models memorize patient imaging data</span> <span class="rm">Dar SUH, Seyfarth M, Ayx I et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01468-8" rel="noopener">doi:10.1038/s41551-025-01468-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40790276/" rel="noopener">PMID 40790276</a></li><li id="ref-3"><span class="rt">Algorithmic fairness in artificial intelligence for medicine and healthcare</span> <span class="rm">Chen RJ, Wang JJ, Williamson DFK et al. · <em>Nature biomedical engineering</em> · 2023.</span> <a href="https://doi.org/10.1038/s41551-023-01056-8" rel="noopener">doi:10.1038/s41551-023-01056-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37380750/" rel="noopener">PMID 37380750</a></li><li id="ref-4"><span class="rt">Translating Intersectionality to Fair Machine Learning in Health Sciences</span> <span class="rm">Lett E, La Cava WG · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00651-3" rel="noopener">doi:10.1038/s42256-023-00651-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37600144/" rel="noopener">PMID 37600144</a></li><li id="ref-5"><span class="rt">In silico generation of synthetic cancer genomes using generative AI</span> <span class="rm">Díaz-Navarro A, Zhang X, Jiao W et al. · <em>Cell genomics</em> · 2025.</span> <a href="https://doi.org/10.1016/j.xgen.2025.100969" rel="noopener">doi:10.1016/j.xgen.2025.100969</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40803317/" rel="noopener">PMID 40803317</a></li><li id="ref-6" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>data privacy</span><span>membership inference</span><span>generative models</span><span>fair machine learning</span><span>medical imaging</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-46/index.html"><span class="no">MAT-49-46</span><span class="rt">A single differential-privacy budget protects the majority and penalises the minority in omics models</span></a><a class="f-mat" href="../MAT-49-48/index.html"><span class="no">MAT-49-48</span><span class="rt">Synthetic biomedical data buy downstream accuracy in proportion to donor-level copying</span></a><a class="f-mat" href="../MAT-49-44/index.html"><span class="no">MAT-49-44</span><span class="rt">Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups</span></a><a class="f-mat" href="../MAT-49-47/index.html"><span class="no">MAT-49-47</span><span class="rt">Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-44/index.html"><span class="dir">← Previous</span><span class="ttl">Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups</span></a>
+      <a class="next" href="../MAT-49-46/index.html"><span class="dir">Next →</span><span class="ttl">A single differential-privacy budget protects the majority and penalises the minority in omics models</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

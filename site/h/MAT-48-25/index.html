@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Policies trained on one legged body rarely transfer. Dynamic similarity suggests a shared vocabulary: conditioning a policy on Froude number and limb-length-normalised stiffness should give zero-shot transfer across bodies differing in size, posture or limb length, while joint-angle-conditioned poli">
+<meta property="og:title" content="Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-25/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-25</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer</h1>
+      <p class="lede">Policies trained on one legged body rarely transfer. Dynamic similarity suggests a shared vocabulary: conditioning a policy on Froude number and limb-length-normalised stiffness should give zero-shot transfer across bodies differing in size, posture or limb length, while joint-angle-conditioned policies should fail.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Cross-embodiment learning is a central aim of embodied AI: one policy for many bodies. If a few dimensionless locomotion numbers are the right shared abstraction, robot foundation models could pool data across quadrupeds, humanoids and morphing robots and deploy new bodies without retraining. It would also give a clear failure criterion, namely bodies whose dimensionless groups match but whose actuator limits do not, and connect robot learning to decades of comparative biomechanics.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-25</span>A locomotion policy conditioned on dimensionless numbers (Froude number, limb-length-normalised stiffness) will transfer zero-shot to legged bodies differing in size, posture or limb length when those numbers match, whereas one conditioned on joint angles or actuator commands will degrade with mismatch. Bodies that reshape their limbs will switch gaits where the dimensionless group crosses the same boundary.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Legged robots rarely share controllers. The highly compliant quadruped eBert, for instance, possesses six nonlinear normal modes whose resonances emerge from gravity, inertia and elasticity; with black-box optimisation of step length each mode became a distinct gait of different speed, largely transferring to hardware <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Animals likewise tune posture and stiffness to use resonance and reduce active control <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Gaits therefore appear set by body mechanics, captured by dimensionless groups such as the Froude number (speed squared over gravity times leg length), not by joint angles.</p>
+<p>Visuomotor Jacobian fields learned from random commands viewed by one camera give accurate closed-loop control of manipulators differing in actuation, materials and cost, but each field is fitted per robot <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Robots that change their own body make this harder: growable bone-mimetic linkages reduce a humanoid&#x27;s height to 36% and width to 61% and switch crawling on, moving 1122 times faster than motors or soft actuators alone <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, while adaptive morphogenesis reshapes limbs and shifts gaits between land and water, with gait, limb shape and medium jointly governing cost of transport <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Robot-learning reviews call for shared abstractions exchanged without retraining <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>Dimensionless numbers, we conjecture, are that abstraction. Neuromechanical fly models with vision, olfaction, ascending feedback and complex terrain <a class="cite" href="#ref-5" data-ref="ref-5">5</a> allow body scale and mechanics to be varied with controller architecture fixed. The decisive experiment trains one policy on several simulated bodies with dimensionless conditioning and tests it on a held-out body.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Gaits emerge from gravity, inertia and elasticity</span></summary><div class="ev-body"><div class="prose"><p>In eBert, a highly compliant quadruped, six nonlinear normal modes were identified with new theoretical tools and validated in simulation and hardware <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Black-box optimisation of step length showed that each nonlinear normal mode naturally develops into a distinct gait with different speeds, and this mapping largely transferred to the robotic hardware <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The authors describe animals tuning posture and muscle stiffness to exploit mechanical resonance and reduce the need for active control, and offer a design route in which nonlinear dynamics are made predictable during design so that multi-gait locomotion emerges from resonance rather than from dedicated controllers <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. If gait identity is a property of the mechanical body, dimensionless descriptions of that body should travel across bodies.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Each robot is still learned as its own system</span></summary><div class="ev-body"><div class="prose"><p>A deep network can map a single camera&#x27;s video of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the actuators, enabling accurate closed-loop control and recovery of causal dynamic structure across manipulators that differ in actuation, materials, fabrication and cost <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The method requires no assumptions about materials, actuation or sensing and is trained without expert intervention from random commands. However, it is still fitted per robot, and the review of robot learning notes that today&#x27;s policies are hard to inspect, correct or reuse, proposing that the next decade should exchange knowledge through shared abstractions without retraining for every change <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Bodies that change size and posture on demand</span></summary><div class="ev-body"><div class="prose"><p>GrowHR uses bone-mimetic linkages with up to 315% extensibility, weighing 350 grams, that allow a 4.5-kilogram soft humanoid to reduce its height to 36% and its width to 61% to traverse tight spaces <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Combining growable links with servomotors lets it switch to crawling mode and move 1122 times faster than with motors or soft actuators alone, and its deformable legs store and release elastic energy under load <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. A turtle-inspired robot using adaptive morphogenesis augments limb shape and shifts gaits for land, water and the transition zones between them, with gait, limb shape and environmental medium jointly governing cost of transport <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Body mechanics can be programmed into material itself: 3D-printed ferromagnetic domains give one soft sheet the functions of crawler, roller and catcher, with actuation orders of magnitude faster and more powerful than earlier printed active materials <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Neuromechanical models allow controlled body variation</span></summary><div class="ev-body"><div class="prose"><p>NeuroMechFly v2 expands Drosophila neuromechanical modelling to include vision, olfaction, ascending motor feedback and complex terrains navigated using leg adhesion <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. The authors build controllers that use ascending feedback for path integration and head stabilisation, train a controller by reinforcement learning for a multimodal navigation task, and model odour-plume navigation and fly-to-fly following with a connectome-constrained visual network. Because geometry, actuation and sensor feedback are explicit and adjustable, such models allow body length, stiffness and mass to be varied while controller architecture is fixed, which is what a test of dimensionless transfer across a very different body plan requires <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Dimensionless matching can be satisfied only at the price of unrealistic actuator requirements: doubling leg length at matched Froude number doubles speed, which may exceed torque or power limits, so transfer failure could reflect saturation rather than a wrong abstraction.</li><li>Froude-number similarity is long established in biomechanics; large multi-embodiment policy training may already learn equivalent normalisation implicitly from data, in which case explicit conditioning would bring little gain.</li><li>Dimensionless groups omit shape and contact details such as leg number, foot geometry, friction and mass distribution, which can change stability limits between bodies that share the same Froude number and stiffness ratio.</li><li>The eBert mode-to-gait result was shown mostly in simulation and largely transferred to hardware [1]; real actuators add latency, backlash and compliance that break exact dynamical scaling.</li><li>A null result on zero-shot transfer would not falsify the broader claim, because imperfectly matched bodies would still test the monotonic relation between mismatch and degradation rather than the zero-mismatch case.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Train one policy across several simulated legged bodies with dimensionless conditioning and evaluate zero-shot on a held-out body that differs by a factor of two in length with matched Froude number and normalised stiffness.</li><li>On eBert and on a scaled or posture-modified clone, test whether gait boundaries collapse onto single curves in the plane of Froude number and normalised stiffness.</li><li>Compare data efficiency when learning a new body&#x27;s gait from scratch, with dimensionless conditioning, or with per-body Jacobian fields.</li><li>Does a policy trained in the fly model transfer to a small legged robot at matched Froude number, and where does transfer break between body plans?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Nonlinear normal mode and gait data for the eBert robot [T02453]</span></li><li><span>NeuroMechFly v2 open neuromechanical simulator and its modules [T03052]</span></li><li><span>Visuomotor Jacobian field training videos for diverse robots [X10261]</span></li><li><span>Design and gait data for the growable humanoid and adaptive-morphogenesis robots [X19703, X13667]</span></li><li><span>Open-source physics simulators with legged robot models, such as MuJoCo, for generating scaled bodies</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Exploring nonlinear body oscillations for natural quadruped gaits</span> <span class="rm">Schmidt A, Calzolari D, Sachtler A et al. · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01320-x" rel="noopener">doi:10.1038/s42256-026-01320-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43106837/" rel="noopener">PMID 43106837</a></li><li id="ref-2"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-3"><span class="rt">Bioinspired growable humanoid robot with bone-mimetic linkages for versatile mobility</span> <span class="rm">Liu H, Yang Y, Wang T et al. · <em>Science advances</em> · 2026.</span> <a href="https://doi.org/10.1126/sciadv.aea2831" rel="noopener">doi:10.1126/sciadv.aea2831</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41576159/" rel="noopener">PMID 41576159</a></li><li id="ref-4"><span class="rt">Multi-environment robotic transitions through adaptive morphogenesis</span> <span class="rm">Baines R, Patiballa SK, Booth J et al. · <em>Nature</em> · 2022.</span> <a href="https://doi.org/10.1038/s41586-022-05188-w" rel="noopener">doi:10.1038/s41586-022-05188-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36224418/" rel="noopener">PMID 36224418</a></li><li id="ref-5"><span class="rt">NeuroMechFly v2: simulating embodied sensorimotor control in adult Drosophila</span> <span class="rm">Wang-Chen S, Stimpfling VA, Lam TKC et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02497-y" rel="noopener">doi:10.1038/s41592-024-02497-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39533006/" rel="noopener">PMID 39533006</a></li><li id="ref-6"><span class="rt">Robot learning: From the decade of action to the decade of interaction</span> <span class="rm">Xu D, Zhu Y, Song S et al. · <em>Science robotics</em> · 2026.</span> <a href="https://doi.org/10.1126/scirobotics.aej9312" rel="noopener">doi:10.1126/scirobotics.aej9312</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43159454/" rel="noopener">PMID 43159454</a></li><li id="ref-7" class="classic"><span class="rt">Printing ferromagnetic domains for untethered fast-transforming soft materials.</span> <span class="rm">Kim Y, Yuk H, Zhao R et al. · <em>Nature</em> · 2018.</span> <a href="https://doi.org/10.1038/s41586-018-0185-0" rel="noopener">doi:10.1038/s41586-018-0185-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29899476/" rel="noopener">PMID 29899476</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>embodied AI</span><span>legged locomotion</span><span>cross-embodiment transfer</span><span>dynamic similarity</span><span>robot learning</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-19/index.html"><span class="no">MAT-48-19</span><span class="rt">Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises</span></a><a class="f-mat" href="../MAT-48-21/index.html"><span class="no">MAT-48-21</span><span class="rt">Redundancy for sensing-free legged transport scales with terrain correlation length, not roughness</span></a><a class="f-mat" href="../MAT-48-26/index.html"><span class="no">MAT-48-26</span><span class="rt">Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them</span></a><a class="f-mat" href="../MAT-48-24/index.html"><span class="no">MAT-48-24</span><span class="rt">Real-time AI surgical guidance narrows skill gaps by substitution, not learning, unless faded</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-24/index.html"><span class="dir">← Previous</span><span class="ttl">Real-time AI surgical guidance narrows skill gaps by substitution, not learning, unless faded</span></a>
+      <a class="next" href="../MAT-48-26/index.html"><span class="dir">Next →</span><span class="ttl">Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

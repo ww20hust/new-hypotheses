@@ -553,7 +553,8 @@ def build_methods():
     n_papers = CORPUS_STATS.get('total', 0)
     years = collections.Counter()
     for k, v in js.items():
-        for y, c in (v.get('years') or {}).items(): years[y] += c
+        for y, c in (v.get('years') or {}).items():
+            if y <= '2026': years[y] += c  # drop a handful of mislabelled 2027 records
     year_bars = ''.join(f'<div class="bar-row"><div class="nm"><span>{y}</span></div><div class="bar-track"><i style="width:{c / max(years.values()) * 100:.1f}%"></i></div><div class="val">{c:,}</div></div>' for y, c in sorted(years.items()))
     field_bars_map = collections.defaultdict(list)
     for k, v in js.items(): field_bars_map[v.get('field', 'other')].append((k, v['n']))

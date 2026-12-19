@@ -1,0 +1,614 @@
+{
+  "chapter": "data-computation-methods",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MAT-49-19",
+      "refs": [
+        "T02455",
+        "X03398",
+        "X03784",
+        "X11541",
+        "K00191",
+        "H00908"
+      ],
+      "title": "Noise-limited single-cell representation learning scales non-monotonically in cells per donor",
+      "card_short": "Noise floor bends single-cell scaling",
+      "card_text": "In noise-limited single-cell transcriptome models, test error should first fall and then rise as more cells are added from the same donors once a modality-specific noise floor is reached; adding new donors, not more cells per donor, should keep improving it.",
+      "significance_if_true": "Scaling laws are now used to decide how much data and compute to spend on biological foundation models. If measurement-noise-limited modalities have a peak in their learning curves, adding more cells from the same specimens is not merely wasteful but harmful, and the modest size of noise-limited transcriptomic models would reflect the data-generating process rather than modelling choices [1]. The result would give a quantitative rule for when to sequence new donors instead of sequencing deeper, and would explain why protein and gene-expression models obey different scaling behaviour.",
+      "conjecture": "Single-cell transcriptome models should show a non-monotonic test-error curve in cells per donor: beyond the noise floor, adding cells from existing donors should raise error while new donors lower it. The peak should be predictable from the measured logarithmic noise-scaling exponent and per-cell signal-to-noise ratio, and absent in noise-tolerant modalities such as protein sequences.",
+      "summary": "Scaling studies usually assume that more data lower test error monotonically. Gowri et al. fitted more than 2,000 representation-learning models across gene-expression, sequence and image data and found that measurement noise defines a distinct, logarithmically scaling axis of performance: protein-sequence representations tolerated error rates typical of modern sequencing, whereas single-cell transcriptomic models remained noise-limited at current signal-to-noise ratios, and transformers were more noise-robust but less performant than variational autoencoders [1].\n\nSeparately, the statistical mechanics of kernel regression and infinitely wide networks shows that more data can impair generalisation when targets are noisy or not expressible by the kernel, producing non-monotonic learning curves with possibly many peaks [2]. The new claim is that the same comparison between noise and task structure flips the marginal value of data in noise-limited biological modalities.\n\nThe prediction is testable by re-splitting public atlases by donor and sequencing depth. The proposed hidden variable is a cross-field import: measurement-noise floors familiar from single-cell omics since early droplet barcoding [5], and from the variability-dependent error sensitivity of human sensorimotor adaptation under high perturbation variance [6], are what kernel theory says reverses the sign of the marginal value of data. Benchmarking 12 scRNA-seq simulators against 35 experimental datasets showed that simulators differ in preserving biological signal and distribution heterogeneity [3], so simulated noise is a controllable test variable.",
+      "evidence": [
+        {
+          "heading": "Noise is a separate scaling axis",
+          "text": "Gowri et al. fitted more than 2,000 representation-learning models across gene-expression, sequence and image data and scored performance by mutual information with auxiliary signals. Noise scaled logarithmically rather than as a power law and defined a distinct axis along which performance improves [1]. Protein-sequence representations tolerated error rates seen in modern sequencing, whereas single-cell transcriptomic models remained noise-limited at current signal-to-noise ratios; within transcriptomic models, transformer-based models were more noise-robust but less performant than variational autoencoders [1]."
+        },
+        {
+          "heading": "Kernel theory permits non-monotonic learning curves",
+          "text": "Canatar et al. derived an analytical expression for generalisation error applicable to any kernel and data distribution, showed that kernel regression has an inductive bias toward explaining data with simple functions, and characterised whether a kernel is compatible with a task [2]. When data are noisy or not expressible by the kernel, more data may impair generalisation, producing non-monotonic learning curves with possibly many peaks [2]. The theory applies to kernel regression, which also describes infinitely wide neural networks."
+        },
+        {
+          "heading": "Public simulators make noise an experimental variable",
+          "text": "In SimBench, 12 scRNA-seq simulation methods were evaluated through 35 experimental datasets with a kernel density estimation measure and a panel of data properties covering biological-signal fidelity, scalability and applicability. The benchmark uncovered performance differences among methods, showed varying difficulty in simulating particular data characteristics and identified limitations including maintaining heterogeneity of distribution [3]. Human sensorimotor adaptation similarly depends on the variance of past errors: with high perturbation variance, implicit adaptation decreased through reduced error sensitivity rather than forgetting [6]."
+        },
+        {
+          "heading": "Why rare and noisy data can mislead",
+          "text": "High-throughput droplet barcoding of thousands of individual cells for RNA sequencing was notable for a surprisingly low noise profile and was used to unpack population structure in mouse embryonic stem cells [5]. Measurement noise from molecular undersampling and sequencing error has remained a limit for such data [1]. In recursive training, where models learn from their own outputs, the tails of the original content distribution vanish first, an effect shown for language models, variational autoencoders and Gaussian mixtures [4] and caused by training on data that do not carry new information about the tails."
+        }
+      ],
+      "limitations": [
+        "Donor-level batch effects co-vary with sequencing depth: apparent non-monotonicity may reflect the technical quality of donors sequenced more deeply rather than a noise floor.",
+        "Fixed-epoch budgets mean that more cells per donor give fewer gradient steps per cell, which alone can raise test error; the test must equalise optimiser steps or schedules across data-volume arms.",
+        "The noise-scaling law was defined with mutual information against auxiliary signals [1]; whether it transfers to discrete downstream labels and clinical endpoints is untested.",
+        "Feature-learning encoders could evade a prediction derived for fixed-kernel regression [2], for example by down-weighting noisy directions.",
+        "Shared cell lines or donors across public atlases can leak test information and invert apparent curves."
+      ],
+      "followups": [
+        "Sweep cells per donor and donor count factorially in a public atlas at matched sequencing depth and matched optimiser steps, and locate the peak as a function of estimated per-cell signal-to-noise ratio.",
+        "Estimate an effective kernel or feature spectrum at each data volume to test whether the peak coincides with a shift in how the model learns from the data.",
+        "Repeat the sweep in a simulator whose noise model is calibrated to the dataset [3] to separate measurement noise from biological variability.",
+        "Test whether the predicted peak is absent for protein-sequence representations and imaging models that tolerate noise [1]."
+      ],
+      "data_sources": [
+        "CZ CELLxGENE Census (human and mouse single-cell atlases with donor and assay metadata)",
+        "Human Cell Atlas and Tabula Sapiens (tissue atlases with donor-level identifiers and sequencing depth)",
+        "GTEx single-cell and single-nucleus data (tissue-matched donors across modalities)",
+        "NeMO Archive and Sequence Read Archive (raw reads for re-quantification at controlled depth)",
+        "SimBench R packages and the 35 scRNA-seq datasets curated by Cao et al. [3]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "scaling laws",
+        "representation learning",
+        "single-cell genomics",
+        "measurement noise",
+        "generalisation theory"
+      ],
+      "bridge": "Molecular & Cellular Life: single-cell omics noise floor (UMI depth) caps scaling",
+      "related": [
+        "MAT-49-21"
+      ]
+    },
+    {
+      "id": "MAT-49-20",
+      "refs": [
+        "X11432",
+        "X07208",
+        "X24869",
+        "X04538",
+        "K00054",
+        "N01110"
+      ],
+      "title": "Loss of plasticity in continual deep learning is presaged by collapse of the average gradient outer product",
+      "card_short": "Plasticity loss tracks AGOP collapse",
+      "card_text": "Continual learners lose trainability as their average gradient outer product (AGOP) collapses toward a low-rank, old-task subspace. AGOP effective rank should fall before new-task learning slows, and interventions that preserve it (uncertainty-scaled updates, reinitialising low-use units) should preserve plasticity.",
+      "significance_if_true": "Continual learning, fine-tuning of foundation models and online scientific modelling all assume that a network that learned one task can learn the next. Standard deep networks fail this test, gradually losing the ability to learn until they perform no better than shallow models. Identifying an observable precursor, the loss of spectral richness in the learner's feature structure, would turn plasticity from an outcome into a quantity that can be monitored, predicted from early diagnostics and repaired by design. If rank-preserving interventions are sufficient for plasticity, continual-learning methods can be compared by a single mechanistic criterion rather than case by case.",
+      "conjecture": "In continual deep learning, loss of plasticity is preceded by collapse of the average gradient outer product (AGOP) toward a low-rank, early-task-dominated subspace: its effective rank should fall before new-task learning slows, and interventions that preserve AGOP effective rank (uncertainty-scaled updates, reinitialising low-use units) should preserve plasticity while those that do not fail.",
+      "summary": "The multilayer representation learners trained by backpropagation [5] are typically used in two phases, one in which weights are updated and one in which they are held fixed. Dohare et al. showed that this recipe fails in continual-learning settings: standard deep-learning methods gradually lose plasticity on ImageNet and in reinforcement-learning problems until they learn no better than a shallow network. Plasticity was maintained indefinitely only by algorithms that continually inject diversity, such as continual backpropagation, which randomly reinitialises a small fraction of less-used units [1].\n\nTwo independent lines of work suggest what the lost state variable is. Bayesian continual learning scales each parameter's learning by its uncertainty, mitigating forgetting while maintaining plasticity without explicit task boundaries [2], mirroring the proposal that synapses set learning rates by their uncertainty, with more uncertain weights learning faster [6]. Separately, the average gradient outer product (AGOP) was shown to capture the features learned by convolutional networks, transformers, multilayer perceptrons and recurrent networks [3], and gradient descent itself preferentially creates representations sensitive to the common features of the data [4].\n\nThe new claim is that plasticity tracks the spectral richness of the AGOP. If the AGOP becomes concentrated on a low-rank subspace aligned with old tasks, gradients on new tasks are dominated by directions that no longer vary. Nothing in the loss curves reveals this until learning slows, so AGOP effective rank is proposed as an observable precursor and as the common target of two unrelated repairs.",
+      "evidence": [
+        {
+          "heading": "Plasticity loss and its prevention by diversity injection",
+          "text": "On the classic ImageNet dataset and across reinforcement-learning problems, standard deep-learning methods gradually lost plasticity in continual-learning settings until they learned no better than a shallow network. Plasticity was maintained indefinitely only by algorithms that continually inject diversity into the network, including continual backpropagation, a variation of backpropagation in which a small fraction of less-used units are continually and randomly reinitialised [1]. The deficit therefore lies in the state of units rather than in the task or objective."
+        },
+        {
+          "heading": "Uncertainty-scaled updates maintain plasticity",
+          "text": "MESU, a Bayesian update rule that scales each parameter's learning by its uncertainty, mitigated forgetting while maintaining plasticity without explicit task boundaries across image-classification benchmarks, and on 200 sequential Permuted-MNIST tasks it surpassed established synaptic-consolidation methods in final accuracy, ability to learn late tasks and out-of-distribution detection [2]. Its normative biological analogue is that synaptic weights carry error bars and use their uncertainty to adjust learning rates, with more uncertain weights having higher learning rates [6]."
+        },
+        {
+          "heading": "AGOP is a measurable signature of learned features",
+          "text": "AGOP provided a unifying mechanism that characterised feature learning in convolutional networks, transformers, multilayer perceptrons and recurrent networks, and, being backpropagation-free, it enabled kernel machines that cannot identify task-specific features a priori to learn them [3]. Gradient-descent learning in neural networks also preferentially creates representations more sensitive to common features, in both supervised and unsupervised objectives, a hallmark of efficient coding [4]. The AGOP spectrum is therefore a direct, computable measure of the task-relevant structure a network currently has available for new learning."
+        }
+      ],
+      "limitations": [
+        "AGOP is defined from gradients over a training distribution [3]; in continual learning that distribution changes with every task, so a single time-varying AGOP estimate could conflate task shift with loss of capacity.",
+        "Effective rank can fall simply because representations sparsify, which need not be harmful; rank-based accounts must be tested against accuracy-matched controls and against rank-matched random networks.",
+        "Uncertainty-scaled rules [2,6] change both step size and gradient direction, so any coupling between plasticity and AGOP rank may be correlational unless the update is held fixed.",
+        "The continual-backpropagation evidence comes largely from ImageNet-scale sequential tasks and small reinforcement-learning benchmarks [1]; the direction of the effect could differ in transformers or normalised networks.",
+        "Alternative explanation: the apparent collapse of AGOP is an artefact of decaying learning rates or shrinking gradient norms rather than an intrinsic loss of feature dimension."
+      ],
+      "followups": [
+        "Track per-layer AGOP effective rank across a sequential benchmark such as permuted-input or class-incremental ImageNet and test the lead-lag relation between rank decline and slower new-task learning.",
+        "Apply continual backpropagation and MESU in the same sequential setting and run a mediation analysis of how much plasticity is explained by preserved AGOP rank.",
+        "Construct an intervention that restores AGOP rank with random feature directions, or preserves plasticity without restoring rank; either outcome discriminates rank per se from feature relevance.",
+        "Test whether uncertainty-scaled updates [2] preferentially move weights whose AGOP directions are weak, as the hypothesis predicts."
+      ],
+      "data_sources": [
+        "ImageNet (ILSVRC) and sequential-task protocols derived from it, as in [1]",
+        "Permuted-MNIST and Split CIFAR-100 continual-learning benchmarks",
+        "Public implementations and checkpoints of continual backpropagation [1] and MESU [2]",
+        "Standard deep reinforcement-learning environments used for plasticity tests [1]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "continual learning",
+        "plasticity",
+        "feature learning",
+        "optimisation",
+        "deep learning theory"
+      ],
+      "bridge": "Brain, Mind & Behaviour: Bayesian synaptic metaplasticity (uncertainty sets learning rate)",
+      "related": [
+        "MAT-49-24",
+        "MAT-49-21"
+      ]
+    },
+    {
+      "id": "MAT-49-21",
+      "refs": [
+        "X08230",
+        "X24869",
+        "X03398",
+        "X20512",
+        "K00118",
+        "N02885"
+      ],
+      "title": "Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale",
+      "card_short": "Bond concepts need feature learning",
+      "card_text": "Interatomic potentials that recover bond-dissociation energies do so because they learn bond-local features, not merely because they are scaled up. Models matched on force accuracy but held in the lazy, kernel-like regime should not acquire chemical concepts.",
+      "significance_if_true": "Machine-learning interatomic potentials now reach near-quantum accuracy and scale predictably with data and model size, and their use for reactive chemistry, catalysis and drug design depends on whether they represent chemically meaningful quantities such as bond energies or merely interpolate. Showing that interpretable chemistry is a property of the feature-learning regime would replace a vague promise of emergence with scale by a testable training criterion, and would tell practitioners when a cheaper or larger model can be trusted to extrapolate to transition states and unusual bonding.",
+      "conjecture": "In machine-learning interatomic potentials, recovery of bond-dissociation-energy concepts is a property of the rich feature-learning regime, not of scale: models matched on force accuracy but trained in the lazy, kernel-like regime should miss bond-energy structure, and the alignment of their average gradient outer product with bond-local directions should predict bond-energy accuracy.",
+      "summary": "Hattori et al. showed that an E(3)-equivariant machine-learning interatomic potential (Allegro), trained on SPICE2, a dataset of stable molecular structures, learns local bond information without direct supervision of bond properties. An edge-wise energy-decomposition framework produced bond-dissociation energy estimates for archetypal bond types that agree quantitatively with literature values, were consistent across models trained on organic and inorganic data, and shifted when a hybrid training set improved transition-state energy prediction [1].\n\nWhy such concepts should appear is unclear. Kernel regression, which also describes infinitely wide neural networks, has an inductive bias toward simple functions and a generalisation error governed by task-model alignment [3]. In contrast, the average gradient outer product (AGOP) captures the features that finite networks actually learn across architectures [2], and networks in the rich regime privilege task-relevant over irrelevant features, unlike lazy learners built on random projections [6].\n\nThe hypothesis is that bond-energy concepts are a marker of the rich regime. A wide potential inside its kernel regime can still fit forces accurately, so aggregate accuracy cannot distinguish regimes; AGOP alignment with bond-local structure can. The claim goes beyond [1] by predicting a dissociation: two potentials with equal force error should differ in extracted bond-dissociation energies, and training changes that alter the regime should move bond-energy accuracy in the direction predicted by AGOP alignment.",
+      "evidence": [
+        {
+          "heading": "A potential acquires bond concepts without supervision",
+          "text": "Trained on SPICE2 stable molecular structures, an E(3)-equivariant machine-learning interatomic potential was analysed with an edge-wise emergent energy-decomposition framework that combines edge-wise energy contributions, their distributions and information entropy. Estimated bond-dissociation energies for archetypal bond types agreed quantitatively with literature values, were consistent across models trained on organic and inorganic datasets, and the bond representations were reshaped by hybrid training data that improved transition-state energy prediction [1]."
+        },
+        {
+          "heading": "Kernel limits and spectral bias",
+          "text": "Generalisation error in kernel regression can be derived analytically for any kernel and data distribution; the kernel has an inductive bias toward explaining data with simple functions, and the theory characterises whether a kernel is compatible with a learning task [3]. The same theory describes infinitely wide neural networks and allows more data to hurt when data are noisy or not expressible by the kernel, a limit in which task-specific concepts cannot form by construction [3]."
+        },
+        {
+          "heading": "AGOP captures learned features",
+          "text": "AGOP provided a unifying mechanism that characterised feature learning in convolutional networks, transformers, multilayer perceptrons and recurrent networks and, without backpropagation, turned kernel machines that could not identify task-specific features into feature learners [2]. It is therefore a direct, computable measure of whether a trained potential has moved from fitting a fixed feature map to learning new features from the data."
+        },
+        {
+          "heading": "Rich versus lazy coding; scaling is not decisive",
+          "text": "Networks solving context-dependent tasks trade a fast lazy solution based on random projections against a slower, more robust rich solution whose units acquire structured representations privileging relevant features; human and macaque prefrontal data were consistent with rich coding [6]. In another domain, scaling network size from 1.2 to 42 million parameters, with more than 100 million motion frames and 21,000 GPU hours, improved performance steadily [4], a pattern compatible with either regime. Atomically detailed MD simulations are the practical setting for which learned potentials are developed [5]."
+        }
+      ],
+      "limitations": [
+        "Bond-dissociation energies in [1] were extracted by edge-wise decomposition of one architecture (Allegro) on SPICE2; without an independent reactive dataset or experimental bond energies they may be properties of the decomposition rather than of the model.",
+        "Matching rich and lazy models on force accuracy is difficult because richer models usually also have larger gradient norms; the alignment-accuracy relation could be confounded with effective learning rate.",
+        "AGOP for an E(3)-equivariant potential must be computed on covariant gradients and may be dominated by symmetry directions rather than bond-local ones.",
+        "SPICE2 contains stable molecules only; transfer to transition states or unusual bonding may obey a different regime boundary.",
+        "Alternative explanation: emergent bond energies reflect the known correlation of local atomic energies with bond order in the density-functional reference used for training, independent of feature learning."
+      ],
+      "followups": [
+        "Train the same E(3)-equivariant architecture across widths and learning rates that interpolate from lazy to rich, match force error, and compare edge-decomposition and AGOP-probed bond energies.",
+        "Repeat the analysis on a reactive dataset containing bond breaking and transition states to test whether the rich regime is required for transfer to rare bond types.",
+        "Test whether AGOP alignment predicts bond-energy error across architectures, from training-free kernel models to fully trained potentials.",
+        "Falsification test: a very wide potential in the lazy regime should still reproduce literature bond-dissociation energies if scale is sufficient."
+      ],
+      "data_sources": [
+        "SPICE2 molecular structures with quantum-mechanical energies and forces, as used in [1]",
+        "QM9 and MD17 public quantum-chemistry datasets of small molecules and conformers",
+        "Materials Project and OQMD for inorganic energetics and bond-length references",
+        "Public E(3)-equivariant potential checkpoints (e.g., Allegro, MACE) and training code for reanalysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "machine-learning potentials",
+        "feature learning",
+        "interpretability",
+        "generalisation theory",
+        "molecular simulation"
+      ],
+      "bridge": "Brain, Mind & Behaviour: lazy-versus-rich coding predicts whether concepts can form",
+      "related": [
+        "MAT-49-20",
+        "MAT-49-19"
+      ]
+    },
+    {
+      "id": "MAT-49-22",
+      "refs": [
+        "X11541",
+        "T00904",
+        "T00993",
+        "T01099",
+        "K00143",
+        "X08944"
+      ],
+      "title": "Tail retention and patient memorisation are coupled in generative medical imaging",
+      "card_short": "Collapse and memorisation share an axis",
+      "card_text": "Generative models that keep distribution tails under recursive training must place mass on individual records, so tail coverage and copy-detection memorisation should rise together; interventions that lower memorisation should accelerate collapse, and overtraining that raises it should delay collapse.",
+      "significance_if_true": "Regulators and hospitals increasingly propose synthetic medical images as privacy-preserving substitutes for real data, and the same providers feed generative models with synthetic data at scale. If the tendency to reproduce distribution tails and the tendency to copy individual patients are two faces of one density-estimation axis, then privacy audits and model-collapse audits measure the same underlying quantity. Policies that demand low memorisation rates would then predict faster degradation of synthetic training pipelines, and a quantifiable frontier would let both risks be traded explicitly rather than assumed to be independently minimisable.",
+      "conjecture": "In generative models trained on medical images, training-record memorisation (copy detection) and retention of distribution tails under recursive training should be positively coupled: interventions that lower memorisation (augmentation, smaller capacity, more data) should accelerate tail loss across synthetic generations, and overtraining that raises memorisation should delay it.",
+      "summary": "Shumailov et al. showed that indiscriminate use of model-generated content in training causes irreversible defects in which the tails of the original content distribution disappear, an effect they call model collapse and demonstrate for large language models, variational autoencoders and Gaussian mixture models [1].\n\nMedical image synthesis shows the opposite failure. Unconditional latent diffusion models memorised about 37.2% of patient data, and 68.7% of synthetic samples were identified as patient data copies; diffusion models were more susceptible than autoencoders and GANs yet had higher synthesis quality, augmentation, smaller architecture and larger datasets reduced memorisation, and overtraining enhanced it [2]. Patient-level membership inference can reach near-perfect success for individual patients even when aggregate attack performance is near chance, and high-risk patients become more numerous as model capacity rises [6]. Yet synthetic data can work: a retinal foundation model pretrained on about one million synthetic images and only 16.7% of the 904,170 real fundus images matched or exceeded RETFound on nine public datasets [3], and RNA-conditioned diffusion generated whole-slide image tiles that improved downstream models [4].\n\nThe hypothesis links the two. Both tail loss under recursion and record-level memorisation depend on how sharply probability mass concentrates on individual training records: a model that spreads mass over the empirical support keeps tails but copies records, whereas a smoother or lower-capacity model loses tails without copying. The interventions in [2] should therefore trade privacy against collapse protection.",
+      "evidence": [
+        {
+          "heading": "Model collapse removes distribution tails",
+          "text": "When models were trained on text they had themselves produced, Shumailov et al. found irreversible defects in which tails of the original content distribution disappear, and showed that the effect occurs in large language models, variational autoencoders and Gaussian mixture models. They portrayed it as a general property of learned generative models and argued that genuine human data will become more valuable as model-generated content spreads [1]."
+        },
+        {
+          "heading": "Memorisation in medical latent diffusion models",
+          "text": "Using a self-supervised copy-detection approach, Dar et al. detected about 37.2% of patient data as memorised and identified 68.7% of synthetic samples as copies of patient data across their imaging datasets. Latent diffusion models memorised more than autoencoders and generative adversarial networks while achieving higher synthesis quality; augmentation during training, smaller architecture size and larger datasets reduced memorisation, and overtraining enhanced it [2]."
+        },
+        {
+          "heading": "Synthetic pretraining that works",
+          "text": "A retinal foundation model pretrained first on about one million synthetic retinal images and then on only 16.7% of the 904,170 real-world fundus images required by RETFound performed as well or better than RETFound across nine public datasets and four diagnostic tasks; for diabetic-retinopathy grading it used 40% of the expert-annotated training data. The strategy also generalised to tuberculosis detection on chest radiographs [3]. Cascaded diffusion models generated whole-slide image tiles from RNA-sequencing profiles that preserved cell-type composition and improved models pretrained on them [4]."
+        },
+        {
+          "heading": "Concentrated, capacity-dependent privacy risk",
+          "text": "A patient-level audit found that membership inference attacks could achieve near-perfect success for individual patients even when aggregate performance was close to random guessing; the number of patients with high attack success increased substantially with model capacity, and under-represented groups by disease status, self-reported race, insurance, sex or imaging protocol faced disproportionately high attack success [6]. The clinical-imaging deep-learning tradition established by a single CNN trained end-to-end on 129,450 clinical images across 2,032 diseases and tested against 21 board-certified dermatologists [5] is the lineage to which current generative medical models belong."
+        }
+      ],
+      "limitations": [
+        "Collapse has been demonstrated for text and simple generative models [1]; whether the same tail loss appears in latent diffusion for images with augmented training is inferred rather than shown.",
+        "Tail retention is not quality: a model may keep macro-level class frequencies while losing within-class diversity, so the coupling may be weaker for conditional models than the hypothesis assumes.",
+        "Augmentation reduces memorisation [2] but also enlarges effective data; its net effect on recursive tail loss could be negative, so intervention contrasts must be tested across a factorial design rather than by single-variable comparisons.",
+        "Patient-level privacy audits [6] and copy detection [2] measure different constructs, membership inference versus near-duplicate generation, and their coupling may not be monotone across datasets with different patient-record multiplicity.",
+        "Data size is confounded with patient diversity in clinical datasets: adding more images from the same patients could raise memorisation while doing little for tails."
+      ],
+      "followups": [
+        "Run a factorial sweep (augmentation x model capacity x dataset size x epochs) on a public chest-radiograph or fundus dataset, measuring copy-detection memorisation and held-out tail coverage on rare findings for each setting.",
+        "Perform recursive-generation experiments in the style of [1] on the same checkpoints and test whether generations-to-tail-loss is longer for higher-memorisation models.",
+        "Test whether conditional or label-aware generation [3] breaks the coupling by preserving class tails without record-level copying.",
+        "Quantify a per-record mass-concentration index and test whether it mediates the association in both directions."
+      ],
+      "data_sources": [
+        "Public chest-radiograph datasets such as MIMIC-CXR, CheXpert and NIH ChestX-ray14 for diffusion training and copy detection",
+        "Retinal fundus datasets used in RETFound evaluations, including the nine public datasets cited in [3]",
+        "TCGA and TCIA whole-slide images for RNA-conditioned tile generation [4]",
+        "Open checkpoints and training code for latent diffusion models on medical images [2]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "generative models",
+        "model collapse",
+        "memorisation",
+        "medical imaging",
+        "privacy"
+      ],
+      "bridge": "Biomedicine: patient-level membership-inference audits of medical imaging models",
+      "related": [
+        "MAT-49-23"
+      ]
+    },
+    {
+      "id": "MAT-49-23",
+      "refs": [
+        "T02482",
+        "X07565",
+        "T03108",
+        "C14552",
+        "K00143",
+        "X04643",
+        "T00904"
+      ],
+      "title": "Leakage-inflated benchmark gains are predicted by the effective fraction of novel test items",
+      "card_short": "Effective novelty predicts benchmark inflation",
+      "card_text": "The lead of deep models over simple baselines in molecular and cellular prediction should be predictable from one test-set statistic: the effective fraction of test items with no near-duplicate in training. Where that fraction is low, reported gains should collapse under cleaned splits.",
+      "significance_if_true": "Benchmarks steer method development, hiring and funding in computational biology and drug discovery. If a single, computable property of a test set predicts how much of a reported lead survives de-duplication, benchmark designers can report it alongside accuracy, reviewers can discount inflated results quantitatively, and the field can separate genuinely generalising models from those that memorise near-duplicates. This would convert the qualitative warning about data leakage into a measurable scaling relation.",
+      "conjecture": "For molecular and cellular property-prediction benchmarks, the excess of deep models over naive or tuned baselines should be a function of the test set's effective novel fraction: the similarity-weighted share of test items without a near-duplicate in training. Benchmarks with low effective novelty should drop steeply after de-duplication; benchmarks with high novelty should show robust gains.",
+      "summary": "Graber et al. showed that train-test leakage between PDBbind and the CASF benchmarks severely inflated the performance of deep-learning binding-affinity predictors: retraining top models on PDBbind CleanSplit, a structure-based, de-duplicated training set, caused their benchmark performance to drop substantially, whereas a sparse graph model with language-model transfer maintained high performance [1]. With standardised hyperparameter tuning and rigorous evaluation, the DrEval pipeline found that deep drug-response models barely outperformed a naive model predicting only mean drug and cell-line effects, and no complex model beat properly tuned tree-based ensembles in relevant settings [2].\n\nBernett et al. formalised leakage in biological machine learning as seven guiding questions because complex dependencies make it hard to see [3]; a survey of 511 papers across machine-learning subfields found that machine learning for health compared poorly on reproducibility metrics such as dataset and code accessibility [4], the artefacts needed to measure overlap. An analysis of 3,765 AI benchmarks found that many saturate quickly and that gains come in unforeseen bursts [6].\n\nThe new step is to make overlap a quantitative predictor: define effective novelty per benchmark from nearest-neighbour similarity to the training set and predict the excess of a deep model over a tuned baseline from it. Leakage theory [3] and the collapse after cleaning [1,2] motivate a super-linear relation. If two benchmarks with equal effective novelty give different drops, the hypothesis fails, and the residual would point to structure-based leakage.",
+      "evidence": [
+        {
+          "heading": "De-duplication collapses reported affinity gains",
+          "text": "PDBbind-CASF train-test leakage and redundancy within training data were removed by PDBbind CleanSplit, a structure-based filtering algorithm. Retraining current top-performing deep binding-affinity models on CleanSplit caused their benchmark performance to drop substantially, indicating that existing performance was largely driven by data leakage; a sparse graph neural network with transfer learning from language models maintained high benchmark performance and generalised to strictly independent test datasets [1]."
+        },
+        {
+          "heading": "Deep drug-response models barely beat the mean",
+          "text": "DrEval is a living open-source benchmark with standardised hyperparameter tuning, statistically rigorous evaluation, cross-study benchmarks and support for ablation studies. With it, Bernett et al. showed that deep-learning drug-response models barely outperformed a naive model predicting only mean drug and cell-line effects, while no complex model outperformed properly tuned tree-based ensemble baselines in relevant settings [2]."
+        },
+        {
+          "heading": "Leakage is structural and code is uneven",
+          "text": "Data leakage, the illicit sharing of information between training and test data, yields performance estimates far better than those observed in the intended application scenario, and complex dependencies in biological datasets make it difficult to detect; seven questions were proposed to expose it [3]. The datasets and code needed to audit leakage are unevenly available: among 511 papers across machine-learning subfields, machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [4]."
+        },
+        {
+          "heading": "Benchmark dynamics, overlap and curated test sets",
+          "text": "Curating data for 3,765 benchmarks in computer vision and natural language processing showed that a large fraction trend towards near-saturation, many fail to find widespread utilisation, and performance gains are prone to unforeseen bursts [6]. Record-level overlap is technically measurable: self-supervised copy detection identified 68.7% of synthetic samples from latent diffusion models as copies of patient data [7]. The clinical-image benchmark tradition began with one CNN trained on 129,450 clinical images across 2,032 diseases and compared with 21 board-certified dermatologists on biopsy-proven images [5]; fixed test sets of this kind cannot reveal how much of a lead rests on items resembling training data."
+        }
+      ],
+      "limitations": [
+        "Effective novelty depends on the similarity metric and on the representation used to compute nearest neighbours; different metrics could reorder benchmarks.",
+        "The observed drop in [1] may reflect removal of redundancy within the training set as much as removal of train-test overlap, so CleanSplit's effect is not a pure measure of novelty.",
+        "Benchmark drops could be confounded with model capacity: larger models may tolerate cleaning better because they learn transferable representations, which would alter the predicted slope.",
+        "DrEval's finding [2] concerns cancer cell-line drug response and may not generalise to protein-ligand affinity [1] or to clinical outcomes.",
+        "The number of benchmarks in a panel is small and overlapping, so a cross-benchmark correlation could be driven by shared authors or datasets."
+      ],
+      "followups": [
+        "Compute effective novelty for a panel of public benchmarks (PDBbind and CASF before and after CleanSplit, DrEval drug-response splits, protein-function and molecule-property sets) and regress the deep-versus-baseline gap on it.",
+        "Test whether the gap scales linearly or super-linearly with effective novelty, and whether the slope is shared across domains.",
+        "For a single benchmark, swap leak-prone items for novel items and measure the drop within the same model; this removes model capacity as a confound.",
+        "Compare similarity-based novelty with structure-based filters [1] to decide whether leakage is memorisation of near-duplicates or of scaffold-level features."
+      ],
+      "data_sources": [
+        "PDBbind and CASF benchmarks with PDBbind CleanSplit [1]",
+        "DrEval drug response benchmark [2] with standardised splits across cancer cell lines",
+        "GDSC and CCLE drug sensitivity screens (source data for drug-response prediction)",
+        "Public benchmark metadata and leaderboards for the 3,765-benchmark corpus of [6]",
+        "Public medical imaging datasets used for copy-detection experiments [7]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "benchmarking",
+        "data leakage",
+        "reproducibility",
+        "drug discovery",
+        "evaluation"
+      ],
+      "bridge": "Biomedicine: copy-detection memorisation audits repurposed as benchmark novelty scores",
+      "related": [
+        "MAT-49-22",
+        "MAT-49-27"
+      ]
+    },
+    {
+      "id": "MAT-49-24",
+      "refs": [
+        "H00154",
+        "X12476",
+        "X24869",
+        "N02885",
+        "X04538",
+        "K00054"
+      ],
+      "title": "Transformers acquire human-like curriculum benefits only in the rich feature-learning regime",
+      "card_short": "Curricula work only in the rich regime",
+      "card_text": "Humans, unlike transformers, benefit from seeing diverse examples early. That difference should vanish once transformers enter the rich feature-learning regime, for example under a meta-learning-for-compositionality objective, and curriculum benefit should grow with measured effective feature rank.",
+      "significance_if_true": "Curricula, replay schedules and data ordering are among the few knobs left for improving data efficiency, and their effects differ sharply between people and current language models. Explaining why would connect two isolated observations, humans' benefit from diversity-first curricula and transformers' insensitivity, to a measurable property of the learner. If the explanation is right, curriculum design becomes a matter of controlling the learning regime rather than of trial-and-error ordering, and the mismatch between human and machine learning is reduced to a known phase of network training.",
+      "conjecture": "The transformer insensitivity to curricula reported for in-context and in-weights learning should hold only in the lazy, kernel-like regime: transformers trained in the rich feature-learning regime, for example with a meta-learning-for-compositionality objective or settings that expand the feature spectrum measured by the average gradient outer product, should show the human benefit from diversity-first schedules.",
+      "summary": "Pesnot Lerousseau and Summerfield trained humans (n = 530) and transformer networks on a rule-learning task and measured in-context learning, generalising a rule to novel queries, and in-weights learning, recalling past experiences. Redundancy and diversity traded off, driving in-weights and in-context learning respectively, and a composite distribution with a balanced mix allowed both in tandem; but while humans benefited from dynamic training schedules that emphasised diverse examples early, transformers did not [1].\n\nTwo results suggest this is a regime effect rather than an architectural ceiling. A transformer optimised for systematic compositionality through meta-learning for compositionality achieved both the systematicity and the flexibility of human-like generalisation, unlike rigid symbolic models and unsystematic ordinary networks [2]. Meanwhile, the average gradient outer product (AGOP) captures the features learned across architectures and separates feature learning from fixed-feature behaviour [3]; rich coding privileges task-relevant features while lazy coding relies on random projections [4]; and gradient descent can be shown to favour data-adaptive codes [5].\n\nThe hypothesis is that curriculum benefit is the behavioural signature of the rich regime. With the standard backpropagation-trained multilayer architecture [6] held fixed, the prediction is an interaction rather than a main effect: among models matched on accuracy, curriculum gain should track AGOP effective rank, should be absent in wide lazy transformers, and should appear under the meta-learning recipe of [2]. If lazy-regime models also benefit from curricula, the hypothesis is false.",
+      "evidence": [
+        {
+          "heading": "Humans and transformers differ on curricula",
+          "text": "In a rule-learning task with 530 human participants and transformer networks, both learners showed the same trade-off: redundancy drove in-weights learning and diversity drove in-context learning, and a composite distribution with a balanced mix allowed the two strategies to be used in tandem. However, humans benefited from dynamic training schedules that emphasised diverse examples early, and transformers did not [1]."
+        },
+        {
+          "heading": "Meta-learning can force systematic compositionality",
+          "text": "After considering seven models, only meta-learning for compositionality, which trains through a dynamic stream of compositional tasks, achieved both the systematicity and the flexibility seen in human instruction learning, whereas perfectly systematic symbolic models were rigid and ordinary neural networks were flexible but unsystematic [2]. This shows that the objective and training regime, not the architecture alone, determine which generalisation strategies a network can express."
+        },
+        {
+          "heading": "AGOP measures feature learning across architectures",
+          "text": "AGOP characterised feature learning in convolutional networks, transformers, multilayer perceptrons and recurrent networks and, being backpropagation-free, enabled kernel machines that a priori could not identify task-specific features to learn them [3]. It provides a per-layer diagnostic of whether a transformer is adapting its features to the data or fitting a fixed feature map; gradient-descent learning also preferentially creates representations more sensitive to common features, under both supervised and unsupervised objectives [5]."
+        },
+        {
+          "heading": "Rich versus lazy solutions",
+          "text": "In context-dependent decision tasks, networks trade a fast lazy solution built on random projections for a slower but more robust rich solution whose units acquire structured representations privileging relevant over irrelevant features; human behavioural and neuroimaging data and macaque prefrontal recordings were consistent with the rich regime [4]. The deep networks reviewed by LeCun et al. are trained by backpropagation to shape their internal representations [6], so training regime is a natural variable to vary while holding this architecture fixed."
+        }
+      ],
+      "limitations": [
+        "H00154 used one rule-learning paradigm and a particular transformer family; curriculum effects may depend on task structure and on model scale.",
+        "AGOP effective rank is a proxy; it may be correlated with learning rate or total gradient norm rather than being a causal factor.",
+        "Meta-learning for compositionality [2] changes objective and data stream at once, so any curriculum benefit cannot be attributed to feature learning alone without a factorial control.",
+        "Humans' curriculum benefit may reflect explicit strategies or memory consolidation during the session rather than the learning regime, a confound no transformer experiment can exclude.",
+        "If models in the lazy regime also benefit from curricula, for example through optimisation effects near the initialisation, the hypothesis is falsified."
+      ],
+      "followups": [
+        "Replicate [1] with transformers spanning widths and learning rates that cross from lazy to rich regimes and test whether the curriculum effect scales with measured AGOP rank.",
+        "Train a transformer under the meta-learning-for-compositionality objective [2] and test whether diversity-first schedules now help.",
+        "In humans, measure whether early exposure to diverse examples produces representational changes such as orthogonalised coding [4] before the behavioural curriculum gain appears.",
+        "Compare ordering effects in kernel regression and in fixed-feature models, where the theory predicts no curriculum benefit."
+      ],
+      "data_sources": [
+        "Human behavioural data and models from the rule-learning experiments of H00154",
+        "Public tasks, code and model checkpoints from meta-learning for compositionality [2]",
+        "Open-source transformer training code for reproducing the rule-learning paradigms",
+        "Compositional visual task benchmarks for independent curriculum tests"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "in-context learning",
+        "curriculum learning",
+        "feature learning",
+        "cognitive science",
+        "representation learning"
+      ],
+      "bridge": "Brain, Mind & Behaviour: human curricula and in-context versus in-weights learning",
+      "related": [
+        "MAT-49-20",
+        "MAT-49-21"
+      ]
+    },
+    {
+      "id": "MAT-49-25",
+      "refs": [
+        "X09759",
+        "X09973",
+        "X08615",
+        "X23893",
+        "X20512",
+        "X25338"
+      ],
+      "title": "Test-time reinforcement learning is gated by verifier accuracy, not by model scale",
+      "card_short": "Test-time RL is verifier-gated",
+      "card_text": "Gains from generating and learning on related problem variants at inference should follow a power law only where a trustworthy verifier scores variants exactly. With proxy or learned verifiers, test-time reinforcement learning should saturate and then reverse once the verifier errs more often than the base model.",
+      "significance_if_true": "Test-time computation is now a first-class scaling axis: reasoning systems spend days of compute on a single problem and adapt to it by generating their own variants. Whether this works is usually discussed in terms of tasks with verifiable rewards, which is circular if the same model supplies the reward. A quantitative boundary condition, the verifier error rate relative to the base model's own error rate, would predict which domains benefit from test-time RL and which only appear to, with direct consequences for allocating inference compute and for claims of reasoning in domains without ground truth.",
+      "conjecture": "For reasoning tasks with a reward signal, the gain from test-time reinforcement learning (training at inference on self-generated problem variants) should be governed by verifier accuracy relative to base-model error: with exact verifiers it should scale with variant count, while with proxy verifiers returns should saturate and then fall once verifier error exceeds base-model error.",
+      "summary": "AlphaProof, an AlphaZero-inspired agent, learns to find formal proofs by reinforcement learning on millions of auto-formalised problems; for the hardest problems it uses test-time RL, generating and learning from millions of related problem variants at inference time, and with multi-day computation it solved three of the five non-geometry problems at IMO 2024, including the hardest, reaching silver-medal level together with AlphaGeometry 2 [1].\n\nDeepSeek-R1 showed that pure RL without human-labelled reasoning trajectories can elicit self-reflection, verification and dynamic strategy adaptation, with the largest gains on verifiable tasks such as mathematics and coding competitions, and that the emergent patterns can guide smaller models [2]. Ataraxos combined self-play RL with test-time search under hidden information and reached superhuman play in Stratego with orders of magnitude less compute and data than previous efforts [3].\n\nThe missing piece is a boundary. The hypothesis is that the binding variable is the verifier: test-time RL is only as good as the reward it learns from, and when a proxy reward is wrong about a variant, the update reinforces an error. The prediction is a specific interaction: with an imperfect verifier, the return on generated variants should rise, saturate and then fall as verifier error crosses the base model's own error rate, with a threshold that does not move with model scale. Where no classical verifier exists, as for many-body ground states scored by the variance-based V-score [4], test-time scaling must be calibrated against independent references with tools such as prediction-powered inference [6].",
+      "evidence": [
+        {
+          "heading": "Test-time RL adapts to a single hard problem",
+          "text": "AlphaProof is an AlphaZero-inspired agent that learns to find formal proofs through reinforcement learning in Lean on millions of auto-formalised problems. For the most difficult problems it uses test-time RL, generating and learning from millions of related problem variants at inference time for deep problem-specific adaptation. It substantially improved state-of-the-art results on historical competition problems and, with multi-day computation at IMO 2024, solved three of the five non-geometry problems, including the hardest, reaching silver-medal level with AlphaGeometry 2 [1]."
+        },
+        {
+          "heading": "Pure RL elicits reasoning on verifiable tasks",
+          "text": "In DeepSeek-R1, reasoning abilities were incentivised through pure reinforcement learning without human-labelled reasoning trajectories, and advanced patterns such as self-reflection, verification and dynamic strategy adaptation emerged. The trained model achieved superior performance on verifiable tasks such as mathematics, coding competitions and STEM fields, surpassing counterparts trained by conventional supervised learning on human demonstrations, and its emergent patterns were used to improve smaller models [2]."
+        },
+        {
+          "heading": "Test-time search with far less compute",
+          "text": "Ataraxos combined self-play reinforcement learning with test-time search under hidden information, defeated the most decorated human Stratego player by a large margin, and required orders of magnitude less compute and data than previous efforts; the same design pattern gave superhuman Barrage Stratego and state-of-the-art Hanabi and dou dizhu agents [3]. In humanoid control, scaling network size from 1.2 to 42 million parameters, with more than 100 million motion frames and 21,000 GPU hours, improved performance steadily, showing that training-time scaling remains a powerful alternative route [5]."
+        },
+        {
+          "heading": "Proxy verification is the error term",
+          "text": "The V-score, derived from variational energy and its variance, was introduced as a metric of variational accuracy for quantum many-body ground states, including regimes where classical verifiability is impossible [4]. Where a learned verifier replaces an exact checker, its errors enter the test-time update directly. Prediction-powered inference obtains provably valid confidence intervals when a small gold-standard dataset accompanies a large set of predictions, without assumptions about the prediction algorithm, and its intervals narrow as predictor accuracy increases [6]."
+        }
+      ],
+      "limitations": [
+        "Games such as Stratego [3] provide exact outcomes at the end of a game; the verifier is delayed rather than imperfect, so such results do not test the threshold.",
+        "AlphaProof's test-time RL sits inside a formal proof assistant where the validity of each step is checked mechanically [1], so verifier error is fixed near zero and the threshold cannot be estimated from that system.",
+        "Verifier error rate and base model error rate are not on the same scale for continuous or ranked rewards; the comparison needs a calibration map whose choice could drive the result.",
+        "Related problem variants may overlap test problems, so some measured gains could be contamination artefacts that mimic verifier-limited returns.",
+        "If attenuation occurs only after far more samples than practical inference budgets, the threshold would be theoretically real but operationally irrelevant."
+      ],
+      "followups": [
+        "Compare exact-verifier and noisy-verifier variants, deliberately corrupting a fraction of reward labels, for fixed model and sampling budget, and locate the threshold.",
+        "Test scale invariance: repeat the noisy-verifier sweep with base models of different sizes to see whether the threshold tracks base error rate.",
+        "Calibrate a learned verifier on held-out gold-standard variants with prediction-powered inference [6] and test whether its calibrated accuracy predicts test-time RL gain.",
+        "Test whether reward hacking, with verifier score rising while true accuracy falls, appears once verifier error rate passes the predicted threshold."
+      ],
+      "data_sources": [
+        "Lean and mathlib formal-proof corpora used by AlphaProof [1], including auto-formalised competition problems",
+        "Public mathematics and code benchmarks with exact checkers (MATH, GSM8K, LiveCodeBench, Codeforces submissions)",
+        "Game engines and suites for hidden-information games (Stratego, Hanabi, dou dizhu) [3]",
+        "Variational-energy datasets curated for the V-score [4]"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "test-time compute",
+        "reinforcement learning",
+        "reasoning",
+        "verification",
+        "scaling laws"
+      ],
+      "related": [
+        "MAT-49-26"
+      ]
+    },
+    {
+      "id": "MAT-49-26",
+      "refs": [
+        "X25338",
+        "X10624",
+        "X16226",
+        "X12521",
+        "X23893",
+        "K00051",
+        "X07565"
+      ],
+      "title": "Prediction-powered inference exposes circular references in benchmark claims for data-driven simulators",
+      "card_short": "Auditing circular references with PPI",
+      "card_text": "Learned simulators are usually scored against model-derived references such as reanalyses or solvers, not independent observations. Prediction-powered inference with a small gold-standard set should show how much reported advantage survives, with the largest shrinkage where surrogate and reference errors correlate.",
+      "significance_if_true": "Data-driven weather models and neural PDE surrogates are announced with skill scores computed against references that are themselves numerical or assimilated products. When the reference shares error with the learned model, the comparison can flatter the surrogate and mislead decisions about replacing physical solvers. A statistically valid, prediction-powered protocol would turn outperforms the operational baseline into a claim with a calibrated error bar anchored on independent observations, and would tell which variables and lead times can be trusted. It would also give simulation-based science a general tool for auditing circular evaluation.",
+      "conjecture": "For learned simulators scored against model-derived references, prediction-powered inference with a small independent gold set yields valid confidence intervals whose width grows with surrogate-reference error correlation. Reported gains over numerical baselines should shrink for high-correlation variables, survive for low-correlation variables, and disappear where reference and training targets share a solver.",
+      "summary": "Angelopoulos et al. introduced prediction-powered inference (PPI), which gives provably valid confidence intervals for means, quantiles and regression coefficients when a small gold-standard dataset is supplemented with machine-learning predictions, without assumptions about the algorithm, with better predictions giving narrower intervals [1].\n\nScientific machine learning now evaluates against references that are themselves model outputs. Aardvark Weather ingests observations and produces global and local forecasts that outperform an operational numerical weather prediction baseline for several variables and lead times [2]. Physics-informed DeepONets learn solution operators of parametric PDEs without paired training data and predict up to three orders of magnitude faster than conventional solvers [3], and Bayesian state estimation can learn missing governing terms alongside the state [4].\n\nThe hypothesis is that PPI with a small independent observational gold set changes the verdicts: interval width depends on how well reference-based loss predicts gold-set loss, which deteriorates as surrogate and reference errors correlate. Aardvark-type gains [2] should survive for low-correlation variables and shrink inside the interval for high-correlation ones. Where verification is contested, as for many-body ground states scored by the variance-based V-score [5], PPI anchors claims on limited trusted labels, though shared stacks such as SciPy 1.0 [6] can reintroduce common error. Re-evaluation shows deep drug-response models barely beating a naive mean model [7].",
+      "evidence": [
+        {
+          "heading": "PPI yields valid intervals that sharpen with better models",
+          "text": "Prediction-powered inference supplements a small experimental dataset with predictions from a machine-learning system and produces provably valid confidence intervals for quantities such as means, quantiles and linear and logistic regression coefficients without assumptions about the ML algorithm; more accurate predictions translate into smaller intervals. Benefits were demonstrated with datasets from proteomics, astronomy, genomics, remote sensing, census analysis and ecology [1]."
+        },
+        {
+          "heading": "End-to-end learned weather prediction replaces the solver",
+          "text": "Aardvark Weather ingests observations and produces global gridded forecasts and local station forecasts. Its global forecasts outperform an operational NWP baseline for several variables and lead times, local station forecasts are skilful for up to ten days, and end-to-end tuning further improves local accuracy; the authors argue skilful forecasting is possible without relying on NWP at deployment time [2]."
+        },
+        {
+          "heading": "Neural operators and learned state estimation",
+          "text": "Physics-informed DeepONets learn the solution operator of parametric PDEs, even without paired input-output training data, and predict solutions up to three orders of magnitude faster than conventional PDE solvers [3]. A stochastic variational inference scheme with Markov Gaussian processes learns the missing terms of governing equations and a state estimate simultaneously from noisy observations [4]. In these examples the learned object and its reference share physics, closure assumptions or discretisation."
+        },
+        {
+          "heading": "Reference quality is itself contested",
+          "text": "The V-score, built from variational energy and its variance, was proposed as a metric for many-body ground-state problems, including regimes where classical verifiability is impossible [5]. Numerical references are themselves large community software systems: SciPy 1.0 reports over 600 contributors, thousands of dependent packages and over 100,000 dependent repositories [6]. Re-evaluations show that deep prediction models can barely outperform a naive mean model [7], so the choice of reference and protocol matters."
+        }
+      ],
+      "limitations": [
+        "PPI assumes that the gold subset and the large prediction set are drawn from the same distribution and are exchangeable; observational networks are sparse and spatially biased, so domain adaptation of PPI is needed before application to weather.",
+        "Weather observations such as radiosondes, buoys and stations have their own instrument and representativeness errors that are spatially correlated, which can invalidate naive PPI coverage statements.",
+        "If surrogate error and reference error are weakly correlated for most variables, the predicted shrinkage will not appear and the reported gains stand.",
+        "The correlation between errors is not directly observable without gold data, and estimating it on a small gold set is imprecise.",
+        "Reported skill differences [2] are against an operational baseline that is itself updated over time, so the comparison may change with the baseline version."
+      ],
+      "followups": [
+        "Apply PPI to public weather benchmarks using ERA5 reanalysis as reference with independent station and radiosonde observations as the gold set, and compare intervals with reanalysis-based evaluation.",
+        "Stratify the shrinkage across variables and lead times: the hypothesis predicts it should track the correlation between model and reference errors.",
+        "Build a synthetic PDE testbed in which the solver reference is perturbed by a known correlated error and check that PPI intervals widen as predicted.",
+        "Extend PPI to non-exchangeable spatial data, for example block or stratified PPI, and test coverage on held-out stations."
+      ],
+      "data_sources": [
+        "WeatherBench2 and ERA5 reanalysis (reference forecasts and initial states for data-driven weather models)",
+        "Independent surface station, radiosonde and buoy observations (gold-standard anchors)",
+        "PDEBench and other public neural-operator benchmark datasets (parametric PDE solutions)",
+        "The curated variational-calculation dataset accompanying the V-score [5]",
+        "Reproducibility archives from the prediction-powered inference demonstrations [1]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "evaluation",
+        "scientific machine learning",
+        "surrogate models",
+        "statistical inference",
+        "simulation"
+      ],
+      "related": [
+        "MAT-49-23",
+        "MAT-49-25"
+      ]
+    },
+    {
+      "id": "MAT-49-27",
+      "refs": [
+        "X03784",
+        "C09574",
+        "C14552",
+        "X09276",
+        "X04529",
+        "K00051"
+      ],
+      "title": "Single-cell method rankings on synthetic benchmarks are driven by simulator identity",
+      "card_short": "Simulator identity drives benchmark ranks",
+      "card_text": "Rankings of single-cell analysis methods on simulated data should largely reflect the simulator's assumptions rather than method quality. A method's agreement across simulators, not its average rank on any one simulator, should predict its performance on experimental datasets with known truth.",
+      "significance_if_true": "Synthetic data are the standard ground truth for evaluating single-cell methods because real ground truth is usually unattainable. If rank order is a property of the simulator, then many benchmark papers inherit an unreported dependency, and method choices in atlases and clinical single-cell studies rest on fragile comparisons. Quantifying simulator identity as a variance component and replacing single-simulator rankings with cross-simulator consensus would make computational-biology benchmarks reproducible in a meaningful sense and would give simulator developers a criterion to meet.",
+      "conjecture": "In benchmarks of single-cell methods built on simulated data, simulator identity should account for more variance in reported performance than method identity, so that rank order is not reproducible across simulators. A method's cross-simulator consistency and the simulator's fidelity to experimental distributional heterogeneity should jointly predict its performance on experimental datasets with known truth.",
+      "summary": "Cao et al. benchmarked 12 scRNA-seq simulation methods against 35 experimental datasets using a kernel-density-estimation measure and a panel of data properties, finding performance differences among simulators and limitations including maintaining heterogeneity of distribution [1]. Simulation is where single-cell methods are mostly scored because experimental ground truth is rarely available.\n\nReproducibility of the evidence base is limited. Among 3,967 clinical prediction-model articles citing TRIPOD or TRIPOD+AI, 482 (12.2%) included code-sharing statements, and repositories were heterogeneous across 14 reproducibility-related features [2]. In 511 papers across ML subfields, machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [3]. Of 600 social and behavioural science papers, 144 (24.0%) shared data; of 143 datasets assessed, 53.6% of papers were precisely reproducible and 73.5% at least approximately [4].\n\nThe hypothesis is that simulation-based benchmarks have a variance structure analogous to a multi-site study, in which simulator is a random effect that can dominate. Re-run reproducibility with the same simulator and seed would then mislead, and cross-simulator consensus is the right estimand. Stochastic mini-batch optimisation of ODE models gave better results while cutting computation by more than an order of magnitude [5], but can enlarge run-to-run variability when pipelines do not pin seeds, libraries and versions; shared stacks such as SciPy 1.0, with over 600 contributors and over 100,000 dependent repositories [6], make version drift a general mechanism.",
+      "evidence": [
+        {
+          "heading": "Simulators disagree about data properties",
+          "text": "SimBench evaluated 12 scRNA-seq simulation methods through 35 experimental datasets with a kernel density estimation measure and a panel of properties covering biological signals, scalability and applicability. It uncovered performance differences among methods, highlighted varying difficulties in simulating data characteristics, and identified limitations including maintaining heterogeneity of the distribution of simulated data [1]."
+        },
+        {
+          "heading": "Code sharing is rare and uneven in clinical prediction models",
+          "text": "A large-language-model-assisted scoping review screened 3,967 articles citing TRIPOD or TRIPOD+AI: 482 (12.2%) included code-sharing statements, prevalence varied widely by journal and country, and retrieved repositories were heterogeneous across 14 predefined reproducibility-related features, prompting the TRIPOD-Code reporting guideline [2]. In a separate evaluation of 511 papers across ML subfields, machine learning for health compared poorly with other areas on dataset and code accessibility [3]."
+        },
+        {
+          "heading": "Even with data, reproducibility is partial",
+          "text": "In a stratified random sample of 600 papers from 2009 to 2018 in 62 social and behavioural science journals, 144 (24.0%) papers had data made available and source data were reconstructed for 38 more. Of 143 datasets assessed, 53.6% of papers were rated precisely reproducible and 73.5% at least approximately reproducible; reproducibility was higher for political science and economics, for more recent papers, and for journals that require data sharing [4]."
+        },
+        {
+          "heading": "Stochastic pipelines and deep dependencies",
+          "text": "Mini-batch optimisation, adapted from deep learning, gave better optimisation results and reduced computation by more than an order of magnitude for a large cancer-signalling ODE model against established methods [5], a gain that comes with stochastic, seed- and implementation-dependent optima. SciPy 1.0, with over 600 unique code contributors, thousands of dependent packages, over 100,000 dependent repositories and millions of downloads per year [6], is the kind of shared stack on which both simulators and methods rest, so small version differences propagate."
+        }
+      ],
+      "limitations": [
+        "The hypothesis assumes benchmarks use multiple simulators; many papers use one bespoke simulator, in which case simulator and method are confounded and variance components are not identifiable.",
+        "Simulator identity may correlate with simulator quality: a low-fidelity simulator can inflate a particular method, which is a fidelity effect rather than a pure random effect.",
+        "Experimental ground-truth datasets are usually spike-in or mixture experiments with their own artefacts, limiting the external criterion.",
+        "Reproducibility rates in [4] come from the social and behavioural sciences, not computational biology; transferring the rates is an extrapolation.",
+        "Stochastic mini-batch optimisation [5] changes both evaluation cost and the optimum found, so its contribution to irreproducibility could be smaller rather than larger."
+      ],
+      "followups": [
+        "Run a crossed design (methods x datasets simulated by at least six simulators) and estimate variance components for simulator, method and their interaction.",
+        "Construct the cross-simulator consensus score and test whether it ranks methods on experimental datasets such as mixture or spike-in controls better than single-simulator average ranks.",
+        "Quantify seed-to-seed variance of stochastic pipeline components (mini-batch ODE fitting, random initialisation, approximate solvers) to estimate how much re-run reproducibility overstates cross-environment reproducibility.",
+        "Audit version and dependency pinning in the repositories recovered by [2] and relate it to reproducibility across environments."
+      ],
+      "data_sources": [
+        "SimBench R packages and the 35 scRNA-seq datasets curated by Cao et al. [1]",
+        "Public single-cell benchmark collections on GEO datasets with known cell-type labels",
+        "TRIPOD/TRIPOD+AI citing articles and linked code repositories from the scoping review [2]",
+        "Reproducibility assessment data of [4] and the ML reproducibility survey data of [3]",
+        "Bioconductor and CRAN package archives with version histories for dependency-drift analysis"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "reproducibility",
+        "benchmarking",
+        "simulation",
+        "single-cell",
+        "meta-research"
+      ],
+      "related": [
+        "MAT-49-19",
+        "MAT-49-23"
+      ]
+    }
+  ]
+}

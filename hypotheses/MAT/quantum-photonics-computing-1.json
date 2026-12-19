@@ -1,0 +1,546 @@
+{
+  "chapter": "quantum-photonics-computing",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MAT-45-01",
+      "refs": [
+        "X11039",
+        "X13309",
+        "X05913",
+        "X15144",
+        "X18481",
+        "X26010",
+        "X15833"
+      ],
+      "title": "Mechanical error bursts set the distance-independent floor of large surface codes",
+      "card_short": "Burst-limited logical error floor",
+      "card_text": "Below-threshold surface codes meet a floor of rare correlated error events. These events are plausibly mechanical: pulse-tube strokes and particle-triggered phonon bursts that flip many qubits at once. Their rate and duration, not the average physical error rate, would then cap what larger codes can gain.",
+      "significance_if_true": "The central promise of quantum error correction is that logical errors keep falling exponentially as codes grow. Recent below-threshold surface codes already show a floor of rare correlated events, which could silently cap that scaling at larger distances. If that floor is a countable population of mechanical and particle-induced bursts, it becomes a scheduling and shielding problem: syndrome extraction can be timed against the cooler cycle, phonon propagation blocked, and bursts watched in situ. If it is instead independent per-qubit noise, such fixes will fail and fault-tolerant roadmaps must budget for an irreducible ceiling on code distance.",
+      "conjecture": "In transmon surface codes below threshold, the large-distance residual logical-error floor is produced chiefly by a countable population of spatially extended bursts - pulse-tube-driven mechanical excitation and particle-impact phonon avalanches - not by independent per-qubit errors. The floor should cluster after pulse-tube strokes and stop falling once code distance exceeds the span of one burst.",
+      "summary": "Below-threshold surface codes now exist: a 101-qubit distance-7 code suppressed logical error by 2.14 +/- 0.02 per step of two in distance, reaching 0.143% +/- 0.003% per cycle and exceeding its best physical qubit lifetime by 2.4 +/- 0.3, with a real-time decoder averaging 63 microseconds at distance 5 over a million cycles [1]. Yet repetition codes up to distance 29 are limited by rare correlated events roughly once per hour, and an earlier distance-25 code showed a floor of 1.7 x 10^-6 per cycle set by one high-energy event [1,2].\n\nTwo mechanisms generate such events. Transmons with lifetimes averaging 0.2 ms and exceeding 0.4 ms show fluctuating lifetimes; measurements synchronized to the pulse tube show that mechanical vibrations drive nonequilibrium dynamics and correlated bit flips [3]. Charge noise is correlated over more than 600 micrometres, and discrete charge jumps bring transient relaxation-time drops across a millimetre-scale chip, attributed to phonon-mediated quasiparticles from gamma rays and cosmic-ray muons [4]. An acoustic bandgap removing microwave phonons around the transmon frequency raised a strongly coupled defect's relaxation time by two orders of magnitude, above 5 ms [5].\n\nWhat is new is the claim that the floor is one countable, mostly mechanical population imposing a finite-distance ceiling. The floor then consists of events to time and block, not a rate to extrapolate: spectator qubits [6] could flag bursts, and burst tails should relax like aftershock sequences after a fault stress event [7]. Decisive tests: logical failures cluster after pulse-tube strokes with a decaying tail, and suppressing the cooler lowers the floor.",
+      "evidence": [
+        {
+          "heading": "Distance scaling and the rare-event floor",
+          "text": "The distance-7 Willow surface code suppressed logical error by a factor of 2.14 +/- 0.02 per two units of distance, to 0.143% +/- 0.003% per cycle, beyond break-even by 2.4 +/- 0.3, with a real-time decoder averaging 63 microseconds latency at distance 5 [1]. Yet repetition codes up to distance 29 were limited by rare correlated error events about once per hour, or 3 x 10^9 cycles [1], echoing an earlier distance-25 floor of 1.7 x 10^-6 per cycle set by a single high-energy event, 1.6 x 10^-7 without it [2]. A floor set by single events is by definition non-extensive: doubling the code area more than doubles the number of events it contains."
+        },
+        {
+          "heading": "Two burst channels: mechanics and particle impacts",
+          "text": "Transmons with relaxation times averaging 0.2 ms and exceeding 0.4 ms exhibit fluctuating lifetimes, and measurements synchronized to the pulse-tube cooler show that its mechanical vibrations drive nonequilibrium dynamics and correlated bit flips [3]. In a separate multiqubit chip, charge noise was correlated over more than 600 micrometres, and discrete charge jumps were followed by transient relaxation-time drops across the millimetre-scale chip, attributed to phonon-mediated quasiparticles created by gamma-ray and cosmic-ray muon absorption [4]. Both channels flip or dephase many qubits within one short window, the signature required to defeat a distance-7 or larger code."
+        },
+        {
+          "heading": "Consequences: timing, shielding, finite ceiling",
+          "text": "If bursts are mechanical, the error rate should be phase-locked to the cooler: extraction cycles placed between pulse-tube strokes, or a cooler suspended during long memories, should reduce the floor without changing average physical error rates. Acoustic bandgaps that lifted a defect-limited relaxation time by two orders of magnitude, above 5 ms [5], provide a shielding test, while co-located spectator qubits [6] can act as burst monitors. Burst time profiles should decay as aftershock cascades do after a fault rupture, where early post-rupture slip is synchronized with local aftershock rates [7]. Because a burst spans a finite area, the suppression factor of this component must approach unity beyond a finite code distance."
+        }
+      ],
+      "limitations": [
+        "The pulse-tube synchronization in [3] was performed on tunable, high-coherence transmons; fixed-frequency transmons used in large codes may couple differently to mechanical modes, so the mechanical share of the Willow floor is unknown.",
+        "Competing floors exist: mobile leakage states in transmons also cause space- and time-correlated errors, and if the floor is leakage-dominated rather than mechanical the timing and shielding predictions fail.",
+        "A floor that appears once per hour rests on few observed events, so the inferred per-event failure probability and the location of any distance ceiling are statistically uncertain.",
+        "On a single chip the burst diameter cannot be varied, so a ceiling may lie beyond any distance that can be fabricated, making it untestable in a planar layout alone.",
+        "Periodic calibration, readout-power cycling or compressor cycles share the cooler period and could mimic a mechanical origin in time-stamped data."
+      ],
+      "followups": [
+        "Re-run distance-5 to distance-29 repetition memories with pulse-tube phase and accelerometer signals recorded, and compare failure-time clustering with and without a soft-mounted or suspended cooler.",
+        "Inject calibrated bursts with an on-chip heater or radioactive source and map the spatial footprint of the resulting error cluster against bystander qubits.",
+        "Fabricate an acoustic-bandgap shield around a below-threshold surface code and test whether both the suppression factor and the floor improve.",
+        "Fit an aftershock-like decay law to syndrome density after each burst and test whether a burst-state decoder lowers logical error."
+      ],
+      "data_sources": [
+        "Zenodo: Google Quantum AI source data for the Willow surface-code and repetition-code memory experiments (per-cycle detection events, syndrome densities, decoder outputs).",
+        "Zenodo: source data of Kono et al. 2024 on mechanically induced correlated errors (relaxation-time traces synchronized with pulse-tube operation).",
+        "Zenodo: Google Quantum AI datasets on correlated charge noise and transient relaxation-time drops after particle impacts in multiqubit chips.",
+        "Host dilution-refrigerator logs (pulse-tube phase, compressor cycle, accelerometer) for time-stamping logical failures."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "superconducting qubits",
+        "correlated errors",
+        "surface code",
+        "mechanical noise"
+      ],
+      "bridge": "Seismology: aftershock triggering - clustered cascades that relax after a stress event",
+      "related": [
+        "MAT-45-02"
+      ]
+    },
+    {
+      "id": "MAT-45-02",
+      "refs": [
+        "X11971",
+        "X11039",
+        "X15144",
+        "X05913",
+        "X09779",
+        "X08834",
+        "X29106"
+      ],
+      "title": "Quantum LDPC overhead gains invert under correlated bursts that span a code block",
+      "card_short": "qLDPC codes and correlated bursts",
+      "card_text": "Quantum LDPC codes spread each logical qubit across a large block of physical qubits, saving an order of magnitude in overhead. A single phonon or cosmic-ray burst that hits many qubits of one block can overwhelm such a code. Above a burst-coverage threshold the saving should reverse, unless blocks are interleaved.",
+      "significance_if_true": "Low-overhead fault tolerance is the main route from hundreds to millions of qubits. Quantum LDPC codes promise roughly tenfold savings, but their logical information is delocalised, so the spatially extended correlated errors now documented in superconducting chips may hurt them more than planar surface codes. If so, the overhead ledger must include burst geometry and layout, and architectures that can permute qubits, such as neutral atoms or shuttled spins, gain a new advantage. If not, qLDPC codes can be laid out densely without penalty.",
+      "conjecture": "Because the logical operators of a quantum LDPC code are delocalised over a block, a burst inside that block causes a logical failure with probability scaling with the burst's overlap with low-weight logical operators, not exponentially with code distance. Above a critical burst-coverage fraction a blockwise qLDPC layout loses its overhead advantage over a surface code at matched logical error; interleaving qubits from different blocks restores it.",
+      "summary": "A quantum low-density parity-check code family reaches a 0.7% circuit-level threshold; at a physical error rate of 0.1% it preserves 12 logical qubits for nearly a million cycles with 288 physical qubits, where the surface code would need nearly 3,000 [1]. Its syndrome cycle is shallow (depth 8, one ancilla per data qubit) but needs degree-6 connectivity, which reconfigurable neutral-atom arrays of up to 448 atoms and shuttling silicon spins that realise weight-four parity checks are beginning to supply [5,6].\n\nThose platforms inherit correlated errors. Charge noise correlates over more than 600 micrometres and particle impacts transiently shorten relaxation across a millimetre-scale chip [3]; pulse-tube vibrations drive correlated bit flips [4]. The surface-code suppression factor of 2.14 +/- 0.02 per two units of distance [2] describes local errors; a burst is not local.\n\nThe new claim is that burst tolerance is governed by the spatial geometry of logical operators. A small local burst in a planar code is harmless until it can bridge a logical string; in a dense qLDPC block of a few hundred qubits confined to a square millimetre, the same footprint touches a large share of the block. Epidemiology offers the statistical lens: in a 772-genome SARS-CoV-2 outbreak a small number of introductions led to most cases through two superspreading events [7], and logical failures per burst should likewise be overdispersed. Test: simulate the code family under a burst channel calibrated to [3,4], compute per-burst logical failure against coverage fraction, and compare with the surface code at matched qubits and target error, with interleaving as the control.",
+      "evidence": [
+        {
+          "heading": "Overhead promise and connectivity demands",
+          "text": "The qLDPC family of [1] reaches a 0.7% circuit-level error threshold and keeps 12 logical qubits for nearly 10^6 syndrome cycles using 288 physical qubits at a 0.1% physical error rate, against nearly 3,000 for the surface code. Its syndrome cycle is a depth-8 circuit with n ancillary qubits and needs a degree-6 connectivity graph formed by two edge-disjoint planar subgraphs [1]. Neutral-atom arrays of up to 448 atoms implement surface codes and high-rate 16-qubit, 6-logical-qubit codes with atom-loss detection and machine-learning decoding [5], and a silicon spin-shuttling bus realises weight-four parity checks on a surface-code plaquette [6], so non-local connectivity is no longer the limiting step."
+        },
+        {
+          "heading": "Correlated bursts on real chips",
+          "text": "Superconducting chips show spatially extended correlated errors that independent-error models miss. Charge noise correlates over more than 600 micrometres, and discrete charge jumps are accompanied by a transient relaxation-time reduction across a millimetre-scale chip, attributed to gamma-ray and cosmic-ray muon impacts generating phonons [3]. Transmons with lifetimes exceeding 0.4 ms show fluctuating lifetimes and correlated bit flips synchronised to the pulse tube [4]. The below-threshold surface code already reports a floor from rare correlated events about once per hour [2], despite its local logical operators. A code whose logical operators are spread across the whole block has no such locality to rely on."
+        },
+        {
+          "heading": "Burst geometry meets code geometry",
+          "text": "The hypothesis rests on a geometric mismatch. Surface-code logical operators are strings of length d, so a burst of diameter well below the lattice size produces at most a locally decodable cluster. In a dense qLDPC block the same footprint covers a large share of a few-hundred-qubit block through which low-weight logical operators are spread. Logical failures per burst should therefore be overdispersed, concentrated in a few damaging bursts, as superspreading events concentrated transmission in a 772-genome outbreak where a small number of introductions led to most cases [7]. The decisive calculation is per-burst logical failure against coverage fraction for [1] versus a surface code at matched qubits, with interleaved and blockwise layouts as controls."
+        }
+      ],
+      "limitations": [
+        "The argument assumes burst errors are unflagged Pauli errors; if a burst is heralded by loss or leakage detection, a qLDPC code can treat it as erasure and correct up to its distance, removing the predicted fragility.",
+        "Burst footprints have never been mapped at qubit resolution; if their diameter is smaller than a block, overlap is low and the overhead advantage survives.",
+        "The qLDPC saving in [1] is an estimate at 0.1% physical error; at present error rates neither code is below threshold, so the predicted crossover may not bind current devices.",
+        "Interleaving qubits from different blocks conflicts with the short-range two-qubit gates that make the depth-8 syndrome cycle cheap."
+      ],
+      "followups": [
+        "Estimate the crossover burst-coverage fraction for the code family of [1] from its parity-check matrices and compare with surface codes at matched qubit number.",
+        "Measure the spatial footprint of a radiation- or heater-injected burst at qubit resolution by tagging events with a particle detector.",
+        "Simulate blockwise versus interleaved layouts under burst channels calibrated to [3,4] and compute logical error per burst.",
+        "Test whether heralded detection of burst qubits (leakage or loss flags) restores distance scaling in the qLDPC block."
+      ],
+      "data_sources": [
+        "Published parity-check matrices and code tables for the qLDPC family in [1], for burst-error simulations.",
+        "Zenodo: Google Quantum AI source data for correlated charge noise and particle-induced relaxation-time drops [3] and pulse-tube-driven correlated errors [4], for calibrating burst channels.",
+        "Public syndrome and detection-event data from surface-code memory experiments [2] as a burst-free baseline."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "qLDPC codes",
+        "correlated errors",
+        "neutral-atom computing",
+        "spin qubits"
+      ],
+      "bridge": "Epidemiology: superspreading - most transmission from a few overdispersed events",
+      "related": [
+        "MAT-45-01"
+      ]
+    },
+    {
+      "id": "MAT-45-03",
+      "refs": [
+        "X10737",
+        "X11853",
+        "X08787",
+        "X12522",
+        "X12523",
+        "X03538",
+        "X11039"
+      ],
+      "title": "Bias- and erasure-preserving qubits lose their error hierarchy within a few syndrome rounds",
+      "card_short": "Decay of error hierarchies",
+      "card_text": "Cat, dual-rail and erasure-converted qubits begin with an extreme preference for one kind of error. Every syndrome round, ancilla and coupler errors of the unprotected kind leak into the encoded qubit, so the useful hierarchy should decay geometrically with rounds and distance. Hardware-efficient codes would then win only up to a finite distance.",
+      "significance_if_true": "Hardware-protected qubits are the main alternative to brute-force surface codes: cat qubits with bit-flip times above ten seconds, dual-rail cavities where bit flips are practically absent, and metastable atoms whose decays are converted to heralded erasures. Their advantage is usually extrapolated without a cost for preserving the hierarchy during syndrome extraction. If each round dilutes the hierarchy by a constant factor tied to the ancilla's own noise ratio, the distance at which these codes beat unbiassed ones is finite, and engineering bias-matched ancillas becomes the most leveraged improvement available.",
+      "conjecture": "In concatenated bosonic or erasure-converted codes, the logical noise hierarchy decays geometrically with syndrome rounds, eta_L(r) = eta_0 * rho^r, where rho is set by the error ratio of the ancilla or coupler that extracts syndromes. The hardware-efficiency gain over bias-unaware codes therefore peaks at a finite distance, and bias-matched ancillas should move that optimum outward in proportion to the ancilla bias.",
+      "summary": "Cat qubits in a superconducting circuit reached bit-flip times beyond 10 s with phase-flip times above 490 ns, and control that did not break bit-flip protection [2]. Concatenating cat qubits with an outer distance-5 repetition code corrected phase flips below threshold; logical bit flips were suppressed with mean photon number through a noise-biased CX gate, giving minimum logical error per cycle of 1.75(2)% at distance 3 and 1.65(3)% at distance 5 [1]. Dual-rail cavity qubits keep erasure near 0.5% per two-qubit gate, Pauli errors below 0.1% and bit flips near 10^-6 [3]. Metastable 171Yb nuclear-spin qubits reach 0.9990(1) one-qubit and 0.980(1) two-qubit fidelity, with decays detected mid-circuit as erasures at less than 10^-5 induced error [4].\n\nEach platform carries the same caveat: the hierarchy holds only if every operation preserves it [1,3]. The ancillas and couplers that measure stabilisers are ordinary devices. In transmons, leakage to higher levels is long-lived and mobile and creates errors correlated in space and time until reset [6]. A levelled ancilla error of the unprotected kind enters the logical qubit once per round.\n\nThe conjecture is that the flat logical error from distance 3 to distance 5 in [1] is an early sign of a general decay law rather than a plateau. If eta_L(r) decays as rho^r, the distance-resolved logical bias measured after r rounds in one device should trace an exponential, and bias-matched ancillas should flatten it. The surface-code benchmark, 0.143% +/- 0.003% per cycle at distance 7 with suppression 2.14 +/- 0.02 [7], is the target hardware-efficient codes must reach before the optimum distance is exhausted.",
+      "evidence": [
+        {
+          "heading": "Extreme starting hierarchies",
+          "text": "The protected qubits start far from symmetric noise. A cat qubit showed bit-flip times exceeding 10 s with phase-flip times above 490 ns, an improvement of four orders of magnitude on earlier cat qubits, while allowing control of superpositions [2]. A dual-rail cavity two-qubit gate of about 500 ns kept erasure near 0.5%, Pauli errors under 0.1% and bit flips at the 10^-6 level, biased towards dephasing [3]. A 171Yb metastable nuclear-spin qubit reached 0.9990(1) and 0.980(1) one- and two-qubit fidelity, with decays converted by mid-circuit detection into erasures at induced error below 10^-5 [4]; Rydberg erasure conversion likewise improved Bell-state fidelity when observed erasures were excised [5]."
+        },
+        {
+          "heading": "Ancillas reintroduce unprotected errors",
+          "text": "Protection must survive every gate and syndrome extraction. The concatenated cat-qubit memory used transmon ancillas for syndrome measurement and a cat-transmon noise-biased CX gate; logical bit flips fell with increasing mean photon number, yet minimum logical error per cycle stayed at 1.75(2)% at distance 3 and 1.65(3)% at distance 5 [1]. The dual-rail gate study notes that erasure advantages materialise only if the hierarchy is preserved through all operations [3]. Transmon ancillas have no such hierarchy: leakage states are long-lived and mobile and generate correlated errors unless reset [6]. Meanwhile unbiassed surface codes already reach 0.143% per cycle at distance 7 [7]."
+        },
+        {
+          "heading": "Predicted signature: exponential decay",
+          "text": "The conjecture converts a qualitative caveat into a law. If each syndrome round multiplies the logical error ratio by rho, the logical bias measured after r rounds should be exponential in r, and rho should track the ancilla error ratio rather than the data-qubit ratio. In [1], the distance-5 repetition code has more fault locations than distance 3 yet comparable logical error, which is what a bias ceiling predicts. Two controls would be decisive: an all-cat repetition code in which the ancillas are themselves biased, predicted to extend the round at which bias saturates, and round-resolved bias measurements in the platforms of [2-4], predicted to decay exponentially in r."
+        }
+      ],
+      "limitations": [
+        "The flat distance-3 to distance-5 error in [1] could simply mean that bit-flip suppression at distance 5 has not yet caught up with the extra phase-flip fault locations, with no bias decay involved.",
+        "The outer repetition code corrects ancilla phase flips, so the effective rho could be far smaller than the raw ancilla error ratio; the law may apply only to errors the outer code cannot correct.",
+        "Bias is defined differently across platforms (Z bias for cat qubits, erasure versus Pauli for dual-rail and atomic qubits), so a single eta_L needs a consistent definition.",
+        "In the Yb platform, decays leave the computational subspace and are heralded, so part of the hierarchy loss is converted into detectable erasure rather than silently lost."
+      ],
+      "followups": [
+        "Measure the logical bias of a cat or dual-rail memory as a function of syndrome rounds r from 1 to 20 in the same device and fit rho.",
+        "Implement a repetition code with cat qubits as ancillas and compare its logical error with the transmon-ancilla version at distances 3, 5 and 7.",
+        "Model space-time overhead for bosonic codes as a function of rho and eta_0 and solve for the distance at which the surface code overtakes them.",
+        "Test whether leakage detection in transmon ancillas alters rho as the decay law predicts."
+      ],
+      "data_sources": [
+        "Source data (Zenodo) of [1]: distance-3 and distance-5 logical error per cycle, logical bit- and phase-flip breakdown, mean photon numbers.",
+        "Source data (Zenodo) of [2] and [3]: gate and round-resolved error components for cat and dual-rail qubits.",
+        "Source data of [4]: state-preparation, gate and mid-circuit detection error rates for 171Yb qubits."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "bosonic codes",
+        "biased noise",
+        "cat qubits",
+        "erasure qubits"
+      ],
+      "related": [
+        "MAT-45-09"
+      ]
+    },
+    {
+      "id": "MAT-45-04",
+      "refs": [
+        "P03431",
+        "X20838",
+        "X10197",
+        "X12242",
+        "X10376",
+        "P02439",
+        "X08857"
+      ],
+      "title": "Magic concentrated above the stabilizer-code transition may be logical and harvestable",
+      "card_short": "Harvesting magic from coherent errors",
+      "card_text": "When coherent gate errors exceed a critical rate, stabilizer syndrome measurements concentrate 'magic', the non-Clifford content needed for universal quantum computing. If a usable share of that magic lands in the logical qubit, a deliberately over-rotated gate could act as a cheap magic-state source beside distillation and cultivation.",
+      "significance_if_true": "Non-Clifford resources are the dominant cost of fault-tolerant quantum computing; cultivation and distillation factories set the footprint of any architecture. A phase transition was recently reported in which syndrome measurement removes magic below a critical coherent error rate but concentrates it above. The question is whether the concentrated magic is an artefact of the syndrome record or a logical resource. If logical, calibration offsets become a controllable, essentially free source of magic states for distillation; if not, the transition bounds how coherent errors may be traded for non-Clifford resources.",
+      "conjecture": "Above the coherent-error critical point of a stabilizer code, the magic concentrated by syndrome measurement is not confined to syndrome or gauge degrees of freedom: a finite fraction resides in post-selected logical states. The yield of logical magic states at fixed fidelity should then be a non-monotonic function of coherent error that peaks just above the transition, so deliberate over-rotation could partly replace distillation.",
+      "summary": "For a random stabilizer code under coherent errors, syndrome measurements exhibit a phase transition in magic: below a critical error rate they remove accumulated magic and protect against coherent errors; above it they concentrate magic [1]. Magic states are the required fuel for universal fault-tolerant computation and their production is the costliest stage. Magic-state cultivation on a superconducting processor reduced error by a factor of 40 to a state fidelity of at least 0.9999(1) while retaining 8% of attempts [2]. Logical magic-state distillation in distance-3 and distance-5 colour codes on neutral atoms improved logical fidelity over the inputs [3]. Beyond break-even magic states were encoded on a superconducting array with adaptive circuits [4]. Colour-code injection exceeded 99% fidelity with post-selection on a superconducting processor [5], and a silicon processor with the [[4,2,2]] code prepared magic states [6].\n\nIn a stabilizer code, the logical content and the syndrome content are distinct sectors, and [1] does not say which carries the concentrated magic.\n\nThe conjecture is that the concentrated magic has a logical component that survives post-selection. The decisive measurement: prepare random stabilizer circuits on a processor at several coherent error rates, post-select on syndromes, and compute a magic monotone for the logical state. If magic is confined to gauge degrees the hypothesis fails. If logical magic peaks just above the transition, a state-injection circuit with an intentionally detuned rotation could sit beside cultivation; topological fusion primitives that prepare magic states [7] would be a comparator.",
+      "evidence": [
+        {
+          "heading": "The magic phase transition",
+          "text": "Niroula et al. studied a random stabilizer code subject to coherent errors, with analytic, numeric and experimental probes. They observed a phase transition in magic: below a critical error rate, stabilizer syndrome measurements remove the accumulated magic in the circuit, effectively protecting against coherent errors; above the critical error rate, syndrome measurements concentrate magic [1]. The transition separates a regime where coherent noise is corrected from one where it is converted into something else. The report does not establish whether that something sits in the logical or the syndrome sector, which is the opening the hypothesis exploits."
+        },
+        {
+          "heading": "What a usable magic state currently costs",
+          "text": "The state of the art sets the benchmark. Cultivation on a superconducting processor cut error by a factor of 40, reaching fidelity at least 0.9999(1) while retaining 8% of attempts [2]. Distillation with logical qubits in distance-3 and distance-5 colour codes on neutral atoms improved logical fidelity over the inputs [3]. Adaptive circuits increased the yield of beyond break-even magic states encoded on a superconducting array [4]. Colour-code magic-state injection exceeded 99% fidelity with post-selection, alongside a distance-3 to distance-5 error suppression of 1.56(4) [5]. A silicon [[4,2,2]] processor produced T-gate magic states by gate-by-measurement [6]. Any harvesting scheme must beat these yield-fidelity points."
+        },
+        {
+          "heading": "Would it work? Falsifiable predictions",
+          "text": "Two outcomes are possible. If the magic above the transition lives in syndrome or gauge degrees of freedom, post-selected logical states will obey the fidelity limits set by physical gate error, and the hypothesis is dead. If a finite fraction is logical, the stabilizer Renyi entropy of post-selected logical states will rise with coherent error, peak near the transition and fall as post-selection yield collapses, using two-qubit gates over-rotated by a controlled angle. Harvested states would be low-to-moderate fidelity inputs, so the test is yield times fidelity at the input of cultivation [2]. A natural comparison is topological preparation of a magic state on the S3 quantum double, where braiding and fusion give a universal gate set [7]."
+        }
+      ],
+      "limitations": [
+        "Any tiny coherent over-rotation gives a non-zero magic monotone for a stabilizer state; a monotone may register magic that cannot be converted into a T-type state or a universal gate resource.",
+        "Above the transition, post-selection yield may fall so steeply that yield times fidelity at a useful fidelity stays below the 8% retention of cultivation [2].",
+        "The transition was found for random stabilizer codes; structured surface or colour codes may show concentration at different thresholds or not at all.",
+        "Magic concentrated in syndrome outcomes may be consumed by the decoder and unavailable to the logical qubit, which is the default alternative explanation."
+      ],
+      "followups": [
+        "Sweep coherent over-rotation of state-injection gates on a distance-3 colour code and measure logical fidelity and a magic monotone of post-selected states.",
+        "Test whether adaptive circuits that condition on syndrome magic [4] raise yield at fixed fidelity.",
+        "Derive the yield-fidelity frontier of harvesting and compare it with cultivation and distillation at matched physical error rates."
+      ],
+      "data_sources": [
+        "Source data (Zenodo) of [1]: measured magic monotones versus coherent error rate in random stabilizer circuits.",
+        "Source data of [2] and [4]: cultivation and adaptive magic-state yield-fidelity data on superconducting processors.",
+        "Source data of [3]: logical magic-state distillation fidelity data for distance-3 and distance-5 colour codes."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "fault-tolerant quantum computing",
+        "magic states",
+        "coherent errors",
+        "stabilizer codes"
+      ],
+      "related": [
+        "MAT-45-06"
+      ]
+    },
+    {
+      "id": "MAT-45-05",
+      "refs": [
+        "X10748",
+        "X09441",
+        "P02606",
+        "X08379",
+        "X28684",
+        "X15144"
+      ],
+      "title": "Millisecond Majorana parity lifetimes reflect charging-energy blockade, not topological protection",
+      "card_short": "Parity dwell times without protection",
+      "card_text": "Minimal Kitaev chains show parity switching with lifetimes above a millisecond, sometimes read as Majorana protection. Those dwell times are more likely set by single-quasiparticle poisoning and charging-energy blockade, so they should not grow exponentially with chain length until a crossover length is reached.",
+      "significance_if_true": "Topological qubits promise error suppression that grows exponentially with the separation of Majorana modes, which would change the resource ledger for large quantum computers. The first millisecond parity lifetimes in short chains are therefore read as a sign of protection. If those times instead come from charging-energy blockade of a non-topological state, current claims overstate protection and the relevant question becomes the crossover length at which exponential gain begins. That length, not a single lifetime, would decide when topological qubits become practical.",
+      "conjecture": "Millisecond parity dwell times in two- and three-site Kitaev chains are set by single-quasiparticle poisoning against a charging-energy blockade, not by Majorana separation. Dwell times should be non-Poissonian, and the mean lifetime should rise only as zero-mode hybridisation shrinks, not exponentially with site number, until a crossover length N* set by the charging-energy scale.",
+      "summary": "An interferometric single-shot parity measurement on InAs-Al hybrid nanowires showed flux h/2e-periodic bimodality with signal-to-noise ratio 1 in 3.6 microseconds at optimal flux and a dwell time above 1 ms at in-plane fields near 2 T, giving parity assignment error of 1%; the authors discuss both trivial and non-trivial interpretations [1]. A minimal two-site Kitaev chain read out through quantum capacitance showed random telegraph parity switching with lifetimes above a millisecond, with both states charge neutral [2].\n\nShort chains lack topological protection. Extending a chain from two to three sites in the same InSb/Al nanowire improved the stability of zero-energy modes against coupling variations, without superconducting phase control [3]. Two coupled minimal chains showed coherent parity oscillations, with frequencies matching within 5% at the sweet spot [4]. Zero-bias peaks from flux-tunable Andreev states in full-shell nanowires can be mistaken for Majoranas [5], and particle impacts are a generic source of quasiparticle bursts in superconducting devices [6].\n\nThe conjecture is that the millisecond scale is poisoning-dominated and non-topological. Its signature is in the statistics: rare Poisson poisoning of a two-level system gives exponential dwell times, whereas a fluctuating quasiparticle or trap bath gives heavy-tailed dwell times, and switching rates should respond strongly to the superconducting gap. The decisive experiment is one device hosting two-, three- and five-site chains: exponential growth of lifetime with length would refute the conjecture; saturation up to a crossover would confirm it.",
+      "evidence": [
+        {
+          "heading": "Millisecond dwell times in minimal chains",
+          "text": "van Loo et al. read out the parity of a minimal two-site Kitaev chain through quantum capacitance, coupling the two Majoranas and resolving parity in real time as random telegraph switching with lifetimes exceeding a millisecond; simultaneous charge sensing confirmed that the two parity states are charge neutral and invisible to a probe that does not couple the modes [2]. In InAs-Al hybrid devices, interferometric single-shot parity measurement showed flux h/2e-periodic bimodality with signal-to-noise ratio 1 in 3.6 microseconds at optimal flux; time traces gave dwell times longer than 1 ms at in-plane fields near 2 T, with assignment error of 1%, and both trivial and non-trivial origins are discussed [1]."
+        },
+        {
+          "heading": "Short chains, coherence and trivial look-alikes",
+          "text": "Generating a three-site chain in the same InSb/Al nanowire improved the stability of zero-energy modes relative to a two-site chain, especially against variations in coupling strengths, though the device lacked superconducting phase control [3]. Two coupled minimal chains hosted four poor man's Majoranas and showed coherent parity oscillations with frequencies matching within 5% at the sweet spot, depending systematically on inter-chain coupling and dot detunings [4]. Such short chains are not topologically protected, and trivial states can mimic them: full-shell nanowires show flux-tunable Andreev levels in the junction region that produce robust zero-bias peaks unrelated to topological superconductivity [5]."
+        },
+        {
+          "heading": "Poisoning: the likely lifetime limiter",
+          "text": "Parity is not conserved when a single electron enters or leaves the superconducting island, and such events are exactly the telegraph switches reported in [1] and [2]. Quasiparticles also arrive in bursts: in superconducting qubits, particle impacts were traced to phonon-mediated quasiparticle generation that transiently shortened relaxation times across a millimetre-scale chip [6]. If the same applies to hybrid chains, switching rates will follow the gap and the radiation environment rather than the Majorana overlap. The test is a dwell-time distribution: Poisson poisoning gives exponential dwell times, whereas a fluctuating quasiparticle or trap bath gives heavy-tailed statistics."
+        }
+      ],
+      "limitations": [
+        "The measured lifetime may be limited by readout bandwidth or measurement backaction rather than by poisoning, in which case the true switching rate is faster and unseen.",
+        "Non-exponential dwell times can also arise from a few charge traps near the readout dot, which would mimic a poisoning bath without being parity switching at all.",
+        "Two- and three-site chains are too short for any theory to predict exponential growth, so the crossover length N* may exceed what can be built and the hypothesis is hard to falsify with current devices.",
+        "In-plane fields near 2 T suppress the superconducting gap, so gap-dependent rate changes may be confounded with field-dependent reconfiguration of the device."
+      ],
+      "followups": [
+        "Compare parity dwell-time distributions and switching rates for two-, three- and five-site chains in one device at matched field and temperature.",
+        "Measure the parity switching rate as a function of gap suppression (temperature, field, microwave injection) to test poisoning against overlap explanations.",
+        "Coincidence-tag parity switches with a particle detector or phonon sensor to test radiation-driven quasiparticle bursts."
+      ],
+      "data_sources": [
+        "Source data (Zenodo) of [1] and [2]: time traces of quantum-capacitance and parity-readout signals for dwell-time statistics.",
+        "Source data of [3] and [4]: conductance and parity-oscillation measurements for two-site, three-site and coupled chains.",
+        "Source data of [6]: relaxation-time traces after particle impacts for calibrating expected quasiparticle burst rates."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "topological qubits",
+        "Majorana zero modes",
+        "Kitaev chains",
+        "quasiparticle poisoning"
+      ]
+    },
+    {
+      "id": "MAT-45-06",
+      "refs": [
+        "X11096",
+        "X11039",
+        "X18365",
+        "X09925",
+        "X10376",
+        "X09779",
+        "X26010",
+        "M11011"
+      ],
+      "title": "Cross-patch proofreading decoders should suppress crosstalk errors that local decoders miss",
+      "card_short": "Cross-patch proofreading decoders",
+      "card_text": "DNA replication stays accurate on both strands because one polymerase proofreads mismatches made by the other. On a quantum chip, each logical patch is decoded alone. A shared decoder that also reads a neighbour's syndrome and soft readout could remove correlated crosstalk errors that local decoders must treat as independent noise.",
+      "significance_if_true": "Correlated crosstalk, leakage and readout errors are the main threat to below-threshold scaling, and decoders are the classical layer where their signatures are still visible. If part of each patch's 'independent' error budget is crosstalk that a neighbour's record could expose, a shared decoder recovers it for free, without more qubits or better gates. The borrowing is not metaphorical: DNA replication reaches symmetric fidelity by having one polymerase proofread mismatch errors made by the other, and a decoding architecture can be given the same division of labour.",
+      "conjecture": "A measurable share of residual per-cycle logical errors in multi-patch processors comes from inter-patch crosstalk whose syndrome signature is also present in a neighbouring patch. A decoder that pools syndrome histories and soft readout across patches should lower the logical error of the most error-prone patches by a factor growing with pool size, whereas per-patch decoders leave that crosstalk floor.",
+      "summary": "In yeast, DNA polymerase delta can extrinsically proofread mismatches made by itself and by polymerase epsilon, independently of its own polymerisation activity and of mismatch repair; extrinsic proofreading is remarkably efficient and balances replication fidelity between the two strands, cooperating with nucleotide selectivity and mismatch repair [8]. Quantum decoders have begun to use richer records. A recurrent transformer decoder outperformed other decoders on Sycamore distance-3 and distance-5 data and kept its advantage up to distance 11 in simulation with realistic noise including crosstalk and leakage, using soft readouts and leakage information [1]. Willow reached below-threshold scaling of 2.14 +/- 0.02 per two units of distance with a real-time decoder averaging 63 microseconds at distance 5 [2]. Steane error correction disturbed data qubits less than Shor correction in a 23-ion Bacon-Shor experiment [3]; correlated decoding with partial syndromes can be fault-tolerant with a constant number of extraction rounds [4]; high-rate and colour codes pack several logical qubits per block [5,6]; spectator qubits already correct correlated phase errors mid-circuit [7].\n\nThe conjecture transfers the division of labour: patches decoded separately can each blame crosstalk on independent noise. A decoder that co-decodes several patches should improve exactly the patches adjacent to crosstalk sources, with the gain growing in pool size. The test is a reanalysis of published syndrome data with cross-patch conditioning switched on and off. The main risk is latency: 63 microseconds average latency already exceeds the 1.1 microsecond cycle [2], so pooled decoding must fit a streaming budget.",
+      "evidence": [
+        {
+          "heading": "Extrinsic proofreading in DNA replication",
+          "text": "Zhou et al. provide strong evidence that polymerase delta can extrinsically proofread mismatches made by itself and by polymerase epsilon, independently of delta's polymerisation activity and of mismatch repair. Extrinsic proofreading across the genome is remarkably efficient; the study reports, with high accuracy, the in vivo contributions of nucleotide selectivity, proofreading and mismatch repair to replication fidelity in yeast, and shows that extrinsic proofreading improves and balances the fidelity of the two DNA strands [8]. The transferred principle is that a shared proofreader can act on errors generated by another unit and thereby equalise quality across units."
+        },
+        {
+          "heading": "Decoders already exploit soft, correlated information",
+          "text": "The transformer decoder of [1] is recurrent and learns from data; it outperformed other state-of-the-art decoders on real Sycamore distance-3 and distance-5 data and maintained its advantage on simulated data up to distance 11 including crosstalk and leakage, using soft readouts and leakage information and adapting to the experimental distribution from a limited sample budget. The Willow processor reported a suppression factor of 2.14 +/- 0.02 per two units of distance and 0.143% +/- 0.003% logical error per cycle at distance 7 [2]. Steane correction produced fewer errors and less disturbance than Shor correction in a 23-ion Bacon-Shor code [3], and correlated decoding makes fault tolerance with a constant number of extraction rounds possible [4]."
+        },
+        {
+          "heading": "Why neighbours should matter",
+          "text": "Current decoders are mostly per-patch: each patch's syndrome history is decoded to a correction. But several logical qubits already share a block in high-rate codes such as the 16-qubit, 6-logical-qubit code on neutral atoms [6], and colour codes on superconducting processors use lattice surgery between patches with logical errors suppressed by 1.56(4) from distance 3 to distance 5 [5]. Mid-circuit spectator qubits have cancelled correlated phase errors [7]. A crosstalk event that flips a data qubit in patch A often leaves a detectable trace in patch B; a per-patch decoder cannot use it and attributes the error to independent noise. The prediction is a larger relative gain for patches adjacent to known crosstalk sources and a gain that grows with pool size."
+        }
+      ],
+      "limitations": [
+        "Soft readout, leakage and crosstalk features inside a single patch may already capture everything a neighbour could contribute, leaving no cross-patch signal to harvest.",
+        "Pooled decoding over many patches may exceed real-time latency budgets (63 microseconds average latency at distance 5 against a 1.1 microsecond cycle [2]), so gains might not be operable.",
+        "The analogy is imperfect: polymerase delta proofreads through a physical exonuclease acting on a mismatched terminus, whereas a decoder pool shares only classical records; errors with no syndrome trace cannot be proofread by anyone.",
+        "Crosstalk may be dominated by rare bursts, in which case conditioning on a burst flag rather than cross-patch decoding is the appropriate remedy."
+      ],
+      "followups": [
+        "From published Sycamore distance-5 syndrome data, identify readout or leakage events in one patch and test whether a neighbour's soft information predicts concurrent errors.",
+        "Benchmark a multi-patch transformer decoder against single-patch decoders on simulated crosstalk noise at matched latency.",
+        "Measure per-patch logical error of the most error-prone patch as a function of pool size under a streaming latency constraint."
+      ],
+      "data_sources": [
+        "Zenodo: Google Quantum AI Sycamore surface-code syndrome and detection-event data used for the transformer decoder in [1].",
+        "Zenodo: Google Quantum AI Willow surface-code and repetition-code memory dataset [2] (detection events, leakage flags, soft readout).",
+        "Published syndrome and reconstruction datasets from the colour-code and lattice-surgery experiments of [5]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "decoders",
+        "crosstalk",
+        "surface code",
+        "machine learning"
+      ],
+      "bridge": "Molecular biology: extrinsic proofreading, one polymerase corrects the other's errors",
+      "related": [
+        "MAT-45-07"
+      ]
+    },
+    {
+      "id": "MAT-45-07",
+      "refs": [
+        "X08891",
+        "X13208",
+        "X10403",
+        "H00908",
+        "X16244",
+        "X11096"
+      ],
+      "title": "Error-driven recalibration carries a hidden memory of errors, leaving residual bias",
+      "card_short": "Implicit memory in QEC recalibration",
+      "card_text": "Human motor learning keeps an implicit memory of errors: when perturbations vary widely, error sensitivity falls and residual bias persists. Reinforcement-learning controllers that keep a quantum code calibrated from syndrome events should show the same failure, under-correcting a steady drift that follows a noisy training period.",
+      "significance_if_true": "Long quantum algorithms cannot afford to stop for recalibration, so processors are being given agents that learn from their own syndrome events and steer control parameters during computation. Such agents are judged by how well they resist injected drift. If they inherit an implicit memory of errors, their sensitivity drops when drift is variable, so benchmarks under controlled drift overstate performance in real, heavy-tailed noise. Knowing this would direct effort toward hybrid controllers that separate explicit estimation from adaptive learning.",
+      "conjecture": "Reinforcement-learning controllers that recalibrate a quantum code from syndrome statistics carry an implicit memory of errors: after adaptation to high-variance drift, sensitivity to a new consistent offset is reduced, so a constant offset leaves a residual logical error that grows with the variance of earlier drift at equal mean. The residual disappears when an explicit parameter tracker is added to the agent.",
+      "summary": "In human motor adaptation, residual errors persist and grow when perturbation variance is high. When adaptation relied solely on the explicit system, residual errors disappeared and learning was unaltered by perturbation variability; when it depended on the implicit system, residual errors reappeared and implicit adaptation fell in high-variance environments because of changes in error sensitivity, not forgetting [4].\n\nQuantum calibration is moving along a similar path. A reinforcement-learning agent on the Willow processor was given a dual role for error-detection events: they correct the logical state and serve as the learning signal that steers control parameters during computation. It improved surface-code logical stability 3.5-fold against injected drift and reached 7.72(9) x 10^-4 average logical error per cycle for the surface code [1]. Earlier model-free reinforcement learning helped reach a coherence gain of 2.27 +/- 0.07 [2], and an agent optimised GKP qutrit and ququart memories to beyond break-even gain [3]. The drift such agents must track is not benign: superconducting resonators show random telegraph frequency jitter from two-level defects whose switching rate follows Landau-Zener scaling with drive power [5].\n\nThe hypothesis transfers the implicit-memory phenomenon to this setting. A reward-driven agent trained across variable drift learns a prior about how much of a syndrome deviation is systematic; a steady offset after a noisy period looks like noise. The prediction is testable by training the agent on drift of matched mean but different variance, then applying a constant offset and measuring residual bias against an explicit tracker. A decoder with memory of past syndromes [6] would be a natural hybrid architecture.",
+      "evidence": [
+        {
+          "heading": "Implicit memory of errors in motor learning",
+          "text": "Albert et al. studied human reaching adaptation under perturbations of different variance. When adaptation relied solely on the explicit system, residual errors disappeared and learning was unaltered by perturbation variability. When adaptation depended entirely or partly on the implicit system, residual errors reappeared, and total implicit adaptation decreased in the high-variance environment due to changes in error sensitivity rather than forgetting. They conclude that residual errors are at least partly caused by an implicit learning system that modulates its error sensitivity according to the consistency of past errors [4]."
+        },
+        {
+          "heading": "Reinforcement-learning calibration of quantum codes",
+          "text": "Sivak et al. unified calibration with computation by repurposing error-detection events of the code as a learning signal for a reinforcement-learning agent that continuously steers control parameters. On a Willow processor it improved logical stability of the surface code 3.5-fold against injected drift and achieved average logical error per cycle of 7.72(9) x 10^-4 for the surface code, with simulated optimisation speed independent of system size [1]. Model-free reinforcement learning also contributed to real-time error correction with a coherence gain of 2.27 +/- 0.07 [2]. GKP qutrit and ququart memories optimised by an agent achieved beyond break-even gains of 1.82 +/- 0.03 and 1.87 +/- 0.03 [3]."
+        },
+        {
+          "heading": "The drift is variable, so sensitivity matters",
+          "text": "Hardware drift is not a smooth constant. Frequency-locked tracking of three kinds of superconducting resonator showed similar random telegraph signals from two-level defects; at low drive power resonators sit at multiple unstable frequencies that coalesce with increasing power through motional narrowing, and the dominant fluctuator's switching rate follows a quasi-classical Landau-Zener power law [5]. An agent trained across such variability may treat parts of a consistent offset as noise. The decisive experiment varies only the variance of prior injected drift, then measures how much of a constant offset the agent corrects relative to an explicit tracker, and whether a sequence-aware decoder [6] removes the residual."
+        }
+      ],
+      "limitations": [
+        "Reinforcement-learning agents observe syndrome counts and parameter states directly, unlike a motor system, so the agent may already estimate drift variance and show no sensitivity drop.",
+        "Drift injected in [1] was synthetic, whereas real drift from two-level defects is heavy tailed [5], so variance may not be the right summary statistic.",
+        "A residual bias could arise from ordinary credit-assignment lag or reward shaping rather than variance-dependent error sensitivity, and the variance experiment cannot separate the two without the explicit-tracker control.",
+        "The 3.5-fold stability gain was measured over the duration of the injected drift; an implicit-memory effect may appear only over much longer runtimes."
+      ],
+      "followups": [
+        "Train the Willow reinforcement-learning agent under injected drift with matched mean and different variance, then measure residual logical error under a constant offset.",
+        "Compare the agent against a hybrid that combines it with an explicit Kalman-like tracker of control parameters.",
+        "Test whether agents switched between high- and low-variance drift show hysteresis in calibration sensitivity."
+      ],
+      "data_sources": [
+        "Source data (Zenodo) of [1]: surface-code and colour-code logical error traces under injected drift with the reinforcement-learning controller.",
+        "Source data of [5]: resonator frequency-jitter traces and switching statistics for realistic drift models.",
+        "Source data of [2] and [3]: reinforcement-learning control traces for bosonic memories."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "reinforcement learning",
+        "calibration drift",
+        "superconducting qubits"
+      ],
+      "bridge": "Motor neuroscience: implicit memory of errors - variance-dependent error sensitivity",
+      "related": [
+        "MAT-45-06"
+      ]
+    },
+    {
+      "id": "MAT-45-08",
+      "refs": [
+        "X19910",
+        "X23306",
+        "P03373",
+        "R00434",
+        "X23893",
+        "X03593",
+        "X12900"
+      ],
+      "title": "Entanglement shields analog quantum simulations from coherent error but not from noise",
+      "card_short": "Entanglement as a passive error shield",
+      "card_text": "Many-body entanglement has been shown to confine local Hamiltonian perturbations in quantum dynamics without extra qubits. The same entanglement is unlikely to shield an analog simulator from device noise, which injects entropy of its own. Simulations should therefore report separately how fidelity scales with entanglement under coherent and incoherent errors.",
+      "significance_if_true": "Analog quantum simulators are promoted on regimes where entanglement is high and classical methods struggle. If entanglement passively suppresses coherent control errors, simulator accuracy is better than single-qubit benchmarks imply and the advantage window is wider. If noise cancels this protection, claims of advantage must be confined to coherent-error-dominated hardware. Either way, fidelity benchmarks for simulators should be normalised by the entanglement they generate, which changes how platforms and experiments are compared.",
+      "conjecture": "In analog quantum simulators, resilience to local coherent control errors grows with the subsystem entanglement entropy S_A produced by the dynamics, roughly as exp(-alpha S_A). This protection is weak or absent for incoherent noise, which raises S_A without adding signal. Fidelity decay at fixed perturbation should collapse onto S_A for coherent errors and onto time alone for noise.",
+      "summary": "Dynamical growth of entanglement has been proved to confine the influence of local Hamiltonian perturbations on quantum dynamics, suppressing dynamical errors in spin chains and fermionic lattices. The protection correlates with the entanglement entropy of the subsystem where the perturbation acts and is distinct from quantum error correction or dynamical decoupling: it uses native correlations with no ancillas, measurements or control overhead [1].\n\nThe regimes where simulators claim an edge are entangled. A superconducting annealer sampled spin-glass quench dynamics in two, three and infinite dimensions with area-law entanglement scaling; tensor-network and neural-network methods could not match its accuracy in reasonable time [2]. Trapped-ion analog simulations of condensed-phase dynamics are benchmarked on a vibronic model to find where classical methods are weakest [4]. The V-score metric and curated dataset were introduced to compare methods where classical verification is impossible [5]. Under local noise, circuits are effectively truncated to logarithmic depth [3].\n\nThe conjecture is that the relation is a measurable law for analog simulators that fails for noise: the theorem of [1] covers coherent Hamiltonian perturbations that entanglement can hide, whereas dissipative noise creates mixedness no passive encoding removes. Predictions: with injected local detuning error, observable sensitivity should fall with S_A(t); with added dephasing or loss, the dependence should flatten. Published simulator datasets, including 127-qubit circuits where leading tensor-network methods broke down [7] and frustrated-magnet simulations on up to 1440 qubits [6], allow a first test.",
+      "evidence": [
+        {
+          "heading": "Entanglement-induced resilience",
+          "text": "Feng et al. show theoretically and numerically that dynamical entanglement growth can intrinsically protect generic quantum dynamics against coherent noise and local perturbative noise. They prove that entanglement entropy growth confines the influence of local Hamiltonian perturbations, suppressing dynamical errors for spin chains and fermionic lattices, with the degree of protection correlating quantitatively with the subsystem entanglement entropy on which the perturbation acts. Crucially, they distinguish this from quantum error correction and dynamical decoupling: it is passive, without additional qubits, measurements or control overhead [1]."
+        },
+        {
+          "heading": "The advantage regime is entangled and noisy",
+          "text": "Beyond-classical sampling was reported for spin-glass quench dynamics on a superconducting quantum annealer, with area-law entanglement scaling and stretched-exponential effort for matrix-product states; several tensor-network and neural-network approaches failed to reach the same accuracy in reasonable time [2]. In parallel, theory shows that any noise truncates most circuits to logarithmic depth and allows efficient classical estimation of local observables to constant accuracy [3]. Reviews of trapped-ion simulation of condensed-phase dynamics on a vibronic model identify dynamical regimes where classical-digital simulations are weakest [4], and the V-score was created to compare variational methods across many-body benchmarks [5]."
+        },
+        {
+          "heading": "Testing coherent versus incoherent errors",
+          "text": "The hypothesis gives a sharp experimental contrast. Under a deliberately injected local detuning error, a coherent perturbation of strength delta, the rate at which simulated observables drift should decrease with the entanglement entropy of the region around the error, as predicted by [1]. Under added dephasing or particle loss, the same observables should leave the reference trajectory at a rate set by noise strength and time, independent of how much entanglement the simulation has built. Existing analog datasets (spin-glass quenches [2]) and utility circuits at 127 qubits where tensor-network approximations broke down in the strongly entangled regime [7], plus scaling advantages over path-integral Monte Carlo in frustrated magnets [6], could be re-analysed along this axis."
+        }
+      ],
+      "limitations": [
+        "The result of [1] is a theorem for coherent perturbations; the claim that incoherent noise removes it is a conjecture, and dephasing, being unital, may leave parts of the protection intact.",
+        "Subsystem entanglement entropy is not directly measurable in large simulators without classical simulation, so a law stated in S_A may not be operational.",
+        "Most analog simulators have mainly coherent, calibration-type errors, so the predicted contrast may be hard to observe in hardware.",
+        "Finite-size effects: the entropy dependence in [1] was established in spin chains and lattices, and its magnitude at hundreds of qubits is unknown."
+      ],
+      "followups": [
+        "Inject a controlled local detuning error in a trapped-ion or Rydberg simulator and measure observable error against entanglement entropy of the perturbed region at several evolution times.",
+        "Repeat with added spontaneous emission or dephasing and test whether the S_A dependence flattens.",
+        "Re-analyse published V-score benchmark entries [5] to see whether variational accuracy correlates with entanglement entropy."
+      ],
+      "data_sources": [
+        "Digital quantum simulation datasets from [2]: quench-dynamics samples of spin glasses in two, three and infinite dimensions.",
+        "The V-score curated benchmark dataset of variational many-body calculations from [5].",
+        "Source data of [7]: 127-qubit circuit expectation values compared with tensor-network results.",
+        "Source data of [6]: simulator and path-integral Monte Carlo data for geometrically frustrated magnets."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum simulation",
+        "analog quantum computing",
+        "entanglement",
+        "coherent errors",
+        "quantum advantage"
+      ]
+    },
+    {
+      "id": "MAT-45-09",
+      "refs": [
+        "X10403",
+        "X10737",
+        "X05135",
+        "X15472",
+        "X10340",
+        "X25069",
+        "X11853"
+      ],
+      "title": "Bosonic qudit encodings have an optimal local dimension set by photon loss",
+      "card_short": "Optimal local dimension in loss",
+      "card_text": "Bosonic error correction can store a qudit of dimension d above two in a single oscillator, and both qutrits and ququarts beat break-even. Because photon loss grows with photon number while the error space to be corrected grows roughly as d squared, gain should peak at a small dimension and rise only when loss falls.",
+      "significance_if_true": "Local Hilbert space dimension is advertised as a hardware-efficient route to quantum error correction: one oscillator replaces several qubits, and qudit gates can be more efficient. Whether to keep raising d or instead lower loss is a concrete design question. If gain is non-monotonic in d, with an optimum set by device loss, resource estimates should stop at that optimum, and measurements that look like a plateau in qudit advantage become a signal to invest in coherence rather than in more levels.",
+      "conjecture": "For a loss-limited bosonic code, break-even gain per oscillator is non-monotonic in the local dimension d: it rises from qubits to qutrits but saturates or declines for d of 4 and above, because the photons needed to separate d levels grow with d while the error set to correct grows roughly as d^2 - 1. The optimal dimension d* increases as loss decreases, so near-equal qutrit and ququart gains mark the onset of saturation.",
+      "summary": "An error-corrected logical qutrit (d = 3) and ququart (d = 4) were realised with a Gottesman-Kitaev-Preskill bosonic code in a single oscillator, optimised by a reinforcement-learning agent, reaching beyond break-even error correction with gains of 1.82 +/- 0.03 and 1.87 +/- 0.03 [1]. The near-equality of the two gains, after separate optimisation, is the observation that prompts this hypothesis.\n\nCompeting pressures are both visible. Concatenated cat qubits show that logical bit flips fall as mean photon number increases, through a noise-biased CX gate [2], and trapped-ion qudits support native entangling gates up to dimension 5 with calibration overhead independent of dimension [3]. Against this, a stabilised cat-like cavity qubit correcting single-photon loss boosted coherence more than twofold [4], and optical bosonic platforms remain loss-limited: integrated photonic GKP sources still need further loss reduction to reach fault tolerance [5], and propagating-light GKP states at telecom wavelength remain faint [6]. In cat qubits, raising photon number improves bit flips only at the cost of phase flips; bit-flip times above 10 s came with phase-flip times around 490 ns [7].\n\nThe conjecture links these: each added level buys a larger Hilbert space and a more efficient code, but pays with more photons and a larger error alphabet. The curve of gain against d at fixed loss should therefore turn over, and the location of the turnover should move with loss. The test is within one device: encode dimensions 2 to 6 in one oscillator at fixed loss and compare gain. If gain keeps rising through dimension 6, the hypothesis is wrong; if it turns over, the optimum d* becomes a design specification.",
+      "evidence": [
+        {
+          "heading": "Qutrit and ququart beyond break-even",
+          "text": "Brock et al. experimentally realised error-corrected logical qutrits and ququarts with the Gottesman-Kitaev-Preskill bosonic code. Using a reinforcement-learning agent, they optimised the GKP qutrit as a ternary quantum memory and the ququart as a quaternary memory and achieved beyond break-even error correction with gains of 1.82 +/- 0.03 and 1.87 +/- 0.03 respectively. They frame the result as leveraging the large Hilbert space of a harmonic oscillator for hardware-efficient error correction [1]. The gain increased by only about 0.05 from d = 3 to d = 4 after separate optimisation."
+        },
+        {
+          "heading": "Why higher d should saturate: photons and loss",
+          "text": "Bosonic encodings pay for size in photons. In concatenated cat qubits, logical bit flips were suppressed with increasing mean photon number through a noise-biased CX gate, while minimum logical error per cycle stayed near 1.7% [2]; a cat qubit with bit-flip times beyond 10 s had phase-flip times above 490 ns, an explicit trade between conjugate error rates [7]. An autonomous dissipative correction of single-photon loss in a cat-like cavity boosted coherence more than twofold [4]. Optical platforms are loss-limited: an integrated silicon-nitride GKP source showed at least four resolvable peaks per quadrature and still required further loss reduction for fault tolerance [5], and propagating-light GKP states at telecom wavelength remain faint [6]."
+        },
+        {
+          "heading": "Why higher d helps: gates and Hilbert space",
+          "text": "The opposing pressure is real. In a trapped-ion processor, a native two-qudit entangling gate was implemented up to dimension 5 in a single application, generalising a light-shift mechanism, with calibration overhead independent of dimension [3]; in the oscillator, a qutrit or ququart carries more protected information per mode than a qubit [1]. The hypothesis does not deny these gains. It says they are offset by growing loss and by an error alphabet of d^2 - 1 single-qudit errors that the code must resolve using d levels. The predicted optimum therefore depends on the loss per photon, and devices with lower loss should support higher d before turnover, which is directly measurable."
+        }
+      ],
+      "limitations": [
+        "The two gains in [1] may reflect different optimisation quality or convergence of the reinforcement-learning agents, not the physics of dimension; the ququart gain might still rise with more training.",
+        "Loss is not the only cost: oscillator dephasing, control-circuit complexity and readout infidelity also grow with d and could create a turnover for different reasons.",
+        "Gain is defined against break-even component lifetimes; comparing dimensions at matched fidelity targets may change the optimum.",
+        "Trapped-ion qudits do not suffer photon loss, so the loss-based boundary should apply to bosonic encodings only and may not constrain them."
+      ],
+      "followups": [
+        "Measure error-corrected gain for d = 2 to 6 in one oscillator at fixed loss, calibration and optimisation budget.",
+        "Repeat at two engineered loss levels to test whether the optimal dimension d* shifts upward as loss falls.",
+        "Derive the optimal dimension from loss per photon and the code's mean photon number, and compare with the measured turnover."
+      ],
+      "data_sources": [
+        "Source data (Zenodo) of [1]: GKP qutrit and ququart error-correction gain, photon-number distributions and reinforcement-learning control parameters.",
+        "Source data of [2] and [4]: logical error and coherence versus mean photon number for cat qubits.",
+        "Source data of [5] and [6]: measured squeezing, loss and Wigner-function data for optical GKP states."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "bosonic codes",
+        "qudits",
+        "GKP states",
+        "photon loss"
+      ],
+      "related": [
+        "MAT-45-03"
+      ]
+    }
+  ]
+}

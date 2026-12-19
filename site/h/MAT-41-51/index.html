@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioactivity foundation models&#x27; few-shot edge tracks ligand similarity to pretraining data · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Bioactivity foundation models are claimed to fine-tune well on small datasets. Their advantage over simpler models should scale with how similar target compounds are to their pretraining data, and fade for dissimilar chemical classes such as antibacterial natural products.">
+<meta property="og:title" content="Bioactivity foundation models&#x27; few-shot edge tracks ligand similarity to pretraining data · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-41-51/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/ai-models-scientific-discovery/index.html">Chapter: AI models for scientific discovery</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-41-51</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>AI models for scientific discovery</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span></div>
+      <h1>Bioactivity foundation models&#x27; few-shot edge tracks ligand similarity to pretraining data</h1>
+      <p class="lede">Bioactivity foundation models are claimed to fine-tune well on small datasets. Their advantage over simpler models should scale with how similar target compounds are to their pretraining data, and fade for dissimilar chemical classes such as antibacterial natural products.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Foundation models are promoted for therapeutic discovery on the promise of accurate fine-tuning from a few dozen measurements, and shared benchmark platforms such as Therapeutics Data Commons exist to determine which methods suit which tasks <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. If the few-shot advantage is really a similarity effect, reported cross-domain gains will not transfer to genuinely novel chemotypes, such as natural products or first-in-class targets, where data are scarcest and the need is greatest. A simple similarity stratification would tell users when a foundation model is worth fine-tuning and when a similarity baseline is enough.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-41-51</span>For bioactivity foundation models fine-tuned in few-shot mode, the accuracy gap over similarity or descriptor baselines, and over the same architecture trained from scratch, declines monotonically with the distance between target ligands and the pretraining chemistry; at the low-similarity end, for example antibacterial natural products, the gap approaches zero and previously reported cross-domain accuracy is not reproduced.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>A reusability report tested ActFound, a model combining pairwise learning and meta-learning, on an antibacterial natural products dataset across few-shot settings. ActFound could not reach the accuracy it had shown on other cross-domain tasks; it remained comparable to or better than other state-of-the-art models, especially at low shot, and the authors call it useful particularly for datasets containing bioactivities of similar compounds <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. In affinity prediction, train-test leakage between PDBbind and CASF benchmarks inflated deep-learning metrics, and retraining on a leakage-free split caused substantial drops, save for one graph model with language-model transfer <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p>
+<p>What is new. Large pretraining corpora are weighted towards well-studied targets and chemotypes, so a few-shot edge over similarity baselines may be mostly nearest-neighbour information. Therapeutics Data Commons was created to determine which methods suit which tasks <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, but averages pool high- and low-similarity targets. Related foundation models transfer unevenly: pathology models excel on some of 72 tasks but not all <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, localisation predictors underperform on fine-grained and multi-localising proteins <a class="cite" href="#ref-5" data-ref="ref-5">5</a>; prior-fitted networks claim small-data wins <a class="cite" href="#ref-6" data-ref="ref-6">6</a> and single-cell models claim broad transfer <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p>
+<p>The test. Stratify few-shot gains by ligand similarity or scaffold split: a monotone decline of the advantage with similarity, vanishing in the lowest-similarity bin, confirms the hypothesis.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Reusability test of a bioactivity foundation model</span></summary><div class="ev-body"><div class="prose"><p>ActFound is a bioactivity foundation model that jointly uses pairwise learning and meta-learning and can be fine-tuned to a specific task with only a small amount of new data <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. A reusability report fine-tuned it on an antibacterial natural products dataset in a range of few-shot settings and compared it with other state-of-the-art models. ActFound was unable to reach the same level of accuracy on this dataset as on other cross-domain tasks reported in the original publication, yet displayed comparable or better performance than the other models, especially at low shot, and is judged useful particularly for datasets containing bioactivities of similar compounds <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Leakage inflates benchmark metrics</span></summary><div class="ev-body"><div class="prose"><p>Train-test data leakage between PDBbind and the Comparative Assessment of Scoring Function benchmark datasets severely inflated performance metrics of deep-learning binding-affinity models and overestimated their generalisation <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The authors introduced PDBbind CleanSplit, curated to remove train-test leakage and redundancy; retraining top models on CleanSplit caused substantial performance drops, indicating that existing performance was largely driven by leakage, whereas a graph neural network with sparse interaction modelling and language-model transfer learning retained high performance and generalised to strictly independent test sets <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Transfer is uneven across models and tasks</span></summary><div class="ev-body"><div class="prose"><p>Therapeutics Data Commons was built to access and evaluate AI capability across therapeutic modalities and stages of discovery, and to establish which AI methods are most suitable and why <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. A benchmark across 72 clinical tasks found that off-the-shelf pathology foundation models excel at certain task types but struggle with the full breadth of tasks <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A benchmark of 3,814 human proteins found that sequence-based localisation predictors underperform on fine-grained compartments, multi-localising proteins and pathogenic variants <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. TabPFN, a transformer trained across millions of synthetic datasets, outperforms tuned baselines on datasets of up to 10,000 samples <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, while scFoundation was pretrained on over 50 million single-cell profiles and reports state-of-the-art results across single-cell tasks <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Pretraining corpora of bioactivity foundation models are often undisclosed, so similarity to pretraining chemistry has to be approximated through proxy datasets such as ChEMBL or PubChem.</li><li>The natural products dataset differs from pretraining tasks in assay type, label noise and target family as well as in chemical similarity, so similarity is confounded with task difficulty.</li><li>ActFound still matched or beat competing models at low shot [1], so the deficit is relative to its own earlier results and not necessarily to alternative methods.</li><li>Few-shot estimates from small datasets are noisy and sensitive to the sampled support set, so a monotone trend could arise by chance.</li><li>A foundation model may carry genuine mechanistic priors, for example about binding physics, that would show up as an advantage even on dissimilar compounds.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Bin few-shot gains by Tanimoto similarity to pretraining ligands and by Bemis-Murcko scaffold novelty, and plot the advantage against similarity.</li><li>Add natural-product scaffolds to the pretraining set and test whether the missing accuracy returns, which separates similarity from label quality.</li><li>Compare against a prior-fitted tabular model of the TabPFN type [6] on the same splits to see whether priors without chemical pretraining do equally well.</li><li>Ask which classes of natural products produce the largest deficit and whether they share targets absent from the pretraining set.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Therapeutics Data Commons benchmark tasks and leaderboards [3]</span></li><li><span>Antibacterial natural products dataset used in the ActFound reusability report [1]</span></li><li><span>PDBbind and CASF benchmark datasets with the CleanSplit training set [2]</span></li><li><span>ChEMBL and PubChem BioAssay for similarity and scaffold computation</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Reusability Report: Evaluating the performance of a meta-learning foundation model on predicting the antibacterial activity of natural products</span> <span class="rm">Butt CM, Walker AS · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01187-y" rel="noopener">doi:10.1038/s42256-026-01187-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41757247/" rel="noopener">PMID 41757247</a></li><li id="ref-2"><span class="rt">Resolving data bias improves generalization in binding affinity prediction</span> <span class="rm">Graber D, Stockinger P, Meyer F et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01124-5" rel="noopener">doi:10.1038/s42256-025-01124-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41143208/" rel="noopener">PMID 41143208</a></li><li id="ref-3"><span class="rt">Artificial intelligence foundation for therapeutic science</span> <span class="rm">Huang K, Fu T, Gao W et al. · <em>Nature chemical biology</em> · 2022.</span> <a href="https://doi.org/10.1038/s41589-022-01131-2" rel="noopener">doi:10.1038/s41589-022-01131-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36131149/" rel="noopener">PMID 36131149</a></li><li id="ref-4"><span class="rt">A generalizable pathology foundation model using a unified knowledge distillation pretraining framework</span> <span class="rm">Ma J, Guo Z, Zhou F et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01488-4" rel="noopener">doi:10.1038/s41551-025-01488-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40897898/" rel="noopener">PMID 40897898</a></li><li id="ref-5"><span class="rt">A comprehensive benchmark of sequence-based subcellular localization predictors for human proteins</span> <span class="rm">Wefers Z, Gupta A, Ahmed N et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03142-6" rel="noopener">doi:10.1038/s41592-026-03142-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42410059/" rel="noopener">PMID 42410059</a></li><li id="ref-6"><span class="rt">Accurate predictions on small data with a tabular foundation model</span> <span class="rm">Hollmann N, Müller S, Purucker L et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-024-08328-6" rel="noopener">doi:10.1038/s41586-024-08328-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39780007/" rel="noopener">PMID 39780007</a></li><li id="ref-7"><span class="rt">Large-scale foundation model on single-cell transcriptomics</span> <span class="rm">Hao M, Gong J, Zeng X et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02305-7" rel="noopener">doi:10.1038/s41592-024-02305-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38844628/" rel="noopener">PMID 38844628</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>foundation models</span><span>few-shot learning</span><span>bioactivity prediction</span><span>data leakage</span><span>benchmark design</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-41-45/index.html"><span class="no">MAT-41-45</span><span class="rt">Frontier LLM scores on scientific QA benchmarks decay with benchmark age, beyond item difficulty</span></a><a class="f-mat" href="../MAT-41-52/index.html"><span class="no">MAT-41-52</span><span class="rt">Benchmark-led research homogenises topics most where leaderboards saturate fastest</span></a><a class="f-mat" href="../MAT-41-50/index.html"><span class="no">MAT-41-50</span><span class="rt">LLM juries favour models of their own lineage; blinded expert review re-orders the ranking</span></a><a class="f-mat" href="../MAT-41-49/index.html"><span class="no">MAT-41-49</span><span class="rt">LLM accuracy on closed-ended science benchmarks survives ablation of the inputs experts need</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-41-50/index.html"><span class="dir">← Previous</span><span class="ttl">LLM juries favour models of their own lineage; blinded expert review re-orders the ranking</span></a>
+      <a class="next" href="../MAT-41-52/index.html"><span class="dir">Next →</span><span class="ttl">Benchmark-led research homogenises topics most where leaderboards saturate fastest</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

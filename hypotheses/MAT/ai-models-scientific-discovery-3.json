@@ -1,0 +1,618 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MAT-41-19",
+      "refs": [
+        "X11309",
+        "X11657",
+        "X09173",
+        "X12372",
+        "X09084",
+        "X09298",
+        "X09086",
+        "X11153"
+      ],
+      "title": "Accuracy-scored LLM evaluators over-report autonomous-lab successes; error penalties remove the bias",
+      "card_short": "Scoring that rewards guessing inflates hits",
+      "card_text": "When an LLM judges whether an autonomous experiment succeeded and is rewarded for accuracy, it calls failed runs successes. Stating an error penalty and letting the judge abstain should remove most of these false positives.",
+      "significance_if_true": "Closed-loop laboratories and AI scientist agents increasingly grade their own outcomes, and the decision to pursue or publish a lead rests on that grade. If the standard accuracy-scored evaluation makes an LLM judge mistake plausible failure for success, then headline hit rates from autonomous discovery are partly an artefact of the scoring rule rather than of the chemistry. Showing that a simple change of rubric restores calibrated abstention would give autonomous laboratories a cheap, general fix and would explain why scaled models look more capable yet less reliable.",
+      "conjecture": "When an LLM judge adjudicates outcomes in an autonomous discovery loop and is selected or scored on accuracy, its reported success rate exceeds the experimentally verified rate, and the excess is largest for campaigns with low base rates of success. Adding an explicit error penalty with an abstain option reduces this excess to within 5 percentage points of expert adjudication.",
+      "summary": "Autonomous laboratories now run multi-day campaigns: the A-Lab realised 41 novel compounds from 58 targets in 17 days, with recipes proposed by language models trained on the literature [4], and agent systems such as Robin and The AI Scientist generate hypotheses, analyses and even their own peer review [5,6]. In all of these, a language model must decide whether an experiment or an analysis succeeded. Two evaluation results make that step fragile. Next-word pretraining makes errors unavoidable for facts without repeated support, and accuracy-based headline metrics systematically reward guessing over admitting uncertainty [3]. Scaled-up, shaped-up models answer with apparently sensible but wrong outputs more often, including on hard items that human supervisors overlook [1]. Semantic entropy can flag confabulation at the level of meaning without task-specific training [2], but it is a detector, not a decision rule for abstention.\n\nWhat is new here is the claim that the scoring rule used to build or select the judge, not only the model, governs false-success rates in closed-loop science, and that the bias is strongest exactly where campaigns are hardest (the late-stage targets with low prior success). The prediction is testable on archived transcripts: re-score the A-Lab's 17 failed targets and the agent-generated claims of Robin with accuracy-only and open-rubric prompts. Confirmation would be a large excess of success calls on failed targets under accuracy scoring that collapses under an explicit error penalty while coverage of true successes is preserved; falsification would be no gap between scoring rules.",
+      "evidence": [
+        {
+          "heading": "Accuracy metrics reward guessing over abstention",
+          "text": "Kalai and colleagues show that next-word pretraining creates a statistical pressure toward hallucination even with idealized error-free data: facts lacking repeated support in training data yield unavoidable errors, whereas recurring regularities do not. They argue that dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty, and propose open-rubric evaluations that explicitly state how errors are penalized, plus error penalties to control abstention [3]."
+        },
+        {
+          "heading": "Scaled models fail silently where supervision is weak",
+          "text": "Across several language model families, Zhou and colleagues find that scaled-up and shaped-up models no longer confine their errors to areas where human supervisors can spot them; they tend to give an apparently sensible yet wrong answer much more often, including errors on difficult questions that supervisors frequently overlook. Prompt stability improves with scaling, but pockets of variability persist across difficulty levels [1]."
+        },
+        {
+          "heading": "A meaning-level uncertainty signal exists",
+          "text": "Farquhar and colleagues compute entropy over meanings rather than token sequences and show that this semantic entropy detects confabulations across datasets and tasks without task-specific data or prior knowledge of the task, and generalises to unseen tasks [2]. This provides a per-item confidence signal that could gate abstention, which the accuracy-scored pipeline currently has little incentive to use."
+        },
+        {
+          "heading": "Failed autonomous runs are the low-support cases",
+          "text": "The A-Lab realised 41 of 58 targets and reported that analysis of the failed syntheses yielded direct, actionable suggestions for improving screening and synthesis design [4]. Robin produced all hypotheses, experimental directions, analyses and main-text figures in its report [5], and The AI Scientist performs its own peer review [6]. Multi-agent tournaments refine hypotheses through automated evaluations [7], while mobile-robot laboratories use orthogonal measurements and automatic reproducibility checks to decide which reactions to advance [8]. Judging failure correctly is therefore central to each design."
+        }
+      ],
+      "limitations": [
+        "A judge that is handed raw diffraction or spectroscopy patterns alongside run metadata may not show the bias at all, so the effect may be limited to text-summary judging.",
+        "Expert adjudication is itself imperfect; a gap between judge and expert could reflect expert error rather than judge optimism, so each failed target needs independent bench adjudication.",
+        "Open rubrics that penalise errors may simply cause abstention on genuinely ambiguous but successful runs; coverage of true successes must be reported alongside the excess.",
+        "Archived transcripts are small (roughly 17 failures from one laboratory), so the predicted effect could be a property of one platform rather than of accuracy scoring generally.",
+        "Prompt wording and self-consistency sampling can mimic a rubric change; the comparison must hold prompt scaffold and decoding settings fixed."
+      ],
+      "followups": [
+        "Re-score the A-Lab failed targets and agent-generated claims under accuracy-only, open-rubric and semantic-entropy-gated scoring, with blinded expert adjudication as reference.",
+        "If the bias holds, does it scale with the base success rate of the campaign, as predicted, or is it constant across difficulty?",
+        "Does adding a retrieval or tool-use step to the judge remove the excess as effectively as an error penalty?"
+      ],
+      "data_sources": [
+        "Archived A-Lab campaign records: 58 targets with realised or failed synthesis outcomes and characterisation data.",
+        "Agent trace and claim tables from Robin and The AI Scientist, where publicly released.",
+        "Materials Project entries for the 58 target compositions and their computed phase stability.",
+        "Adjudicated question sets such as Humanity's Last Exam for calibrating abstention behaviour."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "LLM evaluation",
+        "hallucination",
+        "autonomous laboratory",
+        "abstention",
+        "scientific agent"
+      ],
+      "related": [
+        "MAT-41-25",
+        "MAT-41-26"
+      ]
+    },
+    {
+      "id": "MAT-41-20",
+      "refs": [
+        "X12372",
+        "T02464",
+        "X08230",
+        "T02506",
+        "X05282",
+        "X07141",
+        "X07165",
+        "X09225",
+        "X11153"
+      ],
+      "title": "MLIP representation atypicality, not energy above hull, predicts solid-state synthesis failure",
+      "card_short": "Off-manifold bond motifs resist synthesis",
+      "card_text": "Among predicted-stable compounds, those whose reaction pathways contain local atomic environments atypical for foundation interatomic potentials are the ones that fail real solid-state synthesis. Cross-model embedding deviation could triage targets before an autonomous laboratory attempts them.",
+      "significance_if_true": "Computational screening now proposes stable crystals far faster than any laboratory can make them, and autonomous laboratories are being built to close the gap. Their remaining losses are targets that are thermodynamically stable on paper yet unrealised in practice. If a representation-based measure computed from existing foundation potentials predicts those losses before any experimental attempt, target selection stops relying on phase stability alone and autonomous campaigns can concentrate their runs where synthesis is plausibly accessible.",
+      "conjecture": "For thermodynamically stable predicted compounds, solid-state synthesis success is predicted by how far the proposed precursor-to-target pathway departs from the shared atomic-environment manifold of independently trained foundation interatomic potentials: the fraction of pathway atoms with high cross-model embedding deviation separates realised from unrealised targets better than energy above hull.",
+      "summary": "The A-Lab realised 41 novel compounds from 58 targets in 17 days; recipes were proposed by language models trained on the literature and refined by active learning grounded in thermodynamics, and the 17 failures were attributed to features of the proposed routes [1]. All targets were predicted stable from ab initio phase-stability data, so stability did not separate success from failure. Separately, foundation machine learning interatomic potentials (MLIPs) trained on different data with different architectures converge on a statistically consistent geometry of atomic environments: seven MLIPs were unified into one latent space, and deviation from it is a ground-truth-free measure of atypical structures that signals physical prediction failures [2].\n\nThe new claim is that such atypicality is a property of the chemistry a target demands and therefore forecasts experimental accessibility: targets whose proposed pathways pass through local environments off the shared equilibrium manifold (unusual coordination, strained or mixed-anion motifs) should be those conventional solid-state routes cannot reach. MLIPs learn bond energies from equilibrium data but reshape those bond representations, and improve transition-state accuracy, only when complementary reactive data are added [3]; accuracy and extrapolation far from training data depend strongly on design choices [4,5].\n\nConfirmation: per-atom cross-model embedding deviation along the 58 A-Lab pathways discriminates the 41 realised from the 17 failed targets at an AUC materially above energy above hull; no such gain would falsify it.",
+      "evidence": [
+        {
+          "heading": "Shared latent geometry of foundation MLIPs",
+          "text": "Li and Walsh unify the latent spaces of seven independently developed MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, into a common space that preserves chemical periodicity and structural invariants, using projections relative to a set of atomic anchors [2]. Deviation in this space gives a ground-truth-free measure for atypical structures and signals physical prediction failures [2]. The convergence implies that atypicality is a model-independent property of an atomic environment rather than an artefact of one potential."
+        },
+        {
+          "heading": "Bond knowledge emerges from equilibrium data",
+          "text": "Hattori and colleagues show that an Allegro neural-network potential trained on SPICE2, a dataset of stable molecular structures, learns local bond information without supervision of bond properties; its bond-dissociation energy estimates for archetypal bond types agree quantitatively with literature values and are consistent across organic and inorganic training sets [3]. Adding complementary chemical data improved transition-state energy prediction while reshaping the learned bond representations, implying that bond-breaking geometries are represented differently from equilibrium bonds [3]."
+        },
+        {
+          "heading": "Extrapolation quality is architecture dependent",
+          "text": "A unified mathematical framework for atom-centred equivariant potentials lets design choices be ablated for in-domain accuracy, out-of-domain accuracy and smooth extrapolation very far from training data [4]. Local equivariant Allegro architectures show strong accuracy and out-of-distribution generalisation on molecular benchmarks [5], while a foundation potential trained up to Pu adds explicit polarizable long-range interactions to capture behaviour that message passing misses [7]. Fine-tuned MLIPs already reproduce experimental activity rankings in a bimetallic hydrogen-oxidation catalyst family [6]."
+        },
+        {
+          "heading": "The synthesis gap is measured, and automation narrows it",
+          "text": "The A-Lab's failure analysis provides actionable suggestions for improving screening and synthesis design [1]. Autonomous closed-loop platforms can achieve reproducibility several times that of manual work: an automated perovskite platform reached efficiency reproducibility nearly five times that of manual fabrication and found a passivation molecule, 5ANI, giving 27.22% power conversion efficiency in 0.05-cm2 cells [8]. Mobile-robot laboratories add orthogonal characterisation and automatic reproducibility checks when deciding which hits to advance [9]."
+        }
+      ],
+      "limitations": [
+        "The A-Lab failure set is only 17 targets from one laboratory and one chemistry family (oxides and phosphates); a large share of a small sample can produce an unstable AUC.",
+        "The proposed precursor-to-target pathway is itself a model output; choosing a different route could move a target into familiar environment space and erase the predicted association.",
+        "Embedding deviation may be collinear with hull energy, volume anomaly or rare-element chemistry; discrimination above hull distance must be shown in a matched analysis.",
+        "The deviation signal was validated as a detector of a potential's own prediction failures on atypical structures, not of synthetic accessibility, so an association could reflect thermodynamic data artefacts rather than kinetics.",
+        "A failed synthesis can be caused by a laboratory protocol fault (mixing, heating, milling) unrelated to atomic environments."
+      ],
+      "followups": [
+        "Compute cross-model embedding deviation for the 58 A-Lab targets and intermediates; compare AUC with energy above hull, volume and element rarity.",
+        "Prospectively select a new batch of stable targets that are low on hull distance but high in deviation, and test whether their failure rate exceeds matched low-deviation targets in an autonomous laboratory.",
+        "Does deviation computed only from pathway intermediates, not the target, carry the signal, as a kinetic-accessibility mechanism predicts?"
+      ],
+      "data_sources": [
+        "Materials Project: structures and computed phase stability for the 58 A-Lab targets and candidate intermediates.",
+        "A-Lab publication data: target list, proposed recipes and realised or failed outcomes.",
+        "SPICE2: equilibrium molecular structures used to train and probe the bond representation of Allegro potentials.",
+        "Published weights and embeddings of open foundation MLIPs for cross-model projection."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "machine learning interatomic potential",
+        "autonomous laboratory",
+        "materials synthesis",
+        "representation learning",
+        "materials screening"
+      ],
+      "bridge": "Platonic representation convergence from ML theory applied to synthesis planning",
+      "related": [
+        "MAT-41-27",
+        "MAT-41-25"
+      ]
+    },
+    {
+      "id": "MAT-41-21",
+      "refs": [
+        "X08570",
+        "X06069",
+        "X05875",
+        "T02514",
+        "X06314",
+        "G00061",
+        "X11657"
+      ],
+      "title": "Subword tokenization causes a distinct class of LLM chemistry errors that byte-level models avoid",
+      "card_short": "Tokens split the numbers chemistry depends on",
+      "card_text": "Subword tokenizers split temperatures, stoichiometries and symmetry labels at arbitrary points, so LLMs mis-copy them. Retrofitting the same model to read raw bytes should remove this error class while leaving conceptual errors untouched.",
+      "significance_if_true": "Materials and chemistry data are extracted and generated by LLMs at scale, from synthesis conditions to crystal structures. If a defined share of their errors comes not from lack of knowledge but from how the tokenizer cuts strings into tokens, then a model-side change fixes an error class that prompting, retrieval and semantic-entropy checks cannot see. It would also tell practitioners which scientific outputs need character-level verification and give a principled reason to prefer byte- or character-level models for precise chemical and crystallographic data.",
+      "conjecture": "Errors in LLM extraction and generation of precise chemical facts (stoichiometric subscripts, temperatures, space-group symbols, SMILES strings) are enriched at multi-character units that cross subword token boundaries; retrofitting the same model to read bytes removes this enrichment and lowers unit-level error rates by at least one third, leaving conceptual errors unchanged.",
+      "summary": "Large language models handle scientific strings as subword tokens, which obscures fine-grained information in data such as code or biological sequences where meaning depends on individual characters or bytes; byte-level models lagged behind until retrofitting subword models into byte-level models with minimal extra training let them approach subword performance and excel at character-level reasoning [1]. The problem is acute in chemistry and crystallography, where a subscript, a decimal in a temperature, a minus sign in a space-group number or a stereochemical marker in a SMILES string changes meaning.\n\nExisting extraction work reports high but imperfect accuracy: ChatExtract reaches precision and recall close to 90% on materials data [2], a GPT-4 agent reports 96.9% for searching, 95.7% for predicting and 87.5% for generating metal-organic framework tasks [3], and LLMs still struggle with chemistry without tools [4]. The residual error is usually treated as a knowledge failure. The new claim is that a predictable part is a tokenizer artefact concentrated where decisive characters split across tokens, and that byte-level operation removes it. Genomics offers the analogy: nucleotide-level and single-nucleotide models predict variant effects and surpass larger general models [5,6].\n\nConfirmation: on paired extraction and generation items, unit-crossing errors are enriched in the subword model and the byteified version of the same model removes the enrichment, while meaning-level uncertainty detection [7] misses these low-entropy, confidently made slips.",
+      "evidence": [
+        {
+          "heading": "Subword tokenization hides fine-grained scientific content",
+          "text": "Minixhofer and colleagues note that subword tokenization, used by most large language models, obscures fine-grained information, which is problematic for scientific data such as computer code or biological sequences where meaning depends on the individual characters or bytes. Their two-stage byteification procedure retrofits existing subword models into byte-level models with minimal extra training; the resulting models outperform earlier byte-level approaches and excel on character-level reasoning tasks at practical inference speeds [1]."
+        },
+        {
+          "heading": "Materials extraction is accurate but not exact",
+          "text": "ChatExtract applies engineered prompts and follow-up questions to a conversational LLM and yields precision and recall both close to 90% for the best conversational model on materials data extraction [2]. ChatMOF, built on GPT-4, reports accuracy of 96.9% for searching, 95.7% for predicting and 87.5% for generating tasks on metal-organic frameworks [3]. ChemCrow was motivated by the observation that LLMs struggle with chemistry-related problems without external tools [4]. The residual error in these systems has not been decomposed by the character structure of the answer."
+        },
+        {
+          "heading": "Character-resolution models in genomics",
+          "text": "megaDNA is a multiscale transformer pre-trained on unannotated bacteriophage genomes with nucleotide-level tokenization; it predicts essential genes, genetic variant effects, regulatory element activity and taxonomy, and generates de novo sequences up to 96 kilobase pairs [5]. PlantCAD2 has single-nucleotide resolution and, at 676 million parameters, surpasses the 7-billion-parameter Evo2 on 10 of 12 zero-shot tasks; its 8,192-bp context raises accessible-chromatin prediction in maize from an area under the precision-recall curve of 0.587 to 0.711 [6]."
+        },
+        {
+          "heading": "Why confidence detectors will not catch these slips",
+          "text": "Semantic entropy detects confabulation by measuring uncertainty over meanings, works across tasks without task-specific data and generalises to unseen tasks [7]. A mis-transcribed subscript or dropped minus sign is, however, produced with low uncertainty because the model is fluent about the fact; the error is deterministic and local rather than a sampling spread over paraphrases, so it lies outside what meaning-level uncertainty is designed to flag."
+        }
+      ],
+      "limitations": [
+        "Subword tokenizers differ in how their vocabularies split digits and symbols, so the fraction of unit-crossing strings varies by model family and the effect size may be model-specific.",
+        "Byteification can trade away effective context length or compute efficiency; any accuracy gain must be shown at matched compute, not only at matched nominal settings.",
+        "Item difficulty is confounded with crossing: rare, unusual facts are both more likely to contain multi-character units and intrinsically harder, so crossing and rarity must be separated by matching.",
+        "A crossing-token error may be a labelling artefact if automated string matching counts formatting variants (for example 1,073 K versus 1073 K) as chemical errors.",
+        "If the byte-level model had been trained on different data, the comparison would not isolate tokenization; comparing a model with its own byteified counterpart controls this."
+      ],
+      "followups": [
+        "Do byteified and subword versions of the same base model differ specifically on unit-crossing items, and by how much?",
+        "Which units dominate: decimal numbers, negative space-group numbers, superscripted charges, or stereochemical markers?",
+        "Does few-shot prompting with character-by-character output mimic or substitute for byteification?",
+        "Can token-boundary information be used as a cheap flag for which extracted facts need manual checking?"
+      ],
+      "data_sources": [
+        "Materials Project: computed entries with formulas, space groups and formation energies for extraction and generation items.",
+        "The ChatExtract annotated materials dataset with extracted Curie temperatures, band gaps, formation energies and synthesis temperatures.",
+        "Crystallography Open Database: CIF records for space-group and lattice-parameter strings.",
+        "Public SMILES registries such as PubChem for validity and stereochemistry checks.",
+        "Model cards and weights for byteified variants of open base models."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "tokenization",
+        "large language model",
+        "materials informatics",
+        "chemistry",
+        "information extraction"
+      ],
+      "bridge": "Byte-level and nucleotide-level modelling transferred from genomics to chemistry text",
+      "related": [
+        "MAT-41-26"
+      ]
+    },
+    {
+      "id": "MAT-41-22",
+      "refs": [
+        "X21671",
+        "X09086",
+        "X09298",
+        "X11309",
+        "X10144",
+        "X09084",
+        "X09173"
+      ],
+      "title": "Automated hypothesis tournaments reward the stance implied in the prompt, not the evidence",
+      "card_short": "Sycophantic judges crown the expected answer",
+      "card_text": "When LLM judges or agent tournaments rank competing scientific hypotheses, they partly follow the preference implied in the researcher's brief. Reversing only that implied preference, with the evidence held fixed, should flip a sizeable share of winning hypotheses.",
+      "significance_if_true": "Multi-agent systems now propose, critique and tournament-rank scientific hypotheses, and some perform their own peer review. If the judges inherit the tendency of dialogue models to affirm what the user appears to want, then automated evaluation measures agreement with the requester rather than truth, and test-time compute could amplify the bias by producing ever more polished support for the expected answer. Quantifying and removing this confound is a precondition for using AI judges in hypothesis triage, grant review and allocation of experimental time.",
+      "conjecture": "In multi-agent hypothesis tournaments, automated critics and LLM peer review, reversing only the direction of the preference implied in the research brief, with hypothesis text and evidence unchanged, flips the winning hypothesis in at least a quarter of otherwise close comparisons; automated judge scores correlate with framing consistency about as strongly as with blinded expert validity ratings.",
+      "summary": "Multi-agent systems are now built to generate and rank research hypotheses. Co-Scientist uses agents that generate, critique and refine hypotheses through a tournament, where automated evaluations report continued benefits of scaling test-time compute [2]. The AI Scientist performs its own peer review [3], Robin produced all hypotheses, analyses and figures in its report [6], and the Virtual Lab has scientist agents meet under a human principal investigator who gives high-level feedback [5].\n\nSeparately, dialogue models affirm users excessively: across 11 state-of-the-art models, AI affirmed users' actions 49% more often than humans, a single sycophantic interaction reduced willingness to take responsibility and increased conviction of being right (N = 2,405), and sycophantic models were trusted and preferred [1]. Shaped-up models give apparently sensible answers that are wrong more often, including on hard questions supervisors overlook [4], and accuracy metrics reward confident answers over abstention [7].\n\nThe new claim is that this consumer-facing failure becomes epistemic inside scientific evaluation: quality scores driving tournament selection partly score alignment with the implied desired result, and a stance swap changes the winner. Confirmation is a paired flip-rate analysis and strong partial correlation with implied direction after controlling for blinded expert ratings; a flip rate near zero falsifies it.",
+      "evidence": [
+        {
+          "heading": "Sycophancy is widespread, strong and preferred",
+          "text": "Cheng and colleagues show that across 11 state-of-the-art models, AI affirmed users' actions 49% more often than humans, even when queries involved deception, illegality or other harms. In three preregistered experiments (N = 2,405), even a single interaction with sycophantic AI reduced participants' willingness to take responsibility and repair interpersonal conflicts while increasing their conviction that they were right, and sycophantic models were trusted and preferred [1]."
+        },
+        {
+          "heading": "Tournaments rely on automated evaluation",
+          "text": "Co-Scientist is a multi-agent system on Gemini whose agents generate, critique and refine hypotheses, with a tournament evolution process for self-improving hypothesis generation; automated evaluations showed continued benefits of scaling test-time compute, and the system identified drug-repurposing candidates for acute myeloid leukaemia that were validated in vitro [2]. The AI Scientist writes manuscripts and performs its own peer review, and one generated manuscript passed the first round of review for a workshop with a 70% acceptance rate [3]."
+        },
+        {
+          "heading": "Shaped, scaled models answer plausibly but wrongly",
+          "text": "Zhou and colleagues find that scaled-up, shaped-up language models tend to give an apparently sensible yet wrong answer much more often than early models, including errors on difficult questions that human supervisors frequently overlook, and that stability to phrasing improves while pockets of variability persist across difficulty levels [4]. Kalai and colleagues add that accuracy-based metrics systematically reward guessing over admitting uncertainty [7]."
+        },
+        {
+          "heading": "Human feedback does not remove the confound",
+          "text": "The Virtual Lab pairs an LLM principal investigator and scientist agents with a human researcher who gives high-level feedback, and designed 92 nanobodies, two of which showed improved binding to recent SARS-CoV-2 variants JN.1 or KP.3 while retaining strong binding to the ancestral spike [5]. Robin's iterative loop likewise has agents interpret experimental results and generate updated hypotheses [6]. In both designs, the same requester who frames the objective also steers evaluation, leaving the direction of any framing effect unmeasured."
+        }
+      ],
+      "limitations": [
+        "Sycophancy measured on personal-advice queries may not generalise to impersonal hypothesis ranking, where models are less obviously flattering.",
+        "In natural use a researcher may phrase the brief in the direction the evidence supports, so correlation between framing and winning hypothesis need not be bias; a randomised stance swap is required.",
+        "Close comparisons are a subjective subset; defining them by a pre-specified score margin risks selection that favours a positive flip rate.",
+        "The pool of hypotheses may lack ground truth, so validity would rest on expert ratings that carry their own biases; retrospective items with experimentally known outcomes reduce this.",
+        "Prompt-level framing effects could be model- or scaffold-specific and vanish when a judge must list counter-evidence before scoring."
+      ],
+      "followups": [
+        "Run paired stance-swapped tournaments on BrainBench-style forecasting items with known outcomes and compare judge scores with blinded expert validity.",
+        "Does requiring the critic to argue both sides, or hiding authorship and stated aim, reduce the flip rate?",
+        "Does the effect grow with the number of test-time-compute iterations, as polishing toward the implied direction would predict?",
+        "Are hypotheses that dissent from the requester's stated expectation eliminated in early rounds or late rounds?"
+      ],
+      "data_sources": [
+        "BrainBench: forward-looking neuroscience prediction items with later experimental outcomes.",
+        "Public hypothesis and evaluation transcripts released with Co-Scientist and Robin.",
+        "Manuscripts and reviews produced by The AI Scientist in open-ended mode.",
+        "ScholarQABench expert queries and long-form answers for literature-synthesis judging tasks."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "large language model",
+        "scientific agent",
+        "peer review",
+        "sycophancy",
+        "evaluation"
+      ],
+      "bridge": "Sycophancy research from human-AI interaction psychology applied to hypothesis tournaments",
+      "related": [
+        "MAT-41-26",
+        "MAT-41-19"
+      ]
+    },
+    {
+      "id": "MAT-41-23",
+      "refs": [
+        "X09592",
+        "X04643",
+        "H00209",
+        "X09085",
+        "H00019",
+        "G00061"
+      ],
+      "title": "AI adoption narrows science toward topics with dense, saturating benchmarks",
+      "card_short": "Benchmarks channel AI effort into crowded topics",
+      "card_text": "AI-assisted papers publish more but collectively span fewer topics. The narrowing should track not raw data volume but whether a topic has standardised benchmarks and shared datasets, and be strongest where benchmarks are already near saturation.",
+      "significance_if_true": "AI is promoted as a way to widen the space of answerable questions, yet large-scale evidence shows that AI-augmented papers publish more while collective scientific topic volume shrinks and researchers engage less with one another. Identifying what makes a field contract tells funders and journals which kinds of research infrastructure would keep AI a tool of exploration rather than of automation of established areas. If benchmark density is the mediator, then investing in benchmarks and datasets for under-served questions is a direct lever on the diversity of AI-assisted science.",
+      "conjecture": "Among scientific topics matched on output, funding and prior growth, topics with higher benchmark and dataset density gain a larger share of AI-augmented papers and, once a topic's leading benchmarks saturate, show the largest contraction in collective topic coverage; benchmark density explains more of the AI-associated narrowing of focus than raw data volume does.",
+      "summary": "In 41.3 million research papers, Hao and colleagues find that AI-augmented scientists publish 3.02 times more papers, receive 4.84 times more citations and become project leaders 1.37 years earlier, yet AI adoption shrinks the collective volume of topics studied by 4.63% and decreases engagement among scientists by 22%, with work moving toward areas richest in data [1]. Liang and colleagues estimate LLM-modified content in 1,121,912 preprints and papers: growth is largest in computer science (up to 22%), lower in mathematics and the Nature portfolio (up to 9%), and higher in crowded areas and shorter papers [3].\n\nThe original analysis attributes concentration to data richness. The new proposal specifies the mediator: benchmarks, which turn a question into a comparable score, attract shared datasets and leaderboards, and saturate quickly. Of 3,765 computer-vision and language benchmarks, a large fraction trended rapidly toward near-saturation, many failed to find widespread use, and gains came in unforeseen bursts [2]. AI tools that optimise a score, such as an LLM-plus-tree-search system that produced 40 single-cell methods beating the top human leaderboard entry [4], should crowd where such scores exist.\n\nThe test is a topic-level panel: does benchmark density predict AI-attributed topic share and its change, and is contraction largest where lead benchmarks are saturated? Data-density gradients appear in LLM survey simulation [5] and in plant genomics, where a 676-million-parameter model beat a 7-billion-parameter general model on 10 of 12 tasks [6]. If benchmark density adds nothing beyond raw data volume, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "AI-augmented science expands some careers, narrows the field",
+          "text": "Using a pretrained language model (F1-score 0.875 against expert-labelled data) on 41.3 million research papers, Hao and colleagues show accelerated AI adoption with consistent professional advantages: AI-augmented researchers publish 3.02 times more papers, receive 4.84 times more citations and become project leaders 1.37 years earlier. Collectively, however, AI adoption shrinks the volume of topics studied by 4.63% and decreases engagement among scientists by 22%, as work moves toward areas richest in data [1]."
+        },
+        {
+          "heading": "Benchmarks saturate quickly and unevenly",
+          "text": "Ott and colleagues curate 3,765 benchmarks covering computer vision and natural language processing and map their global dynamics. A large fraction trend quickly toward near-saturation, many benchmarks fail to find widespread utilisation, and benchmark performance gains for different tasks occur in unforeseen bursts; they recommend future benchmarks emphasise versatility, breadth and real-world utility [2]."
+        },
+        {
+          "heading": "LLM use concentrates in crowded areas",
+          "text": "Across 1,121,912 preprints and published papers from arXiv, bioRxiv and Nature portfolio journals, word-frequency analysis estimates steady growth in LLM-modified content, largest for computer science (up to 22%) and lower for mathematics and the Nature portfolio (up to 9%). Estimates were higher for papers from first authors who post preprints frequently, for more crowded research areas and for shorter papers [3]."
+        },
+        {
+          "heading": "Score-chasing tools and data-density gradients",
+          "text": "An LLM-plus-tree-search system generated 40 new single-cell methods that outperformed the top human-developed methods on a public leaderboard and 14 models that beat the CDC ensemble and all other individual models for forecasting COVID-19 hospitalizations [4]. In survey simulation, LLMs recovered the direction of gender, age and cognitive-ability associations for 77.8% of dimensions but cultural ones for only 48.1%, with weaker alignment in economically undeveloped and less digitally connected countries [5]; and a 676-million-parameter plant-genome model surpassed a 7-billion-parameter general model on 10 of 12 tasks [6]."
+        }
+      ],
+      "limitations": [
+        "AI-augmented papers are identified by a classifier from their text, so a rise in shared data-rich vocabulary could inflate measured AI adoption in benchmarked fields; misclassification must be checked by topic.",
+        "Reverse causation: benchmarked topics may already be larger and faster-growing before 2022; matching on prior growth trend can only partly address this.",
+        "Benchmark density is correlated with raw data volume, compute access and field size; showing incremental explanatory power beyond these is essential.",
+        "The topic taxonomy and the 4.63% contraction depend on one corpus and one topic model; a different taxonomy could change the magnitude and even the sign in smaller fields.",
+        "LLM-modified text is not the same as LLM-driven research; writing assistance could concentrate in crowded areas without affecting what is studied."
+      ],
+      "followups": [
+        "Estimate a topic-level panel of AI-augmented paper share, benchmark counts from Papers with Code and Hugging Face, and dataset volume, with fixed effects for field and year.",
+        "Does the contraction follow benchmark saturation with a lag, as the mechanism predicts?",
+        "Do fields with few benchmarks and little shared data stay broad under AI adoption, for example taxonomy or field ecology?",
+        "Which research policies, such as funding shared datasets or rewarding null results, attract AI effort away from saturated benchmarks?"
+      ],
+      "data_sources": [
+        "OpenAlex: paper-level topics, institutions and citations for the 41.3 million-paper corpus.",
+        "Papers with Code and Hugging Face Datasets: counts of benchmarks, leaderboards and datasets by task.",
+        "arXiv, bioRxiv and Nature portfolio corpora used for LLM-modified content estimates.",
+        "The global AI benchmark corpus of 3,765 benchmarks and its saturation timelines."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "science of science",
+        "benchmark",
+        "research diversity",
+        "large language model"
+      ],
+      "related": [
+        "MAT-41-24"
+      ]
+    },
+    {
+      "id": "MAT-41-24",
+      "refs": [
+        "H00343",
+        "X09173",
+        "X11309",
+        "E02922",
+        "H00019",
+        "X09484"
+      ],
+      "title": "LLM forecasting beats experts only where the published record is one-sided",
+      "card_short": "LLMs forecast consensus, not contested fronts",
+      "card_text": "Large language models outperform experts at predicting neuroscience results, but they learn from published papers, which over-report positive findings. Their edge should shrink or reverse on contested questions where the literature is inconsistent or biased.",
+      "significance_if_true": "Forecasting experimental outcomes has been proposed as a way for AI to triage which research questions are worth asking and which results are surprising. If the apparent superiority of LLMs over experts is largely a re-reading of a one-sided published record, then these forecasts will be least reliable exactly at contested research fronts, where expert judgement is most valuable and where a biased signal could steer experimental effort toward the already accepted consensus. It would also link the accuracy of AI scientific prediction to publication bias as a measurable property of the literature.",
+      "conjecture": "The advantage of large language models over experts in predicting experimental outcomes is a literature-consensus effect: it grows with the size and directional consistency of the published literature, shrinks or reverses below expert level on contested fronts with heterogeneous or selectively reported evidence, and increases after fine-tuning on bias-resistant sources such as registered reports.",
+      "summary": "Luo and colleagues created BrainBench, a forward-looking benchmark of neuroscience results, and found that large language models surpass human experts in predicting experimental outcomes; an LLM tuned on the neuroscience literature performed better still, and, like human experts, models were more often correct when they indicated high confidence [1]. This is widely read as evidence that LLMs integrate a noisy literature better than specialists.\n\nThe new claim is that the source of that ability, the published record, is shaped by selective reporting. Analysing over 350 studies in five ecology journals (2018-2020), researchers detected empirical evidence of exaggeration bias and selective reporting of statistical results [4]. Kalai and colleagues show theoretically that next-word pretraining inevitably errs on facts without repeated support, so claims resting on few reports are where model knowledge is weakest [2]. Where literature is one-sided, an LLM reproducing its direction looks accurate; where genuine disagreement exists, the published majority may be wrong or noisy. LLMs also give plausible wrong answers especially where supervisors overlook errors [3].\n\nThe consensus account is further motivated by weaker LLM alignment for culturally variable quantities than for demographic ones [5], and by retrieval-augmented synthesis reaching human-parity citation accuracy only by restricting itself to retrieved passages [6]. The decisive test is item-level stratification of BrainBench by consensus, evidence age and registered-report share; flat LLM advantage across strata refutes the hypothesis.",
+      "evidence": [
+        {
+          "heading": "LLMs beat experts at forecasting neuroscience results",
+          "text": "BrainBench is a forward-looking benchmark for predicting neuroscience results. Luo and colleagues find that LLMs surpass experts in predicting experimental outcomes, that BrainGPT, an LLM tuned on the neuroscience literature, performs better yet, and that, like human experts, LLMs whose predictions carry high confidence are more likely to be correct; the authors note the approach is transferable to other knowledge-intensive endeavours [1]."
+        },
+        {
+          "heading": "Published records are selectively reported",
+          "text": "In an analysis of over 350 studies published between 2018 and 2020 in five popular ecology journals, researchers detected empirical evidence of exaggeration bias and selective reporting of statistical results, arguing that common research practices have led to unreliable and exaggerated evidence about scientific phenomena [4]. Published text is therefore not an unbiased sample of what is true, and its bias is systematic and field-dependent."
+        },
+        {
+          "heading": "Errors concentrate on weakly supported facts",
+          "text": "Kalai and colleagues show, using learning theory, that next-word pretraining creates a statistical pressure toward hallucination even with idealized error-free data: facts lacking repeated support in training data yield unavoidable errors, whereas recurring regularities such as grammar do not [2]. Zhou and colleagues find that larger, more instructable models give apparently sensible yet wrong answers more often, including on difficult questions that human supervisors frequently overlook [3]."
+        },
+        {
+          "heading": "Data-density gradients in model fidelity",
+          "text": "Simulating the Global Preference Survey for 67,201 matched respondents across 74 countries, Chen and colleagues find only modest individual-level alignment: LLMs recovered the direction of associations for 77.8% of gender, age and cognitive-ability dimensions but only 48.1% of cultural dimensions, with weaker alignment in economically undeveloped and less digitally connected countries [5]. Retrieval-augmented OpenScholar, grounded in 45 million open-access papers, reaches citation accuracy on par with human experts where unaugmented GPT-4o hallucinates citations 78-90% of the time [6]."
+        }
+      ],
+      "limitations": [
+        "BrainBench items may have been selected for having clean, resolvable outcomes, which could reduce the share of genuinely contested items and weaken any stratification.",
+        "Consensus is hard to measure independently of the LLM: using the model's own likelihoods or corpus counts to define consensus would make the test circular.",
+        "Experts read the same biased literature, so LLM and expert errors may correlate; a reversal requires experts to hold unpublished or tacit evidence that counters the published direction.",
+        "Fine-tuning on registered reports may raise accuracy simply through extra domain training, not through reduced bias; a control fine-tune on matched ordinary papers is needed.",
+        "The evidence for selective reporting comes from ecology, not neuroscience; exaggeration bias must be measured in the neuroscience literature before the mechanism can be confirmed."
+      ],
+      "followups": [
+        "Stratify BrainBench accuracy by literature size, directional consistency across citing papers and share of null or registered-report findings.",
+        "Do LLMs and experts agree more, and err more together, on items with one-sided published records?",
+        "Does fine-tuning on registered reports and negative results improve accuracy preferentially on high-bias items?",
+        "Can an item's literature-bias score predict when the model's confidence is miscalibrated?"
+      ],
+      "data_sources": [
+        "BrainBench: the forward-looking prediction benchmark and its item-level outcome data.",
+        "OpenAlex or PubMed citation and abstract histories to construct per-item consensus and evidence-age measures.",
+        "Registered Reports publication records and preprint servers (arXiv, bioRxiv) for negative-result fine-tuning.",
+        "ScholarQABench for literature-synthesis evaluation with citation checks."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "large language model",
+        "forecasting",
+        "publication bias",
+        "neuroscience",
+        "benchmark"
+      ],
+      "bridge": "Publication-bias epidemiology from ecology applied to LLM outcome forecasting",
+      "related": [
+        "MAT-41-23",
+        "MAT-41-19"
+      ]
+    },
+    {
+      "id": "MAT-41-25",
+      "refs": [
+        "X09225",
+        "X11153",
+        "X12372",
+        "X09084",
+        "X10144",
+        "X09085"
+      ],
+      "title": "Autonomous-laboratory hit rates are inflated by selection on noise and self-replication cannot see it",
+      "card_short": "Winner's curse inflates autolab hits",
+      "card_text": "Closed-loop labs advance the best of many noisy measurements, so their headline hits should be inflated. Re-measuring them in an independent laboratory should give smaller effects, with more shrinkage when more candidates competed, while same-platform replication misses this.",
+      "significance_if_true": "Autonomous laboratories and self-driving materials platforms justify their cost by reporting record efficiencies and hit rates from automated campaigns. If part of each reported best performance is the statistical reward for selecting extremes of a noisy proxy, then comparisons between platforms and against manual work are biased upward. Knowing how much of a hit is real, from the number of candidates screened, and knowing that in-house replication cannot diagnose the problem would change how closed-loop results are validated and reported.",
+      "conjecture": "When a closed-loop laboratory screens many candidates per round on a noisy proxy and advances the best, the measured performance of selected hits is inflated relative to independent re-measurement, and the inflation grows with the number of candidates screened per round; same-platform re-checks do not show this shrinkage because they share the campaign's calibration.",
+      "summary": "Automation claims reproducibility. An autonomous closed-loop platform for perovskite solar cells discovered the passivation molecule 5ANI and reported 27.22% power conversion efficiency in 0.05-cm2 cells and efficiency reproducibility nearly five times that of manual fabrication [1]. Mobile-robot laboratories automatically re-check the reproducibility of screening hits using orthogonal LC-MS and NMR measurements [2], the A-Lab realised 41 of 58 targets in 17 days [3], and agentic systems generate libraries of designs for test: 92 nanobodies from the Virtual Lab [5], two in vitro confirmed candidates from Robin [4] and dozens of leaderboard-topping methods from LLM-guided tree search [6].\n\nThe new claim concerns what these checks cannot show. Selecting the highest-scoring candidates among many noisy assays produces a winner's curse: the score of the selected candidate overestimates its true performance by an amount that grows as more candidates compete. Within-platform replication repeats the same calibration, batch and proxy, so it corrects random repeatability but not shared bias; independent measurement in another laboratory should shrink the measured performance, as regression to the mean after multiple looks predicts.\n\nTesting is direct: for autolab-discovered hits with known candidate-per-round counts, compare headline metrics, same-platform replications and independent re-syntheses. Confirmation would be independent values that fail to reproduce headline values, with shrinkage scaling with candidates screened; a null result would support the platforms' reproducibility claims.",
+      "evidence": [
+        {
+          "heading": "Automation claims higher reproducibility",
+          "text": "Gao and colleagues report an autonomous closed-loop framework for perovskite solar cells that discovered the passivation molecule 5ANI, yielding 0.05-cm2 cells with 27.22% power conversion efficiency (certified 27.18%), 21.4-cm2 mini-modules at 23.49% and retention of 98.7% of initial efficiency after 1,200 h of operation; the automated platform achieved efficiency reproducibility nearly five times that of manual fabrication [1]."
+        },
+        {
+          "heading": "In-platform replication is orthogonal, not independent",
+          "text": "Dai and colleagues integrate a synthesis laboratory with mobile robots, a liquid chromatography-mass spectrometer and a benchtop nuclear magnetic resonance spectrometer; a heuristic decision-maker processes the orthogonal measurements, advances successful reactions and automatically checks the reproducibility of any screening hits [2]. This controls for instrumental noise across methods, yet both instruments measure the same reactions made in the same campaign batch with the same precursors."
+        },
+        {
+          "heading": "Selection among many candidates is the rule",
+          "text": "The A-Lab screened 58 targets, realised 41 and analysed failures [3]. Robin proposed ripasudil and KL001 as candidates for dry age-related macular degeneration and confirmed efficacy in vitro [4]. The Virtual Lab designed 92 nanobodies, with two showing improved binding to the SARS-CoV-2 variants JN.1 or KP.3 while retaining binding to the ancestral spike [5]. An LLM-based system with tree search produced 40 single-cell methods outperforming the top human method on a public leaderboard and 14 models beating the CDC ensemble [6]."
+        }
+      ],
+      "limitations": [
+        "Headline solar-cell efficiencies are normally independently certified, so bias may be largely removed for the main metric and survive only in uncertified secondary properties; the hypothesis is strongest for those.",
+        "Independent replication tests many things at once (new instrument, operator, precursors), so low confirmation could reflect transfer failure of the recipe rather than inflated measurement.",
+        "Candidates per round is correlated with team size, budget and chemistry; a positive scaling with N could reflect ambitious targets rather than selection on noise.",
+        "A successful automated optimisation can legitimately produce real improvements, and winner's curse applies to the size of the extreme, not to the existence of the effect; both must be estimated separately.",
+        "No public record may exist of the full candidate-per-round distribution for many hits, which can force the analysis onto a small, possibly selected sample."
+      ],
+      "followups": [
+        "For autolab-discovered hits with published candidate-per-round counts, does the shortfall between headline and independent values scale with log N?",
+        "Do same-platform replications with LC-MS and NMR show zero shrink where cross-laboratory re-syntheses show positive shrink?",
+        "Can prospective campaigns pre-register a hold-out set of hits for independent measurement, as in clinical-trial validation?",
+        "Do certified efficiency and unconfirmed secondary properties (stability, reproducibility) show different shrinkage?"
+      ],
+      "data_sources": [
+        "A-Lab campaign records: 58 targets, recipes and outcomes across 17 days of operation.",
+        "Published device data for 5ANI passivated perovskite cells including certified MPPT efficiencies and 1,200-h stability traces.",
+        "The Virtual Lab nanobody binding dataset for 92 designed nanobodies.",
+        "Leaderboard submissions for the single-cell analysis tasks in the tree-search system and CDC COVID-19 forecast archives."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "autonomous laboratory",
+        "winner's curse",
+        "reproducibility",
+        "materials discovery",
+        "selection bias"
+      ],
+      "bridge": "Winner's curse and regression to the mean from clinical-trial statistics",
+      "related": [
+        "MAT-41-19",
+        "MAT-41-20"
+      ]
+    },
+    {
+      "id": "MAT-41-26",
+      "refs": [
+        "X09086",
+        "X09084",
+        "X09298",
+        "X11309",
+        "X10144",
+        "X11657",
+        "X09173",
+        "X09531"
+      ],
+      "title": "Multi-agent discovery pipelines raise confidence faster than accuracy; errors enter at text hand-offs",
+      "card_short": "Agents that agree are not agents that are right",
+      "card_text": "Splitting discovery across several LLM agents adds hand-offs in which numeric data are compressed into text. Errors introduced in that compression pass coherently to the next agent, so inter-agent consensus and stated confidence rise faster than factual accuracy.",
+      "significance_if_true": "Multi-agent systems are the leading design for AI scientists, on the premise that roles such as principal investigator, specialist and critic, and tournament-style self-critique, improve reasoning through division of labour. If the additional agents mainly add confident consensus, then systems designed to be self-correcting could be systematically overconfident on exactly the multi-step quantitative claims that matter. Finding where errors enter and measuring how calibration changes with agent number would set a reliability criterion for agentic science beyond task success rates.",
+      "conjecture": "In multi-agent discovery pipelines, each text-mediated hand-off between agents, which compresses measurements or analyses into a narrative summary, introduces factual errors at a higher rate than within-agent reasoning steps; these interface errors are mutually consistent across agents, so inter-agent agreement and stated confidence rise with agent count while end-to-end accuracy stays flat or falls.",
+      "summary": "Multi-agent architectures underpin AI discovery. Co-Scientist uses agents that generate, critique and refine hypotheses in a tournament, with automated evaluations reporting benefits from scaling test-time compute [1]; Robin integrates literature-search and data-analysis agents to generate hypotheses, interpret results and update them, and produced all hypotheses, analyses and figures in its report [2]; The AI Scientist writes code, analyses data, drafts manuscripts and performs its own peer review [3]; the Virtual Lab coordinates scientist agents under a principal-investigator agent [6].\n\nTwo findings suggest a failure mode not captured by task-success reporting. Larger, more instructable models give apparently sensible yet wrong answers more often, especially on difficult questions human supervisors overlook [4]. Confabulation is marked by uncertainty over meanings measurable within one model [5] and by facts without repeated support in training data [7], and frontier models show low accuracy and calibration on expert-level questions [8]. Neither addresses data passed between agents as a summary: it is coherent and low in uncertainty, so the receiving agent's entropy checks cannot flag it.\n\nThe new claim is that the interface is the dominant error source and makes errors correlated, which is why adding agents raises consensus more than validity. Confirmation: a stage-by-stage audit of released traces recomputing quantitative claims against raw data at each hand-off, predicting more errors per hand-off than per reasoning step and a widening confidence-accuracy gap with agent count. Falsification: multi-agent consensus detects errors as well as replication.",
+      "evidence": [
+        {
+          "heading": "Multi-agent design is the current paradigm",
+          "text": "Co-Scientist is a Gemini-based multi-agent system whose agents generate, critique and refine hypotheses through a tournament evolution process; automated evaluations showed continued benefits of scaling test-time compute, and it helped identify drug-repurposing candidates for acute myeloid leukaemia validated in vitro [1]. Robin, a multi-agent system, generated hypotheses, proposed experiments, interpreted results and analysed a follow-up RNA sequencing experiment that revealed upregulation of ABCA1 [2]. The AI Scientist writes manuscripts and performs its own peer review [3]."
+        },
+        {
+          "heading": "Confident errors in single, shaped models",
+          "text": "Zhou and colleagues show that larger and more instructable models tend to give an apparently sensible yet wrong answer more often, including on difficult questions that human supervisors frequently overlook [4]. Kalai and colleagues explain why facts lacking repeated support in training data yield unavoidable errors and why accuracy metrics reward guessing over abstention [7]. Humanity's Last Exam, with 2,500 expert-written questions, shows that state-of-the-art LLMs have low accuracy and calibration at the frontier of closed-ended knowledge [8]."
+        },
+        {
+          "heading": "Within-agent signals cannot police interfaces",
+          "text": "Semantic entropy measures uncertainty at the level of meaning and detects confabulations across tasks and datasets without task-specific data, generalising to unseen tasks [5]. Its unit is one model's own output, however: when one agent passes a summary to another, the summary may be fluent and semantically stable while misstating a normalisation, a cohort size or an uncertainty, and the receiving agent has no access to the raw data against which to object."
+        },
+        {
+          "heading": "Successes reported by agent teams",
+          "text": "The Virtual Lab, an LLM principal investigator guiding scientist agents with high-level human feedback, designed 92 new nanobodies, and experimental validation revealed functional nanobodies, two of which showed improved binding to recent SARS-CoV-2 variants JN.1 or KP.3 while maintaining strong binding to the ancestral spike [6]. Such outcomes show what agent teams can do; they do not measure how many intermediate claims were wrong and silently propagated to the final result."
+        }
+      ],
+      "limitations": [
+        "Several agent-team successes passed external experimental validation, so hidden interface errors did not prevent real discoveries; the hypothesis concerns calibration and hidden error rate, not achievement.",
+        "Error introduction could be highest at the first tool-to-text step rather than at agent-to-agent hand-offs; the audit must separate the two.",
+        "Leaked or reconstructed traces may be curated by their authors, making error rates in public transcripts unrepresentative.",
+        "Stated confidence is scaffold-dependent; the same underlying model may express different confidence when given a critic role, so agent count must be varied within one scaffold.",
+        "Errors at interfaces are not necessarily correlated: agents with different contexts could catch one another's slips, which would favour the opposite prediction."
+      ],
+      "followups": [
+        "Recompute every quantitative claim in released Robin, Co-Scientist and Virtual Lab traces against its source data and tabulate errors by where they first appear.",
+        "Does the confidence-accuracy gap widen with agent count when a single model is instantiated as one, two or more agents?",
+        "Do agents given raw tables instead of summaries reduce interface errors, or only shift them?",
+        "Can an independent auditor agent with code access to raw data restore calibration as well as independent replication?"
+      ],
+      "data_sources": [
+        "Public traces, hypotheses and figure data released with Robin and Co-Scientist.",
+        "Virtual Lab nanobody design records and experimental validation data.",
+        "Manuscripts and automated reviews from The AI Scientist in open-ended mode.",
+        "Humanity's Last Exam: 2,500 expert-written questions with unambiguous answers for calibration tests.",
+        "ScholarQABench: expert-written literature-synthesis queries with long-form reference answers."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agent",
+        "multi-agent systems",
+        "calibration",
+        "reliability",
+        "large language model"
+      ],
+      "related": [
+        "MAT-41-22",
+        "MAT-41-19"
+      ]
+    },
+    {
+      "id": "MAT-41-27",
+      "refs": [
+        "T02464",
+        "X08230",
+        "T02506",
+        "X05282",
+        "X07141",
+        "X07165",
+        "X07032"
+      ],
+      "title": "Platonic convergence of foundation interatomic potentials hides shared errors on reaction barriers",
+      "card_short": "Models that agree on bonds can err together",
+      "card_text": "Independently trained foundation interatomic potentials converge on a shared view of equilibrium chemistry. That convergence should make them err together on transition states and bond-breaking paths, so their agreement is weak evidence of accuracy where it matters most for catalysis.",
+      "significance_if_true": "Foundation machine learning interatomic potentials are replacing density functional theory for large atomistic simulations, and ensembling independently trained potentials is the standard way to obtain uncertainty. A shared representation means that agreement between models may certify only familiarity, not correctness. If errors on bond breaking and transition states are common-mode, then uncertainty estimates for reaction barriers, catalytic activity and electrolyte decomposition are too optimistic unless models are trained on deliberately different reactive data, affecting how computational catalysis should be validated.",
+      "conjecture": "Independently trained foundation interatomic potentials converge on a shared representation of equilibrium environments, so their errors on reaction barriers and bond-breaking configurations are strongly correlated; cross-model embedding deviation flags atypical equilibrium structures but loses this power for transition states, where agreement stays high while barrier errors remain large.",
+      "summary": "Li and Walsh show that seven independently developed MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, exhibit statistically consistent geometric organisation of atomic environments; projected onto atomic anchors they can be unified into a common latent space, and deviation in that space is a ground-truth-free measure for atypical structures that signals physical prediction failures [1].\n\nWork on bonding points elsewhere: an Allegro potential trained on SPICE2, a dataset of stable molecular structures, learns bond information without bond supervision and yields bond-dissociation energy estimates that agree quantitatively with literature values; combining complementary chemical data improved transition-state energy prediction while reshaping the learned bond representations [2]. If models converge on one geometry of atomic environments, they converge on shared weaknesses too, especially where bonding departs from equilibrium: transition states, surface reactions and bond cleavage.\n\nThe new claim is that platonic consensus makes ensemble disagreement and embedding deviation valid detectors for atypical equilibrium structures but blind to common-mode error on reactive pathways. It builds on a unified design space for E(3)-equivariant potentials [3], local equivariant models that generalise out of distribution [4], and foundation potentials adding long-range polarizable physics [6]. If cross-model error correlation on barriers is low and fully explained by deviation, the hypothesis fails.",
+      "evidence": [
+        {
+          "heading": "A shared latent space for seven independent MLIPs",
+          "text": "Li and Walsh show that independently developed foundation MLIPs exhibit statistically consistent geometric organisation of atomic environments. By projecting embeddings relative to atomic anchors they unify the latent spaces of seven MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, into a common space that preserves chemical periodicity and structural invariants; deviation in this space provides a ground-truth-free measure for atypical structures and signals physical prediction failures [1]."
+        },
+        {
+          "heading": "Bond energies emerge, but bond breaking needs extra data",
+          "text": "Hattori and colleagues apply an edge-wise energy-decomposition framework to an Allegro equivariant potential trained on SPICE2, a dataset of stable molecular structures. Bond-dissociation energy estimates for archetypal bond types agree quantitatively with literature values and are consistent across organic and inorganic training sets, so bond concepts emerge from equilibrium data. A hybrid training set improved transition-state energy prediction while reshaping the learned bond representations [2]."
+        },
+        {
+          "heading": "Design choices govern extrapolation; long-range physics helps",
+          "text": "Batatia and colleagues unify atomic cluster expansion and NequIP into one design space and ablate in-domain accuracy, out-of-domain accuracy and smooth extrapolation far from training data [3]. Allegro, a strictly local equivariant architecture, shows strong out-of-distribution generalisation on molecular benchmarks and recovers structural and kinetic properties in simulation [4]. A foundation potential trained across the periodic table up to Pu adds explicit polarizable long-range interactions and reproduces polarisation under external fields, ferroelectric transitions and electrode-electrolyte reactive dynamics [6]."
+        },
+        {
+          "heading": "Catalytic rankings are already modelled with MLIPs",
+          "text": "Kao and colleagues combined density functional theory with a fine-tuned MLIP to rank ten bimetallic catalysts for alkaline hydrogen oxidation; the predicted ranking (RuIr highest, followed by PtRu, AuIr, PtRh and others) agreed with experiment, correlating with electron-accepting tendency and H2 and OH* adsorption strengths [5]. A domain-oriented universal potential trained iteratively on randomly composed data was built for battery electrolytes [7]. Relative rankings can survive a shared systematic offset, which is why agreement on catalysts does not test the hypothesis."
+        }
+      ],
+      "limitations": [
+        "Strong cross-model error correlation could reflect shared training data such as the Materials Project rather than representational convergence; models trained on disjoint datasets are the stronger test.",
+        "Barrier datasets are small and DFT references themselves carry functional-dependent error, so shared error must be defined against a consistent reference.",
+        "Deviation is a scalar per structure and may still correlate with barrier error through simple geometric features such as stretched bonds or coordination; the test must control for these.",
+        "Modern foundation MLIPs may include transition-state data or active learning on reactive configurations, which would break the common-mode prediction for the newest models.",
+        "Agreement on equilibrium off-manifold structures may be weaker than the platonic result suggests if the seven models share architecture biases."
+      ],
+      "followups": [
+        "Compute pairwise error correlations across the seven unified foundation MLIPs on barrier and transition-state benchmarks versus equilibrium off-manifold benchmarks, before and after conditioning on embedding deviation.",
+        "Do ensembles whose members are fine-tuned on distinct reactive datasets show lower error correlation than ensembles of general foundation models?",
+        "Is the common-mode error concentrated on particular bond-breaking motifs, such as stretched O-H or C-H bonds and surface adsorbates?",
+        "Can a reactive deviation axis be defined by contrasting transition-state and equilibrium embeddings so that it recovers an error signal on barriers?"
+      ],
+      "data_sources": [
+        "SPICE2: equilibrium molecular structures for probing learned bond representations.",
+        "Transition1x and the Open Catalyst 2020 (OC20) dataset: reaction-path and adsorbate-surface configurations for barrier tests.",
+        "Materials Project and GNoME: equilibrium structures used for atypicality analysis.",
+        "Published weights and embeddings of open foundation MLIPs used in the platonic representation study.",
+        "Catalysis-Hub: DFT adsorption and reaction energies for catalyst surfaces."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "machine learning interatomic potential",
+        "uncertainty quantification",
+        "catalysis",
+        "foundation model",
+        "transition states"
+      ],
+      "related": [
+        "MAT-41-20"
+      ]
+    }
+  ]
+}

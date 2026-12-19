@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="LLM robots replan only when the world contradicts the plan. Giving the planner a camera-learned visuomotor Jacobian field, a body schema predicting how each command moves visible points, should cut the trials needed to recover from slips or tool swaps, with gains tracking body-schema accuracy, not m">
+<meta property="og:title" content="Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-19/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-19</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises</h1>
+      <p class="lede">LLM robots replan only when the world contradicts the plan. Giving the planner a camera-learned visuomotor Jacobian field, a body schema predicting how each command moves visible points, should cut the trials needed to recover from slips or tool swaps, with gains tracking body-schema accuracy, not model size.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Embodied artificial intelligence is split between scaling generalist models and giving robots body-specific world models. If recovery from physical surprise depends on a learned body schema rather than language-model scale, instruction-following robots could become dependable in unstructured homes, laboratories and operating rooms without task-specific retraining. It would also change evaluation: benchmarks would report how accurately an agent predicts the physical consequences of its own commands, not only which model version it runs.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-19</span>An LLM planner given a camera-learned visuomotor Jacobian field, fitted from random commands without demonstrations, will recover from unmodelled perturbations (object slip, tool replacement, changed payload) in two or fewer physical attempts, while the same planner using retrieval-augmented feedback alone will need many more; recovery will track Jacobian error and not a tenfold change in language-model size.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Large language models now act on physical hardware. ELLMER uses GPT-4 with retrieval-augmented generation to plan long-horizon coffee-making and plate-decoration tasks, producing action plans that incorporate force and visual feedback <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. An embodied-intelligence microscope translates general-purpose model reasoning into hardware control and data acquisition, closing the loop between scientific intent, physical perception and action <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Both learn about the physical world only when it pushes back; what today&#x27;s policies learn is hard to inspect, correct or reuse, and the field is urged towards shared abstractions exchanged without retraining <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>The missing ingredient is a body model. A visuomotor Jacobian field, a deep network mapping one camera stream to the sensitivity of every visible 3D point to every actuator command, can be fitted without expert intervention by watching random commands, and recovers the causal dynamic structure of robots differing in actuation, materials and fabrication <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Neuroscience makes the same point: adaptive biological intelligence rests on internal models of the world continually updated by feedback <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, the kind of structured representation deep networks learn from raw data <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>The new claim is that feedback-driven LLM replanning is retrieval-limited, not reasoning-limited: when a command&#x27;s consequence is unlike anything in the knowledge base, the planner can only discover it by trial. A camera-learned body schema would let it roll out candidate commands in visual space first. The decisive experiment varies language-model size and body-model fidelity independently.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Retrieval and feedback carry the adaptation load</span></summary><div class="ev-body"><div class="prose"><p>ELLMER couples GPT-4 to a retrieval-augmented generation infrastructure and extracts contextually relevant examples from a knowledge base to produce action plans that incorporate force and visual feedback <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. It was tested on coffee making and plate decoration, sequences of sub-tasks from drawer opening to pouring, each needing a different feedback type, and the robot completed them <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The adaptation loop is therefore reactive and example-driven: the planner repairs a plan after sensing has revealed that the world differs from it. The embodied microscope makes the same move for instrumentation, translating general-purpose model reasoning into hardware control and data-acquisition workflows <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>A body model learnable from random commands</span></summary><div class="ev-body"><div class="prose"><p>A deep network can map a single camera&#x27;s video of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the robot&#x27;s actuators, and thereby support accurate closed-loop control <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. The model is trained without expert intervention by observing the execution of random commands and makes no assumptions about the robot&#x27;s materials, actuation or sensing; it was demonstrated on manipulators varying in actuation, materials, fabrication and cost, and recovered the causal dynamic structure of each <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. This is a generic body schema, but one that existing LLM planners do not possess.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Generalist reasoning already reaches physical hardware</span></summary><div class="ev-body"><div class="prose"><p>The embodied-intelligence microscope models the instrument as a semi-autonomous robot and uses general-purpose AI models to control both hardware and data-acquisition workflows <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. It generates generalised action sequences for multi-step missions, explores new spatiotemporal experimental contexts to identify target regions and optimises imaging parameters. Such systems show that the reasoning layer is largely in place. What remains limited is the layer that anticipates physical consequences: a review of robot learning notes that what today&#x27;s policies learn is hard to inspect, correct or reuse, and calls for shared abstractions through which capabilities can be exchanged without retraining for every change <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Adaptive intelligence rests on updated world models</span></summary><div class="ev-body"><div class="prose"><p>A neuroscience perspective defines adaptive intelligence as the capacity to learn online, generalise and rapidly adapt to environmental change, and locates its inspiration in studies of how animals learn and adapt their models of the world <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. It argues that brain-inspired approaches should build more adaptive algorithms than traditional AI provides. The same logic applies to artificial agents: a planner that holds a predictive body model can update it after a mismatch and use it to choose the next action, whereas a planner without one can only retry. Deep networks that learn multi-level representations from raw data provide the machinery for such models <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>The Jacobian field is a local linearisation of the robot&#x27;s response; after a large change such as a new tool or a soft object that deforms plastically, it may be too inaccurate to predict the consequence of any candidate command, so the advantage could vanish in exactly the most interesting cases.</li><li>An apparent benefit of the body model could come from extra visual processing or a larger training budget rather than from the schema itself; the planner&#x27;s visual encoder, the number of in-context images and the wall-clock inference cost must be matched across arms.</li><li>Performance on coffee making and plate decoration, two tabletop tasks with staged sub-tasks, may not predict open-world settings dominated by contact-rich or deformable manipulation.</li><li>Larger language models may already infer approximate dynamics from pretraining text; if so, the gain from an explicit schema will appear only on tasks whose dynamics contradict common-sense priors, such as unusual friction or actuation latency.</li><li>A tenfold change in parameters is a coarse contrast; capability thresholds can be sharp, so a null result would not exclude smaller or task-specific scaling effects.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Run a 2 x 3 factorial experiment (two planner sizes x true, learned and randomised Jacobian fields) on tasks with injected object slip and tool replacement, and regress trials-to-recovery on Jacobian prediction error.</li><li>Log whether the planner queries the body model only for verification after feedback or uses it to choose actions by imagined rollout; the latter predicts faster recovery.</li><li>Test whether a few random exploratory commands within an episode are enough to refit the field after an unexpected tool change, beating retrieval augmentation on never-seen tools.</li><li>Ask whether a body-schema-conditioned policy transfers to a different robot arm without retraining the planner, as the shared-abstraction proposal would require.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Open X-Embodiment: public cross-embodiment robot manipulation trajectories suitable for replaying random-command videos and fitting body models</span></li><li><span>Published videos and task logs of the ELLMER coffee-making and plate-decoration experiments [T02499]</span></li><li><span>Random-command camera datasets used to train visuomotor Jacobian fields [X10261]</span></li><li><span>Source data for the embodied microscope&#x27;s multi-step imaging missions [T02600]</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Embodied large language models enable robots to complete complex tasks in unpredictable environments</span> <span class="rm">Mon-Williams R, Li G, Long R et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01005-x" rel="noopener">doi:10.1038/s42256-025-01005-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40391151/" rel="noopener">PMID 40391151</a></li><li id="ref-2"><span class="rt">Embodied intelligence enables agentic automation in microscopy</span> <span class="rm">Huang G, Zhang Z, Zhuang S et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03312-6" rel="noopener">doi:10.1038/s41592-026-03312-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43161395/" rel="noopener">PMID 43161395</a></li><li id="ref-3"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-4"><span class="rt">Robot learning: From the decade of action to the decade of interaction</span> <span class="rm">Xu D, Zhu Y, Song S et al. · <em>Science robotics</em> · 2026.</span> <a href="https://doi.org/10.1126/scirobotics.aej9312" rel="noopener">doi:10.1126/scirobotics.aej9312</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43159454/" rel="noopener">PMID 43159454</a></li><li id="ref-5"><span class="rt">Leveraging insights from neuroscience to build adaptive artificial intelligence</span> <span class="rm">Mathis MW · <em>Nature neuroscience</em> · 2026.</span> <a href="https://doi.org/10.1038/s41593-025-02169-w" rel="noopener">doi:10.1038/s41593-025-02169-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41469445/" rel="noopener">PMID 41469445</a></li><li id="ref-6" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>embodied AI</span><span>robot manipulation</span><span>large language models</span><span>world models</span><span>visuomotor control</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-25/index.html"><span class="no">MAT-48-25</span><span class="rt">Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer</span></a><a class="f-mat" href="../MAT-48-26/index.html"><span class="no">MAT-48-26</span><span class="rt">Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them</span></a><a class="f-mat" href="../MAT-48-20/index.html"><span class="no">MAT-48-20</span><span class="rt">Soft bodies switch sharply between sensing and locomotion roles at a nonlinear-mode bifurcation</span></a><a class="f-mat" href="../MAT-48-18/index.html"><span class="no">MAT-48-18</span><span class="rt">Skill-weighted imitation from surgical video should lift robot tissue handling toward the top quartile</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-18/index.html"><span class="dir">← Previous</span><span class="ttl">Skill-weighted imitation from surgical video should lift robot tissue handling toward the top quartile</span></a>
+      <a class="next" href="../MAT-48-20/index.html"><span class="dir">Next →</span><span class="ttl">Soft bodies switch sharply between sensing and locomotion roles at a nonlinear-mode bifurcation</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

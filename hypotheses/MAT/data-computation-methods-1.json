@@ -1,0 +1,440 @@
+{
+  "chapter": "data-computation-methods",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MAT-49-01",
+      "refs": ["X14194", "X27679", "B01270", "X04393", "G01200", "K00107", "X16640", "X03710"],
+      "title": "Bulk-tissue Mendelian randomization mis-signs causal genes whose cis-eQTL effects oppose across cell states",
+      "card_short": "Cell-state-averaged eQTLs mislead MR",
+      "card_text": "When a cis-eQTL raises a gene in one T-cell state and lowers it in another, a bulk-tissue instrument reports the average. Such averaged instruments may reverse the apparent causal direction in Mendelian randomization; cell-state-resolved instruments should recover it.",
+      "significance_if_true": "Mendelian randomization is now used to nominate drug targets and causal genes at scale, but many nominated targets fail to replicate across tissues, cohorts and ancestries [1-3]. If a large part of that instability is not horizontal pleiotropy or biology but the averaging of opposing cell-state-specific eQTL effects, then bulk-tissue MR is systematically mis-ranking targets for autoimmune and metabolic disease. The fix would be a re-analysis of existing single-cell eQTL and perturbation atlases rather than new cohorts: instruments built within continuous cell states would raise replication and tell us which cell state a genetic signal acts through.",
+      "conjecture": "In a substantial minority of autoimmune loci, bulk cis-eQTL instruments estimate a cell-state-composition-weighted average of opposing state-specific allelic effects. MR heterogeneity (Cochran Q, outlier tests) and blood-versus-tissue replication failures should therefore concentrate at cell-state-dependent eQTLs, and instruments re-estimated within continuous cell states should recover a direction that replicates across tissues.",
+      "summary": "Mendelian randomization (MR) instruments for gene expression are almost always bulk-tissue eQTLs, yet single-cell studies now show that a gene's allele effect differs by cell state. In memory T cells from 259 donors, about one-third of 6,511 cis-eQTLs were mediated by continuous states such as cytotoxicity and regulatory capacity, and at some loci independent eQTL variants had opposing cell-state relationships; autoimmune risk variants were enriched among state-dependent eQTLs, including rheumatoid arthritis variants near ORMDL3 and CTLA4 [1]. Across 14 PBMC cell types from 1,267,758 cells, most of 26,597 cis-eQTLs were cell-type specific, and MR on 305 risk loci has begun to localise autoimmune signals to cells [2]. Tissue-aware MR in type 2 diabetes found that causal effects of gene expression were mostly shared across ancestries but highly heterogeneous across seven tissues [3].\n\nWhat is new here is the claim that this heterogeneity behaves statistically like horizontal pleiotropy. Because a bulk instrument estimates a composition-weighted mean of state-specific effects, loci with opposing state effects will look pleiotropic or null in bulk MR even when they are causal in one state. This explains why pleiotropy is still detected in over 48% of significant MR relationships [6] despite pleiotropy-robust estimators and fine-mapping-based instrument selection [7], and why one-dimensional sensitivity analyses for residual stratification and pleiotropy [4] cannot explain such loci away. It also gives a concrete agenda for causal machine learning on single cells [5]. Confirmatory observation: MR heterogeneity statistics and MR-PRESSO outliers should be enriched at cell-state-dependent eQTLs, and state-specific instruments should flip sign at loci with opposing eQTLs while replicating in independent tissue QTL data.",
+      "evidence": [
+        {
+          "heading": "A third of memory T-cell cis-eQTLs are state-dependent",
+          "text": "Nathan et al. modelled eQTLs at single-cell resolution in more than 500,000 unstimulated memory T cells from 259 Peruvian individuals and found that around one-third of 6,511 cis-eQTLs had effects mediated by continuous, multimodally defined cell states such as cytotoxicity and regulatory capacity [1]. At some loci, independent eQTL variants had opposing cell-state relationships; autoimmune variants were enriched among state-dependent eQTLs, including rheumatoid arthritis risk variants near ORMDL3 and CTLA4. Continuous states explained more eQTL variation than discrete CD4 versus CD8 categories, which is exactly the averaging that bulk instruments perform [1]."
+        },
+        {
+          "heading": "Tissue-aware MR is heterogeneous while pleiotropy is pervasive",
+          "text": "Bocher et al. used two-sample MR with colocalisation across four ancestries for 20,307 genes and 1,630 proteins measured through blood cis-QTLs and detected causal effects for 335 genes and 46 proteins on type 2 diabetes risk (16.4% and 50% replication in independent cohorts); expression cis-QTLs from seven disease-relevant tissues linked 676 genes to risk, with effects mostly shared across ancestries but highly heterogeneous across tissues [3]. On the method side, MR-PRESSO found horizontal pleiotropy in over 48% of significant causal relationships, with distortions averaging from -131% to 201% and false positives in up to 10% [6]; MRAID and sensitivity statistics treat such outliers as violations to model or bound [7,4]."
+        },
+        {
+          "heading": "Context dependence is a major source of pleiotropy",
+          "text": "MRAID selects instruments among linkage-disequilibrium-correlated candidates by fine-mapping and models correlated and uncorrelated pleiotropy [7]; the sensitivity statistics of Cinelli et al. report the minimal strength of a violation needed to explain a result away [4]. Both treat the context of the eQTL as fixed. In parallel, MR of the druggable genome for Parkinson's disease examined more than 3,000 genes and proposed 23 mechanisms, yet found remarkably little overlap between targets that reduce risk and those that slow progression [8], underscoring that a genetic instrument reflects only part of a gene's biology. Causal machine learning for single cells lists generalisation to new experimental conditions as an open problem [5]."
+        }
+      ],
+      "limitations": [
+        "Opposing per-variant effects can arise from linkage disequilibrium between distinct causal variants rather than from cell-state biology; fine-mapping [7] must separate these before a state-dependent interpretation is warranted.",
+        "State scores and eQTL effects are estimated from the same transcriptome, so conditioning on a continuous state can induce collider or over-adjustment bias if the state partly reflects the gene's own expression.",
+        "Single-cell eQTL cohorts are small (259 donors in [1]), so state-specific instruments may be weak and weak-instrument bias can masquerade as a sign reversal.",
+        "Bulk replication failure could reflect tissue mismatch, sample size or ancestry differences rather than opposing cell-state effects; the mostly shared effects across ancestries in [3] argue against ancestry as the main driver.",
+        "Cell-state composition in a bulk sample may be altered by disease itself, making state-dependent eQTLs disease-state markers rather than stable causal modifiers."
+      ],
+      "followups": [
+        "Derive state-stratified cis-eQTL instruments for ORMDL3, CTLA4 and other cell-state-dependent loci and compare their MR sign with the bulk-tissue instrument.",
+        "Test whether MR-PRESSO outliers and Cochran Q heterogeneity in autoimmune and type 2 diabetes MR are enriched at cell-state-dependent eQTLs [1,6].",
+        "Simulate bulk eQTL statistics from single-cell mixtures with known opposing state effects and check whether observed heterogeneity statistics match.",
+        "Use CRISPR Perturb-seq from harmonised datasets to compare state-specific knockdown effects with the sign predicted by state-resolved MR."
+      ],
+      "data_sources": [
+        "OneK1K / Yazar et al. single-cell PBMC eQTL resource (1,267,758 cells, 982 donors, 14 cell types) [2]",
+        "Nathan et al. memory T-cell state-dependent eQTL summary statistics [1]",
+        "GTEx v8 and eQTLGen bulk cis-eQTL summary statistics for blood and disease-relevant tissues",
+        "GWAS Catalog and Open Targets autoimmune disease GWAS (rheumatoid arthritis, type 1 diabetes, multiple sclerosis, SLE)",
+        "scPerturb harmonised single-cell perturbation datasets for interventional checks"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["Mendelian randomization", "single-cell genomics", "eQTL", "causal inference", "autoimmune disease", "statistical genetics"],
+      "bridge": "Ecology: Simpson's-paradox community averaging transferred to cell-state eQTL mixtures",
+      "related": ["MAT-49-04"]
+    },
+    {
+      "id": "MAT-49-02",
+      "refs": ["H00599", "H00338", "X04393", "H00477", "K00107", "K00113", "H00386", "H00311"],
+      "title": "Participation weighting can amplify self-report bias in biobank Mendelian randomization",
+      "card_short": "Representativeness weighting can backfire in MR",
+      "card_text": "Self-report error and non-participation are genetically correlated in biobanks. Weighting a sample to look representative may therefore move Mendelian randomization estimates further from the truth for self-reported exposures; only correcting both biases jointly should recover the causal effect.",
+      "significance_if_true": "Biobanks such as UK Biobank are the backbone of genetic causal inference, and low participation alongside inaccurate self-report is widely recognised. The prevailing remedy is to weight participants to the target population. If the two biases are genetically coupled, that remedy can make causal estimates worse for precisely the behavioural exposures (loneliness, alcohol use, education-related traits) that dominate UK Biobank MR. The result would change how biobanks report MR and would motivate designs that pair participation weighting with error-calibrated instruments or family-based benchmarks.",
+      "conjecture": "Because self-report error is negatively genetically correlated with participation propensity, weighting a biobank sample to representativeness reweights a self-reported exposure toward a genetically distinct, more accurately reporting subset. Participation-weighted MR for self-reported exposures should therefore deviate from family-based or trial benchmarks in proportion to the exposure's reporting-error repeatability, and only joint weighting-plus-error correction should remove the bias.",
+      "summary": "Biobank MR rests on two assumptions that are rarely examined together: that genotype-exposure associations are unbiased by who volunteers, and that the measured exposure equals the exposure the instrument indexes. Schoeler et al. derived UK Biobank participation probabilities from 14 variables measured identically in a representative sample and ran weighted genome-wide association analyses on 19 traits (effective n roughly 95,000-102,000 versus 263,000-284,000 unweighted); weighting changed SNP effect sizes, produced novel associations for 12 traits, and shifted genetic correlations by up to 0.31 and MR estimates of socio-behavioural traits by up to 0.15 standardised units [1].\n\nThe same group then showed that reporting error is present across all 33 self-reported measures examined (n = 73,127), with repeatability as low as 47% for childhood body size, and that the reporting-error score is negatively genetically correlated with participation propensity (rg = -0.77), shares causes such as education with it, and is associated with a loss of self-report accuracy after participation-bias correction; it attenuated SNP heritability of childhood height by 21% [2]. Assortative mating and participation bias also leave distinct gametic-phase signatures in responders and non-responders [4]. What is new here is the prediction that the two corrections are not additive: participation weighting can increase MR bias for self-reported exposures because the selected subset reports more accurately but is genetically distinct. The claim is testable with existing weights, error scores and family-based benchmarks [7,8], and extends existing sensitivity statistics for MR [3,5] to a two-dimensional bias surface.",
+      "evidence": [
+        {
+          "heading": "Participation weighting shifts genetic and MR estimates",
+          "text": "Schoeler et al. derived UK Biobank participation probabilities from 14 harmonised variables and compared weighted and standard genome-wide association analyses for 19 traits (effective n about 94,600 to 102,200 versus 263,500 to 283,700) [1]. Weighting changed SNP effect sizes, identified novel associations for 12 traits, left heritability estimates almost unchanged (maximum change 5%) but shifted genetic correlations by up to 0.31 and MR estimates for socio-behavioural traits by up to 0.15 standardised units. The UK Biobank resource used, about 500,000 people aged 40 to 69 with imputed genotypes [6], is large enough to detect such shifts routinely."
+        },
+        {
+          "heading": "Reporting error is genetically coupled to participation",
+          "text": "In 73,127 UK Biobank participants, a reporting-error score capturing inconsistent answers across repeated measurements was present for all 33 self-report measures assessed, with repeatability as low as 47% [2]. Reporting error was not independent of participation: the two traits had a negative genetic correlation (rg = -0.77), shared causes such as education, and self-report accuracy declined after participation-bias correction. At the same time, SNP heritability of childhood height was attenuated by 21% by reporting error alone [2]. Participation bias and assortative mating also produce different gametic-phase disequilibrium in mental-health questionnaire responders and non-responders for depression and alcohol use disorder [4]."
+        },
+        {
+          "heading": "Disagreement between designs shows where bias bites",
+          "text": "For loneliness, observational data linked 30 of 56 diseases to the exposure over a median 12.2-year follow-up, but MR supported causal effects for only 6 of 26 testable diseases; socioeconomic factors, health behaviours, depressive symptoms and comorbidities largely explained the observational associations [7]. In the Norwegian Mother, Father and Child Cohort, maternal and paternal polygenic indices for age at first birth showed no positive causal effect on children's test scores once the child's index was conditioned on [8]. MR is itself fragile to pleiotropy, detected in over 48% of significant relationships [5], and formal sensitivity statistics exist for single sources of violation [3] but not for two coupled ones."
+        }
+      ],
+      "limitations": [
+        "The rg of -0.77 is between two derived scores and may reflect shared causes such as education rather than a direct coupling of participation and misreporting.",
+        "Family-based benchmarks are not gold standards: conditioning on a child's polygenic index can create collider bias, and indirect genetic effects may operate.",
+        "Weighting with 14 harmonised variables captures participation only partially; residual selection could dominate the observed shifts.",
+        "UK Biobank's age range (40 to 69) and predominantly European ancestry limit generalisation to other biobanks and ancestries.",
+        "An alternative explanation is that weighted GWAS simply have smaller effective sample sizes and more noise, inflating apparent discrepancies."
+      ],
+      "followups": [
+        "Estimate the change in MR estimate caused by participation weighting for 10-20 self-reported exposures and regress it on each exposure's reporting-error repeatability.",
+        "Build a joint inverse-probability-and-error-calibrated weighting and compare it with within-sibship or family-based MR.",
+        "Simulate a biobank with coupled participation and reporting-error models to map the two-dimensional bias surface.",
+        "Test whether educational attainment explains both the reporting-error-participation genetic correlation and the MR shift."
+      ],
+      "data_sources": [
+        "UK Biobank individual-level genotypes, phenotypes and the participation-propensity weights of Schoeler et al. [1]",
+        "Reporting-error scores for 33 self-report measures in UK Biobank (n = 73,127) [2]",
+        "Norwegian Mother, Father and Child Cohort (MoBa) genetic data used for family-based MR [8]",
+        "GWAS Catalog summary statistics for behavioural and psychiatric traits",
+        "FinnGen release summary statistics for replication of weighted MR"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["Mendelian randomization", "participation bias", "measurement error", "biobank", "causal inference", "statistical genetics"],
+      "bridge": "Biomedicine: quantitative bias analysis for joint selection and exposure misclassification",
+      "related": ["MAT-49-06", "MAT-49-01"]
+    },
+    {
+      "id": "MAT-49-03",
+      "refs": ["T02929", "T03430", "X04850", "T00044", "X05623", "E02685", "T03282", "R01025"],
+      "title": "Convergent cross mapping resolves signalling direction from spatial transcriptomics snapshots",
+      "card_short": "Cross-mapping signalling direction in tissue",
+      "card_text": "Ligand-receptor co-expression plus proximity cannot tell sender from receiver. Treating a tissue section as a spatial snapshot of a dynamical system, convergent cross mapping between ligand and pathway-activity scores may recover signalling direction and dissolve spurious two-way calls.",
+      "significance_if_true": "Direction is what makes cell-cell communication causal: a ligand that predicts a neighbouring cell's response implies signalling, while a shared upstream driver does not. Current spatial methods call communication from co-expression and distance and are known to have high false-positive rates, so mapping which cell signals to which in tumours, lymph nodes or developing organs remains uncertain. A cheap, direction-aware test that reuses existing spatial transcriptomics would change how communication networks are drawn and prioritised for perturbation.",
+      "conjecture": "Treating a spatial transcriptomics section as a cross-sectional observation of a dynamical system, convergent cross mapping between ligand expression and receptor-pathway activity scores in reconstructed spatial state space will identify the dominant signalling direction, flag spurious symmetric calls as mirroring, and recover relay chains confirmed by perturbation data more accurately than co-expression-plus-proximity methods.",
+      "summary": "Cell-cell communication inference from spatial transcriptomics has converged on ligand-receptor co-expression weighted by spatial proximity. SpaTalk scores ligand-receptor-target signalling between spatially proximal cells using a knowledge graph [3]; COMMOT uses collective optimal transport that accounts for competition between ligand and receptor species and spatial distances, and infers directional signalling [2]; CellNEST notes that most current approaches show high false-positive rates and adds detection of relay ligand-receptor-ligand-receptor chains [1]; scRICH resolves communication heterogeneity within cell types and links it to RNA-velocity and splicing dynamics [4]. None of these methods tests causal direction with a formal criterion: direction is read off expression asymmetry or transport flow.\n\nConvergent cross mapping offers such a criterion. Geographical convergent cross mapping applies the generalized embedding theorem to spatial cross-sectional data: observations across locations reconstruct the state space of a dynamical system, and two variables from the same system are causally linked if one can cross-map the other [5]. In three earth-system cases it detected weak to moderate causations invisible to correlation-based timing, identified the primary direction when coupling was strong, and overcame mirroring by revealing bidirectional, asymmetric causation [5]. Causal inference concepts from ecology and epidemiology likewise stress that design choices determine whether weather or other drivers are credibly linked to outcomes [6]. Here the proposal is that spatial transcriptomics sections are a natural test bed for this logic, with neighbourhood coordinates serving as the state-space reconstruction. Perturbation-based causal counterfactuals, as in CINEMA-OT's optimal-transport pairing of treated and control cells [7], and the broader move towards causal single-cell analysis [8], provide the ground truth. Confirmatory observation: cross-mapping skill should be asymmetric for ligand-receptor pairs with established unidirectional effects, and the predicted direction should agree with perturbation counterfactuals.",
+      "evidence": [
+        {
+          "heading": "Proximity and co-expression dominate current inference",
+          "text": "SpaTalk models ligand-receptor-target signalling between spatially proximal cells using a graph network and knowledge graph and benchmarks on STARmap, Slide-seq and 10x Visium data [3]. COMMOT handles competition between ligand and receptor species and spatial distances through collective optimal transport and infers spatial signalling directionality across eight datasets from five technologies [2]. CellNEST states that most current single-cell and spatial approaches have high false-positive rates, detect only single ligand-receptor links, and introduces relay-network detection applied to human lymph node, lung and colorectal tumours [1]. scRICH extends this to heterogeneity within cell types using splicing dynamics in keratinocytes and other tissues [4]."
+        },
+        {
+          "heading": "Geographical convergent cross mapping as a template",
+          "text": "Gao et al. proposed geographical convergent cross mapping for spatial cross-sectional data, arguing from the generalized embedding theorem that observations can be combined to construct the state space of a dynamical system and that variables from the same system are causally linked [5]. In three earth-system cases where temporal models could not measure the causation, it detected weak to moderate causations when correlation was not significant; with strong coupling it identified the primary direction and revealed bidirectional asymmetric causation, overcoming the mirroring effect. The method has, to our knowledge, not been applied to tissue-scale molecular data."
+        },
+        {
+          "heading": "Perturbation data can adjudicate direction",
+          "text": "CINEMA-OT applies a causal framework to single-cell perturbation data, separating confounding sources of variation from perturbation effects to obtain optimal-transport matchings that represent counterfactual cell pairs; it yields individual treatment-effect analysis, response clustering, attribution and synergy analysis on airway organoids exposed to rhinovirus and cigarette smoke and on immune cells under combinatorial cytokine stimulation [7]. A review of single-cell causal inference describes a transition from description to extrapolating perturbation effects [8]. Ecology's lesson is that causal questions must shape study design, not only analysis [6]. Together these sources supply benchmarks against which any cross-mapping direction call can be tested."
+        }
+      ],
+      "limitations": [
+        "Spatial coordinates are not temporal lags; applying embedding theorems to neighbourhoods assumes a spatial dynamical system that may not exist, so convergence may fail for purely technical reasons.",
+        "A shared upstream driver (for example hypoxia or a tissue-scale morphogen) can make a ligand appear to cause a downstream programme in both directions; cross mapping does not by itself exclude common causes.",
+        "Spatial transcriptomics measures mRNA, not secreted protein, and spot-level data mix cell types, blurring the local state space that cross mapping depends on.",
+        "Pairwise analysis across tens of thousands of genes creates a severe multiple-testing problem and demands effect-size thresholds and permutation nulls.",
+        "Perturbation ground truth exists mostly in cell lines, organoids or dissociated immune cells rather than intact tissue, so validation may overstate accuracy."
+      ],
+      "followups": [
+        "Benchmark on synthetic spatial data generated from a known structural causal model with bidirectional and unidirectional signalling.",
+        "Apply cross mapping to the lymph node and lung adenocarcinoma datasets used by CellNEST and compare relay chains with its predictions.",
+        "Test whether cross-mapping asymmetry predicts the sign of CINEMA-OT perturbation effects when the same ligand is perturbed.",
+        "Assess robustness to spot resolution, gene dropout and neighbourhood size."
+      ],
+      "data_sources": [
+        "10x Visium spatial transcriptomics datasets of human lymph node, lung adenocarcinoma and colorectal cancer (CellNEST) [1]",
+        "STARmap, Slide-seq and 10x Visium datasets and processed files from SpaTalk and COMMOT [2,3]",
+        "CINEMA-OT airway-organoid (rhinovirus, cigarette smoke) and cytokine-stimulation datasets [7]",
+        "scPerturb harmonised single-cell perturbation datasets for external direction checks"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["spatial transcriptomics", "cell-cell communication", "convergent cross mapping", "causal inference", "dynamical systems"],
+      "bridge": "Ecology: Sugihara convergent cross mapping transferred to spatial transcriptomics snapshots",
+      "related": ["MAT-49-04"]
+    },
+    {
+      "id": "MAT-49-04",
+      "refs": ["T02809", "T03282", "T00234", "T03229", "G01200", "R01025", "T00313", "K00122", "K00054"],
+      "title": "Perturbation-response models generalise across cell contexts only when conditioned on continuous cell state",
+      "card_short": "Cell state limits perturbation generalisation",
+      "card_text": "Benchmarks show that models predicting how cells respond to a perturbation transfer poorly to new cellular contexts. Most of that failure may come from averaging effects over discrete cell types instead of conditioning on continuous cell states; models that do so should transfer wherever states overlap.",
+      "significance_if_true": "Predicting the transcriptome after a genetic or chemical perturbation is advertised as a route to virtual cells and to replacing costly screens. Yet generalisation to unseen cell types, contexts and combined perturbations remains poor, and foundation models are no exception. If generalisation is governed by the overlap of continuous cell-state distributions rather than by cell-type labels, the field gets a measurable transportability criterion: when to trust a prediction, when to flag extrapolation, and which experiments best enlarge coverage.",
+      "conjecture": "Most of the failure of single-cell perturbation models to generalise to unseen cellular contexts is covariate shift over continuous cell states rather than model capacity. Re-estimating perturbation effects within continuous states by counterfactual matching should make cross-context error track the overlap between training and test state distributions, shrink error where shared programmes (for example interferon or stress responses) are present, and flag extrapolation where state support is absent.",
+      "summary": "Single-cell perturbation screens such as Perturb-seq have made it possible to measure whole-transcriptome responses to many perturbations, and computational models are now trained to predict responses for unseen perturbations and contexts. A benchmark of 27 methods across 29 datasets and six metrics reported limited generalisability, including for emerging foundation models, and concluded that cellular context embeddings are needed [1]. Causal machine learning for single-cell genomics lists generalisation to novel experimental conditions as one of three open problems, alongside interpretability and learning cell dynamics [5], and a recent review organises the field around causal effects, extrapolation and perturbation [6].\n\nCurrent predictors largely learn average responses per perturbation, with cell-type labels as the context variable. Yet responses are state-specific: CINEMA-OT separates confounding variation from perturbation effects to build optimal-transport counterfactual cell pairs and estimates individual treatment effects, response clusters and synergy [2]; CellCap decomposes state-specific responses into transcriptional programmes and learns a state-to-response correspondence by attention, noting that prevailing methods predict only average responses [3]. Meanwhile causal regulatory-network inference from transcriptomes suffers false discoveries because of unmeasured confounding [7]. The conjecture is that the gap between average-response models and state-resolved causal effects is the generalisation gap. Confirmatory observation: across held-out contexts, error should increase with the distance between the test and training state densities, and state-conditioned models should beat cell-type-label models in proportion to that overlap.",
+      "evidence": [
+        {
+          "heading": "Benchmarks find limited cross-context generalisation",
+          "text": "Wei et al. benchmarked 27 single-cell perturbation-response prediction methods across 29 datasets with six complementary performance metrics, explicitly testing generalisation to diverse and previously unseen cellular contexts and perturbation scenarios, including foundation models [1]. They reported that concerns remain about true efficacy, gave guidance for method selection, and called for cellular-context embedding approaches to improve generalisability. scPerturb harmonised 44 perturbation-response datasets and introduced energy statistics for quantifying perturbation effects and their similarity, which provides a common yardstick for such tests [4]. A review of causal machine learning for single cells identifies lack of generalisation to novel experimental conditions as a central open problem [5,6]."
+        },
+        {
+          "heading": "Responses depend on continuous cell state",
+          "text": "CINEMA-OT applies a causal-inference framework to single-cell perturbation experiments, separating confounding sources of variation from perturbation effects to obtain optimal-transport matchings representing counterfactual cell pairs, then performs individual treatment-effect analysis, response clustering, attribution and synergy analysis on airway organoids and stimulated immune cells [2]. CellCap uses sparse dictionary learning to deconstruct cell-state-specific perturbation responses into transcriptional response programmes and an attention mechanism to link cell state to response; the authors note that prevailing methods predict average cellular responses and ignore response heterogeneity associated with cell-state diversity [3]. State-resolved effects, not cell-type averages, are therefore the natural estimand to transport."
+        },
+        {
+          "heading": "Confounding and cell-state definitions",
+          "text": "Kernfeld et al. used model-X knockoffs to control false discovery in transcriptional regulatory-network inference while accounting for indirect effects and nonlinear dose-response, but benchmarking against ChIP and other gold standards revealed higher observed than reported false discovery rates, implicating unmeasured confounding as a major driver [7]. SCENIC established that regulon activity can define cell states from single-cell expression [8], and deep learning provides the flexible function class now used for response prediction [9]. If hidden state is both a confounder of regulatory inference and a modifier of perturbation response, models that ignore it should fail most where state distributions shift between datasets."
+        }
+      ],
+      "limitations": [
+        "State scores derived from the same transcriptome as the outcome can absorb part of the perturbation effect, so state conditioning risks over-adjustment or collider bias.",
+        "The benchmark datasets are dominated by a few cell lines and strong perturbations; weak or combinatorial perturbations may fail for reasons unrelated to state shift.",
+        "Embedding models used to measure state overlap are themselves trained on the same datasets, so overlap and error can be circular.",
+        "Batch effects can be mistaken for cell state, because laboratory or donor shifts often dominate the first components of single-cell embeddings.",
+        "A foundation-model prior or a larger training corpus might close the generalisation gap without any state conditioning."
+      ],
+      "followups": [
+        "For the 27 benchmarked methods on 29 datasets, compute state-overlap metrics and test whether they predict per-context error.",
+        "Train state-conditioned and cell-type-conditioned versions of the same model and compare them on held-out contexts with matched capacity.",
+        "Design experiments in a new cell line that share some, but not all, programmes with training data to test the overlap prediction.",
+        "Simulate perturbation responses from a known structural causal model to verify that state-resolved estimation is unbiased."
+      ],
+      "data_sources": [
+        "scPerturb harmonised collection of 44 single-cell perturbation-response datasets",
+        "The 29-dataset perturbation prediction benchmark of Wei et al. [1]",
+        "CINEMA-OT airway-organoid and immune cytokine-stimulation datasets [2]",
+        "Genome-wide Perturb-seq datasets on K562 and RPE1 available through GEO/SRA",
+        "Combinatorial Perturb-seq datasets such as Norman et al. 2019 on GEO"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["single-cell perturbation", "causal machine learning", "generalisation", "optimal transport", "representation learning"],
+      "related": ["MAT-49-01", "MAT-49-03"]
+    },
+    {
+      "id": "MAT-49-05",
+      "refs": ["T02542", "C03362", "C10506", "C05208", "H00397", "E02685", "K00107"],
+      "title": "Negative-control outcomes should shrink apparent benefit of early antibiotics in EHR causal models",
+      "card_short": "Calibrate EHR causal models with negative controls",
+      "card_text": "In electronic health records, clinicians' decisions to start treatment early reflect unmeasured severity. Using outcomes that the treatment cannot plausibly affect as negative controls should reveal how much of an apparent benefit of early antibiotics is confounding, and shrink it accordingly.",
+      "significance_if_true": "Electronic health records are used to emulate trials for questions that randomisation cannot answer, such as how fast antibiotics should follow a sepsis diagnosis or how long to wait before surgery. Machine-learning estimators of time-to-treatment effects adjust for recorded physiology but not for the clinician's unrecorded judgement about who is deteriorating. If negative-control outcomes can quantify that hidden confounding, they provide an audit that needs no new trial and can be applied before observational causal claims inform guidelines.",
+      "conjecture": "In EHR emulations of time-to-treatment effects, unmeasured clinician-judged severity is the dominant confounder. Calibrating causal-ML estimates against a pre-specified suite of negative-control outcomes unaffected by the treatment should shift apparent early-antibiotic benefit toward the null, and the size of the shift should grow with the imbalance of negative controls and with poorer recorded confounder quality across sites.",
+      "summary": "EHR-based studies of time-to-treatment effects try to estimate what would happen if the timing of treatment were shifted. T4 recurrently encodes temporal and static variables as potential confounders and decodes outcomes under alternative treatment sequences, using mini-batch balancing to mimic randomisation, and reports individual treatment effects for antibiotic timing in sepsis on two real-world datasets with uncertainty quantification [1]. Journals increasingly accept causal language for well-conducted observational studies when assumptions are explicit: a JAMA framework asks six questions covering the causal question, estimand, design, assumptions, identification and whether a causal reading is tenable [2]. Causal machine learning for treatment outcomes is advocated for individualised efficacy and toxicity prediction but warned to avoid biased or incorrect predictions [3], and deep causal models have already been applied to randomised trials, for example concluding that age is causally associated with worse endometrial cancer outcomes (hazard ratio 1.02 per year for recurrence and 1.03 per year for cancer-specific death in 1,801 women from PORTEC-1, -2 and -3) [4].\n\nWhat is new here is a specific audit for the hidden variable that these methods cannot encode: the treating clinician's evolving assessment of severity. Negative-control outcomes, outcomes a treatment cannot plausibly change, are standard in pharmacoepidemiology but are not built into ML time-to-treatment estimators. The conjecture says that the unmeasured severity driving both early treatment and survival leaves a measurable footprint on negative-control outcomes, so the footprint can estimate and remove its bias. Related work notes that methods tuned to one causal challenge often worsen another, and that interference, timescales and complex treatments are usually ignored [5]; ecological epidemiology makes the same point about study design and bias assessment for observational weather-disease data [6]. Confirmatory observation: calibrated estimates should shrink while the rank order of sites by apparent benefit tracks negative-control imbalance.",
+      "evidence": [
+        {
+          "heading": "Time-to-treatment estimation from EHR",
+          "text": "Liu et al. propose T4, which recurrently encodes temporal and static variables as potential confounders and decodes outcomes under different treatment sequences; mini-batch balancing matching mimics the randomisation of a trial, attention gives global-level interpretability, variable importance is examined, and an uncertainty quantification helps prevent overconfident recommendations [1]. The method is evaluated on two real-world datasets for antibiotic stewardship in sepsis and on a synthetic dataset, where it identifies effective treatment timing and individual treatment effects. It assumes that recorded temporal and static variables suffice to adjust for confounding by indication."
+        },
+        {
+          "heading": "Frameworks demand assumption audits for observational causal claims",
+          "text": "Dahabreh and Bibbins-Domingo propose a structured framework for when causal language is appropriate for observational studies, organised around six core questions: the causal question, the quantity that would answer it, the study design, the causal assumptions, how observed data can answer the question in principle and in practice, and whether a causal interpretation is tenable [2]. Feuerriegel et al. review causal machine learning for predicting treatment outcomes and caution that it must avoid biased or incorrect predictions when applied to trial data, registries and electronic health records [3]. Wakkerman et al. applied a deep-learning causal inference model, AutoCI, to three randomised endometrial cancer trials (1,801 women), finding age independently and causally related to recurrence and cancer-specific death [4]."
+        },
+        {
+          "heading": "Hidden confounding and analogy from other fields",
+          "text": "Bailey et al. list interference, timescales, complex treatments and effect heterogeneity among the challenges of causal inference on human behaviour, and observe that methods optimised for one challenge frequently exacerbate another [5]. Barrero Guevara et al. show how causal-inference concepts can guide study design, site choice, bias reduction and interpretation for climate effects on infectious disease [6]. In Mendelian randomization, the analogous problem is horizontal pleiotropy: MR-PRESSO detected it in over 48% of significant causal relationships and showed it can distort estimates by -131% to 201% and create false positives in up to 10% of relationships [7], a warning that assumption violations in observational causal models are common and large."
+        }
+      ],
+      "limitations": [
+        "Negative-control outcomes must satisfy an exclusion restriction; antibiotics or the clinical decisions around them may affect many outcomes (for example through length of stay or subsequent infection), which would bias the correction.",
+        "Proximal causal inference needs valid proxies for the unmeasured confounder, both treatment-side and outcome-side; negative controls alone may identify bias but not correct it.",
+        "Documentation intensity varies by patient and clinician: sicker patients get more tests, so negative-control imbalance may reflect measurement rather than confounding.",
+        "The two real-world datasets and in-hospital mortality as the outcome limit generalisation to other treatments, hospitals and long-term outcomes.",
+        "An alternative explanation for early-treatment benefit is genuine biological time-dependence; calibration should shrink only the confounded component, not erase a real effect."
+      ],
+      "followups": [
+        "Implement proximal causal estimators with a pre-registered set of negative-control outcomes on MIMIC-IV and eICU-CRD sepsis cohorts.",
+        "Compare calibrated estimates with a hospital-level or clinician-preference instrumental variable analysis of antibiotic timing.",
+        "Simulate hidden severity confounding with known magnitude to check recovery of the true effect by negative-control calibration.",
+        "Test whether calibration removes implausible site differences in apparent benefit across hospitals."
+      ],
+      "data_sources": [
+        "MIMIC-IV: publicly available ICU electronic health records with hourly vitals, laboratory results and medication timestamps",
+        "eICU Collaborative Research Database: multi-hospital ICU records for site-level analyses",
+        "The two real-world sepsis treatment-timing datasets analysed by T4 [1]",
+        "PORTEC trial data and published results for trial-based benchmarking [4]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["target trial emulation", "electronic health records", "sepsis", "negative control outcomes", "causal machine learning", "confounding"],
+      "bridge": "Biomedicine: negative-control calibration from pharmacoepidemiology to EHR causal ML",
+      "related": ["MAT-49-09", "MAT-49-02"]
+    },
+    {
+      "id": "MAT-49-06",
+      "refs": ["H00386", "H00660", "H00397", "H00832", "K00021", "K00107", "H00311", "X04393"],
+      "title": "Genetic correlation with education predicts when observational and Mendelian randomization estimates disagree",
+      "card_short": "Genetic correlation predicts design disagreement",
+      "card_text": "Observational studies and Mendelian randomization often disagree about behavioural exposures. That disagreement may be predictable from LD-score genetic correlations with educational attainment: exposures and diseases tightly genetically correlated with education disagree most, those near zero agree.",
+      "significance_if_true": "Triangulation compares estimates from designs with different biases, but it gives no quantitative rule for when disagreement is expected. If the gap between observational and genetic estimates is predictable from genetic correlations with socioeconomic position, triangulation becomes a calibration tool: a large unexplained gap flags a design-specific flaw, while the predicted gap supports a causal reading of both estimates. This would give genetic epidemiology a principled way to reconcile conflicting behavioural-health findings.",
+      "conjecture": "For behavioural exposures, the discrepancy between observational and Mendelian randomization (MR) effect estimates is predicted by the product of the exposure's and the outcome's LD-score genetic correlations with educational attainment. Pairs whose genetic correlations with education are near zero will show observational-MR agreement in either direction's absence of predicted gap, whereas pairs with strong education correlations will disagree in a direction and magnitude predictable from those correlations.",
+      "summary": "Behavioural epidemiology repeatedly finds that observational associations between exposures such as loneliness, adverse childhood experiences or parental age and later health outcomes are weak or absent when tested with genetic instruments. In UK Biobank, loneliness was observationally associated with higher risk of 30 of 56 diseases over a median 12.2 years, yet MR supported causal effects for only 6 of the 26 diseases with genetic data; socioeconomic factors, health behaviours, depressive symptoms and comorbidities largely explained the observational associations [1]. In a genetically informed study of 11,407 children, part of the association between adverse childhood experiences and mental health was attributable to pre-existing genetic risk, although childhood maltreatment and parental mental illness remained associated independently of genetic confounding [2]. Family-based MR using maternal and paternal polygenic indices in the Norwegian Mother, Father and Child Cohort found no positive causal effect of parental age at first birth on children's test scores [7].\n\nBailey et al. propose triangulating quasi-experimental and observational estimates and systematically asking why they converge or diverge [3], and Bryan et al. argue that heterogeneous treatment effects make variation across studies expected [4]. Neither provides a quantitative predictor of divergence. LD-score regression supplies one candidate: it estimates genetic correlations from GWAS summary statistics without individual genotypes, and its first atlas reported 276 genetic correlations among 24 traits, including educational attainment and several diseases [5]. The new claim is that the product of the education genetic correlation of the exposure and of the outcome predicts the observational-MR discrepancy because education-related stratification acts as the shared confounder. Confirmatory observation: across a curated set of exposure-outcome pairs, regression of the discrepancy on this product should have a positive slope and good calibration in held-out pairs.",
+      "evidence": [
+        {
+          "heading": "Observational associations that genetic liability does not support",
+          "text": "Liang et al. combined behavioural, genetic and hospitalisation data from UK Biobank and found that loneliness was associated with higher risk in 13 of 14 disease categories and 30 of 56 individual diseases during a median 12.2-year follow-up [1]. Of the 30 diseases, 26 had genetic data; after multiple-testing correction and sensitivity analyses, MR indicated non-causal associations for 20 of 26, including cardiovascular disease, type 2 diabetes, obesity, chronic liver and kidney disease; socioeconomic factors, health behaviours, baseline depressive symptoms and comorbidities largely explained the observational associations. In the Norwegian Mother, Father and Child Cohort, maternal and paternal polygenic indices for age at first birth showed no positive causal effect on test scores at age 10 once the child's index and PGI correlations were controlled [7]."
+        },
+        {
+          "heading": "Genetic confounding and the triangulation programme",
+          "text": "Baldwin et al. used DNA from 11,407 children in the United Kingdom and the United States and found that children with higher polygenic scores for mental health problems had a small increase in odds of adverse childhood experiences, and that elevated risk of mental health problems after adversity was at least partly due to pre-existing genetic risk. Some adversities, such as childhood maltreatment and parental mental illness, nevertheless remained associated with mental health problems independent of genetic confounding [2]. Bailey et al. argue for triangulation, comparing quasi-experimental and observational estimates and investigating why they converge or diverge [3]. Bryan et al. describe a heterogeneity revolution in which most treatment effects vary across settings and samples [4]."
+        },
+        {
+          "heading": "LD-score genetic correlations and the fragility of MR",
+          "text": "Bulik-Sullivan et al. introduced cross-trait LD-score regression to estimate genetic correlations from GWAS summary statistics without individual-level genotypes and without bias from sample overlap, reporting 276 correlations among 24 traits, including educational attainment with several diseases [5]. MR estimates are themselves vulnerable: horizontal pleiotropy was detectable in over 48% of significant causal relationships, distorted estimates by -131% to 201% on average, and induced false positives in up to 10% of relationships [6], and formal sensitivity statistics exist to test how strong a violation would have to be to explain an MR result away [8]. Any predictor of observational-MR discrepancy must therefore be tested against MR-side bias as well."
+        }
+      ],
+      "limitations": [
+        "LD-score genetic correlation reflects genome-wide shared genetic effects, which may arise from pleiotropy, assortative mating or genetic nurture rather than from socioeconomic confounding of the environmental exposure.",
+        "MR estimates may be the biased side: participation bias, reporting error and pleiotropy can move MR away from the observational estimate [6,8].",
+        "LD-score correlations are imprecise for low-heritability outcomes, producing regression dilution that would mimic failure of the predictor.",
+        "Observational and MR estimates are reported on different scales (hazard ratios versus standardised mean differences), and conversion choices could dominate the discrepancy.",
+        "Socioeconomic confounding may operate through measured behaviours rather than through the genetic correlation with education, so the genomic predictor could be coincidental."
+      ],
+      "followups": [
+        "Curate paired observational and two-sample MR estimates for 30-50 behavioural exposure-outcome pairs on matched scales and regress the discrepancy on the product of the two education genetic correlations.",
+        "Test calibration in held-out pairs and compare with simpler predictors such as the exposure's own observational-MR gap for education.",
+        "Compare education-adjusted and unadjusted observational estimates within UK Biobank to check the confounding pathway.",
+        "Repeat the analysis using parental polygenic scores to separate genetic nurture from confounding."
+      ],
+      "data_sources": [
+        "UK Biobank individual-level data for paired observational and MR analyses [1]",
+        "LDSC munged GWAS summary statistics for educational attainment (SSGAC), loneliness, smoking, alcohol use and BMI",
+        "Psychiatric Genomics Consortium and FinnGen summary statistics for outcomes",
+        "GWAS Catalog for observational-MR pairs reported in the literature",
+        "Norwegian Mother, Father and Child Cohort (MoBa) summary statistics [7]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["triangulation", "Mendelian randomization", "genetic correlation", "LD score regression", "confounding", "behavioural genetics"],
+      "related": ["MAT-49-02", "MAT-49-01"]
+    },
+    {
+      "id": "MAT-49-07",
+      "refs": ["X24677", "X11281", "N00012", "T00707", "H00117", "T00337"],
+      "title": "Directed acyclic wiring makes human cortical effectomes identifiable from spontaneous activity",
+      "card_short": "Acyclic human cortex aids causal discovery",
+      "card_text": "Human layer 2-3 cortical circuits connect in a directed, mostly acyclic pattern, unlike rodent circuits. That asymmetry may make the causal effect matrix between neurons identifiable from spontaneous activity alone, without the optogenetic perturbations needed in the fly.",
+      "significance_if_true": "A causal wiring diagram of the brain, an effectome, is a long-sought goal of neuroscience. Current approaches need stochastic optogenetic perturbation, which is impractical in human tissue at scale. If the directed, mostly acyclic architecture of human cortical microcircuits supplies the identifiability that observational causal discovery requires, human effectomes become recoverable from recordings already being made, and species differences in reciprocity become a principled reason for mouse-to-human translation failures.",
+      "conjecture": "Because synaptic connectivity among human layer 2-3 pyramidal neurons is directed and mostly acyclic, with synaptic strength independent of connection probability, the directed causal effect matrix of a human cortical local circuit is identifiable from spontaneous activity alone under generic non-Gaussianity assumptions. In circuits with higher reciprocity, such as rodent cortex, the same observational estimator should fail, so perturbation cost for effectome recovery scales with circuit reciprocity.",
+      "summary": "A causal model of the nervous system requires knowing the directed strength of influence between neurons, not only which synapses exist. Pospisil et al. propose an estimator for a linear dynamical model of the fly brain that uses stochastic optogenetic perturbation data to estimate causal effects and the whole-brain connectome as a prior; simulations show it recovers a linear approximation to nonlinear dynamics, and the analysis suggests that fly brain dynamics are generated by a large collection of small circuits that operate largely independently [2]. Their approach shows that effectomes are tractable in small brains, but perturbation-based estimation is far harder in mammals and impossible at scale in humans.\n\nPeng et al. report multineuron patch-clamp recordings from layer 2-3 pyramidal neurons in human temporal cortex obtained during brain surgery and find substantial differences from rodents: reciprocity followed a random distribution, synaptic strength was independent of connection probability, and supragranular connectivity followed a directed and mostly acyclic graph topology [1]. Applying these principles in neuronal models increased the dimensionality of network dynamics. For a mostly acyclic graph with generic noise, causal direction is identifiable from observational data, a classical result of acyclic causal discovery; Velorama applies analogous acyclic reasoning to single-cell dynamics [6].\n\nWhat is new here is treating human-specific acyclicity as an identifiability resource that reduces the need for perturbation. Causal perspectives on neuroscience already stress that confounding and selection bias, not only noise, limit observational inference [3], and causal graph neural networks formalise invariance and counterfactual reasoning [4]. Confirmatory observation: in simulated circuits matched to human connectivity statistics, an observational estimator should recover direction better than in circuits matched to rodent reciprocity statistics, and the gap should widen with the cyclic fraction.",
+      "evidence": [
+        {
+          "heading": "Human L2-3 circuits are directed and mostly acyclic",
+          "text": "Peng et al. analysed multineuron patch-clamp recordings of layer 2-3 pyramidal neurons in human temporal cortex from brain-surgery samples and compared them with data from rodents [1]. Reciprocity showed a random distribution, synaptic strength was independent of connection probability, and the connectivity of the supragranular temporal cortex followed a directed and mostly acyclic graph topology. When these principles were applied in neuronal network models, they increased the dimensionality of network dynamics, suggesting a role for cortical computation in expanding rather than compressing representational dimensions [1]."
+        },
+        {
+          "heading": "Fly effectome estimation relies on perturbation",
+          "text": "Pospisil et al. estimate a linear dynamical model of the fly brain from stochastic optogenetic perturbation data, using the whole-brain connectome as a prior to improve efficiency [2]. Validated in connectome-based simulations and against a more biophysically realistic model, the estimator revealed that the dominant circuits involve only relatively small populations of neurons, implying that fly whole-brain dynamics are generated by many small, largely independent circuits that could be imaged, stimulated and identified. The perturbational cost per neuron is therefore substantial, which motivates finding structural conditions under which observational data suffice."
+        },
+        {
+          "heading": "Acyclic causal identification in neuroscience and cells",
+          "text": "Bridgeford et al. argue that causal assumptions underlie many statistical analyses even when unstated, and use sleep quality and white matter integrity to illustrate confounding and selection bias, with case studies on multisite harmonisation and head-motion exclusion as diagnostics for covariate overlap [3]. Mesinovic et al. review causal graph neural networks built on structural causal models and invariant mechanisms, and warn that validation must go beyond standard cross-validation [4]. Velorama infers causal gene-regulatory networks by representing single-cell differentiation as a directed acyclic graph of cells from pseudotime or RNA velocity [6]. Adkinson et al. show that edges discarded by feature selection in brain connectomes still reach significant prediction accuracy with different interpretations [5]."
+        }
+      ],
+      "limitations": [
+        "Slice recordings from surgery sever feedback from other layers and the thalamus; local acyclicity may not hold in the intact human circuit.",
+        "Identifiability of acyclic causal models from observational data needs assumptions such as non-Gaussian or nonlinear noise that may fail in noisy spike or calcium data.",
+        "The linear dynamical effectome model may be inadequate for nonlinear human neurons, and feasibility depends on the estimator scaling to hundreds of neurons and to slow hidden variables.",
+        "The comparison with rodents is indirect: the human data come from a small number of surgical samples and the rodent literature differs in preparation and age.",
+        "Near-acyclic graphs with even a few reciprocal edges may destroy exact identifiability, so practical performance could decay sharply with cyclic fraction."
+      ],
+      "followups": [
+        "Simulate linear and nonlinear networks matched to human versus rodent connectivity statistics and compare observational estimators with perturbation-based estimates.",
+        "Apply observational acyclic estimators to human ex vivo multineuron recordings with stimulation as ground truth.",
+        "Test whether the cyclic fraction predicts estimation error across cortical layers, species and brain regions.",
+        "Combine acyclic identifiability with causal graph neural networks for large-scale connectome-constrained inference."
+      ],
+      "data_sources": [
+        "Human temporal cortex multineuron patch-clamp connectivity dataset published with Peng et al. (Science 2024) [1]",
+        "FlyWire whole-brain connectome and optogenetic perturbation data used for the fly effectome [2]",
+        "Public human intracranial and Neuropixels recordings (e.g. Allen Institute OpenScope) for spontaneous-activity tests",
+        "Human Connectome Project and microstructure-informed connectome datasets for macroscale analogies"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["causal discovery", "effectome", "cortical microcircuits", "acyclicity", "identifiability", "neuroscience"],
+      "bridge": "Brain, Mind & Behaviour: acyclic identifiability from the fly effectome to human cortex",
+      "related": ["MAT-49-04"]
+    },
+    {
+      "id": "MAT-49-08",
+      "refs": ["T00707", "C10506", "H00832", "H00257", "C05208", "K00054", "H00397", "C03362"],
+      "title": "Reported causal-ML treatment-effect heterogeneity shrinks against a within-trial permutation null",
+      "card_short": "Permutation nulls for causal-ML heterogeneity",
+      "card_text": "Causal machine-learning models often claim to find patients who benefit more. Much of that apparent individualised effect heterogeneity may be what flexible learners produce when effects are truly identical; permuting outcomes within trial arms gives the null, and only heterogeneity beyond it is real.",
+      "significance_if_true": "Precision medicine increasingly relies on individualised treatment-effect estimates from causal machine learning, and policy is urged to plan for heterogeneity of behavioural and clinical effects. If a large share of reported heterogeneity is learner variance rather than true effect modification, then subgroup-targeted recommendations from observational and trial data will not replicate. A permutation null that any analyst can compute inside a trial would separate real moderation from overfitting and direct attention to the small number of pre-specified biological modifiers, such as polygenic interactions, that survive.",
+      "conjecture": "For a trial or cohort with N patients and p baseline covariates, data-adaptive causal machine learners produce out-of-sample individual treatment-effect variance and top-decile benefit estimates of the order seen under homogeneous effects. Most published heterogeneity claims from such learners should therefore fail a within-trial permutation null that permutes outcomes within treatment arms; heterogeneity that survives should concentrate in a few pre-specified, measured modifiers.",
+      "summary": "Causal machine learning promises individualised treatment effects estimated from trial data, registries and electronic health records [2]. Reviews make two points in tension. One is that most treatment effects are heterogeneous and that defaulting to average effects is a scientific mistake [3]: a heterogeneity revolution is proposed as the remedy for the replication crisis in behavioural science. The other is that causal machine learning must avoid biased or incorrect predictions, that validation must go beyond standard cross-validation [1], and that methods optimised for one causal challenge frequently exacerbate another [7]. Evidence of real, biologically anchored heterogeneity exists: PIGEON, a variance-component framework for polygenic gene-environment interaction using summary statistics, identified genetic interactors explaining treatment-effect heterogeneity in a smoking cessation trial [4], and deep causal models are being applied to randomised trials directly [5].\n\nWhat is new here is the claim that the reported magnitude of heterogeneity is not self-validating. Flexible learners (causal forests, neural meta-learners, deep learning models of the kind reviewed in [6]) split on covariate noise when effects are homogeneous, so out-of-sample CATE variance, rank correlations and top-decile benefit estimates have a positive null that depends on p/N. Framework papers call for explicit estimands and assumption audits [8] but do not specify a reference null for heterogeneity. The conjecture supplies one: permute outcomes within arms, refit the same pipeline, and compare. Heterogeneity that exceeds this null, or that is predicted by a pre-specified polygenic score, is the target of subgroup claims. Confirmatory observation: for most published causal-ML heterogeneity signals the observed statistic should fall within the permutation envelope.",
+      "evidence": [
+        {
+          "heading": "Causal ML for treatment outcomes and the call for heterogeneity",
+          "text": "Feuerriegel et al. describe causal machine learning for predicting treatment outcomes, efficacy and toxicity from clinical trials, registries and electronic health records, emphasising individualised treatment effects while cautioning that biased or incorrect predictions must be avoided [2]. Bryan et al. argue that most treatment effects are heterogeneous and that variation in effect estimates across studies, which defines the replication crisis, is expected while heterogeneity is studied without systematic sampling and moderation [3]. Mesinovic et al. review causal graph neural networks for healthcare and list validation challenges that go beyond standard cross-validation and the risk of causal washing, where methods adopt causal terminology without rigorous evidence [1]."
+        },
+        {
+          "heading": "Biologically anchored heterogeneity exists",
+          "text": "Miao et al. introduce PIGEON, a variance-component framework quantifying polygenic gene-environment interaction from summary statistics, and report a quasi-experimental gene-by-education study of health outcomes, gene-by-sex interaction for 530 UK Biobank traits, and genetic interactors that explain treatment-effect heterogeneity in a clinical trial on smoking cessation [4]. In gynaecological oncology, Wakkerman et al. applied a deep-learning causal inference model, AutoCI, to data from 1,801 women in the randomised PORTEC-1, PORTEC-2 and PORTEC-3 trials and found age independently and causally related to overall recurrence (hazard ratio 1.02 per year) and endometrial cancer-specific death (hazard ratio 1.03 per year) [5]. Such results show that some effect modification is real and mechanistically interpretable and can serve as positive controls for any heterogeneity test."
+        },
+        {
+          "heading": "Why a null matters",
+          "text": "Bailey et al. describe effect heterogeneity as one of the central challenges of causal inference on human behaviour, alongside interference, timescales and complex treatments, and note that methods optimised for one challenge often exacerbate another [7]. Dahabreh and Bibbins-Domingo's framework for causal language in observational studies asks what quantity would, if known, answer the causal question and whether a causal interpretation is tenable [8], which for individualised effects requires a reference distribution. Deep learning supplies the flexible function class in which spurious heterogeneity is most easily produced [6]. Without a within-trial permutation null, a significant individualised treatment effect cannot be distinguished from the capacity of the learner to fit noise."
+        }
+      ],
+      "limitations": [
+        "Honest causal forests and cross-fitting already reduce overfitting; the conjecture may hold for neural meta-learners but not for well-regularised estimators, so the size of the shrinkage is empirical.",
+        "Permuting outcomes within arms destroys not only heterogeneity but also any signal correlated with covariates, so the null must preserve main effects, for example by permuting residuals under a constant-effect model.",
+        "A trial null has limited power for small subgroups, so failure to exceed it is not evidence of homogeneous effects.",
+        "The choice of heterogeneity statistic (CATE variance, top-decile benefit, rank correlation) matters, and different statistics have different null distributions.",
+        "Observational CATE models also face confounding, so overfitting and bias may be confused."
+      ],
+      "followups": [
+        "Implement the within-arm residual permutation null and re-examine published causal-ML heterogeneity analyses in widely used semi-synthetic and real trial benchmarks.",
+        "Compare the null distribution of CATE statistics across causal forests, BART and neural meta-learners as a function of p/N.",
+        "Test whether heterogeneity that survives the null is enriched for polygenic gene-environment interaction scores such as those from PIGEON [4].",
+        "Check whether including a pre-specified modifier in a trial protocol improves out-of-sample heterogeneity detection."
+      ],
+      "data_sources": [
+        "The smoking cessation trial data analysed with PIGEON [4]",
+        "PORTEC-1, PORTEC-2 and PORTEC-3 trial datasets for trial-based causal analysis [5]",
+        "UK Biobank genotypes and phenotypes for gene-by-sex and gene-by-environment variance components [4]",
+        "Public causal-inference benchmark datasets such as IHDP and Twins semi-synthetic data",
+        "ClinicalTrials.gov trial results and registries for re-analysis"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["heterogeneous treatment effects", "causal machine learning", "randomised trials", "permutation testing", "precision medicine", "replication"],
+      "related": ["MAT-49-05", "MAT-49-04"]
+    },
+    {
+      "id": "MAT-49-09",
+      "refs": ["X07315", "T00707", "C10506", "C03362", "R01216", "H00397", "C14552"],
+      "title": "Federated external-control-arm estimates need site-stratified confounding models, not pooled weighting",
+      "card_short": "Site-stratified federated external control arms",
+      "card_text": "Federated methods now compare treatments across hospitals without pooling patient data. When hospitals differ in case-mix and in how they choose treatments, pooled inverse-probability weighting may be biased; stratifying propensity models by site and auditing with federated negative-control outcomes should restore valid external control arms.",
+      "significance_if_true": "External control arms built from routine-care registries are promoted as a way to evaluate drugs early and reduce the need for concurrent control patients, particularly for rare or aggressive cancers. Regulatory acceptance depends on the estimate being free of unmeasured confounding. Federated methods that keep data inside each hospital make such studies feasible under privacy law, but if sites differ in case-mix and treatment policy, the federated estimate may inherit the biases of whichever sites are included. A testable condition for when federation is safe, and an audit that runs without sharing data, would directly affect trial design and regulatory practice.",
+      "conjecture": "When cohorts contributing to a federated external control arm differ in both case-mix and treatment policy, pooled inverse-probability weighting for time-to-event outcomes is unbiased only if the treatment model is stratified by site (or includes site and its interactions) and positivity holds within site. Site-stratified federated weighting will shift estimates for regimens compared across hospitals, and leave-one-site-out stability together with a federated negative-control audit will detect residual bias without moving patient-level data.",
+      "summary": "External control arms inform early clinical development and regulatory evaluation of experimental drugs, but real-world and historical trial data are hard to obtain and often cannot be pooled because of patient-privacy regulation. FedECA enables inverse probability of treatment weighting for time-to-event outcomes on separate cohorts without central pooling, via federated learning, and was used to compare two approved chemotherapy regimens using data from three separate cohorts of patients with metastatic pancreatic cancer [1]. A 2022 review of genomic data privacy documents growing threats to genomic data and the limits of legal and technical safeguards, which argues for analyses that do not move data [5].\n\nFederated causal estimators are usually presented as mathematically equivalent to pooled estimators. The conjecture says this equivalence requires assumptions about the sites themselves: patients must be exchangeable across cohorts in treatment assignment given measured covariates, or the propensity model must be allowed to vary by site. When one hospital treats a different case-mix and chooses regimens differently, site membership is itself a confounder, and an unstratified pooled model averages over it. Related work on causal graph neural networks shows that models trained on statistical associations degrade when deployed across institutions and advocates invariant mechanisms and causal digital twins [2], while causal machine learning for treatment outcomes cautions about biased predictions from real-world data [3] and observational causal frameworks demand explicit assumptions [4]. Bailey et al. note that tools for one challenge can worsen another [6], and health machine learning is already hard to reproduce [7]. Confirmatory observation: within-site confounding diagnostics should differ from pooled ones even when pooled balance looks acceptable.",
+      "evidence": [
+        {
+          "heading": "Federated IPTW for time-to-event outcomes",
+          "text": "Ogier du Terrail et al. develop FedECA, which leverages federated learning to enable inverse probability of treatment weighting for time-to-event outcomes on separate cohorts without pooling data [1]. They apply it in settings of increasing complexity, culminating in a real-world comparison of the treatment effect of two approved chemotherapy regimens using three separate cohorts of patients with metastatic pancreatic cancer. The method addresses the regulatory and practical obstacle that pooling data from several sources on a central server is often difficult; it does not by itself create a within-site treatment model unless one is specified."
+        },
+        {
+          "heading": "Cross-institution brittleness and causal claims from real-world data",
+          "text": "Mesinovic et al. note that healthcare AI systems often degrade when deployed across institutions, with documented performance drops and perpetuation of discriminatory patterns, and argue this brittleness comes partly from learning associations rather than causal mechanisms; they review structural causal models, invariant mechanisms and counterfactual reasoning on graphs, and list computational costs, validation beyond cross-validation and undefined regulatory pathways as challenges [2]. Feuerriegel et al. review causal machine learning for efficacy and toxicity prediction using trial data, registries and electronic health records and stress the need to avoid biased or incorrect predictions [3]. Dahabreh and Bibbins-Domingo ask when a causal reading of observational data is tenable [4]."
+        },
+        {
+          "heading": "Privacy, reproducibility and the limits of common tools",
+          "text": "A 2022 Nature Reviews Genetics review appraises existing and emerging threats to genomic data privacy, how well legal frameworks and technical safeguards mitigate them, and possible solutions that balance protection with realisation of benefit [5]. Bailey et al. note that methods optimised for one causal challenge frequently exacerbate another and that interference and timescales of effects are rarely handled [6]. One evaluation of 511 scientific papers across machine learning subfields found that machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [7]. Federated estimators must therefore be both auditable and robust to the heterogeneity that motivates sharing across sites in the first place."
+        }
+      ],
+      "limitations": [
+        "If a single global propensity model is correctly specified with main effects for site, unstratified pooling is unbiased; the conjecture applies only to within-site interaction, positivity violations or differential measurement.",
+        "Three cohorts are too few to test site-stratified models with adequate power; simulation with realistic case-mix differences is needed before the real-world comparison.",
+        "External control arms may fail for reasons unrelated to federation, such as differences in outcome ascertainment, follow-up and standard of care.",
+        "Site-stratified weighting reduces effective sample size and can reintroduce the small-control-arm problem that federation was meant to solve.",
+        "A negative-control outcome audit assumes access to outcomes that are unaffected by the compared regimens, which is hard to establish across hospitals."
+      ],
+      "followups": [
+        "Compare pooled and site-stratified federated IPTW on the three metastatic pancreatic cancer cohorts and in semi-synthetic simulations with known site-level confounding.",
+        "Benchmark both against a randomised or registry-derived head-to-head comparison of the same regimens.",
+        "Design a federated negative-control audit protocol that reports site-specific balance and positivity diagnostics without sharing patient rows.",
+        "Test whether propensity scores with site interactions improve within-site overlap for external control arms in rare cancers."
+      ],
+      "data_sources": [
+        "FedECA's three metastatic pancreatic cancer cohorts (chemotherapy regimen comparison) [1]",
+        "SEER and SEER-Medicare linked cancer registry data for external control arms",
+        "MIMIC-IV and eICU-CRD multi-hospital records for semi-synthetic site-confounding simulations",
+        "TCGA clinical and treatment outcome data for benchmarking regimen comparisons"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["federated learning", "external control arms", "target trial emulation", "distributed causal inference", "privacy", "oncology"],
+      "bridge": "Biomedicine: regulatory external-control-arm designs brought into federated learning",
+      "related": ["MAT-49-05"]
+    }
+  ]
+}

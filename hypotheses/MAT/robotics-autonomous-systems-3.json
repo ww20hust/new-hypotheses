@@ -1,0 +1,626 @@
+{
+  "chapter": "robotics-autonomous-systems",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MAT-48-19",
+      "refs": [
+        "T02499",
+        "T02600",
+        "X10261",
+        "X20490",
+        "N00232",
+        "K00054"
+      ],
+      "title": "Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises",
+      "card_short": "Body schema beats LLM scale",
+      "card_text": "LLM robots replan only when the world contradicts the plan. Giving the planner a camera-learned visuomotor Jacobian field, a body schema predicting how each command moves visible points, should cut the trials needed to recover from slips or tool swaps, with gains tracking body-schema accuracy, not model size.",
+      "significance_if_true": "Embodied artificial intelligence is split between scaling generalist models and giving robots body-specific world models. If recovery from physical surprise depends on a learned body schema rather than language-model scale, instruction-following robots could become dependable in unstructured homes, laboratories and operating rooms without task-specific retraining. It would also change evaluation: benchmarks would report how accurately an agent predicts the physical consequences of its own commands, not only which model version it runs.",
+      "conjecture": "An LLM planner given a camera-learned visuomotor Jacobian field, fitted from random commands without demonstrations, will recover from unmodelled perturbations (object slip, tool replacement, changed payload) in two or fewer physical attempts, while the same planner using retrieval-augmented feedback alone will need many more; recovery will track Jacobian error and not a tenfold change in language-model size.",
+      "summary": "Large language models now act on physical hardware. ELLMER uses GPT-4 with retrieval-augmented generation to plan long-horizon coffee-making and plate-decoration tasks, producing action plans that incorporate force and visual feedback [1]. An embodied-intelligence microscope translates general-purpose model reasoning into hardware control and data acquisition, closing the loop between scientific intent, physical perception and action [2]. Both learn about the physical world only when it pushes back; what today's policies learn is hard to inspect, correct or reuse, and the field is urged towards shared abstractions exchanged without retraining [4].\n\nThe missing ingredient is a body model. A visuomotor Jacobian field, a deep network mapping one camera stream to the sensitivity of every visible 3D point to every actuator command, can be fitted without expert intervention by watching random commands, and recovers the causal dynamic structure of robots differing in actuation, materials and fabrication [3]. Neuroscience makes the same point: adaptive biological intelligence rests on internal models of the world continually updated by feedback [5], the kind of structured representation deep networks learn from raw data [6].\n\nThe new claim is that feedback-driven LLM replanning is retrieval-limited, not reasoning-limited: when a command's consequence is unlike anything in the knowledge base, the planner can only discover it by trial. A camera-learned body schema would let it roll out candidate commands in visual space first. The decisive experiment varies language-model size and body-model fidelity independently.",
+      "evidence": [
+        {
+          "heading": "Retrieval and feedback carry the adaptation load",
+          "text": "ELLMER couples GPT-4 to a retrieval-augmented generation infrastructure and extracts contextually relevant examples from a knowledge base to produce action plans that incorporate force and visual feedback [1]. It was tested on coffee making and plate decoration, sequences of sub-tasks from drawer opening to pouring, each needing a different feedback type, and the robot completed them [1]. The adaptation loop is therefore reactive and example-driven: the planner repairs a plan after sensing has revealed that the world differs from it. The embodied microscope makes the same move for instrumentation, translating general-purpose model reasoning into hardware control and data-acquisition workflows [2]."
+        },
+        {
+          "heading": "A body model learnable from random commands",
+          "text": "A deep network can map a single camera's video of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the robot's actuators, and thereby support accurate closed-loop control [3]. The model is trained without expert intervention by observing the execution of random commands and makes no assumptions about the robot's materials, actuation or sensing; it was demonstrated on manipulators varying in actuation, materials, fabrication and cost, and recovered the causal dynamic structure of each [3]. This is a generic body schema, but one that existing LLM planners do not possess."
+        },
+        {
+          "heading": "Generalist reasoning already reaches physical hardware",
+          "text": "The embodied-intelligence microscope models the instrument as a semi-autonomous robot and uses general-purpose AI models to control both hardware and data-acquisition workflows [2]. It generates generalised action sequences for multi-step missions, explores new spatiotemporal experimental contexts to identify target regions and optimises imaging parameters. Such systems show that the reasoning layer is largely in place. What remains limited is the layer that anticipates physical consequences: a review of robot learning notes that what today's policies learn is hard to inspect, correct or reuse, and calls for shared abstractions through which capabilities can be exchanged without retraining for every change [4]."
+        },
+        {
+          "heading": "Adaptive intelligence rests on updated world models",
+          "text": "A neuroscience perspective defines adaptive intelligence as the capacity to learn online, generalise and rapidly adapt to environmental change, and locates its inspiration in studies of how animals learn and adapt their models of the world [5]. It argues that brain-inspired approaches should build more adaptive algorithms than traditional AI provides. The same logic applies to artificial agents: a planner that holds a predictive body model can update it after a mismatch and use it to choose the next action, whereas a planner without one can only retry. Deep networks that learn multi-level representations from raw data provide the machinery for such models [6]."
+        }
+      ],
+      "limitations": [
+        "The Jacobian field is a local linearisation of the robot's response; after a large change such as a new tool or a soft object that deforms plastically, it may be too inaccurate to predict the consequence of any candidate command, so the advantage could vanish in exactly the most interesting cases.",
+        "An apparent benefit of the body model could come from extra visual processing or a larger training budget rather than from the schema itself; the planner's visual encoder, the number of in-context images and the wall-clock inference cost must be matched across arms.",
+        "Performance on coffee making and plate decoration, two tabletop tasks with staged sub-tasks, may not predict open-world settings dominated by contact-rich or deformable manipulation.",
+        "Larger language models may already infer approximate dynamics from pretraining text; if so, the gain from an explicit schema will appear only on tasks whose dynamics contradict common-sense priors, such as unusual friction or actuation latency.",
+        "A tenfold change in parameters is a coarse contrast; capability thresholds can be sharp, so a null result would not exclude smaller or task-specific scaling effects."
+      ],
+      "followups": [
+        "Run a 2 x 3 factorial experiment (two planner sizes x true, learned and randomised Jacobian fields) on tasks with injected object slip and tool replacement, and regress trials-to-recovery on Jacobian prediction error.",
+        "Log whether the planner queries the body model only for verification after feedback or uses it to choose actions by imagined rollout; the latter predicts faster recovery.",
+        "Test whether a few random exploratory commands within an episode are enough to refit the field after an unexpected tool change, beating retrieval augmentation on never-seen tools.",
+        "Ask whether a body-schema-conditioned policy transfers to a different robot arm without retraining the planner, as the shared-abstraction proposal would require."
+      ],
+      "data_sources": [
+        "Open X-Embodiment: public cross-embodiment robot manipulation trajectories suitable for replaying random-command videos and fitting body models",
+        "Published videos and task logs of the ELLMER coffee-making and plate-decoration experiments [T02499]",
+        "Random-command camera datasets used to train visuomotor Jacobian fields [X10261]",
+        "Source data for the embodied microscope's multi-step imaging missions [T02600]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "embodied AI",
+        "robot manipulation",
+        "large language models",
+        "world models",
+        "visuomotor control"
+      ],
+      "bridge": "Brain: forward-model and efference-copy body schema from motor neuroscience",
+      "related": [
+        "MAT-48-25",
+        "MAT-48-26"
+      ]
+    },
+    {
+      "id": "MAT-48-20",
+      "refs": [
+        "P01762",
+        "X18941",
+        "T02453",
+        "T00059",
+        "P02100",
+        "X17851",
+        "K00207"
+      ],
+      "title": "Soft bodies switch sharply between sensing and locomotion roles at a nonlinear-mode bifurcation",
+      "card_short": "Tunable bodies as reservoirs",
+      "card_text": "Physical reservoirs compute better when tuned. If a soft robot's dynamics cross a nonlinear-mode bifurcation as one scalar (preload, stiffness or temperature) is varied, its capacity for sensing and gait should peak in a narrow band around it, letting one body be reconfigured on demand like a phase-change device.",
+      "significance_if_true": "Morphological computation is usually treated as a fixed property of a body: a shape either computes or it does not. If that property can be switched sharply with one scalar, untethered soft robots could alternate between a sensing mode and a moving mode without adding electronics, and body design would gain a measurable target, proximity to a bifurcation. It would also link embodied intelligence to the physics of phase transitions and suggest when a compliant robot should be run away from its resonant operating point rather than at it.",
+      "conjecture": "In a compliant body with distinct nonlinear normal modes, sweeping one scalar (preload, stiffness or temperature) across the stability exchange of two modes will give a narrow peak in reservoir measures (memory capacity, nonlinear separation), with sensing and gait optima in the same band; far from it, both fall to linearised-body level.",
+      "summary": "A physical reservoir exploits nonlinear, history-dependent responses as a feature space, but it is fixed: its hyperparameters cannot be retuned. One answer is to move it between thermodynamic phases: spin-wave spectra of the chiral magnet Cu2OSeO3 across its skyrmion, conical and helical phases gave on-demand access to different reservoir responses [1]. Another is to let body dynamics compute: a whisker bundle read through reservoir computing and four pressure sensors extracted direction, speed, force, slip and surface identity [2].\n\nCompliant bodies have structure too. A highly compliant quadruped had six nonlinear normal modes; with black-box optimisation of step length each mode became a distinct gait with a different speed, largely transferring to hardware [3]. Capacity also depends on operating regime: in E. coli, different nutrient media made growth encode different nonlinear transformations, outperforming linear regression, support vector machines and multilayer perceptrons [4]. Memristive nanowire networks compute through nonlinear dynamics and fading memory [5], electronics-free soft robots embed logic in material responses [6], and printed ferromagnetic domains turn one soft sheet into a crawler and catcher [7].\n\nWe conjecture that a soft body's reservoir capacity and its usefulness as a gait generator are both properties of its operating point relative to a mode bifurcation, and that one tuning scalar can switch one body between them. The test: sweep that scalar, measure memory capacity with a fixed linear readout, and check whether the peak coincides with the mode transition and the gait optimum.",
+      "evidence": [
+        {
+          "heading": "Reconfigurable reservoirs by changing a phase",
+          "text": "Physical reservoir computing exploits nonlinear, history-dependent responses of matter, but task-adaptive reconfiguration was missing: software reservoirs can be retuned, physical ones cannot [1]. The authors moved the spin-wave reservoir of the chiral magnet Cu2OSeO3 between skyrmion, conical and helical phases to obtain on-demand changes in reservoir properties and optimise performance across a diverse task set; they also demonstrated the approach in other chiral magnets, including near or above room temperature [1]. Reservoir identity is therefore a function of the operating point."
+        },
+        {
+          "heading": "Soft-body dynamics as a reservoir in their own right",
+          "text": "A multitasking electronic brush, a bundle of whiskers with four integrated pressure sensors, was read through a reservoir-computing algorithm that extracted several brush-motion parameters simultaneously: direction, speed, force, slip and the identity of the target surface [2]. Sensors detected pressures as low as 50 pascals, and the motion trajectory of handwriting was recovered. The body's own dynamics supplied the nonlinear, fading-memory features; the electronics only read them out. This shows that the mechanics of a soft appendage can perform the computation needed to sense its own contact state."
+        },
+        {
+          "heading": "Nonlinear normal modes become distinct gaits",
+          "text": "In the highly compliant quadruped eBert, six nonlinear normal modes were identified with new theoretical tools and confirmed in simulation and hardware [3]. Black-box optimisation of step length showed that each nonlinear normal mode naturally develops into a distinct gait with a different speed, a result that largely transferred to the robot [3]. The authors argue that animals tune posture and muscle stiffness to exploit mechanical resonance and reduce the need for active control. The modes, shaped by gravity, inertia and elasticity, form a fixed set of locomotory channels whose accessibility depends on the loading conditions."
+        },
+        {
+          "heading": "Capacity is a tunable function of the operating point",
+          "text": "In living reservoirs, nutrient media compositions made E. coli growth encode different nonlinear transformations, outperforming linear regression, support vector machines and multilayer perceptrons across regression and classification tasks, and genome-scale metabolic simulations linked phenotypic diversity to computational capacity [4]. Fully memristive nanowire networks act as physical reservoirs through nonlinear dynamics and fading memory, with a read-out layer for spatio-temporal pattern recognition and time-series prediction [5]. Electronics-free soft robots already implement material logic that waits for several events before acting [6], and printed ferromagnetic domains turn one soft sheet into a crawler, roller and catcher [7]. Capacity is thus neither fixed nor purely structural."
+        }
+      ],
+      "limitations": [
+        "Changing stiffness, preload or temperature also changes actuator gain, sensor sensitivity and oscillation amplitude, so a peak in readout performance could be a scaling artefact; per-point readout normalisation or a fixed-gain actuation channel is needed to exclude this.",
+        "Elastomers are viscoelastic: the effective mode structure and any bifurcation depend on amplitude, frequency and loading history, so the predicted band may shift between days or even between consecutive trials.",
+        "The analogy from spin-wave phases in a chiral magnet [1] to mechanical normal modes in a soft body may be only formal; dissipation could turn a sharp transition into a smooth slope with no distinguishable band.",
+        "The mode-to-gait mapping for eBert was shown in simulation and largely transferred to hardware [3]; whether the same modes support reservoir-style computation was not tested, and the two roles may demand incompatible operating amplitudes.",
+        "A narrow optimum is also a fragile one: small manufacturing variation or wear could move a body out of the band, which would make the design principle impractical even if the physics holds."
+      ],
+      "followups": [
+        "Map memory capacity and nonlinear separation against preload (or temperature in a liquid-crystal-elastomer body) in simulation and hardware, and locate the peak relative to the stability exchange of two nonlinear normal modes.",
+        "Test whether the same parameter band maximises gait speed or minimises cost of transport, as the single-knob hypothesis predicts.",
+        "Check hysteresis: does a readout trained at the peak remain valid after the scalar is swept away and back?",
+        "Can a body self-tune to the band using only its own material-level feedback, in the manner of electronics-free soft robots [6]?"
+      ],
+      "data_sources": [
+        "Source data for the eBert nonlinear normal mode identification and gait optimisation experiments [T02453]",
+        "Pressure time-series from the four-sensor whisker brush [X18941]",
+        "Spin-wave reservoir datasets from chiral magnets in [P01762]",
+        "BiGG genome-scale metabolic models and E. coli growth-curve datasets used in [T00059]",
+        "Ferromagnetic-domain printing and actuation data from [K00207]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "embodied intelligence",
+        "soft robotics",
+        "physical reservoir computing",
+        "nonlinear dynamics",
+        "morphological computation"
+      ],
+      "bridge": "Materials physics: phase-space reconfiguration of spin-wave reservoirs",
+      "related": [
+        "MAT-48-21"
+      ]
+    },
+    {
+      "id": "MAT-48-21",
+      "refs": [
+        "X26114",
+        "X20231",
+        "T02453",
+        "T03052",
+        "X13667",
+        "X19703",
+        "K00054"
+      ],
+      "title": "Redundancy for sensing-free legged transport scales with terrain correlation length, not roughness",
+      "card_short": "Terrain correlation sets redundancy",
+      "card_text": "Serially linked legged robots can cross rough ground without sensing, as if terrain were noise in a communication channel. The number of linked bodies needed should depend on terrain correlation length relative to stride length, not bump height; long-correlated features defeat redundancy and call for feedback.",
+      "significance_if_true": "Matter transport over collapsed buildings, crop fields or other unstructured ground is often cast as a sensing and control problem. If the amount of passive redundancy needed is set by terrain correlation length, robot teams could be designed from terrain statistics alone, and the limits of sensing-free locomotion would be predictable in advance. It would also tell builders when to stop adding legs or linked units and invest in proprioceptive feedback instead.",
+      "conjecture": "For noninertial multi-legged transport, the number of serially linked units needed is governed by the ratio of terrain correlation length to stride length, not by roughness height: terrains of equal amplitude but different correlation length will need different redundancy, and above a critical correlation length relative to train length no finite redundancy will give reliable sensing-free transport.",
+      "summary": "Locomotion over terrain whose heterogeneities match a limb is usually treated as needing perception and feedback. A matter-transport framework borrowed from information transmission showed otherwise: noninertial locomotion can be provably generated over noisy rugose landscapes, and serially connected legged robots gave reliable transport without sensing or control [1]. They restricted the proof to heterogeneities at locomotor scale and suggested that gait-as-coding and feedback-as-error-correction analogies could extend it [1].\n\nThat restriction hides a variable. Redundancy in channel coding depends on how noise is correlated as well as on its variance; capacity is set by signal and noise statistics, not noise power alone [7]. Natural terrain is structured, and the terrains that defeat exteroception (snow, vegetation, water, reflective surfaces, dust, fog) are structured in appearance [2]. Compliant legged bodies turn gravity, inertia and elasticity into nonlinear normal modes that become gaits of different speeds [3], so the stride an irregularity sees is itself a dynamical property of the body.\n\nWe conjecture that the governing ratio is terrain correlation length divided by effective stride length. Bumps uncorrelated from one unit to the next are suppressed by averaging over many units; one long-correlated feature tilts the whole train, which redundancy cannot fix. The test holds roughness amplitude fixed, varies correlation length, and measures the units needed for reliable progress against a proprioception-only controller [3,4]. Bodies that change their span or limb shape [5,6] are the levers the theory says take over beyond it.",
+      "evidence": [
+        {
+          "heading": "The noisy-channel proof assumes heterogeneity at limb scale",
+          "text": "Inspired by information transmission over noisy channels, the matter-transport framework shows that noninertial locomotion can be provably generated over noisy rugose landscapes, defined as heterogeneities on the scale of locomotor dimensions [1]. Experiments confirmed that sufficient spatial redundancy, in the form of serially connected legged robots, leads to reliable transport on such terrain without requiring sensing and control. The authors note that further analogies from communication theory, coupled with advances in gaits as coding and sensor-based feedback as error detection and correction, could lead to agile locomotion in complex terradynamic regimes [1]. The framework assumes noise statistics that do not vary along the train; terrain correlation structure is not part of it, yet channel capacity is governed by signal and noise statistics, including correlation, not by noise amplitude alone [7]."
+        },
+        {
+          "heading": "Field terrain that defeats vision is spatially structured",
+          "text": "A quadruped controller combining exteroceptive and proprioceptive input through an attention-based recurrent encoder was tested across natural and urban environments over multiple seasons and completed an hour-long hike in the Alps in the time recommended for human hikers [2]. The paper's account of why this is hard is diagnostic: snow, vegetation and water look like obstacles on which the robot cannot step or are missing altogether because of high reflectance, and depth perception degrades in difficult lighting, dust, fog and on reflective or transparent surfaces [2]. Before such integration, the most robust solutions relied solely on proprioception, and that limited speed because the robot had to feel out the terrain."
+        },
+        {
+          "heading": "The stride an irregularity sees is a dynamical property",
+          "text": "Compliant legs do not impose a fixed stride: in the highly compliant quadruped eBert six nonlinear normal modes were identified and validated in simulation and hardware, and with black-box optimisation of step length each mode developed into a distinct gait with its own speed, largely transferring to hardware [3]. Animals likewise tune posture and muscle stiffness to use mechanical resonance and reduce the need for active control [3]. The length over which a linked robot effectively averages terrain therefore depends on which resonant gait it is in and on its limb and body span, not only on geometry."
+        },
+        {
+          "heading": "Feedback, morphology change and sensing as alternative levers",
+          "text": "Biological controllers add ascending motor feedback even in neuromechanically realistic models: NeuroMechFly v2 enables vision, olfaction, ascending motor feedback and complex terrains navigated with leg adhesion, and biologically inspired controllers use ascending feedback for path integration and head stabilisation [4]. Robots also change their own geometry: a robot using adaptive morphogenesis reshapes its limbs and shifts gaits between land and water, with gait, limb shape and medium jointly governing cost of transport [5], and a growable humanoid robot with bone-mimetic linkages reduced its height to 36% and its width to 61% to traverse tight spaces [6]. These are the levers our conjecture says should take over when correlation length exceeds body span."
+        }
+      ],
+      "limitations": [
+        "In the original experiments reliable transport was demonstrated on specific rugose landscapes; re-analysing them by correlation length may show that the terrain set was too narrow in correlation structure to reveal a scaling law at all, and channel capacity arguments built for stationary channels [7] may not carry over to nonstationary terrain.",
+        "Height amplitude and correlation length are rarely independent in real terrain: taller bumps tend to be wider, so an apparent correlation-length effect could be an amplitude effect; synthetic terrains with matched amplitude are essential.",
+        "Averaging is not the only mechanism by which serial units help: inter-unit joints may also filter disturbances, and a creeping or undulating gait may be intrinsically robust to long-wavelength terrain; then redundancy could still work beyond the predicted critical correlation length.",
+        "The effective stride is controlled by the controller as well as the body; if the controller can shorten stride at will, correlation length relative to stride is not an external property of the terrain.",
+        "Lessons from the quadruped's Alpine hike [2] and from fly models [4] concern active, sensing locomotion and may not apply to the noninertial, sensing-free regime to which the conjecture is restricted."
+      ],
+      "followups": [
+        "Generate synthetic terrains with fixed root-mean-square height and systematically varied correlation length, and measure the number of serially linked units required for reliable transport with and without proprioceptive feedback.",
+        "Estimate correlation lengths of natural terrains at stride scale from elevation data and check whether field failures of vision-based locomotion cluster where correlation length approaches or exceeds body span.",
+        "Test whether a body that can change its span or limb geometry can re-enter the sensing-free regime by changing its effective stride length rather than by adding units.",
+        "Does the design rule survive when the terrain is non-stationary in time (mud, shifting debris), where the correlation length itself changes during traversal?"
+      ],
+      "data_sources": [
+        "Simulation and hardware trajectories of serially connected legged robots on rugose landscapes from [X26114]",
+        "Digital elevation models from open topographic archives such as USGS 3DEP or Copernicus DEM for estimating stride-scale terrain correlation lengths",
+        "Multi-season outdoor terrain logs and videos of the quadruped controller in [X20231]",
+        "NeuroMechFly v2 open neuromechanical simulator and its complex-terrain module [T03052]",
+        "Gait and dynamic-mode datasets for eBert [T02453]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "legged locomotion",
+        "terrain statistics",
+        "matter transport",
+        "coding theory",
+        "embodied intelligence"
+      ],
+      "bridge": "Information theory: channel-coding redundancy transferred to terrain noise",
+      "related": [
+        "MAT-48-25",
+        "MAT-48-20"
+      ]
+    },
+    {
+      "id": "MAT-48-22",
+      "refs": [
+        "T02461",
+        "C13930",
+        "X11306",
+        "T01236",
+        "T00831",
+        "T01076",
+        "K00207"
+      ],
+      "title": "Exoskeleton assistance changes sign at a threshold of the user's own motor signal",
+      "card_short": "When powered help starts to hurt",
+      "card_text": "A soft hand exoskeleton lowered scores of moderately impaired stroke patients but raised them in severe cases. The flip should reflect a threshold: assistance helps while the user's motor signal is too weak to compete with the intent decoder and interferes when stronger; gating on muscle onset should remove the harm.",
+      "significance_if_true": "Assistive robots are trialled in heterogeneous patient groups, and conflicting outcomes are often attributed to device design. If assistance reverses sign at a measurable threshold of residual motor signal, trials should be stratified by a simple physiological variable, and designers could choose assistance, gating or resistance for each user. It would also offer a principled way to resolve why the same powered glove can be helpful in severe paralysis and harmful in moderate impairment.",
+      "conjecture": "The effect of powered assistance on motor performance is a threshold function of residual motor signal: benefit is positive when voluntary EMG output falls below the intent decoder's reliability threshold, zero near it and negative above it. In moderately impaired stroke patients the negative effect should vanish when the device is gated by the user's own muscle onset, at identical mechanical assistance.",
+      "summary": "A lightweight textile soft exoskeleton glove with wrist dorsiflexion and an active opposable thumb targeted a person with severe ALS hand impairment. A surface electromyography grasp predictor (97% sensitivity) with machine-learning error correction for weak, noisy signals let the patient grasp objects, reach a Box-and-Blocks score of 5 and feed himself. In six stroke patients, assistance on average reduced Action Research Arm Test scores by 9 points in moderately impaired patients, whereas severely impaired patients scored 17 points higher [1].\n\nA soft inflatable shoulder-elevation wearable in ten people with ALS improved active range of motion immediately and functional activity without training, while reducing shoulder muscle activity and perceived exertion [2]. Both results suggest that assistance can augment or substitute for the user's own drive, and whether it helps depends on how much drive remains.\n\nHuman-in-the-loop optimisation treats the user as an unmodelled plant whose best device setting is found empirically [3]; exoskeleton reviews stress that user-device interaction must inform design [4]. A generative gait foundation model predicts how gait modifications change joint loading without experiments [5]. In pathology, human-in-the-loop AI feedback improved diagnostic accuracy in two crossover studies [6]: pairing helps where the partner supplies missing signal.\n\nThe sign flip, we propose, is not a quirk of one glove but interference: when the user's motor command is above the decoder's reliability threshold, decoded intent lags or conflicts with drive. The key observation: user-gated activation reverses the negative effect in moderately impaired patients.",
+      "evidence": [
+        {
+          "heading": "Opposite effects of one exoskeleton in stroke",
+          "text": "A lightweight textile soft exoskeleton glove with wrist dorsiflexion and an active opposable, abductable thumb restored functional grasping in a patient with severe right-hand impairment from ALS, who reached a Box-and-Blocks Test score of 5 and could feed himself [1]. A surface electromyography grasp predictor (97% sensitivity), combined with motion data and machine-learning error correction for weak, noisy muscle signals, was compared with healthy controls (n = 15). In stroke patients (n = 6), assistance on average reduced Action Research Arm Test scores of moderately impaired patients by 9, whereas severely impaired patients scored 17 points higher [1]. Remote actuation is already programmable, as with 3D-printed ferromagnetic domains that let one elastomer sheet crawl, roll and catch fast-moving objects [7]; here the command is residual motor drive, whose strength sets whether the device adds to or competes with it."
+        },
+        {
+          "heading": "Soft assistance reduces the user's own muscle activity",
+          "text": "A portable, textile-based inflatable wearable adding 150 grams per upper limb provided shoulder elevation support to ten individuals with ALS and different degrees of neuromuscular impairment [2]. It produced immediate improvement in active range of motion and improved functional activity without any training, and in two individuals it compensated for continuing physical deterioration over six months. Users showed reduced shoulder muscle activity and perceived muscular exertion and increased endurance for holding objects [2]. The device thus takes over work the user's muscles would otherwise do, the substitution that our interference account predicts becomes harmful only when voluntary drive is strong."
+        },
+        {
+          "heading": "Users are optimised as plants, not stratified by drive",
+          "text": "Human-in-the-loop optimisation systematically and empirically identifies the device characteristics that give the best objective performance for a specific user and application, and has enabled substantial improvements in human-robot performance in research settings [3]. Its starting point is that humans are complex and often respond to robotic devices in ways that cannot be modelled or predicted with sufficient accuracy [3]. Reviews of exoskeletons note that exoskeletons can target a single joint or activity, guided by knowledge of how users interact with devices and the physiology of locomotion [4]. Neither literature treats the sign of assistance as a function of residual motor signal."
+        },
+        {
+          "heading": "A measurable variable and a clinical analogy for pairing",
+          "text": "A generative foundation model trained on a large dataset of diverse gait patterns estimates ground reaction forces from kinematics, predicts the effects of gait modifications on knee loading without resource-intensive experiments and predicts changes with running speed, with data, code and models shared [5]. This makes residual motor capacity and the mechanics of a given user inspectable before a trial. In pathology, nuclei.io embedded active learning and human-in-the-loop real-time feedback and yielded considerable diagnostic-performance improvements in two crossover user studies, on plasma cells in endometrial biopsies and on colorectal metastasis in lymph nodes [6]: human-AI pairing helps where the human lacks signal."
+        }
+      ],
+      "limitations": [
+        "The stroke comparison is a group mean from six patients: baseline severity, spasticity, time since stroke and task choice could all produce an apparent reversal without any threshold in residual signal, and ceiling effects on the Action Research Arm Test in moderate impairment can mimic harm.",
+        "The moderate group might simply have been poorly fitted by a thumb-opposition device designed around the ALS case; a negative effect could reflect device-user fit rather than interference with voluntary drive.",
+        "Surface electromyography amplitude is a noisy proxy: it depends on electrode placement, muscle depth, spastic co-contraction and effort, and a threshold estimated on one day may not classify the same patient on another.",
+        "An intent-gated device may lag behind the user's own onset; if gating simply delays assistance it could be less effective mechanically even if it removes interference, so the two effects need dissociating.",
+        "Benefit on a laboratory score such as the Action Research Arm Test does not establish real-world benefit or harm, and the direction of effect could differ for bimanual activities of daily living."
+      ],
+      "followups": [
+        "Run a within-subject crossover trial in stroke survivors stratified in advance by a normalised electromyographic signal measure, comparing a standard intent decoder, a user-onset-gated decoder delivering the same mechanical assistance, and an inert device.",
+        "In healthy participants, use fatigue or muscle vibration to lower the signal-to-noise ratio of voluntary drive and test whether assistance benefit flips from negative to positive at the predicted point.",
+        "Measure decoder error and onset latency per user and test whether assistance benefit correlates negatively with the user's own command strength and with decoder lag.",
+        "Ask whether scaling the assistance gain down for moderately impaired users removes the negative effect, which would distinguish interference from device-fit explanations."
+      ],
+      "data_sources": [
+        "Surface EMG, ARAT and Box-and-Blocks data from the soft hand exoskeleton validation in [T02461]",
+        "Range-of-motion, muscle-activity and endurance recordings from the ALS soft wearable study [C13930]",
+        "GaitDynamics open gait dataset, code and trained models [T00831]",
+        "Published human-in-the-loop optimisation datasets for assistive devices reviewed in [X11306]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "human-robot interaction",
+        "assistive robotics",
+        "exoskeletons",
+        "motor control",
+        "neurorehabilitation"
+      ],
+      "bridge": "Motor control: assistance-as-needed and the guidance hypothesis of motor learning",
+      "related": [
+        "MAT-48-27",
+        "MAT-48-24"
+      ]
+    },
+    {
+      "id": "MAT-48-23",
+      "refs": [
+        "T01217",
+        "T00650",
+        "T00793",
+        "C10581",
+        "C01898",
+        "K00143"
+      ],
+      "title": "Outcome-tracking surgical skill lives in recovery from unplanned deviations, not in gesture counts",
+      "card_short": "Skill shows in how surgeons recover",
+      "card_text": "Surgical video models decode steps, gestures and action quality. What tracks patient outcome should be not how often textbook gestures are performed, but how quickly and smoothly unplanned deviations are corrected; recovery-episode features should dominate survival models and be erased by case-level averaging.",
+      "significance_if_true": "Surgical data science aims to feed technical performance into credentialing, coaching and trials, but current metrics count steps and gestures. If outcome-relevant skill sits in rare recovery micro-episodes, then case-level and frame-level benchmarks measure the wrong thing, and video-linked registry studies can find the signal only with hierarchical models that preserve brief events. It would give surgical education a concrete target: training and assessing error detection and recovery, not adherence to an ideal gesture sequence.",
+      "conjecture": "The component of technical skill that tracks long-term oncologic outcome is the economy of recovery from unplanned deviations: latency from an adverse event to restoration of the intended plan, and correction smoothness. In hierarchical models of surgical video, deviation-recovery features will out-predict step or gesture frequency for survival, and case-level aggregation will remove most of that signal.",
+      "summary": "Intraoperative activity affects postoperative outcomes, yet for most procedures the details of surgical actions are poorly understood. A vision transformer trained with supervised contrastive learning decoded surgical steps, action quality and the relative contribution of individual video frames from robotic-surgery videos, generalising across surgeons, hospitals and procedures on two continents [1]. They suggested it could give surgeons feedback on skills and link intraoperative factors to outcomes [1]. Cohort work has asked whether technical skill is associated with overall survival after colectomy for colon cancer [5], and the IDEAL Robotics framework stresses context, learning curves and long-term monitoring in evaluation [4].\n\nThere is a measurement problem. A Delphi consensus of 92 experts catalogued pitfalls in surgical AI validation, and experiments showed that ignoring the temporal and hierarchical structure understates uncertainty, obscures critical failure modes and alters algorithm rankings [2]. Video foundation models, such as an ophthalmic one trained on 1.1 million clips across 144 surgical types [3], make finer decoding possible but do not say which elements matter for the patient.\n\nWe conjecture that they are the rare, brief episodes in which the plan breaks and is repaired. Taking the expert-parity benchmark met by static-image models on biopsy-proven skin lesions against 21 board-certified dermatologists [6] as a template, the claim is that outcome-relevant skill is dynamic and episodic and that standard aggregation hides it. The decisive test is a pre-registered comparison of feature families in a survival model.",
+      "evidence": [
+        {
+          "heading": "What video decoding already delivers, and what it misses",
+          "text": "The vision transformer with supervised contrastive learning identified surgical steps, actions, the quality of those actions and the relative contribution of individual video frames, and generalised across videos, surgeons, hospitals and surgical procedures using data from three hospitals on two continents [1]. It can extract gestures and skill information from unannotated videos. The authors propose feedback on operating skills and study of relationships between intraoperative factors and postoperative outcomes, but the decoded vocabulary consists of steps, actions and quality ratings, not of how deviations are discovered and corrected."
+        },
+        {
+          "heading": "Temporal and hierarchical structure changes conclusions",
+          "text": "A multistage Delphi process with 92 international experts produced a catalogue of validation pitfalls in AI-based surgical video analysis across data, metric selection and configuration, and aggregation and reporting; a systematic review found these pitfalls widespread [2]. Experiments on surgical video datasets showed that ignoring temporal and hierarchical data structures can understate uncertainty, obscure critical failure modes and alter algorithm rankings [2]. If evaluation at the case or clip level already distorts which algorithm looks best, it is equally likely to average away short, rare intraoperative events that carry clinical meaning."
+        },
+        {
+          "heading": "Foundation models sharpen decoding but not the outcome link",
+          "text": "An ophthalmic video foundation model built on a self-supervised video transformer was trained on 1.1 million clips across 144 surgical types and performed well across seven downstream tasks; after knowledge distillation it was deployed on surgical microscope units, and in cataract surgery by ten surgeons on wet-lab porcine eyes the powered system enhanced performance and reduced skill gaps [3]. Separately, the IDEAL Robotics framework stresses that comparative evaluation of surgical robots must account for intervention context, learning curves and standardised outcomes, with long-term monitoring moving to collaborative, transparent consortiums [4]. Finer decoding increases the need to know which elements carry outcome signal."
+        },
+        {
+          "heading": "Skill-outcome cohorts and the expert-parity template",
+          "text": "A cohort study examined the association between surgical technical skill and overall survival following colectomy for colon cancer [5], asking whether what a surgeon does technically relates to long-term cancer outcomes. The wider clinical-AI template for such claims was set by a single convolutional network trained end-to-end on 129,450 clinical images covering 2,032 diseases, which matched 21 board-certified dermatologists on biopsy-proven skin lesions [6]. That benchmark concerned static image classification; in surgery the analogue is a temporal signal embedded in a hierarchical procedure, and nothing in the template says which intraoperative features should carry it."
+        }
+      ],
+      "limitations": [
+        "Deviation-recovery episodes might be commoner in difficult cases (advanced disease, adhesions, bleeding diathesis), so they could correlate with survival through case mix rather than through skill; adjustment for difficulty and for case-level proxies is required.",
+        "The association between technical skill and survival is itself uncertain, and this conjecture presupposes an outcome signal exists; if technical skill carries no independent survival signal, the feature comparison will be a null result.",
+        "Brief events are hard to annotate reliably; inter-rater agreement on what counts as a deviation or as restoration of the plan may be low, and label noise could masquerade as weak feature signal.",
+        "A recovery that is fast on video is not always the best repair, for example stopping bleeding with a temporary measure; smoothness and speed could reward a cosmetically efficient but less safe correction, so the features may mis-specify skilled recovery.",
+        "Findings from robotic prostatectomy or ophthalmic microsurgery [1,3] may not generalise to open or laparoscopic colectomy [5], where video and kinematic sensing differ."
+      ],
+      "followups": [
+        "On surgical videos linked to cancer-registry survival, compare hierarchical models using deviation-recovery features against step and gesture features, with case-level aggregation as a control condition.",
+        "Estimate inter-rater reliability of deviation and recovery annotations across surgeons and test whether the features are stable across hospitals and procedures as the activity decoder is [1].",
+        "Test whether recovery features are learnable from unlabelled video by self-supervised pretraining, as foundation models for ophthalmic surgery show [3].",
+        "Does adding recovery features change the ranking of algorithms or surgeons produced by current benchmarks, as hierarchical evaluation does [2]?"
+      ],
+      "data_sources": [
+        "JIGSAWS: public robotic surgical activity dataset with gesture and skill annotations for suturing and knot-tying tasks",
+        "Cholec80 and CholecT50 public laparoscopic cholecystectomy video datasets with phase and tool annotations",
+        "Multi-hospital robotic surgery video corpora behind the activity decoder in [T01217]",
+        "Colectomy video and cancer-survival registry cohorts of the kind examined in [C01898]",
+        "Ophthalmic surgical video corpus of 1.1 million clips and 144 surgical types [T00793]"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "surgical robotics",
+        "surgical data science",
+        "skill assessment",
+        "video understanding",
+        "clinical outcomes"
+      ],
+      "bridge": "Clinical epidemiology: time-to-event modelling of intraoperative deviation events",
+      "related": [
+        "MAT-48-24"
+      ]
+    },
+    {
+      "id": "MAT-48-24",
+      "refs": [
+        "T00793",
+        "T01217",
+        "T00650",
+        "C10581",
+        "T01076",
+        "K00143"
+      ],
+      "title": "Real-time AI surgical guidance narrows skill gaps by substitution, not learning, unless faded",
+      "card_short": "Guidance substitutes; fading trains",
+      "card_text": "A foundation model guiding cataract surgery in real time improved surgeons' performance and narrowed skill gaps. That gain should be support, not learning: once guidance is switched off, continuously guided novices should fall back to baseline, while novices whose guidance was faded should retain the gain unassisted.",
+      "significance_if_true": "Intraoperative AI is moving from recognition to real-time guidance. Whether it should run as an always-on co-pilot or as a training scaffold decides whether such systems improve patient care while deskilling surgeons. If guidance substitutes for the trainee's own monitoring, evaluations that measure only performance with the system switched on will overstate benefit, and surgical training programmes and regulators will need unassisted transfer tests.",
+      "conjecture": "The narrowing of skill gaps by real-time AI guidance is a substitution effect rather than learning. After guidance is withdrawn, novices trained with continuous guidance will perform no better than unguided controls and will be slower to detect their own errors, whereas novices whose guidance was progressively faded will retain most of the gain on unassisted transfer cases.",
+      "summary": "Real-time surgical AI has arrived. An ophthalmic video foundation model, a self-supervised video transformer trained on 1.1 million clips across 144 surgical types, was distilled to run on microscope units and, in cataract surgery by ten surgeons on wet-lab porcine eyes, enhanced surgical performance and reduced skill gaps [1]. A vision transformer with supervised contrastive learning can decode surgical steps, actions, action quality and skill from unannotated robotic-surgery videos and generalises across hospitals and procedures [2]. In pathology, human-in-the-loop real-time AI feedback improved diagnostic accuracy and efficiency in two crossover studies [5].\n\nThese studies measure performance while the system is on. Whether the human becomes more skilled is a different question; intraoperative AI programmes use the term navigation, which implies steering. Surgical AI validation already suffers from pitfalls that ignore temporal and hierarchical structure [3], and the IDEAL Robotics framework stresses learning curves and long-term monitoring because a surgical technology's outcome includes how operators learn to use it [4]. The historical benchmark was static expert parity: a single convolutional network matching 21 board-certified dermatologists on biopsy-proven skin lesions [6].\n\nThe new claim imports the guidance hypothesis from learning science: feedback that continuously directs performance relieves the learner of exactly the monitoring it should build. The decisive observation is a three-arm wet-lab trial, continuous guidance versus faded guidance versus sham, with primary endpoint performance on unassisted cases after guidance is removed and at delayed retention.",
+      "evidence": [
+        {
+          "heading": "Guidance closes skill gaps while it is switched on",
+          "text": "The ophthalmic video foundation model uses a self-supervised video transformer trained on 1.1 million clips across 144 surgical types, and showed superior performance across seven downstream tasks [1]. Knowledge distillation reduced its size while retaining accuracy, allowing deployment on surgical microscope units. In cataract surgeries performed by ten surgeons on wet-lab porcine eyes, the model-powered system enhanced surgical performance and reduced skill gaps, which the authors present as potential for real-time, intraoperative use across surgical fields [1]. The reported endpoints were measured during use of the system; unassisted performance afterwards was not reported."
+        },
+        {
+          "heading": "The competence to be guided is itself decodable",
+          "text": "A vision transformer trained with supervised contrastive learning decoded surgical steps, the actions performed, the quality of those actions and the relative contribution of individual video frames from routinely collected robotic-surgery videos [2]. Tested on data from three hospitals on two continents, it generalised across videos, surgeons, hospitals and procedures and provided gesture and skill information from unannotated video. The authors suggest such decoding could give surgeons feedback on operating skills and help identify optimal surgical behaviour, which is a training use of the same competence signal that guidance feeds to a surgeon in real time."
+        },
+        {
+          "heading": "Validation that ignores learning curves and hierarchy",
+          "text": "A Delphi consensus with 92 international experts catalogued pitfalls in AI-based surgical video analysis, and experiments showed that ignoring temporal and hierarchical data structures can understate uncertainty, obscure critical failure modes and alter algorithm rankings [3]. The IDEAL Robotics framework notes that evaluation during a surgical robot's development is challenging because systems are complex, evolving and disruptive, and that comparative studies must attend to intervention context, learning curves and standardised outcomes, with long-term monitoring moving to collaborative consortiums [4]. An always-on guidance system adds exactly such a learning-curve dependence."
+        },
+        {
+          "heading": "Human-AI pairing and the expert-parity template",
+          "text": "In digital pathology, nuclei.io combined active learning with human-in-the-loop real-time feedback and yielded considerable diagnostic-performance improvements in two crossover user studies, on plasma cells in endometrial biopsies and on colorectal cancer metastasis in lymph nodes [5]. Those gains came from pairing rather than from solo AI. Earlier, a single convolutional network trained end-to-end on 129,450 clinical images of 2,032 diseases matched 21 board-certified dermatologists on biopsy-proven skin lesions [6]. Both established that AI can help the clinician perform; neither tested whether the clinician performs better alone after the AI is gone."
+        }
+      ],
+      "limitations": [
+        "Porcine-eye wet-lab cataract surgery is not human surgery, and a skill gap among ten surgeons may reflect unfamiliarity with the model's interface rather than a trainable skill, so fading effects may differ in real operating theatres.",
+        "Repeated practice alone improves performance; a continuous-guidance arm could therefore still outperform unguided controls at post-test through practice, and the sham arm must be matched for number and difficulty of cases.",
+        "The direction of the effect is not certain: if the model's navigation shows expert strategy, it may function as a demonstration and accelerate learning rather than substitute for it; the guidance hypothesis may apply only when prompts are directive rather than explanatory.",
+        "Error detection is hard to measure in cataract wet-lab cases, where major complications are rare; surrogate measures of hazard recognition may be needed and may not track clinical safety.",
+        "With ten surgeons, a randomised fading trial is underpowered for small effects, and the model's prominence in the operating view could itself alter attention independently of the guidance."
+      ],
+      "followups": [
+        "Run a randomised three-arm wet-lab trial (continuous guidance, progressively faded guidance, sham guidance) with immediate unassisted post-test and delayed retention, powered for transfer-case performance.",
+        "Separate recognition support (step naming and tool identification) from navigation support (where to cut or how much to pull), and test which component impairs the trainee's own hazard detection.",
+        "Test whether faded guidance that explains why a step is recommended (conceptual prompts) differs from directive prompts in producing durable skill.",
+        "Test whether trainees who learned with guidance remain slower to detect injected errors on videos after the study, as substitution would predict."
+      ],
+      "data_sources": [
+        "Porcine-eye cataract surgery recordings and performance data from the ten-surgeon wet-lab study [T00793]",
+        "Ophthalmic surgical video corpus of 1.1 million clips across 144 surgical types [T00793]",
+        "Multi-hospital robotic surgery video corpora used to train and test the activity decoder [T01217]",
+        "JIGSAWS public robotic suturing dataset with skill annotations for transfer tests",
+        "Cataract-101 public cataract surgery video dataset with phase annotations"
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": [
+        "surgical robotics",
+        "human-AI collaboration",
+        "skill acquisition",
+        "foundation models",
+        "surgical training"
+      ],
+      "bridge": "Learning science: guidance hypothesis and fading of feedback scaffolds",
+      "related": [
+        "MAT-48-23",
+        "MAT-48-22"
+      ]
+    },
+    {
+      "id": "MAT-48-25",
+      "refs": [
+        "T02453",
+        "X10261",
+        "X19703",
+        "X13667",
+        "T03052",
+        "X20490",
+        "K00207"
+      ],
+      "title": "Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer",
+      "card_short": "Froude number as shared abstraction",
+      "card_text": "Policies trained on one legged body rarely transfer. Dynamic similarity suggests a shared vocabulary: conditioning a policy on Froude number and limb-length-normalised stiffness should give zero-shot transfer across bodies differing in size, posture or limb length, while joint-angle-conditioned policies should fail.",
+      "significance_if_true": "Cross-embodiment learning is a central aim of embodied AI: one policy for many bodies. If a few dimensionless locomotion numbers are the right shared abstraction, robot foundation models could pool data across quadrupeds, humanoids and morphing robots and deploy new bodies without retraining. It would also give a clear failure criterion, namely bodies whose dimensionless groups match but whose actuator limits do not, and connect robot learning to decades of comparative biomechanics.",
+      "conjecture": "A locomotion policy conditioned on dimensionless numbers (Froude number, limb-length-normalised stiffness) will transfer zero-shot to legged bodies differing in size, posture or limb length when those numbers match, whereas one conditioned on joint angles or actuator commands will degrade with mismatch. Bodies that reshape their limbs will switch gaits where the dimensionless group crosses the same boundary.",
+      "summary": "Legged robots rarely share controllers. The highly compliant quadruped eBert, for instance, possesses six nonlinear normal modes whose resonances emerge from gravity, inertia and elasticity; with black-box optimisation of step length each mode became a distinct gait of different speed, largely transferring to hardware [1]. Animals likewise tune posture and stiffness to use resonance and reduce active control [1]. Gaits therefore appear set by body mechanics, captured by dimensionless groups such as the Froude number (speed squared over gravity times leg length), not by joint angles.\n\nVisuomotor Jacobian fields learned from random commands viewed by one camera give accurate closed-loop control of manipulators differing in actuation, materials and cost, but each field is fitted per robot [2]. Robots that change their own body make this harder: growable bone-mimetic linkages reduce a humanoid's height to 36% and width to 61% and switch crawling on, moving 1122 times faster than motors or soft actuators alone [3], while adaptive morphogenesis reshapes limbs and shifts gaits between land and water, with gait, limb shape and medium jointly governing cost of transport [4]. Robot-learning reviews call for shared abstractions exchanged without retraining [6].\n\nDimensionless numbers, we conjecture, are that abstraction. Neuromechanical fly models with vision, olfaction, ascending feedback and complex terrain [5] allow body scale and mechanics to be varied with controller architecture fixed. The decisive experiment trains one policy on several simulated bodies with dimensionless conditioning and tests it on a held-out body.",
+      "evidence": [
+        {
+          "heading": "Gaits emerge from gravity, inertia and elasticity",
+          "text": "In eBert, a highly compliant quadruped, six nonlinear normal modes were identified with new theoretical tools and validated in simulation and hardware [1]. Black-box optimisation of step length showed that each nonlinear normal mode naturally develops into a distinct gait with different speeds, and this mapping largely transferred to the robotic hardware [1]. The authors describe animals tuning posture and muscle stiffness to exploit mechanical resonance and reduce the need for active control, and offer a design route in which nonlinear dynamics are made predictable during design so that multi-gait locomotion emerges from resonance rather than from dedicated controllers [1]. If gait identity is a property of the mechanical body, dimensionless descriptions of that body should travel across bodies."
+        },
+        {
+          "heading": "Each robot is still learned as its own system",
+          "text": "A deep network can map a single camera's video of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the actuators, enabling accurate closed-loop control and recovery of causal dynamic structure across manipulators that differ in actuation, materials, fabrication and cost [2]. The method requires no assumptions about materials, actuation or sensing and is trained without expert intervention from random commands. However, it is still fitted per robot, and the review of robot learning notes that today's policies are hard to inspect, correct or reuse, proposing that the next decade should exchange knowledge through shared abstractions without retraining for every change [6]."
+        },
+        {
+          "heading": "Bodies that change size and posture on demand",
+          "text": "GrowHR uses bone-mimetic linkages with up to 315% extensibility, weighing 350 grams, that allow a 4.5-kilogram soft humanoid to reduce its height to 36% and its width to 61% to traverse tight spaces [3]. Combining growable links with servomotors lets it switch to crawling mode and move 1122 times faster than with motors or soft actuators alone, and its deformable legs store and release elastic energy under load [3]. A turtle-inspired robot using adaptive morphogenesis augments limb shape and shifts gaits for land, water and the transition zones between them, with gait, limb shape and environmental medium jointly governing cost of transport [4]. Body mechanics can be programmed into material itself: 3D-printed ferromagnetic domains give one soft sheet the functions of crawler, roller and catcher, with actuation orders of magnitude faster and more powerful than earlier printed active materials [7]."
+        },
+        {
+          "heading": "Neuromechanical models allow controlled body variation",
+          "text": "NeuroMechFly v2 expands Drosophila neuromechanical modelling to include vision, olfaction, ascending motor feedback and complex terrains navigated using leg adhesion [5]. The authors build controllers that use ascending feedback for path integration and head stabilisation, train a controller by reinforcement learning for a multimodal navigation task, and model odour-plume navigation and fly-to-fly following with a connectome-constrained visual network. Because geometry, actuation and sensor feedback are explicit and adjustable, such models allow body length, stiffness and mass to be varied while controller architecture is fixed, which is what a test of dimensionless transfer across a very different body plan requires [5]."
+        }
+      ],
+      "limitations": [
+        "Dimensionless matching can be satisfied only at the price of unrealistic actuator requirements: doubling leg length at matched Froude number doubles speed, which may exceed torque or power limits, so transfer failure could reflect saturation rather than a wrong abstraction.",
+        "Froude-number similarity is long established in biomechanics; large multi-embodiment policy training may already learn equivalent normalisation implicitly from data, in which case explicit conditioning would bring little gain.",
+        "Dimensionless groups omit shape and contact details such as leg number, foot geometry, friction and mass distribution, which can change stability limits between bodies that share the same Froude number and stiffness ratio.",
+        "The eBert mode-to-gait result was shown mostly in simulation and largely transferred to hardware [1]; real actuators add latency, backlash and compliance that break exact dynamical scaling.",
+        "A null result on zero-shot transfer would not falsify the broader claim, because imperfectly matched bodies would still test the monotonic relation between mismatch and degradation rather than the zero-mismatch case."
+      ],
+      "followups": [
+        "Train one policy across several simulated legged bodies with dimensionless conditioning and evaluate zero-shot on a held-out body that differs by a factor of two in length with matched Froude number and normalised stiffness.",
+        "On eBert and on a scaled or posture-modified clone, test whether gait boundaries collapse onto single curves in the plane of Froude number and normalised stiffness.",
+        "Compare data efficiency when learning a new body's gait from scratch, with dimensionless conditioning, or with per-body Jacobian fields.",
+        "Does a policy trained in the fly model transfer to a small legged robot at matched Froude number, and where does transfer break between body plans?"
+      ],
+      "data_sources": [
+        "Nonlinear normal mode and gait data for the eBert robot [T02453]",
+        "NeuroMechFly v2 open neuromechanical simulator and its modules [T03052]",
+        "Visuomotor Jacobian field training videos for diverse robots [X10261]",
+        "Design and gait data for the growable humanoid and adaptive-morphogenesis robots [X19703, X13667]",
+        "Open-source physics simulators with legged robot models, such as MuJoCo, for generating scaled bodies"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "embodied AI",
+        "legged locomotion",
+        "cross-embodiment transfer",
+        "dynamic similarity",
+        "robot learning"
+      ],
+      "bridge": "Physics: dynamic similarity and Froude-number scaling from comparative biomechanics",
+      "related": [
+        "MAT-48-19",
+        "MAT-48-21",
+        "MAT-48-26"
+      ]
+    },
+    {
+      "id": "MAT-48-26",
+      "refs": [
+        "X09168",
+        "T02493",
+        "N00232",
+        "X10261",
+        "X20490",
+        "K00054"
+      ],
+      "title": "Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them",
+      "card_short": "Stationarity limit of model-free RL",
+      "card_text": "A model-free robot has beaten elite table-tennis players, while model-based learning let ultrasound microrobots adapt from little data. What decides should be whether physics drifts: reactive policies work while contact dynamics stay stationary and fail once friction or viscosity drifts slowly and unobservably.",
+      "significance_if_true": "Embodied AI needs to know when scaling reactive policies is enough and when a robot must model its own physics. If the boundary is set by the rate of hidden drift rather than by task difficulty, it predicts which deployments (factory manipulators, table tennis, microrobots in flowing blood, surgical tools in perfused tissue) can rely on simulation-trained model-free control and which require online system identification. It also turns a broad neuroscience distinction, model-free versus model-based control, into an engineering design rule.",
+      "conjecture": "Model-based control should beat model-free as hidden drift in task dynamics accelerates, not as tasks get harder: a model-free policy fits steady physics, so its performance falls steeply once slow, unobservable drift in friction, restitution or viscosity exceeds a task-specific rate, whereas a recurrent model-based policy updating its imagined dynamics online will degrade much less.",
+      "summary": "Two recent systems pull in opposite directions. Ace, an autonomous table-tennis robot, uses event-based vision, high-speed hardware and model-free reinforcement learning, and won several matches against elite and professional players, returning high-speed, high-spin shots [1]. For ultrasound-driven microrobots, by contrast, model-based reinforcement learning in recurrent imagined environments reached 90% target-navigation success across channels within an hour of fine-tuning after simulated pretraining, generalised initially to 50% of new-environment tasks (over 90% after 30 more minutes) and worked in complex vasculatures under static and flow conditions [2].\n\nNeuroscience frames the distinction as model-free versus model-based control, with adaptive intelligence resting on continually updated world models [3]. In robotics the contrast is reactive policies versus learned predictive models: a visuomotor Jacobian field fitted from random commands recovers a robot's causal dynamic structure and gives accurate closed-loop control [4], whereas a decade of robot learning has produced policies hard to inspect, correct or reuse [5]. End-to-end model-free learning has dominated since deep networks showed representations can be learned directly from raw data [6].\n\nThe decisive variable, we propose, is non-stationarity. A model-free policy compiles stationary dynamics into its weights and cannot infer a slowly drifting parameter; a model-based one can absorb the drift by online update. The decisive experiment injects slow hidden drift into a table-tennis robot, or the fluid around a microrobot, and times degradation with and without online system identification.",
+      "evidence": [
+        {
+          "heading": "Model-free control at elite table tennis",
+          "text": "Ace is, to the authors' knowledge, the first real-world autonomous system competitive with elite human table-tennis players [1]. It combines a high-speed perception system using event-based vision sensors with a control system based on model-free reinforcement learning and high-speed robot hardware. Evaluated in matches against elite and professional players under official competition rules, it achieved several victories and consistently returned high-speed, high-spin shots. The system demonstrates that a reactive, model-free policy can act at the edge of human reaction time in a task rich in contact dynamics, provided its training distribution covers the dynamics it meets [1]."
+        },
+        {
+          "heading": "Model-based learning from imagined environments at small scale",
+          "text": "For a non-invasive ultrasound-driven microrobot, model-based reinforcement learning with recurrent imagined environments was used to learn propulsion and navigation from images in data-scarce settings [2]. After training in simulation, it reached a 90% success rate in target navigation across channels within an hour of fine-tuning, and in new environments it initially generalised in 50% of tasks, improving to over 90% with 30 minutes of further training. Real-time manipulation was shown in complex vasculatures under static and flow conditions [2]. The rapid within-hour and within-30-minute adaptation shows the value of an explicit, updatable internal model."
+        },
+        {
+          "heading": "Adaptive biological intelligence and explicit learned models",
+          "text": "Animals continually adjust their actions in response to environmental feedback, and a neuroscience perspective defines adaptive intelligence as agents that learn online, generalise and rapidly adapt to changes in their environment [3]. It reviews behavioural and neural foundations of adaptive biological intelligence and parallel progress in AI, and argues for brain-inspired algorithms that go beyond traditional AI [3]. In robots, an explicit local model of this kind is the visuomotor Jacobian field, which maps camera video to the sensitivity of 3D points to actuators, is trained from random commands and recovers causal dynamic structure [4]. The boundary between model-free and model-based regimes is a biological question as much as an engineering one."
+        },
+        {
+          "heading": "Policies that cannot be inspected or updated",
+          "text": "A review of robot learning observes that the field has spent a decade learning to act, yet what today's policies learn is hard to inspect, correct or reuse, and it proposes that the next decade be spent learning to interact by exchanging knowledge through shared abstractions without retraining for every change [5]. The paradigm traces to deep learning, in which multi-layer networks learn representations directly from raw data by backpropagation [6]. Reactive policies embody exactly the limitation the review identifies: the dynamics they have compiled cannot be queried or corrected when the world drifts, unlike a model that can be updated on the fly."
+        }
+      ],
+      "limitations": [
+        "Table tennis varies from shot to shot, including spin; a critic may argue that Ace already tolerates non-stationarity, so the relevant distinction must be slow drift in a hidden parameter that cannot be inferred from the instantaneous observation, not mere variability.",
+        "A drift that degrades a model-free policy could often be repaired simply by periodic fine-tuning or domain randomisation over a wider range, which would blur the claimed boundary between model-free and model-based approaches.",
+        "Fluid flow around an ultrasound microrobot may be partly observable from images and ultrasound contrast, and steady flow conditions are stationary; the hypothesis concerns drift and needs a truly hidden, slowly changing parameter.",
+        "The threshold is task-specific and depends on loop rate, tolerance and observation noise, so showing a crossover for one robot and one parameter does not establish a general law.",
+        "Model-based policies also fail: if the drift is outside the family of dynamics their model can represent, online updating will not help, so the contrast could reflect model capacity rather than the presence of a model."
+      ],
+      "followups": [
+        "Inject a slow hidden drift in ball restitution or surface friction into a robot table-tennis platform, and viscosity or contrast changes into the microrobot flow system, and measure time-to-degradation for model-free and model-based controllers.",
+        "Compare a model-free policy with periodic fine-tuning against a recurrent model-based policy with within-episode update at equal data and intervention cost.",
+        "Test whether a model-free policy augmented with an online latent context estimator recovers most of the model-based advantage without an explicit predictive model.",
+        "Does the crossover drift rate scale with the ratio of control-loop rate to the slowest task-relevant dynamical time constant across table tennis, vasculature and manipulation?"
+      ],
+      "data_sources": [
+        "Match and rally logs of the Ace table-tennis robot against elite and professional players [X09168]",
+        "Ultrasound-microrobot navigation data under static and flow conditions [T02493]",
+        "Random-command video and Jacobian field datasets for diverse robots [X10261]",
+        "Open X-Embodiment trajectories for testing online adaptation under injected dynamics drift"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "embodied AI",
+        "reinforcement learning",
+        "model-based control",
+        "robot learning",
+        "non-stationarity"
+      ],
+      "bridge": "Brain: model-free versus model-based arbitration in motor control",
+      "related": [
+        "MAT-48-19",
+        "MAT-48-25"
+      ]
+    },
+    {
+      "id": "MAT-48-27",
+      "refs": [
+        "X11306",
+        "C13930",
+        "T01236",
+        "T02461",
+        "T00831",
+        "H00367",
+        "K00207"
+      ],
+      "title": "Human-in-the-loop optima are path-dependent adaptation states, not stable user traits",
+      "card_short": "HIL optima depend on where you start",
+      "card_text": "Human-in-the-loop optimisation tunes a robot to the individual, assuming each user has a best setting to be found. Because users adapt to the device during tuning, the setting reached should depend on where search began: optima found from opposite starting points should differ, and should drift back after washout.",
+      "significance_if_true": "Personalisation of wearable and assistive robots rests on the idea that each person has a stable optimum. If optima are path-dependent adaptation states instead, single-session tuning results will not replicate across sessions or laboratories, clinical devices will need re-tuning schedules, and optima cannot be treated as stable personal phenotypes for pooling or for designing population-level controllers.",
+      "conjecture": "For wearables tuned by human-in-the-loop optimisation over a continuous parameter, the converged optimum depends on the initial condition: runs started from opposite sides of the population mean will end at optima separated by at least half the start separation, with between-start variance rivalling between-participant variance, and after device-free washout the optimum will drift back toward the mean.",
+      "summary": "Human-in-the-loop optimisation identifies the characteristics of a robotic device that yield the best objective performance for a specific user and application, and has enabled substantial improvements in human-robot performance in research [1]. Its premise is that humans are complex and often respond to robotic devices in ways that cannot be modelled or predicted with sufficient accuracy, so users must be optimised empirically one at a time [1]. Exoskeleton reviews note that design has been informed by how users interact with wearable devices and by the physiology of locomotion, targeting a single joint or activity [3].\n\nThe premise has an implicit corollary: the user is a stationary objective function. But users adapt. A soft shoulder-elevation wearable given to ten people with ALS improved active range of motion immediately and reduced shoulder muscle activity and perceived exertion; in two individuals it offset continuing physical deterioration over six months [2]. A soft hand exoskeleton relied on machine-learning error correction for weak, noisy muscle signals and showed that assistance benefit depends strongly on residual function [4]. A generative gait foundation model can predict how a changed gait modifies joint loading without experiments [5], and cognitive science urges machines to actively build and reason over models of the human [6].\n\nWe conjecture that the landscape being optimised is shaped by the user's own adaptation during the search, so that human-in-the-loop optimisation locates a path-dependent state rather than a trait. The decisive observation is multi-start optimisation from opposite initial parameters, combined with washout and re-testing.",
+      "evidence": [
+        {
+          "heading": "Human-in-the-loop optimisation assumes an unknown user",
+          "text": "Human-in-the-loop optimisation systematically and empirically identifies the device characteristics that result in the best objective performance for a specific user and application, and has enabled substantial improvements in human-robot performance in research settings [1]. The framework treats the human as incredibly complex: people respond to robotic devices in ways that cannot be modelled or predicted with sufficient accuracy, so the optimal device must be found for each user [1]. The perspective sets out methods for each key decision and calls for new optimisation techniques and underlying scientific questions. Whether the per-user objective is stationary during optimisation is one such question. Printed ferromagnetic domains already let one soft sheet crawl, roll and catch fast-moving objects [7], so the parameter space users are optimised over is real and continuous."
+        },
+        {
+          "heading": "Users change their own motor output while assisted",
+          "text": "A lightweight, fully portable, textile-based soft inflatable wearable supported shoulder elevation in ten individuals with ALS with different degrees of neuromuscular impairment [2]. It improved active range of motion immediately, improved functional activity without any training and, in two individuals, compensated for continuing physical deterioration over six months. Users showed reduced shoulder muscle activity, lower perceived muscular exertion and increased endurance for holding objects [2]. A device that lowers the user's own muscle activity is changing the controller the user brings to the next tuning trial, so the cost attached to any setting depends on what was experienced before it."
+        },
+        {
+          "heading": "Exoskeleton design and residual ability shape the optimum",
+          "text": "A review of lower-extremity exoskeletons notes that exoskeletons can specifically target a single joint or a single activity, guided by knowledge of how users interact with wearable devices and the physiology of locomotion [3]. In a soft hand exoskeleton, a surface electromyography grasp predictor (97% sensitivity) was combined with motion data and machine-learning error correction to compensate for weak, noisy muscle signals [4]. With the same device, assistance reduced Action Research Arm Test scores of moderately impaired stroke patients by 9 points on average while severely impaired patients scored 17 points higher, indicating that the optimum depends on residual ability and on how the decoder handles the user's own signal [4]."
+        },
+        {
+          "heading": "Modelling the adapted user, and partners that model humans",
+          "text": "GaitDynamics, a generative foundation model trained on a large dataset of diverse gait patterns, predicts ground reaction forces from kinematics even with missing data, predicts the effects of gait modifications on knee loading without resource-intensive experiments, and predicts kinematic and force changes with running speed; all data, code and models are shared [5]. It provides a way to simulate how a user's cost landscape changes after adaptation to a device setting. In cognitive science, machines built as thought partners are argued to need to actively build and reason over models of the human and the world [6], and during human-in-the-loop optimisation the human is itself adapting, so such a model must itself change. Motor adaptation, with its after-effects and washout, suggests that what is learned during tuning may be stored as an internal state with measurable decay."
+        }
+      ],
+      "limitations": [
+        "Multi-start differences could come from the optimisation algorithm rather than from the human: stochastic or local search on a multimodal landscape finds different optima from different starts even when the user is stationary.",
+        "The effect may be short-lived: if optima do not revert after a washout period and are reproducible across days, the hysteresis claim fails and per-user optima would be trait-like after all.",
+        "Carry-over between optimisation runs without rest could create apparent path dependence by short-term fatigue, attention or practice; start order must be randomised with long rests or separate days.",
+        "The framing borrows from motor adaptation studies of reaching, but wearable-device tuning may involve explicit strategy, comfort preference and trust rather than implicit sensorimotor recalibration, and these may behave like stable traits.",
+        "The evidence cited for adaptation comes from patients with ALS and stroke using assistive devices [2,4]; healthy users or users with different impairments may show smaller adaptation and hence smaller hysteresis."
+      ],
+      "followups": [
+        "Run multi-start human-in-the-loop optimisation of ankle-exoskeleton assistance timing from early and late initial settings, map the full objective landscape per participant and separate genuine multimodality from hysteresis.",
+        "After convergence, withdraw the device for a washout period and re-run from a neutral starting point to test whether the optimum drifts back toward the population mean.",
+        "Test whether hysteresis scales with assistance magnitude, which would implicate adaptation rather than search noise.",
+        "Can a co-adaptive optimisation algorithm that includes the user's adaptation dynamics converge to an optimum invariant to initialisation, and does that optimum predict performance on a later day?"
+      ],
+      "data_sources": [
+        "Per-participant parameter-performance trajectories from human-in-the-loop optimisation studies reviewed in [X11306]",
+        "Range-of-motion, muscle-activity and endurance recordings from the ALS soft wearable study [C13930]",
+        "Surface EMG, ARAT and Box-and-Blocks data from the soft hand exoskeleton study [T02461]",
+        "GaitDynamics open gait dataset, code and trained models [T00831]"
+      ],
+      "approach": "wet",
+      "difficulty": "high",
+      "topics": [
+        "human-robot interaction",
+        "human-in-the-loop optimization",
+        "wearable robots",
+        "motor adaptation",
+        "exoskeletons"
+      ],
+      "bridge": "Motor adaptation research: adaptation, after-effects and washout of internal states",
+      "related": [
+        "MAT-48-22"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "chapter": "quantum-photonics-computing",
+  "batch": 3,
+  "hypotheses": [
+    {
+      "id": "MAT-45-19",
+      "refs": [
+        "X11039",
+        "X05913",
+        "X15144",
+        "X18481",
+        "X05769",
+        "P02185",
+        "T00985",
+        "X18463",
+        "X28822",
+        "X09795",
+        "K00057"
+      ],
+      "title": "Pair-breaking-band phonons, not qubit-band phonons, dominate correlated bursts in millisecond transmons",
+      "card_short": "Phonon firewall for burst errors",
+      "card_text": "When transmon lifetimes pass 0.4 ms, rare correlated error bursts, not single-qubit decay, limit error correction. These bursts may be carried by substrate phonons energetic enough to break Cooper pairs; a phononic shield with bandgaps at both the qubit and pair-breaking frequencies should suppress them.",
+      "significance_if_true": "The surface code now suppresses logical errors exponentially, but its scaling constant is capped by rare correlated bursts that arrive roughly once an hour on a 101-qubit chip. If those bursts travel as pair-breaking phonons, the acoustic-bandgap engineering that already protects two-level defects can be extended to the high-frequency band and turned into a passive, fabrication-level defence for every qubit on a die. That would remove a leading obstacle to distance scaling without adding control electronics, and would redirect materials effort from defect chemistry to phonon management.",
+      "conjecture": "In transmons with T1 of 0.4 ms or longer, the correlated relaxation bursts that limit surface-code suppression are triggered mainly by substrate phonons above the pair-breaking threshold (hν ≥ 2Δ), not by phonons resonant with the qubit. A phononic structure with bandgaps at both the qubit frequency and the pair-breaking band will cut the burst rate at least tenfold without changing single-qubit T1.",
+      "summary": "Below-threshold superconducting memories suppress logical error by Λ = 2.14 ± 0.02 per two units of distance, yet repetition codes up to distance 29 stall on rare correlated events arriving roughly once per hour [1]. Two different agents produce such bursts: pulse-tube mechanical vibrations induce nonequilibrium dynamics and correlated bit flips in transmons with lifetimes around 0.2 ms and above 0.4 ms [2], and γ-ray or cosmic-ray impacts cause charge jumps with transient relaxation-time dips across a millimetre-scale chip via phonon-mediated quasiparticles [3]. An acoustic bandgap suppressing microwave-frequency phonons around the qubit frequency raises the relaxation time of strongly coupled two-level defects by two orders of magnitude, to beyond 5 ms [4], and a piezoelectric surface-acoustic-wave bath can reshape a qubit's loss spectrum [5]. The new claim is that both burst classes converge on athermal phonons above the superconducting gap. That channel is sensitive enough that one near-infrared photon destroys superconductivity in a 16 µm² magic-angle twisted bilayer graphene device [8], a superconductor first reported in 2018 [11], and that photon-generated quasiparticles switch a graphene Josephson junction [9]. With tantalum-on-silicon transmons now reaching T1 up to 1.68 ms [10], bursts matter more. Bandgaps at the qubit frequency alone [4] should then fail to suppress bursts, whereas a multiband phononic environment built from topological phononic crystals [6] should succeed. Confirmation: burst rate falls at least tenfold under such a shield while T1 is unchanged.",
+      "evidence": [
+        {
+          "heading": "Bursts cap surface-code suppression",
+          "text": "On superconducting processors, a distance-7 surface-code memory suppressed logical error by Λ = 2.14 ± 0.02 per increase of two in code distance, reaching 0.143% ± 0.003% per cycle on 101 qubits with a 1.1 µs cycle and real-time decoding at 63 µs average latency for distance 5. Repetition codes pushed to distance 29 stopped improving because of rare correlated error events, occurring about once per hour or 3 × 10^9 cycles [1]. Because these events are infrequent, they are nearly invisible in average error rates yet dominate the tail of the logical error distribution."
+        },
+        {
+          "heading": "Mechanical and radiation bursts share a chip",
+          "text": "Time-resolved error measurements synchronised with the pulse-tube cooler showed that its mechanical vibrations induce nonequilibrium dynamics in highly coherent transmons, whose lifetimes average 0.2 ms and exceed 0.4 ms (quality factors above 5 million and 10 million), producing correlated bit-flip errors [2]. In a separate multiqubit circuit, charge noise was correlated over more than 600 µm, and discrete charge jumps were accompanied by transient drops in relaxation time across a millimetre-scale chip; the authors attribute this to phonon-mediated quasiparticle generation after γ-ray and cosmic-ray impact [3]."
+        },
+        {
+          "heading": "Phonon control is already partly demonstrated",
+          "text": "Engineering an acoustic bandgap that suppresses microwave-frequency phonons around the transmon operating frequency increased the relaxation time of strongly coupled two-level defects by two orders of magnitude, with the longest T1 exceeding 5 ms [4]. Coupling a qubit to a bath of lossy piezoelectric surface-acoustic-wave phonons shaped its loss spectrum and enabled dissipation-stabilised superposition states [5]. Phononic crystals can host designed topological boundary states, such as chiral surface arcs and hinge arcs in a higher-order Weyl phononic crystal [6], and phononic crystals have been built for implantable wireless strain sensing in soft materials [7], so multiband gapped acoustic environments are an engineering problem."
+        },
+        {
+          "heading": "Pair-breaking phonons are individually detectable",
+          "text": "In magic-angle twisted bilayer graphene, whose intrinsic unconventional superconductivity was reported in 2018 [11] and which has about 10^11 carriers per cm² and ultralow electronic heat capacity, absorption of a single near-infrared photon destroyed the superconducting state even in a 16 µm² device [8]. A graphene-based Josephson junction operated as a single-photon detector in which photon-generated quasiparticles switch the current-biased device [9]. Tantalum-on-silicon transmons have meanwhile reached T1 up to 1.68 ms and quality factors up to 2.5 × 10^7 [10], so bursts grow in relative importance as ordinary decay slows."
+        }
+      ],
+      "limitations": [
+        "Pulse-tube vibrations are low-frequency (Hz to kHz) disturbances; they may couple to qubits through flux modulation, charge or mechanical displacement rather than by directly generating pair-breaking phonons, which would leave the proposed shield irrelevant to that burst class.",
+        "A phononic bandgap suppresses propagation only within a limited solid angle and frequency range, and amorphous dielectric layers hosting two-level defects have no long-range phonon dispersion to structure; defects inside the gap may still relax via local modes.",
+        "The rate of ionising-particle impacts depends on the local environment (rock, shielding, packaging radioisotopes), so chips tested under different shielding will show different burst rates irrespective of phonon management.",
+        "An alternative explanation for any shield effect is simple thermalisation: an added metal ground plane or phonon absorber could cool quasiparticles or reduce stray microwave loss without invoking a bandgap.",
+        "The evidence comes from different devices and institutions (a surface-code processor, pulse-tube-synchronised transmons and a separate radiation study), so burst phenomenology may not transfer quantitatively between designs."
+      ],
+      "followups": [
+        "Do burst-induced T1 dips occur synchronously on co-located qubits placed on opposite sides of a deliberately inserted phononic gap, and does their correlation length track the substrate phonon mean free path at 2Δ/h?",
+        "Does a shield with bandgaps only at the qubit frequency leave the pulse-tube-locked bit-flip rate unchanged, whereas a dual-band shield suppresses it?",
+        "Can an on-chip pair-breaking detector, such as a low-heat-capacity kinetic-inductance or Josephson sensor, flag burst windows in real time for erasure decoding?",
+        "How does the burst rate scale with transmon T1 from 0.1 to 1.7 ms; if it becomes a fixed fraction of total error at high T1, phonon shielding is on the critical path to fault tolerance."
+      ],
+      "data_sources": [
+        "Zenodo and arXiv ancillary datasets of time-resolved T1 and error traces from correlated-error studies (for example pulse-tube-synchronised measurements) for burst-statistics reanalysis",
+        "Materials Project phonon dispersions of aluminium, silicon, sapphire and candidate phononic-crystal materials for designing dual-band gaps",
+        "Google Quantum AI public surface-code and repetition-code data releases on Zenodo for the temporal clustering of correlated events",
+        "IBM Quantum processor calibration and error-map datasets for correlating burst times with processor parameters"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "superconducting qubits",
+        "correlated errors",
+        "phononic metamaterials",
+        "quasiparticles",
+        "quantum error correction"
+      ],
+      "bridge": "Biomedicine: implantable hydrogel phononic crystal as an acoustic stop-band",
+      "related": [
+        "MAT-45-22",
+        "MAT-45-27"
+      ]
+    },
+    {
+      "id": "MAT-45-20",
+      "refs": [
+        "X16244",
+        "X03493",
+        "P01179",
+        "X09795",
+        "X18481",
+        "X11039",
+        "X08891"
+      ],
+      "title": "A global off-resonant tone comb motional-narrows two-level-system jitter in transmon arrays",
+      "card_short": "Motional-narrowing the TLS bath",
+      "card_text": "Two-level defects cause random telegraph frequency jitter in superconducting resonators, which coalesces into one narrowed line when the defects are sympathetically driven. A weak global comb of off-resonant tones may do the same across a transmon array, trading a little relaxation for a large cut in dephasing.",
+      "significance_if_true": "Tunable transmons dephase largely through the same glassy two-level defects that limit relaxation, and the resulting frequency jitter forces continuous recalibration while a processor runs. If one global dressing field can narrow this jitter across many qubits at once, it would provide a purely electronic, post-fabrication coherence knob that complements materials improvements such as tantalum and high-resistivity silicon and could be switched on only during storage. It also reframes the drive-power dependence of defect noise as a resource rather than only a source of loss.",
+      "conjecture": "A weak broadband comb of off-resonant microwave tones spanning two-level-defect transition frequencies in a transmon array will sympathetically drive those defects into the motional-narrowed regime, collapsing their telegraph frequency jitter. An optimal comb power exists at which idle-qubit dephasing falls at least twofold while T1 drops by less than 10%.",
+      "summary": "The frequency jitter of superconducting resonators comes from dielectric two-level defects. Tracking a niobium nitride superinductor, an aluminium coplanar waveguide and an aluminium cavity with a frequency-locked loop revealed remarkably similar random telegraph signals: at low drive power each resonator occupies multiple unstable frequency positions, which coalesce into one as power rises through motional narrowing caused by sympathetic driving of the defects, with a switching rate following Landau–Zener power laws [1]. Materials advances have moved transmons into a defect-limited regime: tantalum raised lifetimes above 0.3 ms in seventeen devices [2]; krypton-sputtered tantalum on silicon gave quality factors up to 16.9 million [3]; and tantalum on high-resistivity silicon reached average Q of 9.7 × 10^6 across 45 qubits and T1 up to 1.68 ms, with surface and bulk defects contributing comparably [4]. Defects are usually removed one at a time: an acoustic bandgap around the transmon frequency extends the relaxation time of strongly coupled defects by two orders of magnitude [5]. The new proposal inverts this logic and uses drive-induced narrowing [1] as an array-wide electronic knob: a broadband comb should reach many defect classes at once and collapse their jitter. Correlated frequency excursions already limit repetition codes up to distance 29 [6], and reinforcement learning has been used to steer control parameters against drift [7]. Confirmation: echo dephasing of idle transmons should vary non-monotonically with comb power, with a minimum where T1 is nearly unchanged.",
+      "evidence": [
+        {
+          "heading": "Defect jitter narrows with drive power",
+          "text": "A frequency-locked loop tracked the resonant-frequency jitter of a niobium nitride superinductor, an aluminium coplanar waveguide and an aluminium cavity. All three showed notably similar random telegraph signal fluctuations. At low microwave drive power the resonators occupied multiple unstable frequency positions; as power rose these coalesced into a single frequency, interpreted as motional narrowing from sympathetic driving of two-level-system defects by the resonator field. In all three devices the dominant fluctuator's switching amplitude saturated with power, while its switching rate followed the power-law dependence of quasi-classical Landau–Zener transitions [1]."
+        },
+        {
+          "heading": "Materials now expose the defect-limited regime",
+          "text": "Replacing niobium with tantalum produced two-dimensional transmons with lifetimes and dynamical-decoupling coherence times above 0.3 ms, a gain seen across seventeen devices [2]. Krypton-sputtered tantalum films grow in the cubic phase on silicon at 200 °C; resonators from these films had a tight loss distribution, higher-temperature growth raised loss in correlation with tantalum–silicon intermixing, and transmons with a 20 µm capacitor gap reached quality factors up to 16.9 million [3]. High-resistivity silicon lowered bulk substrate loss further, giving average Q of 9.7 × 10^6 across 45 qubits, a best average Q of 1.5 × 10^7 and T1 up to 1.68 ms, with surface and bulk two-level systems contributing comparably [4]."
+        },
+        {
+          "heading": "Defect removal works but is local and costly",
+          "text": "Creating an acoustic bandgap that suppresses microwave-frequency phonons around the transmon operating frequency strongly increased the relaxation time of embedded two-level defects, by two orders of magnitude, with longest T1 above 5 ms [5]. This shows that defect dynamics are tunable by engineered environments, but the acoustic route requires dedicated phononic structures around each device, whereas an electromagnetic route would require no new fabrication layers."
+        },
+        {
+          "heading": "Jitter is a systems-level problem",
+          "text": "On surface-code processors, rare correlated error events limit repetition codes up to distance 29 [6], and control parameters must be adapted continuously: in a reinforcement-learning scheme, error-detection events were repurposed as a learning signal that steered control parameters on a Willow processor, improving logical stability 3.5-fold against injected drift [7]. Faster intrinsic jitter makes both the odd-parity syndrome tail and the calibration burden worse; conversely, spectral narrowing of the defect bath would relax the required adaptation bandwidth."
+        }
+      ],
+      "limitations": [
+        "The narrowing in the resonator study was observed for a field that drives defects at their own transition frequencies within one device; a fixed comb cannot follow spectral diffusion of defect frequencies, which may spread fluctuators out of the comb teeth.",
+        "Motional narrowing at higher power can coexist with increased relaxation, and the optimum window may be too narrow or at too high a photon number to be useful for transmon qubits, whose anharmonicity limits allowed drive power.",
+        "Frequency jitter may be dominated by weakly coupled defect ensembles whose telegraph noise is not Landau–Zener-like, or by magnetic flux and junction defects that a microwave electric-field comb does not address.",
+        "Global irradiation could produce drive-locked phase errors across the whole processor that are more harmful to a surface code than the uncorrelated jitter it removes.",
+        "The evidence for the effect comes from resonators without Josephson junctions and from defect populations different from those in the best tantalum-on-silicon transmons."
+      ],
+      "followups": [
+        "Does the echo dephasing of an idle transmon array show a non-monotonic dependence on comb power with a minimum at a power where T1 changes little?",
+        "Can comb teeth be frequency-swept or phase-modulated to track the spectral diffusion of individual telegraph fluctuators identified from time-domain traces?",
+        "Does the narrowed bath reduce the rate of odd-parity syndrome events in a small repetition code, or only single-qubit dephasing?",
+        "Would a comb applied only to ancillas during syndrome extraction improve logical fidelity without degrading data-qubit lifetimes?"
+      ],
+      "data_sources": [
+        "Zenodo and arXiv ancillary time-series of resonator frequency jitter (frequency-locked-loop traces) for reanalysis of telegraph statistics",
+        "Open processor calibration logs (IBM Quantum, Google Quantum AI) containing repeated T1, T2 and qubit-frequency measurements for extracting jitter power spectra",
+        "Materials Project dielectric and loss-tangent data for oxides such as aluminium oxide, tantalum oxide and silicon"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "superconducting qubits",
+        "two-level systems",
+        "dephasing",
+        "motional narrowing",
+        "quantum coherence"
+      ],
+      "related": [
+        "MAT-45-22",
+        "MAT-45-26"
+      ]
+    },
+    {
+      "id": "MAT-45-21",
+      "refs": [
+        "X11039",
+        "X03538",
+        "X15144",
+        "X11096",
+        "X08787",
+        "X12522",
+        "G01654",
+        "X20605"
+      ],
+      "title": "Dual-channel syndrome 'duplex' consensus flags correlated burst errors as erasures in surface codes",
+      "card_short": "Duplex syndrome consensus",
+      "card_text": "Rare correlated bursts slip through surface-code decoding because one syndrome record cannot distinguish them from ordinary errors. As in duplex DNA sequencing, measuring each stabiliser through two distinct ancilla channels and treating disagreements as erasures should turn bursts into heralded, correctable events.",
+      "significance_if_true": "Fault-tolerant operation on superconducting hardware is bounded not by average gate quality but by rare, spatially correlated events such as particle-induced quasiparticle bursts and leakage. A scheme that identifies when a burst has occurred, rather than preventing it, would let existing codes absorb bursts as erasures, for which thresholds are higher. That would extend the useful distance of processors already built and inform how next-generation chips allocate ancillas, without requiring new superconductors or shielding.",
+      "conjecture": "Measuring each surface-code stabiliser with two ancillas of different susceptibility to phonon and quasiparticle bursts, such as a transmon and a dual-rail cavity ancilla, and flagging cycles where the two syndrome records disagree, will turn rare correlated bursts into heralded erasures. At fixed data-qubit error rate this should cut the logical error produced per burst at least tenfold at code distances 5 to 7.",
+      "summary": "Rare correlated events now limit superconducting error correction: distance-7 surface-code memories suppress logical error by Λ = 2.14 ± 0.02 per two units of distance, yet repetition codes up to distance 29 stall on rare correlated events arriving roughly once per hour [1]. Known sources include long-lived leakage into higher levels, which creates errors correlated in space and time and is partly removed by a reset protocol [2], and ionising-particle impacts that create charge jumps and transient relaxation dips across a millimetre-scale chip through phonon-mediated quasiparticles [3]. Decoders already exploit richer information: a transformer decoder using soft readouts and leakage information outperforms standard decoders on Sycamore data at distances 3 and 5 and up to distance 11 in simulation [4]. Erasure qubits follow complementary logic: when detectable leakage dominates over residual Pauli errors, thresholds rise, and a dual-rail cavity qubit has demonstrated an entangling gate that preserves this hierarchy [5]; neutral-atom qubits have combined mid-circuit erasure conversion with high-fidelity gates [6]. The new idea borrows from duplex sequencing, in which CODEC reads both strands of individual DNA duplexes and calls true mutations with high sensitivity only when the strands agree [7]. The superconducting analogue gives each stabiliser two strands: ancillas whose dominant error channels differ, with disagreement flagging an erasure. Patch-based logical operations without postselection already exist on distance-three surface-code patches [8]. Confirmation: duplex-flagged decoding keeps logical fidelity during burst injection while single-channel decoding fails.",
+      "evidence": [
+        {
+          "heading": "Rare correlated events cap the surface code",
+          "text": "Two below-threshold surface-code memories on superconducting processors achieved a logical error rate suppressed by Λ = 2.14 ± 0.02 when code distance was increased by two, reaching 0.143% ± 0.003% per cycle on a 101-qubit distance-7 code with a 1.1 µs cycle and real-time decoding. Repetition codes run up to distance 29 showed logical performance limited by rare correlated error events, approximately once per hour or 3 × 10^9 cycles [1]."
+        },
+        {
+          "heading": "What the bursts look like",
+          "text": "Unused higher levels of transmons can be excited into long-lived, mobile leakage states that open a path to errors correlated in space and time; a reset protocol returning qubits to the ground state from all relevant higher levels lowered logical error rates and improved the scaling of error suppression with qubit number in a bit-flip stabiliser code [2]. In a multiqubit circuit, charge noise was correlated over more than 600 µm, and discrete charge jumps accompanying γ-ray and cosmic-ray impacts produced transient reductions of relaxation time across a millimetre-scale chip, explained by phonon-mediated quasiparticle generation [3]."
+        },
+        {
+          "heading": "Decoders and erasure hierarchies",
+          "text": "A recurrent transformer decoder using soft readouts and leakage information outperformed other state-of-the-art decoders on Google Sycamore data for distance-3 and distance-5 surface codes and kept its advantage in simulations up to distance 11 with crosstalk and leakage [4]. Erasure qubits exploit a strong error hierarchy in which detectable leakage errors dominate over residual Pauli errors, which raises thresholds; an entangling gate for dual-rail cavity qubits, a superconducting erasure qubit encoded in two microwave cavities, was designed to preserve this hierarchy [5]. In neutral atoms, mid-circuit erasure conversion was demonstrated alongside single- and two-qubit gate fidelities of 0.9990(1) and 0.980(1) with a 171Yb nuclear-spin qubit [6]."
+        },
+        {
+          "heading": "Duplex consensus from DNA sequencing",
+          "text": "CODEC sequences both strands of individual DNA duplexes, addressing the inability of standard sequencing to tell true mutations from errors on a single strand, and detects mutations with high sensitivity by requiring agreement between the two strands [7]. The transfer is structural rather than molecular: disagreement between two independent readings of the same underlying quantity flags a shared disturbance, and flags convert adversarial errors into erasures. Superconducting processors can already perform multiround stabiliser extraction and patch-based logical operations without postselection on distance-three surface-code patches with neural-network decoding [8]."
+        }
+      ],
+      "limitations": [
+        "A burst energetic enough to break Cooper pairs will act on both a transmon ancilla and a cavity ancilla if both sit on the same substrate, so the two channels may be correlated rather than independent; spatial separation or different superconducting gaps would be needed.",
+        "Doubling ancillas doubles syndrome-extraction error locations and hardware overhead, which could raise the ordinary error rate more than the burst gain lowers it at current physical error rates.",
+        "Disagreements might be dominated by ordinary independent ancilla errors rather than bursts, producing so many flags that the erasure advantage is lost; discrimination requires a burst-free baseline.",
+        "Bursts during a cycle could corrupt the data qubits themselves, in which case a flag identifies that something happened but erasure decoding cannot localise the damage.",
+        "The DNA analogy ignores a key difference: duplex consensus works because the two strands are complementary copies, whereas two stabiliser measurements are two noisy views of the same non-redundant quantum information."
+      ],
+      "followups": [
+        "What is the measured false-flag rate when transmon and cavity ancillas measure the same stabiliser during a burst-free period, and is it below the erasure threshold?",
+        "Can a burst-heralding channel be built with a single ancilla species by pairing the ancilla readout with an on-chip pair-breaking sensor?",
+        "How does the logical error per burst scale with code distance when flagged cycles are decoded as erasures versus ignored?",
+        "Is a cheaper version, a single ancilla measured twice with an intermediate reset, enough to flag burst-affected cycles?"
+      ],
+      "data_sources": [
+        "Google Quantum AI public releases of surface-code and repetition-code syndrome data (Zenodo) for burst-clustering analysis",
+        "Open IBM Quantum device datasets for leakage and ancilla error statistics",
+        "Zenodo and arXiv datasets from dual-rail cavity erasure-qubit experiments for ancilla error-channel parameters"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "surface code",
+        "erasure qubits",
+        "correlated errors",
+        "decoders"
+      ],
+      "bridge": "Molecular & Cellular Life: duplex DNA consensus sequencing (CODEC) agreement rule",
+      "related": [
+        "MAT-45-26",
+        "MAT-45-19"
+      ]
+    },
+    {
+      "id": "MAT-45-22",
+      "refs": [
+        "X03493",
+        "P01179",
+        "X09795",
+        "P01926",
+        "P01341",
+        "X18481",
+        "X16244",
+        "X11334"
+      ],
+      "title": "Beyond Q of 10^7, defects in the Josephson junction barrier, not capacitor surfaces, limit transmon coherence",
+      "card_short": "Junction defects set the next limit",
+      "card_text": "Once substrates and surfaces are clean enough for millisecond transmons, the residue may no longer be surface dielectric loss. Defects inside or beside the junction tunnel barrier may now dominate relaxation and frequency jitter, so the next gains must come from barrier materials rather than capacitor geometry.",
+      "significance_if_true": "Coherence gains over the past decade have come from removing niobium, choosing tantalum, cleaning surfaces and replacing sapphire with high-resistivity silicon. If the residual loss sits in the Josephson junction rather than on the capacitor, the materials roadmap changes: barrier crystallinity, area and deposition chemistry become the primary levers, and surface treatments are expected to saturate. Knowing which defect class sets the ceiling decides where the next order of magnitude in coherence will come from.",
+      "conjecture": "Once substrate and surface loss are removed (average Q above 10^7), transmon relaxation and frequency jitter are dominated by Josephson junction barrier defects, so loss scales with junction participation rather than capacitor area. Nitride-barrier junctions should break this ceiling, while acoustic-bandgap shielding of surface defects should no longer raise Q.",
+      "summary": "The best planar transmons are no longer limited only by niobium oxide. Replacing niobium with tantalum raised lifetimes above 0.3 ms in seventeen devices [1]; krypton-sputtered tantalum on silicon at 200 °C gave transmons with 20 µm capacitor gaps and Q up to 16.9 million [2]; and tantalum on high-resistivity silicon reached average Q of 9.7 × 10^6 across 45 qubits, T1 up to 1.68 ms and single-qubit gate fidelity of 99.994%, with surface and bulk dielectrics contributing comparably [3]. Crucially, that low loss allowed decoherence effects related to the Josephson junction to be observed, and a low-contamination junction deposition gave Hahn-echo coherence exceeding T1 [3]. Independent evidence comes from granular-aluminium nanojunction fluxonium (gralmonium), whose Josephson energy jumps spontaneously on millisecond-to-day timescales [4]. Atomic-layer-deposited NbN/AlN/NbN junctions, with critical current densities spanning seven orders of magnitude, make barrier chemistry a design variable [5]. Acoustic-bandgap shielding around the transmon frequency raises the relaxation time of strongly coupled defects by two orders of magnitude [6], and resonator jitter is attributed to surface-oxide defects [7], both targeting surfaces. The new claim is a boundary: once surface and substrate loss are removed, a junction-barrier defect class with different scaling and chemistry sets the ceiling. Tests include Q scaling with junction area at fixed capacitor design and saturation of bandgap gains; wafer-scale CMOS transmons with coherence above 100 µs [8] make such comparisons practical.",
+      "evidence": [
+        {
+          "heading": "The surface-and-bulk ceiling is being reached",
+          "text": "Replacing niobium with tantalum yielded two-dimensional transmons with lifetimes and dynamical-decoupling coherence times above 0.3 ms, replicated over seventeen devices [1]. Krypton-sputtered tantalum films on silicon reached the cubic phase at 200 °C; higher-temperature films had higher loss in correlation with tantalum–silicon intermixing, and transmons with a 20 µm capacitor gap achieved quality factors up to 16.9 million [2]. Tantalum on high-resistivity silicon lowered bulk substrate loss further: average Q of 9.7 × 10^6 across 45 qubits, best average Q of 1.5 × 10^7, maximum Q of 2.5 × 10^7, T1 up to 1.68 ms and single-qubit gates at 99.994% fidelity [3]."
+        },
+        {
+          "heading": "The junction emerges as a residual limit",
+          "text": "In the tantalum-on-silicon devices, the low loss allowed decoherence effects related to the Josephson junction to be observed, and a low-contamination junction deposition improved Hahn-echo coherence to exceed T1 [3]. In granular-aluminium nanojunction fluxonium (gralmonium), the junction is a single-layer, zero-angle-evaporated superconductor–insulator–superconductor structure whose spectrum is indistinguishable from a standard fluxonium but whose Josephson energy jumps spontaneously on timescales from milliseconds to days, which the authors present as a diagnostic of microscopic defects in superconducting materials [4]."
+        },
+        {
+          "heading": "Barrier chemistry is now a design variable",
+          "text": "Transmons built from NbN/AlN/NbN trilayers deposited entirely by atomic layer deposition showed Josephson tunnelling through barriers of different thickness, with critical current density spanning seven orders of magnitude; because NbN has a high critical temperature, these devices retained microsecond-scale relaxation times even above 300 mK [5]. This shows that barrier composition and crystallinity can be varied systematically at foundry-compatible temperatures, which is what a junction-limited loss hypothesis requires for a decisive test."
+        },
+        {
+          "heading": "Surface-targeted tools and the remaining jitter",
+          "text": "An acoustic bandgap suppressing microwave-frequency phonons around the transmon frequency raised the relaxation time of strongly coupled two-level defects by two orders of magnitude, with longest T1 above 5 ms [6], and frequency-jitter tracking of three resonators attributed their telegraph noise to surface-oxide defects whose switching rate follows Landau–Zener power laws [7]. Both approaches act on surface or interfacial defects; if the residual loss is junction-local, their gains should saturate. Wafer-scale 300 mm CMOS-line transmons with relaxation and coherence above 100 µs, with across-wafer statistics on coherence, yield, variability and ageing [8], provide the statistical power to test scaling with junction area."
+        }
+      ],
+      "limitations": [
+        "The participation ratio of the junction is small compared with the capacitor pads, so even a high junction loss tangent may not dominate unless junction-specific loss is orders of magnitude larger than surface loss.",
+        "The junction-related decoherence observed in the tantalum-on-silicon study may reflect a particular defect or quasiparticle process at one frequency, not a general junction-barrier loss channel.",
+        "ALD nitride junctions have different superconducting gap, kinetic inductance and quasiparticle sensitivity from aluminium, so a change in coherence could be caused by quasiparticles rather than barrier two-level systems.",
+        "Granular-aluminium nanojunctions operate in a large charging-energy regime and may not be representative of conventional AlOx tunnel barriers in planar transmons.",
+        "Coherence in high-Q devices also depends on infrared filtering, magnetic shielding and packaging, so correlations between Q and junction properties across wafers could be confounded by processing environment."
+      ],
+      "followups": [
+        "At fixed capacitor geometry, how does the quality factor of state-of-the-art tantalum transmons scale with junction area over a wide range of areas?",
+        "Does an acoustic bandgap that raises the relaxation time of surface defects by two orders of magnitude still improve Q in devices already above 10^7?",
+        "Can Hahn-echo coherence exceeding T1 be preserved when AlOx barriers are replaced by ALD AlN or NbN barriers?",
+        "Do the spontaneous Josephson-energy jumps of gralmonium disappear when the barrier is made crystalline?"
+      ],
+      "data_sources": [
+        "Materials Project entry data and published wafer maps for tantalum-on-silicon transmon Q and junction parameters",
+        "Zenodo and arXiv ancillary data from tantalum transmon and gralmonium studies (spectroscopy, T1 time series and Josephson-energy traces)",
+        "IBM Quantum and Google Quantum AI public qubit calibration datasets (T1, echo T2, frequency) for correlations between junction parameters and coherence",
+        "ALD nitride Josephson junction datasets from the all-nitride qubit study (current–voltage and relaxation data)"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "superconducting qubits",
+        "Josephson junctions",
+        "materials",
+        "two-level systems",
+        "coherence"
+      ],
+      "related": [
+        "MAT-45-20",
+        "MAT-45-23"
+      ]
+    },
+    {
+      "id": "MAT-45-23",
+      "refs": [
+        "P01926",
+        "X15144",
+        "X28822",
+        "X18463",
+        "X09795",
+        "X16244",
+        "X18481",
+        "K00057"
+      ],
+      "title": "Spontaneous Josephson-energy jumps in granular-aluminium fluxonium are electron parity switches",
+      "card_short": "Gralmonium jumps as parity switches",
+      "card_text": "Granular-aluminium fluxonium qubits show spontaneous Josephson-energy jumps on millisecond-to-day timescales, usually read as material defects rearranging. They may instead be single-electron parity switches of nanoscale grains, making each jump gate-charge periodic and quasiparticle-triggered rather than structural.",
+      "significance_if_true": "If these jumps are parity switches, a slow spontaneous telegraph signal becomes an in situ quasiparticle and charge-parity detector inside a superconducting qubit, with direct consequences for diagnosing quasiparticle-induced relaxation and correlated errors. It also changes interpretation: the junction would report charging physics rather than structural glassiness, so mitigation should target quasiparticles and grain charging rather than barrier crystallinity alone. If instead they are structural, granular junctions index materials disorder that standard tunnel junctions conceal.",
+      "conjecture": "Spontaneous Josephson-energy jumps of granular-aluminium nanojunction fluxonium on millisecond-to-day timescales are single-electron parity switches of the grains forming the junction, modulating Cooper-pair tunnelling by an amount set by the grain charging energy, not structural rearrangements of two-level defects. Rates should track quasiparticles, be 1e-periodic in gate charge and fall under pair-breaking phonon shielding.",
+      "summary": "Fluxonium qubits built with a lithographically defined granular-aluminium nanojunction instead of a conventional mesoscopic junction (gralmonium) have a spectrum indistinguishable from standard fluxonium and microsecond-range coherence, but their Josephson energy jumps spontaneously on timescales from milliseconds to days; the authors present this as a diagnostic of microscopic defects in superconducting materials [1]. The same junction, lacking a mesoscopic parallel-plate capacitor, has a charging energy of tens of gigahertz comparable to its Josephson energy [1]. That coincidence suggests another reading: when charging energy is comparable to E_J, the effective Josephson coupling depends on electron number, so a single-electron parity switch changes the supercurrent. The standard route to such switches is quasiparticle tunnelling. Quasiparticle events are already hidden actors in qubit arrays: ionising-particle impacts cause phonon-mediated quasiparticle generation and transient relaxation dips across millimetre-scale chips [2], photon-generated quasiparticles switch a current-biased graphene Josephson junction [3], and one infrared photon destroys superconductivity in magic-angle twisted bilayer graphene [4], a superconductor first reported in 2018 [8]. In the best transmons, loss is low enough that junction-related decoherence is visible [5]. The rival explanation is structural two-level defects, which give telegraph frequency switching with Landau–Zener-like rates [6] and are suppressed by acoustic-bandgap engineering [7]. Parity switches should instead be 1e-periodic in gate charge and follow quasiparticle population.",
+      "evidence": [
+        {
+          "heading": "Gralmonium reports discrete Josephson-energy jumps",
+          "text": "In a fluxonium qubit in which the Josephson junction is replaced by a lithographically defined, self-structured granular-aluminium nanojunction made by single-layer, zero-angle evaporation, the measured spectrum is indistinguishable from that of a standard fluxonium. Lacking a mesoscopic parallel-plate capacitor, the nanojunction has an intrinsically large charging energy in the range of tens of gigahertz, comparable to its Josephson energy. Coherence times are in the microsecond range, and the Josephson energy jumps spontaneously on timescales from milliseconds to days [1]."
+        },
+        {
+          "heading": "Quasiparticles cause transient, correlated events",
+          "text": "Discrete charge jumps from γ-ray and cosmic-ray impacts were accompanied by a strong transient reduction of qubit energy relaxation time across a millimetre-scale chip, explained by charging events and phonon-mediated quasiparticle generation in the substrate [2]. A graphene-based Josephson junction operated as a single-photon detector, with photon-induced switching statistics revealing the critical role of quasiparticles generated by the absorbed photon [3]. In magic-angle twisted bilayer graphene, where intrinsic unconventional superconductivity was reported in 2018 [8], absorption of a single near-infrared photon destroyed the superconducting state even in a 16 µm² device because of its ultralow electronic heat capacity [4]."
+        },
+        {
+          "heading": "Junction defects are now visible in the best transmons",
+          "text": "Tantalum-on-high-resistivity-silicon transmons reached quality factors up to 2.5 × 10^7 and lifetimes up to 1.68 ms, low enough that decoherence effects related to the Josephson junction could be observed; a low-contamination junction deposition then produced Hahn-echo coherence exceeding T1 [5]. This shows that junction-adjacent degrees of freedom, rather than only capacitor surfaces, are a measurable source of qubit frequency and coherence instability."
+        },
+        {
+          "heading": "The rival explanation makes different predictions",
+          "text": "Frequency-locked-loop tracking of three superconducting resonators showed random telegraph frequency fluctuations attributed to surface-oxide two-level defects: multiple unstable frequency positions at low power coalesced into one at higher power through motional narrowing, the dominant fluctuator's switching amplitude saturated with power, and its switching rate followed the power law of quasi-classical Landau–Zener transitions [6]. Acoustic-bandgap engineering that suppresses microwave-frequency phonons raised the relaxation time of strongly coupled defects by two orders of magnitude [7]. A structural-defect origin for gralmonium jumps should share these drive and phonon dependencies; a parity origin should not."
+        }
+      ],
+      "limitations": [
+        "The charging energy reported for gralmonium refers to the granular nanojunction as a whole; it is not established that single-electron charge changes of individual grains modulate the measured Josephson energy with the required amplitude.",
+        "Parity switching is typically observed in small aluminium islands and transmons where it can be fast; jumps lasting milliseconds to days may point to slow glassy rearrangements rather than electronic parity.",
+        "The 1e periodicity may be strongly renormalised or absent if the relevant grains are in a strongly charging, localised regime rather than a single well-defined island.",
+        "Gate control or a charge sensor was not part of the gralmonium experiment, so a parity mechanism must be tested prospectively on a new device.",
+        "The hypothesis does not specify whether the parity change occurs in the junction grains or in a nearby superconducting island, and the two may have different rates."
+      ],
+      "followups": [
+        "Does the gralmonium Josephson energy vary periodically with an applied gate voltage with period 1e, and do jump amplitudes match the charge dispersion expected from the grain charging energy?",
+        "Is the gralmonium jump rate enhanced when an on-chip photon source or particle-induced quasiparticle burst is injected, and suppressed by pair-breaking phonon shielding?",
+        "Do jumps occur simultaneously on two qubits that share the same granular nanojunction film, as expected for a common quasiparticle bath?",
+        "Can a granular-aluminium junction be deliberately used as a quasiparticle parity sensor for neighbouring conventional transmons?"
+      ],
+      "data_sources": [
+        "Zenodo and arXiv ancillary spectroscopy and time-series data from the gralmonium fluxonium study for jump-amplitude statistics",
+        "Published quasiparticle-burst time-series datasets for cross-correlation with junction jump times",
+        "Materials Project and AFLOW entries for aluminium grain-boundary and AlOx interface energies to classify candidate structural defects"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "superconducting qubits",
+        "fluxonium",
+        "quasiparticles",
+        "charge parity",
+        "granular aluminium"
+      ],
+      "related": [
+        "MAT-45-22",
+        "MAT-45-27"
+      ]
+    },
+    {
+      "id": "MAT-45-24",
+      "refs": [
+        "X21425",
+        "X20960",
+        "X25959",
+        "P02185",
+        "X16826",
+        "X18481",
+        "X05769",
+        "X14254"
+      ],
+      "title": "Higher-order topological hinge phonons as disorder-robust mechanical memories for superconducting qubits",
+      "card_short": "Topological hinge-mode phonon memory",
+      "card_text": "Superconducting qubits can write, gate and read quantum states stored in mechanical modes, and phononic crystals can confine modes to hinges by topology rather than mirrors. A phononic crystal patterned from the same aluminium film may hold hinge-localised phonons that outlive conventional acoustic cavities of equal frequency.",
+      "significance_if_true": "Quantum memories must beat the loss of the materials they are made from, and mechanical modes of superconducting aluminium already offer millisecond lifetimes and multi-mode storage in a compact footprint. If topological localisation suppresses the scattering and fabrication-disorder losses that afflict ordinary acoustic cavities, phononic crystals could supply many disorder-tolerant, multiplexable storage modes that a single transmon can address. This would connect higher-order topological matter, demonstrated for electrons, light and sound, to a practical quantum-hardware function.",
+      "conjecture": "A phononic crystal patterned from the same aluminium film as a transmon, with a bandgap around the qubit frequency and a higher-order topological phase, will localise phonons on one-dimensional hinges whose lifetimes exceed those of trivial cavity modes by at least an order of magnitude and resist deliberate fabrication disorder. One transmon can then gate and read this multi-mode memory.",
+      "summary": "Mechanical resonators are becoming a credible quantum platform alongside superconducting circuits. A transmon performed a universal gate set on a collection of mechanical modes, including controlled arbitrary-phase gates, and ran the quantum Fourier transform and period-finding algorithms on them [1]. A qubit dispersively coupled to a nanomechanical resonator measured phonon number non-destructively, resolved quantum jumps to the ground state and heralded single-phonon states with 85% fidelity [2]. Two qubits characterised a phononic beam splitter and observed two-phonon interference with single phonons [3]. Such modes are ordinary localised modes, limited by clamping loss, oxides and fabrication imperfections. In parallel, phononic crystals host topological bands: a chiral phononic crystal realised a higher-order Weyl semimetal with Fermi-arc surface states and hinge-arc states on one-dimensional boundaries [4], and photonic-crystal fibres guided topological supermodes over metre lengths, with a measured winding number, whose edge states first delocalised then relocalised under bending disorder [5]. Transmons impose acoustic bandgaps anyway: suppressing microwave-frequency phonons around the transmon frequency raised the relaxation time of strongly coupled defects by two orders of magnitude, beyond 5 ms [6], and a lossy surface-acoustic-wave bath reshaped a qubit's loss spectrum [7]. The new proposal unites these facts: pattern a phononic crystal from the qubit's own aluminium film, with its bandgap around the qubit frequency and its topological phase localising hinge modes, and let one transmon gate them. Confirmation: hinge-mode lifetimes exceed those of trivial modes at the same frequency by at least an order of magnitude and resist deliberate disorder.",
+      "evidence": [
+        {
+          "heading": "Mechanical modes as qubit memories",
+          "text": "An architecture for mechanical-resonator-based quantum computing used a superconducting qubit to perform quantum gates on a collection of mechanical modes, demonstrating a universal gate set of single-qubit gates and controlled arbitrary-phase gates and applying them to the quantum Fourier transform and period-finding algorithms [1]. A superconducting qubit dispersively coupled to a nanomechanical resonator performed repeated quantum non-demolition measurements of phonon number, heralding single-phonon states with 85% fidelity and observing quantum jumps between the resonator's first excited and ground states, with a mechanical lifetime of milliseconds and a dispersive shift of kilohertz per phonon [2]."
+        },
+        {
+          "heading": "Phononic circuits already work at the single-phonon level",
+          "text": "Two superconducting qubits were used to characterise a phononic beam splitter with single phonons, and the beam splitter was used to demonstrate two-phonon interference, a requirement for two-qubit gates in linear mechanical quantum computing [3]. Meanwhile, acoustic platforms still lack processors able to control several mechanical oscillators with a single qubit and the rapid non-demolition measurements needed for error correction [8], which places a premium on storage modes that are long-lived and easy to address."
+        },
+        {
+          "heading": "Topological phonons exist in designed crystals",
+          "text": "A higher-order Weyl semimetal was realised in a chiral phononic crystal with uniaxial screw symmetry, exhibiting coexisting chiral Fermi-arc states on two-dimensional surfaces and dispersive hinge-arc states on one-dimensional hinge boundaries that link the projections of the Weyl points [4]. In photonic-crystal fibres, topological supermodes were guided across multiple light-guiding cores over metre length scales, with a directly measured photonic winding number; bending first delocalised the edge states and then relocalised them through disorder [5]. These results show that topological boundary modes can be engineered in wave-guiding structures and that their response to disorder is measurable."
+        },
+        {
+          "heading": "The transmon imposes an acoustic bandgap anyway",
+          "text": "Phonons are double-edged for superconducting qubits: an acoustic bandgap suppressing microwave-frequency phonons around the transmon frequency raised the relaxation time of strongly coupled two-level defects by two orders of magnitude, with the longest T1 exceeding 5 ms [6], and coupling a qubit to a bath of lossy piezoelectric surface-acoustic-wave phonons shaped its loss spectrum and enabled dynamically stabilised superposition states [7]. A phononic crystal hosting topological hinge modes within such a bandgap would therefore serve the qubit's coherence and its memory at once."
+        }
+      ],
+      "limitations": [
+        "Topological localisation protects against scattering that respects the lattice symmetry, not against material dissipation; hinge modes in aluminium will still couple to surface oxides and two-level defects, the very loss channels that limit planar transmons.",
+        "Gigahertz phononic crystals require nanometre-scale features whose surfaces add loss; the total quality factor may be set by fabrication roughness rather than by mode topology.",
+        "The photonic-fibre results show that disorder can delocalise then relocalise topological states, so moderate disorder might not degrade hinge modes as predicted while strong disorder could destroy the gap entirely.",
+        "Hinge modes are extended along the hinge and may be hard to couple selectively to a single transmon without also exciting bulk or surface modes.",
+        "The analogy with photonic and electronic topological matter ignores that phonons in a thin aluminium film couple strongly to the substrate, providing an additional loss channel absent in suspended structures."
+      ],
+      "followups": [
+        "Do hinge-localised phonon modes in an aluminium higher-order topological phononic crystal show longer lifetimes than trivial cavity modes of equal frequency in the same film?",
+        "How do hinge-mode lifetimes respond to removing or displacing individual unit cells, and is the delocalise-then-relocalise sequence seen in photonic fibres reproduced for phonons?",
+        "Can a single transmon perform the gate set of the mechanical computing architecture on hinge modes with fidelities comparable to those achieved with conventional mechanical modes?",
+        "Is the phononic gap best designed around the qubit frequency or around the defect band, or can one gap serve both?"
+      ],
+      "data_sources": [
+        "Phononic band structures and elastic tensors for aluminium, silicon and sapphire from the Materials Project for designing acoustic bandgaps",
+        "Zenodo datasets from mechanical-resonator quantum experiments (phonon-number traces and lifetimes) for benchmarking hinge-mode lifetimes",
+        "Published phononic-crystal dispersion data for chiral higher-order Weyl crystals for finite-element model calibration"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "superconducting qubits",
+        "phononic crystals",
+        "topological states",
+        "quantum acoustics",
+        "quantum memory"
+      ],
+      "related": [
+        "MAT-45-19",
+        "MAT-45-27"
+      ]
+    },
+    {
+      "id": "MAT-45-25",
+      "refs": [
+        "X08891",
+        "X13208",
+        "X11096",
+        "X05913",
+        "X11039",
+        "H00908",
+        "X26010"
+      ],
+      "title": "A physical drift reference outperforms error-driven learning for calibrating superconducting error correction",
+      "card_short": "Feedforward calibration of drifting qubits",
+      "card_text": "Error-driven calibration adapts to drifting qubits much as the brain adapts to motor perturbations: implicitly, from errors, with a limit set by disturbance variance. Because part of the drift is mechanically periodic, predictable from the pulse-tube cycle, a direct physical reference should beat error-only learning.",
+      "significance_if_true": "Quantum algorithms of useful length will run while qubit parameters drift, and the current answer is to learn the drift from error-detection events or pause to recalibrate. If error-driven adaptation carries an intrinsic limit that grows with disturbance variance, part of the drift must be cancelled by measuring its physical cause rather than its syndrome shadow. Demonstrating this would shift continuous calibration toward sensor fusion with cheap room-temperature or on-chip references, and would define which drifts should never be left to learning alone.",
+      "conjecture": "Error-driven calibration of superconducting processors has an implicit adaptation limit that grows with drift variance, so a deterministic component such as pulse-tube-synchronous error bursts is only partly cancelled. Supplying a direct physical reference to that drift (pulse-tube phase, accelerometer or co-located spectator qubit) will cut drift-induced logical error more than longer training or larger models.",
+      "summary": "Calibration is becoming part of the quantum error-correction loop. On a superconducting processor, reinforcement learning gave the error-detection events of the surface code a dual role as a learning signal that continuously steered control parameters during computation, improving logical stability 3.5-fold against injected drift and reaching average logical error per cycle of 7.72(9) × 10^-4 for the surface code [1]. Model-free reinforcement learning also helped stabilise a logical qubit with coherence gain G = 2.27 ± 0.07 over all its imperfect components [2]; transformer decoders adapt from synthetic to experimental data with a limited sample budget [3]. All these methods learn a disturbance implicitly, through its effect on errors. Some disturbance is not stochastic: in highly coherent transmons, error measurements synchronised with the pulse-tube cooler showed that pulse-tube mechanical vibrations induce nonequilibrium dynamics and correlated bit flips [4], and rare correlated events limit repetition codes up to distance 29 on a 101-qubit processor [5]. Human motor learning faces a similar problem, and there the implicit route has a measured limit: adaptation saturates despite persistent residual errors, and residual errors grow when perturbation variance is high [6]. Spectator qubits sense a disturbance directly: cesium spectator qubits enabled mid-circuit correction of correlated phase errors on rubidium data qubits with real-time feedforward [7]. The hypothesis transfers the motor-learning result: if error-driven calibration behaves like implicit adaptation, its residual should scale with drift variance, and a physical reference should enable predictive cancellation. Confirmation: feedforward from pulse-tube phase cuts pulse-tube-locked logical error while error-only learning plateaus.",
+      "evidence": [
+        {
+          "heading": "Calibration is already learned from syndrome events",
+          "text": "A reinforcement-learning framework on a Willow superconducting processor gave error-detection events a dual role, correcting the logical state and serving as a learning signal that steered control parameters during computation. It improved the logical stability of the surface code 3.5-fold against injected drift and reached average logical error per cycle of 7.72(9) × 10^-4 for the surface code and 8.19(14) × 10^-3 for the colour code, with simulations of large codes carrying tens of thousands of control parameters [1]. Model-free reinforcement learning also contributed to a fully stabilised logical qubit whose coherence exceeded that of every imperfect component, with gain G = 2.27 ± 0.07 [2]."
+        },
+        {
+          "heading": "Learned decoders adapt from sparse real data",
+          "text": "A recurrent transformer-based neural decoder outperformed other state-of-the-art decoders on Google Sycamore processor data for distance-3 and distance-5 surface codes and kept its advantage in simulations up to distance 11 with realistic crosstalk and leakage, using soft readouts and leakage information; after training on approximate synthetic data it adapted to the unknown experimental error distribution using a limited budget of experimental samples [3]. Such adaptation is again driven by observed errors rather than by an independent measurement of the disturbance."
+        },
+        {
+          "heading": "Part of the disturbance is deterministic",
+          "text": "In transmons with lifetimes exceeding 0.4 ms, time-resolved error measurements synchronised with the pulse-tube cooler showed that mechanical vibrations from the pulse tube induce nonequilibrium dynamics in these highly coherent qubits and produce correlated bit-flip errors [4]. Independently, surface-code processors show logical performance limited by rare correlated error events, about once per hour or 3 × 10^9 cycles in repetition codes up to distance 29 [5]. A pulse-tube-locked component has a known phase, so it is predictable from a tachometer signal in a way that syndrome statistics alone reveal only slowly."
+        },
+        {
+          "heading": "An implicit limit in motor adaptation, and a sensor alternative",
+          "text": "In human sensorimotor adaptation, learning saturates during extended adaptation despite persistent residual errors, and the adaptation limit is not fixed: when perturbation variance is high, residual errors become larger [6]. If error-driven quantum calibration shares this variance-limited structure, then highly variable or deterministic-but-unmeasured disturbances will leave a residual. Spectator qubits offer a direct sensor: in an atom array, cesium spectator qubits enabled mid-circuit correction of correlated phase errors on rubidium data qubits through in-sequence readout, real-time processing and feedforward operations [7]."
+        }
+      ],
+      "limitations": [
+        "The pulse-tube-locked correlated errors were found in ultra-coherent transmons and may contribute negligibly to logical errors on processors where readout and gate errors dominate.",
+        "The drift injected in the reinforcement-learning experiment was deliberate and may not resemble physical drift; a feedforward reference could be miscalibrated over time or itself be noisy.",
+        "The motor-adaptation analogy is functional, not mechanistic: the variance dependence concerns human behaviour and does not guarantee an analogous property in reinforcement-learning controllers.",
+        "A cryostat tachometer or accelerometer signal may correlate only loosely with qubit-frequency drift because the coupling path from mechanics to chip to defect is not linear or time-invariant.",
+        "Feedforward from spectator qubits adds hardware and measurement backaction, and spectator qubits themselves drift and relax."
+      ],
+      "followups": [
+        "Does the residual logical error of an error-only-trained controller increase systematically with the variance of injected drift, as motor adaptation does?",
+        "Is residual logical error phase-locked to the pulse-tube cycle, and does adding pulse-tube phase as an input reduce it beyond what longer training achieves?",
+        "Which gives lower logical error: feedforward from a cryostat accelerometer, from a co-located spectator transmon, or from the syndrome stream alone?",
+        "Should calibration reference signals be included only during deterministic drift episodes, or continuously?"
+      ],
+      "data_sources": [
+        "Google Quantum AI Willow surface-code calibration and reinforcement-learning control data releases (Zenodo) for reanalysis of drift time series",
+        "Open IBM Quantum backend calibration histories (T1, T2, frequencies, gate errors over time) for extracting drift variance and periodicity",
+        "Published time-resolved error traces synchronised with pulse-tube operation for phase-locking analysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "superconducting qubits",
+        "calibration",
+        "reinforcement learning",
+        "correlated errors",
+        "quantum control"
+      ],
+      "bridge": "Brain, Mind & Behaviour: implicit error memory limiting sensorimotor adaptation (H00908)",
+      "related": [
+        "MAT-45-19",
+        "MAT-45-26"
+      ]
+    },
+    {
+      "id": "MAT-45-26",
+      "refs": [
+        "X11853",
+        "X10737",
+        "X15472",
+        "X11039",
+        "X15144",
+        "X05913",
+        "X16244",
+        "X26010"
+      ],
+      "title": "Correlated phase bursts in ancilla transmons may cap repetition-coded cat-qubit memories",
+      "card_short": "What limits cat-qubit repetition codes",
+      "card_text": "Cat qubits make bit flips rare and push errors onto phase flips, which a repetition code of transmon ancillas corrects. The residual logical error of about 1.65% per cycle may come not from independent phase flips but from bursts that dephase many ancillas at once, requiring ancillas that are protected or monitored.",
+      "significance_if_true": "Noise-biased bosonic qubits promise a large reduction in hardware if their remaining errors are corrected by a simple repetition code. If that code is limited by correlated ancilla dephasing rather than by independent cat-qubit phase flips, reaching larger distances requires ancillas that are themselves noise-biased or monitored, and the design of the next concatenated demonstrations changes materially. It would also connect two communities that rarely meet: biased-noise bosonic codes and the correlated-error physics of superconducting substrates.",
+      "conjecture": "In repetition-coded cat-qubit memories, the residual logical error of about 1.65% per cycle is dominated by common-mode phase errors of the transmon ancillas during phonon or quasiparticle bursts, not by independent ancilla phase flips. Logical errors should then cluster in time and across neighbouring cat qubits, and spectator-qubit monitoring or a different ancilla species should lower logical error.",
+      "summary": "Noise-biased qubits aim to make the dominant error channel the one that is cheap to correct. In a superconducting circuit, a cat qubit achieved bit-flip times exceeding 10 s, with phase-flip times greater than 490 ns; superposition states were prepared, imaged and phase-controlled without breaking bit-flip protection [1]. Concatenating cat qubits with an outer repetition code of distance 5, using ancilla transmons for syndrome measurement, gave a logical memory whose phase-flip-correcting code operated below threshold: minimum logical error per cycle averaged 1.75(2)% for distance-3 and 1.65(3)% for distance-5 sections, with logical bit-flip error falling with cat mean photon number via a noise-biased cat–transmon controlled-X gate [2]. Autonomous dissipation can also stabilise cat-like cavity states against single-photon loss [3]. The working assumption is that residual logical errors are independent phase flips of cat qubits. Three facts suggest otherwise. The outer code is a repetition code, and on conventional superconducting hardware repetition codes up to distance 29 are limited by rare correlated events occurring roughly once per hour [4]. The ancillas are transmons, exposed to ionising-particle-induced phonon-mediated quasiparticles across a millimetre-scale chip [5], pulse-tube-induced correlated bit flips [6], and two-level-defect telegraph jitter [7]. And mid-circuit correction of correlated phase errors with spectator qubits is established in neutral-atom arrays [8]. The new claim is that ancilla phase bursts, not independent flips, set the 1.65% plateau, the near-equality of distance-3 and distance-5 logical error being a signature of correlated noise. Confirmation: logical errors cluster at burst times and correlate across nearby cat qubits.",
+      "evidence": [
+        {
+          "heading": "Cat qubits and their concatenated memory",
+          "text": "In a superconducting circuit, a cat qubit achieved bit-flip times exceeding 10 s, four orders of magnitude better than previous implementations, with phase-flip times greater than 490 ns; superposition states were prepared, imaged and phase-controlled without breaking bit-flip protection [1]. A logical qubit memory was then built from cat qubits concatenated with a repetition code using ancilla transmons, distance 5, which operated below threshold. Logical bit-flip error fell with increasing cat mean photon number via a noise-biased cat–transmon controlled-X gate, and minimum measured logical error per cycle averaged 1.75(2)% for distance-3 and 1.65(3)% for distance-5 sections [2]."
+        },
+        {
+          "heading": "Autonomous protection handles single-photon loss",
+          "text": "Encoding a logical qubit in Schrödinger-cat-like multiphoton states of a superconducting cavity, with a corrective dissipation process that stabilises photon-number parity using continuous-wave fields only, autonomously corrected single-photon-loss errors and boosted coherence time by more than a factor of two, without high-fidelity readout or fast digital feedback [3]. Protection of the cat manifold itself is thus passive; the active part of the concatenated architecture is the repetition code and its ancillas."
+        },
+        {
+          "heading": "Repetition codes on superconducting hardware meet bursts",
+          "text": "On superconducting surface-code processors, repetition codes run up to distance 29 had logical performance limited by rare correlated error events, occurring about once per hour or 3 × 10^9 cycles, even though the surface code itself suppressed logical error by Λ = 2.14 ± 0.02 per two units of distance [4]. Candidate mechanisms acting on transmon ancillas include γ-ray and cosmic-ray impacts that generate phonon-mediated quasiparticles and transient relaxation-time dips across a millimetre-scale chip [5], pulse-tube mechanical vibrations that induce nonequilibrium dynamics and correlated bit-flip errors in highly coherent qubits [6], and surface-oxide two-level defects producing random telegraph frequency jitter [7]."
+        },
+        {
+          "heading": "Spectator correction exists in another platform",
+          "text": "In a neutral-atom array, cesium spectator qubits enabled mid-circuit correction of correlated phase errors on rubidium data qubits by combining in-sequence readout, data processing and feedforward operations, suppressing the correlated errors within the circuit [8]. The protocol is described as broadly applicable to quantum information platforms. Transferring it to superconducting cat-qubit memories would require spectator transmons or cavities that track the ancilla frequency drift and a decoder that treats flagged cycles as erasures."
+        }
+      ],
+      "limitations": [
+        "The cat-qubit phase-flip time of about 490 ns is short compared with a microsecond-scale cycle, so independent cat phase flips may already dominate the 1.65% logical error without any ancilla correlation.",
+        "Logical error per cycle depends on the specific stabiliser circuit, the cat–transmon controlled-X gate and the readout; crosstalk during gates or heating from the ancillas could mimic burst behaviour.",
+        "The correlated events were observed on different processors and designs, and their rate per qubit may be far below the cat-memory logical error rate.",
+        "Replacing transmon ancillas with a bosonic ancilla species may introduce its own correlated errors, such as common photon-loss events or shared pump noise.",
+        "Mid-circuit erasure flagging requires that bursts leave a detectable signature; pure phase excursions of ancillas are visible only through the syndromes they corrupt."
+      ],
+      "followups": [
+        "Are logical error events in the distance-5 cat memory temporally clustered after ionising-particle or mechanical-burst events, and correlated between neighbouring cat qubits?",
+        "Does the logical error per cycle scale with code distance once burst-affected cycles are flagged and treated as erasures?",
+        "How does logical error depend on the number of ancillas active per cycle, which would separate common-mode ancilla dephasing from independent cat phase flips?",
+        "Does a spectator-qubit feedforward correction applied to the ancillas improve the cat memory?"
+      ],
+      "data_sources": [
+        "Zenodo and arXiv ancillary data from concatenated cat-qubit experiments (syndrome records and cycle-resolved logical error)",
+        "Published time-resolved correlated-error datasets from superconducting processors for burst-template matching",
+        "Open processor calibration histories (IBM Quantum, Google Quantum AI) for transmon frequency and dephasing drift statistics"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "cat qubits",
+        "bosonic codes",
+        "quantum error correction",
+        "correlated errors",
+        "superconducting qubits"
+      ],
+      "related": [
+        "MAT-45-21",
+        "MAT-45-25"
+      ]
+    },
+    {
+      "id": "MAT-45-27",
+      "refs": [
+        "X05913",
+        "X09795",
+        "X15144",
+        "X18551",
+        "X25978",
+        "P01538",
+        "X18481"
+      ],
+      "title": "Single-vortex hopping near junctions drives residual lifetime bursts in millisecond transmons",
+      "card_short": "Vortex hopping as a burst source",
+      "card_text": "Transmons with lifetimes near a millisecond still show fluctuating lifetimes and bursts of correlated errors, cause unresolved. Individual magnetic vortices trapped in the film near junctions are discrete, mobile heat sources when they hop; they may cause the bursts and should be removable by field cooling and geometry.",
+      "significance_if_true": "Even after materials improvements, the best transmons show lifetime fluctuations and pulse-tube-synchronised error bursts not fully explained by two-level defects, charge noise or ionising radiation. If a single vortex hopping near a junction is the culprit, the remedy is geometric and procedural, such as field cooling in reduced residual field, wider junction-to-edge distances and vortex traps, rather than chemical. It would also connect the physics of vortices in nanostructured superconductors to qubit reliability and explain why nominally identical devices differ in burst statistics.",
+      "conjecture": "In transmons with dielectric loss minimised (T1 above 0.4 ms), part of the residual lifetime fluctuation and pulse-tube-synchronised bursts arises from individual vortices hopping between pinning sites near the junction or SQUID loop. Each hop shifts loop flux and dissipates local heat, producing a transient relaxation dip; devices cooled in near-zero field with wider junction-to-edge spacing should burst less.",
+      "summary": "The best transmons now average 0.2 ms lifetimes, exceeding 0.4 ms in their better moments with quality factors above 10 million, yet they fluctuate: time-resolved error measurements synchronised with the pulse-tube cooler show that pulse-tube vibrations induce nonequilibrium dynamics and correlated bit-flip errors in these highly coherent qubits [1]. Tantalum-on-silicon transmons reach T1 up to 1.68 ms and quality factors of 2.5 × 10^7, with the Josephson junction now a residual source of decoherence [2]. Ionising-particle impacts separately create charge jumps and transient relaxation dips across chips via phonon-mediated quasiparticles [3]. None identifies the transducer that turns a mechanical or thermal disturbance into qubit errors. Superconducting vortex physics offers a discrete candidate. A single vortex trapped in a field-cooled aluminium nanosquare could be expelled on demand with a nanosecond current pulse, and nanothermometry measured the heat dissipated in that expulsion; the geometry was proposed as a nanoscale nonvolatile memory cell [4]. Scanning SQUID magnetometry of Ba1-xKxFe2As2 found mobile, manipulable objects carrying only part of a flux quantum, with magnitude varying continuously with temperature [5]. In ultrathin YBCO, Pearl vortices gave a resonator terahertz superinductance and impedance exceeding the quantum resistance by 33% [6]. The new proposal is that residual lifetime fluctuations and mechanical bursts of millisecond transmons are signatures of individual vortex hops, each a discrete heat-and-flux event. Confirmation: burst rate and lifetime variance should collapse in devices cooled in reduced residual field with vortices trapped away from junctions.",
+      "evidence": [
+        {
+          "heading": "Millisecond transmons fluctuate and burst",
+          "text": "Long-lived superconducting transmon qubits were realised with lifetimes averaging 0.2 ms and exceeding 0.4 ms, corresponding to quality factors above 5 million and 10 million, but their lifetimes fluctuated. Time-resolved error measurements synchronised with the operation of the pulse tube cooler in the dilution refrigerator showed that mechanical vibrations from the pulse tube induce nonequilibrium dynamics in these highly coherent qubits and lead to correlated bit-flip errors [1]. Tantalum-on-high-resistivity-silicon transmons reached T1 up to 1.68 ms and maximum Q of 2.5 × 10^7, with junction-related decoherence emerging once dielectric loss was removed [2]."
+        },
+        {
+          "heading": "A single vortex is a discrete heat-and-flux event",
+          "text": "In a device called the Single Vortex Box, a vortex trapped in a field-cooled aluminium nanosquare could be expelled on demand with a nanosecond electrical current pulse. Time-resolving nanothermometry measured the heat dissipated in this elementary expulsion event, linking the thermodynamics of vortex motion to hotspot formation in superconducting nanowire single-photon detectors; the authors proposed the geometry as a nanoscale nonvolatile memory cell with subnanosecond write and read [4]. Each hop of a vortex between pinning sites is therefore a local, discrete release of heat, which in a qubit film would briefly elevate the local quasiparticle population or defect relaxation."
+        },
+        {
+          "heading": "Vortices are mobile and fractional in some superconductors",
+          "text": "Scanning SQUID magnetometry of the hole-overdoped superconductor Ba1-xKxFe2As2 (x = 0.77) revealed isolated objects carrying only part of a flux quantum, with a magnitude varying continuously with temperature; the objects were mobile and manipulable and were interpreted as vortices with non-universally quantised flux in a multicomponent superconductor [5]. In ultrathin YBCO films at the Pearl length scale, the vortex field extends to the Pearl length and screening supercurrents were stretched from the London penetration depth to 14 times that length in a metamaterial resonator, giving terahertz superinductance and impedance exceeding the quantum resistance limit by 33% [6]. Vortices in thin superconducting films are thus movable, flux-carrying degrees of freedom."
+        },
+        {
+          "heading": "Alternative transducers set the discriminator",
+          "text": "Ionising radiation is an established route to correlated bursts: γ-ray and cosmic-ray impacts in the substrate produced charge jumps and transient relaxation-time reductions across a millimetre-scale chip, attributed to phonon-mediated quasiparticle generation [3]. Phononic coupling is another: an acoustic bandgap suppressing microwave-frequency phonons around the transmon frequency raised the relaxation time of strongly coupled two-level defects by two orders of magnitude, with longest T1 above 5 ms [7]. A vortex mechanism is distinguished from these by its dependence on residual magnetic field during cool-down and on junction proximity, and by the discrete, telegraphic time signature of individual hops."
+        }
+      ],
+      "limitations": [
+        "Transmons are only weakly flux-sensitive, so a vortex hop outside the SQUID loop would affect the qubit mainly through local heat or defect relaxation rather than directly through flux; the predicted effect size is therefore uncertain.",
+        "Pulse-tube vibrations are low-frequency disturbances and may couple to qubits through defects or mechanical strain without any vortex motion; correlation with pulse-tube phase does not imply vortices.",
+        "Modern devices are cooled in magnetically shielded environments in near-zero field, so the equilibrium vortex density may already be negligible; the hypothesis would then apply only to devices with incomplete flux expulsion.",
+        "Residual lifetime fluctuation can be explained by two-level-system spectral diffusion and by ionising-particle bursts, leaving little variance for vortices to account for.",
+        "Mechanical shocks from the pulse tube could themselves release pinned vortices, making vortex motion a consequence rather than the primary cause."
+      ],
+      "followups": [
+        "Does the amplitude of lifetime fluctuation and the rate of pulse-tube-synchronised bursts decrease monotonically with the residual field present during cool-down?",
+        "Does deliberate vortex injection near the junction produce telegraphic relaxation dips with the same duration and amplitude distribution as natural bursts?",
+        "Do two qubits sharing a capacitor pad but having separate junctions show correlated bursts, and does the correlation fall when a vortex trap is placed between them?",
+        "Can the vortex density near junctions be measured independently, for example with a scanning SQUID, and related to burst statistics device by device?"
+      ],
+      "data_sources": [
+        "Published time-resolved T1 and error traces from pulse-tube-synchronised transmon measurements for burst-shape and click-statistics analysis",
+        "Scanning SQUID vortex-imaging datasets from iron-based and thin-film superconductors for pinning-energy statistics",
+        "Open processor calibration histories (T1 time series) to look for telegraphic dips and compare with cooldown residual-field records",
+        "Materials Project and published superconducting parameters (London penetration depth, coherence length, lower critical field) for aluminium, tantalum and YBCO thin films"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "superconducting qubits",
+        "vortices",
+        "correlated errors",
+        "thin-film superconductors",
+        "coherence"
+      ],
+      "related": [
+        "MAT-45-19",
+        "MAT-45-23"
+      ]
+    }
+  ]
+}

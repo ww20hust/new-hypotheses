@@ -1,0 +1,441 @@
+{
+  "chapter": "materials-by-design",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MAT-43-10",
+      "refs": ["X09225", "X26890", "P00213", "P00488", "P00596", "T00647", "T00404", "T02729", "T02458"],
+      "title": "Closed-loop screening hides untested candidates; positive-unlabeled corrections restore discovery yield",
+      "card_short": "Untested is not failed in closed-loop screens",
+      "card_text": "Closed-loop campaigns label only the candidates they choose and treat the rest as failures. Because optimizers pick candidates they expect to succeed, the unlabeled region is enriched for untested hits; positive-unlabeled learning, developed for biology, can recover them.",
+      "significance_if_true": "Data-driven materials discovery now proposes millions of candidates, yet only a vanishing fraction is ever made or measured. If the labels such campaigns produce are shaped by the optimizer's own choices, reported hit rates, stopping rules and yield estimates are all biased, and regions of design space may be abandoned for lack of evidence. A correction that recovers unbiased yield estimates from existing campaign logs would change how closed-loop screens are trained, stopped and compared, without a single additional experiment.",
+      "conjecture": "In closed-loop materials campaigns, treating untested candidates as negatives rather than as unlabeled systematically biases yield estimates and triggers premature convergence; a positive-unlabeled correction estimated from the campaign's own log predicts a higher hit rate in the unexplored region and selects experiments with a higher success rate than the naive acquisition function.",
+      "summary": "Closed-loop and active-learning campaigns are now a flagship of materials by design. An autonomous framework combined active learning, quantum modelling and automated fabrication to find a perovskite passivation molecule, 5-(aminomethyl)nicotinonitrile hydroiodide, reaching a certified maximum-power-point efficiency of 27.18% in small cells [1]. Active learning over a vast compositional space characterized 17 new alloys and identified two high-entropy Invars with thermal expansion near 2x10^-6 per kelvin at 300 K [2]. An experiment-learning cycle evaluated only 11 of 520 possible covalent organic frameworks and found one with a photoluminescence quantum yield of 41.3% [3]. Bayesian optimization explored 107 of 4,500 reaction conditions (2.4%) to match iridium catalysts with organic photocatalysts [4]. In each case the labels come from candidates the model judged promising.\n\nThat is efficient only if the labels are representative. Deep mutational scanning shares the problem that most sequences are never measured; positive-unlabeled learning was developed for this setting and validated across ten large sequence-function datasets [6]. Studies of ML-assisted directed evolution warn that strong baselines and extrapolation pitfalls can make results look better than they are [7], and external-validation work lists bias, data leakage and dataset shift among the reasons models fail out of sample [8]. In chemistry, a statistically rigorous analysis of 39,000+ high-throughput reactions explicitly exposed dataset bias [5]. The claim advanced here is that closed-loop selection makes missing labels non-random by construction: the optimizer starves the regions where its uncertainty is highest.\n\nConfirmation would come from re-analysing published campaign logs and, decisively, from a prospective test: rank the next batch with a PU-corrected acquisition function and compare hit rates with the naive ranking at matched budget.",
+      "evidence": [
+        {
+          "heading": "Only a sliver of the space gets a label",
+          "text": "In four documented closed-loop campaigns the fraction of the design space that receives a label is tiny. An autonomous platform for perovskite solar cells combined active learning and quantum modelling with an automated fabrication line, discovering the passivator 5ANI and reaching 27.22% power conversion efficiency (certified maximum-power-point 27.18%) with 98.7% retention after 1,200 h [1]. Active learning for high-entropy Invar alloys processed 17 new alloys out of millions of possible compositions, yielding two with thermal expansion around 2x10^-6 per kelvin at 300 K [2]. An iterative experiment-learning cycle tested 11 of 520 amine-aldehyde combinations to find a fluorescent covalent organic framework with 41.3% quantum yield [3]. Bayesian optimization explored 107 of 4,500 reaction conditions (2.4%) for organic metallophotocatalysts [4]. In every case the measured label is the optimizer's own pick."
+        },
+        {
+          "heading": "Absent negatives are a recognized bias",
+          "text": "High-throughput experimentation and biology both carry structure in what goes unmeasured. A framework for analysing high-throughput experimentation data disclosed 39,000+ previously proprietary reactions and showed statistically significant hidden relationships between reaction components and outcomes, while identifying dataset bias and reaction spaces that need further study [5]. In deep mutational scanning most sequences are not assayed, and the absence of negative examples is treated as a formal problem: positive-unlabeled learning showed strong predictive performance across ten large-scale sequence-function datasets [6]. Multi-protein training on deep mutational scanning data also uncovered unexpectedly strong baselines and pitfalls of machine-learning-assisted directed evolution [7]. External validation across independent datasets is stricter than internal splits and guards against illusory generalizability, bias, data leakage and dataset shift [8]."
+        },
+        {
+          "heading": "What the correction predicts and how to test it",
+          "text": "If untested candidates were exchangeable with tested ones, a calibrated model would be unbiased without correction. The hypothesis states they are not: closed-loop acquisition selects on predicted merit, so the unlabeled pool is enriched in candidates whose true probability of success the model underestimates. Two observations would confirm it. First, in campaign logs from [1,2,3,4], the success probability predicted by the optimizer for the unlabeled pool should be lower than the positive-unlabeled estimate obtained from the labeled hits and the covariate distribution of tested and untested candidates. Second, a prospective batch chosen by PU-corrected acquisition should beat the naive batch at equal experimental budget, in the same way that uncertainty-calibrated language-model optimizers were reported to match Bayesian optimization with over 40% fewer experiments across 23 tasks [9]."
+        }
+      ],
+      "limitations": [
+        "Positive-unlabeled theory usually assumes labels are missing at random given observed features. Closed-loop selection depends on the model's unobserved uncertainty and on practical constraints such as precursor availability, so propensity-based corrections can still be biased.",
+        "Many untested candidates are untestable in practice (insoluble, unstable, outside furnace or glovebox limits). A high PU-estimated hit rate in the unlabeled region may then describe an ideal experiment, not the next one.",
+        "Recorded hits are verified by different assays and thresholds across campaigns; label noise from this heterogeneity can mimic or mask selection bias.",
+        "For Gaussian-process Bayesian optimization with calibrated variances the bias may be small; the effect should be largest for classifier-based virtual screens with hard labels and should be tested there first."
+      ],
+      "followups": [
+        "Prospectively compare PU-corrected and naive acquisition on a small perovskite passivator or alloy library with known synthesizability.",
+        "Simulate closed-loop campaigns on a ground-truth dataset to measure how bias in yield estimates scales with the fraction of space tested.",
+        "Test whether reported convergence of closed-loop campaigns coincides with the optimizer assigning low value to the unlabeled region."
+      ],
+      "data_sources": [
+        "Campaign logs and datasets released with closed-loop studies: perovskite passivators [1], high-entropy Invar alloys [2], covalent organic frameworks [3], metallophotocatalyst formulations [4].",
+        "Materials Project: computed inorganic structures and properties used as a candidate space for high-throughput screening.",
+        "MaveDB and ProteinGym: deep mutational scanning datasets containing unmeasured variants.",
+        "High-throughput experimentation reaction datasets of the kind analysed in [5]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["high-throughput screening", "active learning", "positive-unlabeled learning", "selection bias", "materials discovery"],
+      "bridge": "Biomedicine: positive-unlabeled learning for deep mutational scanning",
+      "related": ["MAT-43-18"]
+    },
+    {
+      "id": "MAT-43-11",
+      "refs": ["P01548", "X16562", "P00247", "P01749", "P01764", "P01235", "K00183", "P02967"],
+      "title": "Screening ranks as-made catalyst surfaces; operando reconstruction inverts ranks for segregating oxides",
+      "card_short": "Operando state inverts screening",
+      "card_text": "Screening and machine-learned descriptors score the catalyst as synthesized. Under reaction, Ba, Ni or Cu cations can segregate, dissolve or reconstruct into a different working phase. For such oxides the screening rank order should invert between static and operando descriptors.",
+      "significance_if_true": "Catalyst discovery now screens thousands of oxide compositions computationally and with active learning. If, for a large class of oxides, the working surface is a reconstructed or segregated phase rather than the as-made termination, then descriptor-based screening ranks the wrong structure and its conclusions about composition-activity trends are systematically displaced. The practical consequence would be a modified screening score, adding a computable segregation or reconstruction term, that predicts measured activity better and directs experiments to compositions whose active phase actually forms.",
+      "conjecture": "For oxide catalysts whose active site is a segregated or reconstructed phase, descriptors computed on the as-synthesized termination misrank activity; adding a computed surface-segregation term evaluated at operating chemical potential (for Ba, Cu or Ni) reverses the top-ranked candidates and predicts measured activity better than bulk or static-surface descriptors.",
+      "summary": "Descriptors such as adsorption energies have rationalized electrocatalysis and guided catalyst design [7], and high-throughput screening inherits the premise that candidates should be scored on the as-synthesized structure. Operando studies now show that this premise can fail. During electrochemical nitrate reduction, Cu2O cubes evolve into distinct motifs depending on applied potential and chemical environment, and Cu2O stays kinetically stabilized beside metallic copper under moderately reductive conditions because surface hydroxide forms [1]. On Ba-containing perovskites, BaO and BaO2 segregate to the surface, cycle by forming and decomposing BaO2, and raise activity by tens of times relative to the perovskite B-site [2]. A long-lived NiOOH phase carrying Ni4+ and a Ni-O-O-Ni2 motif evolves oxygen spontaneously in water for minutes without applied potential [3]. Even exsolution is governed by surface space-charge regions that can passivate the surface and retard nickel release from SrTi0.9Nb0.05Ni0.05O3-delta [4].\n\nThe new element is a quantitative claim about screening: the inversion should be predictable. A segregation or phase-conversion energy computed versus oxygen chemical potential or electrode potential should identify which screened compositions lose their as-made termination. That term is absent from active-learning campaigns on perovskite oxides [5], from cross-material co-descriptor models trained on single-atom catalysts and bulk perovskite oxides [6], and from static descriptors for single-site alloys [8].\n\nA test is straightforward on an existing composition series: compute static and operando descriptors for each candidate, measure activity under working conditions, and ask which descriptor reproduces the measured rank order.",
+      "evidence": [
+        {
+          "heading": "The working surface is not the as-made surface",
+          "text": "Correlated operando microscopy and spectroscopy of well-defined Cu2O cubes under nitrate electroreduction showed that distinct catalyst motifs form depending on applied potential and chemical environment; matching timescales across operando microscopies and spectroscopies showed that Cu2O is kinetically stabilized alongside metallic copper for extended periods under moderately reductive conditions because surface hydroxide forms, and that electrolyte-catalyst interactions influence ammonia selectivity [1]. On Ba-containing perovskites, BaO and BaO2 segregate at the surface and participate in oxygen activation by forming and decomposing BaO2; adding barium oxides increased catalytic activity tens of times, and BaO and BaO2 were more active than the perovskite B-site for oxygen reduction and evolution, respectively [2]. A long-lived NiOOH phase with abundant Ni4+ and a stable Ni-O-O-Ni2 motif even evolves oxygen spontaneously in pure water for several minutes [3]."
+        },
+        {
+          "heading": "Exsolution and screening still assume static structures",
+          "text": "Space-charge effects control exsolution too: for SrTi0.9Nb0.05Ni0.05O3-delta, electrostatic interaction of dopants with surface space-charge regions formed upon thermal oxidation strongly passivates the surface and retards exsolution of nickel, and the response can be tuned by engineering surface chemistry [4]. Yet screening models continue to score as-made structures. Active learning on small datasets, supplemented with structural-characterization data, identified a four-metal perovskite oxide with an intrinsic overpotential of 391 mV at 10 mA cm-2 [5]. A cross-material model built from single-atom catalysts on carbon and bulk perovskite oxides predicted oxygen-evolution activity for the previously untrained class of single atoms on perovskite oxides [6]. A degree-of-isolation descriptor ranks PtM single-site alloys for propane dehydrogenation in a volcano-shaped plot [8], and the theory-experiment framework behind such trends rests on adsorption energies of ideal surfaces [7]."
+        },
+        {
+          "heading": "Predicted inversion and decisive test",
+          "text": "The conjecture is that for the segregating subset of oxides the rank order of measured activity follows an operando descriptor, while for the non-segregating subset static descriptors suffice. A decisive test uses one composition series, for example Ba-containing perovskite oxides or Cu-based oxides, measured under identical working conditions. For each member, compute (i) a static descriptor on the as-made termination and (ii) a segregation or phase-conversion energy at the operating oxygen chemical potential or electrode potential. The hypothesis predicts that the operando term gives a higher rank correlation with measured activity and that the largest rank inversions relative to the static ranking concentrate among the most negative segregation energies. A null result, that static descriptors rank activity equally well, would falsify it."
+        }
+      ],
+      "limitations": [
+        "The operando state is history-dependent: potential, time and electrolyte all matter, so no single equilibrium descriptor can capture motifs that differ with reaction conditions.",
+        "Beam or X-ray exposure during operando measurement can itself induce segregation and reduction, so reported working phases may partly be probe artifacts.",
+        "For oxides that are stable under reaction, static adsorption descriptors will remain accurate; the hypothesis is bounded to the segregating subset, and defining that subset is part of the claim.",
+        "Activity differences among screened compositions may be smaller than batch-to-batch reproducibility, so only top-ranked candidates should be used for a rank-inversion test."
+      ],
+      "followups": [
+        "Measure operando X-ray absorption and Raman spectra across a Ba-substituted perovskite series and compare with computed segregation energies.",
+        "Add a computed segregation term to the shortlist from the active-learning campaign in [5] and test the re-ranked candidates.",
+        "Test whether reconstruction-resistant dopants are those with high exsolution or segregation barriers.",
+        "Check whether descriptors trained on operando-resolved datasets give co-descriptors different from those in [6]."
+      ],
+      "data_sources": [
+        "Materials Project: computed formation and surface energies for perovskite oxides and Cu oxides.",
+        "NOMAD: archived operando spectroscopy and computational datasets for catalysis.",
+        "Catalysis-Hub: adsorption energies on oxide and metal surfaces.",
+        "Published operando X-ray absorption, Raman and electrochemical datasets from [1,2,3]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["catalyst design", "operando spectroscopy", "surface segregation", "high-throughput screening", "perovskite oxides"]
+    },
+    {
+      "id": "MAT-43-12",
+      "refs": ["P01159", "P01528", "X12953", "X10290", "X26890", "X05314", "P01227"],
+      "title": "Composition-only alloy screens invert the oxygen effect in additively manufactured titanium alloys",
+      "card_short": "Processing inverts the Ti-O map",
+      "card_text": "Oxygen is an embrittler in conventional titanium, yet laser powder-bed fusion alloys use oxygen to gain strength while keeping ductility. Screens trained on conventionally processed alloys predict the wrong sign and deprioritise the compositions additive manufacturing makes best.",
+      "significance_if_true": "Alloy design increasingly relies on literature-mined and computed composition-property data, which come overwhelmingly from ingot metallurgy, casting and wrought processing. If processing flips the sign of a key element's effect, as it appears to for oxygen in titanium, then composition-only screens systematically misprice abundant elements and overlook the best additive-manufacturing alloys. Process-aware screening would change which chemistries are pursued for laser powder-bed fusion and clarify when non-equilibrium microstructures, not composition, are the real design variable.",
+      "conjecture": "In titanium-oxygen alloys the oxygen effect on ductility reverses sign between conventional processing and laser powder-bed fusion; a composition-only screen trained on conventionally processed alloys therefore deprioritises the compositions that are strongest and most ductile under additive manufacturing, whereas a screen that includes a processing descriptor (cooling rate or oxygen site occupancy) recovers them among the top candidates.",
+      "summary": "Titanium alloy design has long treated oxygen as an embrittler. Recent additive-manufacturing work contradicts that rule. Integrating alloy design with process design yielded a series of titanium-oxygen-iron compositions with outstanding tensile properties, using oxygen and iron to overcome the embrittling effect of oxygen and the microsegregation of iron [3]. Laser powder-bed fusion of a Ti-0.67 wt% O alloy produced a coherent nanoscale face-centred cubic titanium phase inside the hexagonal matrix, with an ultimate tensile strength of 1,119.3 +/- 29.2 MPa at 23.3 +/- 1.9% ductility, by exploiting powder oxide-layer thickness and rapid cooling [2]. Composition and processing parameters were jointly optimized by high-throughput experiments and machine learning to obtain sub-10-nm stacking bands and a yield strength near 1.5 GPa [1].\n\nThe tension is with how screens are built. Alloy discovery mostly maps composition, sometimes electronic structure, to property. Machine learning designed Fe35Ni29Co21Al12Ta3 with 1.8 GPa yield strength and 25% uniform elongation via coherent L12 nanoprecipitates and incoherent B2 particles [4]; active learning searched composition space for Invar alloys [5]; text mining of 6.4 million abstracts screens 2.6 million candidate high-entropy alloys by element context similarity [6]. Processing enters such maps only implicitly, through the data that happen to exist.\n\nThe new claim is that this omission is not minor for additive manufacturing. Oxygen sits on interstitial sites, and rapid solidification and thermal cycling decide whether it embrittles, forms a coherent allotropic phase or enters oxide particles. A convention-trained model should therefore extrapolate the wrong sign. The test is leave-processing-out validation: train on conventional Ti-O data, predict additive-manufacturing outcomes, then add a cooling-rate or site-occupancy term and check whether the ranking is restored.",
+      "evidence": [
+        {
+          "heading": "Oxygen embrittles yet strengthens additively made titanium",
+          "text": "Textbook titanium metallurgy treats oxygen as an embrittler, described in [3] as the kryptonite to titanium, and iron as prone to microsegregation. Integrating alloy design with additive-manufacturing process design overcame both and produced titanium-oxygen-iron compositions with outstanding tensile properties from abundant elements [3]. A lean dual-phase titanium-oxygen alloy made by laser powder-bed fusion, containing 0.67 wt% oxygen, exploits tailored oxide-layer thickness of the powders and rapid cooling to embed a coherent nanoscale face-centred cubic titanium phase in the hexagonal matrix, reaching an ultimate tensile strength of 1,119.3 +/- 29.2 MPa at 23.3 +/- 1.9% ductility [2]. Joint optimization of composition and processing by high-throughput experiments and machine learning produced sub-10-nm stacking bands, a yield strength of about 1.5 GPa, an ultimate strength above 1.7 GPa and uniform elongation near 7.5% [1]."
+        },
+        {
+          "heading": "Screens still map composition to property",
+          "text": "Machine-learning alloy design is predominantly composition-centric. A domain-knowledge-informed model identified Fe35Ni29Co21Al12Ta3, which reaches 1.8 GPa yield strength with 25% truly uniform elongation through unusually large fractions of coherent L12 nanoprecipitates and incoherent B2 microparticles [4]. Active learning coupled to density-functional theory, thermodynamic calculations and experiments processed 17 new alloys and found two high-entropy Invars with thermal expansion near 2x10^-6 per kelvin at 300 K [5]. Text mining of 6.4 million abstracts defined element context similarity, recovered the Cantor and Senkov alloys and screened 2.6 million six- and seven-component lightweight candidates down to nearly 500 [6]. In these pipelines the processing route is not an input."
+        },
+        {
+          "heading": "Processing defines the microstructure that sets properties",
+          "text": "Even within one chemistry, small changes in thermal trajectory create or destroy the phases that carry strength. A three-dimensional heterostructured (FeCoNi)86Al7Ti7 alloy with bimodal core-shell architecture and oxide particles remains stable to 1,000 C and reaches 2.2 GPa yield strength and 1,100 MJ m-3 energy absorption at a strain rate of 5x10^3 s-1 [7]. The titanium alloys in [1] and [2] exist only in a regime that conventional processing does not reach. The hypothesis therefore predicts a measurable failure of transfer: a model trained on conventionally processed Ti-O data assigns monotonically falling ductility with oxygen content and ranks oxygen-lean compositions highest, whereas the additive-manufacturing ranking puts the oxygen-containing compositions on top. Paired cast and laser powder-bed fusion samples of the same Ti-O composition, tested blind, would decide the matter."
+        }
+      ],
+      "limitations": [
+        "Additively manufactured microstructures differ from conventional ones in grain size, texture, residual stress and oxide particles inherited from powder surfaces, so the inversion may not be attributable to cooling rate alone.",
+        "Published additive-manufacturing titanium-oxygen work is dominated by successful demonstrations; embrittled trials are rarely reported, which could exaggerate the apparent sign reversal.",
+        "Text-mined datasets contain few additive-manufacturing entries, so a weak model may reflect sparse coverage rather than a physical difference.",
+        "Compositions that work in thin printed coupons may fail in bulk builds where thermal history varies with height and geometry."
+      ],
+      "followups": [
+        "Perform paired casting and laser powder-bed fusion on a Ti-O series at matched oxygen content and compare ductility.",
+        "Test whether computed oxygen interstitial site occupancy or stacking-fault energy predicts the printed ductility trend.",
+        "Extend the process-aware screen to other interstitial elements and to aluminium alloys with hydrogen-trapping precipitates.",
+        "Assess whether powder oxide-layer thickness should be a screening variable in its own right."
+      ],
+      "data_sources": [
+        "Materials Project: computed formation energies and interstitial site preferences for titanium-oxygen phases.",
+        "Published tensile datasets for additively manufactured titanium-oxygen alloys in [1,2,3].",
+        "Text-mined alloy corpora of the kind used in [6].",
+        "NIST Additive Manufacturing Benchmark data: process-microstructure-property measurements for printed alloys."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["alloy design", "additive manufacturing", "titanium alloys", "machine learning", "high-throughput screening"],
+      "related": ["MAT-43-17"]
+    },
+    {
+      "id": "MAT-43-13",
+      "refs": ["P01579", "P01855", "X06286", "P00119", "P01038", "X05156", "P01437"],
+      "title": "Defect-site density, not ideal pore geometry, sets trace-gas capture in metal-organic frameworks",
+      "card_short": "Defects set trace capture",
+      "card_text": "Computational MOF screens rank ideal, defect-free crystals. At sub-millibar fugacity a small population of missing-linker or open-metal-site defects can bind guests far more strongly than the perfect pore, so trace-capture rankings should follow defect-site density rather than ideal adsorption energy.",
+      "significance_if_true": "Trace removal of benzene and other volatile organics from air, and capture of gases at low partial pressure generally, is where sorbents are most valuable and hardest to design. If trace uptake is carried by a minority of defect sites, then screening on ideal crystal structures will systematically under-rank the real materials that work and miss defect engineering as a design lever. It would also resolve why defects are beneficial for trace capture while being fatal to molecular sieving in membranes, turning a contradiction into a design rule.",
+      "conjecture": "For trace (sub-millibar) capture of polarizable guests by metal-organic frameworks, uptake scales with the density and binding strength of open-metal-site defects rather than with the ideal-pore adsorption energy; screens computed on defect-free structures therefore misrank isoreticular frameworks at low fugacity, and ranking by a per-defect binding descriptor restores the measured order.",
+      "summary": "Metal-organic framework discovery is dominated by computational screening of ideal crystal structures, a practice embodied by open high-throughput databases used by more than 600,000 researchers [7]. Real frameworks, however, depart from ideality in two opposing ways. Single-atom metal centres decorating structural defects in MIL-125 turned a weakly binding scaffold into an exceptional trace-benzene sorbent: MIL-125-Zn adsorbs 7.63 mmol g-1 at 1.2 mbar and 5.33 mmol g-1 at 0.12 mbar at 298 K, and breakthrough experiments remove benzene from air from 5 to below 0.5 ppm for up to 111,000 min g-1 of framework, even after moisture exposure [1]. In membranes, the same class of lattice defects enlarges pores and destroys molecular sieving; eliminating them by a high-probability coordination strategy yielded high-connectivity sieving membranes [2].\n\nThe premise that ideal pore geometry controls adsorption is also challenged from other directions. A fluorinated framework without solvent-accessible voids captures oxygen by adsorptive dissolution while excluding argon [3]. An ionic framework whose pore apertures are completely blocked by potassium-ion clusters still transports methanol through reversible coordination and cooperative deformation, separating methanol from dimethyl carbonate with selectivity above 3,300 [4]. A flexible nickel paddle-wheel framework adopts families of disordered states in the presence of specific guests [5], and diffusion in a chemically patterned film can run orthogonal to the concentration gradient [6].\n\nThe new claim is quantitative: low-fugacity uptake is a defect-site phenomenon, so screening should be run on defect-resolved ensembles, and a per-defect binding descriptor should transfer across frameworks better than ideal-structure energies.",
+      "evidence": [
+        {
+          "heading": "Decorated defects capture trace benzene",
+          "text": "MIL-125-defect was decorated with single-atom metal centres (Mn, Fe, Co, Ni, Cu, Zn) to give MIL-125-X sorbents. At 298 K, MIL-125-Zn showed benzene uptake of 7.63 mmol g-1 at 1.2 mbar and 5.33 mmol g-1 at 0.12 mbar, and breakthrough experiments confirmed removal of trace benzene from air from 5 ppm to below 0.5 ppm for up to 111,000 min g-1 of framework, even after exposure to moisture [1]. Binding of benzene at the defect and open Zn(II) sites at low pressure was visualized by diffraction, scattering and spectroscopy [1]. The same paper frames the limited capacity of metal-organic frameworks towards benzene at low concentration as an unresolved problem, which shows how far even a strong scaffold sits from practical trace capture without the defect chemistry."
+        },
+        {
+          "heading": "Defects destroy sieving in membranes",
+          "text": "In molecular-sieving membranes the role of defects is the opposite. Enlargement of pores by atomic-scale lattice defects reduces sieving performance and limits stability, especially for liquid separations. The authors report elimination of lattice defects on the basis of a theoretical coordination strategy that creates sufficient chemical potential to overcome steric hindrance when connecting ligands to metal clusters; real-space high-resolution microscopy and density-functional calculations supported the model, and the approach produced a family of high-connectivity MOF membranes with improved molecular sieving [2]. A screening model that treats framework defects only as performance loss would therefore label the very sites that drive trace capture as errors to be removed."
+        },
+        {
+          "heading": "Ideal-pore assumptions fail in other frameworks",
+          "text": "Three further results show that ideal aperture and surface descriptions miss behaviour that matters at low loading. PFAC-2 has pores densely filled with perfluoroalkyl chains and no solvent-accessible voids, yet captures oxygen without changing its framework structure in a dissolution-like process and selects oxygen over argon [3]. In an ionic framework with tetrahedral potassium-ion cluster gates, the gate completely blocks the pore aperture yet methanol passes through selective coordination-bond reconstitution and cooperative deformation, giving methanol/dimethyl carbonate selectivity above 3,300 [4]. A nickel paddle-wheel framework with nonlinear linkers adopts configurational families of disordered states with specific guests, in closed loops of different local symmetry [5], and layer-by-layer MOF films can route interpore diffusion orthogonal to the concentration gradient [6]."
+        },
+        {
+          "heading": "Test: defect density versus ideal energy",
+          "text": "The hypothesis predicts that within an isoreticular series whose defect content is controlled by synthesis and measured independently, for example by open-metal-site titration or missing-linker analysis, uptake at 0.12 mbar scales with defect-site concentration and per-site binding strength rather than with computed ideal-pore adsorption enthalpy. It further predicts that defect healing, which improves sieving [2], should lower low-fugacity uptake. A transfer test is to fit a per-defect binding energy on one framework family such as MIL-125 and ask whether it ranks defect-decorated variants of a different topology correctly. Failure to beat an ideal-structure descriptor on held-out frameworks would falsify it."
+        }
+      ],
+      "limitations": [
+        "The hypothesis is bounded to low fugacity and polarizable or coordinating guests. At high loading the ideal pore volume dominates and defects may reduce capacity by blocking pores.",
+        "Defect type matters: missing linkers, missing clusters, terminal hydroxyls and residual solvent are difficult to separate experimentally, so a correlation with uptake could reflect co-varying chemistry rather than defect density.",
+        "The zinc sites in MIL-125-Zn may work through specific zinc-guest interactions that do not transfer to other metals or guests, weakening the claimed generality.",
+        "Activation can heal defects or create new open metal sites, so ex situ measured defect densities may not represent the working sorbent.",
+        "Computational defect models are expensive and the concentration of defects in real crystallites is poorly captured by periodic cells."
+      ],
+      "followups": [
+        "Prepare a controlled defect-density series of MIL-125 and UiO-type frameworks and measure isotherms at 0.12 mbar with open-site titration.",
+        "Compare defect-free and defect-healed analogues for trace-capture capacity and sieving selectivity in one material.",
+        "Test whether a single per-defect binding descriptor ranks trace uptake across topologies.",
+        "Enumerate defect structures in existing high-throughput MOF databases and re-rank before synthesis."
+      ],
+      "data_sources": [
+        "Materials Project: computed MOF structures and adsorption or formation energies.",
+        "CoRE MOF database: experimental metal-organic framework crystal structures.",
+        "NIST/ARPA-E database of novel and emerging adsorbent materials: published adsorption isotherms.",
+        "Isotherm and breakthrough datasets reported in [1] and related defect-engineering studies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["metal-organic framework", "defects", "trace gas capture", "high-throughput screening", "adsorption"],
+      "related": ["MAT-43-14"]
+    },
+    {
+      "id": "MAT-43-14",
+      "refs": ["P01627", "X26492", "P01038", "X19594", "P01374", "P02220", "P00119"],
+      "title": "A loop-statistics descriptor predicts collapse pressure across ordered and aperiodic metal-organic frameworks",
+      "card_short": "Loop statistics predict MOF collapse",
+      "card_text": "Topologically aperiodic TRUMOF-1 resists elastic collapse better than its ordered congener MOF-5 at comparable porosity, and nonlinear linkers in DUT-8(Ni) form loops that make the framework adaptive. If local loop statistics set both behaviours, one descriptor can rank ordered and disordered frameworks together.",
+      "significance_if_true": "Metal-organic frameworks are soft and many candidate structures collapse during activation or under pressure. High-throughput screening normally considers only ordered, high-symmetry nets, and the standard route to stability, raising connectivity, costs porosity. If local loop statistics rather than global topology control collapse, screening can score ordered and aperiodic structures with one descriptor, topological disorder becomes a design asset, and stability can be searched without sacrificing pore volume.",
+      "conjecture": "The elastic stability of a metal-organic framework is governed by the local statistics of closed loops in its network rather than by its global topology; a loop-statistics descriptor derived from TRUMOF-1 and MOF-5 therefore ranks collapse pressures across ordered and aperiodic frameworks and predicts that introducing aperiodic connectivity into an ordered low-density net raises its collapse pressure at unchanged porosity.",
+      "summary": "Conventional wisdom holds that a framework becomes elastically stable when connectivity increases, which raises density and lowers porosity [1]. TRUMOF-1 breaks that logic. Its structure is an atomic-scale three-dimensional Truchet tiling: periodically arranged identical zinc-containing clusters connect uniformly but in a well-defined disordered fashion to form a topologically aperiodic microporous network, attributed to geometric frustration in the building units [2]. Variable-pressure diffraction and coarse-grained lattice-dynamical calculations show that this aperiodic topology quenches the elastic instability responsible for pressure-induced deformation of the ordered congener MOF-5 [1].\n\nLocal loops also appear where disorder makes frameworks adaptive rather than stable. In DUT-8(Ni), nonlinear linkers arrange nickel paddle-wheel clusters into closed loops of different local symmetry, producing a configurational family of disordered states in the presence of specific guests [3]. Flex-Cd-MOF-3 shows cooperative sorbate-sorbent adaptation with local rearrangements and reversible swelling or shrinkage that give phase-dependent propylene-over-propane selectivity [4], and an ionic framework whose potassium clusters gate transport deforms cooperatively to pass methanol [7].\n\nThe new step is to treat loop statistics as the state variable. There is precedent. For zeolite intergrowths, a local quantity, the interfacial energy, separated hydrothermally synthesised pairs from hypothetical ones with an area under the curve of 0.995 across about 1.03 trillion structures [5]. In corrosion, percolation theory with a two-dimensional to three-dimensional crossover accounts for when a chromium network passivates [6]. Loop statistics are the framework analogue: computable for ordered and aperiodic nets alike and linked to the local bending modes that precede collapse.",
+      "evidence": [
+        {
+          "heading": "Aperiodic topology quenches an elastic instability",
+          "text": "TRUMOF-1, [OZn4][1,3-benzenedicarboxylate]3, is a crystalline realization of a complex three-dimensional Truchet tiling, with identical zinc-containing clusters joined uniformly in a well-defined but disordered fashion into a topologically aperiodic microporous network; the authors suggest geometric frustration in the building units as its origin [2]. Variable-pressure single-crystal X-ray diffraction and coarse-grained lattice-dynamical calculations compared it with its ordered congener MOF-5 and showed that the aperiodic topology quenches the elastic instability responsible for pressure-induced deformation of the ordered framework [1]. The conventional strategy for elastic stability, increasing the connectivity of the network, necessarily raises density and reduces porosity [1], so a route to stability at low density is of practical interest."
+        },
+        {
+          "heading": "Local loops and gates set function",
+          "text": "Disordered local arrangements are not rare in working frameworks. DUT-8(Ni), built from nickel paddle-wheel clusters and carboxylate linkers, adopts a configurational family of disordered states in the presence of specific guests; the disorder originates from nonlinear linkers arranging clusters in closed loops of different local symmetries, and the framework can breathe between two stability minima in response to its environment [3]. Flex-Cd-MOF-3 exhibits local rearrangements and reversible framework expansion or shrinkage, with cooperative conformational changes of propane and the framework that are not possible with rigid propylene, giving phase-dependent propylene/propane selectivity [4]. An ionic framework with tetrahedral potassium-ion cluster gates passes methanol only through coordination-bond reconstitution and cooperative deformation of the gate [7]."
+        },
+        {
+          "heading": "Descriptor transfer from screening and percolation",
+          "text": "Two precedents support a network-statistics descriptor. High-throughput screening of about 1.03 trillion atomistic zeolite intergrowth structures found that interfacial energy distinguishes hydrothermally synthesized intergrowths from hypothetical ones with an area under the curve of 0.995, rejecting 99.3% of hypothetical pairs, and one hypothetical candidate that passed was synthesized [5]. Percolation theory for corrosion-resistant alloys, based on two-dimensional to three-dimensional crossover effects and accounting for selective dissolution during passive-film formation, was validated experimentally and by kinetic Monte Carlo; passivation depends on the connectivity statistics of chromium rather than on average composition alone [6]. The conjecture substitutes loop-size statistics for interfacial energy and chromium connectivity, making a quantity that exists for ordered and aperiodic nets."
+        },
+        {
+          "heading": "Prediction and falsification",
+          "text": "The hypothesis predicts that across a set of frameworks matched in density and connectivity, collapse pressure correlates with a loop-statistics descriptor better than with coordination number or density alone, and that the descriptor places TRUMOF-1 above MOF-5 as observed. It also predicts that disordered variants of an ordered low-density net, generated by re-wiring connections without changing composition, link lengths or density, will show higher collapse pressures than the parent. Falsification would be either a loop statistic that cannot be defined robustly for aperiodic nets, or a set of matched frameworks whose collapse pressures track average coordination number with no residual dependence on loop statistics."
+        }
+      ],
+      "limitations": [
+        "The evidence rests on a single aperiodic-ordered pair, TRUMOF-1 versus MOF-5, which also differ in density and local zinc coordination, so any descriptor fitted to it is underdetermined.",
+        "Loop statistics in aperiodic nets depend on how loops are counted (cutoff, ring definition, primitive versus strong rings), and the ranking may change with the algorithm.",
+        "Hydrostatic collapse observed by diffraction need not predict activation stability, thermal stability or shear and indentation resistance relevant to films and membranes.",
+        "Guest responsiveness may be governed by linker torsion and gate coordination rather than by network loop statistics, so combining stability and responsiveness under one descriptor may fail."
+      ],
+      "followups": [
+        "Compute loop-size distributions for a library of ordered and disordered framework models and correlate with bulk modulus or collapse pressure from molecular simulation.",
+        "Generate aperiodic variants of a second ordered net and test whether collapse pressure increases at fixed density.",
+        "Determine whether the same descriptor orders the pressures at which guest-induced switching occurs in flexible frameworks.",
+        "Check whether loop statistics correlate with glass-forming ability, connecting crystalline instability to hybrid glass formation."
+      ],
+      "data_sources": [
+        "Cambridge Structural Database and CoRE MOF database: experimental framework crystal structures.",
+        "Materials Project: computed MOF structures and elastic tensors.",
+        "Hypothetical MOF databases and RCSR nets: generated structures and network topologies for descriptor calculation.",
+        "Variable-pressure diffraction data reported for TRUMOF-1 and MOF-5 in [1]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["metal-organic framework", "topological disorder", "elastic stability", "descriptors", "high-throughput screening"],
+      "bridge": "Metallurgy: percolation theory of alloy passivation applied to MOF loop statistics",
+      "related": ["MAT-43-13"]
+    },
+    {
+      "id": "MAT-43-15",
+      "refs": ["P01767", "X09225", "P00041", "X12127", "X11600", "X16827", "X13002", "K00195"],
+      "title": "Passivator screens that ignore low-dimensional phase formation misrank perovskite additives",
+      "card_short": "Passivator phase decides success",
+      "card_text": "Screens score each passivator by how strongly it binds a defect. In a film the same molecule assembles into a 2D, 1D or perovskitoid phase whose formation depends on cations and substrate, and that phase competition may decide whether a top-ranked molecule survives operation.",
+      "significance_if_true": "Molecular passivators have driven much of the efficiency and stability gains of perovskite solar cells, and screening libraries now exceed a million candidate molecules. If the decisive variable is which low-dimensional phase forms at the surface rather than how strongly a molecule binds an isolated defect, present screens optimize a partial score and their top hits will fail under thermal and light stress. Knowing this would allow phase-aware design of passivators and a rational choice of counter-cations and substrates.",
+      "conjecture": "For ammonium-based perovskite passivators, device efficiency and operational stability are set by free-energy competition between forming a low-dimensional perovskite phase (2D, 1D or perovskitoid) and binding as an isolated ligand at a defect; screen scores that omit this term misrank candidates, and predictive ranking needs the phase-formation free energy under the chosen cation and substrate.",
+      "summary": "Passivator discovery is now a screening problem. A physics-informed model trained on density-functional calculations searched more than 10^6 pseudo-halide anions, identified 15 bifunctional candidates and found sodium thioglycolate most effective, giving inverted cells with 24.56% power conversion efficiency and an open-circuit voltage of 1.19 V [1]. An autonomous closed loop combining active learning with automated fabrication discovered 5-(aminomethyl)nicotinonitrile hydroiodide and reached a certified maximum-power-point efficiency of 27.18%, with 98.7% retention after 1,200 h [2]. Orthogonal Lewis acid and base pairs raised efficiency to 27.4%, 25.8% certified steady state [3]. All three score a molecule by its interaction with defect sites.\n\nIn completed devices, however, the passivator is usually a phase. Long alkyl amines form near-phase-pure 2D perovskite at top and bottom interfaces, and the acid-base reaction of the ligand with the phosphonic acid of the hole-selective monolayer regulates 2D formation [4]. Perovskitoids with edge- and face-sharing octahedra suppress cation migration relative to 2D-3D heterostructures [5]. Tributyl(methyl)phosphonium iodide converts grain surfaces and boundaries into a water-insoluble 1D perovskite that wraps the grains [6], and dimethylacridine dopants are extruded to grain boundaries and the bottom surface during quench crystallisation [7]. Whether a low-dimensional phase forms is itself a compositional variable, as shown in early work where adding methylammonium lead bromide stabilised the photoactive formamidinium phase [8].\n\nThe conjecture joins these facts: the formation free energy of the low-dimensional phase is a missing screening term, and two molecules with similar binding energy but different phase-formation tendency should diverge in operational stability.",
+      "evidence": [
+        {
+          "heading": "Screening ranks single-molecule binding at defects",
+          "text": "A physics-informed machine-learning model trained on full density-functional calculations screened more than 10^6 pseudo-halide anions, pinpointing molecules with a head group that prevents lattice distortion and anti-site defect formation and a tail group that attaches strongly. Fifteen bifunctional candidates were identified, sodium thioglycolate was most effective experimentally, and inverted cells reached 24.56% efficiency with a 1.19 V open-circuit voltage; encapsulated devices kept 96% of initial efficiency after 900 h of one-sun operation [1]. An autonomous platform combined active learning and quantum modelling with robotic fabrication to find 5ANI, reaching 27.22% (certified 27.18%) and 23.49% on a 21.4 cm2 mini-module [2]. Sterically gated Lewis acid and base pairs gave 27.4% [3]. Each score is a molecule-surface interaction."
+        },
+        {
+          "heading": "In films, passivators form low-dimensional phases",
+          "text": "Completed devices reveal phase formation. Long alkyl amine ligands generate near-phase-pure 2D perovskites at the top and bottom interfaces of 3D absorbers, and at the rear contact the ligand reacts by acid-base chemistry with the phosphonic acid group of the hole-transporting self-assembled monolayer, thereby regulating 2D formation; cells reached 25.6% (certified 25.0%) and kept 95% of initial efficiency after 1,000 h of one-sun illumination at 85 C in air [4]. Perovskitoids with edge- and face-sharing networks suppressed cation migration across the interface, and the 2D perovskitoid (A6BfP)8Pb7I22 passivated surfaces and enabled certified quasi-steady-state efficiency of 24.6% for centimetre-area devices [5]. Tributyl(methyl)phosphonium iodide converted grain surfaces and boundaries into several-nanometre-thick, water-insoluble 1D perovskite wrapping the grains [6]."
+        },
+        {
+          "heading": "Extrusion, phase stability and the decisive test",
+          "text": "Dimethylacridine-based dopants were shown to be extruded from the precursor solution to grain boundaries and the bottom surface during chlorobenzene-quenched crystallisation, enabling a certified efficiency of 25.39% without a predeposited hole-transport layer [7]. That phase selection is a compositional variable has been known since compositional engineering showed that adding methylammonium lead bromide stabilises the photoactive formamidinium lead iodide phase [8]. The test is to assemble a ligand set matched in computed defect-binding energy but differing in the computed free energy of forming a 2D, 1D or perovskitoid phase under the device cation and substrate. The hypothesis predicts that initial efficiency correlates with binding energy, whereas thermal and light stability track the phase-formation term, with strong low-dimensional phase formers either protecting or blocking transport depending on dimensionality."
+        }
+      ],
+      "limitations": [
+        "Low-dimensional phase formation is kinetically controlled by antisolvent quenching and annealing, so a thermodynamic descriptor computed for bulk phases may not rank the phases that actually form.",
+        "Molecules that readily form low-dimensional phases also differ in dipole, volatility, hydrophobicity and steric bulk, so any stability correlation may reflect those properties rather than phase formation.",
+        "In situ identification of 2D or 1D phases at buried interfaces is indirect and often inferred from post-mortem measurements that themselves alter the surface.",
+        "The relation may be non-monotonic: a thin 2D layer helps while thicker layered phases impede charge transport, so a single threshold-free score might fail."
+      ],
+      "followups": [
+        "Compute low-dimensional phase formation enthalpies for the candidate set of [1] and test matched pairs that differ only in phase tendency.",
+        "Test whether replacing formamidinium or adding caesium shifts which phase forms from a given ligand.",
+        "Jointly screen substrate monolayer chemistry and passivator, since the substrate participates in phase formation [4].",
+        "Measure in situ grazing-incidence diffraction during quench for top-ranked screened molecules."
+      ],
+      "data_sources": [
+        "Materials Project: computed formation energies of 2D, 1D and 3D halide perovskites.",
+        "Cambridge Structural Database: crystal structures of low-dimensional perovskite phases.",
+        "The Perovskite Database: literature-extracted device efficiencies and stability data.",
+        "Device data and candidate lists released with the screens in [1,2,3]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["perovskite solar cells", "passivation", "low-dimensional perovskites", "high-throughput screening", "phase stability"],
+      "related": ["MAT-43-16"]
+    },
+    {
+      "id": "MAT-43-16",
+      "refs": ["P00041", "P01767", "X09225", "P01939", "P00596", "T01195"],
+      "title": "Co-additive passivator screens are dominated by pairwise reactivity, not single-molecule binding",
+      "card_short": "Pairs, not molecules, decide",
+      "card_text": "Single-molecule screens rank passivators one at a time, but devices increasingly pair a Lewis acid with a Lewis base that can neutralise each other into quenching adducts. Whether a co-additive pair works should be predicted by their mutual adduct-formation energy, which single-molecule scores never see.",
+      "significance_if_true": "Passivating both donor and acceptor defects with two complementary molecules is a route to higher perovskite cell efficiency, but the space of pairs grows quadratically and single-molecule screens cannot rank it. If pairwise reactivity in solution predicts which combinations quench one another, combinatorial screening can be replaced by a computable compatibility matrix, saving experiments and pointing to chemically orthogonal pairs by design. The same logic governs multi-additive formulations in electrolytes, catalysis and drug discovery.",
+      "conjecture": "In multi-component passivator formulations, departures from additivity in trap reduction are predicted by the pairwise solution-phase adduct-formation energy of the co-additives rather than by their individual defect-binding energies; a single-molecule screen therefore over-ranks strongly reactive Lewis acids and bases, and a pairwise reactivity descriptor identifies which top-ranked singletons lose passivation when combined.",
+      "summary": "Passivator libraries are screened one molecule at a time. A density-functional-trained model over more than 10^6 pseudo-halide anions produced 15 bifunctional candidates and the experimentally best, sodium thioglycolate, with 24.56% efficiency [2]; an autonomous closed loop found 5ANI and reached 27.22% [3]; and interstitial doping works best with trivalent neodymium at 0.08% rather than monovalent sodium at 0.45% [4]. Yet two complementary passivators can react with each other. Chemically orthogonal Lewis acid and base families were designed so that bulky sp3-phosphine bases fail to react with fluorinated aromatic acids; the authors note that combining ordinary Lewis acids and bases forms quenching adducts that fail to passivate, and orthogonality worked because surface defect sites are more sterically accessible to each passivator than the passivators are to one another [1].\n\nThe new claim is that this pairwise term can be predicted rather than measured. High-throughput experimentation already extracts hidden relationships between reaction components from large datasets [5], and in cancer pharmacology combination responses were modelled from 133 combinations of 46 drugs tested on ex vivo samples from 285 patients with acute myeloid leukaemia, where explainable machine learning uncovered a biological signature underlying synergy [6]. Passivator chemistry should behave analogously: a reactivity descriptor computed for pairs, such as the energy of acid-base adduct or salt formation in the casting solvent, should outperform the single-molecule binding score. The prediction is that among top singletons viable pairs are the exception, and the sign of pairwise non-additivity is forecast by that descriptor.\n\nA decisive test compares predicted orthogonal pairs with random pairs of equal single-molecule score in devices, measuring trap density as well as efficiency.",
+      "evidence": [
+        {
+          "heading": "Co-additives can neutralise each other",
+          "text": "Charged point defects cause efficiency loss and instability in perovskite solar cells. Lewis acids and Lewis bases individually passivate anionic and cationic defects, but they react with one another, and combinations designed without care form quenching adducts that fail to passivate. Sterically gated Lewis acid and base families were shown to weaken this mutual interaction: bulky sp3-phosphine bases do not react with fluorinated aromatic acids and suppress Lewis acid-base orbital overlap. The strategy works because surface defect sites are more sterically accessible to each passivator than the two passivators are to one another; spectroscopic and defect-profiling measurements supported additive trap suppression, and devices reached power conversion efficiency up to 27.4% with 25.8% certified steady state [1]."
+        },
+        {
+          "heading": "Single-component screens dominate discovery",
+          "text": "The main discovery engines score molecules individually. A physics-informed model trained on density-functional calculations searched over 10^6 pseudo-halide anions for a head group that prevents lattice distortion and anti-site defects and a tail group that binds strongly; 15 candidates emerged, sodium thioglycolate was best in devices, reaching 24.56% efficiency, and encapsulated devices kept 96% after 900 h [2]. An autonomous closed-loop platform identified the passivation molecule 5ANI and achieved 27.22% efficiency and 23.49% on a 21.4 cm2 mini-module [3]. For interstitial doping, trivalent neodymium suppressed ion migration at 0.08% compared with 0.45% for monovalent sodium while reducing lattice microstrain [4]. None of these scores includes interaction between additives."
+        },
+        {
+          "heading": "Pairwise interactions are learnable in other screening fields",
+          "text": "High-throughput experimentation data contain pairwise structure. An analyser applicable to any such dataset yields interpretable correlations between starting materials, reagents and outcomes; it was validated on cross-coupling and hydrogenation data, disclosed 39,000+ previously proprietary reactions and highlighted dataset bias [5]. In cancer pharmacology, ensembles of explainable machine learning were applied to 133 combinations of 46 anticancer drugs tested on ex vivo tumour samples from 285 patients with acute myeloid leukaemia and uncovered a haematopoietic-differentiation signature underlying drug-combination synergy, showing that combination effects carry their own biology rather than following from single-agent activity [6]. The conjecture projects this structure onto passivators: for a library of acids and bases, the adduct-formation energy of a pair should predict whether its joint trap reduction exceeds or falls short of the sum of its members."
+        }
+      ],
+      "limitations": [
+        "In the film the surface defect sites may outcompete the co-additive for binding, so solution-phase adduct energy could overstate quenching; the reaction may not occur in the solid state at all.",
+        "Non-additivity can also arise from competition for a single defect site, dipole-dipole effects or morphological changes, none of which is a chemical reaction.",
+        "Evidence for quenching adducts is largely spectroscopic, and trap-density measurements depend on the technique, so quantitative departures from additivity are uncertain.",
+        "Passivator libraries are chemically clustered; a descriptor fitted to one acid-base family may not transfer to halide salts, cations or neutral donors."
+      ],
+      "followups": [
+        "Measure trap densities for singles, predicted orthogonal pairs and random pairs of equal single-molecule score.",
+        "Test whether the compatibility matrix extends to three-component formulations.",
+        "Check whether ionic rather than steric gating can suppress adduct formation for strongly basic ligands.",
+        "Ask whether the same descriptor predicts compatibility of bulk co-dopants and of electrolyte additive pairs."
+      ],
+      "data_sources": [
+        "Candidate lists and device data from single-molecule passivator screens in [1,2,3,4].",
+        "The Perovskite Database: device efficiency and stability records.",
+        "DrugComb and NCI-ALMANAC: public drug-combination screening datasets.",
+        "Materials Project or quantum-chemistry datasets: molecular formation energies for adduct calculations."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["perovskite solar cells", "passivation", "combinatorial screening", "Lewis acid-base chemistry", "high-throughput screening"],
+      "bridge": "Biomedicine: drug-combination synergy screening and non-additivity models",
+      "related": ["MAT-43-15"]
+    },
+    {
+      "id": "MAT-43-17",
+      "refs": ["P01635", "X18451", "X10290", "X26890", "X05314", "X08558", "P01920"],
+      "title": "Chemical short-range order makes composition-only screens non-unique for high-entropy alloys",
+      "card_short": "Short-range order breaks composition screens",
+      "card_text": "Alloy screens map composition to properties, implicitly assuming a random or fixed arrangement of atoms on lattice sites. Annealing can produce chemical short-range order in the same alloy, changing dislocation behaviour without changing composition, so two samples of one composition may differ in ductility.",
+      "significance_if_true": "High-entropy alloy discovery relies on mapping large composition spaces to properties with machine learning and first-principles descriptors. If atomic arrangement is a hidden degree of freedom set by processing, then one composition corresponds to a range of properties; composition-only screens can lose accuracy at the top of their rankings and experiments may fail to reproduce. Treating short-range order as an explicit variable would connect alloy screening to heat treatment and would change how training data should be recorded.",
+      "conjecture": "In medium- and high-entropy alloys, chemical short-range order generated by processing acts as an independent variable: samples of identical composition and grain size but different short-range order differ in ductility or stacking-fault energy, so composition-only screening models lose predictive power at the top of their rankings, and sampling short-range-order ensembles in descriptor calculations re-ranks the candidates.",
+      "summary": "Alloy screening has become a mapping problem. First-principles calculations on three sets of body-centred cubic high-entropy alloys showed that chemistry strongly influences screw dislocation core structure and vibrational properties, and identified electronic-structure features, the fraction of occupied bonding states and bimodality of the d-orbital density of states, that correlate with intrinsic ductility [2]. Domain-knowledge-informed machine learning designed Fe35Ni29Co21Al12Ta3, reaching 1.8 GPa yield strength with 25% truly uniform elongation [3]. Active learning with density-functional theory and experiments identified high-entropy Invar alloys [4], and text mining of 6.4 million abstracts screened 2.6 million candidate lightweight high-entropy alloys [5]. These models assume that composition, and the ideal crystal it implies, determines the property.\n\nChemical short-range order breaks that assumption. Atom-probe tomography now quantifies species-specific short-range order and revealed changes in CoCrNi induced by heat treatments, in a field where atomic preferences and their mechanical consequences have been debated [1]. Atomic-scale ordering is created by thermal trajectory, as in Al-Cu-Mg-Ag-Sc alloys where a ledge-aided transformation with interstitial ordering of an early precipitate produced the V phase and about 100 MPa strength at 400 C [7]. In refractory bcc alloys at 20 K, an omega-phase transformation and twinning nucleate dislocations at interfaces and remove the ductile-to-brittle transition [6], showing that local atomic rearrangements can dominate mechanical behaviour.\n\nThe new claim is that short-range order is a state variable that screens must average over. A model trained on random solid solutions samples one arrangement only; sampling arrangements at processing temperature should change predicted ductility and re-rank candidates. The test uses samples of one alloy annealed differently, characterised by atom probe tomography and tested mechanically.",
+      "evidence": [
+        {
+          "heading": "Short-range order exists and is heat-treatment dependent",
+          "text": "Atom probe tomography has been developed into a method for measuring species-specific short-range order in medium- and high-entropy alloys. The authors map the regimes where the atomistic neighbourhood information needed to quantify order is preserved and where it is lost, demonstrate the method on CoCrNi and use it to monitor short-range-order changes induced by heat treatments. They note that the difficulty of quantifying order under different heat treatments has generated debate about atomic preference and its implications for mechanical properties, and that the resulting measurements can generate atomic-neighbourhood models equivalent to experiment [1]. Tunable order at fixed composition is therefore established, but its consequence for properties is not settled."
+        },
+        {
+          "heading": "Screens assume a single arrangement per composition",
+          "text": "First-principles work on three sets of body-centred cubic high-entropy alloys comprising nine compositions found that alloy chemistry profoundly influences screw dislocation core structure, dislocation vibrational properties and intrinsic ductility parameters, and identified electronic-structure correlates: the fraction of occupied bonding states and the bimodality of the d-orbital density of states [2]. Machine-learning design produced Fe35Ni29Co21Al12Ta3 with 1.8 GPa yield strength and 25% truly uniform elongation, strengthened by coherent L12 nanoprecipitates and incoherent B2 microparticles [3]. Active learning processed 17 new alloys and found two high-entropy Invars with thermal expansion around 2x10^-6 per kelvin [4]. Text mining of 6.4 million papers screened 2.6 million candidates for lightweight high-entropy alloys [5]. Each maps a composition, not a thermal history, to a property."
+        },
+        {
+          "heading": "Ordering and local transformations govern properties",
+          "text": "Processing-defined atomic arrangements repeatedly turn out to control mechanical behaviour. In Sc-added Al-Cu-Mg-Ag alloys, the V phase forms by a coherent ledge-aided in situ transformation with diffusion-dominated scandium uptake and interstitial ordering of the early-precipitated omega phase, giving exceptional creep resistance and about 100 MPa tensile strength at 400 C [7]. In group IV-V bcc refractory alloys at 20 K, twinning and an omega-phase transformation nucleate dislocations at interfaces before global dislocation motion, producing a plateau in yield strength and fracture toughness and no apparent ductile-to-brittle transition [6]. These examples do not involve short-range order as such, but they show that arrangements produced by thermal trajectory can override the composition-only expectation."
+        },
+        {
+          "heading": "Prediction and falsification",
+          "text": "The hypothesis predicts that two samples of one alloy with the same composition, grain size and texture but different measured short-range order show different ductility or work-hardening, and that the difference tracks a short-range-order parameter rather than any compositional variable. Computationally, intrinsic ductility descriptors calculated on random solid solutions, such as those in [2], should shift when the same compositions are relaxed into short-range-ordered configurations. Falsification would be a null result: no property difference between annealed states after grain size and precipitates are controlled for, or a descriptor whose predictions are insensitive to arrangement in all tested compositions."
+        }
+      ],
+      "limitations": [
+        "Short-range order in many alloys is small and contested; measured differences may fall within sample-to-sample variation from grain size, texture or residual stress unless these are independently controlled.",
+        "Heat treatments that alter short-range order also alter grain size, precipitates and defect density, so attribution to order is difficult without design-matched controls.",
+        "Atom probe tomography measures local neighbourhoods; its short-range-order parameters may differ from those obtained by diffuse scattering, leaving the independent variable poorly defined.",
+        "At service temperatures where diffusion is fast, order may not persist, limiting relevance to the screened alloys."
+      ],
+      "followups": [
+        "Design-matched anneal and quench sequences that vary short-range order at fixed grain size, verified by atom probe tomography and diffuse scattering, then test tension.",
+        "Compare ductility descriptors computed on random versus short-range-ordered configurations for the same compositions.",
+        "Ask whether the anneal-and-quench state can be added as an input to active-learning alloy loops.",
+        "Test whether short-range order shifts the brittle-to-ductile transition in bcc alloys."
+      ],
+      "data_sources": [
+        "Atom probe tomography datasets for CoCrNi and related alloys published with [1].",
+        "Materials Project and OQMD: first-principles energies for building short-range-order cluster expansions.",
+        "Published tensile-test and short-range-order datasets for high-entropy alloys.",
+        "Text-mined alloy corpora of the kind used in [5]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["high-entropy alloys", "short-range order", "machine learning", "high-throughput screening", "atom probe tomography"],
+      "related": ["MAT-43-12"]
+    },
+    {
+      "id": "MAT-43-18",
+      "refs": ["P00596", "X05314", "X09225", "P01437", "T02729", "C14552", "T03661", "S00625", "T01674"],
+      "title": "Lab of origin, not composition, explains most variance in literature-curated materials performance data",
+      "card_short": "Lab effects dominate materials ML",
+      "card_text": "Machine-learning models trained on literature-extracted materials data treat every measurement as comparable. If laboratory-specific fabrication and testing conventions set a large share of reported variance, random-split cross-validation is optimistic and leave-one-laboratory-out tests will reveal the gap, as external validation does in clinical prediction models.",
+      "significance_if_true": "Materials machine learning draws heavily on aggregated literature and database data. If the laboratory of origin explains much of the variance in reported performance, models learn who measured as much as what was measured, reported accuracies are inflated, and closed-loop campaigns that rely on literature priors inherit those biases. Establishing laboratory-level variance would motivate laboratory metadata, leave-one-laboratory-out validation and automation as ways to make materials predictions transferable.",
+      "conjecture": "In literature-curated materials datasets (perovskite solar-cell efficiencies, electrocatalyst overpotentials or alloy tensile properties), a substantial share of the variance in reported performance is attributable to the reporting laboratory, and models validated on random splits lose predictive accuracy under leave-one-laboratory-out validation; adding laboratory as a random effect or calibrating predictions per laboratory restores transfer to unseen laboratories.",
+      "summary": "Data-driven materials science depends on aggregated experimental records. A high-throughput experimentation analyser disclosed 39,000+ previously proprietary reactions and showed statistically significant hidden relationships between reaction components and outcomes, while explicitly highlighting dataset bias and reaction spaces that need further investigation [1]. Text mining of 6.4 million abstracts scores chemical elements by context similarity and recovered the Cantor and Senkov alloys, screening 2.6 million candidates down to nearly 500 [2]. The Materials Project, launched in 2011, has become an open platform used by more than 600,000 researchers [4]. Yet in such compilations measurements made in different laboratories are pooled as if comparable.\n\nBiomedical prediction research has learned that this pooling is dangerous. External validation in an independent dataset is a stricter test than internal splits, and models often fail it; the reasons include illusory generalizability, bias, data leakage and dataset shift [5]. A survey of 511 papers across machine-learning subfields found that machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [6], prompting proposed standards for data, model and code publication [7]. Assay artifacts are also well documented in screening: the intrinsic fluorescence of chemical libraries confounds fluorescence-based sensors, and a BRET calcium sensor reported receptor responses even in the presence of fluorescein, which interfered with a standard dye [8]. Virtual screening likewise warns of out-of-distribution generalization and activity cliffs [9].\n\nThe new claim for materials is that laboratory identity acts as a large batch effect in literature-curated performance data, and that measuring it is a practical step toward transferable models.",
+      "evidence": [
+        {
+          "heading": "Literature and HTE data carry hidden structure",
+          "text": "High-throughput experimentation has the potential to map reactivity systematically, but publicly available large-scale datasets are few and their hidden structure needs interpretation. An analyser applicable to any such dataset yields interpretable correlations between starting materials, reagents and outcomes; it was validated on cross-coupling and hydrogenation datasets, disclosed 39,000+ previously proprietary reactions including cross-coupling and chiral salt resolutions, and highlighted areas of dataset bias and reaction spaces needing further study [1]. Text mining of 6.4 million abstracts introduced context similarity to select alloying elements, recovered the Cantor and Senkov high-entropy alloys and found nearly 500 promising alloys among 2.6 million six- and seven-component lightweight candidates [2]. The Materials Project provides computed structures and properties to over 600,000 users [4]. Experimental records in such compilations generally lack structured laboratory or instrument metadata."
+        },
+        {
+          "heading": "External validation exposes what internal splits hide",
+          "text": "In neuroimaging prediction, internal generalization to unseen data from the same dataset is weaker than external validation in an independent dataset, and models often fail the latter; the perspective attributes illusory generalizability to bias, data leakage and data manipulation, and links external validation to replicability and reproducibility, with dataset shift affecting interpretations even when validation succeeds [5]. A survey of 511 scientific papers across several machine-learning subfields found that machine learning for health compared poorly to other areas regarding reproducibility metrics such as dataset and code accessibility, and proposed recommendations [6]. Standards for the life sciences accordingly call for data, model and code publication, best practices and workflow automation [7]."
+        },
+        {
+          "heading": "Platform and assay effects masquerade as signal",
+          "text": "Screening campaigns show how apparatus-dependent artifacts can look like hits. Intrinsic fluorescence of compounds in large libraries confounds fluorescence-based sensors; a BRET calcium sensor, CalfluxCTN, reliably reported agonist and antagonist responses of the human muscarinic M1 receptor even in the presence of fluorescein, which interfered with the standard fluorescent sensor Fluo-8 [8]. In antibacterial virtual screening, a deep-learning model trained on hits from screening about 2 million compounds against Escherichia coli was validated for out-of-distribution generalization and activity cliffs before virtual screening of more than 1.4 billion synthetically accessible compounds [9]. An autonomous closed-loop platform for perovskite solar cells replaces human trial-and-error with active learning, quantum modelling, Bayesian optimization and symbolic regression [3]. Standardised automation is one route to smaller laboratory effects, which makes its spread a testable predictor."
+        },
+        {
+          "heading": "Decisive test on public materials data",
+          "text": "The hypothesis can be tested now. Take a literature-curated dataset such as the Perovskite Database or a compiled electrocatalyst overpotential set, assign each record to its reporting group, and fit a mixed model with composition descriptors as fixed effects and laboratory as a random effect. The conjecture predicts that the laboratory variance component is substantial relative to residual variance and that a model validated by random k-fold splits overestimates accuracy relative to leave-one-laboratory-out validation. It further predicts that per-laboratory calibration or a laboratory random effect recovers accuracy on held-out laboratories, and that data produced by standardised automated platforms [3] show smaller laboratory variance than manually fabricated data."
+        }
+      ],
+      "limitations": [
+        "Laboratory identity is an imperfect label: groups merge, split and move, and multi-group papers blur attribution to apparatus or protocol.",
+        "Composition and laboratory are confounded because groups specialise in particular materials, so a large laboratory variance component can partly stand for unmeasured chemistry.",
+        "Publication bias truncates within-laboratory distributions toward high performance, which compresses rather than inflates apparent laboratory differences.",
+        "A laboratory effect may be a legitimate materials variable (for example a specific interlayer or solvent), in which case it is signal to be modelled, not noise to be removed.",
+        "The hypothesis applies to experimental, literature-curated data only; computed databases such as the Materials Project have no laboratory variance."
+      ],
+      "followups": [
+        "Quantify laboratory variance components for several materials classes and compare with variance explained by composition.",
+        "Test whether laboratory random effects or target encoding improve prediction on held-out laboratories.",
+        "Check whether automated platforms reduce between-laboratory variance for the same recipe.",
+        "Draft minimal reporting metadata that would allow laboratory effects to be estimated from published papers."
+      ],
+      "data_sources": [
+        "The Perovskite Database: literature-extracted device efficiencies and stability data with author affiliations.",
+        "Materials Project: computed structures and properties, a laboratory-free reference set.",
+        "High-throughput experimentation datasets of the kind analysed in [1].",
+        "MaveDB and ProteinGym: deep mutational scanning datasets with known batch structure.",
+        "Optimization logs from closed-loop platforms such as [3]."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": ["reproducibility", "machine learning", "literature mining", "external validation", "high-throughput screening"],
+      "bridge": "Biomedicine: external validation and lab batch effects in clinical prediction models",
+      "related": ["MAT-43-10"]
+    }
+  ]
+}

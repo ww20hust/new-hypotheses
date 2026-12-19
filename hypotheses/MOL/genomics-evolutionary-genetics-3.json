@@ -1,627 +1,629 @@
 {
-  "chapter": "genomics-evolutionary-genetics",
-  "batch": 3,
-  "hypotheses": [
+ "chapter": "genomics-evolutionary-genetics",
+ "batch": 3,
+ "hypotheses": [
+  {
+   "id": "MOL-18-19",
+   "refs": [
+    "H00599",
+    "G01611",
+    "G00132",
+    "H00338",
+    "G01993",
+    "X14635",
+    "C08704",
+    "H00477",
+    "H00580",
+    "K00113",
+    "G00634",
+    "G01329"
+   ],
+   "title": "Volunteer-biobank polygenic scores overstate population risk through heritable participation selection",
+   "card_short": "Heritable participation inflates biobank scores",
+   "card_text": "Volunteering for a biobank is partly heritable and tracks education and health, so training scores in volunteers may inflate their apparent accuracy. Volunteer-biobank polygenic scores should lose variance explained and top-decile risk in population-sampled cohorts, most for participation-linked traits.",
+   "significance_if_true": "Polygenic scores are promoted for population screening and risk prediction, yet most training data come from volunteer biobanks whose participants are healthier and better educated than the population they are meant to serve. If part of a score's apparent accuracy is a heritable collider effect of participation, enlarging volunteer samples cannot remove it, and risk estimates reported from biobanks will overstate what screening achieves in the general population. Its size and structure would tell builders of clinical scores when to weight or re-train on population-representative cohorts, and give a quantitative benchmark for when a biobank-trained score is fit for deployment.",
+   "conjecture": "Because biobank participation is heritable and genetically correlated with education and health, conditioning on it collides on the trait and inflates scores trained in volunteers. In population-sampled cohorts they should lose 20–50% of their per-SD effect and top-decile risk, scaling with the trait's participation genetic correlation; weighting removes the loss, bigger volunteer samples do not.",
+   "summary": "Most polygenic scores are trained in volunteer biobanks such as UK Biobank, which recruited about 500,000 people aged 40–69 and genotyped them [10]. Such databanks suffer healthy-volunteer and high-education biases [7]; participation has a heritable component correlated with educational attainment (estimated genetic correlation 36.6%) [2], and the BMI-increasing FTO allele differs in frequency between male and female participants [5]. Weighting UK Biobank for 14 participation variables changes SNP effect sizes and shifts genetic correlations by up to 0.31 for socio-behavioural traits [1]; reporting error is genetically correlated with participation (rg = −0.77) [4], and item nonresponse is genetically correlated with education and health [9].\n\nThe new claim is that this selection is collider bias on liability. If liability is additive in a genetic component G and a non-genetic component U, and participation depends on U, then among participants U is truncated while G is not, so a score explains more of the remaining trait variance than in the population. Because prevalence is non-linear in liability, risk alleles can act most strongly in high-polygenic backgrounds, making selection uneven across the score distribution [3]. Survey statistics shows a huge non-probability sample can be less accurate than a random sample of ten, because bias does not shrink with sample size [6].\n\nIt predicts that when volunteer-trained scores from the PGS Catalog [12] are evaluated in population-sampled cohorts such as HUNT [11], the loss of per-SD effect and top-decile risk scales with the trait's participation genetic correlation and disappears under participation weighting [1].",
+   "evidence": [
     {
-      "id": "MOL-18-19",
-      "refs": [
-        "G01246",
-        "G01515",
-        "X13035",
-        "G00053",
-        "G01447",
-        "K00050",
-        "X14094",
-        "X09871",
-        "G00696",
-        "X09259",
-        "T03096"
-      ],
-      "title": "Pangenome-graph scoring recovers the cross-ancestry portability lost at multiallelic loci",
-      "card_short": "Pangenome graphs for portable polygenic scores",
-      "card_text": "Much of the cross-ancestry shortfall in polygenic score accuracy may come from missing or mis-tagged variants at structurally complex loci, not from different per-allele effects. Scoring on pangenome-graph variant catalogs should recover part of that shortfall.",
-      "significance_if_true": "Polygenic scores predict complex traits well in Europeans but lose accuracy in other ancestries, which threatens equitable use in screening and clinical risk prediction. If the shortfall is largely a genotyping and tagging problem at structurally complex loci, it can be attacked with better reference genomes rather than only with larger, more diverse GWAS. The result would define which variants must be added to a score, give a concrete benchmark for pangenome-based scoring, and change how the field reports portability: not as a single ancestry gap but as a locus-level deficit that a graph reference can close.",
-      "conjecture": "At least a quarter of the cross-ancestry shortfall in polygenic score accuracy arises from missing or poorly tagged variants at structurally complex, multiallelic loci rather than from different per-allele effects; scoring on pangenome-graph variant catalogs with annotation-weighted weights recovers that share, most strongly in African-ancestry samples and at loci where the linear reference is most biased.",
-      "summary": "ANCHOR estimates that per-allele effects on 47 of 53 quantitative traits are highly similar between African- and European-ancestry UK Biobank participants (estimated correlation 0.98 +/- 0.07) [1], and genome-wide scores transfer across European and Asian biobanks with similar accuracy but fail mainly in African-ancestry individuals [9]. Yet variants are usually typed through a linear reference: the draft human pangenome adds 119 million base pairs of euchromatic sequence and cuts small-variant discovery errors by 34% [3], and a reference-tree catalogue of the same graph contains 3.5 million variants (11.7%) whose reference allele is absent from GRCh38, lying in multiallelic regions such as HLA-A and RHD [4].\n\nBridgePRS gains most when causal variants are absent from the data [2], and SBayesRC gains up to 34% in cross-ancestry prediction from annotations and denser variant sets [5]. In tomato, graph-pangenome variants raised captured heritability from 0.33 to 0.41 through structural variants resolving incomplete linkage disequilibrium [7], and by 14.3% in 1,086 yeast genomes [8]. If effect sizes are conserved [1], the residual deficit should sit where a linear reference misrepresents haplotypes. The new step is to score graph-called structural and multiallelic variants as components predicting gains largest at high reference-bias loci and near zero where GRCh38 is adequate. Graph variants are now catalogued at scale (110,530 structural variants in the 1000 Chinese Pangenome [10]), and personalized subgraphs cut genotyping errors fourfold [11]. The key observation is a higher R2 for a graph-scored score in African-ancestry participants, concentrated at high-bias loci.",
-      "evidence": [
-        {
-          "heading": "Effect sizes are conserved; portability is not",
-          "text": "[1] applied ANCHOR to UK Biobank and estimated a correlation of 0.98 +/- 0.07 between per-allele effect sizes in African- and European-ancestry participants for 47 of 53 quantitative phenotypes, concluding that gene-environment and gene-gene interactions do not play major roles in poor transferability for these traits. [2] found that BridgePRS outperforms PRS-CSx by 61% in average R2 in out-of-cohort African-ancestry prediction in Mount Sinai BioMe, and that its advantage grows when causal variants are absent from the data. Together they point to the variant set and its tagging, not the weights themselves, as the proximate cause of the gap."
-        },
-        {
-          "heading": "The linear reference hides a class of variants",
-          "text": "[3] built the draft human pangenome from 47 phased diploid assemblies; relative to GRCh38 it adds 119 million base pairs of euchromatic polymorphic sequence and, in short-read analyses, reduced small-variant discovery errors by 34% and increased structural variants detected per haplotype by 104%. [4] defined variants against the graph's reference tree and catalogued 29.6 million variants, 3.5 million (11.7%) of which have a reference allele absent from GRCh38 and sit in multiallelic, structurally tangled regions such as HLA-A and RHD. [6] showed that the 1000 Genomes catalog of 2,504 individuals included about 60,000 structural variants alongside 84.7 million SNPs, reinforcing that SNP-centred panels never captured the full variant set."
-        },
-        {
-          "heading": "Adding variation raises captured heritability",
-          "text": "[5] showed that SBayesRC, which combines about 7 million common SNPs with 96 annotations, improved prediction by 14% within European ancestry and up to 34% cross-ancestry compared with an unannotated baseline, with a significant interaction between SNP density and annotation information. In tomato, a graph pangenome built from 838 genomes raised average estimated heritability across 20,323 traits from 0.33 to 0.41, a 24% increase attributed mainly to structural variants [7]; in 1,086 near-complete yeast genomes, structural variants and indels raised heritability by 14.3% on average and structural variants were more often trait-associated and more pleiotropic [8]. [11] showed that aligning reads to a personalized pangenome subgraph cuts small-variant genotyping errors fourfold relative to GATK."
-        },
-        {
-          "heading": "What the hypothesis predicts",
-          "text": "[9] found that genome-wide scores, which include many more variants, had higher effect sizes and better transferability across global ancestries than scores with fewer variants, and that transfer to African-ancestry individuals was the weak point. If structurally complex loci carry part of that weak point, the graph-versus-linear R2 difference should be concentrated in the top percentile of loci by reference bias, should be larger in African-ancestry than in European-ancestry samples of the same cohort [1,2], and should persist after equalising training sample size. Absence of such locus enrichment would refute the hypothesis."
-        }
-      ],
-      "limitations": [
-        "Graph-called variants are themselves genotyped or imputed with error, and a gain could reflect extra effective sample size from better tagging rather than causal structural variants; a SNP set matched for LD information is needed as a control.",
-        "Training weights for graph variants require large ancestry-specific GWAS; a gain seen only with African-ancestry training data would not distinguish the pangenome mechanism from a sample-size explanation.",
-        "Structural variants may often tag nearby SNPs and appear causal only in bootstrap samples; conditional fine-mapping is needed to show the effect lies at the complex locus.",
-        "The tomato and yeast heritability gains [7,8] come from species with far more structural variation than humans, so their magnitude may not transfer.",
-        "Reference-bias loci such as HLA are also under strong selection and can have environment-dependent effects, so ancestry heterogeneity of effects could coincide with bias and be mistaken for it."
-      ],
-      "followups": [
-        "Does the graph-versus-linear R2 gain scale with the number of target-ancestry haplotypes in the graph, as can be compared across HPRC, 1KCP and HPRC-ICE?",
-        "Which graph variant classes (deletions, duplications, tandem repeat expansions, multiallelic SNPs) contribute most to the gain?",
-        "Do graph-derived weights at reference-bias loci replicate in an independent non-European biobank?"
-      ],
-      "data_sources": [
-        "Human Pangenome Reference Consortium draft pangenome and Minigraph-Cactus variant catalogue (graph variants from 47 diploid assemblies)",
-        "1000 Chinese Pangenome (1KCP) assemblies and structural variants",
-        "UK Biobank genotypes linked to PGS Catalog scores",
-        "Mount Sinai BioMe biobank (out-of-cohort African-ancestry validation)",
-        "PGS Catalog (published scores and weights for benchmarking)"
-      ],
-      "approach": "dry",
-      "difficulty": "high",
-      "topics": [
-        "polygenic score",
-        "pangenome",
-        "structural variation",
-        "portability",
-        "ancestry"
-      ],
-      "bridge": "Pangenome graph genomics: graph-called variants and SVs transferred into polygenic scoring",
-      "related": [
-        "MOL-18-26",
-        "MOL-18-22"
-      ]
+     "heading": "Participation is heritable and trait-correlated",
+     "text": "Two analyses show that the decision to join a biobank has its own genetic architecture. Comparing allele frequencies in shared and non-shared segments of first-degree relative pairs in UK Biobank, [2] built a polygenic score for participation that is associated with educational attainment, body-mass index and being invited to a dietary study in independent samples, and estimated a genetic correlation of 36.6% between participation and educational attainment. [1] derived UK Biobank participation probabilities from 14 variables harmonised with a representative sample; weighting 19 traits changed SNP effect sizes, gave novel associations for 12 traits, altered genetic correlations by up to 0.31 and Mendelian-randomisation estimates by up to 0.15 standardised units for socio-behavioural traits, while SNP heritability moved by at most 5%. Participation is therefore heritable and correlated with the traits scores predict."
     },
     {
-      "id": "MOL-18-20",
-      "refs": [
-        "G01842",
-        "G00089",
-        "G00905",
-        "G01213",
-        "H00491",
-        "H00014",
-        "H00933"
-      ],
-      "title": "Polygenic score accuracy splits into a dynastic between-family part and a direct within-family part",
-      "card_short": "Two-part PGS: dynastic plus direct",
-      "card_text": "A population-derived polygenic score predicts a child's outcome largely through parental and dynastic components shared by siblings, while a within-sibship score predicts individual differences among siblings. Reporting both components separately should improve prediction and clarify what a score means in families.",
-      "significance_if_true": "Polygenic scores are moving into reproductive and paediatric decisions, where the unit of prediction is an individual within a family, not a random person. If between-family accuracy is inflated by parental and dynastic components, then a score validated in unrelated adults can mislead when applied to sibling comparisons, embryo ranking or conditional risk for a child of high-scoring parents. Separating the two components would give a principled accounting of what current scores do and do not predict, and would define which score is fit for which decision.",
-      "conjecture": "For behavioural and anthropometric traits, the accuracy of a population-derived polygenic score for a child's outcome splits into a between-family part carried largely by parental and dynastic effects and a within-family part carried by direct effects; a two-component predictor adding a parental score to a direct-effect score beats either alone, while the population score loses most accuracy within families.",
-      "summary": "Within-sibship GWAS in 178,086 siblings gave smaller effect estimates than population GWAS for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, but not for most molecular phenotypes [1]. Joint modelling of 30,000 trios partitioned effects into direct, indirect parental and parent-of-origin components; direct effects were largest, yet combined indirect and parent-of-origin effects were similarly substantial for height, BMI and childhood test scores [2]. Parental scores had asymmetric indirect effects on autism risk in 18,383 trios [3], and related-family pairs in MoBa implicated dynastic processes beyond the nuclear family in academic achievement [5].\n\nFor prediction, if the population score partly tracks parental genotypes acting through the family environment, its accuracy across families should exceed its accuracy within families, and the gap should track indirect heritability. Direct-effect scores can now be built at scale: a unified estimator raised effective sample size for direct effects by 46.9% to 106.5% in White British UK Biobank participants and predicted better out of sample than other family-based methods [4]. Within-family heritability in about 500,000 sibling pairs is concordant across ancestries (height 0.70, BMI 0.49, type 2 diabetes 0.43) [6], and partner indirect heritability is detectable for about half of 105 traits [7]. A two-term score (direct plus parental) should beat either alone across families, with the optimal parental weight reproducing the indirect-to-total variance ratio from trios; the population score should lose most accuracy within families.",
-      "evidence": [
-        {
-          "heading": "Within-sibship effects shrink for behavioural traits",
-          "text": "[1] compared population and within-sibship GWAS for 25 phenotypes across 178,086 siblings in 19 cohorts. Within-sibship estimates were smaller for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, and the within-sibship genetic correlation between educational attainment and BMI attenuated towards zero, whereas most molecular phenotypes were generally consistent. [6] analysed about 500,000 sibling pairs of diverse ancestries and obtained within-family heritability of 0.70 +/- 0.03 for height, 0.49 +/- 0.03 for BMI, 0.34 +/- 0.05 for smoking initiation and 0.43 +/- 0.06 for type 2 diabetes, with concordant estimates across ancestry groups."
-        },
-        {
-          "heading": "Parental and dynastic components are substantial",
-          "text": "[2] partitioned effects for height, BMI and childhood educational test scores in 30,000 trios and identified 276 independently associated regions with interplay between direct, indirect and parent-of-origin effects; combined indirect parental and parent-of-origin effects were similarly substantial to direct effects. [3] found transmission-based direct effects of polygenic scores for autism and other neurocognitive traits and asymmetric indirect effects of parental polygenic scores for BMI and neurocognitive traits on children's autism risk in 18,383 trios. [5] used related-family pairs in MoBa to show that indirect genetic effects on academic achievement involve dynastic processes shared beyond the nuclear family."
-        },
-        {
-          "heading": "Direct-effect scores are practical; partner effects are common",
-          "text": "[4] introduced a unified family-based GWAS estimator and increased effective sample size for direct genetic effects by 46.9% to 106.5% relative to sibling differences in White British UK Biobank participants (10.3% to 21.0% with a robust estimator applied without ancestry restrictions); polygenic predictors from the unified estimator showed superior out-of-sample prediction compared with other family-based methods. [7] estimated partner indirect heritability in 80,889 couples and found evidence on about 50% of 105 traits, with at least 25% consistent with indirect genetic effects. Scores built from within-family variation are therefore now scalable, and indirect effects are widespread."
-        },
-        {
-          "heading": "The prediction to test",
-          "text": "If the between-family advantage of population scores is carried by parental and dynastic effects, then in trios the difference in accuracy between the population score and a direct-effect score should equal the indirect component estimated by joint modelling [2], and adding a parental score should raise prediction of the child's outcome above the direct-effect score alone. The test is an out-of-family comparison: fit the two-term predictor in one set of families and evaluate in new families, then repeat within families, where only the direct term should retain accuracy. A population score that predicts within-family differences as well as between-family ones would refute the hypothesis."
-        }
-      ],
-      "limitations": [
-        "Within-sibship estimates attenuate not only through indirect effects but also through measurement error amplified by differencing; the gap between population and direct scores may overstate the dynastic share.",
-        "For many diseases, ascertainment is family-based and parents of cases are not representative, so parental effects estimated in trios may not generalise to population screening.",
-        "The hypothesis concerns traits with large indirect components; for molecular phenotypes such as LDL-cholesterol, where within-sibship and population estimates agree [1], it predicts no gain from the two-term score, and a gain there would count against it.",
-        "Parental genotypes are correlated with parental phenotypes and environment; if the parental score's predictive value is fully mediated by measured parental phenotype, the genetic label adds no clinical information.",
-        "Trio cohorts used for joint modelling are mainly European-ancestry (Estonia, Norway), so the relative size of direct and indirect components in other ancestry groups is unknown."
-      ],
-      "followups": [
-        "Does the within-family R2 of the population score track the ratio of indirect to total variance across the 25 phenotypes in [1]?",
-        "Does a two-term score change simulated embryo-ranking decisions derived from real trios, and by how much?",
-        "Do partner or household scores [7] add accuracy beyond parental scores for adult cardiometabolic outcomes?"
-      ],
-      "data_sources": [
-        "Norwegian Mother, Father and Child Cohort Study (MoBa) trios and related-family pairs",
-        "Estonian Biobank trios (joint direct, indirect and parent-of-origin modelling)",
-        "UK Biobank siblings and singletons (snipar unified estimator)",
-        "Within-sibship GWAS summary statistics from the 19-cohort consortium",
-        "PGS Catalog (score weights)"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "polygenic score",
-        "indirect genetic effects",
-        "within-sibship GWAS",
-        "genetic nurture",
-        "dynastic effects"
-      ],
-      "bridge": "Behavioural genetics: dynastic stratification as an unmodelled score component",
-      "related": [
-        "MOL-18-25",
-        "MOL-18-24"
-      ]
+     "heading": "Selection is differential across sex and response",
+     "text": "[5] showed that sex-differential participation generates artefactual autosomal associations: a genome-wide comparison of about 3.3 million males and females identified more than 158 autosomal loci spuriously associated with sex, and the BMI-increasing FTO allele was more frequent in male participants (odds ratio 1.02). [8] found gametic-phase-disequilibrium differences between UK Biobank mental-health-questionnaire responders and non-responders for major depressive disorder and alcohol use disorder. Reporting inconsistency across 33 self-report measures reached repeatability as low as 47%, was negatively genetically correlated with participation (rg = −0.77) and attenuated SNP heritability of childhood height by 21% [4]; item nonresponse on 109 questions is heritable and genetically correlated with education, health and income [9]. Collider inflation should be strongest for traits measured through continued participation."
     },
     {
-      "id": "MOL-18-21",
-      "refs": [
-        "G01901",
-        "X11048",
-        "X08546",
-        "X19114",
-        "C11021",
-        "T01229",
-        "K00101",
-        "G00696"
-      ],
-      "title": "Report polygenic risk as a calibrated predictive distribution, not a top-decile point estimate",
-      "card_short": "Ensemble-style probabilistic polygenic risk",
-      "card_text": "Individual polygenic scores carry large estimation uncertainty. Treating a score as an ensemble forecast and reporting calibrated probabilities of exceeding clinical thresholds should concentrate high-risk triage on people whose risk is genuinely high.",
-      "significance_if_true": "Polygenic risk is being deployed in screening and counselling as if a single score gave a precise individual risk. Posterior uncertainty in individual scores is large enough that only 0.8% of top-decile point estimates have credible intervals wholly inside the top decile. If risk is communicated as a calibrated probability distribution, decisions such as who is offered extra screening can be based on exceedance probabilities with known reliability, and the number of people flagged can be matched to the capacity of the health system.",
-      "conjecture": "Triaging on the posterior probability that an individual's true polygenic liability exceeds a clinical threshold, rather than on the top decile of the point estimate, shrinks the flagged group several-fold while raising its observed event rate, most strongly for traits with low SNP heritability and few effective causal variants; a learned bias correction on the resulting probabilities further improves calibration.",
-      "summary": "Ding et al. used Bayesian polygenic risk scores for 13 traits in 291,273 unrelated white British UK Biobank participants: averaged across traits, only 0.8% (s.d. 1.6%) of individuals with point estimates in the top decile had 95% credible intervals fully contained in that decile. They gave an analytic formula for individual score variance as a function of SNP heritability, number of causal SNPs and sample size [1]. The top-decile label, on which much clinical translation rests, is thus rarely secure for an individual.\n\nWeather forecasting solved the same problem with ensembles: GenCast generates stochastic 15-day global forecasts in 8 minutes and beat the operational ENS ensemble on 97.2% of 1,320 targets, including extreme weather [2]; probabilistic bias correction doubles subseasonal skill of an AI forecasting system [3]; FuXi-ENS optimises a continuous ranked probability score loss and beats the ECMWF ensemble on CRPS and Brier scores [4]. Healthcare machine learning likewise needs individual-level uncertainty metrics [6].\n\nA polygenic score is a deterministic forecast whose posterior variance is known [1], and mapping genetic value to risk needs calibration. Triaging on the posterior probability of exceeding a threshold, rather than the point estimate, should yield a smaller flagged set with a higher observed event rate, most strongly for low-heritability, low-polygenicity traits. The chronic kidney disease score's top 2% carried nearly threefold risk across ancestries [5], but how many are securely top 2% is unreported. LD Score regression [7] supplies the heritability input, and cross-ancestry transfer differences [8] require ancestry-specific calibration.",
-      "evidence": [
-        {
-          "heading": "Individual polygenic scores are mostly uncertain",
-          "text": "[1] showed that Bayesian polygenic risk scores can yield calibrated credible intervals and reported that for 13 traits in UK Biobank (n = 291,273 unrelated white British), only 0.8% (s.d. 1.6%) of individuals with point estimates in the top decile had 95% credible intervals fully contained in the top decile. They provided an analytical estimator for expected individual score variance as a function of SNP heritability, number of causal SNPs and sample size. The implication is that point-estimate ranking and true-liability ranking diverge most where individual variance is largest."
-        },
-        {
-          "heading": "Ensembles made uncertainty actionable in forecasting",
-          "text": "[2] introduced GenCast, a learned probabilistic weather model that generates an ensemble of stochastic 15-day global forecasts for more than 80 surface and atmospheric variables in 8 minutes, with greater skill than the operational ENS ensemble on 97.2% of 1,320 targets and better prediction of extreme weather. [4] optimised a training loss combining the continuous ranked probability score with a divergence term so that perturbations respond to the flow of the atmosphere, and outperformed the ECMWF ensemble on CRPS and Brier score. [3] showed that learning to correct systematic error in historical probabilistic forecasts doubled the subseasonal skill of an AI forecasting system."
-        },
-        {
-          "heading": "Threshold exceedance is the decision-relevant quantity",
-          "text": "[6] argue that predictive machine-learning systems in healthcare must convey the confidence in each individual prediction, and outline how to implement prediction-uncertainty metrics for error-tolerant and zero-tolerance applications. [5] combined APOL1 risk genotypes with a genome-wide score for chronic kidney disease across 15 cohorts and found that the top 2% of the score carried nearly threefold risk across ancestries, with additive effects of APOL1 and the polygenic component in African-ancestry cohorts. Such a thresholded clinical claim is exactly the quantity whose reliability depends on posterior variance [1], which the original report did not quantify."
-        },
-        {
-          "heading": "Prior information and the classic anchor",
-          "text": "[7] introduced LD Score regression, which separated confounding from polygenicity by relating test statistics to LD and showed that polygenicity accounts for most test-statistic inflation in large GWAS; the estimated SNP heritability it provides is the main input to individual score-variance formulae [1]. [8] found that genome-wide scores transferred well across European and Asian biobanks but much less well to African-ancestry individuals, so any calibrated probability must also be conditioned on ancestry or local-ancestry composition rather than being pooled."
-        }
-      ],
-      "limitations": [
-        "Posterior credible intervals from Bayesian scores reflect uncertainty given the fitted prior; if the prior is misspecified (for example wrong polygenicity or ancestry), intervals will be too narrow and exceedance triage will look better calibrated than it is.",
-        "Exceedance-probability triage will flag fewer people, which may reduce sensitivity for prevention programmes that value recall over precision; the hypothesis concerns enrichment, not net health benefit.",
-        "The 0.8% figure comes from 13 traits in unrelated white British participants [1]; portability gaps in other ancestries [8] add a bias term that calibrated intervals do not automatically capture.",
-        "Weather ensembles are validated against the same physical truth, whereas polygenic risk is validated against a diagnosis that may itself depend on access to care; differential ascertainment can distort apparent calibration.",
-        "Learning a bias correction on historical score-to-outcome mappings can inherit historical inequities in care if the training cohorts differ systematically from the deployment population."
-      ],
-      "followups": [
-        "Does exceedance-probability triage raise incident disease rate per flagged individual relative to point-estimate triage across the 13 UK Biobank traits, and by how much?",
-        "Can a probabilistic bias-correction layer learned on historical score-to-outcome mappings restore calibration across cohorts and ancestries?",
-        "How should threshold exceedance be defined for continuous traits versus binary disease outcomes?"
-      ],
-      "data_sources": [
-        "UK Biobank genotypes and incident disease phenotypes",
-        "PGS Catalog (scores and weights with ancestry metadata)",
-        "Mount Sinai BioMe and Biobank Japan (out-of-cohort and cross-ancestry validation)",
-        "The 15 chronic kidney disease cohorts used for cross-ancestry score validation"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "polygenic risk score",
-        "uncertainty quantification",
-        "calibration",
-        "risk stratification",
-        "probabilistic forecasting"
-      ],
-      "bridge": "Weather ensemble forecasting: probabilistic ensembles and learned forecast bias correction",
-      "related": [
-        "MOL-18-23"
-      ]
+     "heading": "Why bigger volunteer samples amplify the bias",
+     "text": "Selection bias and sampling noise respond differently to sample size. [6] showed that two large non-probability surveys of US vaccine uptake, with about 250,000 responses per week and 75,000 every two weeks, overestimated uptake by 17 and 14 percentage points while reporting tiny margins of error, whereas a well-run panel of about 1,000 responses per week was reliable; a non-probability sample of 250,000 was no more accurate than a simple random sample of 10. Applied here, the bias in volunteer-biobank weights does not shrink as participants are added. [3] adds the biological reason it should concentrate in the score tail: because prevalence is a non-linear function of liability, the same risk variants can have severe consequences in high-polygenic backgrounds and little in low-risk ones, giving uneven selection across the score distribution."
     },
     {
-      "id": "MOL-18-22",
-      "refs": [
-        "G01246",
-        "X09205",
-        "G00844",
-        "G00606",
-        "H00802",
-        "E02405",
-        "G00921",
-        "E00530"
-      ],
-      "title": "Recent selection history predicts which polygenic score effects fail to transfer across ancestries",
-      "card_short": "Selection history flags non-portable PGS loci",
-      "card_text": "Per-allele effects are broadly shared across ancestries, yet a minority of traits lose portability. Variants under strong recent directional selection, as measured in ancient genomes, may be where cross-ancestry effect sizes diverge; selection history could therefore flag loci whose weights should not be transported.",
-      "significance_if_true": "Cross-ancestry portability of polygenic scores is usually treated as a single, trait-level deficit attributed to linkage disequilibrium or sample size. If the loci that actually differ in effect are those with a detectable history of recent selection, portability becomes partly predictable from evolutionary genomics: ancient-DNA time series would tell us which score components to distrust outside the population where they were estimated, and gene-environment or gene-gene interactions should be sought there first.",
-      "conjecture": "Loci under strong recent directional selection, quantified by ancient-DNA selection coefficients, show lower cross-ancestry concordance of per-allele effects than matched neutral loci; selection-informed weighting improves cross-ancestry score accuracy for the few divergent traits (6 of 53 in UK Biobank), with divergence concentrated at loci with environment-dependent or immune functions.",
-      "summary": "ANCHOR compared the predictive power of scores across local-ancestry segments in UK Biobank and estimated highly similar per-allele effects, correlation 0.98 +/- 0.07, between African- and European-ancestry participants for 47 of 53 quantitative phenotypes [1]. That leaves open what differs for the other six and whether one country is sensitive enough to detect heterogeneity at the few loci where it is real.\n\nAncient DNA now maps recent selection per variant. Testing for consistent allele-frequency trends in 15,836 West Eurasians, Akbari et al. found hundreds of alleles under strong directional selection in the past ten millennia, estimated selection coefficients at 9.7 million variants, and reported one-standard-deviation polygenic shifts for body fat, schizophrenia and cognitive performance [2]. Selection is broad: 88% of 870 polygenic traits changed in the past 2,000-3,000 years [5]. Post-Neolithic European adaptation concentrated after the Bronze Age, under 4,500 years ago, in host-pathogen genes [4].\n\nThe hypothesis joins these literatures. Directional selection can change the environment or background in which an allele acts, so per-allele effects may be population-specific precisely at loci with large selection coefficients. Stabilizing selection also creates correlated effects among proximal variants through linkage masking [3], whose strength depends on local LD that selection reshapes. The prediction: the 6 of 53 divergent phenotypes carry more high-selection-coefficient score variants than expected, and down-weighting them improves transfer. If selection coefficients do not track divergence, the hypothesis is refuted.",
-      "evidence": [
-        {
-          "heading": "Most effects are conserved; a minority diverge",
-          "text": "[1] developed Ancestry Components to capture fine-scale structure in UK Biobank, then used ANCHOR to estimate how the predictive power of an existing polygenic score changes across local-ancestry segments. For 47 of 53 quantitative phenotypes the estimated correlation of effect sizes between African- and European-ancestry participants was 0.98 +/- 0.07. The same paper is explicit that these estimates concern participants living in the United Kingdom, so its conclusion about gene-environment interaction is bounded by one environment. The union of this bounded finding with ancient-DNA selection maps is the space the hypothesis occupies."
-        },
-        {
-          "heading": "Ancient genomes quantify recent directional selection",
-          "text": "[2] analysed 15,836 West Eurasians and reported that many hundreds of alleles experienced strong directional selection over the past ten millennia, with selection coefficients estimated at 9.7 million variants; combined alleles predicted one-standard-deviation changes in complex traits, including decreases in predicted body fat and schizophrenia and increases in cognitive measures. [5] found that 88% of 870 polygenic traits underwent polygenic change in the past 2,000-3,000 years, with recent selection associated with ancient signals in the same trait. [4] placed the bulk of European adaptation after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen genes."
-        },
-        {
-          "heading": "Why selected loci may also differ in effect size",
-          "text": "Directional selection alters allele frequencies, but it can also be accompanied by local adaptation in the genetic background or environment in which an allele acts. [3] estimated non-zero correlations between causal effects of nearby SNPs (for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart) and attributed them to stabilizing selection and linkage masking, a mechanism whose strength depends on the local LD and frequency structure that selection itself reshapes. [6] showed that disease-risk alleles are on average associated with reduced longevity and increased fertility, and that alleles raising both fertility and disease risk were favoured over the past 50,000 years, indicating that pleiotropic trade-offs keep selected risk alleles polymorphic. [7] reviews how ancient genomes track allele-frequency dynamics under diet, pathogen and environmental change."
-        },
-        {
-          "heading": "The discriminating prediction",
-          "text": "If selection history marks effect-size divergence, polygenic-score variants with selection coefficients in the top tail of [2] should show lower cross-ancestry effect correlation than matched variants, and the excess should be concentrated in the 6 of 53 traits flagged by ANCHOR [1]. A negative result is equally informative: if high-selection variants are as concordant as neutral ones, it would imply that ancient-DNA selection signals reflect frequency change alone and that the divergent traits have another cause, such as environment or ascertainment. [8] shows why ancestry components matter: the same variants make different contributions to present-day traits depending on which ancient source population they came from."
-        }
-      ],
-      "limitations": [
-        "The ANCHOR comparison is confined to UK Biobank African- and European-ancestry participants living in one environment [1]; genuine gene-environment effects would be invisible there, so selection coefficients may predict divergence only in other environments.",
-        "Selection coefficients from ancient-DNA time series are estimates with wide uncertainty at individual variants; regression dilution would bias any association between selection coefficient and effect divergence toward zero.",
-        "Only 6 of 53 traits show divergence, so the test may have limited power unless many local-ancestry segments and cohorts are included.",
-        "Recent selection is strongest for immune and pathogen-response loci [4], where genotyping error and structural complexity are also high, so an association could reflect technical artifacts rather than biology.",
-        "Population-specific LD can make SNP-level effects differ while the underlying causal effects are shared; the hypothesis concerns causal-effect divergence and must be tested with fine-mapping or local-ancestry segments."
-      ],
-      "followups": [
-        "Are ANCHOR's six divergent traits enriched for high selection-coefficient variants, and do the divergent loci replicate in African-ancestry cohorts outside the UK?",
-        "Does selection-coefficient-based weighting improve out-of-cohort transfer to BioMe or Biobank Japan for those traits?",
-        "Do known gene-environment interactions occur at the divergent loci, for example for immune or diet-related traits?"
-      ],
-      "data_sources": [
-        "UK Biobank (local-ancestry segment analyses of African- and European-ancestry participants)",
-        "Published West Eurasian ancient-DNA time series with per-variant selection coefficients",
-        "Mount Sinai BioMe and Biobank Japan (out-of-cohort non-European validation)",
-        "PGS Catalog scores for the 53 quantitative phenotypes"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "polygenic score",
-        "portability",
-        "ancient DNA",
-        "selection",
-        "gene-environment interaction"
-      ],
-      "bridge": "Ancient-DNA selection coefficients used as priors for polygenic score portability",
-      "related": [
-        "MOL-18-27",
-        "MOL-18-19"
-      ]
-    },
-    {
-      "id": "MOL-18-23",
-      "refs": [
-        "X09043",
-        "G00132",
-        "G00841",
-        "G01670",
-        "G01319",
-        "X09871",
-        "G00844"
-      ],
-      "title": "Trait-tail prediction needs rare-variant burden and nonlinear polygenic background",
-      "card_short": "Rare variants and nonlinearity in trait tails",
-      "card_text": "Common-variant polygenic scores are calibrated in the middle of a trait distribution but lose accuracy at its extremes, where stabilizing selection has enriched rare large-effect alleles. Adding rare-variant burden and letting common effects grow with polygenic background should recover tail accuracy.",
-      "significance_if_true": "Clinical use of polygenic scores concerns the extremes: the top few per cent of a risk distribution, or a measured trait far from the population mean. If the genetic architecture of the tails differs from that of the bulk, scores trained to explain bulk variance are the wrong tool for the decisions that matter, and the shortfall falls disproportionately on the rare-variant sequence data that have not yet been incorporated into standard scores.",
-      "conjecture": "Because stabilizing selection depletes common-variant effects in the tails and liability-threshold nonlinearity concentrates penetrance at extreme polygenic backgrounds, a linear common-SNP score explains less variance in the top and bottom 1-2% of a trait than near its mean; adding rare-variant burden and common-by-background interaction terms yields its largest relative gain in the tails, not the bulk.",
-      "summary": "Polygenic scores are usually fitted to explain variance in the bulk of a distribution, yet clinical decisions concern extremes. Souaiaia et al. found widespread departures from common-variant architecture in one or both tails of 74 quantitative traits, replicated across ancestries, cohorts and family designs; adding rare variants from sequence data markedly reduced the deviations, and simulations implicated stabilizing selection [1]. Chapel et al. argued that the nonlinear relation between liability and prevalence makes risk variants more consequential in high-risk polygenic backgrounds and negligible in low-risk ones [2].\n\nIngredients to act exist. RareEffect gives gene- and variant-level rare-variant effects that improve score performance across 100 UK Biobank traits [3]; adjusting for a common-variant score raises gene-based rare-variant test yield by up to 20% across 65 quantitative traits [4], showing the components are quasi-independent. Sibling sharing implies large residual polygenic heritability for height (0.76) and BMI (0.55) [5]; structural variants and indels added 14.3% to heritability in yeast [6]; LDSPEC attributes negative correlations between proximal effects to stabilizing selection [7].\n\nThe hypothesis: a score should be tail-aware. If the tail shortfall is driven by rare large-effect alleles [1] acting on a nonlinear liability [2], a common-plus-rare score with background-dependent effect scaling should gain most in the top and bottom 1-2% of the distribution, and the gain should track rare-variant heritability. Uniform gains across strata would refute it.",
-      "evidence": [
-        {
-          "heading": "The tails have a different architecture",
-          "text": "[1] found departures from common-variant architecture in one or both tails of 74 quantitative traits, replicated across ancestries, cohorts and repeated measures and with a family-based approach. Incorporating rare variants identified from sequence data markedly reduced these deviations, pointing to rare alleles of large effect as key drivers of trait-tail architecture, and forward simulations showed that stabilizing selection could generate the pattern. The finding implies that a score calibrated to explain variance in the bulk is not the right instrument for predictions in the tails."
-        },
-        {
-          "heading": "Liability thresholds make background matter",
-          "text": "[2] argued that the nonlinear relationship between disease liability and prevalence means risk variants may have more severe phenotypic consequences in high-risk polygenic backgrounds and minimal impact in low-risk backgrounds, producing uneven selection, and that selection coefficients are better modelled as distributions that differ across populations, time, environments and individuals. As the numbers of contributing genes and epistatic interactions increase, phenotypic variance rises and pushes more individuals to extreme phenotypes. This gives a mechanistic reason for common-variant effects to be larger, not smaller, at high polygenic background."
-        },
-        {
-          "heading": "Rare-variant scoring and residual heritability are measurable",
-          "text": "[3] proposed RareEffect, an empirical Bayes variance-component method that gives gene/region-level and variant-level effect sizes and improved polygenic score performance in UK Biobank whole-exome data for 100 traits. [4] showed that adjusting for a common-variant polygenic score improves gene-based rare-variant tests by up to 20% at alpha = 2.6 x 10^-6 across 65 quantitative traits without marked increases in false positives. [5] estimated heritability of height and BMI from identity-by-descent sharing among 119,000 sibling pairs at 0.76 +/- 0.05 and 0.55 +/- 0.07, implying that substantial heritability lies beyond GWAS-identified loci and is enriched near them. [6] found that structural variants and indels raised heritability by 14.3% on average in yeast."
-        },
-        {
-          "heading": "Test and falsification",
-          "text": "Take traits with large exome rare-variant heritability and compare the incremental R2 of (i) a common-SNP score, (ii) common plus rare-variant burden, and (iii) common plus rare plus common-by-background interaction terms in the top 1%, middle and bottom 1% of the distribution. The hypothesis predicts the largest relative increments in the tails and the smallest near the mean, and that the tail gain is larger for traits with lower polygenicity. Uniform increments, or a tail deficit that persists after adding rare variants, would refute it. [7] provides the complementary constraint: negative correlations between proximal causal effects mean SNP heritability is smaller than the sum of causal effect variances."
-        }
-      ],
-      "limitations": [
-        "Tail deviations could reflect ascertainment, diagnosis severity or cohort-specific measurement at extreme values rather than genetic architecture; replication across cohorts reduces but does not remove this concern.",
-        "Rare-variant burden scores are strongly ancestry-dependent and rare-variant effects are poorly estimated in non-European samples, so the tail-aware score may widen rather than narrow ancestry gaps.",
-        "Background-by-variant interaction terms fitted in the bulk may not extrapolate to the extreme tails, where data are sparse and model variance is highest.",
-        "Stabilizing selection in the model is inferred from simulations [1] and from LD patterns [7], not directly observed; other mechanisms such as assortative mating could produce similar departures.",
-        "Adding rare variants will improve the tails only if the rare variants are causal rather than markers of ancestry or genotyping confidence."
-      ],
-      "followups": [
-        "Is the tail shortfall of common scores explained by rare-variant burden across many traits, and how does it scale with gene-based rare-variant heritability?",
-        "Does a multiplicative common-by-background model improve calibration of absolute risk for carriers of high-penetrance variants?",
-        "How much do structural variants and tandem repeats add to tail prediction beyond SNP and rare coding variants?"
-      ],
-      "data_sources": [
-        "UK Biobank whole-exome sequencing data (100 traits analysed with RareEffect)",
-        "UK Biobank imputed genotypes and phenotype percentiles for 74 quantitative traits",
-        "Sibling identity-by-descent data from about 119,000 sibling pairs",
-        "PGS Catalog (common-variant score weights)"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "polygenic score",
-        "rare variants",
-        "trait tails",
-        "non-additive effects",
-        "stabilizing selection"
-      ],
-      "related": [
-        "MOL-18-21",
-        "MOL-18-27"
-      ]
-    },
-    {
-      "id": "MOL-18-24",
-      "refs": [
-        "G00336",
-        "B00465",
-        "G00905",
-        "G00696",
-        "G01329",
-        "G02020"
-      ],
-      "title": "Standard polygenic scores underperform in treated patients; treatment-conditioned weights restore accuracy",
-      "card_short": "Treatment-aware polygenic scores",
-      "card_text": "Polygenic scores are learned mostly from people who are untreated. When a drug alters the trait it targets, score accuracy varies with treatment status; weights conditioned on treatment, including drug-target interaction terms, should predict treated patients and treatment benefit better than standard scores.",
-      "significance_if_true": "Most polygenic scores are validated in biobank volunteers, many of whom are treated for the very trait being scored, yet their weights come from mixed or untreated populations. If treatment status systematically changes which genetic effects are expressed, then clinical deployment of current scores will underestimate risk in treated patients and miscalculate the benefit of treatment. Treatment-conditioned scores would connect polygenic prediction to pharmacogenomics and to the design of trials that test genetically defined subgroups.",
-      "conjecture": "Because standard polygenic scores are estimated where the trait is largely untreated, their accuracy falls in treated patients; re-estimating weights as treatment-conditioned effects, including interaction terms at drug-target loci, restores discrimination in treated individuals and predicts absolute risk reduction under treatment better than the disease-risk score alone.",
-      "summary": "Polygenic score accuracy is usually reported as a property of a trait and an ancestry. Sadowski et al. showed it is also a property of treatment context: across statins, metformin, warfarin and methotrexate in UK Biobank, genetic variation modified statins' effect on LDL-cholesterol (9% heritable) and side effects on haemoglobin A1c and glucose (10% and 11% heritable); dozens of modifying genes replicated, and score accuracy varied up to two-fold with treatment status [1].\n\nContext effects are visible elsewhere. In 338,645 UK Biobank participants the interaction between BMI score and a lifestyle score was significant (p < 0.001), and absolute risk differences between healthy and poor lifestyles widened with polygenic score [2]; trios show maternal risk factors interacting with an orofacial cleft score [3]. Genome-wide scores also differ across European populations with different health-care systems [4].\n\nThe hypothesis is that a score is a context-specific effect estimate and therapy is part of the context. Re-estimating weights as treatment-conditioned effects, with interaction terms at drug-target loci, should restore discrimination in treated patients and predict absolute risk reduction under treatment better than the disease-risk score alone. The PGS Catalog Calculator already standardises reproducible score computation [5] from curated catalogued scores [6]; adding treatment-conditioned weight sets would extend it to treated patients. If treatment-conditioned weights do not improve discrimination in treated arms, the hypothesis is refuted.",
-      "evidence": [
-        {
-          "heading": "Score accuracy depends on treatment status",
-          "text": "[1] quantified treatment-response heritability for statins, metformin, warfarin and methotrexate in UK Biobank. Genetic variation modified the primary effect of statins on LDL-cholesterol (9% heritable) and side effects on haemoglobin A1c and blood glucose (10% and 11% heritable); dozens of modifying genes were identified and replicated, and polygenic score accuracy varied up to two-fold depending on treatment status. This is direct evidence that the same score does not behave as a fixed property of the individual across clinical states."
-        },
-        {
-          "heading": "Absolute effects of context grow with genetic risk",
-          "text": "[2] analysed 338,645 UK Biobank participants and found a significant interaction (p < 0.001) between BMI polygenic score and a composite lifestyle score of physical activity, diet, sedentary behaviour, alcohol and sleep. Absolute differences in obesity risk between those who adhered to a healthy lifestyle and those who did not expanded with increasing polygenic score, and individuals at high genetic risk could still avoid obesity-related morbidity. [3] used case-parent trios to estimate direct polygenic effects, gene-environment interactions and asymmetric parental indirect effects, finding interactions of an orofacial cleft score with maternal risk factors and parental score effects on child autism risk."
-        },
-        {
-          "heading": "Contexts are already a source of transfer failure",
-          "text": "[4] evaluated genome-wide scores for coronary artery disease, type 2 diabetes and breast and prostate cancer across six biobanks in Europe, the United States and Asia, including within European populations with different health-care systems, and found similar accuracy across European and Asian populations with poorer transfer in African-ancestry individuals. Differences in treatment rates and guidelines between health-care systems are a candidate contributor to such within-Europe variation that is usually folded into ancestry or ascertainment."
-        },
-        {
-          "heading": "From risk score to treatment-benefit score",
-          "text": "The PGS Catalog Calculator provides reproducible, ancestry-normalised score calculation from curated score metadata [5], and the Catalog itself stores published scores with weights and metadata [6]. Adding a treatment-conditioned weight set and interaction terms for drug-target loci would let the same infrastructure compute a risk score for treated patients and a benefit score for untreated ones. If treatment-conditioned weights do not improve discrimination in treated arms, or if the treatment-status variation in [1] is fully explained by changes in trait variance, the hypothesis is refuted."
-        }
-      ],
-      "limitations": [
-        "Treatment is not randomly assigned in biobanks; treated patients differ in severity and comorbidity, so apparent treatment-by-genotype interactions can reflect confounding by indication.",
-        "The two-fold variation in score accuracy across treatment status [1] could arise from reduced phenotypic variance under treatment rather than from a change in per-allele effects; the hypothesis requires distinguishing the two.",
-        "Randomised trials with genetic data are small, and target-trial emulation depends on correct modelling of treatment initiation and adherence.",
-        "For most diseases the drug does not target the trait measured by the score, so treatment-conditioned weights may differ little from standard ones outside a few drug-target pathways.",
-        "Treatment-conditioned effects estimated in one health-care system may not transfer to another, so weights must be re-estimated per formulary and era."
-      ],
-      "followups": [
-        "For statins, does a treatment-conditioned LDL-cholesterol or statin-response score outperform the standard score in treated arms of trials or target-trial emulations?",
-        "Does the BMI score by lifestyle interaction [2] translate into a benefit score that predicts absolute, not relative, risk reduction?",
-        "Which drug-target pathways show the largest difference between treated and untreated effect estimates?"
-      ],
-      "data_sources": [
-        "UK Biobank prescription records linked to genotypes and biomarkers (statins, metformin, warfarin, methotrexate)",
-        "PGS Catalog (curated scores and metadata)",
-        "PGS Catalog Calculator (pgsc_calc) workflows",
-        "Six European, United States and Asian biobanks used for cross-ancestry and cross-health-care-system score evaluation"
-      ],
-      "approach": "dry",
-      "difficulty": "high",
-      "topics": [
-        "polygenic score",
-        "gene-environment interaction",
-        "pharmacogenomics",
-        "treatment response",
-        "clinical translation"
-      ],
-      "bridge": "Pharmacogenomics: gene-by-treatment interaction testing transferred to polygenic scoring",
-      "related": [
-        "MOL-18-20",
-        "MOL-18-25"
-      ]
-    },
-    {
-      "id": "MOL-18-25",
-      "refs": [
-        "E02405",
-        "H00838",
-        "G00439",
-        "G00976",
-        "G02057",
-        "K00021",
-        "E02415"
-      ],
-      "title": "Embryo selection on disease polygenic scores will incur a fertility trade-off through antagonistic pleiotropy",
-      "card_short": "Embryo selection and the fertility trade-off",
-      "card_text": "Disease-risk alleles persist because they raise fertility despite costing longevity. Selecting embryos to lower disease polygenic scores should therefore shift fertility polygenic scores in a predictable direction, by an amount set by the genetic correlation between disease risk and fertility.",
-      "significance_if_true": "Preimplantation genetic testing for polygenic conditions is being marketed as a way to reduce disease risk in children, with decisions commonly made by ranking a handful of embryos. If disease-risk alleles are maintained by antagonistic pleiotropy, selecting against them is not neutral for other traits and can be forecast from genetic correlations measured in biobanks. This would turn embryo selection into a quantitative-genetics design problem with predictable correlated responses, and would inform what clinics must disclose.",
-      "conjecture": "Because disease-risk alleles are on average associated with higher fertility, selecting embryos on a multi-trait index that lowers disease polygenic scores produces a correlated reduction in the polygenic score for fertility, predictable from biobank genetic correlations; the trade-off is strongest for late-onset diseases and for indices that include behavioural traits, and is avoided only by constraining the index.",
-      "summary": "Antagonistic pleiotropy is the standard explanation for why disease-risk alleles persist. Brigos-Barril et al. tested it across 62 diseases, longevity and fertility: disease-risk alleles were on average associated with reduced longevity and increased fertility, and alleles raising both fertility and disease risk appear to have been favoured over the past 50,000 years; affected individuals had more children than unaffected ones for most diseases, reversing for early-onset diseases [1].\n\nHuman reproductive traits are polygenic and predictive: 371 variants for age at first sexual intercourse and age at first birth give 5-6% score prediction, heritability of age at first birth rose from 9% for women born in 1940 to 22% for those born in 1965, and late age at first birth was associated with parental longevity and lower diabetes and cardiovascular disease [2]. Noncognitive genetics accounts for 57% of variance in educational attainment through 157 loci [5].\n\nThe new step treats embryo selection as a selection index. Predictive genomics across humans and agriculture shares statistical foundations [4], and breeding programmes predict correlated responses in unselected traits from genetic covariances. If disease-risk alleles raise fertility on average [1], lowering disease risk by selection should lower fertility-score alleles as a correlated response, sized by the genetic correlations of [1] and [2]. Multi-trait scores already exploit these correlations for prediction (1.72-fold gain in Europeans [3]); here the covariance acts against the selector. Cross-trait LD Score regression [6] and stabilizing selection in Drosophila [7] anchor the covariance framework.",
-      "evidence": [
-        {
-          "heading": "Disease risk, longevity and fertility are genetically coupled",
-          "text": "[1] analysed genome-wide data across 62 diseases, longevity and fertility and found that disease-risk alleles were on average associated with reduced longevity and increased fertility; alleles that increased both fertility and disease risk appear to have been favoured by natural selection over the past 50,000 years. Mendelian randomisation supported a causal effect of disease liability on longevity but not robustly on fertility, and affected individuals had more children than unaffected ones for most diseases, reversing for early-onset diseases. This is the empirical basis for expecting a correlated fertility response to selection against disease risk."
-        },
-        {
-          "heading": "Reproductive and educational scores are predictive",
-          "text": "[2] identified 371 SNPs for age at first sexual intercourse and age at first birth with 5-6% polygenic score prediction; heritability of age at first birth shifted from 9% for women born in 1940 to 22% for those born in 1965; late age at first birth was associated with parental longevity and reduced incidence of type 2 diabetes and cardiovascular disease, and the highest polygenic score decile experienced markedly later reproductive onset. [5] estimated that noncognitive genetics accounts for 57% of genetic variance in educational attainment through 157 loci, with associations to personality, less risky behaviour and increased risk for certain psychiatric disorders."
-        },
-        {
-          "heading": "Selection indices and correlated responses are standard",
-          "text": "Genomic prediction in humans, animals and plants shares its statistical foundations, including linear mixed models and Bayesian regression, although the fields have advanced largely in parallel [4]. Livestock and plant breeding programmes use selection indices to predict the correlated response in unselected traits from genetic covariances. The same machinery applies to embryo ranking: the expected change in one polygenic score under selection on an index is a function of genetic correlations, and those correlations are estimable. [3] showed in humans that a corpus of correlated scores carries extra predictive information, improving accuracy 1.72-fold in Europeans and 1.42-fold in South Asians; [6] established cross-trait LD Score regression as a summary-statistic route to the genetic correlation matrix, and [7] documented stabilizing selection on a complex trait in Drosophila."
-        },
-        {
-          "heading": "Falsification",
-          "text": "The hypothesis fails if disease-risk polygenic scores are uncorrelated or negatively correlated with fertility scores at the individual level in the same biobanks where [1] reports an average positive association, or if constrained multi-trait selection indices shift fertility scores by less than the covariance predicts. A quantitative test is to compute, from biobank genetic covariance matrices, the expected correlated change in fertility score under a realistic 5-to-10-embryo index and compare it with the empirical change in the children already born through such selection."
-        }
-      ],
-      "limitations": [
-        "Individual-level associations between disease and fertility are small and socially patterned; genetic correlations could be driven by pleiotropy in behaviour or socioeconomic status rather than direct biology.",
-        "Embryo selection among a handful of embryos achieves tiny shifts in absolute liability, so the absolute fertility trade-off may be negligible even if the correlated change in polygenic score is real.",
-        "Genetic correlations estimated in present-day biobanks may not hold across environments or ancestries, and fertility behaviour has changed markedly across cohorts [2].",
-        "The polarity of the trade-off is disease-specific: for early-onset diseases the association reverses [1], so an aggregate index could hide opposing effects.",
-        "Mendelian randomisation did not detect a causal effect of genetic liability on fertility [1], so the trade-off could reflect shared pleiotropic factors rather than causation."
-      ],
-      "followups": [
-        "What is the predicted correlated change in fertility and longevity polygenic scores for an embryo index that lowers a disease score by one standard deviation?",
-        "Can a constrained index set a maximum tolerated fertility trade-off while still lowering disease risk, and how many embryos are needed for it to matter?",
-        "Does the sign of the trade-off hold in non-European biobanks with different fertility regimes?"
-      ],
-      "data_sources": [
-        "UK Biobank (fertility, longevity and disease phenotypes with genotypes)",
-        "Published GWAS summary statistics for 62 diseases, longevity and fertility traits",
-        "PGS Catalog (disease, fertility and educational-attainment scores)",
-        "Biobank genetic correlation matrices from summary-statistic LD Score regression"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "polygenic score",
-        "antagonistic pleiotropy",
-        "embryo selection",
-        "genetic correlation",
-        "reproductive genetics"
-      ],
-      "bridge": "Livestock breeding: selection index and correlated response transferred to embryo ranking",
-      "related": [
-        "MOL-18-20",
-        "MOL-18-24"
-      ]
-    },
-    {
-      "id": "MOL-18-26",
-      "refs": [
-        "G00053",
-        "X09205",
-        "G00606",
-        "T03096",
-        "X22080",
-        "X12924",
-        "K00050",
-        "X13035",
-        "X08763"
-      ],
-      "title": "Pangenome remapping of ancient genomes will reveal structural-variant selection missed at immune loci",
-      "card_short": "Graph genomes of the ancient dead",
-      "card_text": "Ancient DNA studies map short reads to one linear reference, so structurally complex immune loci are poorly genotyped. Remapping ancient genomes to a pangenome graph should uncover recent selection on structural variants at immune loci that SNP scans cannot see.",
-      "significance_if_true": "The strongest evidence for recent human adaptation comes from allele-frequency time series, but these series are built on a reference that systematically misrepresents structurally complex immune loci. If a meaningful part of pathogen-driven selection acted on structural variants invisible to SNP-only pipelines, the textbook picture of recent adaptation is incomplete, and the same reference bias affects clinical interpretation of immune-locus variation today.",
-      "conjecture": "A measurable fraction of recent directional selection in post-Neolithic Europeans acts on structural and multiallelic variants at immune loci (HLA, KIR/LILR, complement) that GRCh38 misrepresents; remapping ancient genomes to a pangenome graph recovers frequency change and selection signals at these loci, concentrated at variants whose reference allele is absent from GRCh38.",
-      "summary": "A pangenome-graph variant catalogue contains 29.6 million variants, 3.5 million (11.7%) with a reference allele absent from GRCh38, in multiallelic regions such as HLA-A and RHD [1]. The draft human pangenome reduced small-variant discovery errors by 34% and increased structural variants detected per haplotype by 104% [8]; mapping 57,630 Icelanders to an Icelandic pangenome called 6.17% more variants than a linear reference [9]. The 1000 Genomes Project catalogued about 60,000 structural variants from 2,504 individuals [7], and the Chinese Pangenome Consortium added 78,072 structural variants from 36 minority ethnic groups, 34,223 of them new [6].\n\nAncient-DNA time series now detect selection in fine detail. A trend test on 15,836 West Eurasians found hundreds of alleles under strong directional selection in the past ten millennia [2]. In 2,879 ancient and modern European genomes, adaptation concentrated after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen genes [3]. Such scans start from SNPs called on a linear reference, so variants with no GRCh38 reference allele [1] are excluded by construction.\n\nThis exclusion may not be neutral: pathogen-driven selection may act on copy-number and multiallelic immune variants invisible to SNP panels. Structural variation shows adaptive fixation in the largest jay population and copy-number variants track population size [5]; missing sequences in Chinese minorities are enriched for immune-response genes [6]. Personalized pangenome subgraphs reduce small-variant errors fourfold [4]. Graph genotyping of ancient genomes with and without structural variants would test the claim.",
-      "evidence": [
-        {
-          "heading": "The linear reference hides multiallelic structural loci",
-          "text": "[1] defined pangenome variants against a reference tree over the Minigraph-Cactus draft human pangenome and identified 29.6 million variants; 3.5 million (11.7%) have a reference allele that is not on GRCh38, are hard to detect without a pangenome and sit in tangled, multiallelic regions. Analysis of HLA-A and RHD revealed thousands of small variants entangled with several structural variants. [8] reported that short-read analysis against the draft Human Pangenome Reference Consortium graph reduced small-variant discovery errors by 34% and increased structural variants detected per haplotype by 104% relative to GRCh38 workflows. [7] catalogued about 60,000 structural variants in 2,504 individuals from 26 populations."
-        },
-        {
-          "heading": "Ancient-DNA selection maps are SNP-based and recent",
-          "text": "[2] tested for consistent allele-frequency trends over time in 15,836 West Eurasian ancient genomes and found many hundreds of alleles under strong directional selection in the past ten millennia; they estimated selection coefficients at 9.7 million variants and detected one-standard-deviation shifts in polygenic scores for body fat, schizophrenia and cognitive performance. [3] estimated the nature, strength and timing of selection from 2,879 ancient and modern European genomes and found that the bulk of adaptation occurred after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen interaction genes, with the negatively selected candidate LBP D283G shown experimentally to be hypomorphic."
-        },
-        {
-          "heading": "Structural variation is common and can be advantageous",
-          "text": "[6] assembled 116 haplotype-phased genomes from 36 minority Chinese ethnic groups and identified 15.9 million small variants and 78,072 structural variants, 34,223 of which were not reported in a prior pangenome; missing reference sequences were enriched for archaic-derived alleles and for immune-response genes. [5] used 45 long-read assemblies of three jay species with a 55-fold range in effective population size and found that structural variants follow slightly deleterious dynamics modulated by variant length and population size, with consistent adaptive fixation only in the largest population, and gene copy-number variants inversely related to population size. [9] showed pangenome mapping recovers variants in low-mappability regions that a linear reference misses."
-        },
-        {
-          "heading": "Feasibility and the discriminating observation",
-          "text": "[4] showed that sampling a personalized pangenome subgraph from reads in the vg toolkit reduces small-variant genotyping errors fourfold relative to GATK and makes short-read structural-variant genotyping competitive with long-read discovery, a procedure applicable to low-coverage ancient genomes. The discriminating observation is a change in inferred selection coefficients at HLA, KIR/LILR or complement copy-number loci when ancient genomes are genotyped on a graph rather than a linear reference, with the effect strongest among variants lacking GRCh38 reference alleles. If selection scans are unchanged after graph genotyping, the hypothesis is refuted."
-        }
-      ],
-      "limitations": [
-        "Low-coverage ancient genomes give noisy structural-variant genotypes; imputation against modern pangenome panels can borrow alleles from the present and create spurious frequency trends.",
-        "HLA and KIR regions are also subject to balancing selection and pathogen-driven frequency-dependent selection, so a directional trend may be weak or non-monotonic.",
-        "Ancient samples are geographically and temporally clustered; apparent selection at immune loci can reflect local recruitment from different source populations after migrations.",
-        "DNA degradation and contamination make copy-number estimates in ancient samples especially error-prone, and errors could correlate with sample age or preservation context.",
-        "The relevant structural variants may have arisen after the ancient samples were deposited, in which case ancient DNA cannot reveal their dynamics."
-      ],
-      "followups": [
-        "Do HLA, KIR/LILR or complement copy-number allele frequencies show consistent trends in graph-genotyped ancient Europeans over the past 4,500 years?",
-        "Which structural variants at these loci are absent from GRCh38-based call sets, and how large are their inferred selection coefficients relative to SNPs?",
-        "Does graph genotyping change the estimated timing of post-Bronze-Age adaptation inferred in [3]?"
-      ],
-      "data_sources": [
-        "Ancient European genome time series (2,879 ancient and modern European genomes from adaptation studies)",
-        "West Eurasian ancient-DNA time series (15,836 individuals)",
-        "Minigraph-Cactus draft human pangenome and pantree variant catalogue",
-        "Human Pangenome Reference Consortium and Chinese Pangenome Consortium assemblies",
-        "1000 Genomes Project structural variant call sets"
-      ],
-      "approach": "dry",
-      "difficulty": "high",
-      "topics": [
-        "ancient DNA",
-        "pangenome",
-        "structural variation",
-        "immune loci",
-        "selection"
-      ],
-      "bridge": "Pangenome graph genotyping of ancient genomes; reference-tree variant definition",
-      "related": [
-        "MOL-18-19",
-        "MOL-18-27"
-      ]
-    },
-    {
-      "id": "MOL-18-27",
-      "refs": [
-        "G00844",
-        "X09205",
-        "X09043",
-        "H00802",
-        "G01842",
-        "K00101",
-        "E02415"
-      ],
-      "title": "LD-masking of neighbouring causal effects inflates ancient-DNA estimates of polygenic selection",
-      "card_short": "LD-masked effects inflate ancient selection",
-      "card_text": "Ancient genomes scored with present-day polygenic weights show large recent shifts in complex-trait liability. Those weights treat nearby variants as independent, yet stabilizing selection makes their effects negatively correlated; correcting for this should shrink the inferred shifts.",
-      "significance_if_true": "Claims that recent natural selection changed human complex traits, such as body fat, schizophrenia liability or cognitive performance, rest on applying present-day polygenic scores to ancient genomes. If the weights ignore the negative correlation between the effects of nearby variants that stabilizing selection generates, the inferred shifts will be systematically biased and the narrative of recent polygenic adaptation will need quantitative revision.",
-      "conjecture": "Present-day GWAS weights ignore the negative correlations between causal effects of nearby SNPs in positive linkage disequilibrium that stabilizing selection produces; applying LD-masked weights shrinks the ancient-DNA-inferred polygenic score shifts reported for traits such as body fat and schizophrenia, most strongly for traits with the strongest stabilizing selection and highest local LD.",
-      "summary": "LDSPEC estimated correlations between causal effects of proximal SNPs in 70 UK Biobank traits (average N = 305,646). It detected negative correlations, for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart, that varied with allele frequency and LD, and recapitulated them by simulation under stabilizing selection and linkage masking: haplotypes carrying linked SNPs with opposite effects have reduced fitness effects and escape negative selection [1].\n\nAncient-DNA selection inference uses the opposite assumption. A trend test on 15,836 West Eurasians found hundreds of alleles under strong directional selection in the past ten millennia, estimating selection coefficients at 9.7 million variants, and reported one-standard-deviation shifts in present-day polygenic scores for body fat, schizophrenia and cognitive performance [2]. More broadly, 88% of 870 polygenic traits changed in the past 2,000-3,000 years [4].\n\nThe concern is bias. Polygenic scores sum weight times dosage with weights treated as independent. If nearby causal effects are negatively correlated [1], score variance within LD blocks is smaller than assumed and inferred shifts can be biased, in the direction of inflation. The claim does not dispute that selection acts on complex traits; it predicts that sizes and rankings of inferred shifts will change once effect correlations are included. Stabilizing selection has been measured in Drosophila wing shape [7], several traits show tails consistent with it [3], within-sibship GWAS alters adaptation signals [5], and LD Score regression [6] formalised LD-informed heritability. Re-computing shifts with LDSPEC-adjusted weights is the direct test.",
-      "evidence": [
-        {
-          "heading": "Causal effects of nearby SNPs are correlated",
-          "text": "[1] introduced LDSPEC to estimate correlations between causal effect sizes of proximal SNPs and applied it to 70 UK Biobank diseases and traits (average N = 305,646). It detected significantly non-zero correlations, for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart, that decayed with distance and varied with allele frequency and LD. Pairs with shared functions had stronger correlations spanning longer distances, and SNP heritability estimates were smaller than the sum of causal effect variances. Forward simulations recapitulated this through stabilizing selection and linkage masking."
-        },
-        {
-          "heading": "Ancient-DNA selection inference uses present-day weights",
-          "text": "[2] applied a method testing for consistent allele-frequency trends over time to 15,836 West Eurasians (10,016 with new data) and found many hundreds of alleles affected by strong directional selection in the past ten millennia. Combinations of alleles that today predict complex traits shifted by one standard deviation on the scale of modern variation, including decreases in predicted body fat and schizophrenia and increases in measures of cognitive performance, with selection coefficients estimated at 9.7 million variants. [4] found that 88% of 870 polygenic traits showed polygenic change over the past 2,000-3,000 years."
-        },
-        {
-          "heading": "Stabilizing selection is supported across traits and systems",
-          "text": "[3] found departures from common-variant architecture in the tails of 74 quantitative traits and showed by forward simulation that stabilizing selection could generate them, with rare alleles of large effect reducing the deviations. [7] measured pervasive stabilizing selection on Drosophila wing shape proportional to standing variation, driven by variance in male fitness and probably apparent selection generated by pleiotropy, and reproduced among-species variance with an Ornstein-Uhlenbeck model. [5] found within-sibship evidence of polygenic adaptation on taller height using 178,086 siblings, illustrating that the signature of polygenic selection shifts with the estimator."
-        },
-        {
-          "heading": "Bias prediction and the classic anchor",
-          "text": "[6] established LD Score regression by relating GWAS test statistics to LD, separating confounding from polygenicity and showing that polygenicity explains most test-statistic inflation in large GWAS. Its central quantity, LD to causal variants, is modified once causal effects themselves correlate with LD, as LDSPEC shows [1]. The prediction is that LD-masked weights shrink inferred ancient-DNA shifts most for traits with the highest local LD and strongest stabilizing selection [1,3] and least for largely neutral or directional traits. If LD-corrected and uncorrected weights give the same inferred shifts, the hypothesis fails."
-        }
-      ],
-      "limitations": [
-        "The direction of bias is not obvious a priori: negative correlations between neighbouring effects could inflate or deflate a score-selection estimate depending on the allele-frequency spectrum and LD pattern, and the direction needs formal derivation.",
-        "Selection coefficients in [2] were estimated per variant; aggregating to a polygenic score involves assumptions about LD across ancient populations that differ from present-day LD.",
-        "The LDSPEC correlations are inferred from present-day UK Biobank LD structure, whereas ancient populations had different LD blocks; applying them to ancient genomes may introduce error.",
-        "Ancient genomes are sparse and imputed; the inferred one-standard-deviation shifts may be sensitive to imputation panels and might be altered more by that than by effect correlation.",
-        "Stabilizing selection estimates come largely from model fitting and simulations; alternative pleiotropic mechanisms can also generate correlated effects."
-      ],
-      "followups": [
-        "How do the inferred polygenic score shifts from ancient-DNA time series change when LDSPEC-adjusted weights are applied?",
-        "Is the magnitude of shrinkage predicted by an analytic LD-masking model, and does it scale with local LD and estimated stabilizing selection?",
-        "Can the same correction be applied to selection inferences from polygenic scores in other species, such as Drosophila wing shape?"
-      ],
-      "data_sources": [
-        "West Eurasian ancient-DNA time series with allele counts for 15,836 individuals",
-        "UK Biobank summary statistics for 70 traits analysed with LDSPEC",
-        "1000 Genomes reference haplotypes for LD structure",
-        "Published GWAS summary statistics for 870 polygenic traits",
-        "PGS Catalog scores for traits analysed in ancient-DNA selection studies"
-      ],
-      "approach": "dry",
-      "difficulty": "medium",
-      "topics": [
-        "ancient DNA",
-        "polygenic score",
-        "stabilizing selection",
-        "linkage disequilibrium",
-        "statistical genetics"
-      ],
-      "bridge": "Linkage-masking model from LDSPEC transferred to ancient-DNA selection inference",
-      "related": [
-        "MOL-18-22",
-        "MOL-18-23"
-      ]
+     "heading": "Prediction and falsification",
+     "text": "The hypothesis makes a rank-order prediction: losses should track each trait's genetic correlation with participation, so educational-attainment and behavioural scores, whose shared genetic component with participation is already estimated at 36.6% [2], should lose far more than a disease score unrelated to volunteering. It also predicts a gradient within the score: among participants, relative inflation should be greatest in the top stratum, where non-linear liability makes selection uneven [3]. Re-estimating weights with participation-weighted GWAS [1], or training in a community-recruited cohort such as HUNT (about 229,000 participants, around 88,000 genotyped) [11], should recover the population effect. If volunteer-trained and population-trained scores of equal sample size transfer equally well to probability-sampled cohorts, the hypothesis fails. Scores to test it are distributed through the PGS Catalog [12]."
     }
-  ]
+   ],
+   "limitations": [
+    "Even population-based cohorts are not random: HUNT describes its participants as a motivated and well-educated population [11], so the contrast between volunteer and community-recruited cohorts will underestimate the full population attenuation.",
+    "Attenuation in a representative cohort could reflect range restriction or age structure rather than collider selection: UK Biobank recruits at ages 40–69 [10], and volunteer databanks omit early and late life stages [7], so age- and sex-standardised reweighting is needed to separate selection from demography.",
+    "Some participation-correlated loci in a volunteer-trained score may be genuine trait loci: removing them to de-bias the score would discard real signal, so the test must compare reweighted weights rather than simply prune loci associated with participation.",
+    "The predicted 20–50% loss applies to traits with substantial participation genetic correlation; traits uncorrelated with participation should show no loss, and a uniform loss across all traits would instead point to genotyping or cohort artefacts.",
+    "Phenotype and participation are both measured with error: reporting inconsistency is negatively genetically correlated with participation (rg = −0.77) and attenuates SNP heritability of childhood height by 21% [4], so part of any apparent selection effect could be differential measurement error between cohorts."
+   ],
+   "followups": [
+    "How large is the ratio of participation bias to sampling variance in volunteer-biobank weights for educational attainment, body-mass index and coronary artery disease, and does it persist as the volunteer sample grows?",
+    "Does a participation-weighted score trained in UK Biobank [1] match the accuracy of a score trained in HUNT [11] or another community-recruited cohort of similar genotyped size, and do their weight vectors differ mainly at participation-correlated loci?",
+    "Is the loss concentrated at the top of the score distribution, as non-linear liability–prevalence selection predicts [3], or is it a uniform scaling of the score's effect?",
+    "Can a negative-control trait uncorrelated with participation, analysed in the same cohorts, separate collider inflation from generic differences in cohort phenotyping and genotype quality?"
+   ],
+   "data_sources": [
+    "UK Biobank genotypes and participation-weighted GWAS summary statistics for 19 traits [1], recruited at ages 40–69 with genome-wide genotyping [10]",
+    "HUNT (Trøndelag Health Study) community-recruited cohort: about 229,000 participants, around 88,000 genotyped, linked to Norwegian health registries [11]",
+    "UK Biobank participation polygenic score weights derived from shared versus non-shared first-degree-relative segments [2], and mental-health responder/non-responder subsets [8]",
+    "PGS Catalog scores and the pgsc_calc pipeline for reproducing and ancestry-normalising polygenic scores [12]",
+    "All of Us Research Program genomic data release (245,388 genome sequences linked to electronic health records) for a further cohort comparison"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic score",
+    "participation bias",
+    "collider bias",
+    "biobank",
+    "risk prediction"
+   ],
+   "bridge": "Survey statistics: the Big Data Paradox transferred to volunteer-biobank polygenic scores",
+   "related": [
+    "MOL-18-21",
+    "MOL-18-13"
+   ]
+  },
+  {
+   "id": "MOL-18-20",
+   "refs": [
+    "G01842",
+    "G00089",
+    "G00905",
+    "G01213",
+    "H00491",
+    "H00014",
+    "H00933"
+   ],
+   "title": "Polygenic score accuracy splits into a dynastic between-family part and a direct within-family part",
+   "card_short": "Two-part PGS: dynastic plus direct",
+   "card_text": "A population-derived polygenic score predicts a child's outcome largely through parental and dynastic components shared by siblings, while a within-sibship score predicts individual differences among siblings. Reporting both components separately should improve prediction and clarify what a score means in families.",
+   "significance_if_true": "Polygenic scores are moving into reproductive and paediatric decisions, where the unit of prediction is an individual within a family, not a random person. If between-family accuracy is inflated by parental and dynastic components, then a score validated in unrelated adults can mislead when applied to sibling comparisons, embryo ranking or conditional risk for a child of high-scoring parents. Separating the two components would give a principled accounting of what current scores do and do not predict, and would define which score is fit for which decision.",
+   "conjecture": "For behavioural and anthropometric traits, the accuracy of a population-derived polygenic score for a child's outcome splits into a between-family part carried largely by parental and dynastic effects and a within-family part carried by direct effects; a two-component predictor adding a parental score to a direct-effect score beats either alone, while the population score loses most accuracy within families.",
+   "summary": "Within-sibship GWAS in 178,086 siblings gave smaller effect estimates than population GWAS for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, but not for most molecular phenotypes [1]. Joint modelling of 30,000 trios partitioned effects into direct, indirect parental and parent-of-origin components; direct effects were largest, yet combined indirect and parent-of-origin effects were similarly substantial for height, BMI and childhood test scores [2]. Parental scores had asymmetric indirect effects on autism risk in 18,383 trios [3], and related-family pairs in MoBa implicated dynastic processes beyond the nuclear family in academic achievement [5].\n\nFor prediction, if the population score partly tracks parental genotypes acting through the family environment, its accuracy across families should exceed its accuracy within families, and the gap should track indirect heritability. Direct-effect scores can now be built at scale: a unified estimator raised effective sample size for direct effects by 46.9% to 106.5% in White British UK Biobank participants and predicted better out of sample than other family-based methods [4]. Within-family heritability in about 500,000 sibling pairs is concordant across ancestries (height 0.70, BMI 0.49, type 2 diabetes 0.43) [6], and partner indirect heritability is detectable for about half of 105 traits [7]. A two-term score (direct plus parental) should beat either alone across families, with the optimal parental weight reproducing the indirect-to-total variance ratio from trios; the population score should lose most accuracy within families.",
+   "evidence": [
+    {
+     "heading": "Within-sibship effects shrink for behavioural traits",
+     "text": "[1] compared population and within-sibship GWAS for 25 phenotypes across 178,086 siblings in 19 cohorts. Within-sibship estimates were smaller for height, educational attainment, age at first birth, number of children, cognitive ability, depressive symptoms and smoking, and the within-sibship genetic correlation between educational attainment and BMI attenuated towards zero, whereas most molecular phenotypes were generally consistent. [6] analysed about 500,000 sibling pairs of diverse ancestries and obtained within-family heritability of 0.70 +/- 0.03 for height, 0.49 +/- 0.03 for BMI, 0.34 +/- 0.05 for smoking initiation and 0.43 +/- 0.06 for type 2 diabetes, with concordant estimates across ancestry groups."
+    },
+    {
+     "heading": "Parental and dynastic components are substantial",
+     "text": "[2] partitioned effects for height, BMI and childhood educational test scores in 30,000 trios and identified 276 independently associated regions with interplay between direct, indirect and parent-of-origin effects; combined indirect parental and parent-of-origin effects were similarly substantial to direct effects. [3] found transmission-based direct effects of polygenic scores for autism and other neurocognitive traits and asymmetric indirect effects of parental polygenic scores for BMI and neurocognitive traits on children's autism risk in 18,383 trios. [5] used related-family pairs in MoBa to show that indirect genetic effects on academic achievement involve dynastic processes shared beyond the nuclear family."
+    },
+    {
+     "heading": "Direct-effect scores are practical; partner effects are common",
+     "text": "[4] introduced a unified family-based GWAS estimator and increased effective sample size for direct genetic effects by 46.9% to 106.5% relative to sibling differences in White British UK Biobank participants (10.3% to 21.0% with a robust estimator applied without ancestry restrictions); polygenic predictors from the unified estimator showed superior out-of-sample prediction compared with other family-based methods. [7] estimated partner indirect heritability in 80,889 couples and found evidence on about 50% of 105 traits, with at least 25% consistent with indirect genetic effects. Scores built from within-family variation are therefore now scalable, and indirect effects are widespread."
+    },
+    {
+     "heading": "The prediction to test",
+     "text": "If the between-family advantage of population scores is carried by parental and dynastic effects, then in trios the difference in accuracy between the population score and a direct-effect score should equal the indirect component estimated by joint modelling [2], and adding a parental score should raise prediction of the child's outcome above the direct-effect score alone. The test is an out-of-family comparison: fit the two-term predictor in one set of families and evaluate in new families, then repeat within families, where only the direct term should retain accuracy. A population score that predicts within-family differences as well as between-family ones would refute the hypothesis."
+    }
+   ],
+   "limitations": [
+    "Within-sibship estimates attenuate not only through indirect effects but also through measurement error amplified by differencing; the gap between population and direct scores may overstate the dynastic share.",
+    "For many diseases, ascertainment is family-based and parents of cases are not representative, so parental effects estimated in trios may not generalise to population screening.",
+    "The hypothesis concerns traits with large indirect components; for molecular phenotypes such as LDL-cholesterol, where within-sibship and population estimates agree [1], it predicts no gain from the two-term score, and a gain there would count against it.",
+    "Parental genotypes are correlated with parental phenotypes and environment; if the parental score's predictive value is fully mediated by measured parental phenotype, the genetic label adds no clinical information.",
+    "Trio cohorts used for joint modelling are mainly European-ancestry (Estonia, Norway), so the relative size of direct and indirect components in other ancestry groups is unknown."
+   ],
+   "followups": [
+    "Does the within-family R2 of the population score track the ratio of indirect to total variance across the 25 phenotypes in [1]?",
+    "Does a two-term score change simulated embryo-ranking decisions derived from real trios, and by how much?",
+    "Do partner or household scores [7] add accuracy beyond parental scores for adult cardiometabolic outcomes?"
+   ],
+   "data_sources": [
+    "Norwegian Mother, Father and Child Cohort Study (MoBa) trios and related-family pairs",
+    "Estonian Biobank trios (joint direct, indirect and parent-of-origin modelling)",
+    "UK Biobank siblings and singletons (snipar unified estimator)",
+    "Within-sibship GWAS summary statistics from the 19-cohort consortium",
+    "PGS Catalog (score weights)"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic score",
+    "indirect genetic effects",
+    "within-sibship GWAS",
+    "genetic nurture",
+    "dynastic effects"
+   ],
+   "bridge": "Behavioural genetics: dynastic stratification as an unmodelled score component",
+   "related": [
+    "MOL-18-25",
+    "MOL-18-24"
+   ]
+  },
+  {
+   "id": "MOL-18-21",
+   "refs": [
+    "G01901",
+    "X11048",
+    "X08546",
+    "X19114",
+    "C11021",
+    "T01229",
+    "K00101",
+    "G00696"
+   ],
+   "title": "Report polygenic risk as a calibrated predictive distribution, not a top-decile point estimate",
+   "card_short": "Ensemble-style probabilistic polygenic risk",
+   "card_text": "Individual polygenic scores carry large estimation uncertainty. Treating a score as an ensemble forecast and reporting calibrated probabilities of exceeding clinical thresholds should concentrate high-risk triage on people whose risk is genuinely high.",
+   "significance_if_true": "Polygenic risk is being deployed in screening and counselling as if a single score gave a precise individual risk. Posterior uncertainty in individual scores is large enough that only 0.8% of top-decile point estimates have credible intervals wholly inside the top decile. If risk is communicated as a calibrated probability distribution, decisions such as who is offered extra screening can be based on exceedance probabilities with known reliability, and the number of people flagged can be matched to the capacity of the health system.",
+   "conjecture": "Triaging on the posterior probability that an individual's true polygenic liability exceeds a clinical threshold, rather than on the top decile of the point estimate, shrinks the flagged group several-fold while raising its observed event rate, most strongly for traits with low SNP heritability and few effective causal variants; a learned bias correction on the resulting probabilities further improves calibration.",
+   "summary": "Ding et al. used Bayesian polygenic risk scores for 13 traits in 291,273 unrelated white British UK Biobank participants: averaged across traits, only 0.8% (s.d. 1.6%) of individuals with point estimates in the top decile had 95% credible intervals fully contained in that decile. They gave an analytic formula for individual score variance as a function of SNP heritability, number of causal SNPs and sample size [1]. The top-decile label, on which much clinical translation rests, is thus rarely secure for an individual.\n\nWeather forecasting solved the same problem with ensembles: GenCast generates stochastic 15-day global forecasts in 8 minutes and beat the operational ENS ensemble on 97.2% of 1,320 targets, including extreme weather [2]; probabilistic bias correction doubles subseasonal skill of an AI forecasting system [3]; FuXi-ENS optimises a continuous ranked probability score loss and beats the ECMWF ensemble on CRPS and Brier scores [4]. Healthcare machine learning likewise needs individual-level uncertainty metrics [6].\n\nA polygenic score is a deterministic forecast whose posterior variance is known [1], and mapping genetic value to risk needs calibration. Triaging on the posterior probability of exceeding a threshold, rather than the point estimate, should yield a smaller flagged set with a higher observed event rate, most strongly for low-heritability, low-polygenicity traits. The chronic kidney disease score's top 2% carried nearly threefold risk across ancestries [5], but how many are securely top 2% is unreported. LD Score regression [7] supplies the heritability input, and cross-ancestry transfer differences [8] require ancestry-specific calibration.",
+   "evidence": [
+    {
+     "heading": "Individual polygenic scores are mostly uncertain",
+     "text": "[1] showed that Bayesian polygenic risk scores can yield calibrated credible intervals and reported that for 13 traits in UK Biobank (n = 291,273 unrelated white British), only 0.8% (s.d. 1.6%) of individuals with point estimates in the top decile had 95% credible intervals fully contained in the top decile. They provided an analytical estimator for expected individual score variance as a function of SNP heritability, number of causal SNPs and sample size. The implication is that point-estimate ranking and true-liability ranking diverge most where individual variance is largest."
+    },
+    {
+     "heading": "Ensembles made uncertainty actionable in forecasting",
+     "text": "[2] introduced GenCast, a learned probabilistic weather model that generates an ensemble of stochastic 15-day global forecasts for more than 80 surface and atmospheric variables in 8 minutes, with greater skill than the operational ENS ensemble on 97.2% of 1,320 targets and better prediction of extreme weather. [4] optimised a training loss combining the continuous ranked probability score with a divergence term so that perturbations respond to the flow of the atmosphere, and outperformed the ECMWF ensemble on CRPS and Brier score. [3] showed that learning to correct systematic error in historical probabilistic forecasts doubled the subseasonal skill of an AI forecasting system."
+    },
+    {
+     "heading": "Threshold exceedance is the decision-relevant quantity",
+     "text": "[6] argue that predictive machine-learning systems in healthcare must convey the confidence in each individual prediction, and outline how to implement prediction-uncertainty metrics for error-tolerant and zero-tolerance applications. [5] combined APOL1 risk genotypes with a genome-wide score for chronic kidney disease across 15 cohorts and found that the top 2% of the score carried nearly threefold risk across ancestries, with additive effects of APOL1 and the polygenic component in African-ancestry cohorts. Such a thresholded clinical claim is exactly the quantity whose reliability depends on posterior variance [1], which the original report did not quantify."
+    },
+    {
+     "heading": "Prior information and the classic anchor",
+     "text": "[7] introduced LD Score regression, which separated confounding from polygenicity by relating test statistics to LD and showed that polygenicity accounts for most test-statistic inflation in large GWAS; the estimated SNP heritability it provides is the main input to individual score-variance formulae [1]. [8] found that genome-wide scores transferred well across European and Asian biobanks but much less well to African-ancestry individuals, so any calibrated probability must also be conditioned on ancestry or local-ancestry composition rather than being pooled."
+    }
+   ],
+   "limitations": [
+    "Posterior credible intervals from Bayesian scores reflect uncertainty given the fitted prior; if the prior is misspecified (for example wrong polygenicity or ancestry), intervals will be too narrow and exceedance triage will look better calibrated than it is.",
+    "Exceedance-probability triage will flag fewer people, which may reduce sensitivity for prevention programmes that value recall over precision; the hypothesis concerns enrichment, not net health benefit.",
+    "The 0.8% figure comes from 13 traits in unrelated white British participants [1]; portability gaps in other ancestries [8] add a bias term that calibrated intervals do not automatically capture.",
+    "Weather ensembles are validated against the same physical truth, whereas polygenic risk is validated against a diagnosis that may itself depend on access to care; differential ascertainment can distort apparent calibration.",
+    "Learning a bias correction on historical score-to-outcome mappings can inherit historical inequities in care if the training cohorts differ systematically from the deployment population."
+   ],
+   "followups": [
+    "Does exceedance-probability triage raise incident disease rate per flagged individual relative to point-estimate triage across the 13 UK Biobank traits, and by how much?",
+    "Can a probabilistic bias-correction layer learned on historical score-to-outcome mappings restore calibration across cohorts and ancestries?",
+    "How should threshold exceedance be defined for continuous traits versus binary disease outcomes?"
+   ],
+   "data_sources": [
+    "UK Biobank genotypes and incident disease phenotypes",
+    "PGS Catalog (scores and weights with ancestry metadata)",
+    "Mount Sinai BioMe and Biobank Japan (out-of-cohort and cross-ancestry validation)",
+    "The 15 chronic kidney disease cohorts used for cross-ancestry score validation"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic risk score",
+    "uncertainty quantification",
+    "calibration",
+    "risk stratification",
+    "probabilistic forecasting"
+   ],
+   "bridge": "Weather ensemble forecasting: probabilistic ensembles and learned forecast bias correction",
+   "related": [
+    "MOL-18-23"
+   ]
+  },
+  {
+   "id": "MOL-18-22",
+   "refs": [
+    "G01246",
+    "X09205",
+    "G00844",
+    "G00606",
+    "H00802",
+    "E02405",
+    "G00921",
+    "E00530"
+   ],
+   "title": "Recent selection history predicts which polygenic score effects fail to transfer across ancestries",
+   "card_short": "Selection history flags non-portable PGS loci",
+   "card_text": "Per-allele effects are broadly shared across ancestries, yet a minority of traits lose portability. Variants under strong recent directional selection, as measured in ancient genomes, may be where cross-ancestry effect sizes diverge; selection history could therefore flag loci whose weights should not be transported.",
+   "significance_if_true": "Cross-ancestry portability of polygenic scores is usually treated as a single, trait-level deficit attributed to linkage disequilibrium or sample size. If the loci that actually differ in effect are those with a detectable history of recent selection, portability becomes partly predictable from evolutionary genomics: ancient-DNA time series would tell us which score components to distrust outside the population where they were estimated, and gene-environment or gene-gene interactions should be sought there first.",
+   "conjecture": "Loci under strong recent directional selection, quantified by ancient-DNA selection coefficients, show lower cross-ancestry concordance of per-allele effects than matched neutral loci; selection-informed weighting improves cross-ancestry score accuracy for the few divergent traits (6 of 53 in UK Biobank), with divergence concentrated at loci with environment-dependent or immune functions.",
+   "summary": "ANCHOR compared the predictive power of scores across local-ancestry segments in UK Biobank and estimated highly similar per-allele effects, correlation 0.98 +/- 0.07, between African- and European-ancestry participants for 47 of 53 quantitative phenotypes [1]. That leaves open what differs for the other six and whether one country is sensitive enough to detect heterogeneity at the few loci where it is real.\n\nAncient DNA now maps recent selection per variant. Testing for consistent allele-frequency trends in 15,836 West Eurasians, Akbari et al. found hundreds of alleles under strong directional selection in the past ten millennia, estimated selection coefficients at 9.7 million variants, and reported one-standard-deviation polygenic shifts for body fat, schizophrenia and cognitive performance [2]. Selection is broad: 88% of 870 polygenic traits changed in the past 2,000-3,000 years [5]. Post-Neolithic European adaptation concentrated after the Bronze Age, under 4,500 years ago, in host-pathogen genes [4].\n\nThe hypothesis joins these literatures. Directional selection can change the environment or background in which an allele acts, so per-allele effects may be population-specific precisely at loci with large selection coefficients. Stabilizing selection also creates correlated effects among proximal variants through linkage masking [3], whose strength depends on local LD that selection reshapes. The prediction: the 6 of 53 divergent phenotypes carry more high-selection-coefficient score variants than expected, and down-weighting them improves transfer. If selection coefficients do not track divergence, the hypothesis is refuted.",
+   "evidence": [
+    {
+     "heading": "Most effects are conserved; a minority diverge",
+     "text": "[1] developed Ancestry Components to capture fine-scale structure in UK Biobank, then used ANCHOR to estimate how the predictive power of an existing polygenic score changes across local-ancestry segments. For 47 of 53 quantitative phenotypes the estimated correlation of effect sizes between African- and European-ancestry participants was 0.98 +/- 0.07. The same paper is explicit that these estimates concern participants living in the United Kingdom, so its conclusion about gene-environment interaction is bounded by one environment. The union of this bounded finding with ancient-DNA selection maps is the space the hypothesis occupies."
+    },
+    {
+     "heading": "Ancient genomes quantify recent directional selection",
+     "text": "[2] analysed 15,836 West Eurasians and reported that many hundreds of alleles experienced strong directional selection over the past ten millennia, with selection coefficients estimated at 9.7 million variants; combined alleles predicted one-standard-deviation changes in complex traits, including decreases in predicted body fat and schizophrenia and increases in cognitive measures. [5] found that 88% of 870 polygenic traits underwent polygenic change in the past 2,000-3,000 years, with recent selection associated with ancient signals in the same trait. [4] placed the bulk of European adaptation after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen genes."
+    },
+    {
+     "heading": "Why selected loci may also differ in effect size",
+     "text": "Directional selection alters allele frequencies, but it can also be accompanied by local adaptation in the genetic background or environment in which an allele acts. [3] estimated non-zero correlations between causal effects of nearby SNPs (for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart) and attributed them to stabilizing selection and linkage masking, a mechanism whose strength depends on the local LD and frequency structure that selection itself reshapes. [6] showed that disease-risk alleles are on average associated with reduced longevity and increased fertility, and that alleles raising both fertility and disease risk were favoured over the past 50,000 years, indicating that pleiotropic trade-offs keep selected risk alleles polymorphic. [7] reviews how ancient genomes track allele-frequency dynamics under diet, pathogen and environmental change."
+    },
+    {
+     "heading": "The discriminating prediction",
+     "text": "If selection history marks effect-size divergence, polygenic-score variants with selection coefficients in the top tail of [2] should show lower cross-ancestry effect correlation than matched variants, and the excess should be concentrated in the 6 of 53 traits flagged by ANCHOR [1]. A negative result is equally informative: if high-selection variants are as concordant as neutral ones, it would imply that ancient-DNA selection signals reflect frequency change alone and that the divergent traits have another cause, such as environment or ascertainment. [8] shows why ancestry components matter: the same variants make different contributions to present-day traits depending on which ancient source population they came from."
+    }
+   ],
+   "limitations": [
+    "The ANCHOR comparison is confined to UK Biobank African- and European-ancestry participants living in one environment [1]; genuine gene-environment effects would be invisible there, so selection coefficients may predict divergence only in other environments.",
+    "Selection coefficients from ancient-DNA time series are estimates with wide uncertainty at individual variants; regression dilution would bias any association between selection coefficient and effect divergence toward zero.",
+    "Only 6 of 53 traits show divergence, so the test may have limited power unless many local-ancestry segments and cohorts are included.",
+    "Recent selection is strongest for immune and pathogen-response loci [4], where genotyping error and structural complexity are also high, so an association could reflect technical artifacts rather than biology.",
+    "Population-specific LD can make SNP-level effects differ while the underlying causal effects are shared; the hypothesis concerns causal-effect divergence and must be tested with fine-mapping or local-ancestry segments."
+   ],
+   "followups": [
+    "Are ANCHOR's six divergent traits enriched for high selection-coefficient variants, and do the divergent loci replicate in African-ancestry cohorts outside the UK?",
+    "Does selection-coefficient-based weighting improve out-of-cohort transfer to BioMe or Biobank Japan for those traits?",
+    "Do known gene-environment interactions occur at the divergent loci, for example for immune or diet-related traits?"
+   ],
+   "data_sources": [
+    "UK Biobank (local-ancestry segment analyses of African- and European-ancestry participants)",
+    "Published West Eurasian ancient-DNA time series with per-variant selection coefficients",
+    "Mount Sinai BioMe and Biobank Japan (out-of-cohort non-European validation)",
+    "PGS Catalog scores for the 53 quantitative phenotypes"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic score",
+    "portability",
+    "ancient DNA",
+    "selection",
+    "gene-environment interaction"
+   ],
+   "bridge": "Ancient-DNA selection coefficients used as priors for polygenic score portability",
+   "related": [
+    "MOL-18-27",
+    "MOL-18-19"
+   ]
+  },
+  {
+   "id": "MOL-18-23",
+   "refs": [
+    "X09043",
+    "G00132",
+    "G00841",
+    "G01670",
+    "G01319",
+    "X09871",
+    "G00844"
+   ],
+   "title": "Trait-tail prediction needs rare-variant burden and nonlinear polygenic background",
+   "card_short": "Rare variants and nonlinearity in trait tails",
+   "card_text": "Common-variant polygenic scores are calibrated in the middle of a trait distribution but lose accuracy at its extremes, where stabilizing selection has enriched rare large-effect alleles. Adding rare-variant burden and letting common effects grow with polygenic background should recover tail accuracy.",
+   "significance_if_true": "Clinical use of polygenic scores concerns the extremes: the top few per cent of a risk distribution, or a measured trait far from the population mean. If the genetic architecture of the tails differs from that of the bulk, scores trained to explain bulk variance are the wrong tool for the decisions that matter, and the shortfall falls disproportionately on the rare-variant sequence data that have not yet been incorporated into standard scores.",
+   "conjecture": "Because stabilizing selection depletes common-variant effects in the tails and liability-threshold nonlinearity concentrates penetrance at extreme polygenic backgrounds, a linear common-SNP score explains less variance in the top and bottom 1-2% of a trait than near its mean; adding rare-variant burden and common-by-background interaction terms yields its largest relative gain in the tails, not the bulk.",
+   "summary": "Polygenic scores are usually fitted to explain variance in the bulk of a distribution, yet clinical decisions concern extremes. Souaiaia et al. found widespread departures from common-variant architecture in one or both tails of 74 quantitative traits, replicated across ancestries, cohorts and family designs; adding rare variants from sequence data markedly reduced the deviations, and simulations implicated stabilizing selection [1]. Chapel et al. argued that the nonlinear relation between liability and prevalence makes risk variants more consequential in high-risk polygenic backgrounds and negligible in low-risk ones [2].\n\nIngredients to act exist. RareEffect gives gene- and variant-level rare-variant effects that improve score performance across 100 UK Biobank traits [3]; adjusting for a common-variant score raises gene-based rare-variant test yield by up to 20% across 65 quantitative traits [4], showing the components are quasi-independent. Sibling sharing implies large residual polygenic heritability for height (0.76) and BMI (0.55) [5]; structural variants and indels added 14.3% to heritability in yeast [6]; LDSPEC attributes negative correlations between proximal effects to stabilizing selection [7].\n\nThe hypothesis: a score should be tail-aware. If the tail shortfall is driven by rare large-effect alleles [1] acting on a nonlinear liability [2], a common-plus-rare score with background-dependent effect scaling should gain most in the top and bottom 1-2% of the distribution, and the gain should track rare-variant heritability. Uniform gains across strata would refute it.",
+   "evidence": [
+    {
+     "heading": "The tails have a different architecture",
+     "text": "[1] found departures from common-variant architecture in one or both tails of 74 quantitative traits, replicated across ancestries, cohorts and repeated measures and with a family-based approach. Incorporating rare variants identified from sequence data markedly reduced these deviations, pointing to rare alleles of large effect as key drivers of trait-tail architecture, and forward simulations showed that stabilizing selection could generate the pattern. The finding implies that a score calibrated to explain variance in the bulk is not the right instrument for predictions in the tails."
+    },
+    {
+     "heading": "Liability thresholds make background matter",
+     "text": "[2] argued that the nonlinear relationship between disease liability and prevalence means risk variants may have more severe phenotypic consequences in high-risk polygenic backgrounds and minimal impact in low-risk backgrounds, producing uneven selection, and that selection coefficients are better modelled as distributions that differ across populations, time, environments and individuals. As the numbers of contributing genes and epistatic interactions increase, phenotypic variance rises and pushes more individuals to extreme phenotypes. This gives a mechanistic reason for common-variant effects to be larger, not smaller, at high polygenic background."
+    },
+    {
+     "heading": "Rare-variant scoring and residual heritability are measurable",
+     "text": "[3] proposed RareEffect, an empirical Bayes variance-component method that gives gene/region-level and variant-level effect sizes and improved polygenic score performance in UK Biobank whole-exome data for 100 traits. [4] showed that adjusting for a common-variant polygenic score improves gene-based rare-variant tests by up to 20% at alpha = 2.6 x 10^-6 across 65 quantitative traits without marked increases in false positives. [5] estimated heritability of height and BMI from identity-by-descent sharing among 119,000 sibling pairs at 0.76 +/- 0.05 and 0.55 +/- 0.07, implying that substantial heritability lies beyond GWAS-identified loci and is enriched near them. [6] found that structural variants and indels raised heritability by 14.3% on average in yeast."
+    },
+    {
+     "heading": "Test and falsification",
+     "text": "Take traits with large exome rare-variant heritability and compare the incremental R2 of (i) a common-SNP score, (ii) common plus rare-variant burden, and (iii) common plus rare plus common-by-background interaction terms in the top 1%, middle and bottom 1% of the distribution. The hypothesis predicts the largest relative increments in the tails and the smallest near the mean, and that the tail gain is larger for traits with lower polygenicity. Uniform increments, or a tail deficit that persists after adding rare variants, would refute it. [7] provides the complementary constraint: negative correlations between proximal causal effects mean SNP heritability is smaller than the sum of causal effect variances."
+    }
+   ],
+   "limitations": [
+    "Tail deviations could reflect ascertainment, diagnosis severity or cohort-specific measurement at extreme values rather than genetic architecture; replication across cohorts reduces but does not remove this concern.",
+    "Rare-variant burden scores are strongly ancestry-dependent and rare-variant effects are poorly estimated in non-European samples, so the tail-aware score may widen rather than narrow ancestry gaps.",
+    "Background-by-variant interaction terms fitted in the bulk may not extrapolate to the extreme tails, where data are sparse and model variance is highest.",
+    "Stabilizing selection in the model is inferred from simulations [1] and from LD patterns [7], not directly observed; other mechanisms such as assortative mating could produce similar departures.",
+    "Adding rare variants will improve the tails only if the rare variants are causal rather than markers of ancestry or genotyping confidence."
+   ],
+   "followups": [
+    "Is the tail shortfall of common scores explained by rare-variant burden across many traits, and how does it scale with gene-based rare-variant heritability?",
+    "Does a multiplicative common-by-background model improve calibration of absolute risk for carriers of high-penetrance variants?",
+    "How much do structural variants and tandem repeats add to tail prediction beyond SNP and rare coding variants?"
+   ],
+   "data_sources": [
+    "UK Biobank whole-exome sequencing data (100 traits analysed with RareEffect)",
+    "UK Biobank imputed genotypes and phenotype percentiles for 74 quantitative traits",
+    "Sibling identity-by-descent data from about 119,000 sibling pairs",
+    "PGS Catalog (common-variant score weights)"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic score",
+    "rare variants",
+    "trait tails",
+    "non-additive effects",
+    "stabilizing selection"
+   ],
+   "related": [
+    "MOL-18-21",
+    "MOL-18-27"
+   ]
+  },
+  {
+   "id": "MOL-18-24",
+   "refs": [
+    "G00336",
+    "B00465",
+    "G00905",
+    "G00696",
+    "G01329",
+    "G02020"
+   ],
+   "title": "Standard polygenic scores underperform in treated patients; treatment-conditioned weights restore accuracy",
+   "card_short": "Treatment-aware polygenic scores",
+   "card_text": "Polygenic scores are learned mostly from people who are untreated. When a drug alters the trait it targets, score accuracy varies with treatment status; weights conditioned on treatment, including drug-target interaction terms, should predict treated patients and treatment benefit better than standard scores.",
+   "significance_if_true": "Most polygenic scores are validated in biobank volunteers, many of whom are treated for the very trait being scored, yet their weights come from mixed or untreated populations. If treatment status systematically changes which genetic effects are expressed, then clinical deployment of current scores will underestimate risk in treated patients and miscalculate the benefit of treatment. Treatment-conditioned scores would connect polygenic prediction to pharmacogenomics and to the design of trials that test genetically defined subgroups.",
+   "conjecture": "Because standard polygenic scores are estimated where the trait is largely untreated, their accuracy falls in treated patients; re-estimating weights as treatment-conditioned effects, including interaction terms at drug-target loci, restores discrimination in treated individuals and predicts absolute risk reduction under treatment better than the disease-risk score alone.",
+   "summary": "Polygenic score accuracy is usually reported as a property of a trait and an ancestry. Sadowski et al. showed it is also a property of treatment context: across statins, metformin, warfarin and methotrexate in UK Biobank, genetic variation modified statins' effect on LDL-cholesterol (9% heritable) and side effects on haemoglobin A1c and glucose (10% and 11% heritable); dozens of modifying genes replicated, and score accuracy varied up to two-fold with treatment status [1].\n\nContext effects are visible elsewhere. In 338,645 UK Biobank participants the interaction between BMI score and a lifestyle score was significant (p < 0.001), and absolute risk differences between healthy and poor lifestyles widened with polygenic score [2]; trios show maternal risk factors interacting with an orofacial cleft score [3]. Genome-wide scores also differ across European populations with different health-care systems [4].\n\nThe hypothesis is that a score is a context-specific effect estimate and therapy is part of the context. Re-estimating weights as treatment-conditioned effects, with interaction terms at drug-target loci, should restore discrimination in treated patients and predict absolute risk reduction under treatment better than the disease-risk score alone. The PGS Catalog Calculator already standardises reproducible score computation [5] from curated catalogued scores [6]; adding treatment-conditioned weight sets would extend it to treated patients. If treatment-conditioned weights do not improve discrimination in treated arms, the hypothesis is refuted.",
+   "evidence": [
+    {
+     "heading": "Score accuracy depends on treatment status",
+     "text": "[1] quantified treatment-response heritability for statins, metformin, warfarin and methotrexate in UK Biobank. Genetic variation modified the primary effect of statins on LDL-cholesterol (9% heritable) and side effects on haemoglobin A1c and blood glucose (10% and 11% heritable); dozens of modifying genes were identified and replicated, and polygenic score accuracy varied up to two-fold depending on treatment status. This is direct evidence that the same score does not behave as a fixed property of the individual across clinical states."
+    },
+    {
+     "heading": "Absolute effects of context grow with genetic risk",
+     "text": "[2] analysed 338,645 UK Biobank participants and found a significant interaction (p < 0.001) between BMI polygenic score and a composite lifestyle score of physical activity, diet, sedentary behaviour, alcohol and sleep. Absolute differences in obesity risk between those who adhered to a healthy lifestyle and those who did not expanded with increasing polygenic score, and individuals at high genetic risk could still avoid obesity-related morbidity. [3] used case-parent trios to estimate direct polygenic effects, gene-environment interactions and asymmetric parental indirect effects, finding interactions of an orofacial cleft score with maternal risk factors and parental score effects on child autism risk."
+    },
+    {
+     "heading": "Contexts are already a source of transfer failure",
+     "text": "[4] evaluated genome-wide scores for coronary artery disease, type 2 diabetes and breast and prostate cancer across six biobanks in Europe, the United States and Asia, including within European populations with different health-care systems, and found similar accuracy across European and Asian populations with poorer transfer in African-ancestry individuals. Differences in treatment rates and guidelines between health-care systems are a candidate contributor to such within-Europe variation that is usually folded into ancestry or ascertainment."
+    },
+    {
+     "heading": "From risk score to treatment-benefit score",
+     "text": "The PGS Catalog Calculator provides reproducible, ancestry-normalised score calculation from curated score metadata [5], and the Catalog itself stores published scores with weights and metadata [6]. Adding a treatment-conditioned weight set and interaction terms for drug-target loci would let the same infrastructure compute a risk score for treated patients and a benefit score for untreated ones. If treatment-conditioned weights do not improve discrimination in treated arms, or if the treatment-status variation in [1] is fully explained by changes in trait variance, the hypothesis is refuted."
+    }
+   ],
+   "limitations": [
+    "Treatment is not randomly assigned in biobanks; treated patients differ in severity and comorbidity, so apparent treatment-by-genotype interactions can reflect confounding by indication.",
+    "The two-fold variation in score accuracy across treatment status [1] could arise from reduced phenotypic variance under treatment rather than from a change in per-allele effects; the hypothesis requires distinguishing the two.",
+    "Randomised trials with genetic data are small, and target-trial emulation depends on correct modelling of treatment initiation and adherence.",
+    "For most diseases the drug does not target the trait measured by the score, so treatment-conditioned weights may differ little from standard ones outside a few drug-target pathways.",
+    "Treatment-conditioned effects estimated in one health-care system may not transfer to another, so weights must be re-estimated per formulary and era."
+   ],
+   "followups": [
+    "For statins, does a treatment-conditioned LDL-cholesterol or statin-response score outperform the standard score in treated arms of trials or target-trial emulations?",
+    "Does the BMI score by lifestyle interaction [2] translate into a benefit score that predicts absolute, not relative, risk reduction?",
+    "Which drug-target pathways show the largest difference between treated and untreated effect estimates?"
+   ],
+   "data_sources": [
+    "UK Biobank prescription records linked to genotypes and biomarkers (statins, metformin, warfarin, methotrexate)",
+    "PGS Catalog (curated scores and metadata)",
+    "PGS Catalog Calculator (pgsc_calc) workflows",
+    "Six European, United States and Asian biobanks used for cross-ancestry and cross-health-care-system score evaluation"
+   ],
+   "approach": "dry",
+   "difficulty": "high",
+   "topics": [
+    "polygenic score",
+    "gene-environment interaction",
+    "pharmacogenomics",
+    "treatment response",
+    "clinical translation"
+   ],
+   "bridge": "Pharmacogenomics: gene-by-treatment interaction testing transferred to polygenic scoring",
+   "related": [
+    "MOL-18-20",
+    "MOL-18-25"
+   ]
+  },
+  {
+   "id": "MOL-18-25",
+   "refs": [
+    "E02405",
+    "H00838",
+    "G00439",
+    "G00976",
+    "G02057",
+    "K00021",
+    "E02415"
+   ],
+   "title": "Embryo selection on disease polygenic scores will incur a fertility trade-off through antagonistic pleiotropy",
+   "card_short": "Embryo selection and the fertility trade-off",
+   "card_text": "Disease-risk alleles persist because they raise fertility despite costing longevity. Selecting embryos to lower disease polygenic scores should therefore shift fertility polygenic scores in a predictable direction, by an amount set by the genetic correlation between disease risk and fertility.",
+   "significance_if_true": "Preimplantation genetic testing for polygenic conditions is being marketed as a way to reduce disease risk in children, with decisions commonly made by ranking a handful of embryos. If disease-risk alleles are maintained by antagonistic pleiotropy, selecting against them is not neutral for other traits and can be forecast from genetic correlations measured in biobanks. This would turn embryo selection into a quantitative-genetics design problem with predictable correlated responses, and would inform what clinics must disclose.",
+   "conjecture": "Because disease-risk alleles are on average associated with higher fertility, selecting embryos on a multi-trait index that lowers disease polygenic scores produces a correlated reduction in the polygenic score for fertility, predictable from biobank genetic correlations; the trade-off is strongest for late-onset diseases and for indices that include behavioural traits, and is avoided only by constraining the index.",
+   "summary": "Antagonistic pleiotropy is the standard explanation for why disease-risk alleles persist. Brigos-Barril et al. tested it across 62 diseases, longevity and fertility: disease-risk alleles were on average associated with reduced longevity and increased fertility, and alleles raising both fertility and disease risk appear to have been favoured over the past 50,000 years; affected individuals had more children than unaffected ones for most diseases, reversing for early-onset diseases [1].\n\nHuman reproductive traits are polygenic and predictive: 371 variants for age at first sexual intercourse and age at first birth give 5-6% score prediction, heritability of age at first birth rose from 9% for women born in 1940 to 22% for those born in 1965, and late age at first birth was associated with parental longevity and lower diabetes and cardiovascular disease [2]. Noncognitive genetics accounts for 57% of variance in educational attainment through 157 loci [5].\n\nThe new step treats embryo selection as a selection index. Predictive genomics across humans and agriculture shares statistical foundations [4], and breeding programmes predict correlated responses in unselected traits from genetic covariances. If disease-risk alleles raise fertility on average [1], lowering disease risk by selection should lower fertility-score alleles as a correlated response, sized by the genetic correlations of [1] and [2]. Multi-trait scores already exploit these correlations for prediction (1.72-fold gain in Europeans [3]); here the covariance acts against the selector. Cross-trait LD Score regression [6] and stabilizing selection in Drosophila [7] anchor the covariance framework.",
+   "evidence": [
+    {
+     "heading": "Disease risk, longevity and fertility are genetically coupled",
+     "text": "[1] analysed genome-wide data across 62 diseases, longevity and fertility and found that disease-risk alleles were on average associated with reduced longevity and increased fertility; alleles that increased both fertility and disease risk appear to have been favoured by natural selection over the past 50,000 years. Mendelian randomisation supported a causal effect of disease liability on longevity but not robustly on fertility, and affected individuals had more children than unaffected ones for most diseases, reversing for early-onset diseases. This is the empirical basis for expecting a correlated fertility response to selection against disease risk."
+    },
+    {
+     "heading": "Reproductive and educational scores are predictive",
+     "text": "[2] identified 371 SNPs for age at first sexual intercourse and age at first birth with 5-6% polygenic score prediction; heritability of age at first birth shifted from 9% for women born in 1940 to 22% for those born in 1965; late age at first birth was associated with parental longevity and reduced incidence of type 2 diabetes and cardiovascular disease, and the highest polygenic score decile experienced markedly later reproductive onset. [5] estimated that noncognitive genetics accounts for 57% of genetic variance in educational attainment through 157 loci, with associations to personality, less risky behaviour and increased risk for certain psychiatric disorders."
+    },
+    {
+     "heading": "Selection indices and correlated responses are standard",
+     "text": "Genomic prediction in humans, animals and plants shares its statistical foundations, including linear mixed models and Bayesian regression, although the fields have advanced largely in parallel [4]. Livestock and plant breeding programmes use selection indices to predict the correlated response in unselected traits from genetic covariances. The same machinery applies to embryo ranking: the expected change in one polygenic score under selection on an index is a function of genetic correlations, and those correlations are estimable. [3] showed in humans that a corpus of correlated scores carries extra predictive information, improving accuracy 1.72-fold in Europeans and 1.42-fold in South Asians; [6] established cross-trait LD Score regression as a summary-statistic route to the genetic correlation matrix, and [7] documented stabilizing selection on a complex trait in Drosophila."
+    },
+    {
+     "heading": "Falsification",
+     "text": "The hypothesis fails if disease-risk polygenic scores are uncorrelated or negatively correlated with fertility scores at the individual level in the same biobanks where [1] reports an average positive association, or if constrained multi-trait selection indices shift fertility scores by less than the covariance predicts. A quantitative test is to compute, from biobank genetic covariance matrices, the expected correlated change in fertility score under a realistic 5-to-10-embryo index and compare it with the empirical change in the children already born through such selection."
+    }
+   ],
+   "limitations": [
+    "Individual-level associations between disease and fertility are small and socially patterned; genetic correlations could be driven by pleiotropy in behaviour or socioeconomic status rather than direct biology.",
+    "Embryo selection among a handful of embryos achieves tiny shifts in absolute liability, so the absolute fertility trade-off may be negligible even if the correlated change in polygenic score is real.",
+    "Genetic correlations estimated in present-day biobanks may not hold across environments or ancestries, and fertility behaviour has changed markedly across cohorts [2].",
+    "The polarity of the trade-off is disease-specific: for early-onset diseases the association reverses [1], so an aggregate index could hide opposing effects.",
+    "Mendelian randomisation did not detect a causal effect of genetic liability on fertility [1], so the trade-off could reflect shared pleiotropic factors rather than causation."
+   ],
+   "followups": [
+    "What is the predicted correlated change in fertility and longevity polygenic scores for an embryo index that lowers a disease score by one standard deviation?",
+    "Can a constrained index set a maximum tolerated fertility trade-off while still lowering disease risk, and how many embryos are needed for it to matter?",
+    "Does the sign of the trade-off hold in non-European biobanks with different fertility regimes?"
+   ],
+   "data_sources": [
+    "UK Biobank (fertility, longevity and disease phenotypes with genotypes)",
+    "Published GWAS summary statistics for 62 diseases, longevity and fertility traits",
+    "PGS Catalog (disease, fertility and educational-attainment scores)",
+    "Biobank genetic correlation matrices from summary-statistic LD Score regression"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "polygenic score",
+    "antagonistic pleiotropy",
+    "embryo selection",
+    "genetic correlation",
+    "reproductive genetics"
+   ],
+   "bridge": "Livestock breeding: selection index and correlated response transferred to embryo ranking",
+   "related": [
+    "MOL-18-20",
+    "MOL-18-24"
+   ]
+  },
+  {
+   "id": "MOL-18-26",
+   "refs": [
+    "G00053",
+    "X09205",
+    "G00606",
+    "T03096",
+    "X22080",
+    "X12924",
+    "K00050",
+    "X13035",
+    "X08763"
+   ],
+   "title": "Pangenome remapping of ancient genomes will reveal structural-variant selection missed at immune loci",
+   "card_short": "Graph genomes of the ancient dead",
+   "card_text": "Ancient DNA studies map short reads to one linear reference, so structurally complex immune loci are poorly genotyped. Remapping ancient genomes to a pangenome graph should uncover recent selection on structural variants at immune loci that SNP scans cannot see.",
+   "significance_if_true": "The strongest evidence for recent human adaptation comes from allele-frequency time series, but these series are built on a reference that systematically misrepresents structurally complex immune loci. If a meaningful part of pathogen-driven selection acted on structural variants invisible to SNP-only pipelines, the textbook picture of recent adaptation is incomplete, and the same reference bias affects clinical interpretation of immune-locus variation today.",
+   "conjecture": "A measurable fraction of recent directional selection in post-Neolithic Europeans acts on structural and multiallelic variants at immune loci (HLA, KIR/LILR, complement) that GRCh38 misrepresents; remapping ancient genomes to a pangenome graph recovers frequency change and selection signals at these loci, concentrated at variants whose reference allele is absent from GRCh38.",
+   "summary": "A pangenome-graph variant catalogue contains 29.6 million variants, 3.5 million (11.7%) with a reference allele absent from GRCh38, in multiallelic regions such as HLA-A and RHD [1]. The draft human pangenome reduced small-variant discovery errors by 34% and increased structural variants detected per haplotype by 104% [8]; mapping 57,630 Icelanders to an Icelandic pangenome called 6.17% more variants than a linear reference [9]. The 1000 Genomes Project catalogued about 60,000 structural variants from 2,504 individuals [7], and the Chinese Pangenome Consortium added 78,072 structural variants from 36 minority ethnic groups, 34,223 of them new [6].\n\nAncient-DNA time series now detect selection in fine detail. A trend test on 15,836 West Eurasians found hundreds of alleles under strong directional selection in the past ten millennia [2]. In 2,879 ancient and modern European genomes, adaptation concentrated after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen genes [3]. Such scans start from SNPs called on a linear reference, so variants with no GRCh38 reference allele [1] are excluded by construction.\n\nThis exclusion may not be neutral: pathogen-driven selection may act on copy-number and multiallelic immune variants invisible to SNP panels. Structural variation shows adaptive fixation in the largest jay population and copy-number variants track population size [5]; missing sequences in Chinese minorities are enriched for immune-response genes [6]. Personalized pangenome subgraphs reduce small-variant errors fourfold [4]. Graph genotyping of ancient genomes with and without structural variants would test the claim.",
+   "evidence": [
+    {
+     "heading": "The linear reference hides multiallelic structural loci",
+     "text": "[1] defined pangenome variants against a reference tree over the Minigraph-Cactus draft human pangenome and identified 29.6 million variants; 3.5 million (11.7%) have a reference allele that is not on GRCh38, are hard to detect without a pangenome and sit in tangled, multiallelic regions. Analysis of HLA-A and RHD revealed thousands of small variants entangled with several structural variants. [8] reported that short-read analysis against the draft Human Pangenome Reference Consortium graph reduced small-variant discovery errors by 34% and increased structural variants detected per haplotype by 104% relative to GRCh38 workflows. [7] catalogued about 60,000 structural variants in 2,504 individuals from 26 populations."
+    },
+    {
+     "heading": "Ancient-DNA selection maps are SNP-based and recent",
+     "text": "[2] tested for consistent allele-frequency trends over time in 15,836 West Eurasian ancient genomes and found many hundreds of alleles under strong directional selection in the past ten millennia; they estimated selection coefficients at 9.7 million variants and detected one-standard-deviation shifts in polygenic scores for body fat, schizophrenia and cognitive performance. [3] estimated the nature, strength and timing of selection from 2,879 ancient and modern European genomes and found that the bulk of adaptation occurred after the start of the Bronze Age, under 4,500 years ago, enriched in host-pathogen interaction genes, with the negatively selected candidate LBP D283G shown experimentally to be hypomorphic."
+    },
+    {
+     "heading": "Structural variation is common and can be advantageous",
+     "text": "[6] assembled 116 haplotype-phased genomes from 36 minority Chinese ethnic groups and identified 15.9 million small variants and 78,072 structural variants, 34,223 of which were not reported in a prior pangenome; missing reference sequences were enriched for archaic-derived alleles and for immune-response genes. [5] used 45 long-read assemblies of three jay species with a 55-fold range in effective population size and found that structural variants follow slightly deleterious dynamics modulated by variant length and population size, with consistent adaptive fixation only in the largest population, and gene copy-number variants inversely related to population size. [9] showed pangenome mapping recovers variants in low-mappability regions that a linear reference misses."
+    },
+    {
+     "heading": "Feasibility and the discriminating observation",
+     "text": "[4] showed that sampling a personalized pangenome subgraph from reads in the vg toolkit reduces small-variant genotyping errors fourfold relative to GATK and makes short-read structural-variant genotyping competitive with long-read discovery, a procedure applicable to low-coverage ancient genomes. The discriminating observation is a change in inferred selection coefficients at HLA, KIR/LILR or complement copy-number loci when ancient genomes are genotyped on a graph rather than a linear reference, with the effect strongest among variants lacking GRCh38 reference alleles. If selection scans are unchanged after graph genotyping, the hypothesis is refuted."
+    }
+   ],
+   "limitations": [
+    "Low-coverage ancient genomes give noisy structural-variant genotypes; imputation against modern pangenome panels can borrow alleles from the present and create spurious frequency trends.",
+    "HLA and KIR regions are also subject to balancing selection and pathogen-driven frequency-dependent selection, so a directional trend may be weak or non-monotonic.",
+    "Ancient samples are geographically and temporally clustered; apparent selection at immune loci can reflect local recruitment from different source populations after migrations.",
+    "DNA degradation and contamination make copy-number estimates in ancient samples especially error-prone, and errors could correlate with sample age or preservation context.",
+    "The relevant structural variants may have arisen after the ancient samples were deposited, in which case ancient DNA cannot reveal their dynamics."
+   ],
+   "followups": [
+    "Do HLA, KIR/LILR or complement copy-number allele frequencies show consistent trends in graph-genotyped ancient Europeans over the past 4,500 years?",
+    "Which structural variants at these loci are absent from GRCh38-based call sets, and how large are their inferred selection coefficients relative to SNPs?",
+    "Does graph genotyping change the estimated timing of post-Bronze-Age adaptation inferred in [3]?"
+   ],
+   "data_sources": [
+    "Ancient European genome time series (2,879 ancient and modern European genomes from adaptation studies)",
+    "West Eurasian ancient-DNA time series (15,836 individuals)",
+    "Minigraph-Cactus draft human pangenome and pantree variant catalogue",
+    "Human Pangenome Reference Consortium and Chinese Pangenome Consortium assemblies",
+    "1000 Genomes Project structural variant call sets"
+   ],
+   "approach": "dry",
+   "difficulty": "high",
+   "topics": [
+    "ancient DNA",
+    "pangenome",
+    "structural variation",
+    "immune loci",
+    "selection"
+   ],
+   "bridge": "Pangenome graph genotyping of ancient genomes; reference-tree variant definition",
+   "related": [
+    "MOL-18-19",
+    "MOL-18-27"
+   ]
+  },
+  {
+   "id": "MOL-18-27",
+   "refs": [
+    "G00844",
+    "X09205",
+    "X09043",
+    "H00802",
+    "G01842",
+    "K00101",
+    "E02415"
+   ],
+   "title": "LD-masking of neighbouring causal effects inflates ancient-DNA estimates of polygenic selection",
+   "card_short": "LD-masked effects inflate ancient selection",
+   "card_text": "Ancient genomes scored with present-day polygenic weights show large recent shifts in complex-trait liability. Those weights treat nearby variants as independent, yet stabilizing selection makes their effects negatively correlated; correcting for this should shrink the inferred shifts.",
+   "significance_if_true": "Claims that recent natural selection changed human complex traits, such as body fat, schizophrenia liability or cognitive performance, rest on applying present-day polygenic scores to ancient genomes. If the weights ignore the negative correlation between the effects of nearby variants that stabilizing selection generates, the inferred shifts will be systematically biased and the narrative of recent polygenic adaptation will need quantitative revision.",
+   "conjecture": "Present-day GWAS weights ignore the negative correlations between causal effects of nearby SNPs in positive linkage disequilibrium that stabilizing selection produces; applying LD-masked weights shrinks the ancient-DNA-inferred polygenic score shifts reported for traits such as body fat and schizophrenia, most strongly for traits with the strongest stabilizing selection and highest local LD.",
+   "summary": "LDSPEC estimated correlations between causal effects of proximal SNPs in 70 UK Biobank traits (average N = 305,646). It detected negative correlations, for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart, that varied with allele frequency and LD, and recapitulated them by simulation under stabilizing selection and linkage masking: haplotypes carrying linked SNPs with opposite effects have reduced fitness effects and escape negative selection [1].\n\nAncient-DNA selection inference uses the opposite assumption. A trend test on 15,836 West Eurasians found hundreds of alleles under strong directional selection in the past ten millennia, estimating selection coefficients at 9.7 million variants, and reported one-standard-deviation shifts in present-day polygenic scores for body fat, schizophrenia and cognitive performance [2]. More broadly, 88% of 870 polygenic traits changed in the past 2,000-3,000 years [4].\n\nThe concern is bias. Polygenic scores sum weight times dosage with weights treated as independent. If nearby causal effects are negatively correlated [1], score variance within LD blocks is smaller than assumed and inferred shifts can be biased, in the direction of inflation. The claim does not dispute that selection acts on complex traits; it predicts that sizes and rankings of inferred shifts will change once effect correlations are included. Stabilizing selection has been measured in Drosophila wing shape [7], several traits show tails consistent with it [3], within-sibship GWAS alters adaptation signals [5], and LD Score regression [6] formalised LD-informed heritability. Re-computing shifts with LDSPEC-adjusted weights is the direct test.",
+   "evidence": [
+    {
+     "heading": "Causal effects of nearby SNPs are correlated",
+     "text": "[1] introduced LDSPEC to estimate correlations between causal effect sizes of proximal SNPs and applied it to 70 UK Biobank diseases and traits (average N = 305,646). It detected significantly non-zero correlations, for example -0.37 +/- 0.09 for low-frequency positive-LD pairs 0-100 bp apart, that decayed with distance and varied with allele frequency and LD. Pairs with shared functions had stronger correlations spanning longer distances, and SNP heritability estimates were smaller than the sum of causal effect variances. Forward simulations recapitulated this through stabilizing selection and linkage masking."
+    },
+    {
+     "heading": "Ancient-DNA selection inference uses present-day weights",
+     "text": "[2] applied a method testing for consistent allele-frequency trends over time to 15,836 West Eurasians (10,016 with new data) and found many hundreds of alleles affected by strong directional selection in the past ten millennia. Combinations of alleles that today predict complex traits shifted by one standard deviation on the scale of modern variation, including decreases in predicted body fat and schizophrenia and increases in measures of cognitive performance, with selection coefficients estimated at 9.7 million variants. [4] found that 88% of 870 polygenic traits showed polygenic change over the past 2,000-3,000 years."
+    },
+    {
+     "heading": "Stabilizing selection is supported across traits and systems",
+     "text": "[3] found departures from common-variant architecture in the tails of 74 quantitative traits and showed by forward simulation that stabilizing selection could generate them, with rare alleles of large effect reducing the deviations. [7] measured pervasive stabilizing selection on Drosophila wing shape proportional to standing variation, driven by variance in male fitness and probably apparent selection generated by pleiotropy, and reproduced among-species variance with an Ornstein-Uhlenbeck model. [5] found within-sibship evidence of polygenic adaptation on taller height using 178,086 siblings, illustrating that the signature of polygenic selection shifts with the estimator."
+    },
+    {
+     "heading": "Bias prediction and the classic anchor",
+     "text": "[6] established LD Score regression by relating GWAS test statistics to LD, separating confounding from polygenicity and showing that polygenicity explains most test-statistic inflation in large GWAS. Its central quantity, LD to causal variants, is modified once causal effects themselves correlate with LD, as LDSPEC shows [1]. The prediction is that LD-masked weights shrink inferred ancient-DNA shifts most for traits with the highest local LD and strongest stabilizing selection [1,3] and least for largely neutral or directional traits. If LD-corrected and uncorrected weights give the same inferred shifts, the hypothesis fails."
+    }
+   ],
+   "limitations": [
+    "The direction of bias is not obvious a priori: negative correlations between neighbouring effects could inflate or deflate a score-selection estimate depending on the allele-frequency spectrum and LD pattern, and the direction needs formal derivation.",
+    "Selection coefficients in [2] were estimated per variant; aggregating to a polygenic score involves assumptions about LD across ancient populations that differ from present-day LD.",
+    "The LDSPEC correlations are inferred from present-day UK Biobank LD structure, whereas ancient populations had different LD blocks; applying them to ancient genomes may introduce error.",
+    "Ancient genomes are sparse and imputed; the inferred one-standard-deviation shifts may be sensitive to imputation panels and might be altered more by that than by effect correlation.",
+    "Stabilizing selection estimates come largely from model fitting and simulations; alternative pleiotropic mechanisms can also generate correlated effects."
+   ],
+   "followups": [
+    "How do the inferred polygenic score shifts from ancient-DNA time series change when LDSPEC-adjusted weights are applied?",
+    "Is the magnitude of shrinkage predicted by an analytic LD-masking model, and does it scale with local LD and estimated stabilizing selection?",
+    "Can the same correction be applied to selection inferences from polygenic scores in other species, such as Drosophila wing shape?"
+   ],
+   "data_sources": [
+    "West Eurasian ancient-DNA time series with allele counts for 15,836 individuals",
+    "UK Biobank summary statistics for 70 traits analysed with LDSPEC",
+    "1000 Genomes reference haplotypes for LD structure",
+    "Published GWAS summary statistics for 870 polygenic traits",
+    "PGS Catalog scores for traits analysed in ancient-DNA selection studies"
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "ancient DNA",
+    "polygenic score",
+    "stabilizing selection",
+    "linkage disequilibrium",
+    "statistical genetics"
+   ],
+   "bridge": "Linkage-masking model from LDSPEC transferred to ancient-DNA selection inference",
+   "related": [
+    "MOL-18-22",
+    "MOL-18-23"
+   ]
+  }
+ ]
 }

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinity models learn surface geometry, so shape-cluster splits, not sequence splits, expose leakage · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Structure-based affinity models may pass sequence-split benchmarks because they recognise recurring local surface geometries shared across folds. Partitioning data by 3D shape similarity, and restricting models to strictly local equivariant features, should predict true generalisation to new chemist">
+<meta property="og:title" content="Affinity models learn surface geometry, so shape-cluster splits, not sequence splits, expose leakage · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-28/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-28</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Affinity models learn surface geometry, so shape-cluster splits, not sequence splits, expose leakage</h1>
+      <p class="lede">Structure-based affinity models may pass sequence-split benchmarks because they recognise recurring local surface geometries shared across folds. Partitioning data by 3D shape similarity, and restricting models to strictly local equivariant features, should predict true generalisation to new chemistry.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Structure-based scoring functions are central to virtual screening, and reports that their accuracy collapses once known leakage is removed leave it unclear whether the shortfall is an artefact or the ceiling of today&#x27;s geometric architectures. If a large part of benchmark inflation is geometric rather than compositional, then sequence-based splits overstate progress in a way no sequence-based audit can reveal. The practical consequence is a different definition of honest test sets for geometric deep learning in drug discovery, and a testable architectural prediction: locality-preserving equivariant models are the ones that survive the honest split.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-28</span>Because protein-surface fingerprints transfer across chemically unrelated ligands, much of the inflation of structure-based affinity benchmarks is geometric. Splitting PDBbind and CASF by local 3D surface-similarity clusters will lower top-model accuracy at least as much as PDBbind CleanSplit, and strictly local E(3)-equivariant models will lose least.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Structure-based affinity models are scored on CASF, and an audit showed that train-test leakage between PDBbind and CASF inflated their metrics: retraining top models on the structure-filtered PDBbind CleanSplit caused benchmark performance to drop substantially, whereas a sparse graph neural network with language-model transfer retained high accuracy <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. At the same time geometric models are promoted for what they learn about surfaces: surface fingerprints trained only on proteins applied to drug-induced neosurfaces <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, 3D pocket graph networks outperformed sequence and 2D-graph kinase affinity models <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and a rotation-equivariant atomic scorer learned from only 18 RNA structures won blind assessment challenges <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>The proposal is that leakage in these benchmarks has a geometric component that sequence-identity filtering cannot remove: test pockets sharing local surface geometry with training pockets are recognised even at low sequence identity. Materials science supplies the template: strictly local equivariant potentials such as Allegro generalise out of distribution <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, and ablations of E(3)-equivariant potential designs probe out-of-domain accuracy <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Foldseek cluster groups hundreds of millions of AlphaFold database structures by shape, making shape-defined splits practical <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The hypothesis predicts that a shape-cluster split lowers accuracy of leading models at least as far as CleanSplit; that the per-complex drop tracks nearest-neighbour surface-fingerprint similarity to training data rather than sequence identity; and that strictly local equivariant models shrink the drop. If both splits produce the same model ranking, leakage is compositional rather than geometric.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Leakage removal lowers reported accuracy</span></summary><div class="ev-body"><div class="prose"><p>An audit of binding-affinity benchmarks found that train-test data leakage between PDBbind and the CASF assessment sets had severely inflated reported metrics of deep-learning scoring functions. Retraining current top-performing models on PDBbind CleanSplit, a training set built with a structure-based filtering algorithm that removes leakage and internal redundancy, caused their benchmark performance to drop substantially. A graph neural network that uses sparse modelling of protein-ligand interactions and transfer learning from protein language models maintained high accuracy when trained on CleanSplit and generalised to strictly independent test sets <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The residual performance after leakage control is therefore architecture-dependent, which is the opening for a geometric explanation.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Surface geometry is the unit of transfer</span></summary><div class="ev-body"><div class="prose"><p>Learned surface representations expose what geometric models key on. Protein surface fingerprints trained only on proteins could be applied to neosurfaces induced by small molecules, and designed binders against three drug-bound complexes (Bcl2-venetoclax, DB3-progesterone and PDF1-actinonin) showed high affinity and specificity <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. For kinases, a graph neural network using 3D pocket and ligand structure representations outperformed sequence-based and 2D-graph models, with calibrated uncertainties <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Atomic Rotationally Equivariant Scorer (ARES) learned from only 18 known RNA structures without RNA-specific inputs and produced the best results in blind RNA structure-prediction challenges <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Recognition appears to live in reusable local 3D surface patterns.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Materials science template: locality and equivariance</span></summary><div class="ev-body"><div class="prose"><p>Strictly local equivariant neural potentials transfer across chemical space. Allegro, which iterates tensor products of local equivariant representations without atom-centred message passing, improved on state-of-the-art architectures on QM9 and revMD17, generalised to out-of-distribution data and simulated 100 million atoms <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. A unifying analysis of E(3)-equivariant atom-centred potentials probed in-domain and out-of-domain accuracy and smooth extrapolation far from training data, and a simplified body-ordered model retained benchmark accuracy <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. At scale, Foldseek cluster groups the 214 million predicted structures of the AlphaFold database by structural alignment <a class="cite" href="#ref-7" data-ref="ref-7">7</a>, so a split defined by local shape clusters rather than sequence families is now computable. Multi-layer representation learning from raw inputs <a class="cite" href="#ref-9" data-ref="ref-9">9</a> is what allows geometric models to key on such shapes.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Extrapolation to new substrates is the weak point</span></summary><div class="ev-body"><div class="prose"><p>The regime where geometric models are weakest is chemical novelty. In a late-stage borylation platform built on geometric deep learning and high-throughput experimentation, yield prediction reached a mean absolute error of 4 to 5 percent and reactivity classification reached a balanced accuracy of 92 percent for novel reactions with known substrates, but only 67 percent for reactions with unknown substrates; regioselectivity reached an F-score of 67 percent. The model was applied to 23 commercial drug molecules <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. A 28- to 33-point accuracy fall on unseen substrates illustrates how much of a geometric model&#x27;s apparent skill depends on familiarity with the chemical space around the training set.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>A drop under shape-based splits could simply reflect harder test proteins, larger, more flexible or with fewer homologues, rather than geometric memorisation; splits must be matched for protein size, structure resolution and ligand properties.</li><li>For most PDB entries surface-fingerprint similarity may track sequence-family membership almost perfectly; the claim only matters if geometric near-duplicates survive standard sequence-identity clustering and remain detectable after CleanSplit.</li><li>Local equivariant potentials were developed for small molecules and materials; their apparent robustness may come from physics-based training data and energy conservation rather than from locality of the representation.</li><li>Affinity labels carry experimental noise from resolution, protonation and assay conditions, which caps achievable accuracy and can mask differences between splits.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Cluster all PDB protein-ligand complexes and AlphaFold database structures at the pocket and interface level, and check whether geometric near-duplicates cross the PDBbind CleanSplit boundary.</li><li>Train matched strictly local and message-passing equivariant architectures on shape-cluster splits and measure error as a function of nearest-neighbour geometric similarity to the training set.</li><li>Test whether per-complex error is predicted better by maximum surface-fingerprint similarity to any training complex than by sequence identity or ligand similarity.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>PDBbind and the CASF assessment sets, with the PDBbind CleanSplit definition [1]: co-structures and affinity labels for re-splitting.</span></li><li><span>RCSB PDB: all protein-ligand co-structures for pocket-level surface clustering.</span></li><li><span>AlphaFold database: about 214 million predicted structures grouped by shape with Foldseek cluster [7].</span></li><li><span>QM9 and revMD17: molecular datasets used to compare local equivariant potentials [5].</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Resolving data bias improves generalization in binding affinity prediction</span> <span class="rm">Graber D, Stockinger P, Meyer F et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01124-5" rel="noopener">doi:10.1038/s42256-025-01124-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41143208/" rel="noopener">PMID 41143208</a></li><li id="ref-2"><span class="rt">Targeting protein-ligand neosurfaces with a generalizable deep learning tool</span> <span class="rm">Marchand A, Buckley S, Schneuing A et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-024-08435-4" rel="noopener">doi:10.1038/s41586-024-08435-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39814890/" rel="noopener">PMID 39814890</a></li><li id="ref-3"><span class="rt">Calibrated geometric deep learning improves kinase-drug binding predictions</span> <span class="rm">Luo Y, Liu Y, Peng J · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00751-0" rel="noopener">doi:10.1038/s42256-023-00751-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38962391/" rel="noopener">PMID 38962391</a></li><li id="ref-4"><span class="rt">Geometric deep learning of RNA structure</span> <span class="rm">Townshend RJL, Eismann S, Watkins AM et al. · <em>Science</em> · 2021.</span> <a href="https://doi.org/10.1126/science.abe5650" rel="noopener">doi:10.1126/science.abe5650</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34446608/" rel="noopener">PMID 34446608</a></li><li id="ref-5"><span class="rt">Learning local equivariant representations for large-scale atomistic dynamics</span> <span class="rm">Musaelian A, Batzner S, Johansson A et al. · <em>Nature communications</em> · 2023.</span> <a href="https://doi.org/10.1038/s41467-023-36329-y" rel="noopener">doi:10.1038/s41467-023-36329-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36737620/" rel="noopener">PMID 36737620</a></li><li id="ref-6"><span class="rt">The design space of E(3)-equivariant atom-centred interatomic potentials</span> <span class="rm">Batatia I, Batzner S, Kovács DP et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-024-00956-x" rel="noopener">doi:10.1038/s42256-024-00956-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39877429/" rel="noopener">PMID 39877429</a></li><li id="ref-7"><span class="rt">Clustering predicted structures at the scale of the known protein universe</span> <span class="rm">Barrio-Hernandez I, Yeo J, Jänes J et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06510-w" rel="noopener">doi:10.1038/s41586-023-06510-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37704730/" rel="noopener">PMID 37704730</a></li><li id="ref-8"><span class="rt">Enabling late-stage drug diversification by high-throughput experimentation with geometric deep learning</span> <span class="rm">Nippa DF, Atz K, Hohler R et al. · <em>Nature chemistry</em> · 2024.</span> <a href="https://doi.org/10.1038/s41557-023-01360-5" rel="noopener">doi:10.1038/s41557-023-01360-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37996732/" rel="noopener">PMID 37996732</a></li><li id="ref-9" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>geometric deep learning</span><span>binding affinity</span><span>benchmark leakage</span><span>protein-ligand</span><span>equivariance</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-29/index.html"><span class="no">MAT-42-29</span><span class="rt">Cryptic pockets account for the residual static-structure error of binding-site and affinity models</span></a><a class="f-mat" href="../MAT-42-30/index.html"><span class="no">MAT-42-30</span><span class="rt">Exact equivariance replaces training data only below a size threshold in molecular scoring</span></a><a class="f-mat" href="../MAT-42-27/index.html"><span class="no">MAT-42-27</span><span class="rt">Resting-cell accessibility training yields constitutive, not inducible, synthetic enhancers</span></a><a class="f-mat" href="../MAT-42-26/index.html"><span class="no">MAT-42-26</span><span class="rt">Genome-scale generative design will fail on hidden translation-level rules, not on sequence grammar</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-27/index.html"><span class="dir">← Previous</span><span class="ttl">Resting-cell accessibility training yields constitutive, not inducible, synthetic enhancers</span></a>
+      <a class="next" href="../MAT-42-29/index.html"><span class="dir">Next →</span><span class="ttl">Cryptic pockets account for the residual static-structure error of binding-site and affinity models</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

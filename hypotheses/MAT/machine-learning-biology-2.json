@@ -1,0 +1,577 @@
+{
+  "chapter": "machine-learning-biology",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MAT-42-10",
+      "refs": [
+        "X22016",
+        "X20837",
+        "X13305",
+        "T02977",
+        "X26958",
+        "R00391",
+        "P00510",
+        "X12772"
+      ],
+      "title": "Inverse-folding design on one rigid conformation buys stability at the cost of catalytic evolvability",
+      "card_short": "Rigid design trades stability for evolvability",
+      "card_text": "Enzymes and binders chosen by inverse-folding scores on a single target geometry are thermodynamically excellent but conformationally monomorphic. Their activity may resist point mutation and loop remodelling until design pipelines are scored for conformational diversity rather than for one bound state.",
+      "significance_if_true": "De novo enzymes now reach activities comparable to natural catalysts [2,3], yet most must still be improved by costly experimental screening. If single-geometry design systematically removes the conformational plasticity that natural enzymes use to acquire new activities, this would expose a hidden ceiling of current design pipelines and name a concrete quantity, sub-state diversity, that designers could optimise. It would also explain why small mutations often kill designed catalysts and would change how candidate enzymes are ranked before synthesis.",
+      "conjecture": "Designed catalysts whose sequences maximise inverse-folding likelihood on a single target backbone are depleted of alternate backbone conformations relative to natural enzymes of equal stability; consequently, random point mutation or loop-hinge substitution produces activity gains in at least twice as many variants when the design was built on a more flexible, lower-likelihood backbone than when it was built on a top-scoring rigid design.",
+      "summary": "What is known. Deep generative backbone builders and inverse-folding sequence designers have made de novo enzymes and binders routine [1,4,5]. Luciferases built by family-wide hallucination are thermostable, with a melting temperature above 95 degrees C, and the most active has a catalytic efficiency on diphenylterazine of 10^6 M^-1 s^-1, comparable to native luciferases, with much higher substrate specificity [3]. RFdiffusion3 uses free-atom diffusion to satisfy complex atomic constraints and, in zero-shot design campaigns testing 96 constructs, yielded active phosphotriesterases with a carbamylated lysine coordinating two metal ions and zinc proteases specific for transthyretin [2]. Inverse-folding models score how well a sequence fits one static backbone, but used contrastively the same models can score preference between conformational states [1], showing that they encode conformational bias.\n\nWhat is new here. Natural enzymes are not static optima: Tawfik's New View holds that conformational plasticity expands the functional diversity of a limited sequence repertoire, and loop dynamics can change activity or selectivity without touching active-site residues [6]. A minimalist library of more than a million four-helix-bundle sequences produced a phosphodiesterase only through truncations removing more than 40% of the chain, and the gain of function came with increased structural dynamics [7]. We propose that inverse-folding optimisation, by rewarding tight packing against one geometry, removes exactly this reservoir of alternative states, and so lowers evolvability while raising stability.\n\nPrediction. Using the cDNA display proteolysis dataset of about 776,000 folding stabilities for natural and de novo domains [8], and designed enzymes of matched stability, the hypothesis predicts that mutational tolerance and the rate at which second-site mutations improve activity fall as single-state design confidence rises, and that designs built on softer, lower-likelihood backbones are more evolvable.",
+      "evidence": [
+        {
+          "heading": "Inverse folding scores one conformation at a time",
+          "text": "ProteinMPNN recovers 52.4% of native amino acids on native backbones, compared with 32.9% for Rosetta [5]. LigandMPNN, which models non-protein atoms, recovers 63.3% of residues interacting with small molecules, versus 50.4% for Rosetta and 50.5% for ProteinMPNN, and has been used to design over 100 experimentally validated binders [4]. Both models are trained to score sequence fit to a fixed three-dimensional backbone and neither is given a distribution of states. Yet contrastive scoring with inverse-folding models predicts variants biased toward chosen conformational states, including for K-Ras and the beta2 adrenergic receptor [1], so the models do contain information about conformational preference that single-state design ignores."
+        },
+        {
+          "heading": "De novo catalysts are remarkably good, and thermostable",
+          "text": "De novo luciferases carrying an arginine guanidinium group next to the developing anion in a shape-complementary pocket reach a catalytic efficiency of 10^6 M^-1 s^-1 on diphenylterazine; the most active is a 13.9 kDa protein with a melting temperature above 95 degrees C and much higher substrate specificity than natural luciferases [3]. RFdiffusion3 uses free-atom diffusion to satisfy complex sets of atomic constraints across challenges from enzyme design to RNA structure design; in zero-shot campaigns designing 96 constructs it produced active de novo phosphotriesterases with a carbamylated lysine coordinating two metal ions and zinc proteases specific for transthyretin, the protein involved in amyloid diseases [2]. Together with the designed luciferases [3], these results establish that static designs can be superb catalysts; the question is whether they can also evolve."
+        },
+        {
+          "heading": "Dynamics and truncation open new activities",
+          "text": "The New View of enzyme evolution assigns conformational plasticity a central role in expanding the functions available to a limited repertoire, and manipulating flexible loops can improve catalytic efficiency or completely change selectivity without targeting active-site residues [6]. Screening more than one million sequences based on a de novo four-helix bundle by droplet microfluidics yielded a manganese-dependent phosphodiesterase only among truncations that removed more than 40% of the chain; the active truncated protein dimerises into an alpha-helical structure and the gain of function was accompanied by increased structural dynamics, reaching a rate acceleration of about 10^9 and catalytic proficiency above 10^14 M^-1 [7]. The mega-scale folding-stability dataset makes natural and de novo domains directly comparable [8]."
+        }
+      ],
+      "limitations": [
+        "Published de novo enzymes are winners selected for activity; their apparent rigidity may therefore be a selection artefact rather than a property of the design procedure.",
+        "Rigidity needs a solution-state definition; low crystallographic B-factors confound crystal packing and cryogenic temperature with intrinsic dynamics.",
+        "Increased dynamics in the truncated bundle [7] could be a consequence of destabilisation or dimerisation rather than the cause of catalysis, and hit rate may be confounded by expression and solubility.",
+        "Inverse-folding score is only one filter; pipelines also select on AlphaFold confidence and solubility, so matched datasets are needed to isolate its contribution."
+      ],
+      "followups": [
+        "Build libraries on one backbone family that differ only in the inverse-folding design temperature, and measure sub-state heterogeneity by HDX-MS or NMR alongside the fraction of single point mutants that improve kcat/Km.",
+        "Test whether adding an explicit conformational-ensemble penalty to inverse-folding scoring raises evolvability while retaining the parent activity.",
+        "Use the mega-scale stability dataset to compare thermodynamic coupling and stability margins of natural and de novo domains, and ask whether de novo domains occupy a narrower, more cooperative folding well."
+      ],
+      "data_sources": [
+        "cDNA display proteolysis folding-stability dataset: about 776,000 high-quality stabilities for 331 natural and 148 de novo designed domains (Tsuboyama et al., Nature 2023, supplementary data).",
+        "PDB and EMDB: structures of de novo designed luciferases and other designed catalysts.",
+        "MaveDB and ProteinGym: deep mutational scanning datasets for natural enzymes used as evolvability references.",
+        "Supplementary sequences, design scores and activity measurements from the RFdiffusion3 and luciferase design studies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "enzyme catalysis",
+        "conformational dynamics",
+        "inverse folding",
+        "evolvability"
+      ],
+      "related": [
+        "MAT-42-17",
+        "MAT-42-11",
+        "MAT-42-12"
+      ]
+    },
+    {
+      "id": "MAT-42-11",
+      "refs": [
+        "T00690",
+        "T01047",
+        "X12772",
+        "X10046",
+        "X13305",
+        "E02973",
+        "T02977"
+      ],
+      "title": "Over-stabilised de novo binders escape ER quality control and drive tonic CAR signalling",
+      "card_short": "Stability margin sets CAR tonic signalling",
+      "card_text": "De novo binders that resist degradation keep CAR T cells on the surface longer, which helps in some tumour models and causes ligand-independent tonic signalling in others. The binder's stability margin, not its sequence alone, may set where a designed CAR lands on that trade-off.",
+      "significance_if_true": "CAR T cells built with AI-designed binders are entering preclinical development, but screening 1,758 binders against three antigens exposed tonic signalling, occluded epitopes and off-target activity as recurring failures, whereas EGFR- and CD276-directed designs outperformed antibody-derived receptors. If a measurable design variable, the thermodynamic stability margin, governs this divergence, binders for cell therapy can be tuned rather than screened at random, and the same rule would say when a designed protein is too stable for cellular quality control.",
+      "conjecture": "Among de novo binders formatted as CAR antigen-binding domains, ligand-independent (tonic) signalling follows an inverted-U in folding stability: over-stabilised binders avoid ER-associated degradation, accumulate at the T-cell surface and cluster. Destabilising a tonic binder by roughly 1-3 kcal/mol leaves its affinity intact but lowers surface density and tonic signalling.",
+      "summary": "What is known. De novo binder design now achieves experimental success rates of 10-100% and nanomolar affinities without high-throughput screening [4], and designed proteins are often very stable; designed luciferases, for example, melt above 95 degrees C [5]. When de novo binders against EGFR or CD276 were used as CAR antigen-binding domains, they promoted T-cell proliferation, cytotoxic cytokine secretion and resistance to exhaustion, and bulk and single-cell profiling of the CAR T cells showed higher surface expression and greater resistance to degradation than with antibody-derived single-chain variable fragments [2].\n\nWhat is new here. A screen of 1,758 new designed binders targeting BCMA, CD19 and CD22 found three main challenges for CAR use: tonic signalling, occluded epitope engagement and off-target activity; sequence variants of individual parental structures could retain on-target activation while mitigating these liabilities [1]. So structural accuracy does not decide CAR behaviour. We conjecture that the hidden variable is stability margin. De novo designs are optimised for folding; in the endoplasmic reticulum, over-stable domains that are slow to be turned over traffic to the membrane in excess, where antigen-independent clustering produces tonic signalling. Natural de novo proteins are only moderately more soluble than random sequences and their solubility is further enhanced by the DnaK chaperone system [6], suggesting that evolved proteins are tuned to hand over folding to quality control, whereas designed proteins are not.\n\nKey observation. Across the CAR binder panel, tonic signalling should be lowest at intermediate stability margin (Tm, delta-delta-G, protease resistance) and rise for the most stable variants. Baselines for stability margins can be taken from the mega-scale folding-stability dataset [3].",
+      "evidence": [
+        {
+          "heading": "1,758 binders, three antigens, recurring failures",
+          "text": "Chow et al. synthesised generative design workflows to screen 1,758 newly designed protein binders targeting BCMA, CD19 and CD22 in scalable protein-binding, T-cell activation and in vivo killing assays. Three challenges limited their utility as CARs: tonic signalling, occluded epitope engagement and off-target activity. Screens of sequence variants of individual parental structures retained on-target CAR activation while mitigating liabilities, showing that small sequence changes can decouple these behaviours from antigen recognition [1]."
+        },
+        {
+          "heading": "Designed binders outperform scFv on EGFR and CD276",
+          "text": "Xia et al. built CAR T cells whose antigen-binding domains were de novo designed binders of EGFR or CD276, both overexpressed in glioblastoma. Compared with an antibody-derived scFv, the designed binders promoted proliferation, cytotoxic cytokine secretion and resistance to exhaustion, and improved antitumour activity in vitro and in vivo; bulk and single-cell transcriptional profiling showed higher surface expression and greater resistance to degradation in the binder CARs [2]."
+        },
+        {
+          "heading": "Design optimises stability well beyond natural tolerance",
+          "text": "BindCraft uses AlphaFold2 weights to generate binders with 10-100% experimental success and nanomolar affinity without high-throughput screening [4]. Designed luciferases reach melting temperatures above 95 degrees C [5]. Against these, cDNA display proteolysis made 1.8 million measurements and curated around 776,000 high-quality folding stabilities covering all single amino acid variants and selected double mutants of 331 natural and 148 de novo designed protein domains 40-72 amino acids long [3], giving a reference distribution of natural stability margins. Natural de novo proteins show only moderately higher solubility than synthetic random sequences, and are further solubilised by the DnaK chaperone system [6], indicating that natural sequences depend on cellular folding machinery rather than on maximal intrinsic stability."
+        },
+        {
+          "heading": "Design builds in extra tight packing",
+          "text": "LigandMPNN explicitly models small molecules, nucleotides and metals and outperforms Rosetta and ProteinMPNN on native sequence recovery for residues contacting these partners (for example 63.3% versus 50.4% and 50.5% for small-molecule contacts); it has been used to design over 100 experimentally validated small-molecule and DNA-binding proteins with high affinity, and redesign of Rosetta binders increased affinity by as much as 100-fold [7]. This illustrates how design objectives push interfaces toward maximally tight packing, a plausible route to unusually stable CAR domains."
+        }
+      ],
+      "limitations": [
+        "Tonic signalling in CARs is often attributed to self-aggregation of scFvs and to ITAM clustering; designed domains could differ in epitope geometry (membrane proximity) rather than stability.",
+        "The two studies used different targets, assays and constructs, so differences may reflect antigen biology (BCMA, CD19 and CD22 versus EGFR and CD276) and vector design rather than stability margin.",
+        "ER quality control may respond to folding kinetics and surface hydrophobicity more than to equilibrium stability, making Tm or delta-delta-G a poor proxy.",
+        "Hydrophobic patches that raise stability in inverse-folding designs could also drive clustering, so stability and aggregation may need mutagenesis to be separated."
+      ],
+      "followups": [
+        "Measure Tm, proteolytic resistance and ER-associated degradation of parental and liability-mitigated variants from the 1,758-binder screen, and test whether tonic signalling maps onto a non-monotonic function of stability margin.",
+        "Engineer isostructural destabilised variants (1-3 kcal/mol) of a tonic binder and test whether surface density and tonic signalling fall while on-target cytotoxicity is retained.",
+        "Ask whether the same rule holds for TCR and NK-cell engagers, and whether adding a weak degron restores an intermediate surface density."
+      ],
+      "data_sources": [
+        "Supplementary data of the 1,758-binder CAR screen: sequences, design models and protein-binding, T-cell activation and killing outcomes.",
+        "GEO: bulk and single-cell transcriptional profiling datasets of CAR T cells comparing designed binders with scFvs.",
+        "cDNA display proteolysis folding-stability dataset (about 776,000 delta-delta-G values for natural and de novo domains).",
+        "PDB structures of designed miniprotein binders and their complexes with EGFR, CD276 and other CAR targets."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "CAR T cells",
+        "protein stability",
+        "proteostasis",
+        "immunotherapy"
+      ],
+      "related": [
+        "MAT-42-10",
+        "MAT-42-16"
+      ]
+    },
+    {
+      "id": "MAT-42-12",
+      "refs": [
+        "X09173",
+        "T01875",
+        "T01538",
+        "T03438",
+        "M09596",
+        "X23851",
+        "X12409",
+        "T03075"
+      ],
+      "title": "Protein-design confidence metrics reward confident guesses unless calibrated by training-data support",
+      "card_short": "Confident guesses in protein design",
+      "card_text": "Generative design pipelines select candidates by the confidence of a structure predictor or inverse-folding score. Just as accuracy-only scoring rewards a language model for guessing, confidence-ranked design may favour motifs and loops with thin training support, where overconfident predictions are most often wrong.",
+      "significance_if_true": "Generative protein design now delivers hundreds of experimentally characterised designs per study, yet success varies from near-total to sparse across tasks, and computational triage raises success only modestly. If the ranking metrics used across the field reward overconfident predictions precisely where training support is thin, as accuracy incentives do for language models, much design effort is spent on candidates that are predicted well and fold badly. A support-calibrated criterion with explicit abstention would be a general fix for generative structural biology, from proteins to RNA and protein-nucleic acid complexes.",
+      "conjecture": "In generative protein design, candidate confidence (pLDDT, predicted aligned error, inverse-folding log-likelihood) is anti-calibrated in the low-support regime: for motifs, loops or folds with little homology to the predictor's training data, the highest-confidence designs fail experimentally at least as often as mid-confidence designs. Adding a training-support term and an abstention penalty to ranking raises the experimental success rate within a fixed wet-lab budget by 1.5-fold.",
+      "summary": "What is known. Generative backbones and sequence designers now produce experimentally confirmed proteins at scale. Chroma yielded 310 characterised proteins that were highly expressed, folded and had favourable biophysical properties, with crystal structures agreeing with samples to about 1.0 angstrom backbone RMSD [7]. Relaxed-sequence-space hallucination gave three crystal structures and two cryo-EM maps for single chains up to 1,000 residues [6]. SCUBA-D matched RFdiffusion and readily generated folds that are not predictable with RoseTTAFold; its accuracy was confirmed by X-ray structures of 16 designed proteins and a protein complex [8]. Candidates are selected by confidence metrics from structure predictors, which return a single structure and whose pLDDT and PAE values are subtle to interpret beyond rigid globular proteins [4,5].\n\nWhat is new here. In machine-learning theory, Kalai et al. show that next-token prediction creates a statistical pressure toward hallucination, that facts lacking repeated support yield unavoidable errors, and that accuracy-based evaluation rewards guessing over admitting uncertainty; they propose open-rubric evaluation and abstention penalties [1]. Protein-design ranking has the same incentive structure: it rewards a confident single-structure prediction and never asks the pipeline to abstain where support is thin. Evaluations of over 500 generated and natural enzyme sequences showed that a filter built from 20 computational metrics improved experimental success by 50-150% [2], which shows scoring matters but is far from calibrated. On-the-fly property guidance can produce a base editor more efficient than one obtained after seven rounds of directed evolution [3], so ranking is effectively the design objective.\n\nKey observation. Re-score public design campaigns by an independent support measure (homologue depth or language-model likelihood at the designed motif or loop, or distance to the nearest training structure). Failures should be enriched among high-confidence, low-support designs; prospectively, support-calibrated ranking should beat confidence-only ranking at equal budget.",
+      "evidence": [
+        {
+          "heading": "Hallucination as an incentive problem",
+          "text": "Kalai et al. show that next-word pretraining creates a statistical pressure toward hallucination even with idealised error-free data: facts lacking repeated support, such as one-off details, yield unavoidable errors, whereas recurring regularities such as grammar do not. Later training stages aim to correct such errors, but headline accuracy metrics systematically reward guessing over admitting uncertainty. They suggest error penalties, open-rubric evaluations that state how errors are penalised, and open-rubric variants of existing benchmarks to reverse guessing incentives [1]."
+        },
+        {
+          "heading": "Filters help a little; property guidance is now the objective",
+          "text": "Evaluating 20 computational metrics across three generative models (ancestral sequence reconstruction, a generative adversarial network and a protein language model), Johnson et al. expressed and purified over 500 natural and generated enzymes with 70-90% identity to the closest natural sequence; a computational filter developed over three rounds improved the rate of experimental success by 50-150% [2]. ProteinGuide conditions pretrained generators on properties on the fly, including two properties in tension, and with wet-lab data yielded an adenine base editor more efficient than one previously achieved after seven rounds of directed evolution [3]."
+        },
+        {
+          "heading": "Structure predictors give one confident snapshot",
+          "text": "AlphaFold2 and its peers are limited by predicting a single structure rather than a structural distribution, which is central to the next generation of predictors [4]. For nonglobular proteins, pLDDT and PAE must be interpreted carefully, and the field needs to move from rigid static snapshots toward conformational ensembles and alternate biologically relevant states [5]. Nevertheless, generative pipelines produce hundreds of experimentally characterised designs: 310 Chroma proteins that were highly expressed and folded [7]; for SCUBA-D, X-ray structures of 16 designed proteins and a protein complex, with generated structures carrying folds not predictable by RoseTTAFold [8]; and over 100 characterised proteins up to 1,000 residues from relaxed hallucination [6]."
+        }
+      ],
+      "limitations": [
+        "pLDDT and ipTM are usually used to reject low-confidence designs before assays, so high-confidence failures may be rarer than predicted rather than more common.",
+        "Support is hard to define for de novo folds and motif scaffolding, where designs are outside the training distribution by construction; MSA-depth proxies may penalise precisely the novel folds that SCUBA-D produces [8].",
+        "The enzyme benchmark [2] concerns sequences 70-90% identical to natural proteins rather than de novo designs, so the calibration problem may differ in magnitude.",
+        "The analogy to language-model hallucination is conceptual; design failures may be dominated by aggregation, misfolding or host toxicity, which neither confidence nor support captures."
+      ],
+      "followups": [
+        "Compute a support score (homologue count in the predictor training set, language-model likelihood of the motif, Foldseek distance to the nearest PDB chain) for every design with published outcomes, and test whether success residuals on confidence depend on support.",
+        "Run a prospective benchmark comparing top-k by confidence, top-k by support-adjusted confidence and top-k with an abstention rule at matched wet-lab budget.",
+        "Ask whether generators trained to emit abstention or uncertainty estimates for unsupported regions avoid confident failures."
+      ],
+      "data_sources": [
+        "Supplementary data: over 500 natural and generated enzyme sequences with activity measurements (T01875).",
+        "Supplementary data: 310 characterised Chroma proteins (X12409), 16 SCUBA-D designs with X-ray structures (T03075) and over 100 characterised relaxed-hallucination designs (X23851).",
+        "PDB and EMDB entries for experimentally validated designed proteins.",
+        "ESM Metagenomic Atlas and AlphaFold DB predicted structures for building support and homology-distance proxies."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein design",
+        "generative models",
+        "calibration",
+        "uncertainty",
+        "hallucination"
+      ],
+      "bridge": "AI theory: hallucination incentives and abstention scoring transferred to design ranking",
+      "related": [
+        "MAT-42-10",
+        "MAT-42-14"
+      ]
+    },
+    {
+      "id": "MAT-42-13",
+      "refs": [
+        "T03073",
+        "X10046",
+        "T00690",
+        "X09062",
+        "X13096",
+        "X12291",
+        "M09345"
+      ],
+      "title": "N-glycan occlusion, not affinity, sets the success ceiling of designed binders on cell-surface receptors",
+      "card_short": "Glycan occlusion caps binder design success",
+      "card_text": "Computational binder design is scored on naked protein surfaces, yet most therapeutic targets are glycosylated. Designed footprints that overlap occupied N-glycosylation sequons may explain why binders work on purified ectodomains but fail on intact cells.",
+      "significance_if_true": "Designed miniprotein binders now reach picomolar affinity and are being attached to CAR T cells, AAV capsids and biosensors, yet cell-surface receptors remain among the hardest targets and the reasons are unclear. If much design failure on membrane proteins is caused by occupied N-glycans at the interface rather than by insufficient affinity, target selection and design scoring can be corrected with existing glycan structure libraries before any synthesis or screening. This would be a cheap, general gain for therapeutic binder discovery against receptors, ion channels and transporters.",
+      "conjecture": "For cell-surface glycoprotein targets, binding of de novo designed binders in intact cells relative to purified ectodomain is predicted by the number and occupancy of N-glycosylation sequons inside the designed footprint: each occupied sequon overlapping the interface reduces cellular on-target binding by at least twofold, and restricting design footprints to sequon-free surface patches raises cellular success without changing predicted affinity.",
+      "summary": "What is known. Deep-learning binder design now succeeds at 10-100% experimental rates with nanomolar affinity against diverse targets, including cell-surface receptors, without high-throughput screening [2]. Surface-centric geometric learning generated nanomolar binders to viral and immune-checkpoint glycoproteins [5]. But the physiologically relevant surfaces are glycosylated, and structural biology has long discarded glycans. GlycoShape restores them: the database holds over 500 unique glycans sampled by about 1 ms of cumulative molecular dynamics, links them to PDB and AlphaFold DB structures, and predicts N-glycosylation occupancy with 93% agreement over 4,259 sequons [1].\n\nWhat is new here. Design pipelines operate on naked backbones, and glycoprotein design so far avoids the problem by deleting glycans from the antigen or using short de novo domains [7]. When 1,758 designed binders for BCMA, CD19 and CD22 were tested in CAR formats, occluded epitope engagement was one of three recurring challenges [3]. Designed GPCR miniproteins, which act on integral membrane receptors, were obtained with a high-throughput cellular microscopy screen [4], and picomolar binders of helical peptide hormones were generated by extending diffusion to flexible targets [6]. We hypothesise that the missing variable is steric occupancy by glycans: a footprint centred on an occupied sequon is invisible on a purified ectodomain yet blocked on the cell.\n\nKey observation. For published binder-receptor pairs, loss of binding in cells should correlate with sequon overlap scored on glycosylated structural models, and prospectively, diffusion constrained to sequon-free patches should outperform unconstrained design on the same receptor.",
+      "evidence": [
+        {
+          "heading": "Glycan structures can now be restored in seconds",
+          "text": "GlycoShape is an open-access glycan structure database counting over 500 unique glycans covering the human glycome and augmented with glycans from other organisms, obtained from 1 ms of cumulative molecular dynamics sampling. Its Re-Glyco algorithm attaches these structures to proteins from the PDB, the AlphaFold Protein Structure Database or user models, and the database predicted N-glycosylation occupancy with 93% agreement with experiment across 4,259 N-glycosylation sequons [1]."
+        },
+        {
+          "heading": "Design succeeds on naked surfaces but faces occlusion in cells",
+          "text": "BindCraft uses AlphaFold2 weights to design binders with 10-100% experimental success and nanomolar affinity without high-throughput screening, targeting cell-surface receptors, allergens, de novo designed proteins and nucleases such as Cas9, even without known binding sites; functional tests include reducing IgE binding to birch allergen in patient-derived samples and redirecting AAV capsids [2]. But when 1,758 designed binders for BCMA, CD19 and CD22 were screened in CAR formats, occluded epitope engagement was one of three recurring challenges, alongside tonic signalling and off-target activity [3]. Occlusion of a designed epitope on the cell is exactly the phenotype expected when an occupied N-glycan sits inside the footprint."
+        },
+        {
+          "heading": "Receptor design still relies on cellular screening",
+          "text": "De novo miniproteins with high affinity, potency and selectivity for GPCRs, which are integral membrane and conformationally dynamic proteins, were obtained with a high-throughput receptor-diversion microscopy-based cell screen; five cryo-EM structures of receptor-bound designs were close to the models, and a chemokine-receptor antagonist mobilised haematopoietic stem and progenitor cells in vivo comparably to a clinical drug [4]. Surface fingerprints from geometric deep learning gave nanomolar binders to the SARS-CoV-2 spike, PD-1, PD-L1 and CTLA-4 [5]. Picomolar-affinity binders of helical peptide hormones were generated by extending RFdiffusion to flexible targets and by partial diffusion [6]. Multi-epitope immunogens avoid cell-surface glycans by using single domains under 130 residues [7]."
+        }
+      ],
+      "limitations": [
+        "Many cellular binding tests use yeast or bacterial display, or chemically synthesised proteins lacking mammalian glycans, which would inflate apparent cellular success and confound comparisons.",
+        "Interface glycans can also make favourable contacts, so removing them may lower affinity for some receptors and the prediction could reverse for specific targets.",
+        "Occluded epitope engagement in CAR screens [3] could reflect steric obstruction by the CAR or membrane proximity rather than glycans.",
+        "Occupancy is predicted statistically (93% agreement [1]) and varies by cell type; sequon overlap is a proxy for steric clash, not proof of it."
+      ],
+      "followups": [
+        "Map published designed binder footprints onto glycosylated structures from GlycoShape, compute sequon-overlap scores and test their correlation with in-cell binding or potency across a target panel.",
+        "Prospectively design matched binders on sequon-overlapping and sequon-free patches of the same receptor and assay them on glycosylation-competent and PNGase F-treated cells.",
+        "Ask whether sequon-aware noise schedules or footprint masks in diffusion generators raise success on cell-surface targets."
+      ],
+      "data_sources": [
+        "GlycoShape glycan structure database and Re-Glyco-annotated PDB and AlphaFold DB models.",
+        "PDB entries of glycosylated receptors and their complexes (for example EGFR, CD19, BCMA and GPCR ectodomains).",
+        "Supplementary tables of BindCraft targets and outcomes (X10046), GPCR miniprotein designs (X09062) and the 1,758 CAR binders (T00690).",
+        "UniProt sequences for mapping N-glycosylation sequons and experimental glycosylation sites."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein design",
+        "glycobiology",
+        "binders",
+        "cell-surface receptors",
+        "structural biology"
+      ],
+      "bridge": "Glycobiology: GlycoShape glycan-shield occupancy transferred to binder-design choice",
+      "related": [
+        "MAT-42-14",
+        "MAT-42-16"
+      ]
+    },
+    {
+      "id": "MAT-42-14",
+      "refs": [
+        "X23683",
+        "X13096",
+        "X10046",
+        "X12291",
+        "X09062",
+        "M09345",
+        "X12821"
+      ],
+      "title": "Binder design on flat polar target surfaces succeeds through high-curvature rims, not local shape match",
+      "card_short": "Curvature rims predict binder design success",
+      "card_text": "Designs long failed against flat, polar surfaces such as TNFR1, yet diffusion from noise succeeded on that target. The discriminating feature may be whether the flat patch is bordered by a high-curvature rim that a binder can wrap around, not local shape complementarity.",
+      "significance_if_true": "Deep-learning binder design is routine for many targets, but failures cluster on particular surfaces and the field lacks a per-target predictor of designability. If designability is a property of surface geometry, namely whether an epitope offers a curved rim to anchor a binder, targets can be prioritised before any design work, geometric scoring can be corrected for its bias toward pocket-like concavities, and hard targets such as cytokine receptors can be rescued by choosing rimmed epitopes.",
+      "conjecture": "Per-target binder-design success on polar protein surfaces is predicted by high-curvature rims bounding the epitope rather than by mean flatness: epitopes whose interface includes adjacent concave and convex features above a curvature threshold give experimental successes at several-fold higher rates than equally flat and polar epitopes lacking such rims, and adding a rim-anchoring term to diffusion conditioning raises success on TNFR-family targets.",
+      "summary": "What is known. Target-conditioned diffusion from random noise generated low-picomolar binders against TNFR1, a target on which design had failed; the authors noted that shape matching of designs to targets is lower than in many native complexes and that design had failed for TNFR1 and other targets with relatively flat and polar surfaces. Specificity could be completely switched to other family members by partial diffusion, and higher valency turned antagonists into superagonists at OX40 and 4-1BB [1]. Geometric deep learning on protein surfaces produced nanomolar binders to the SARS-CoV-2 spike, PD-1, PD-L1 and CTLA-4 [2]. BindCraft uses AlphaFold2 weights to design binders with 10-100% experimental success even in the absence of known binding sites [3], and GPCR-bound miniproteins gave five cryo-EM structures close to models [5].\n\nWhat is new here. Flatness is usually blamed, yet nature solves flat interfaces. What may separate designable from non-designable flat patches is the presence of curved boundaries, such as loops, rims or domain edges, where a binder can bury hydrophobic area and gain directionality. The authors of the TNFR1 study identify low shape matching as the key deficit [1]; rim anchoring is where shape complementarity can be recovered without a pocket. If so, successful TNFR1 solutions should cluster at the patch edges rather than the centre. Designed multi-epitope single-domain immunogens [6] and peptide binders refined by partial diffusion [4] show that generative sampling can shape unusual interfaces, and RFdiffusion produced a designed haemagglutinin binder nearly identical to its cryo-EM structure [7].\n\nKey observation. Re-score public binder-design campaigns with multi-scale curvature descriptors computed on the unbound target surface, and prospectively compare rimmed and rim-free epitopes on the same flat target at matched effort.",
+      "evidence": [
+        {
+          "heading": "Flat, polar surfaces break shape-complementarity design",
+          "text": "Glogl et al. note that shape matching of designs to targets is lower than in many native protein complexes and that design efforts had failed for TNFR1 and other targets with relatively flat and polar surfaces. Free diffusion from random noise produced low-picomolar TNFR1 binders; specificity could be completely switched to other family members using partial diffusion; and designs functioned as antagonists or, when presented at higher valency, as superagonists for OX40 and 4-1BB [1]."
+        },
+        {
+          "heading": "Geometry and chemistry of surfaces drive recognition",
+          "text": "MaSIF is a geometric deep-learning framework operating on protein surfaces that generates fingerprints of the geometric and chemical features driving protein-protein interactions; it produced de novo binders to four targets (SARS-CoV-2 spike, PD-1, PD-L1 and CTLA-4), some reaching nanomolar affinity with structural and mutational validation [2]. BindCraft uses AlphaFold2 weights to design binders with 10-100% experimental success even in the absence of known binding sites [3]. RFdiffusion experimentally characterised hundreds of designs, including a designed binder whose cryo-EM structure with influenza haemagglutinin was nearly identical to the design model [7]."
+        },
+        {
+          "heading": "Membrane and multi-site targets are solvable with cellular feedback",
+          "text": "De novo miniproteins targeting GPCRs, which are integral membrane and conformationally dynamic, were identified with a high-throughput receptor-diversion microscopy-based cell screen, and five receptor-bound cryo-EM structures were close to computational models [5]. Small single-domain immunogens under 130 residues presented three distinct irregular RSV motifs that together made up nearly half of each protein; crystal structures confirmed each motif and the multiepitope design gave improved cross-reactive titres and neutralising responses compared with a single-epitope immunogen [6]. Helical peptide binders required extending RFdiffusion to flexible targets and partial diffusion to reach picomolar affinity [4]."
+        }
+      ],
+      "limitations": [
+        "Curvature descriptors depend on the target conformation used; an unbound surface may lack the rim that appears upon binding.",
+        "Success rates are confounded by expression, solubility and assay format; hard targets may be hard for non-geometric reasons such as glycosylation or membrane context.",
+        "Free diffusion from noise already rescued TNFR1 [1], so the rim hypothesis must predict more than more sampling helps.",
+        "Curvature correlates with electrostatics, disorder and glycosylation; rim effects could reduce to one of these."
+      ],
+      "followups": [
+        "Compute mean and Gaussian curvature at 6-12 angstrom smoothing for every public binder-design target, classify epitopes by rim presence, and test whether success is predicted after controlling for polar fraction and expression.",
+        "Prospectively select rimmed versus rim-free epitopes on the same flat target and compare experimental success at matched effort.",
+        "Ask whether conditioning generators to anchor at high-curvature rims improves success on other flat surfaces."
+      ],
+      "data_sources": [
+        "PDB structures of TNFR superfamily complexes (TNFR1, OX40, 4-1BB), immune-checkpoint complexes and GPCR-miniprotein cryo-EM entries.",
+        "Supplementary tables of designs and experimental outcomes from X23683, X10046, X09062, X12291 and M09345.",
+        "AlphaFold DB models of unbound targets for curvature descriptor scans.",
+        "PDB surface statistics for calibrating descriptors against natural protein-protein interfaces."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein design",
+        "geometric deep learning",
+        "binders",
+        "surface geometry",
+        "epitopes"
+      ],
+      "bridge": "Differential geometry: surface curvature descriptors transferred to protein binder design",
+      "related": [
+        "MAT-42-13",
+        "MAT-42-15"
+      ]
+    },
+    {
+      "id": "MAT-42-15",
+      "refs": [
+        "X09062",
+        "M00606",
+        "S00830",
+        "X22016",
+        "X22989",
+        "X11466",
+        "X23683"
+      ],
+      "title": "De novo GPCR agonists stay pathway-balanced unless designed around phosphorylation barcodes",
+      "card_short": "Biased agonism needs phosphorylation barcodes",
+      "card_text": "Rigid miniprotein agonists now activate GPCRs, but signalling bias may be encoded after ligand binding, in the receptor tail's phosphorylation barcode. De novo agonists that lock one active conformation should be pathway-balanced until receptor-arrestin geometry is designed.",
+      "significance_if_true": "Biased agonism, the selective engagement of one GPCR transducer pathway, is a central hope for safer drugs, yet whether it arises from ligand-imposed receptor conformations or from downstream decoding remains debated. De novo miniprotein agonists and antagonists now give atomic-level control over receptor activation. If signalling bias is written by receptor phosphorylation barcodes rather than by the bound-state conformation, designing biased protein drugs requires designing how the receptor presents its tail to kinases and arrestins, not merely selecting a conformation.",
+      "conjecture": "Rigid de novo miniprotein agonists that stabilise a single GPCR active-state geometry activate G-protein and beta-arrestin pathways with bias factors close to zero, regardless of the conformation they were designed to stabilise; measurable bias in designed agonists appears only when a design alters the lifetime or geometry of the receptor's intracellular phosphorylation-barcode complex with beta-arrestin.",
+      "summary": "What is known. De novo design now delivers miniprotein agonists and antagonists for GPCRs, with five receptor-bound cryo-EM structures close to computational models and a designed chemokine-receptor antagonist mobilising haematopoietic stem and progenitor cells in vivo comparably to a clinical drug, with fewer adverse effects [1]. Biased agonism is classically explained by ligand-stabilised receptor conformations: inverse-folding models can score variants for bias toward chosen conformations [4], and designed dynamic proteins respond to orthosteric ligands and allosteric mutations [5]. Designed allosteric assemblies show cooperativity comparable to haemoglobin [6].\n\nWhat is new here. At chemokine receptors, different endogenous chemokines, acting as biased agonists, generate different phosphorylation barcodes on the receptor tail associated with differential transducer activation; mutating phosphosites alters beta-arrestin 2 conformation and produces agonist- and receptor-specific chemotactic profiles [2]. At opioid receptors, whether biased agonism or partial agonism and low efficacy explain therapeutic benefits remains questionable [3]. If bias is written on the receptor tail after ligand engagement, a miniprotein that only stabilises the active state, as designs do when they select one conformation, should behave as a balanced agonist. This changes the target of structure-based design: biased protein agonists will need to constrain how the receptor's C-terminus is presented, or be paired with receptor-tail mutations, rather than only bind tightly.\n\nKey observation. Profiling designed GPCR agonists on matched G-protein and beta-arrestin assays across several receptors [1]: bias factors near zero support the hypothesis, whereas a strongly biased rigid agonist falsifies it.",
+      "evidence": [
+        {
+          "heading": "Miniprotein agonists now activate GPCRs",
+          "text": "Muratspahic et al. combined de novo design methods with a high-throughput receptor-diversion microscopy-based screen to generate GPCR-binding miniproteins with high affinity, potency and selectivity. Agonists activated receptors involved in itch and pain; antagonists inhibited receptors implicated in cancer, metabolic disorders such as diabetes and obesity, and migraine. Five cryo-EM structures of receptor-bound designs were close to the design models, and a designed chemokine-receptor antagonist mobilised haematopoietic stem and progenitor cells in vivo at a level comparable to a clinically used drug, with fewer adverse effects [1]."
+        },
+        {
+          "heading": "Bias is written on the receptor tail",
+          "text": "Global phosphoproteomics showed that CXCR3 chemokines generate different phosphorylation barcodes associated with differential transducer activation. Mutation of CXCR3 phosphosites altered beta-arrestin 2 conformation in cellular assays, consistent with molecular dynamics simulations, and T cells expressing phosphorylation-deficient CXCR3 mutants showed agonist- and receptor-specific chemotactic profiles; the authors note that endogenous chemokines can act as biased agonists, possibly contributing to limited success when targeting such receptors pharmacologically [2]. For opioid receptors, whether biased agonism or other properties such as partial agonism account for therapeutic benefit remains questioned [3]."
+        },
+        {
+          "heading": "Conformation selection is not the same as signalling bias",
+          "text": "Contrastive scoring by inverse-folding models (conformation biasing) predicted variants of K-Ras, the SARS-CoV-2 spike, the beta2 adrenergic receptor and Src kinase with improved conformation-specific functions such as enhanced binding or enzymatic activity [4]. Deep-learning-guided design produced de novo proteins that switch between intradomain geometries, validated by four structures and modulated by orthosteric ligands and allosteric mutations [5], and peptide-switchable assemblies show haemoglobin-like cooperativity through global coupling of substructures [6]. At TNFR superfamily receptors, valency alone converts antagonists into superagonists [7]."
+        }
+      ],
+      "limitations": [
+        "Chemokine receptors are a special case; at other GPCR classes, bias is less clearly encoded by phosphorylation barcodes, so the conjecture may hold only for receptors with promiscuous kinase sites.",
+        "Miniprotein agonists are large and may contact extracellular loops and the receptor N-terminus, altering transducer coupling in ways not captured by rigidity; slow off-rates could also mimic bias.",
+        "Bias quantification depends on assay conditions, amplification and choice of reference agonist, so apparently balanced signalling can be an artefact.",
+        "Designed agonists may be only partly rigid, with loop and terminal flexibility allowing several receptor conformations."
+      ],
+      "followups": [
+        "Profile published GPCR miniprotein agonists and antagonists side by side in matched G-protein and beta-arrestin recruitment assays across the receptors they target, and compute bias factors relative to endogenous ligands.",
+        "Engineer sets of designed agonists that differ only in their contacts to receptor extracellular loops, and pair them with receptor-tail phosphosite mutants to ask whether bias appears when the tail is constrained.",
+        "Ask whether receptors lacking the relevant kinase phosphosites collapse designed-agonist bias toward zero while preserving potency."
+      ],
+      "data_sources": [
+        "PDB and EMDB entries of GPCR-miniprotein complexes from the de novo GPCR design study.",
+        "Phosphoproteomics datasets of chemokine-stimulated cells (supplementary data of the CXCR3 barcode study).",
+        "GPCRdb: receptor sequences, structural annotations and curated ligand bias data.",
+        "Public G-protein and beta-arrestin signalling datasets for opioid and chemokine receptors."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "GPCR",
+        "biased agonism",
+        "pharmacology",
+        "cell signalling"
+      ],
+      "bridge": "Pharmacology: receptor-tail phosphorylation-barcode decoding transferred to GPCR design",
+      "related": [
+        "MAT-42-17",
+        "MAT-42-14"
+      ]
+    },
+    {
+      "id": "MAT-42-16",
+      "refs": [
+        "X21890",
+        "X26665",
+        "X23031",
+        "R00831",
+        "M09345",
+        "X10913",
+        "X10046"
+      ],
+      "title": "De novo scaffolds lose epitope focus: anti-scaffold immunity limits designed immunogens and binders",
+      "card_short": "Anti-scaffold immunity limits de novo designs",
+      "card_text": "In germline-targeting vaccines, protein scaffolds can elicit unwanted scaffold-specific B cells, while engineered protein drugs risk anti-drug antibodies. De novo designed proteins may be especially prone to immunodominance because their surfaces have no evolutionary history of immune tolerance.",
+      "significance_if_true": "Germline-targeting immunogens have shown in phase 1 trials that humans can be primed for rare broadly neutralising antibody precursors, and de novo designed binders and immunogens are moving towards the clinic. Whether immunity is directed at the displayed epitope or at the synthetic scaffold decides whether these products work. If de novo surfaces are intrinsically immunodominant, immunogen and binder design must treat the scaffold as an antigen to be tolerated, not only as a display platform, and measures of sequence naturalness become clinically relevant.",
+      "conjecture": "Epitope-focused de novo scaffolds elicit antibody and germinal-centre B-cell responses dominated by the scaffold rather than by the displayed epitope; the scaffold-directed fraction scales with the divergence of the design from natural human sequence statistics, such as its language-model likelihood gap and predicted MHC-II epitope load, and redesigning solvent-exposed residues to raise naturalness while keeping the epitope fixed shifts the response toward the epitope.",
+      "summary": "What is known. Germline-targeting immunogens displayed on multivalent scaffolds primed VRC01-class broadly neutralising antibody precursors in 97% of vaccine recipients in a phase 1 trial, with median frequencies reaching 0.1% of IgG B cells in blood [2]; a germline-targeting Env trimer induced such precursors in the majority of recipients, with somatic hypermutation, and a subset of isolated antibodies neutralised wild-type pseudoviruses [3]. But multivalent display on protein nanoparticle scaffolds also generates scaffold-specific B cells that could limit precursor expansion: DNA origami virus-like particles displaying the same Env elicited no scaffold-specific antibody responses and increased expansion of epitope-specific germinal-centre B cells relative to off-target B cells in a humanised mouse model [1]. For protein therapeutics, anti-drug antibodies in rare and unpredictable cases seriously compromise safety or efficacy, and the problem is confounded by the many contributing factors [4].\n\nWhat is new here. De novo designed scaffolds and proteins carry surfaces that were never exposed to immune selection. Small single-domain immunogens under 130 residues present three distinct RSV motifs that together make up nearly half of the designed protein and improve cross-reactive titres and neutralising responses relative to a single-epitope immunogen [5]; designed binders neutralise snake venom three-finger toxins and protect mice from lethal challenge [6], and binder design now reaches 10-100% success without screening [7]. We propose that de novo surfaces are immunodominant relative to displayed epitopes, because they combine non-self sequence novelty with dense B-cell and MHC-II epitope potential, and that the scaffold, not the epitope, sets the ceiling on epitope-focused immunity.\n\nKey observation. Quantify scaffold-specific versus epitope-specific serum IgG and germinal-centre B cells for matched de novo and natural scaffolds displaying the same epitope; then test whether naturalised surface variants lower scaffold-directed responses.",
+      "evidence": [
+        {
+          "heading": "Scaffolds compete with epitopes in germinal centres",
+          "text": "Romanov et al. note that multivalent immunogen display on protein nanoparticle scaffolds promotes responses to rare subdominant precursor B cells but also generates scaffold-specific B cells that could theoretically limit bnAb precursor expansion. Rationally designed DNA origami virus-like particles displaying a germline-targeting HIV envelope immunogen elicited no scaffold-specific antibody responses and, compared with a state-of-the-art clinical protein nanoparticle, increased expansion of epitope-specific germinal-centre B cells relative to off-target B cells and enhanced bnAb-lineage B-cell expansion in a humanised mouse model of CD4-binding-site priming [1]."
+        },
+        {
+          "heading": "Germline targeting works in humans",
+          "text": "In a randomised, double-blind, placebo-controlled phase 1 trial, the HIV vaccine-priming candidate eOD-GT8 60mer adjuvanted with AS01B had a favourable safety profile and induced VRC01-class bnAb precursors in 97% of vaccine recipients, with median frequencies reaching 0.1% among IgG B cells in blood and gain of somatic hypermutation and affinity with the boost [2]. A recombinant germline-targeting Env trimer, BG505 SOSIP.v4.1-GT1.1, induced VRC01-class precursors at high frequency in the majority of recipients; a subset of isolated monoclonal antibodies neutralised wild-type pseudoviruses and was structurally extremely similar to VRC01 [3]."
+        },
+        {
+          "heading": "De novo immunogens and therapeutics are advancing",
+          "text": "Castro et al. designed single-domain immunogens under 130 residues presenting three distinct irregular RSV motifs that together make up nearly half of each designed protein; X-ray structures confirmed accurate presentation of each motif, and the multiepitope design gave improved cross-reactive titres and neutralising responses compared with a single-epitope immunogen [5]. Designed binders of snake venom three-finger toxins were thermostable, bound with high affinity and near-atomic agreement to computational models, and protected mice from a lethal neurotoxin challenge [6]. Meanwhile, engineered protein therapeutics can elicit anti-drug antibodies, in rare and unpredictable cases compromising safety or efficacy [4], and binder design now succeeds at 10-100% rates [7]."
+        }
+      ],
+      "limitations": [
+        "Natural protein scaffolds also elicit scaffold-specific antibodies, and the clinical eOD-GT8 60mer trial showed bnAb precursor priming in humans [2], so scaffold immunogenicity need not block efficacy.",
+        "Immune responses to designed scaffolds can be desirable [5]; anti-scaffold and anti-epitope responses cannot be separated for conformational epitopes that span both.",
+        "Anti-drug antibody responses in humans depend on aggregation, dose, adjuvant and HLA background, and animal models predict them poorly.",
+        "The advantage of DNA origami [1] may come from its lack of protein epitopes and its array geometry rather than from absence of intrinsic protein-scaffold immunogenicity."
+      ],
+      "followups": [
+        "In the humanised mouse model, measure scaffold-specific versus epitope-specific IgG and germinal-centre B cells for matched protein nanoparticle and de novo protein scaffolds displaying the same germline-targeting epitope.",
+        "Test whether naturalised de novo scaffolds, mutated at surface residues towards human-like composition and low predicted MHC-II binding, reduce scaffold-directed immunity without lowering epitope display.",
+        "Ask whether anti-scaffold responses predict anti-drug antibodies for therapeutic de novo binders across repeated-dose studies."
+      ],
+      "data_sources": [
+        "Supplementary data: DNA-VLP versus protein nanoparticle germinal-centre B-cell responses (X21890) and phase 1 immunological data (X26665, X23031).",
+        "PDB: germline-targeting Env trimers, RSV motif immunogens and miniprotein binder complexes.",
+        "IEDB: MHC-II and antibody epitope data for benchmarking predicted immunogenicity of designed sequences.",
+        "GEO: sorted germinal-centre B-cell receptor repertoire datasets from humanised mouse models."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "immunogenicity",
+        "vaccinology",
+        "germinal centres",
+        "immunogens"
+      ],
+      "bridge": "Immunology: anti-drug antibody risk from protein drugs transferred to de novo designs",
+      "related": [
+        "MAT-42-11",
+        "MAT-42-13"
+      ]
+    },
+    {
+      "id": "MAT-42-17",
+      "refs": [
+        "X22989",
+        "X11466",
+        "T02476",
+        "T03438",
+        "M09596",
+        "X22016",
+        "R00391"
+      ],
+      "title": "De novo dynamic proteins switch as rigid two-state machines, trading leakiness for slow, hysteretic response",
+      "card_short": "Designed switches: low leak, slow response",
+      "card_text": "Deep-learning design now produces proteins that change shape on ligand binding. Built by coupling rigid modules, they may behave as near-ideal two-state switches with negligible basal switching, which is useful for logic but slow compared with the dynamic natural proteins they imitate.",
+      "significance_if_true": "Deep learning has largely solved static protein design, and designed dynamic proteins and allosteric assemblies now change conformation on command. Whether they can replace natural switches in cells, where response time, leakiness and reversibility matter more than endpoint structure, is unknown. A general account of designed dynamics would say whether sensors and circuits can be built without natural scaffolds, and would connect protein design to the physical chemistry of cooperativity.",
+      "conjecture": "De novo designed conformational switches built by rigid-body coupling of designed modules behave as near-ideal two-state systems: their ligand-driven cooperativity is higher than that of natural switches matched for free-energy difference, their basal switching rates are at least an order of magnitude slower, and they show hysteresis on ligand removal. Their response time in cells is set by the designed inter-state barrier rather than by ligand affinity.",
+      "summary": "What is known. Deep-learning-guided design produces de novo proteins that switch between intradomain geometries with atomic precision; four structures validate the designed conformations, which are modulated by orthosteric ligands and allosteric mutations [1]. Allosterically switchable assemblies built by rigid-body coupling of peptide-switchable hinge modules to oligomerising interfaces show ligand-binding cooperativity comparable to haemoglobin, without optimised side-chain-side-chain communication pathways [2]. Multi-state design is now a capability of sparse all-atom denoising generators [3], and contrastive inverse-folding scoring selects variants biased toward chosen conformational states across seven datasets [6].\n\nWhat is new here. Structure prediction returns a single structure rather than an ensemble, and the field has been urged to move toward conformational distributions and alternate biologically relevant states [4,5]. Designers construct switches by coupling relatively rigid modules through short hinges, which resembles the concerted Monod-Wyman-Changeux mechanism [2]. Natural proteins, in contrast, use flexible loops and distributed networks for graded, fast control of activity and selectivity [7]. The conjecture is therefore that designed switches are more two-state, more cooperative and much slower to switch spontaneously than natural switches. This is not a defect but a boundary condition: de novo switches should excel as logic gates and perform poorly as sensors, and making them graded should require introducing soft or frustrated hinges.\n\nKey observation. Compare state populations, cooperativity and exchange kinetics of designed switches [1,2] with natural ones using NMR relaxation dispersion, hydrogen-deuterium exchange or single-molecule FRET; a Hill coefficient above one and slow basal exchange at modest thermodynamic bias would confirm the prediction.",
+      "evidence": [
+        {
+          "heading": "Designed switches now exist, with atomic precision",
+          "text": "Guo et al. describe a general deep-learning-guided approach for de novo design of dynamic changes between intradomain geometries of proteins, similar to switch mechanisms prevalent in nature, with atomic-level precision. Four solved structures validated the designed conformations; orthosteric ligands and allosteric mutations modulated the conformational landscape; and physics-based simulations agreed with deep-learning predictions and experimental data. The authors conclude that new modes of motion can now be realised by de novo design as a framework for tunable signalling behaviour [1]."
+        },
+        {
+          "heading": "Allostery from global coupling, not optimised networks",
+          "text": "Inspired by the Monod-Wyman-Changeux model of cooperativity, Pillai et al. coupled peptide-switchable hinge modules to protein interfaces that direct the formation of alternative oligomeric states. The resulting systems include cyclic rings that incorporate or eject subunits in response to peptide binding and dihedral cages that disassemble on effector binding; size-exclusion chromatography, mass photometry and electron microscopy showed close resemblance to design models in both the presence and absence of effector, with ligand-binding cooperativity comparable to haemoglobin. They conclude that allostery can arise from global coupling of the energetics of substructures without optimised side-chain-side-chain communication pathways [2]."
+        },
+        {
+          "heading": "Designers can target multiple states; natural loops stay flexible",
+          "text": "Sparse all-atom denoising models (salad) generate structures for proteins up to 1,000 amino acids and, combined with structure editing, design proteins that adopt multiple distinct folds under different conditions [3]. Contrastive scoring by inverse-folding models predicts variants biased toward desired conformational states, validated on seven datasets including K-Ras, the SARS-CoV-2 spike, the beta2 adrenergic receptor and Src kinase [6]. Yet natural enzymes rely on flexible loops for conformational plasticity, and loop manipulation can change selectivity completely without targeting active-site residues [7]. Structure prediction still returns one structure instead of an ensemble [4,5]."
+        }
+      ],
+      "limitations": [
+        "Designed dynamic proteins modulated by ligands and allosteric mutations [1] may already be graded rather than two-state, and published cooperativity for designed assemblies is comparable to haemoglobin [2], not higher.",
+        "Basal switching rates of natural proteins are rarely measured under matched conditions, so the comparison group is poorly defined.",
+        "Rigid-body coupling describes the design, not the measured mechanism; designed hinges may be flexible.",
+        "Slow switching could follow from strong ligand binding or a high barrier produced by the design protocol rather than from rigid-body construction itself."
+      ],
+      "followups": [
+        "Measure relaxation dispersion, hydrogen-deuterium exchange or single-molecule FRET kinetics for designed switches and their ligand-free and ligand-bound states to estimate basal exchange rates and Hill coefficients.",
+        "Insert flexible or frustrated residues into a designed hinge and test whether the response range broadens at the cost of cooperativity.",
+        "Compare designed and natural switch domains as sensors in living cells, matched for dynamic range, leakiness and response time."
+      ],
+      "data_sources": [
+        "PDB structures and EM maps of designed dynamic proteins and allosteric assemblies (X22989, X11466).",
+        "BMRB: NMR relaxation-dispersion data for natural switch proteins and enzymes.",
+        "Supplementary design models and sequences from the dynamic protein, allosteric assembly and multi-state design studies.",
+        "PDB ensembles of natural switch proteins, such as haemoglobin and kinases, for matched comparisons."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "protein design",
+        "conformational dynamics",
+        "allostery",
+        "cooperativity",
+        "biophysics"
+      ],
+      "related": [
+        "MAT-42-10",
+        "MAT-42-15"
+      ]
+    },
+    {
+      "id": "MAT-42-18",
+      "refs": [
+        "T00690",
+        "X10046",
+        "X23683",
+        "X13096",
+        "K00203",
+        "X26958",
+        "T02977"
+      ],
+      "title": "Off-target binding of de novo designed binders is predicted by buried hydrophobicity, not target similarity",
+      "card_short": "Hydrophobicity predicts binder off-targets",
+      "card_text": "Designed binders that pass affinity and structure checks still show off-target activity in cells. Rather than sequence similarity to the intended target's paralogs, the hydrophobic surface a design buries on its own side may determine how often it sticks to unintended human proteins.",
+      "significance_if_true": "Off-target activity was one of three recurring liabilities that limited 1,758 AI-designed CAR binders, and therapeutic de novo binders face the same question. If off-target binding is driven by the binder's own buried hydrophobic area and can be predicted against the human interactome before any assay, negative design can become a routine filter in generative binder pipelines. Specificity would then be designed in silico rather than discovered in cells, much as developability filters now guide antibody engineering.",
+      "conjecture": "For de novo designed binders, off-target binding in cells is predicted by the amount and clustering of hydrophobic surface buried on the binder side of the designed interface, not by similarity to the intended target: designs whose binder-side hydrophobic burial exceeds that of natural protein interfaces show at least threefold more off-target interactions, and penalising predicted cross-reactivity against human interactome proteins removes most off-target activity without lowering on-target affinity.",
+      "summary": "What is known. Deep-learning binder design now yields nanomolar binders with reported experimental success of 10-100% without screening, even without known binding sites, against cell-surface receptors, allergens and nucleases such as Cas9 [2]. Geometric surface learning produced binders to the SARS-CoV-2 spike and immune checkpoints [4]. Yet when 1,758 designed binders against BCMA, CD19 and CD22 were evaluated in CAR formats, off-target activity was one of three recurring challenges, alongside tonic signalling and occluded epitope engagement; sequence variants of individual parental structures retained on-target activation while mitigating liabilities [1].\n\nWhat is new here. Specificity in binder design is usually discussed as paralog discrimination: picomolar TNFR1 binders whose specificity could be completely switched to other family members by partial diffusion [3]. But natural proteins avoid unwanted interactions across the whole proteome: the human binary interactome HuRI maps about 53,000 protein-protein interactions, roughly four times as many as high-quality curated interactions from small-scale studies, and its integration with genome, transcriptome and proteome data shows how cellular context selects which interactions occur [5]. We conjecture that designed binders, optimised by inverse-folding models that reward tight packing [6,7], bury more hydrophobic surface than natural interfaces, and that this excess is the main source of off-target binding. Specificity would thus be a property of the binder's own interface composition and could be screened against the interactome in silico.\n\nKey observation. For a panel of binders matched for on-target affinity but differing in binder-side hydrophobic burial, count off-target interactions in cells or on protein arrays; then test whether adding a negative-design term computed over HuRI proteins lowers the off-target rate.",
+      "evidence": [
+        {
+          "heading": "Off-target activity is a recurring liability in cells",
+          "text": "Chow et al. synthesised generative design workflows to screen 1,758 newly designed binders targeting BCMA, CD19 and CD22 in protein-binding, T-cell activation and in vivo killing assays. They characterised three main challenges that hinder the utility of de novo binders as CARs: tonic signalling, occluded epitope engagement and off-target activity. Computational and experimental heuristics, including screens of sequence variants of individual parental structures, retained on-target CAR activation while mitigating liabilities [1]."
+        },
+        {
+          "heading": "Design builds tight, greasy interfaces",
+          "text": "LigandMPNN explicitly models non-protein atoms and outperforms Rosetta and ProteinMPNN on native sequence recovery for residues contacting small molecules (63.3% versus 50.4% and 50.5%), nucleotides (50.5% versus 35.2% and 34.0%) and metals (77.5% versus 36.0% and 40.6%); it has been used to design over 100 experimentally validated small-molecule and DNA-binding proteins, and redesign of Rosetta designs raised affinity by as much as 100-fold [7]. ProteinMPNN achieves 52.4% sequence recovery on native backbones versus 32.9% for Rosetta and rescued previously failed designs [6]. BindCraft uses AlphaFold2 weights to reach nanomolar affinity even without known binding sites [2]."
+        },
+        {
+          "heading": "Paralog specificity is switchable, proteome-wide specificity is not",
+          "text": "TNFR1 binders with low-picomolar affinity had specificity that could be completely switched to other family members using partial diffusion, and valency made them antagonists or superagonists [3]. MaSIF, a geometric deep-learning framework on protein surfaces, designed nanomolar binders to four targets: SARS-CoV-2 spike, PD-1, PD-L1 and CTLA-4 [4]. HuRI, the human all-by-all binary interactome map, contains about 53,000 protein-protein interactions, about four times as many as high-quality curated interactions from small-scale studies, and reveals tissue-specific networks when integrated with other data [5]; it therefore offers a proteome-wide decoy set that small family panels cannot."
+        }
+      ],
+      "limitations": [
+        "Off-target activity in CAR T-cell assays [1] may reflect alloreactivity or avidity against densely displayed surface proteins rather than intrinsic binder promiscuity, and may not generalise to soluble binders.",
+        "Binder-side hydrophobic burial is hard to measure without structures of the designed complexes, and static structures may underestimate hydration.",
+        "HuRI is a binary yeast two-hybrid map that is incomplete for membrane proteins and disordered regions, so a negative-design filter built on it may be permissive.",
+        "Designed miniprotein interfaces may be less greasy than antibody complementarity-determining regions, so the predicted direction could be weak or reversed."
+      ],
+      "followups": [
+        "For the 1,758 binders with measured off-target activity, compute binder-side hydrophobic buried surface area from design models and test whether it predicts off-target hits after controlling for expression and affinity.",
+        "Screen a panel of designed binders against a human protein array or by affinity purification-mass spectrometry to enumerate off-targets and compare with HuRI-based predictions.",
+        "Ask whether hydrophilic substitutions at binder interface positions not essential for affinity reduce off-target binding while preserving on-target potency."
+      ],
+      "data_sources": [
+        "HuRI, the human binary interactome (about 53,000 interactions), plus curated interactions from BioGRID and IntAct.",
+        "Supplementary data of the 1,758-binder CAR screen and of BindCraft and the TNFR superfamily diffusion study (sequences, design models and outcomes).",
+        "Human Protein Atlas: tissue and subcellular localisation of candidate off-target proteins.",
+        "PDB and AlphaFold DB: designed binder complexes and proteome structural models for interface and docking scans."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "protein design",
+        "binders",
+        "specificity",
+        "interactome",
+        "negative design"
+      ],
+      "bridge": "Network medicine: HuRI human interactome as a proteome-wide decoy set for binder design",
+      "related": [
+        "MAT-42-11",
+        "MAT-42-16"
+      ]
+    }
+  ]
+}

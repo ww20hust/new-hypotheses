@@ -5,74 +5,76 @@
     {
       "id": "MOL-19-45",
       "refs": [
-        "G00989",
-        "G01332",
-        "M04800",
-        "T01621",
-        "T02744",
-        "T02651",
-        "T02298",
-        "T02939",
-        "M02204",
-        "X11672",
-        "K00005",
-        "T01652"
+        "T01946",
+        "T01951",
+        "G01181",
+        "M08588",
+        "X15190",
+        "X13565",
+        "M03436",
+        "M04046",
+        "M04099",
+        "E02894",
+        "H00933",
+        "G00315"
       ],
-      "title": "Hybrid cell states in imaging spatial transcriptomics are largely segmentation chimeras",
-      "card_short": "Hybrid states may be segmentation chimeras",
-      "card_text": "Many intermediate tumour cell states called from imaging spatial transcriptomics may be chimeric profiles assembled from two neighbouring cells by imperfect segmentation. True intermediates should survive transcript-admixture correction and show coherent epigenomic priming; chimeras should vanish.",
-      "significance_if_true": "Single-cell spatial atlases now name dozens of hybrid and intermediate cell states and use them to argue that tumours pass through plastic intermediates en route to aggressive programmes. If many of these cells are segmentation chimeras, then much of the reported cell-state plasticity, and the drug targets derived from it, is a measurement artefact. Correcting transcript attribution would show which transitions are real and give atlas builders a routine diagnostic before naming new states.",
-      "conjecture": "In imaging spatial transcriptomics of solid tumours such as glioblastoma, at least half of cells annotated as hybrid intermediates between two canonical programmes are chimeras: they lie at boundaries between pure-programme neighbours, are flagged by 3D overlap, and are reclassified as a pure state or doublet after transcript-admixture correction or matched snRNA-seq comparison.",
-      "summary": "Imaging spatial transcriptomics routinely yields 'intermediate' or 'hybrid' malignant states that carry much of the field's narrative of plasticity and drug tolerance. These calls depend on assigning individual transcripts to cells, a step known to be error-prone. Reanalysis across tissues and platforms shows that segmentation errors confound most downstream analyses of cellular state and can dominate results [1]. Lineage-tree studies add a biological expectation: genuine intermediate states are the most plastic [2], and in neuroblastoma they are underpinned by enhancer priming and transcription-factor networks [3].\n\nThe claim here is that, for imaging data, the cell-level evidence for many intermediate states is confounded with admixture. Segmentation is usually two-dimensional, so vertically stacked cells yield segmented 'cells' containing several cell types [4]; transcript spillover in Xenium can be quantified against single-nucleus RNA-seq and reduced by purification [5]; and benchmarks across 11 methods find large trade-offs in expression purity [6]. Transcript-driven and probabilistic segmentation show how much of a profile is borrowed from neighbours [7,8]. Chimeras should concentrate where two programmes touch, exactly where transitional cells are expected.\n\nTest: in public tumour spatial data, score each putative intermediate for 3D overlap, transcript count, neighbourhood composition and proximity to a pure-state boundary, then recount intermediates after admixture correction. A true intermediate persists and is supported by matched snRNA-seq or multiome evidence; a chimera collapses to a pure state.",
+      "title": "Secreted-factor Perturb-seq hits shift cell state largely through unperturbed bystanders",
+      "card_short": "Perturb-seq hits can act through neighbours",
+      "card_text": "Pooled single-cell perturbation screens treat a guide's effect on cell state as cell-autonomous. For secreted regulators, part of the shift may instead be relayed to unperturbed cells sharing the well or droplet, growing with the fraction of perturbed neighbours and vanishing when the ligand is blocked.",
+      "significance_if_true": "Perturbation atlases are now used to assign genes to cell states, learn regulatory circuits and prioritise drug targets. If a sizeable share of the effect of secreted-factor hits is relayed to cells that lack the guide, then controls are not controls: effect sizes will depend on the composition of each pooled well or droplet, and guide effects will not transfer between formats that differ in that composition. Separating cell-autonomous from neighbour-relayed effects would change how screens are designed, how perturbation-trained models are labelled, and which secreted pathways are pursued as targets.",
+      "conjecture": "In pooled single-cell perturbation screens, much of the cell-state shift attributed to a secreted regulator is non-cell-autonomous: unperturbed cells shift in trans with the local fraction of perturbed neighbours, the shift is reproduced by conditioned medium and lost on ligand blockade, and removing it halves the apparent cell-autonomous effect for at least 20% of secreted-factor hits.",
+      "summary": "Pooled single-cell perturbation screens are now a main route from gene to cell-state programme, scaling from hundreds of regulators in immune cells to more than 1,500 perturbations across six cell lines and five signalling contexts [1,2,4]. Their analysis is implicitly cell-autonomous: a shift in cells carrying a guide is attributed to that guide acting inside the cell. Yet many regulators that screens seek to find (cytokines, growth factors, WNT antagonists, nucleotides) act on neighbours. Conditioned medium from Apc-mutant colon organoids suppresses wild-type organoid growth in a NOTUM-dependent manner [5]; chemotherapy-killed colorectal tumour cells make surviving neighbours dependent on P2X4-mTOR signalling [6]; and pyroptotic cells kill bystanders by transferring gasdermin pores on extracellular vesicles [7]. In a pooled well, each cell sits in a medium shaped by its neighbours' genotypes.\n\nThe conjecture is that part of what screens call the effect of a guide is an indirect effect of the pool's composition. Quantitative genetics has a framework for this: indirect genetic effects, in which neighbours' genotypes account for a large, partly mappable share of an individual's phenotype [10,11]. Screens now model ambient guide RNA as a technical contaminant [12], but not this biological relay. Where droplets hold several cells, cells carrying non-targeting guides should shift toward the perturbed state in proportion to the local density of guides against secreted regulators. If that shift vanishes when perturbed cells are diluted, and is recapitulated by conditioned medium, a measurable part of the screen belongs to the neighbourhood, not the gene.",
       "evidence": [
         {
-          "heading": "Segmentation error dominates cell-state analysis",
-          "text": "Reanalysis of imaging spatial transcriptomics across multiple tissues and platforms found that segmentation errors confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions, and that misassigned molecules can frequently dominate results; matrix factorization of local molecular neighbourhoods was able to identify and isolate these admixtures [1]. Benchmarks of 11 image-based, transcriptomics-based and multimodal methods across 15 datasets from 5 technologies and 12 human and mouse tissue types found large variation and trade-offs among segmentation completeness, transcript recovery and expression purity [6]. The Spatial Touchstone dataset, profiled on both Xenium and CosMx across six tissue types, was built to assess reproducibility, false discovery rates, cell-type annotation and congruence with single-cell profiling [12]."
+          "heading": "Screens now perturb secreted regulators at scale",
+          "text": "Compressed Perturb-seq screens 598 genes in the immune response to bacterial lipopolysaccharide at the same accuracy as conventional Perturb-seq with an order of magnitude lower cost, and allows either multiple random perturbations per cell or multiple cells per droplet [1]. PerturbSci-Kinetics profiles whole and nascent transcriptomes across hundreds of perturbations, resolving RNA synthesis, processing and degradation kinetics [2]. TRADE estimates that a typical gene perturbation affects about 45 genes and a typical essential gene over 500, with only moderate consistency of effects across cell types [3]. A single screen now spans more than 1,500 perturbations across six cell lines and five signalling contexts, and already models cell-to-cell variation in perturbation efficiency [4]."
         },
         {
-          "heading": "Chimeric cells from 2D slices and transcript spillover",
-          "text": "Because segmentation is usually done in two dimensions, cells that overlap in the vertical dimension produce segmented 'cells' carrying transcripts of several cell types; ovrlpy detects such overlaps, tissue folds and inaccurate segmentation from 3D transcript localisation [4]. In Xenium data from more than 40 breast and lung tumour sections, systematic noise analysis identified transcript spillover and showed that single-nucleus RNA-seq can quantify contamination, and signal purification improved cell-type resolution [5]. Transcript-driven segmentation (Baysor [7]) and probabilistic segmentation (Proseg [8]) exist precisely because boundary stains misattribute transcripts to nearby cells or conjure cells that do not exist."
+          "heading": "Secreted genes reprogramme unperturbed neighbours",
+          "text": "Conditioned medium from Apc-mutant colorectal cells suppresses the growth of wild-type organoids in a NOTUM-dependent manner, and NOTUM-secreting mutant clones inhibit proliferation of surrounding wild-type crypt cells and drive their differentiation [5]. In patient-derived colorectal tumour organoids, chemotherapy-induced cell death releases ATP that triggers P2X4 signalling and an mTOR-dependent pro-survival programme in neighbouring cancer cells, through elevated reactive oxygen species and DNA damage [6]. Pyroptotic cells release extracellular vesicles carrying gasdermin pores that transplant onto the plasma membrane of naive bystander cells and kill them, in vitro and in vivo [7]. In each case a genetic or pharmacological perturbation changes the state or survival of cells that carry no such change themselves."
         },
         {
-          "heading": "Do intermediate states have biological support?",
-          "text": "Lineage-tree analysis with PATH found that in a mouse pancreatic cancer model heritability is high at the ends of the EMT spectrum and plasticity is higher at intermediate states, and that in glioblastoma stem-like and mesenchymal-like cells interconvert through an astrocyte-like intermediary [2]. In neuroblastoma, developmental intermediate states in high-risk tumours were linked to extensive enhancer priming and transcription-factor-driven enhancer networks [3]. In pancreatic ductal adenocarcinoma, metastatic biopsies revealed a new intermediate cell state and state-specific microenvironments, and matched organoids showed culture-specific biases that were partly reversible [9]. These studies define what a genuine intermediate should look like in orthogonal data."
+          "heading": "Spatial screens expose neighbour-level perturbation effects",
+          "text": "Perturb-Multimodal pairs imaging with single-cell sequencing to read hundreds of perturbations in intact mouse liver, identifying perturbed cells in tissue while recording their expression, morphology and the zonation, unfolded-protein-response and steatosis programmes they control [8]. SPAC-seq with TARDIS links gene perturbations to spatially resolved phenotypes: loss of Icam1 in tumour cells promoted metastasis with immune suppression and macrophage polarisation, and Cd44 in CD8+ T cells acted through Spp1 on macrophages [9]. These are trans phenotypes, read against tissue position. The same designs give a direct test of relay distance: if a hit acts through a secreted factor, unperturbed cells should change state with distance from the perturbed clone."
         },
         {
-          "heading": "Classifying cells without trusting boundaries",
-          "text": "Multiscale topology applied to subcellular spatial transcriptomics classifies cell types from transcriptomic content together with spatial context, improving classification in human kidney without relying on image-based segmentation [10]. Single-cell sequencing has long named transitional populations from dissociated tissue, exemplified by a transitional profibrotic macrophage in bleomycin-induced mouse lung fibrosis [11]. A chimera test can borrow both ideas: treat each putative intermediate as a mixture hypothesis and require that its residual programme after admixture correction be supported by transcript-only spatial classification and by independent data."
+          "heading": "Indirect genetic effects are large and mappable",
+          "text": "In quantitative genetics, indirect genetic effects are the effect of one individual's genotype on another individual's phenotype. A large-scale interaction experiment in Arabidopsis found that indirect genetic effects contribute to biomass variation comparably to values classically reported in animals, with 11 loci explaining 85.1% of their variability [10]. In 80,889 human couples and 105 complex traits, partner heritability was detected for about half the traits, and in at least a quarter of the analysed traits it was consistent with indirect genetic effects [11]. A pooled perturbation screen has the same structure: the phenotype of a cell is a function of its own guide and of the guide composition of its well. Ambient guide RNA is one known source of apparent trans effects and is now filtered explicitly [12]; secreted-factor relay would be a biological one."
         }
       ],
       "limitations": [
-        "Low transcript counts in real transitional cells (for example partial EMT or early responding cells) mimic the admixture signature, so a loss of intermediates after correction could reflect over-correction rather than proof of chimerism.",
-        "Anatomical density is confounded with biology: necrotic, hypoxic or invasive tumour margins have both more cell overlap and more genuine state switching, so enrichment of chimeras at boundaries needs neighbourhood-matched controls.",
-        "Most tumour spatial datasets use targeted panels of a few hundred genes, which weakens the mixed-marker signature of a chimera and could leave the test underpowered.",
-        "Admixture-correction methods [1,5] assume neighbouring expression is known well enough to be subtracted, and they may remove genuine low-level expression from small or infiltrating cells such as lymphocytes.",
-        "Matched snRNA-seq does not capture cytoplasmic transcripts, so a state defined mainly by cytoplasmic or secreted transcripts would be missed and misread as a chimera."
+        "In a well-mixed pooled culture every cell is exposed to the same medium, so a relay would shift controls and perturbed cells alike and could hide as a uniformly smaller effect size rather than as a control-cell shift; detection needs deliberate variation in the fraction of perturbed cells.",
+        "Conditioned-medium experiments cannot by themselves identify a secreted ligand, because the medium also carries extracellular vesicles and nucleic acids, and the active agent could be ATP, a metabolite or a shed receptor rather than a protein.",
+        "Immortalised lines used in most screens may exaggerate the effect: immune-cell screens are rich in cytokine and autocrine loops that could inflate trans effects relative to tissue, whereas low-multiplicity droplet screens mostly encapsulate single cells and would show little relay in vitro.",
+        "Guides that edit poorly or target essential genes leave fewer viable perturbed cells, which lowers the local perturbed fraction and can make a target look weak for reasons unrelated to secretion; composition and editing efficiency must be modelled jointly.",
+        "A composition-dependent shift in control cells could also arise from nutrient depletion, lactate accumulation or death of neighbours rather than from a specific ligand, so receptor blockade or ligand neutralisation is needed to make the mechanism causal."
       ],
       "followups": [
-        "Apply the chimera test to an imaging dataset where both Xenium/CosMx and matched snRNA-seq exist, such as the Spatial Touchstone dataset [12], and ask what fraction of annotated intermediate states survives.",
-        "Build synthetic ground truth by mixing transcripts of two in silico cells at controlled ratios inside a real tissue field, and measure how often pipeline annotation calls the mixture an intermediate state.",
-        "Test whether a purely transcript-based classifier such as multiscale topology [10] independently assigns putative intermediate cells to one of the two pure neighbours.",
-        "If the conjecture holds, re-annotate tumour atlases and check which published plasticity-associated drug targets lose their cell-state association."
+        "Reanalyse existing lipopolysaccharide-response Perturb-seq data [1] by regressing the state score of non-targeting cells on the per-droplet or per-well fraction of guides targeting secreted regulators.",
+        "Mix knockout and wild-type cells at 5%, 20% and 50% before capture and ask whether the bystander shift is graded; repeat in transwells and with receptor blockade or ligand neutralisation.",
+        "Encapsulate one perturbed and one unperturbed cell per droplet to measure the trans effect directly, and compare it with control-control pairs.",
+        "In Perturb-Multimodal or SPAC-seq tissue data [8,9], measure how far the state shift of unperturbed cells decays with distance from a perturbed clone."
       ],
       "data_sources": [
-        "Spatial Touchstone dataset: Xenium and CosMx profiles of six tissue types with centralized sectioning and congruence metrics against single-cell profiling (T01652).",
-        "Xenium breast and lung tumour resource of over 40 sections with matched snRNA-seq for quantifying contamination (T02744).",
-        "Baysor MERFISH benchmark data with immunostained cell boundaries (T02298).",
-        "Neuroblastoma single-cell MultiOmics and human spatial transcriptomics data (M04800)."
+        "Publicly deposited Compressed Perturb-seq lipopolysaccharide screen of 598 genes, with random multiple perturbations per cell or multiple cells per droplet [1].",
+        "Perturb-Multimodal mouse liver perturbation atlas with paired imaging and single-cell sequencing [8].",
+        "SPAC-seq spatial CRISPR screen sequencing datasets for tumour cells and CD8+ T cells [9].",
+        "PerturbSci-Kinetics pooled CRISPR screen transcriptome and nascent-RNA data [2].",
+        "Perturb-seq datasets analysed by TRADE for transcriptome-wide perturbation effects [3]."
       ],
       "approach": "both",
       "difficulty": "medium",
       "topics": [
-        "spatial transcriptomics",
-        "cell segmentation",
+        "perturbation screen",
+        "Perturb-seq",
         "cell state",
-        "tumour plasticity"
+        "paracrine signalling",
+        "non-cell-autonomous effects"
       ],
-      "bridge": "Spectral unmixing from imaging physics: treating chimeric cells as mixed pixel spectra",
+      "bridge": "Quantitative genetics: indirect genetic effects of neighbours' genotype on phenotype",
       "related": [
-        "MOL-19-52",
-        "MOL-19-51"
+        "MOL-19-46",
+        "MOL-19-50"
       ]
     },
     {
@@ -498,71 +500,74 @@
     {
       "id": "MOL-19-52",
       "refs": [
-        "G01929",
-        "G01332",
-        "M02204",
-        "M04800",
-        "K00089",
-        "T02800",
-        "X10394",
-        "T03012"
+        "X26447",
+        "N00302",
+        "X11176",
+        "M03285",
+        "I01557",
+        "C00395",
+        "T02046",
+        "X22224",
+        "I01917",
+        "X13513"
       ],
-      "title": "Malignant cell-state heritability is mostly shared-niche confounding, not clonal inheritance",
-      "card_short": "Heritable states travel with the niche",
-      "card_text": "Lineage trees say many cancer cell states are heritable, yet microenvironments are known to drive those same states. If sister cells mostly stay in the same niche, apparent heritability is inflated; within one niche, clonal identity should explain little of state variance.",
-      "significance_if_true": "Heritable versus plastic cell states is a central distinction for understanding tumour evolution and for designing therapies that push cells toward vulnerable states. Current heritability estimates come from lineage trees alone, where shared niche and shared ancestry are confounded. Correcting that confound changes which states are targets for differentiation therapy and which are products of local environment, and it makes spatial position and clone identity inseparable measurements rather than separate lines of evidence.",
-      "conjecture": "In solid tumours, lineage-tree heritability of microenvironment-responsive malignant states (EMT, hypoxic, inflammatory, astrocyte-like) is inflated by shared-niche confounding. Within one niche, non-sister cells should resemble each other as much as clonal sisters, with clonal ancestry explaining under 25% of state-score variance, niche over half, and heritability persisting only for epigenetically locked states.",
-      "summary": "Two literatures are hard to reconcile. Glioma multiomics with lineage trees showed that malignant transcriptional states are heritable, with hierarchical versus plastic architectures in IDH-mutant and IDH-wildtype tumours [1]; PATH measured heritability at the ends of the EMT spectrum in mouse pancreatic cancer and transitions through an astrocyte-like state in glioblastoma [2]. In contrast, matched metastatic biopsies and organoids showed that microenvironments drive malignant states and that culture biases are partly reversed by adding back in vivo factors [3]; neuroblastoma microenvironments sustain aggressive developmental states [4].\n\nThe tension has a simple resolution: clones tend to stay where they were born, so cells sharing a niche are more likely to share a recent ancestor, and heritability attributed to state is partly heritability of location. Classical melanoma single-cell analysis linked intra-tumour heterogeneity to cell cycle, spatial context and a drug-resistance programme [5]. The confound can now be measured: SpaceBar reads clone identity and expression in the same cells by combinatorial barcoding in imaging spatial transcriptomics [6], and epimutation methods give clonal histories in human tissue [7,8].\n\nTest: in a barcoded solid tumour, partition state-score variance into niche, clone and residual components. For microenvironment-responsive programmes niche should dominate, intra-clonal variance across niches should exceed inter-clonal variance within one niche, and apparent heritability should vanish once niche is included. If clones forced to share a niche stay transcriptionally distinct, clonal inheritance is genuine and the hypothesis fails.",
+      "title": "Circadian phase is a hidden driver of cell-state variation in single-cell atlases",
+      "card_short": "Diurnal phase may masquerade as cell state",
+      "card_text": "Single-cell and spatial atlases are usually collected at one unrecorded time of day. Because the circadian clock drives large, cell-type-specific programmes, cells sampled at different phases may be read as distinct subtypes or activation states; recording clock phase should collapse much of that structure.",
+      "significance_if_true": "Single-cell atlases define cell states by marker genes and use the resulting signatures and proportions to compare health, disease, age and treatment. If circadian phase contributes a large share of the variation along those signatures, cohorts collected at different times of day will disagree, disease-state markers that happen to be clock outputs will be over-read as pathology, and ageing or tumour progression may appear as loss of state definition when it is loss of rhythm. Recording collection time or inferring phase costs little; ignoring it can make atlas-based state definitions and comparisons irreproducible.",
+      "conjecture": "In single-cell and spatial atlases, circadian phase is a hidden state variable: clock-bearing cells (hepatocytes, macrophages, microglia, T cells) sampled at one unrecorded time of day spread along a phase axis read as subtype or activation state. A fifth to two-fifths of activation-state signature genes should oscillate, and phase alignment should erase most of the state shift between collection times.",
+      "summary": "Human and mouse tissues carry pervasive 24-hour transcriptional rhythms. Assigning circadian phases to 914 GTEx donors across 46 tissues showed that clock transcripts are tightly synchronised across the body, whereas overall expression rhythms are highly sex-dimorphic, more sustained in females and dampen with age [1]. At single-cell resolution the signal is cell-type-specific: glial circadian translatomes differ among astrocytes, microglia and bulk cortex and are reprogrammed by amyloid pathology and ageing; nearly half of Alzheimer's risk genes oscillate [2]. Named immune states are clock-gated: IL-17-producing γδ T cells show circadian RORγt and IL-17A peaking at night [3], and aged macrophages lose circadian transcription with diurnal Klf4 diminished [9]. In tumours, CD8+ T-cell infiltration and function oscillate, and time-of-day T-cell signatures predict survival in melanoma [4]; PD-L1+ myeloid-derived suppressor cells peak rhythmically [5]; glioblastoma cells carry intrinsic clock-gene rhythms entrained by host glucocorticoids [6].\n\nMost atlases are collected once, often without recorded clock time, and treat clock-driven variation as state. Periodic signals can be separated computationally from cell-type structure [7], and tissue-wide phase maps exist at single-cell resolution [8]. The conjecture is that much variance along continuous state axes, and many reported condition shifts, are phase. It predicts that time-stamped replicates differ along the same axes as disease signatures and that phase alignment collapses the difference. It fails if atlases from different Zeitgeber times yield the same states, or if clock genes contribute negligibly to signatures.",
       "evidence": [
         {
-          "heading": "Lineage trees report heritable tumour states",
-          "text": "Single-cell multiomics of diffuse gliomas integrating DNA methylation, transcriptome and genotype showed that defined malignant states have distinct epigenetic profiles, that transitions recapitulate neurodevelopmental switches, and that a lineage-tree framework can measure state heritability; IDH-mutant and IDH-wildtype tumours showed hierarchical versus plastic architectures [1]. PATH quantified heritability and plasticity from single-cell lineage tracing in mouse pancreatic cancer and primary glioblastoma, finding heritability at EMT endpoints and bidirectional stem-like to mesenchymal-like transitions through an astrocyte-like intermediary [2]."
+          "heading": "Circadian output is pervasive, sex-dimorphic and age-dependent",
+          "text": "Assigning circadian phases to 914 GTEx donors by integrating temporal information across tissues identified mRNA rhythms in 46 tissues: clock transcripts showed conserved timing relationships and tight synchrony across the body, while overall expression rhythms were highly sex-dimorphic, more sustained in females and generally dampened with age [1]. At single-cell resolution the programme is cell-type-specific: translating ribosome affinity purification in mouse cortex showed that astrocyte, microglial and bulk circadian translatomes differ and are reprogrammed by amyloid pathology or ageing, with transcripts for glial reactivity and immunometabolism, and nearly half of Alzheimer's disease risk genes, oscillating [2]."
         },
         {
-          "heading": "Microenvironments drive the same states",
-          "text": "In pancreatic ductal adenocarcinoma, matched metastatic biopsies and organoid models revealed a new intermediate cell state and site- and state-specific tumour microenvironments; culture-specific biases in cancer-cell state driven by altered microenvironment signals were partly restored by adding in vivo-relevant factors, and state modulation changed drug responses [3]. In neuroblastoma, single-cell multiomics and spatial transcriptomics identified microenvironments that sustain aggressive developmental states and their enhancer networks [4]. Malignant cells in melanoma already showed heterogeneity associated with cell cycle, spatial context and a drug-resistance programme [5]."
+          "heading": "Named immune cell states are clock-gated",
+          "text": "Innate IL-17-producing T cells, including γδ T cells, are enriched for molecular-clock genes relative to IFNγ-producing counterparts, and γδ17 T cells in adipose tissue show a robust circadian rhythm of RORγt and IL-17A that peaks at night; loss of the clock in the CD45 compartment reduces their IL-17 production [3]. In old mice, tissue macrophages lose circadian gene transcription, with diurnal Klf4 selectively diminished, and Klf4 ablation abolishes the diurnal rhythm of phagocytosis [9]. Two widely used state definitions in immune atlases, the IL-17 programme and the phagocytic macrophage, are therefore partly a time-of-day readout."
         },
         {
-          "heading": "Measuring clones and niches in the same cells",
-          "text": "SpaceBar uses a library of 96 synthetic barcode sequences to combinatorially label each cell and enables simultaneous clone tracing and spatial gene expression with standard imaging-based spatial transcriptomics pipelines, so that clonal dynamics can be separated from environmentally driven transcriptional regulation [6]. EPI-Clone extracts both differentiation-informative and epimutation-barcode information from single-cell DNA methylation across 230,358 cells in mouse and human haematopoiesis [7]. MethylTree reconstructs lineage histories from methylation epimutations at nearly 100% accuracy [8]."
+          "heading": "Tumour and immune states oscillate in situ",
+          "text": "In murine and human cancers, tumour-infiltrating CD8+ T-cell number and function oscillate, driven by the leukocyte clock and by rhythmic infiltration via the endothelial clock; time-of-day T-cell signatures in mouse tumours predict overall survival in melanoma and correlate with anti-PD-1 response, and timing treatment improves checkpoint blockade and CAR-T efficacy [4]. Single-cell RNA sequencing in a genetic colorectal cancer model found clock-dependent immune-landscape changes, with PD-L1+ myeloid-derived suppressor cells peaking rhythmically; anti-PD-L1 was most effective timed to that peak [5]. The time of day of tumour engraftment itself dictates ensuing tumour size, through rhythmic dendritic-cell trafficking and circadian CD80 [10]. Glioblastoma cells have intrinsic clock-gene rhythms and entrain to host glucocorticoids, whose growth effect depends on time of day [6]."
         },
         {
-          "heading": "The variance decomposition that decides it",
-          "text": "For each malignant state score, linear mixed models on barcoded tumour sections can partition variance into niche (local neighbourhood composition or spatial domain), clone, and clone-by-niche interaction. Shared-niche confounding predicts that the clone term shrinks sharply after niche adjustment, that sister cells in different niches diverge, and that non-sister cells in one niche converge. Genuine inheritance predicts a persistent clone term across niches and transcriptional differences between clones sharing a niche. The two predictions are mutually exclusive in the same dataset."
+          "heading": "Periodic signals are separable from cell identity",
+          "text": "A spectral template-matching method, scPrisma, uses topological priors to infer, filter and enhance periodic signals in single-cell data, and was applied to circadian rhythm and spatial zonation in liver lobules and to the circadian rhythm of the suprachiasmatic nucleus [7]. A whole-brain atlas built from 144 mouse brains collected over two days in constant darkness showed that 79% of 642 anatomically defined regions oscillate, in diverse phases, and that brain circadian time could be inferred from global c-Fos patterns [8]. Tissue-level phase is thus measurable at single-cell resolution. What has not been tested is whether the phase axis inside ordinary tissue atlases is the same axis that separates annotated states."
         }
       ],
       "limitations": [
-        "Clones may be intrinsically biased to migrate to or survive in particular niches, so niche and clone can be correlated for reasons other than confounding.",
-        "SpaceBar uses synthetic barcodes that must be introduced experimentally; results from barcoded xenografts or organoids may not match spontaneously arising clones in human tumours.",
-        "Some microenvironment-responsive states may become heritable through stable epigenetic memory once induced, so the dichotomy between environmental and clonal is too sharp.",
-        "Niche characterisation from a targeted spatial panel can be incomplete, which biases variance towards the clone term rather than away from it.",
-        "Segmentation errors in imaging spatial transcriptomics blur clonal and niche effects if barcode transcripts are misassigned."
+        "Human tissues are sampled at unknown clock time, and donor phase assigned from bulk data may reflect time of death or ischaemia rather than a synchronised cellular clock; dissociation and fixation can themselves alter or arrest the clock.",
+        "Clock output amplitude in most tissues is modest at the single-cell level, so per-cell phase inference is noisy; a phase continuum could be created by the inference method rather than present in the data, which is why time-stamped mouse replicates are needed for a decisive test.",
+        "The confound is symmetric: disease states may alter the clock itself, for example through glucocorticoid exposure or inflammation shifting phase or damping amplitude, so phase alignment could mask a real causal effect of clock disruption on state rather than remove noise.",
+        "Cell-type-specific clock phase can be set by tissue niche or feeding rather than by the light cycle, so Zeitgeber-time-stamped sampling alone may not capture phase in tumour or culture models.",
+        "An alternative explanation for a state axis correlating with clock genes is that cell-cycle or metabolic state is co-regulated by the same transcription factors, so oscillating markers need not indicate that circadian phase causes the state split."
       ],
       "followups": [
-        "Introduce SpaceBar barcodes into a glioblastoma or PDAC model, let clones expand in vivo, and profile with imaging spatial transcriptomics to partition state variance.",
-        "Re-analyse published glioma lineage-tree data together with spatial position where available, and ask how much heritability survives adjustment for spatial neighbourhood.",
-        "Use EPI-Clone or MethylTree lineages in human tumours combined with spatial coordinates to test the same prediction without engineered barcodes.",
-        "Ask whether states predicted to be niche-driven respond to niche perturbation, such as Tgfbr2 loss in cancer cells, while epigenetically locked states do not."
+        "Collect replicate single-cell RNA sequencing of mouse liver and lung at four Zeitgeber times and test whether state clusters are identical across time points or rotate along a phase axis.",
+        "In existing time-stamped datasets, such as tumour immune atlases sampled across the day [4,5], regress state-signature scores on phase inferred from clock genes and ask how much variance phase explains.",
+        "Re-analyse human cohorts with recorded collection time, and test whether discordant disease-state proportions and signatures replicate once phase is included as a covariate.",
+        "Ask whether ageing- or amyloid-associated loss of cell-state definition in microglia [2] is quantitatively explained by loss of circadian amplitude [9]."
       ],
       "data_sources": [
-        "SpaceBar clone-tracing imaging spatial transcriptomics datasets (T02800).",
-        "Single-cell multiome and lineage-tree data from human diffuse gliomas (G01929).",
-        "PATH lineage-tracing datasets from mouse pancreatic cancer, glioblastoma and B-ALL (G01332).",
-        "EPI-Clone single-cell methylation lineage data from mouse and human haematopoiesis (X10394).",
-        "Neuroblastoma single-cell MultiOmics and human spatial transcriptomics data (M04800)."
+        "GTEx multi-tissue RNA-seq with assigned circadian phases for 914 donors and 46 tissues [1].",
+        "Mouse cortical cell-type circadian translatome datasets in ageing and amyloid pathology [2].",
+        "Single-cell RNA-seq time series of colorectal cancer tumours sampled across the day [5].",
+        "Whole-brain c-Fos single-cell atlas of 144 mouse brains sampled over two days in constant darkness [8].",
+        "Murine tumour models and human melanoma cohorts with time-of-day T-cell signatures [4]."
       ],
       "approach": "both",
       "difficulty": "medium",
       "topics": [
         "cell state",
-        "lineage tracing",
+        "circadian rhythm",
+        "single-cell atlas",
         "spatial transcriptomics",
-        "tumour microenvironment",
-        "clonal barcoding"
+        "tumour immunology"
       ],
+      "bridge": "Signal processing: single-phase sampling aliases a periodic signal into static variance",
       "related": [
-        "MOL-19-45",
-        "MOL-19-47"
+        "MOL-19-47",
+        "MOL-19-46"
       ]
     }
   ]

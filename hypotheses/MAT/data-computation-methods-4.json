@@ -1,0 +1,582 @@
+{
+  "chapter": "data-computation-methods",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MAT-49-28",
+      "refs": [
+        "X08546",
+        "X11048",
+        "X11545",
+        "X25312",
+        "X11165",
+        "X08695",
+        "K00118",
+        "E03106"
+      ],
+      "title": "Surrogate emulators of chaotic simulators are overconfident beyond the Lyapunov time",
+      "card_short": "Emulators of chaos understate ensemble spread",
+      "card_text": "Chaotic simulators exist to forecast the spread of possible futures. A learned emulator trained to match their average behaviour may be right on average yet too confident once trajectories diverge, understating extremes and narrowing risk estimates built on its ensemble.",
+      "significance_if_true": "Machine-learning emulators now stand in for numerical simulators in weather, climate, turbulence and molecular dynamics, and are increasingly asked not only for a best estimate but for the probability of damaging or rare events. If emulators systematically understate the spread that chaos generates, risk estimates built on them will be too narrow precisely where stakes are highest: storm warnings, heat extremes, ice loss and rare conformational transitions. Knowing the lead time at which the bias sets in, and predicting it from error growth rather than from average validation scores, would tell users when an emulator may be trusted for uncertainty and when the physics-based ensemble remains indispensable.",
+      "conjecture": "For chaotic simulators, the spread among runs of a learned emulator will shrink below that among runs of its reference simulator once error growth crosses the Lyapunov time. Error against truth will be similar for both, yet the emulator's relative dispersion will fall below 0.5 and it will under-sample rare extremes, with the deficit growing with lead time divided by Lyapunov time.",
+      "summary": "Learned emulators now match or beat physics-based simulators on average skill at a fraction of the cost, and probabilistic versions are promoted as substitutes for numerical ensemble forecasts [1,2,3,4]. Yet an emulator is trained by regression toward the conditional mean, or toward a smoothed approximation of the predictive distribution, of its training targets, which tends to suppress the run-to-run divergence that a chaotic simulator generates. Whether an emulator reproduces the spread among reference ensemble members, rather than merely achieving good average scores, is rarely tested directly [2,3].\n\nWhat is new is treating an emulator's ensemble spread as a possibly biased estimator of its reference simulator's spread and predicting the sign and size of the bias from the emulator's error growth. At short horizons, model error dominates and the two systems look comparable; once perturbations grow past the Lyapunov scale, the reference's spread keeps growing while a learned emulator's spread saturates toward its training climatology. The confirming observation is a crossover: at matched error against truth, emulator members will be too tightly clustered beyond the Lyapunov time, with the ratio of emulator to reference spread falling with lead time and rare extremes under-sampled [4,8]. Chaos with measurable Lyapunov exponents is common in natural populations, where it sets intrinsic limits to forecasting [8], and analogous divergence limits arise for molecular transitions too rare for standard dynamics [6]. Machine-learning force fields already reach proteins of more than 10,000 atoms [5], extending the same test to biomolecular ensembles [7].",
+      "evidence": [
+        {
+          "heading": "Emulators match ensemble forecasts on average skill",
+          "text": "GraphCast predicts hundreds of weather variables for 10 days at 0.25 degree resolution globally in under one minute and outperforms the most accurate operational deterministic systems on 90% of 1,380 verification targets [4]. GenCast, a probabilistic model, has greater skill than the ECMWF ensemble (ENS) on 97.2% of 1,320 targets while generating an ensemble of stochastic 15-day global forecasts in 8 minutes [2]. NeuralGCM, which couples a differentiable dynamical solver with machine-learned components, is competitive with ENS for one- to fifteen-day forecasts and tracks climate metrics over decades with prescribed sea surface temperatures, although it does not extrapolate to substantially different future climates [3]. Probabilistic bias correction doubles the modest subseasonal skill of ECMWF's AI Forecasting System, whose skill drops sharply at two to six weeks [1]."
+        },
+        {
+          "heading": "Error growth is set by chaos across domains",
+          "text": "The same subseasonal work attributes the precipitous loss of forecast skill two to six weeks ahead to compounding errors, systemic model bias and the chaotic nature of the atmosphere [1]. In ecology, several chaos-detection methods applied to a global database of 172 population time series found evidence of chaos in more than 30% of them, whereas traditional one-dimensional models identified under 10% as chaotic; Lyapunov exponents declined with generation time and scaled as the -1/6 power of body mass among chaotic populations [8]. Chaos is therefore measurable across forecasting domains and is quantified by a divergence rate that regression-trained emulators never represent explicitly. This supports the prediction that the spread deficit of an emulator should appear wherever its domain has a measurable Lyapunov time, from atmosphere to populations."
+        },
+        {
+          "heading": "Molecular emulators face the same divergence",
+          "text": "AI2BMD uses a protein fragmentation scheme and a machine-learning force field to reach ab initio accuracy for proteins of more than 10,000 atoms at orders of magnitude lower cost than density functional theory, reproducing NMR 3J couplings and folding free energies from several hundred nanoseconds of dynamics [5]. Molecular-dynamics simulations are prized because they follow biomolecules in full atomic detail at fine temporal resolution and guide design and optimization [7]. Yet the intrinsic rarity of transitions such as folding, allostery and membrane transport places them beyond standard molecular dynamics, and enhanced sampling depends on arbitrarily chosen parameters and collective variables that bias outcomes; Gen-COMPAS reconstructs pathways with a diffusion model and committor filtering [6]. A surrogate that fits only mean structures should lose the transition-region tails first."
+        }
+      ],
+      "limitations": [
+        "Probabilistic emulators add noise or draw members from a learned distribution; marginal spread can match the reference while case-specific spread is still too small, so the test must compare spread at matched initial conditions, not marginal variance.",
+        "The reference ensemble is not truth: operational ensembles carry their own model error and underdispersion, so a low emulator-to-reference spread ratio could reflect shared bias rather than missing chaos; independent observations are needed as an arbiter.",
+        "At short lead times an emulator can be overdispersed because its model error exceeds the reference's, and at climate scales emulators are reported not to extrapolate to substantially different future climates [3], so the crossover may shift or vanish outside the training climate.",
+        "Weather emulators are trained on reanalysis produced by the same data-assimilation systems that help generate the reference ensembles, so shared training and verification ancestry can make the spread comparison partly circular.",
+        "For molecular dynamics, the density functional theory reference itself samples only finite trajectories, so rare transitions are undersampled in both systems at comparable cost and may hide the predicted tail deficit."
+      ],
+      "followups": [
+        "Does the ratio of emulator to reference spread at matched forecast error collapse onto a single curve in lead time divided by Lyapunov time across weather, ecological populations and biomolecular dynamics?",
+        "Can an emulator's own error-growth rate be measured from paired runs started from nearby initial conditions and predict, before verification, the lead time at which its ensemble becomes overconfident?",
+        "Does adding flow-dependent stochastic noise restore the spread-error relation of an emulator, and at what cost to deterministic accuracy?",
+        "Do rare extremes such as tropical cyclones, temperature records and conformational transitions show a larger deficit than the bulk of the distribution?"
+      ],
+      "data_sources": [
+        "ERA5 reanalysis, the training source of the weather emulators in [1-4], and ECMWF operational ensemble (ENS) forecasts used as their verification reference [2,3].",
+        "ECMWF AI Forecasting System subseasonal forecasts and their probabilistic bias-corrected versions from the 2025 ECMWF real-time forecasting competition [1].",
+        "AI2BMD machine-learning force-field trajectories and density functional theory reference dynamics for peptides and proteins [5].",
+        "Gen-COMPAS generative path-sampling outputs and short unbiased simulation ensembles of transition regions [6].",
+        "The global database of 172 population time series and chaos-detection methods from the ecological survey [8]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "simulation emulators",
+        "chaotic dynamics",
+        "ensemble spread",
+        "uncertainty quantification",
+        "forecasting"
+      ],
+      "bridge": "Borrowed from ecology: Lyapunov-time divergence limits learned emulators of chaos",
+      "related": [
+        "MAT-49-36",
+        "MAT-49-32",
+        "MAT-49-31"
+      ]
+    },
+    {
+      "id": "MAT-49-29",
+      "refs": [
+        "M04049",
+        "T01580",
+        "B00212",
+        "X18067",
+        "X10500",
+        "X16989",
+        "P01044",
+        "K00118"
+      ],
+      "title": "Perturbation prediction by digital twins fails for topology changes unless connectivity is modelled",
+      "card_short": "Topology gate for digital twins",
+      "card_text": "In a whole-cell digital twin, perinuclear mitochondrial clustering needed permissive microtubule topology, not only faster motors. The conjecture: digital twins predict rate-like perturbations (dose, kinetics) but break on topology-like ones (filament loss, rewiring) because connectivity is not a state variable.",
+      "significance_if_true": "Digital twins are proposed as substitutes for experiments in medicine and ecology: ex vivo lungs, tumour metabolism, infant microbiome trajectories, whole cells. Whether a twin can be trusted for an untried intervention depends on how far that intervention lies outside what the twin was fitted to. A topology gate would draw that boundary: interventions that change rates (dose, enzyme kinetics) would be predictable, whereas those that remodel connectivity (filament networks, vascular architecture, cell-cell contact) would not, until the twin carries a connectivity state variable. That tells clinicians and modellers which proposed interventions a twin cannot yet rule on.",
+      "conjecture": "Across cell-scale and organ-scale digital twins, prediction error for a new perturbation will scale with how much the perturbation changes network topology rather than rates: twins that reproduce control and rate-like perturbations (altered motor kinetics, drug dose) will fail for topology-like perturbations (filament disruption, network rewiring), and adding a connectivity state variable will remove the error.",
+      "summary": "Whole-cell particle-based digital twins now reproduce organelle dynamics from 4D lattice light-sheet microscopy: a twin of live Cal27 cells with mitochondrial and microtubule networks, motors, plasma membrane and nucleus reproduced experimental trends across control and two microtubule-perturbed conditions without reparameterisation, and predicted stress-induced perinuclear mitochondrial clustering. Upregulated retrograde motor kinetics alone was insufficient without permissive filament connectivity: microtubule topology acted as a structural gate [1]. Parallel twins exist for ex vivo human lungs perfused with alteplase, modelling more than 75 parameters [2]; for glioma metabolism, where stoichiometric and isotopic simulations with convolutional networks estimated in vivo fluxes and predicted responses to metabolic inhibitors [3]; and for the infant microbiome, where generative Q-nets forecast trajectories for 88 preterm infants and estimated who might benefit from early transplantation [4].\n\nThe new step is to treat perturbations as two classes and predict that transfer fails for one. Sloppiness analysis shows that complex models constrain only a few stiff combinations of parameters [6]. A topological gate is a stronger restriction: a state variable (connectivity) held fixed at calibration, not a poorly identified rate. Simulations of the SARS-CoV-2 proteome, where conformational changes reveal more than 50 cryptic pockets [7], and molecular dynamics generally [8] show that fine-scale structure gates function. Confirmation would be an audit of the four twins in which a connectivity-change index predicts out-of-sample error better than the size of the rate change.",
+      "evidence": [
+        {
+          "heading": "A topology gate in a whole-cell twin",
+          "text": "The whole-cell digital twin of live Cal27 cells was built from 4D lattice light-sheet microscopy and particle-based reaction-diffusion simulations in ReaDDy, including mitochondrial and microtubule networks, dynein and kinesin motors, the plasma membrane and the nucleus. Simulations reproduced experimental trends in mitochondrial dynamics across control and two microtubule-perturbed conditions without reparameterisation, and stress-mimicking predicted emergent perinuclear mitochondrial clustering. The decisive result was that upregulated retrograde motor kinetics alone could not drive clustering without permissive filament connectivity: microtubule topology behaved as a structural gate [1]."
+        },
+        {
+          "heading": "Organ-scale twins are fitted to rates and states",
+          "text": "Lung digital twins built from the largest clinical ex vivo lung perfusion dataset modelled more than 75 parameters across physiology, biochemistry, radiography, transcriptomics, metabolomics and proteomics, and assessed alteplase efficacy [2]. A glioma digital-twin framework combined stoichiometric and isotopic simulations with convolutional neural networks to estimate in vivo fluxes; it found frequently elevated purine synthesis and serine uptake in neoplastic cells and predicted responses to metabolic inhibitors [3]. An infant-microbiome digital twin inferred from 16S rRNA profiles of 88 preterm infants (398 faecal samples) predicted abundance dynamics with R2 = 0.69, identified infants with poor future head-circumference growth at about 76% area under the ROC curve, and estimated that early transplantation might mitigate risk for about 45.2% of the cohort [4]. These twins fit rates and state variables, not network topology."
+        },
+        {
+          "heading": "Connectivity and stiff directions in simulation models",
+          "text": "A whole-body physics model of Drosophila locomotion reproduced walking and flight only after adding phenomenological fluid and adhesion forces, showing how much of a model's validity rests on terms not fitted to the target behaviour [5]. Sloppiness analysis formalises the complementary problem: it identifies the stiff parameter combinations that control model-data fit and separates those informed by data from those dominated by priors, in biochemistry, ecology and cardiac electrophysiology [6]. Distributed adaptive-sampling simulations of the SARS-CoV-2 proteome predicted large conformational changes that reveal more than 50 cryptic pockets and found that different spike variants modulate the probabilities of open versus closed structures [7]. This is the precedent for treating connectivity as a gate rather than a rate, as molecular dynamics simulations have long illustrated [8]."
+        }
+      ],
+      "limitations": [
+        "The topology gate is established in one cell line (Cal27) and one organelle system; microtubules may be an unusually clear case because filaments are the transport tracks themselves.",
+        "Classifying perturbations as rate-like or topology-like can be tendentious: a drug may alter both motor kinetics and filament stability at once.",
+        "Twins differ in what prediction means (time series, summary score, categorical risk), so an error comparison needs a common scale to avoid an artefact of metric choice.",
+        "A connectivity state variable may help only in twins that are already spatially resolved; for non-spatial twins such as the microbiome trajectory model, topology may have no counterpart.",
+        "Apparent failures for topology-like perturbations could reflect extrapolation of rates rather than absent connectivity, unless the two perturbation types are matched in size."
+      ],
+      "followups": [
+        "Can a single connectivity-change index be defined across filament, vascular and microbial interaction networks and computed before running the twin?",
+        "Does adding an explicit connectivity variable (for example microtubule mass or filament percolation) rescue prediction of the two microtubule-perturbed conditions without refitting?",
+        "Would spatially resolved twins predict alteplase response in lungs better than non-spatial models with the same parameters?",
+        "Can molecular dynamics, which already reports cryptic pocket openings, supply the prior for topology variables in cell-scale twins?"
+      ],
+      "data_sources": [
+        "4D lattice light-sheet microscopy data from live Cal27 cells and the ReaDDy whole-cell twin models.",
+        "The clinical ex vivo lung perfusion dataset (imaging, physiological monitoring and molecular assays) underlying the lung digital twins.",
+        "16S rRNA profiles of 88 preterm infants (398 faecal samples, 32,942 abundance estimates across 91 microbial classes) from the microbiome digital-twin cohort.",
+        "Glioma single-cell RNA-seq and 13C-isotope tracing data underlying the in vivo metabolic flux twins."
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "digital twins",
+        "simulation",
+        "perturbation prediction",
+        "structural connectivity"
+      ],
+      "bridge": "Percolation theory (statistical physics): connectivity, not rates, gates flux",
+      "related": [
+        "MAT-49-31"
+      ]
+    },
+    {
+      "id": "MAT-49-30",
+      "refs": [
+        "X08890",
+        "H00011",
+        "H00228",
+        "H00516",
+        "X01890",
+        "K00054"
+      ],
+      "title": "LLM-simulated experiments inflate effect sizes by a shared, calibratable factor across archives",
+      "card_short": "Calibrating LLM effect-size inflation",
+      "card_text": "LLM-simulated survey experiments correlate strongly with real treatment effects but overstate their size. If the inflation is one model-level factor, a small calibration set of published effects should correct out-of-sample simulated effects across archives and model families.",
+      "significance_if_true": "Large language models are increasingly proposed as in silico participants: to pilot experiments, choose between interventions and predict which findings will replicate. If simulated effect sizes are systematically inflated, any pipeline that uses them to plan sample sizes or select interventions inherits that optimism. Showing that the bias is a stable, calibratable property of the simulator, rather than an idiosyncrasy of particular experiments, would turn LLM-simulated experiments from a directional hint into a quantitative instrument with a known correction and a measurable criterion of data fidelity.",
+      "conjecture": "LLM-simulated treatment effects for survey experiments are inflated relative to human effects by a factor shared across experiments, publication cohorts and model families. A calibration fitted on a small set of experiments with published effects will halve out-of-sample error in simulated effect sizes in an independent archive, and the inflation will persist for studies published after the model's training cutoff.",
+      "summary": "A recent study built an archive of 70 preregistered United States survey experiments (469 experimental effects, 119,330 participants). An LLM prompted to simulate how representative American samples would respond produced treatment-effect predictions strongly correlated with the actual effects, with accuracy similar to pooled human forecasts; correlations stayed high for studies not published or posted before the model's training cutoff and for open-weight models. Yet the predictions systematically overestimated effect sizes, and in a secondary archive of 15 megastudies with 606 effects correlations were lower, though comparable to pooled expert forecasters [1]. A review notes that LLMs can simulate human behaviour but that their ability to reproduce social complexity remains uneven and unproven [2]. A deep network trained on over 90,000 human decisions in more than 2,400 procedural games beat leading theories at predicting choices, showing that optimality and reasoning about others are context dependent [3].\n\nThe new idea is to treat the inflation as an instrument bias. A multiplicative instrument bias is removed by calibration against reference standards; if simulated effect sizes are a fixed multiple of real ones, a few published anchor effects should suffice. Confirmation would be a calibration fitted on one archive and tested on the other, or on pre-cutoff studies and tested on post-cutoff studies; falsification is a calibration factor that varies in sign or magnitude across experiments. Agent-based simulations of behaviour under interventions [4] and in silico causal-learning task designs [5] face the same external-validity question, as deep networks have since their introduction [6].",
+      "evidence": [
+        {
+          "heading": "LLM-simulated experiments predict but overshoot",
+          "text": "In an archive of 70 preregistered US survey experiments (469 effects, 119,330 participants), treatment effects inferred from LLM-simulated representative samples correlated strongly with actual effects; accuracy was similar to pooled human forecasts and remained high for studies not public before the model's training cutoff and for prominent open-weight models. Despite this, simulated effect sizes were systematically overestimated. In a secondary archive of 15 megastudies (606 effects) correlations were lower but comparable to pooled expert forecasters [1]."
+        },
+        {
+          "heading": "Behaviour simulators: accurate rankings, uncertain magnitudes",
+          "text": "A deep network trained on over 90,000 human decisions across more than 2,400 procedurally generated two-player matrix games predicted human choices more accurately than leading theories of strategic behaviour; modifying it gave an interpretable model showing that people's ability to respond optimally and to reason about others is highly context dependent [3]. This pattern, good at ordering conditions but not necessarily at magnitudes, is exactly where a calibration factor would be identified. A review of LLMs in computational social science describes LLMs as subjects that simulate human behaviour and notes that their ability to reproduce social complexity remains uneven and unproven [2]."
+        },
+        {
+          "heading": "Simulated counterfactuals and human causal inference",
+          "text": "A granular agent-based model simulating epidemic and economic outcomes across industries, occupations and income levels reproduced key outcomes of the first COVID-19 wave in the New York metropolitan area and found that behaviour change from fear of infection and non-pharmaceutical interventions produced a similar trade-off, sharpest for low-income workers [4]. In cognitive science, a two-player game framework trained a neural network to design causal-learning tasks for a model of human causal inference and validated task control with 126 human subjects [5]. Both simulate humans, and their quantitative claims depend on how well simulated responses map onto real ones; calibration against published anchors would put them on a common footing, a question that has accompanied deep-learning models of behaviour since their introduction [6]."
+        }
+      ],
+      "limitations": [
+        "Overestimation may be specific to the survey-experiment format and the prompting protocol used; other elicitation formats could show a different bias.",
+        "The archive's actual effects are themselves estimates with sampling error and publication bias, so a calibration factor could absorb error in the reference standards.",
+        "If inflation scales with effect heterogeneity or manipulation strength rather than being constant, a two-parameter calibration will fail out of sample.",
+        "Studies the model has not seen are the hard test; memorised studies can make the correlation look better than it is.",
+        "Correlations in the megastudy archive were lower than in the primary archive, so the relationship may already be nonlinear across designs."
+      ],
+      "followups": [
+        "Does a calibration fitted on the 70-experiment archive transfer to the 15-megastudy archive without refitting?",
+        "Is the inflation factor the same for open-weight models as for the proprietary model tested?",
+        "Does inflation grow with the number of treatment arms or with the size of the true effect?",
+        "Can calibrated simulated samples correctly predict which effects fail to replicate?"
+      ],
+      "data_sources": [
+        "The archive of 70 preregistered US survey experiments (469 effects, 119,330 participants) assembled by Ashokkumar et al.",
+        "The secondary archive of 15 megastudies (606 effects) used for out-of-sample testing.",
+        "OSF and journal repositories of preregistered survey experiments published after model training cutoffs.",
+        "The dataset of more than 90,000 human decisions in over 2,400 procedurally generated matrix games."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "LLM simulation",
+        "in silico experiments",
+        "calibration",
+        "effect sizes",
+        "meta-science"
+      ],
+      "bridge": "Metrology: calibrating an instrument's multiplicative bias with reference standards"
+    },
+    {
+      "id": "MAT-49-31",
+      "refs": [
+        "X16989",
+        "X18067",
+        "T01580",
+        "B00212",
+        "X04529",
+        "M04049"
+      ],
+      "title": "Digital-twin treatment decisions are unstable along sloppy parameter directions that leave fit unchanged",
+      "card_short": "Sloppy directions, unstable decisions",
+      "card_text": "Digital twins fit rich clinical data and then recommend individual treatments. Sloppiness analysis predicts that many parameter combinations fit equally well yet shake the counterfactual decision for an individual patient even while point predictions remain accurate.",
+      "significance_if_true": "Personalised recommendations from digital twins, such as which preterm infant might benefit from microbiome transplantation or which lung responds to alteplase, rest on counterfactual predictions that cannot be checked in the patient. If those decisions are governed by poorly identified parameter combinations that leave the observed-data fit unchanged, confident individual recommendations are not warranted by a high R2. Sloppiness analysis would then become a practical pre-deployment audit for digital twins: report not only accuracy but how often the recommended action flips along directions the data cannot distinguish.",
+      "conjecture": "In data-rich clinical digital twins such as the infant-microbiome Q-net, the lung twin and the glioma flux twin, counterfactual treatment decisions will change along sloppy parameter directions that leave the data fit unchanged, while point predictions do not. The fraction of patients whose recommended action flips will be predicted by the number of stiff directions identifiable from their data, not by accuracy.",
+      "summary": "Sloppiness analysis assesses sensitivity of model outputs to parameter changes when priors and data are combined: it identifies stiff parameter combinations that strongly affect model-data fit, separates those informed by data from those dominated by priors, and has been applied to biochemistry, ecology and cardiac electrophysiology [1]. In a related low-data regime, parameter optimisation for ODE models of cellular signalling was accelerated by mini-batch methods from deep learning, reducing computation more than tenfold with better optimisation results [5].\n\nDigital twins now sit in this regime while making individual-level counterfactual claims. The infant-microbiome twin, inferred from 16S rRNA profiles of 88 preterm infants (398 faecal samples), forecast abundance dynamics with R2 = 0.69, identified infants with poor future head-circumference growth at about 76% area under the ROC curve, and estimated that early transplantation might mitigate risk for about 45.2% of the cohort [2]. Lung twins from ex vivo perfusion data modelled more than 75 parameters and assessed alteplase efficacy [3]; glioma twins combined stoichiometric and isotopic simulations with neural networks to predict responses to metabolic inhibitors [4]. A whole-cell twin has shown that outcome can depend on a structural gate rather than on rate parameters alone [6].\n\nThe new claim is that predictive accuracy and decision stability are different quantities, and that the latter follows from the geometry of the parameter posterior. The confirming observation is a distribution of parameter sets that all fit the data, over which point predictions stay narrow while per-patient recommended actions flip.",
+      "evidence": [
+        {
+          "heading": "Sloppiness: stiff and sloppy parameter combinations",
+          "text": "Sloppiness analysis of model simulations identifies stiff parameter combinations that strongly affect the quality of the model-data fit, and simultaneously reveals which of these key combinations are informed primarily by the data and which are also substantively influenced by the priors. It targets the common context of complex systems in which data are low compared with the number of parameters to be estimated collectively, with applications in biochemistry, ecology and cardiac electrophysiology, and it indicates which parameters should be prioritised in future experiments [1]. For ODE models of cellular signalling, mini-batch optimisation achieved better optimisation results than established methods while reducing computation by more than an order of magnitude [5]."
+        },
+        {
+          "heading": "Digital twins that make individual counterfactual claims",
+          "text": "The infant-microbiome digital twin used 16S rRNA profiles from 88 preterm infants (398 faecal samples, 32,942 abundance estimates for 91 microbial classes). The generative Q-net model predicted abundance dynamics with R2 = 0.69, identified infants achieving poor future head-circumference growth with approximately 76% area under the ROC curve and 95% plus or minus 1.8% positive predictive value at 98% specificity, and estimated that early transplantation might mitigate risk for about 45.2% of the cohort while incorrect supplementation could have negative effects [2]. Lung digital twins built from an ex vivo perfusion dataset modelled more than 75 parameters across physiology, biochemistry, radiography, transcriptomics, metabolomics and proteomics and assessed alteplase efficacy [3]. Glioma twins estimated in vivo metabolic fluxes and predicted responses to metabolic inhibitors [4]."
+        },
+        {
+          "heading": "Structure, not only rates, guides model outcomes",
+          "text": "In a whole-cell digital twin built from 4D lattice light-sheet microscopy of Cal27 cells, simulations with mitochondrial and microtubule networks and motor proteins reproduced trends across control and microtubule-perturbed conditions without reparameterisation; however, upregulated retrograde motor kinetics alone did not produce perinuclear clustering without permissive filament connectivity [6]. This illustrates the point behind the conjecture: a model can fit the observed condition well and still make the wrong counterfactual prediction when the relevant combination lies in a direction the data do not constrain. The distinction between stiff, data-informed directions and prior-dominated ones [1] is the tool to detect this in advance."
+        }
+      ],
+      "limitations": [
+        "The Q-net, lung and glioma twins differ in model class (generative network, mechanistic multi-compartment model, hybrid neural-mechanistic), so sloppy directions may not be comparable across them.",
+        "A high flip rate along sloppy directions could reflect a poor prior rather than a limitation of the data; informative physiological priors would then reduce it.",
+        "The counterfactual action (who receives transplantation) is only partly determined by twin outputs; clinical thresholds may absorb parameter uncertainty.",
+        "For the infant-microbiome twin the relevant validation is whether incorrect supplementation was harmful, which is not directly observed, so the correct counterfactual is uncertain.",
+        "Stiffness depends on the parameterisation chosen, so an audit could report instability that vanishes under a reparameterised model."
+      ],
+      "followups": [
+        "What fraction of the roughly 45.2% of infants flagged as potentially transplant-responsive change status when parameter sets are drawn along sloppy directions?",
+        "Can the number of stiff directions be estimated from a patient's sampling density and predict decision stability?",
+        "Which additional measurement reduces decision flips most at least cost?",
+        "Do twins with spatial and structural detail have fewer sloppy decisions than aggregated twins?"
+      ],
+      "data_sources": [
+        "16S rRNA profiles of 88 preterm infants (398 faecal samples, 32,942 abundance estimates for 91 microbial classes) and the Q-net model.",
+        "The clinical ex vivo lung perfusion dataset (imaging, physiological monitoring and molecular assays) used to build the lung digital twins.",
+        "Glioma bulk and single-cell RNA-seq with 13C-isotope tracing data used for in vivo metabolic flux estimation.",
+        "Outputs of the whole-cell particle-based reaction-diffusion twin simulations for Cal27 cells."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "digital twins",
+        "sloppiness",
+        "parameter identifiability",
+        "counterfactual prediction",
+        "clinical decision support"
+      ],
+      "bridge": "Systems-biology sloppiness: parameter identifiability audit for clinical digital twins",
+      "related": [
+        "MAT-49-29"
+      ]
+    },
+    {
+      "id": "MAT-49-32",
+      "refs": [
+        "T02464",
+        "T02506",
+        "T00174",
+        "X11048",
+        "X25312",
+        "X11165",
+        "X08546",
+        "X10379",
+        "K00118"
+      ],
+      "title": "Latent-space atypicality of learned emulators flags physical simulation failures without ground truth",
+      "card_short": "Atypicality alarms for learned simulators",
+      "card_text": "Independently trained interatomic potentials share a latent geometry in which off-manifold environments are detectable without labels and signal prediction failures. The conjecture: the same atypicality score flags failures of learned weather and whole-cell emulators before any reference simulation is run.",
+      "significance_if_true": "Learned emulators now stand in for costly simulation: a machine-learning surrogate predicts whole-cell division with 95% less computation, machine-learning force fields reach ab initio accuracy for proteins of more than 10,000 atoms at orders-of-magnitude lower cost, and learned weather models outperform operational ensembles in minutes. Their weakness is silent failure outside the training manifold. A label-free alarm computed inside the emulator would tell a design pipeline which predictions to route to the reference simulation, and would let one diagnostic travel across emulators from force fields to climate.",
+      "conjecture": "Representational atypicality, the deviation score that aligns machine-learning interatomic potentials in a common latent space and signals their physical prediction failures, will also predict where learned emulators (weather, whole-cell and digital-twin surrogates) deviate from the reference physical simulation, outperforming ensemble spread or input-distance baselines at matched false-positive rate.",
+      "summary": "Independently developed machine-learning interatomic potentials of several architectures encode atomic environments with statistically consistent geometric organisation. Projecting embeddings relative to atomic anchors unified the latent spaces of seven potentials; deviation in this space gave a ground-truth-free measure of atypical structures and signalled physical prediction failures [1]. A unifying framework for E(3)-equivariant potentials probed out-of-domain accuracy and extrapolation far from training data [2].\n\nIn parallel, emulators have replaced expensive simulation. A surrogate of an E. coli whole-cell model predicted cell division with a 95% reduction in computational time and helped propose a reduced genome with 40% of the model's genes removed [3]. AI2BMD, a machine-learning force field with protein fragmentation, simulated proteins of more than 10,000 atoms with ab initio accuracy at far lower cost than density functional theory [6]. GraphCast outperformed operational deterministic systems on 90% of 1,380 targets in under a minute [5]; GenCast exceeded the ECMWF ensemble on 97.2% of 1,320 targets in 8 minutes [4]; Aurora, trained on over one million hours of geophysical data, outperformed operational forecasts for air quality, waves and tropical cyclones [8].\n\nThe new claim is that atypicality is a general failure alarm for emulators, not a property of atomistic models. Skill degrades out of distribution, as subseasonal forecast skill drops sharply 2 to 6 weeks ahead through compounding errors and systematic biases [7]; the question is whether the emulator can say so itself. Confirmation would be a precision-recall analysis in which the internal atypicality score predicts error better than ensemble spread.",
+      "evidence": [
+        {
+          "heading": "A shared latent space signals physical failure",
+          "text": "Seven independently developed machine-learning interatomic potentials, spanning equivariant, non-equivariant, conservative and non-conservative architectures, showed statistically consistent geometric organisation of atomic environments. Projecting embeddings relative to a set of atomic anchors unified their latent spaces while preserving chemical periodicity and structural invariants, enabling cross-model optimal transport, embedding arithmetic and detection of representational biases. Deviation in this space provided a ground-truth-free measure for atypical structures and signalled physical prediction failures [1]. A mathematical framework unifies atom-centred equivariant potentials and probes in-domain and out-of-domain accuracy and extrapolation far from training data, showing that a simplified architecture can retain accuracy [2]."
+        },
+        {
+          "heading": "Emulators are replacing expensive simulation across domains",
+          "text": "A machine-learning surrogate trained on whole-cell model output predicted cell division with a 95% reduction in computational time and, with a genome-design algorithm, produced an in silico reduced E. coli genome with 40% of the model's genes removed [3]. AI2BMD, combining protein fragmentation with a machine-learning force field, simulated proteins of more than 10,000 atoms with ab initio accuracy at orders of magnitude lower computational cost than density functional theory [6]. GraphCast predicts hundreds of weather variables for 10 days at 0.25 degrees in under a minute, outperforming operational deterministic systems on 90% of 1,380 targets [5]. GenCast generates 15-day global ensembles in 8 minutes and has greater skill than the ECMWF ensemble on 97.2% of 1,320 targets [4]. Aurora, trained on more than one million hours of geophysical data, outperforms operational forecasts at orders of magnitude lower cost [8]."
+        },
+        {
+          "heading": "Out-of-distribution skill loss is documented but self-undetected",
+          "text": "Subseasonal forecast skill drops sharply 2 to 6 weeks ahead because of compounding errors, systemic model biases and the chaotic nature of the atmosphere; a probabilistic bias-correction framework doubled the modest subseasonal skill of ECMWF's AI forecasting system and improved an operationally debiased dynamical model for 91% of pressure, 92% of temperature and 98% of precipitation targets [7]. That correction needs historical verification data, which for new regimes or counterfactual simulations are exactly what is missing. Molecular dynamics simulation is the classic case of a method that must trade accuracy against accessible time and length scales [9], which is why a ground-truth-free internal check is attractive."
+        }
+      ],
+      "limitations": [
+        "Platonic alignment holds between models trained on largely overlapping chemistry; weather and whole-cell emulators trained on different data distributions may not share a comparable geometry.",
+        "Atypicality may be necessary but not sufficient for failure: a structure can be atypical yet predicted accurately, lowering precision.",
+        "Intermediate-layer atypicality depends on architecture and layer choice, so a threshold found in one model family may not transfer to another.",
+        "Ensemble spread already detects some failures; any advantage must be shown at matched false-positive rates across cases, including rare extremes.",
+        "Errors can come from chaotic divergence in initial conditions rather than from uncommon states, which an input-manifold diagnostic would miss."
+      ],
+      "followups": [
+        "Does an atypicality score computed on reanalysis-trained weather emulators anticipate their largest errors in extreme-weather cases?",
+        "Can a threshold calibrated on one architecture be transferred unchanged to a convolutional or transformer emulator?",
+        "Does atypicality in a whole-cell surrogate predict which proposed genome deletions fail in the reference whole-cell model?",
+        "Is atypicality complementary to ensemble spread, or does it capture the same cases?"
+      ],
+      "data_sources": [
+        "ERA5 reanalysis and the verification targets (1,380 for GraphCast, 1,320 for GenCast) used to train and evaluate the weather emulators.",
+        "Outputs of the E. coli whole-cell model and its machine-learning surrogate, including reduced-genome designs.",
+        "The seven foundation interatomic potentials and the atomistic benchmark datasets used in the latent-space alignment.",
+        "AI2BMD simulation outputs for proteins of more than 10,000 atoms and the associated experimental NMR scalar couplings."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "simulation emulators",
+        "surrogate models",
+        "out-of-distribution detection",
+        "machine-learning potentials",
+        "uncertainty"
+      ],
+      "bridge": "Platonic-representation atypicality from ML potentials as a failure alarm for emulators",
+      "related": [
+        "MAT-49-36",
+        "MAT-49-33"
+      ]
+    },
+    {
+      "id": "MAT-49-33",
+      "refs": [
+        "X20264",
+        "X20500",
+        "X11679",
+        "X20460",
+        "X20497",
+        "X10500",
+        "K00054"
+      ],
+      "title": "Simulator fidelity and policy capacity are substitutes: structured policies transfer from crude simulations",
+      "card_short": "Fidelity and capacity are substitutes",
+      "card_text": "End-to-end robot policies drop from 77% success in simulation to 23% in real homes, while modular and small structured policies transfer. The conjecture: simulator fidelity and policy capacity act as substitutes, so a more faithful simulator pays off only for policies too unstructured to be robust.",
+      "significance_if_true": "Robotics invests heavily in two routes to closing the simulation-to-reality gap: more faithful simulators (contact, fluids, hydraulic delay) and more expressive learned policies. If these are substitutes rather than complements, effort on one is largely wasted when the other changes: low-capacity structured policies gain little from higher simulator fidelity, and high-capacity policies cannot be rescued by structure alone. This predicts where sim-to-real investment pays off and offers an explanation for why small, modular controllers have transferred more reliably than large end-to-end models across robots.",
+      "conjecture": "In sim-to-real transfer, the real-world gain from increasing simulator fidelity will be an inverse function of policy capacity: near zero for module-structured low-capacity policies and positive for high-capacity end-to-end policies. At equal real-world data budget, a structured low-capacity policy trained in a crude simulator will match or exceed a high-capacity policy trained in the most faithful simulator.",
+      "summary": "A large empirical study of semantic visual navigation across six previously unseen homes found that modular learning worked well in the real world with a 90% success rate, whereas end-to-end learning dropped from 77% in simulation to 23% in reality because of a large image domain gap [1].\n\nThe tension is that structure and fidelity each seem to close the gap. SwarmACB embeds structural constraints into policy learning for robot swarms, arbitrating among predefined behaviour modules rather than learning low-level motor commands; across five collective missions with 20 physical e-puck robots and 250 real-robot runs, smaller, structured policies transferred more reliably than large unconstrained ones [2]. Conversely, higher-fidelity training in simulation has produced real-world successes without human experiments: an exoskeleton controller learned in simulation reduced metabolic rate by 24.3% in walking, 13.1% in running and 15.4% in stair climbing [3], and careful sim-to-real design let a quadrotor pass a rectangular gap with 5-centimetre clearance, tilted up to 90 degrees [4]. A policy trained in simulation transferred to acrobatic manoeuvres on a 5-tonne skid-steer loader with hydraulic actuation [5], and a whole-body physics model of the fruit fly relies on phenomenological fluid and adhesion forces for its realism [6].\n\nThe new claim resolves the tension by making it an interaction: the marginal value of fidelity depends on capacity. Confirmation would be a factorial experiment crossing simulator fidelity with policy capacity on the same task, building on deep networks whose power comes from multi-layer representation learning [7].",
+      "evidence": [
+        {
+          "heading": "End-to-end policies fail where modular ones transfer",
+          "text": "A large-scale empirical study compared classical, modular and end-to-end learning for semantic visual navigation across six homes with no prior maps or instrumentation. Modular learning attained a 90% real-world success rate, whereas end-to-end learning dropped from 77% in simulation to 23% in reality because of a large image domain gap. The authors identified two obstacles for simulators as benchmarks: a sim-to-real image gap and a disconnect between sim and real error modes, and concluded that modularity and abstraction in policy design enable transfer [1]."
+        },
+        {
+          "heading": "Structure transfers; so does careful fidelity",
+          "text": "For robot swarms, a multi-agent actor-critic method in which robots arbitrate among predefined reactive behaviour modules transferred successfully from simulation to 20 physical e-puck robots over 250 real-robot runs and five collective missions, outperforming continuous-action baselines; progressively constraining policy architecture, perception and model capacity showed that smaller, structured policies transfer more reliably than large, unconstrained ones [2]. At the other pole, learning in simulation with dynamics-aware musculoskeletal and exoskeleton models produced a controller deployed on a hip exoskeleton that reduced metabolic rate by 24.3%, 13.1% and 15.4% for walking, running and stair climbing without human experiments [3]."
+        },
+        {
+          "heading": "Fidelity in specific, demanding machines",
+          "text": "Reinforcement learning with end-to-end policy distillation in simulation allowed a quadrotor to traverse a rectangular gap at 5-centimetre clearance, tilted up to 90 degrees, without knowing the gap's position, and to servo through a moving gap never seen in training; the authors attribute this to careful sim-to-real design [4]. Policies trained in simulation also transferred to acrobatic manoeuvres on an operational 5-tonne John Deere 332G skid-steer loader whose hydraulic actuation involves fluids, flexible elements and nonlinear delays [5]. A whole-body physics simulation of Drosophila locomotion for walking and flight required phenomenological models for fluid and adhesion forces [6]. Deep networks underlying such policies learn layered representations through backpropagation [7]."
+        }
+      ],
+      "limitations": [
+        "Policy capacity is not a single variable: capacity in perception, memory length and action space may interact with fidelity differently.",
+        "Published successes are selected for transfer; unreported failures of high-fidelity simulators with low-capacity policies could hide an empty interaction.",
+        "A crude simulator may act as a regulariser that happens to match the specific robot, which would not generalise to contact-rich tasks.",
+        "The examples differ in task (navigation, flight, locomotion) and in whether real-world fine-tuning was used, so fidelity and task could be confounded.",
+        "A substitution pattern could reflect optimisation difficulty rather than a principle, and vanish with better training of high-capacity policies."
+      ],
+      "followups": [
+        "In a 2x2 design of simulator fidelity by policy capacity on one task, such as the e-puck swarm missions, does the fidelity effect vanish for module-structured policies?",
+        "Can the transfer gap be predicted before deployment from a policy-complexity measure such as effective parameter count?",
+        "Does a small amount of real-world data reverse the ranking between structured low-fidelity and unstructured high-fidelity policies?",
+        "Would a hybrid that uses structured behaviour modules inside a high-fidelity simulator transfer worse than either alone?"
+      ],
+      "data_sources": [
+        "The six-home navigation dataset and simulator of the semantic-navigation study.",
+        "The SwarmACB simulator, behaviour-module policies and logs of the 250 real-robot runs with 20 e-puck robots.",
+        "Musculoskeletal and exoskeleton simulation models and metabolic measurements from the hip-exoskeleton study.",
+        "The open-source whole-body Drosophila physics model and its walking and flight trajectories."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "sim-to-real",
+        "robot learning",
+        "simulation fidelity",
+        "reinforcement learning",
+        "control"
+      ],
+      "related": [
+        "MAT-49-32"
+      ]
+    },
+    {
+      "id": "MAT-49-34",
+      "refs": [
+        "T00904",
+        "G00215",
+        "X18190",
+        "R01231",
+        "R01216",
+        "R00041"
+      ],
+      "title": "Generative synthetic medical data concentrate privacy risk in patients with rare phenotypes",
+      "card_short": "Who gets memorised in synthetic data",
+      "card_text": "Latent diffusion models trained on patient imaging reproduce individual scans: roughly 37% of patient data were detected as memorised and most synthetic samples were copies. The conjecture: this risk is far higher for rare conditions than for common ones, so aggregate privacy audits understate harm.",
+      "significance_if_true": "Synthetic data are promoted as the privacy-safe substitute for sharing medical records and genomes. An aggregate memorisation rate hides who is exposed. If the patients whose data are copied are those with rare conditions, the very patients synthetic data are meant to represent and who cannot hide among many similar records, then current audits and mitigations certify the wrong thing. This turns a technical privacy metric into a question of subgroup equity, and predicts which releases need formal differential privacy.",
+      "conjecture": "In generative models that produce synthetic medical images or genomes without differential privacy, the per-patient copy rate will decrease with phenotype prevalence: copy rates for the rarest diagnoses will exceed the overall 37.2% patient-level and 68.7% sample-level memorisation detected in the published imaging audit. Sample-level mitigations will lower aggregate rates without removing the rare-stratum excess.",
+      "summary": "Dar and colleagues assessed memorisation in unconditional latent diffusion models trained on several datasets for synthetic medical imaging. Using self-supervised copy detection they found that about 37.2% of patient data were detected as memorised and 68.7% of synthetic samples were identified as copies of patient data. Latent diffusion models were more susceptible to memorisation than autoencoders and generative adversarial networks despite better synthesis quality; augmentation, small architecture size and larger datasets reduced memorisation, while overtraining increased it [1].\n\nPrivacy-preserving alternatives exist for other data types. OncoGAN combines adversarial networks and variational autoencoders to generate synthetic cancer genomes that reproduce somatic mutations, copy number alterations and structural variants across cancer types, reflect tumour-specific mutational signatures and preserve donor privacy, with fidelity validated by DeepTumour [2]. PPML-Omics is a decentralised differentially private federated learning method examined with privacy-attack experiments in omic data and carrying a theoretical guarantee [3]. Reviews note cryptic leakage during functional-genomics processing [4], the need for legal and technical safeguards [5], and missing standards for privacy and quality assurance in synthetic cancer data [6].\n\nWhat is new is the prediction that memorisation is not distributed evenly across patients. Rare phenotypes occupy low-density regions where a generative model must store rather than interpolate, while differential privacy bounds each record independently. The confirming observation is a stratified copy-detection analysis in which the rate falls monotonically with diagnosis prevalence.",
+      "evidence": [
+        {
+          "heading": "Memorisation rates in patient imaging diffusion models",
+          "text": "Unconditional latent diffusion models trained on several datasets for synthetic medical imaging showed a high degree of patient data memorisation, detected by a self-supervised copy-detection approach: approximately 37.2% of patient data were detected as memorised and 68.7% of synthetic samples were identified as patient data copies. Latent diffusion models were more susceptible to memorisation than autoencoders and generative adversarial networks, while outperforming them in synthesis quality. Training-time augmentation, small architecture size and increasing dataset size reduced memorisation, whereas overtraining enhanced it [1]. These figures are reported at cohort and dataset level, not by patient rarity."
+        },
+        {
+          "heading": "Synthetic genomes and differentially private alternatives",
+          "text": "OncoGAN combines adversarial networks and variational autoencoders to create synthetic cancer genomes that reproduce somatic mutations, copy number alterations and structural variants across cancer types, reflect tumour-specific mutational signatures and positional mutation patterns, and preserve donor privacy; fidelity was validated with DeepTumour, and augmenting training data with synthetic genomes improved DeepTumour's accuracy [2]. PPML-Omics is a decentralised differentially private federated learning algorithm applied to three sequencing technologies and three deep-learning tasks; attack experiments were used to examine privacy breaches, and it outperformed comparison methods at the same privacy guarantee with a theoretical proof [3]."
+        },
+        {
+          "heading": "Leakage along the genomic processing pipeline",
+          "text": "Functional genomics data pose privacy challenges analogous to those for genetic variant data, plus unique risks from cryptic information leakage during processing and summarisation from raw reads to derived quantities such as gene expression values [4]. A review of genomic data privacy appraises existing and emerging threats across health care, research and direct-to-consumer sectors and how legal and technical safeguards mitigate them [5]. A review of AI-generated synthetic data for cancer research and trials notes that replicating statistical properties and intervariable relationships can supplement or substitute for real data, but that standardisation in training-data selection, model evaluation, bias mitigation, privacy preservation and quality assurance remains a major challenge [6]. None of these safeguards is prevalence-aware."
+        }
+      ],
+      "limitations": [
+        "Rarity in diagnosis may coincide with smaller or noisier datasets, so the mechanism could be dataset size rather than phenotype prevalence as such.",
+        "The copy-detection method is self-supervised and may flag near-duplicates of common anatomy as copies, which would bias against rare presentations rather than prove exposure.",
+        "Memorisation measured on unconditional diffusion models may not extend to the conditional or fine-tuned models that dominate clinical use.",
+        "Rare conditions are partly identifiable from the abnormality itself, so privacy risk for rare patients may be high regardless of synthetic releases.",
+        "A stratified audit needs oracle membership information, and the training datasets may not be releasable for reanalysis by rarity."
+      ],
+      "followups": [
+        "Does the copy-detection rate rise monotonically with diagnostic rarity across the imaging datasets used in the memorisation audit?",
+        "Does adding differential privacy to diffusion training remove the excess risk for the rarest diagnoses, and at what cost to synthesis quality?",
+        "Is the excess driven by dataset size or by the low density of rare phenotypes in the learned distribution?",
+        "Do synthetic cancer genomes from OncoGAN show the same rare-tumour concentration of donor-specific sequences?"
+      ],
+      "data_sources": [
+        "The patient imaging datasets and trained latent diffusion models released with the memorisation audit of Dar et al.",
+        "The Cancer Imaging Archive (TCIA), providing multi-institution radiology images with diagnosis labels for rarity stratification.",
+        "TCGA and ICGC somatic mutation, copy number and structural variant calls for synthetic cancer-genome analyses.",
+        "The OncoGAN synthetic cancer genome dataset and the DeepTumour validation pipeline."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "synthetic data",
+        "generative models",
+        "privacy",
+        "memorisation",
+        "health equity"
+      ]
+    },
+    {
+      "id": "MAT-49-35",
+      "refs": [
+        "H00449",
+        "X18060",
+        "X18547",
+        "X05623",
+        "X04655",
+        "H00516"
+      ],
+      "title": "Belief heterogeneity supplies the noise that decides whether long ties speed or slow contagion",
+      "card_short": "Noise and the sign of long-tie effects",
+      "card_text": "Minor noise in threshold contagion flips long ties from slowing to speeding adoption. The conjecture: this noise is endogenous, arising from heterogeneity in the beliefs of interacting agents, so the sign of the long-tie effect is predictable from measured belief diversity.",
+      "significance_if_true": "Whether long-range connections speed or slow the spread of behaviours is a central question for public health, marketing and platform design, and standard models gave contradictory answers until noise was shown to reverse the effect. If the relevant noise is a measurable property of a population's beliefs rather than a free parameter, the sign of the effect becomes estimable before an intervention: the same rewiring policy could help in a heterogeneous population and hurt in a homogeneous one. That would connect cognitive theories of belief change to network-level contagion predictions.",
+      "conjecture": "In threshold models of behavioural contagion, the below-threshold adoption noise that flips the effect of long ties from slowing to accelerating spread is generated endogenously by belief heterogeneity in belief networks. Effective noise will rise with measured belief diversity and fall with reinforcement strength, so the sign of the long-tie effect will be predicted by an independent belief-heterogeneity index.",
+      "summary": "In standard biological contagion models, random rewiring that makes ties longer accelerates spread, but threshold-based contagion, such as adoption of innovations in games of strategic complementarity, had been argued to spread better on clustered than on randomly rewired networks. Eckles and colleagues showed that a small probability of adoption below the threshold is enough for random rewiring to accelerate noisy threshold-based contagion, verified in simulations of empirical networks and robust to partial rewiring, reversible adoption and high-dimensional lattices [1]. Aiyappa and colleagues showed that simple and complex contagion can arise organically from a model of interacting beliefs, which also explains how resistance arises from cognitive mechanisms [2].\n\nWhat is new is the claim that the noise parameter is not free. If noise comes from heterogeneity in how strongly individuals hold beliefs, the statistical physics of noisy threshold models and the cognitive science of belief networks measure the same quantity. Suicide-contagion modelling offers an empirical setting: a validated model-inference system quantified contagion after the celebrity deaths of Robin Williams and of Kate Spade and Anthony Bourdain, showing large transient rises in contagion contact rates [3]. Spatial causal inference [4], statistically grounded network-science methodology [5] and agent-based models of behaviour change [6] give tools to estimate coupling between spread and network structure.\n\nThe confirming observation is a simulation on rewired lattices and empirical networks in which noise generated by belief-network dynamics predicts the sign of the long-tie effect; falsification is a belief-network model whose noise lies on the wrong side of the reversal.",
+      "evidence": [
+        {
+          "heading": "The long-tie effect reverses with small adoption noise",
+          "text": "In models of biological contagion, interventions that randomly rewire edges, making ties longer, accelerate spread, whereas work on threshold-based contagion argued that highly clustered networks facilitate spread of behaviours governed by strategic complementarity. Eckles and colleagues analysed spread over circular lattices with rewired edges and showed that a small probability of adoption below the threshold probability is enough to ensure that random rewiring accelerates a noisy threshold-based contagion. The conclusion was verified in simulations of empirical networks and held with partial but frequent rewiring, with reversible but infrequently reversed adoption, and in high-dimensional lattices [1]."
+        },
+        {
+          "heading": "Belief networks generate simple and complex contagion",
+          "text": "Aiyappa and colleagues proposed a model of interacting beliefs from which both simple and complex contagion dynamics arise organically, rather than being imposed a priori. The model elucidates how a fundamental mechanism of complex contagion, resistance, can come about from cognitive mechanisms, at a time when empirical evidence indicates that a social system can exhibit a spectrum of contagion dynamics, from simple to complex, simultaneously [2]. In this view the threshold and the probability of acting below it are outputs of how beliefs interact, which gives a candidate endogenous source for the noise that Eckles and colleagues found to flip the long-tie effect [1,2]."
+        },
+        {
+          "heading": "Empirical contagion and network inference methods",
+          "text": "A model-inference system for suicide ideation and death quantified contagion in the United States associated with two prominent celebrity suicide events, the death of Robin Williams in 2014 and the deaths of Kate Spade and Anthony Bourdain three days apart in 2018; both produced large transient increases in suicide contagion contact rates and a period of elevated suicidal ideation in the general population [3]. Geographical convergent cross mapping was developed to detect causal links from cross-sectional spatial data, including weak to moderate causation where correlation is not significant [4]. A granular agent-based model showed that behaviour change from fear of infection and mandated interventions produce a comparable health-economy trade-off [6]."
+        },
+        {
+          "heading": "Simulation practice in network science",
+          "text": "A community position argues that theory and application in network science often develop in isolation, risking a disconnect between methodological advances and practice, and endorses statistically grounded methodologies that explain observational data with generative models and handle intrinsic uncertainty [5]. Simulated contagion experiments are a case in point: they are typically run with a fixed, assumed noise level. Testing whether belief heterogeneity supplies the noise requires pairing belief-network simulations with the rewired-lattice design [1,2] and estimating the effective below-threshold adoption probability directly from simulated agent states."
+        }
+      ],
+      "limitations": [
+        "The reversal was established on lattices and rewired networks with stylised threshold rules; belief-network dynamics may produce correlated or time-varying noise that acts differently from independent noise.",
+        "Belief heterogeneity could be confounded with network heterogeneity: populations with diverse beliefs may also have different tie structures.",
+        "Survey-based belief-heterogeneity indices may not match the belief states that drive an agent's threshold at the moment of adoption.",
+        "Empirical contagion settings are observational and ethically sensitive, so a sign reversal in them cannot be manipulated experimentally.",
+        "Resistance and noise may be two sides of one mechanism, making the predicted monotonic relation between heterogeneity and noise hard to identify in a single population."
+      ],
+      "followups": [
+        "What effective below-threshold adoption probability does a weighted belief network generate as a function of belief heterogeneity and reinforcement strength?",
+        "In rewired-lattice simulations driven by belief-network agents, does the association between long ties and spreading rate change sign at the heterogeneity predicted from the effective noise?",
+        "Can the noise level be estimated from adoption data around real contagion events?",
+        "Would an intervention that reduces belief heterogeneity, by increasing certainty, flip the sign of the long-tie effect?"
+      ],
+      "data_sources": [
+        "Code and simulation outputs for rewired circular-lattice threshold models and empirical networks.",
+        "Code, parameters and simulated outputs of the weighted belief-network model.",
+        "US national suicide mortality and ideation series used by the contagion model-inference system.",
+        "Empirical adoption and behaviour datasets used in agent-based models of behavioural change."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "network science",
+        "contagion",
+        "threshold models",
+        "belief dynamics",
+        "simulation"
+      ],
+      "bridge": "Cognitive science: belief heterogeneity supplies the noise that sets rewiring sign",
+      "related": [
+        "MAT-49-30"
+      ]
+    },
+    {
+      "id": "MAT-49-36",
+      "refs": [
+        "X11048",
+        "X25312",
+        "X10379",
+        "X08546",
+        "X17887",
+        "X19012",
+        "X19114",
+        "X05623"
+      ],
+      "title": "Machine-learning weather emulators lose their skill advantage outside the training climate",
+      "card_short": "Emulators outside the training climate",
+      "card_text": "Learned weather models now beat physics ensembles in minutes and are being considered for counterfactual climates. The conjecture: their skill is supported only where the training reanalysis has analogues, so under perturbed-climate boundary conditions the advantage shrinks and can reverse.",
+      "significance_if_true": "Event attribution and climate-risk assessment rely on simulating counterfactual worlds, such as a heatwave without climate change or a future warmer climate, usually with physics-based models. Trained emulators are orders of magnitude cheaper and already competitive for forecasting. If their accuracy is a property of support in the training climate, using them for counterfactual simulation would yield confidently wrong attributions. A positivity diagnostic, borrowed from causal inference, would indicate when an emulator may stand in for a physical model.",
+      "conjecture": "The skill advantage of machine-learning weather emulators over physics-based ensembles is confined to the climate space sampled by the training reanalysis. In counterfactual climates (pre-industrial, perturbed sea-surface temperatures, elevated carbon dioxide), emulator error relative to physics ensembles will grow with a support-overlap statistic, and the advantage will reverse first.",
+      "summary": "GraphCast predicts hundreds of variables for 10 days at 0.25 degrees in under a minute and outperforms the most accurate operational deterministic systems on 90% of 1,380 verification targets [2]. GenCast produces stochastic 15-day global ensembles in 8 minutes and has greater skill than the ECMWF ensemble on 97.2% of 1,320 targets [1]. Aurora, trained on more than one million hours of geophysical data, outperforms operational forecasts for air quality, ocean waves and tropical cyclone tracks [3]. FuXi-ENS outperforms the ECMWF ensemble on continuous ranked probability score and Brier score [7].\n\nThese claims are evaluated against reanalysis-derived targets from the recent climate. Attribution studies simulate the same event in present, preindustrial and future worlds: an attribution of the 2021 British Columbia heatwave attributed 11 to 15% of observed mortality to climate change, with 16 to 31% under a future counterfactual [6]. Global storm-resolving models run multiyear perturbed sea-surface-temperature and carbon dioxide simulations whose climate sensitivity and radiative forcing can differ from conventional models; assessing such simulations versus conventional models has become a research frontier [5]. Emulators also lose skill on longer horizons: subseasonal skill drops sharply 2 to 6 weeks ahead, and probabilistic bias correction doubled the subseasonal skill of ECMWF's AI forecasting system [4].\n\nThe new claim treats counterfactual climate as a missing-support problem; the diagnostic is an overlap statistic between the target climate state and the training reanalysis. Spatial causal inference methods exist for earth-system data [8]. Confirmation would be an evaluation of an emulator on perturbed-climate simulations in which error tracks the overlap statistic.",
+      "evidence": [
+        {
+          "heading": "Emulators outperform physics ensembles on reanalysis",
+          "text": "GraphCast predicts hundreds of weather variables for the next 10 days at 0.25-degree resolution globally in under one minute and significantly outperforms the most accurate operational deterministic systems on 90% of 1,380 verification targets, with better severe-event prediction including tropical cyclones, atmospheric rivers and extreme temperatures [2]. GenCast generates stochastic 15-day global forecasts at 0.25-degree resolution for more than 80 surface and atmospheric variables in 8 minutes and has greater skill than the ECMWF ensemble on 97.2% of 1,320 targets, with better prediction of extreme weather, tropical cyclone tracks and wind power production [1]. Aurora, trained on more than one million hours of geophysical data, outperforms operational forecasts for air quality, ocean waves, tropical cyclone tracks and high-resolution weather at orders of magnitude lower computational cost [3]."
+        },
+        {
+          "heading": "Skill loss at longer horizons and model bias",
+          "text": "Model skill drops sharply at subseasonal timescales of 2 to 6 weeks ahead because of compounding errors, systemic model biases and the chaotic nature of the atmosphere. A probabilistic bias-correction framework that learns to correct historical probabilistic forecasts substantially reduced systematic error, doubling the modest subseasonal skill of ECMWF's AI forecasting system and improving the operationally debiased dynamical model for 91% of pressure, 92% of temperature and 98% of precipitation targets [4]. FuXi-ENS, a variational-autoencoder ensemble model trained with a CRPS and KL-divergence loss, outperformed the ECMWF ensemble on CRPS and Brier score for 6-hourly 15-day forecasts [7]."
+        },
+        {
+          "heading": "Counterfactual climates use physics, not emulators",
+          "text": "Multiyear global storm-resolving model simulations with perturbed sea-surface temperatures or carbon dioxide concentrations found climate sensitivity within the range of conventional models but on the lower end, carbon dioxide radiative forcing higher than conventional models, and relative humidity changes similar to conventional models [5]. Using a weather forecast model to simulate the 2021 British Columbia heatwave as a present-day forecast, a preindustrial counterfactual and a future counterfactual, a forecast-attribution study estimated that 11 to 15% of observed human mortality was attributable to climate change, rising to 16 to 31% for a future counterfactual [6]. Geographical convergent cross mapping was developed to infer causation from cross-sectional earth-system data where temporal models are limited [8]. None of these counterfactual evaluations uses a trained emulator."
+        }
+      ],
+      "limitations": [
+        "Emulators could be trained or fine-tuned on climate-model output, including perturbed-climate runs, which would extend their support and weaken the predicted reversal.",
+        "A support-overlap statistic is only as good as the climate-state representation; reanalysis variability such as El Nino may supply analogues that make the bound loose.",
+        "Physics ensembles themselves have biases in perturbed climates, so error relative to physics is not error relative to truth.",
+        "Mean-state skill may degrade less than skill on extremes, so the reversal may appear first in tail-event metrics.",
+        "Emulators are evaluated on reanalysis targets that include data assimilation, which may flatter them in ways that do not carry over to free-running climate simulations."
+      ],
+      "followups": [
+        "Does emulator error against a storm-resolving perturbed-climate simulation increase with an overlap statistic computed between the target climate and the training reanalysis?",
+        "At what warming level or carbon dioxide perturbation does the emulator's skill advantage over the physics ensemble disappear?",
+        "Can fine-tuning on a small number of perturbed-climate simulations restore skill, and how much simulation is needed?",
+        "Would an overlap-gated ensemble that routes unsupported states to a physics model outperform either model alone for attribution?"
+      ],
+      "data_sources": [
+        "ERA5 reanalysis and the verification targets used to train and evaluate GraphCast and GenCast.",
+        "Perturbed sea-surface-temperature and carbon dioxide simulations from global storm-resolving climate models.",
+        "Counterfactual heatwave attribution simulation outputs (present, preindustrial, future) used for mortality attribution.",
+        "Subseasonal hindcast archives from ECMWF used for bias correction and skill evaluation."
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "machine-learning emulators",
+        "weather forecasting",
+        "climate attribution",
+        "out-of-distribution",
+        "simulation"
+      ],
+      "bridge": "Causal positivity/overlap: emulators hold only where the training climate has support",
+      "related": [
+        "MAT-49-32"
+      ]
+    }
+  ]
+}

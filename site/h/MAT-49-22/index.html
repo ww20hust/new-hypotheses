@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tail retention and patient memorisation are coupled in generative medical imaging · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Generative models that keep distribution tails under recursive training must place mass on individual records, so tail coverage and copy-detection memorisation should rise together; interventions that lower memorisation should accelerate collapse, and overtraining that raises it should delay collaps">
+<meta property="og:title" content="Tail retention and patient memorisation are coupled in generative medical imaging · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-22/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-22</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Tail retention and patient memorisation are coupled in generative medical imaging</h1>
+      <p class="lede">Generative models that keep distribution tails under recursive training must place mass on individual records, so tail coverage and copy-detection memorisation should rise together; interventions that lower memorisation should accelerate collapse, and overtraining that raises it should delay collapse.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Regulators and hospitals increasingly propose synthetic medical images as privacy-preserving substitutes for real data, and the same providers feed generative models with synthetic data at scale. If the tendency to reproduce distribution tails and the tendency to copy individual patients are two faces of one density-estimation axis, then privacy audits and model-collapse audits measure the same underlying quantity. Policies that demand low memorisation rates would then predict faster degradation of synthetic training pipelines, and a quantifiable frontier would let both risks be traded explicitly rather than assumed to be independently minimisable.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-22</span>In generative models trained on medical images, training-record memorisation (copy detection) and retention of distribution tails under recursive training should be positively coupled: interventions that lower memorisation (augmentation, smaller capacity, more data) should accelerate tail loss across synthetic generations, and overtraining that raises memorisation should delay it.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Shumailov et al. showed that indiscriminate use of model-generated content in training causes irreversible defects in which the tails of the original content distribution disappear, an effect they call model collapse and demonstrate for large language models, variational autoencoders and Gaussian mixture models <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p>
+<p>Medical image synthesis shows the opposite failure. Unconditional latent diffusion models memorised about 37.2% of patient data, and 68.7% of synthetic samples were identified as patient data copies; diffusion models were more susceptible than autoencoders and GANs yet had higher synthesis quality, augmentation, smaller architecture and larger datasets reduced memorisation, and overtraining enhanced it <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Patient-level membership inference can reach near-perfect success for individual patients even when aggregate attack performance is near chance, and high-risk patients become more numerous as model capacity rises <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Yet synthetic data can work: a retinal foundation model pretrained on about one million synthetic images and only 16.7% of the 904,170 real fundus images matched or exceeded RETFound on nine public datasets <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and RNA-conditioned diffusion generated whole-slide image tiles that improved downstream models <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>The hypothesis links the two. Both tail loss under recursion and record-level memorisation depend on how sharply probability mass concentrates on individual training records: a model that spreads mass over the empirical support keeps tails but copies records, whereas a smoother or lower-capacity model loses tails without copying. The interventions in <a class="cite" href="#ref-2" data-ref="ref-2">2</a> should therefore trade privacy against collapse protection.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Model collapse removes distribution tails</span></summary><div class="ev-body"><div class="prose"><p>When models were trained on text they had themselves produced, Shumailov et al. found irreversible defects in which tails of the original content distribution disappear, and showed that the effect occurs in large language models, variational autoencoders and Gaussian mixture models. They portrayed it as a general property of learned generative models and argued that genuine human data will become more valuable as model-generated content spreads <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Memorisation in medical latent diffusion models</span></summary><div class="ev-body"><div class="prose"><p>Using a self-supervised copy-detection approach, Dar et al. detected about 37.2% of patient data as memorised and identified 68.7% of synthetic samples as copies of patient data across their imaging datasets. Latent diffusion models memorised more than autoencoders and generative adversarial networks while achieving higher synthesis quality; augmentation during training, smaller architecture size and larger datasets reduced memorisation, and overtraining enhanced it <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Synthetic pretraining that works</span></summary><div class="ev-body"><div class="prose"><p>A retinal foundation model pretrained first on about one million synthetic retinal images and then on only 16.7% of the 904,170 real-world fundus images required by RETFound performed as well or better than RETFound across nine public datasets and four diagnostic tasks; for diabetic-retinopathy grading it used 40% of the expert-annotated training data. The strategy also generalised to tuberculosis detection on chest radiographs <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Cascaded diffusion models generated whole-slide image tiles from RNA-sequencing profiles that preserved cell-type composition and improved models pretrained on them <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Concentrated, capacity-dependent privacy risk</span></summary><div class="ev-body"><div class="prose"><p>A patient-level audit found that membership inference attacks could achieve near-perfect success for individual patients even when aggregate performance was close to random guessing; the number of patients with high attack success increased substantially with model capacity, and under-represented groups by disease status, self-reported race, insurance, sex or imaging protocol faced disproportionately high attack success <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The clinical-imaging deep-learning tradition established by a single CNN trained end-to-end on 129,450 clinical images across 2,032 diseases and tested against 21 board-certified dermatologists <a class="cite" href="#ref-5" data-ref="ref-5">5</a> is the lineage to which current generative medical models belong.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Collapse has been demonstrated for text and simple generative models [1]; whether the same tail loss appears in latent diffusion for images with augmented training is inferred rather than shown.</li><li>Tail retention is not quality: a model may keep macro-level class frequencies while losing within-class diversity, so the coupling may be weaker for conditional models than the hypothesis assumes.</li><li>Augmentation reduces memorisation [2] but also enlarges effective data; its net effect on recursive tail loss could be negative, so intervention contrasts must be tested across a factorial design rather than by single-variable comparisons.</li><li>Patient-level privacy audits [6] and copy detection [2] measure different constructs, membership inference versus near-duplicate generation, and their coupling may not be monotone across datasets with different patient-record multiplicity.</li><li>Data size is confounded with patient diversity in clinical datasets: adding more images from the same patients could raise memorisation while doing little for tails.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Run a factorial sweep (augmentation x model capacity x dataset size x epochs) on a public chest-radiograph or fundus dataset, measuring copy-detection memorisation and held-out tail coverage on rare findings for each setting.</li><li>Perform recursive-generation experiments in the style of [1] on the same checkpoints and test whether generations-to-tail-loss is longer for higher-memorisation models.</li><li>Test whether conditional or label-aware generation [3] breaks the coupling by preserving class tails without record-level copying.</li><li>Quantify a per-record mass-concentration index and test whether it mediates the association in both directions.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Public chest-radiograph datasets such as MIMIC-CXR, CheXpert and NIH ChestX-ray14 for diffusion training and copy detection</span></li><li><span>Retinal fundus datasets used in RETFound evaluations, including the nine public datasets cited in [3]</span></li><li><span>TCGA and TCIA whole-slide images for RNA-conditioned tile generation [4]</span></li><li><span>Open checkpoints and training code for latent diffusion models on medical images [2]</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">AI models collapse when trained on recursively generated data</span> <span class="rm">Shumailov I, Shumaylov Z, Zhao Y et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-07566-y" rel="noopener">doi:10.1038/s41586-024-07566-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39048682/" rel="noopener">PMID 39048682</a></li><li id="ref-2"><span class="rt">Unconditional latent diffusion models memorize patient imaging data</span> <span class="rm">Dar SUH, Seyfarth M, Ayx I et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01468-8" rel="noopener">doi:10.1038/s41551-025-01468-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40790276/" rel="noopener">PMID 40790276</a></li><li id="ref-3"><span class="rt">A data-efficient strategy for building high-performing medical foundation models</span> <span class="rm">Sun Y, Tan W, Gu Z et al. · <em>Nature biomedical engineering</em> · 2025.</span> <a href="https://doi.org/10.1038/s41551-025-01365-0" rel="noopener">doi:10.1038/s41551-025-01365-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40044818/" rel="noopener">PMID 40044818</a></li><li id="ref-4"><span class="rt">Generation of synthetic whole-slide image tiles of tumours from RNA-sequencing data via cascaded diffusion models</span> <span class="rm">Carrillo-Perez F, Pizurica M, Zheng Y et al. · <em>Nature biomedical engineering</em> · 2025.</span> <a href="https://doi.org/10.1038/s41551-024-01193-8" rel="noopener">doi:10.1038/s41551-024-01193-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38514775/" rel="noopener">PMID 38514775</a></li><li id="ref-5" class="classic"><span class="rt">Dermatologist-level classification of skin cancer with deep neural networks.</span> <span class="rm">Esteva A, Kuprel B, Novoa RA et al. · <em>Nature</em> · 2017.</span> <a href="https://doi.org/10.1038/nature21056" rel="noopener">doi:10.1038/nature21056</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28117445/" rel="noopener">PMID 28117445</a></li><li id="ref-6"><span class="rt">Disparate privacy risks from medical AI</span> <span class="rm">Knolle MA, Menten MJ, Jungmann F et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10688-0" rel="noopener">doi:10.1038/s41586-026-10688-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42343130/" rel="noopener">PMID 42343130</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>generative models</span><span>model collapse</span><span>memorisation</span><span>medical imaging</span><span>privacy</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-23/index.html"><span class="no">MAT-49-23</span><span class="rt">Leakage-inflated benchmark gains are predicted by the effective fraction of novel test items</span></a><a class="f-mat" href="../MAT-49-21/index.html"><span class="no">MAT-49-21</span><span class="rt">Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale</span></a><a class="f-mat" href="../MAT-49-24/index.html"><span class="no">MAT-49-24</span><span class="rt">Transformers acquire human-like curriculum benefits only in the rich feature-learning regime</span></a><a class="f-mat" href="../MAT-49-20/index.html"><span class="no">MAT-49-20</span><span class="rt">Loss of plasticity in continual deep learning is presaged by collapse of the average gradient outer product</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-21/index.html"><span class="dir">← Previous</span><span class="ttl">Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale</span></a>
+      <a class="next" href="../MAT-49-23/index.html"><span class="dir">Next →</span><span class="ttl">Leakage-inflated benchmark gains are predicted by the effective fraction of novel test items</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

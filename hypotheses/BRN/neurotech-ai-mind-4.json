@@ -278,68 +278,74 @@
     {
       "id": "BRN-30-32",
       "refs": [
-        "M03996",
-        "N00787",
-        "N00411",
-        "N00070",
-        "T01087",
-        "N01981",
-        "N02756",
-        "N00059",
-        "H00061"
+        "N00211",
+        "N00781",
+        "N00944",
+        "H00046",
+        "N00001",
+        "N00609",
+        "N01658",
+        "N01332",
+        "N00250"
       ],
-      "title": "A motor-intent consent bit in motor cortex can gate decoders of inner speech",
-      "card_short": "Motor intent as consent gate for BCIs",
-      "card_text": "Speech brain-computer interfaces can decode inner speech. Because attempted and imagined speech differ along a distinct motor-intent dimension, requiring that signal as an unlock condition would make private thought decodable only on the user's intent.",
-      "significance_if_true": "Speech neuroprostheses are approaching real-time decoding of attempted and even free-form inner speech, raising the prospect that the same implant could read private thought without the user's wish. Legal and ethical proposals for mental privacy rely on consent, which is hard to verify. If motor intent is a separable signal that accompanies attempted speech but not covert thought, it can be turned into an engineering safeguard: a decoder that stays locked unless the user generates that signal. The idea shifts the neuroethics debate from trusting developers to making the device architecture enforce the boundary.",
-      "conjecture": "Attempted and covertly imagined speech differ along a low-dimensional motor-intent axis in motor cortex that is separable trial by trial; a decoder gated on this axis as a consent bit will unlock only when motor intent is present, with few false unlocks during distractor tasks such as counting or recall and with decoding that follows the user's intended onset.",
-      "summary": "Invasive speech neuroprostheses decode imagined and attempted speech from motor cortex. Kunz et al. recorded multi-unit activity in four participants: inner speech was robustly represented in motor cortex and imagined sentences were decoded in real time, highly correlated with attempted speech, but a separate neural motor-intent dimension distinguished them. Some free-form inner speech was decodable during sequence-recall and counting tasks, and the authors propose strategies that stop speech BCIs decoding private inner speech [1]. Streaming decoders synthesise speech from surface recordings in 80-ms increments in a paralysed participant and generalise to silent-speech interfaces [3], and one implant can simultaneously decode speech and gestures [4].\n\nBy contrast, the non-invasive semantic decoder of Tang et al. reconstructs perceived speech, imagined speech and silent videos, and required subject cooperation to train and apply [2]. Whether that is a safeguard or a technical limitation is open. I propose to turn the motor-intent dimension into a permission bit in the decoder.\n\nThis predicts that motor intent is a stable, low-dimensional signal; is absent or weak when inner speech occurs spontaneously during counting or recall; and that gated decoders lose little accuracy in intended use while failing to decode covert thought. It aligns with calls to treat neurotechnology as a socio-technical challenge [7] and with arguments that protections must cover inferred mental states, not only neural data [6]; shared articulatory codes across languages [5] and distinct planning and execution processes [8,9] suggest the gate acts on a speech-motor state independent of language.",
+      "title": "Cross-subject fMRI decoders of mental states fail where network topography is idiosyncratic",
+      "card_short": "Topography bounds decoder transfer",
+      "card_text": "Some fMRI mental-state decoders transfer to new people and some do not. Cross-subject accuracy should be bounded by the topographic variability of the cortex carrying the weights: evoked states read invariant cortex and transfer; spontaneous states read idiosyncratic association cortex and need individual alignment.",
+      "significance_if_true": "Mental-state decoders are the main translational promise of neuroimaging: a classifier trained on a few participants is meant to read pain, affect or ongoing thought in a new patient. If transfer is bounded by individual differences in network topography, reported cross-subject accuracies measure a property of the state as much as of the decoder, and some failures to replicate can be predicted from a variability map before any data are collected. Clinically, this specifies which states need expensive within-person precision training and which can rely on population models; for neuroethics, it marks which mental states are readable from shared cortical organisation rather than from a person's idiosyncratic wiring.",
+      "conjecture": "Cross-subject generalisation of an fMRI mental-state decoder is bounded by the topographic variability of the cortex carrying its weights: decoders for evoked states, loading on invariant cortex, transfer to new individuals near within-person accuracy, whereas decoders for spontaneous states, loading on idiosyncratic association cortex, lose most accuracy unless aligned to precision network maps.",
+      "summary": "fMRI decoders claim to read internal states such as spontaneous pain or ongoing thought, but their value depends on transfer to new people. Lee et al. trained personalized decoders on precision fMRI from two people with chronic pain over half a year: they tracked spontaneous pain across sessions and runs, yet each relied on individually unique features and did not generalize across participants [1]. Orbitofrontal power likewise predicted chronic pain within four individuals, through sustained changes distinct from acute pain [2].\n\nOther decoders transfer: models of generalized negative affect across mechanical pain, thermal pain, aversive sounds and images predicted it in independent samples [3], and neuromarkers of ongoing thought generalized to 908 unseen Human Connectome Project participants [4]. Precision mapping suggests a boundary: people share a core network topography but differ most in association cortex [5], invariant regions are the most reproducible substrate for brain-wide association [6], and idiosyncratic architecture persists across task states [7].\n\nI propose that transfer is bounded by the topographic variability of the cortex carrying the decoder's weights: evoked states load on invariant cortex and should transfer nearly without loss, whereas spontaneous states load on idiosyncratic association cortex and should lose most accuracy unless aligned to each person's precision maps. Confirmation: weight-map overlap with a variability map predicts cross-subject loss [8], and alignment closes the gap. Unique weights might instead be vascular: about 40% of task voxels, especially in default-mode cortex, show BOLD changes opposite to oxygen metabolism [9].",
       "evidence": [
         {
-          "heading": "Inner speech is decodable, with a motor-intent dimension",
-          "text": "Kunz et al. recorded multi-unit activity from motor cortex in four participants. Inner speech was robustly represented, and imagined sentences were decoded in real time. Its representation was highly correlated with attempted speech, yet the authors identified a neural motor-intent dimension that differentiates the two. Some aspects of free-form inner speech could be decoded during sequence-recall and counting tasks, and the study demonstrated high-fidelity strategies that prevent speech BCIs from decoding private inner speech [1]. The same recordings suggest that intent and content are separable at the neural population level."
+          "heading": "Spontaneous pain decoding is person-specific",
+          "text": "Lee et al. collected precision fMRI over more than half a year from two individuals with chronic pain and built personalized decoders of spontaneous pain. The models tracked fluctuations in pain intensity across sessions, runs and minutes (prediction-outcome r = 0.40-0.61 in participant 1 and 0.51-0.65 in participant 2) and discriminated high- from low-pain states (AUC 0.71-0.87 and 0.76-0.93), improving with more training data, whereas conventional data quantities did not reach significance. Each model relied on individually unique brain features and did not generalize across participants [1]. Intracranial recordings in four people with refractory neuropathic pain agree: chronic pain severity was predicted within individuals from sustained orbitofrontal power changes that differed from the transient patterns of acute, evoked pain [2]."
         },
         {
-          "heading": "Decoders are becoming streaming, multimodal and language-general",
-          "text": "Littlejohn et al. used high-density surface recordings from speech sensorimotor cortex in one participant with severe paralysis and anarthria to drive a streaming speech synthesiser: recurrent neural network transducer models decoded in 80-ms increments, the models implicitly detected speech, could decode continuously, and generalised to other silent-speech interfaces including single-unit recordings and electromyography [3]. A single high-density electrocorticography implant supported simultaneous decoding of speech and gestures in three participants [4]. A bilingual Spanish-English participant with vocal-tract and limb paralysis was decoded into either language without specifying it, through articulatory representations shared across languages [5]."
+          "heading": "Evoked-state models do generalise",
+          "text": "Not all mental-state decoders are person-specific. Čeko et al. modelled negative affect elicited by mechanical pain, thermal pain, aversive sounds and aversive images, each at four intensity levels. Stimulus-type-specific negative affect was largely encoded in early sensory pathways, whereas generalized negative affect was encoded in a distributed set of midline, forebrain, insular and somatosensory regions. Models specifically predicted negative affect rather than general salience or arousal, and accurately predicted negative affect in independent samples [3]. Ke et al. found that thought ratings and topics during rest could be decoded from functional connectivity, and that neuromarkers of these ongoing thoughts generalized to 908 unseen Human Connectome Project participants, where decoded thought patterns predicted positive versus negative trait-level individual differences [4]."
         },
         {
-          "heading": "Cooperation, imagery and the ethics of mental privacy",
-          "text": "Tang et al.'s fMRI decoder reconstructed intelligible word sequences from perceived speech, imagined speech and silent videos, and decoded language separately from several cortical regions; subject cooperation was required to train and to apply it [2]. Speech imagery is proposed to share substrates with speech production, but its spatiotemporal dynamics remain debated [8], and planning and execution of speech involve distinct neural processes [9]. Magee et al. argue that devices already transmit cognitive biometrics and that legal protection limited to neural data is too narrow [6]. Robinson et al. propose integrating neuroethics into the engineering process as a socio-technical challenge [7]."
+          "heading": "Topographic variability concentrates in association cortex",
+          "text": "Precision functional MRI shows that shared and individual features of brain organisation are spatially separable. In 12 children aged 8-12 years scanned 3-12 times each, resting-state connectivity reached within-individual reliability of 0.9 with about 45 minutes of data; children shared a core network topography, and between-individual variability was greatest in association regions, as in adults [5]. The MIDB Precision Brain Atlas, 53,273 individual-specific network maps from more than 9,900 people, showed that regions of high network invariance improved the reproducibility of executive-function statistical maps in brain-wide association compared with group-average parcellations [6]. Idiosyncratic network architecture estimated from task data alone overlapped resting-state networks and persisted across task states [7]."
+        },
+        {
+          "heading": "Person-specific weights may be noise or vascular",
+          "text": "An individual-specific decoder weight need not reflect idiosyncratic cortical topography. The network similarity index shows that the amount of data at which functional connectivity becomes reliable varies across individuals [8], so part of a model's person-specificity may be sampling noise that more or repeated acquisition would remove. Quantitative fMRI also shows that about 40% of voxels with significant task BOLD changes, particularly in the default mode network, had reversed oxygen metabolism; these discordant voxels differed in baseline oxygen extraction fraction and regulated oxygen demand through extraction fraction changes, whereas concordant voxels depended mainly on cerebral blood flow [9]. A spontaneous-state decoder whose weights fall in default-mode or prefrontal voxels could therefore read individual vascular-metabolic properties rather than idiosyncratic wiring."
         }
       ],
       "limitations": [
-        "The motor-intent dimension was identified in participants performing inner speech in a task; spontaneous inner speech during counting had aspects that were decoded without explicit intent [1], which threatens the gate's specificity.",
-        "Motor intent is not a secret key: it may be generated involuntarily by emotion, urges or imagined action, and could be mimicked or produced unintentionally, so false unlocks are possible.",
-        "A gate trades privacy for availability: false negatives would lock out users who need the prosthesis, and intent signals may drift across sessions or with disease progression.",
-        "The neural motor-intent axis was defined by a statistical contrast; its cross-subject and cross-site stability is unknown, and it may reflect effort or attention rather than consent.",
-        "Electromyography and silent-speech interfaces [3] may carry motor commands without cortical intent, offering a bypass."
+        "Topographic variability maps derive mainly from resting-state connectivity; a decoder could read task-evoked representations that are more consistent across people than resting network borders imply.",
+        "The person-specific evidence rests on two participants with precision fMRI [1] and four with intracranial recordings [2]; failure to generalize in such small samples could reflect power rather than a principle.",
+        "Individual weights could arise from measurement quality, motion or the rate at which each person's connectivity becomes reliable [8] rather than from topography, so the conjecture must survive matching for data quantity and site.",
+        "If unique weights in default-mode and prefrontal cortex reflect BOLD-oxygen discordance [9], aligning individuals to network maps would not restore transfer, although quantitative metabolic imaging might.",
+        "Precision alignment requires 45 minutes or more of data per person [5]; if the transfer gain is smaller than that cost, population models will remain preferable for many states."
       ],
       "followups": [
-        "Test whether the motor-intent axis generalises across participants, sessions and languages, and whether classifier confidence on that axis predicts attempts at covert inner speech.",
-        "Run an adversarial challenge with instructed inner speech, counting, recall and emotion-laden silent thought, and measure false-unlock and missed-unlock rates.",
-        "Ask whether gated decoders lose accuracy on attempted speech with typical latency, and how the gate interacts with streaming decoding in 80-ms increments.",
-        "Draft engineering and regulatory standards for consent-gated decoders together with neuroethicists."
+        "For each published state decoder, compute the overlap of its weight map with a between-individual topographic-variability map and test whether that overlap predicts cross-subject accuracy loss across cohorts.",
+        "Align new participants with individual precision network maps and ask what fraction of the cross-subject accuracy gap for spontaneous states is recovered relative to matched non-aligned controls.",
+        "Acquire precision data in the same people across spontaneous and evoked pain, directly comparing within-person and cross-person decoder accuracy on the same cortical features.",
+        "Record quantitative oxygen-metabolism maps alongside, to test whether individually unique decoder features are neural topography or vascular-metabolic."
       ],
       "data_sources": [
-        "BrainGate2 clinical-trial speech-BCI multi-unit motor-cortex recordings [1]",
-        "High-density ECoG speech-neuroprosthesis datasets from the clinical trials of Littlejohn et al. and Brosler et al. [3,4]",
-        "OpenNeuro: speech-imagery and inner-speech EEG and fMRI datasets",
-        "Electromyography and single-unit silent-speech recordings [3]"
+        "Precision fMRI chronic-pain dataset of two individuals scanned over more than half a year [1]",
+        "MIDB Precision Brain Atlas: 53,273 individual-specific network maps from more than 9,900 people [6]",
+        "Human Connectome Project resting-state and task fMRI (n = 1,200), including the 908-participant replication sample [4]",
+        "Ambulatory intracranial pain recordings from four participants with chronic neuropathic pain [2]",
+        "OpenNeuro: precision fMRI datasets with repeated within-person sessions for alignment tests"
       ],
-      "approach": "both",
-      "difficulty": "high",
+      "approach": "dry",
+      "difficulty": "medium",
       "topics": [
-        "inner speech",
-        "brain-computer interface",
-        "speech decoding",
-        "neuroethics",
-        "mental privacy",
-        "motor cortex"
+        "neuroimaging",
+        "decoding",
+        "precision fMRI",
+        "functional topography",
+        "individual differences",
+        "neuroethics"
       ],
-      "bridge": "Security engineering: permission-gated access control (consent bit in the decoder)",
+      "bridge": "AI: domain generalisation, with each individual brain a shifted target domain",
       "related": [
-        "BRN-30-33"
+        "BRN-30-33",
+        "BRN-30-35"
       ]
     },
     {

@@ -1,0 +1,598 @@
+{
+  "chapter": "quantum-photonics-computing",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MAT-45-10",
+      "refs": [
+        "X03538",
+        "X14127",
+        "X11039",
+        "X11096",
+        "X13309",
+        "X08787",
+        "X12522"
+      ],
+      "title": "Mobile leakage on transmon lattices has a critical reset interval set by its branching ratio",
+      "card_short": "Leakage spreads like an epidemic",
+      "card_text": "Leakage into transmon higher levels is mobile: a leaked qubit can seed leakage in neighbours through two-qubit gates. As a contact process, leakage should show a critical reset interval above which it reaches a finite steady density and caps logical error regardless of code distance.",
+      "significance_if_true": "If leakage propagates as a branching process, the cost and schedule of leakage removal become a threshold question rather than an optimisation: resetting every round, as current protocols do [1], may be unnecessary below a critical interval, while skipping one round too many could push a patch across a transition where leakage settles at a finite density that no decoder can absorb. Hardware designers would gain a single measurable number, the reproduction number of leakage, that predicts when below-threshold scaling [3] survives larger lattices. It would also explain why logical error per cycle in small surface codes depends so strongly on whether runs with detected leakage are rejected [2].",
+      "conjecture": "Gate-mediated leakage transport in a transmon array behaves as a contact process whose reproduction number R0 is the ratio of leakage-spreading events per two-qubit gate to leakage removal by decay and reset. When R0 exceeds 1 the steady-state leakage fraction becomes finite and independent of the initial per-qubit leakage rate, so there is a critical reset interval k_c below which logical error per cycle falls exponentially with code distance and above which it saturates.",
+      "summary": "Leakage out of the computational subspace is long-lived in transmon qubits and mobile, creating a route to errors correlated in space and time; a reset that returns qubits to the ground state from all relevant higher levels lowers logical error and restores error suppression that improves with qubit number in a bit-flip stabiliser code [1]. In distance-3 surface-code experiments, logical error is 3% per cycle only when runs in which leakage is detected are rejected [2]. Below-threshold surface-code memories with a real-time decoder reach 0.143% ± 0.003% per cycle at distance 7 [3], yet repetition codes up to distance 29 are still limited by rare correlated events [3]. Learned decoders that use soft readouts and leakage flags retain their advantage over matching decoders on simulated noise with crosstalk and leakage up to distance 11 [4].\n\nWhat is new: these results treat leakage as an independent per-qubit fault or as a flagged erasure. I propose instead that gate-mediated leakage transport is a contact process on the qubit graph. A leaked qubit can excite or swap leakage into a neighbour through two-qubit gates, and reset removes it; the control parameter is the branching ratio R0, not the single-qubit leakage probability. If R0 stays below 1, resetting only every k rounds still leaves a finite but small leakage density that grows with k; at k_c it tips over into a finite density, with the slowing down of fluctuations typical of a continuous transition. The decisive experiment seeds leakage on one qubit and counts how many neighbours become leaked per round across gate and reset settings; the predicted signature is a transition in steady-state leakage versus reset interval, visible in syndrome statistics as a change from isolated flags to space-time clusters.",
+      "evidence": [
+        {
+          "heading": "Leakage is mobile and reset restores suppression",
+          "text": "In a superconducting transmon bit-flip stabiliser code, unused higher levels produce long-lived, mobile leakage states that open a path to errors correlated in space and time; a reset protocol that returns each qubit to the ground state from all relevant higher levels lowers logical error rates and gives error suppression that improves with qubit number [1]. In the distance-3 surface code, a logical error probability of 3% per cycle was reached while rejecting runs in which leakage was detected [2], which shows how strongly a small leaked population weighs on the logical channel."
+        },
+        {
+          "heading": "Error hierarchies that depend on catching leakage",
+          "text": "Dual-rail cavity erasure qubits work by making the dominant noise a detectable leakage error: a two-qubit gate of about 500 ns shows erasure rates of approximately 0.5% per gate with remaining Pauli errors below 0.1% and bit flips at the 10^-6 level [6]. For ytterbium-171 neutral atoms, a large fraction of gate errors are decays out of the qubit subspace, converted into erasures by fast mid-circuit detection [7]. Both designs assume leakage is a per-qubit, independently flagged event; neither monitors gate-mediated transport of leakage between qubits."
+        },
+        {
+          "heading": "Learned decoders already use leakage information",
+          "text": "A recurrent transformer decoder outperforms other state-of-the-art decoders on Google's Sycamore distance-3 and distance-5 surface-code data and keeps its advantage on simulated noise with crosstalk and leakage up to distance 11, using soft readouts and leakage information; after training on approximate synthetic data it adapts to the unknown experimental distribution with a limited sample budget [4]. This shows that leakage footprints are present in syndrome streams but are usable only when the decoder knows their spatial and temporal structure, which a transport model would supply."
+        },
+        {
+          "heading": "Distance-independent saturation is what is seen",
+          "text": "Scaling from distance 5 to distance 7 suppresses logical error by Λ = 2.14 ± 0.02 per two units of distance, reaching 0.143% ± 0.003% per cycle at distance 7, yet repetition codes up to distance 29 remain limited by rare correlated error events about once per hour, or 3 × 10^9 cycles [3]. Earlier, a distance-5 surface code only modestly outperformed distance 3 (2.914% versus 3.028% per cycle), and a distance-25 repetition code showed a 1.7 × 10^-6 per-cycle floor set by a single high-energy event [5]. A finite-R0 leakage phase is one mechanism that produces exactly this kind of distance-independent ceiling."
+        }
+      ],
+      "limitations": [
+        "Leakage transport through gates is a coherent exchange-like process, not a classical contagion; interference and stabiliser back-action could make the branching ratio depend on code, gate schedule and initial state, so R0 would be a schedule-specific effective parameter rather than a device constant.",
+        "Apparent saturation with reset interval could come simply from accumulation of independent leakage in un-reset qubits; the epidemic claim requires showing superlinear growth of the leaked population with array size at fixed per-qubit leakage rate.",
+        "Current resets remove leakage every round [1], so the critical interval may lie far beyond practical reset schedules and be masked by other correlation sources such as radiation or mechanical bursts; seeded-leakage experiments would be needed to see the transition.",
+        "The contact-process mapping ignores leakage leaving the qubit through readout resonators or Purcell filters and ignores leakage that decays radiatively to other states; either could change the effective graph and its critical behaviour."
+      ],
+      "followups": [
+        "Measure the offspring number directly: excite one qubit to its second excited state, apply one round of two-qubit gates and syndrome extraction, and count leaked neighbours by state-selective readout as a function of resets.",
+        "Does steady-state leakage density collapse onto one curve in the product of reset interval and branching ratio for distance-3, 5 and 7 patches?",
+        "Would a decoder with an explicit leakage-transport prior outperform a flag-based decoder only above R0 of about 0.5, as a critical slowing-down scenario predicts?",
+        "Does the optimal reset interval depend on code family, for example becoming shorter for LDPC codes with dense connectivity?"
+      ],
+      "data_sources": [
+        "Per-round syndrome records and leakage flags from the below-threshold superconducting surface-code and repetition-code experiments [3] (archived on Zenodo with the publication)",
+        "Raw detection events and leakage-flag streams from the distance-3 surface-code experiment [2]",
+        "Training and validation data for the transformer surface-code decoder, including leakage information [4]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "leakage",
+        "superconducting qubits",
+        "branching processes",
+        "decoding"
+      ],
+      "bridge": "Epidemiology: R0 contact-process theory of contagion transferred to qubit leakage",
+      "related": [
+        "MAT-45-11",
+        "MAT-45-15"
+      ]
+    },
+    {
+      "id": "MAT-45-11",
+      "refs": [
+        "X10376",
+        "X11039",
+        "X13309",
+        "X08891",
+        "X11096",
+        "X09925",
+        "X09006"
+      ],
+      "title": "The colour-code suppression deficit is a decoding artefact that learned decoders remove",
+      "card_short": "Colour-code gap is a decoder artefact",
+      "card_text": "Colour codes offer transversal Clifford gates but have scaled worse than surface codes (suppression factor 1.56 versus 2.14). Much of that deficit may come from matching decoders discarding correlations between overlapping stabilisers; a sequence-model decoder trained on device syndromes should narrow the gap.",
+      "significance_if_true": "If the colour-code deficit is mostly inference rather than physics, fault-tolerant machines need not pay the surface code's large overhead for non-Clifford gates to obtain logical operations; colour codes with learned decoders could be the cheaper route. It would also mean that code comparisons built on matching decoders mis-rank codes, and that decoder development deserves investment comparable to hardware coherence.",
+      "conjecture": "In the superconducting colour code, the measured suppression factor Λ3/5 = 1.56(4) is limited by syndrome-to-error inference that discards correlations between overlapping X and Z checks. A sequence-model decoder trained on device syndromes, as demonstrated for surface codes, will raise Λ3/5 by at least half the gap to the surface-code value of 2.14 per two units of distance, and its relative gain over matching decoders will grow with code distance.",
+      "summary": "The colour code allows transversal Clifford gates and compact logical operations but has scaled less well than the surface code: on a superconducting processor, increasing the distance from 3 to 5 suppressed logical errors by Λ3/5 = 1.56(4), and simulations indicated that the device operates below the colour-code threshold and could become more efficient than the surface code after modest improvements [1]. Superconducting surface-code memories now reach Λ = 2.14 ± 0.02 per two units of distance and 0.143% ± 0.003% per cycle at distance 7 [2], after earlier distance-5 results only modestly outperformed distance 3 (2.914% against 3.028% per cycle) [3]. On the same hardware family, a suite of control advances brought average logical error per cycle to 7.72(9) × 10^-4 for the surface code and 8.19(14) × 10^-3 for the colour code [4].\n\nWhat is new: I propose that a large part of this gap is an inference gap. Colour codes have overlapping X and Z stabilisers, so one data error flips several checks of both types and the syndrome carries correlations that minimum-weight matching on separate graphs cannot use. A recurrent transformer decoder outperforms matching decoders on Sycamore surface-code data, keeps its advantage on simulated noise with crosstalk and leakage up to distance 11, and adapts to the unknown experimental distribution with a limited sample budget [5]. Correlated decoding with partial syndrome information [6] and the detection-and-post-selection gains of a trapped-ion tesseract colour code encoding four logical qubits [7] are further hints that the code is not the bottleneck. The transferable prediction is a decoder-dependent Λ: on the same colour-code records, learned decoding should raise Λ3/5 most strongly at larger distance and under correlated noise, where discarded correlations dominate. Confirmation is a decoder ablation on one dataset showing that Λ3/5 rises with decoder expressiveness and rises further from distance 5 to 7.",
+      "evidence": [
+        {
+          "heading": "Colour code measures below surface-code scaling",
+          "text": "On a superconducting processor the colour code's logical errors were suppressed by Λ3/5 = 1.56(4) when the distance went from 3 to 5; simulations indicated this performance lies below the colour-code threshold and that the colour code may become more efficient than the surface code after modest device improvements [1]. By comparison, the distance-5 surface code on superconducting hardware achieved 2.914% ± 0.016% logical error per cycle against 3.028% ± 0.023% for distance 3 [3], and newer surface-code memories reach Λ = 2.14 ± 0.02 [2]."
+        },
+        {
+          "heading": "Learned decoders beat matching on identical records",
+          "text": "A recurrent transformer network was trained to decode the surface code and outperformed other state-of-the-art decoders on real-world distance-3 and distance-5 data from Google's Sycamore processor; on simulated noise including crosstalk and leakage it maintained its advantage up to distance 11, using soft readouts and leakage information, and it adapted from approximate synthetic training data to the unknown experimental error distribution with a limited number of experimental samples [5]. Because the comparison is on the same records, it shows that logical error contains an inferential component that a stronger decoder can remove."
+        },
+        {
+          "heading": "Same platform, tenfold gap in logical error per cycle",
+          "text": "On a Willow superconducting processor, reinforcement-learning control of error correction improved logical stability of the surface code 3.5-fold against injected drift and, combined with other advances, gave average logical error per cycle of 7.72(9) × 10^-4 for the surface code and 8.19(14) × 10^-3 for the colour code [4]. That order-of-magnitude gap, obtained with the same control stack, is the empirical target: the hypothesis attributes most of it to decoding and the complexity of colour-code stabiliser measurements rather than to an intrinsic limit of the code."
+        },
+        {
+          "heading": "Colour-code logic already works; the decoder is complex",
+          "text": "The superconducting colour code has demonstrated transversal Clifford gates through logical randomised benchmarking, magic-state injection with fidelities above 99% after post-selection, and logical teleportation between colour codes by lattice surgery [1]. On trapped ions, a 16-qubit tesseract colour code encoding four qubits combined with error detection and post-selection gave logical error reductions from 11× to 800× relative to physical circuit baselines [7]. Low-overhead transversal fault tolerance with correlated decoding and partial syndrome information [6] points the same way: the classical inference layer, not the code, is where remaining gains may lie."
+        }
+      ],
+      "limitations": [
+        "The colour-code deficit may be intrinsic to its lower threshold: at a fixed physical error rate closer to threshold, even an optimal decoder gives a smaller Λ, so a learned decoder would raise Λ only modestly.",
+        "Gains of the transformer decoder on surface-code data [5] use soft readouts and leakage information that colour-code runs may not record; part of the predicted gain could be a data-availability artefact rather than inference.",
+        "Training on a limited budget of experimental samples risks overfitting the dominant noise; an offline gain on the same records might not survive real-time decoding at the latencies demonstrated for surface codes [2].",
+        "Λ3/5 compares only distances 3 and 5, where boundary and hook errors are large; a degree of gain in this two-point ratio is a noisy target and could reverse at distance 7."
+      ],
+      "followups": [
+        "Does the gap between learned decoding and matching decoding of colour-code records grow from distance 3 to 5 and 7, as an inference-limited origin predicts?",
+        "How much of the gain survives when the decoder receives only hard syndrome bits, without soft readouts or leakage flags?",
+        "Does learned colour-code decoding change the total physical-qubit overhead per logical Clifford plus magic-state injection relative to a surface code plus distillation?",
+        "Can the decoder be trained on synthetic colour-code noise only, as in [5], or does it need device-specific data?"
+      ],
+      "data_sources": [
+        "Per-cycle detection-event archives of the superconducting colour-code experiment [1] (Zenodo release accompanying the paper)",
+        "Surface-code syndrome data from the Sycamore processor used to train and test the transformer decoder [5]",
+        "Willow surface-code and colour-code logical error datasets from the reinforcement-learning control study [4]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error correction",
+        "colour code",
+        "surface code",
+        "decoding",
+        "machine learning"
+      ],
+      "related": [
+        "MAT-45-10",
+        "MAT-45-15"
+      ]
+    },
+    {
+      "id": "MAT-45-12",
+      "refs": [
+        "X15144",
+        "X11039",
+        "X13309",
+        "X18463",
+        "X08787",
+        "X12523",
+        "K00057",
+        "K00205",
+        "X05913"
+      ],
+      "title": "A moiré-superconductor single-photon latch could herald pair-breaking bursts as erasures",
+      "card_short": "Moiré latch turns bursts into erasures",
+      "card_text": "High-energy impacts flood a qubit chip with phonon-mediated quasiparticles, producing correlated errors no decoder anticipates. A tiny magic-angle twisted bilayer graphene detector, where one near-infrared photon destroys superconductivity, could flag each event in situ so the decoder treats it as an erasure.",
+      "significance_if_true": "Correlated burst events set the observed floor of the best below-threshold repetition codes and stand between exponential error suppression and algorithmic error rates. A herald that converted these unheralded, spatially extended bursts into flagged erasures would change them from a ceiling on the suppression factor into a correctable, flagged channel, and would turn the qubit array into a calibrated radiation monitor. It also gives flat-band quantum materials a concrete role in fault-tolerant hardware.",
+      "conjecture": "A magic-angle twisted bilayer graphene strip biased near its superconducting transition and integrated with a superconducting qubit chip will respond to the same pair-breaking events that corrupt large surface-code patches: a single impact will switch the strip's superconducting state and produce a resistance excursion coinciding with a cluster of syndrome detection events far above the accidental rate, enabling burst-aware erasure decoding.",
+      "summary": "Particle impacts limit superconducting quantum error correction. Charge noise across a multiqubit chip is correlated over more than 600 micrometres; discrete charge jumps are accompanied by a transient reduction of energy relaxation time across a millimetre-scale chip, and these correlated errors are explained by charging and phonon-mediated quasiparticle generation from gamma-ray and cosmic-ray muon absorption [1]. Below-threshold surface-code memories reach 0.143% ± 0.003% per cycle at distance 7, yet repetition codes up to distance 29 are limited by rare correlated events about once per hour, or 3 × 10^9 cycles [2], and a distance-25 repetition code showed a 1.7 × 10^-6 per-cycle floor set by a single high-energy event, against 1.6 × 10^-7 excluding it [3].\n\nWhat is new: these events are unheralded. I propose a co-located physical latch. Magic-angle twisted bilayer graphene has about 10^11 carriers per square centimetre, an ultralow electronic heat capacity and a large kinetic inductance, and a single near-infrared photon completely destroys its superconducting state even in a 16-square-micrometre device biased near the transition [4]. A strip should therefore convert the same pair-breaking phonon flux that drives qubit bursts into a measurable resistance excursion. Its active area is no larger than the correlation length of the qubit error [1], so one latch could cover a patch. Flagged erasure-like errors are corrected more efficiently than unflagged Pauli errors, as shown for dual-rail erasure qubits and for Rydberg atoms with erasure conversion [5,6], so a burst flag would let the decoder treat the affected rounds as erasures instead of guessing. The decisive observation is a coincidence rate between latch excursions and syndrome clusters far above chance, and a reduction of the logical error floor when the flag is used.",
+      "evidence": [
+        {
+          "heading": "High-energy impacts produce chip-wide correlated errors",
+          "text": "In a superconducting multiqubit circuit, charge noise is highly correlated on a length scale beyond 600 micrometres, and discrete charge jumps are accompanied by a strong transient reduction of qubit energy relaxation time across the millimetre-scale chip; the correlated errors are explained by the charging event and phonon-mediated quasiparticle generation associated with absorption of gamma-rays and cosmic-ray muons in the substrate [1]. Time-resolved measurements synchronised to a pulse-tube cooler showed a second, mechanical source of correlated bit flips in highly coherent transmons [9], so a herald must discriminate impacts from periodic mechanical disturbances."
+        },
+        {
+          "heading": "Bursts bound below-threshold repetition codes",
+          "text": "With a real-time decoder, a distance-7 surface-code memory reaches 0.143% ± 0.003% per cycle and suppression Λ = 2.14 ± 0.02 per two units of distance, but repetition codes up to distance 29 remain limited by rare correlated error events about once per hour, or 3 × 10^9 cycles [2]. Earlier, a distance-25 repetition code gave 1.7 × 10^-6 logical error per cycle set by a single high-energy event, or 1.6 × 10^-7 when that event was excluded [3]. These numbers fix the size of the prize: converting the event from an unknown burst into a flagged erasure targets exactly this floor."
+        },
+        {
+          "heading": "One photon switches a tiny moiré superconductor",
+          "text": "Magic-angle twisted bilayer graphene, where unconventional superconductivity [7] and correlated insulating behaviour at half filling [8] were reported, has an electron or hole density of only about 10^11 per square centimetre, five orders of magnitude below conventional superconductors, giving an ultralow electronic heat capacity and a large kinetic inductance. Voltage-biased near its superconducting transition, a 16-square-micrometre device showed complete destruction of superconductivity upon absorption of a single near-infrared photon [4], the sensitivity that a latch would need."
+        },
+        {
+          "heading": "Flagged erasures are cheaper than Pauli errors",
+          "text": "Dual-rail cavity erasure qubits preserve an error hierarchy in a two-qubit gate of about 500 ns, with erasure rates around 0.5% per gate while residual Pauli errors stay below 0.1% [5]. Rydberg atom arrays use fast imaging to convert leakage errors into erasures and report improved Bell-state fidelity when detected erasures are excised [6]. Erasure qubits raise thresholds and improve scaling with code distance precisely because flagged errors are easier to correct than unheralded ones [5], which is what a burst flag would supply for particle impacts."
+        }
+      ],
+      "limitations": [
+        "A near-critical MAGTB strip may saturate: if it stays normal or recovers before the quasiparticle burst in the qubits develops, coincidence rates could be low; the latch needs an operating point and thermal isolation that match the phonon flux.",
+        "Coincidences may be accidental if both signals respond to the same periodic mechanical drive of the cryostat [9]; synchronised measurements, shielding changes and a controlled gamma or photon source are needed to establish causation.",
+        "The superconducting transition of magic-angle twisted bilayer graphene is at Kelvin-scale temperatures and its electronic heat capacity is tiny, so the strip could switch on ordinary sub-eV phonons or on noise unrelated to pair-breaking events, reducing specificity.",
+        "A latch covering tens of square micrometres signals only that an event occurred; converting a flag into erasures also requires estimating which rounds and patches were hit, because burst footprints vary, and the added wiring may itself add heat load."
+      ],
+      "followups": [
+        "What is the coincidence rate between MATBG resistance excursions and surface-code syndrome clusters under a controlled photon or gamma source in a dilution refrigerator?",
+        "Does applying a burst flag as an erasure lower the logical error of the distance-25 repetition code below its 1.7 × 10^-6 per-cycle floor?",
+        "Is the burst rate dominated by atmospheric muons or by local radioactivity, as tested by overburden, barometric pressure correlation and lead shielding?",
+        "Can the latch operate at the qubit's base temperature, or does it require a separate thermal stage that limits coincidence timing?"
+      ],
+      "data_sources": [
+        "Detection-event records and event logs of the distance-25 and distance-29 repetition-code runs [2,3] (Zenodo release accompanying the below-threshold studies)",
+        "Transport traces of magic-angle twisted bilayer graphene single-photon detection near the superconducting transition [4]",
+        "Charge-jump and relaxation-time time series from the correlated-noise study [1]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "quantum error correction",
+        "superconducting qubits",
+        "magic-angle twisted bilayer graphene",
+        "erasure",
+        "single-photon detection"
+      ],
+      "bridge": "Moiré-superconductor single-photon bolometry transferred as an in-situ burst herald",
+      "related": [
+        "MAT-45-10"
+      ]
+    },
+    {
+      "id": "MAT-45-13",
+      "refs": [
+        "X18481",
+        "X09795",
+        "X03493",
+        "X05913",
+        "X05769",
+        "X11039",
+        "X13309"
+      ],
+      "title": "Phononic bandgaps that protect T1 turn two-level systems into long-lived dephasing fluctuators",
+      "card_short": "Bandgaps buy T1, not T2",
+      "card_text": "Suppressing microwave phonons near the qubit frequency raises relaxation times of coupled two-level systems and qubits by orders of magnitude. The same suppression can slow their switching, shifting defect noise from relaxation toward quasi-static dephasing that syndrome rounds cannot average away.",
+      "significance_if_true": "Materials engineering is the main route to lower physical error rates, and phononic bandgaps are a promising way to decouple qubits from two-level-system loss. If the bandgap that raises energy relaxation times also makes a subset of defects slow and coherent, T1 measurements would overstate gains in logical error and the optimal bandgap would be partial rather than complete. Knowing this trade-off would change how acoustic shields are scored for multi-qubit processors.",
+      "conjecture": "In transmon qubits whose dielectrics host an acoustic bandgap around the qubit frequency, embedded two-level systems that remain resonant show reduced radiative relaxation but longer switching times; consequently the ratio of Hahn-echo coherence time to relaxation time falls relative to bandgap-free devices of similar chemistry, and the surface-code logical error per cycle improves less than the T1 gain predicts.",
+      "summary": "Two-level systems in amorphous dielectrics dominate the coherence limit of superconducting circuits. Creating an acoustic bandgap that suppresses microwave-frequency phonons around the transmon operating frequency increased the relaxation time of strongly coupled defects by two orders of magnitude, with the longest T1 above 5 ms [1]. Devices with reduced bulk substrate loss now reach average quality factors of 9.7 × 10^6 across 45 qubits, a best T1 up to 1.68 ms, and Hahn-echo coherence times exceeding T1 [2]; replacing niobium by tantalum gave two-dimensional transmons with lifetimes and coherence times above 0.3 ms across 17 devices [3]. Transmon relaxation times above 0.4 ms have been observed to fluctuate under mechanical driving from the pulse-tube cooler [4], and shaping a qubit's loss spectrum with an engineered surface-acoustic-wave phonon bath has been shown to prepare and stabilise superposition states through drive and dissipation [5].\n\nWhat is new: a phonon bandgap suppresses the radiative decay channel of a defect. For a two-level system whose switching rate depends on phonon emission, this lengthens its correlation time and turns a fast relaxer into a slow fluctuator. Slow fluctuators impose quasi-static frequency offsets that Hahn-echo sequences refocus only partially and that a code sees as temporally correlated phase errors on every qubit coupled to the defect. The conjecture is a joint trade-off: T1 rises steeply, but low-frequency frequency noise also rises, so T2 in the echo improves less than T1, and the figure of merit for a code, logical error per cycle (0.143% ± 0.003% at distance 7 in the best surface-code memories [6]), may improve less than T1. Confirmation would be a bandgap-on versus bandgap-off comparison on one device: T1 up by orders of magnitude, a lower T2E/T1 ratio, and excess low-frequency noise; the corollary is that a bandgap covering only the qubit band, not the defect switching bands, could be better for a code than a broad one.",
+      "evidence": [
+        {
+          "heading": "Acoustic bandgap raises defect relaxation times",
+          "text": "Most low-temperature noise in solid-state qubits traces to material defects described as tunnelling two-level systems, which dominate the coherence limit of superconducting circuits; earlier mitigation focused on circuit design, materials and surface treatments. Creating an acoustic bandgap that suppresses microwave-frequency phonons around the transmon operating frequency directly modified defect properties: for embedded two-level systems strongly coupled to the qubit, the measured relaxation time increased by two orders of magnitude, with the longest T1 exceeding 5 ms [1]."
+        },
+        {
+          "heading": "Modern transmons are limited by residual defects",
+          "text": "Replacing the substrate with high-resistivity silicon lowered bulk substrate loss and yielded 2D transmons with time-averaged quality factors of 9.7 × 10^6 across 45 qubits, a best average of 1.5 × 10^7 and a lifetime up to 1.68 ms, with Hahn-echo coherence times exceeding T1 [2]. Tantalum in place of niobium gave lifetimes and coherence times above 0.3 ms for 17 devices [3]. These materials gains are what make defect-level noise engineering, including bandgaps, attractive for processors rather than single qubits."
+        },
+        {
+          "heading": "Defects are slow, fluctuating and tunable by phonons",
+          "text": "Long-lived transmon qubits with relaxation times averaging 0.2 ms and exceeding 0.4 ms (quality factors above 5 million and 10 million) showed fluctuating lifetimes, and time-resolved measurements synchronised with the pulse-tube cooler showed that mechanical vibrations induce nonequilibrium dynamics and correlated bit-flip errors [4]. Coupling a qubit to a bath of piezoelectric surface-acoustic-wave phonons allowed its loss spectrum to be shaped, preparing and dynamically stabilising superposition states through drive and dissipation [5]. Together these show that the phonon spectrum sets defect dynamics and is an experimental knob."
+        },
+        {
+          "heading": "Logical error is the figure of merit",
+          "text": "With a real-time decoder, a distance-7 surface-code memory reached 0.143% ± 0.003% per cycle with a suppression factor Λ = 2.14 ± 0.02 per two units of distance [6], after earlier distance-5 surface-code memories gave 2.914% ± 0.016% per cycle against 3.028% ± 0.023% at distance 3 [7]. The relevant question for a processor is therefore not T1 alone but how a materials change redistributes relaxation and dephasing noise across syndrome rounds; a defect that relaxes slowly but drifts fast is worse for the code than its T1 suggests."
+        }
+      ],
+      "limitations": [
+        "A defect's switching rate is usually set by non-radiative tunnelling between its two configurations rather than by phonon emission; if so, suppressing phonons would lengthen T1 without lengthening the correlation time and the trade-off would not exist.",
+        "A bandgap also alters the qubit's own electromagnetic mode structure and Purcell loss; a change in T2E/T1 could then come from modified qubit–resonator coupling rather than from slower fluctuators.",
+        "Defect measurements [1] examine strongly coupled individual defects, whereas a code sees a large ensemble of weakly coupled ones; the trade-off could be invisible in ensemble-averaged T1 and matter only for rare, strongly coupled defects.",
+        "Low-frequency noise in transmons is often dominated by surface spins and junction dielectrics rather than by the phonon-coupled defects targeted by the gap, so the predicted dephasing increase might be small."
+      ],
+      "followups": [
+        "Measure frequency-noise spectra of one bandgap-engineered transmon with Ramsey and spin-lock sequences before and after tuning the gap through the qubit frequency.",
+        "Does a narrow bandgap centred on the qubit frequency give a larger T2E at a given T1 than a broad gap?",
+        "Do defects inside the gap show the Lorentzian or telegraph signatures of slowed switching in time-domain spectroscopy?",
+        "Would the optimal gap width chosen by logical error per cycle of a distance-5 patch differ from the one chosen by T1?"
+      ],
+      "data_sources": [
+        "Time-domain relaxation and defect spectroscopy data from the phononic-bandgap experiment [1] (Zenodo release)",
+        "Device-to-device coherence tables for the 45-qubit tantalum-on-silicon array [2]",
+        "Noise-spectroscopy and pulse-tube-synchronised error traces from the millisecond-lifetime study [4]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "two-level systems",
+        "superconducting qubits",
+        "phononic bandgap",
+        "coherence",
+        "quantum error correction"
+      ],
+      "related": [
+        "MAT-45-12",
+        "MAT-45-18"
+      ]
+    },
+    {
+      "id": "MAT-45-14",
+      "refs": [
+        "P03440",
+        "X11039",
+        "X09006",
+        "X11096",
+        "X15067",
+        "X11971"
+      ],
+      "title": "Error-mitigation sample costs track learnable noise parameters, not the worst-case bound",
+      "card_short": "Mitigation cost follows noise structure",
+      "card_text": "Worst-case analysis says undoing noise needs superpolynomially many samples even at shallow depth, assuming the channel is largely unknown. For physically structured noise whose few parameters are fixed by characterisation, sample cost should grow only polynomially with system size until noise scrambles the circuit.",
+      "significance_if_true": "Early fault-tolerant devices will mix error mitigation, error detection and full correction, and resource estimates that rely on worst-case bounds may dismiss mitigation too early or trust it too long. A criterion separating the structured, learnable noise that experimenters have from the adversarial channels of the lower bound would turn that bound into a design rule and mark the point where upgrading to a code becomes unavoidable.",
+      "conjecture": "For noise generated by a sparse set of local Lindblad generators whose parameters are measured by characterisation, the sample overhead of error mitigation grows polynomially in qubit number and depth up to a scrambling depth set by the channel's operator spreading. The superpolynomial worst-case cost of the general bound is approached only when the number of independent unknown noise parameters grows with circuit volume, so the gap between bound and practice is set by noise parameter count rather than by qubit count.",
+      "summary": "Error mitigation promises to reduce noise on near-term devices without the overhead of fault tolerance, but a bound relates it to statistical inference: even at shallow depths comparable to current experiments a superpolynomial number of samples is needed in the worst case to estimate expectation values of noiseless observables, noise-induced scrambling can kick in at exponentially smaller depths than previously thought, and the same noise constrains kernel estimation in quantum machine learning [1]. In parallel, full error correction has crossed threshold: a distance-7 surface-code memory reaches 0.143% ± 0.003% per cycle with Λ = 2.14 ± 0.02 per two units of distance [2], error detection with post-selection on trapped ions gives 11× to 800× logical error reduction relative to physical circuit baselines [3], and exponential suppression of bit or phase errors was demonstrated with repetition codes from 5 to 21 qubits [5]. Low-density parity-check memories were shown to tolerate a 0.7% circuit-level error threshold at far lower qubit overhead than the surface code [6].\n\nWhat is new: the bound is worst case over channels. Real device noise is close to a sparse Markovian Pauli channel whose rates can be measured by repeated characterisation; learned decoders, for instance, adapt to an unknown error distribution with a limited budget of experimental samples [4]. If the sample cost of mitigation is governed by the number of independent learnable noise parameters instead of by Hilbert-space dimension, sample-efficient mitigation holds for hardware with few parameters per qubit and few layers of generator, while the worst-case bound is recovered for high-entropy circuits. The hypothesis is testable by constructing channel families with controlled parameter counts, running one fixed mitigation protocol, and measuring how sample cost scales with system size and depth. Confirmation would be polynomial scaling up to a depth where operator spreading delocalises the noise parameters, and a superpolynomial crossover beyond it.",
+      "evidence": [
+        {
+          "heading": "A superpolynomial worst-case bound on mitigation",
+          "text": "A framework that captures large classes of current error-mitigation schemes relates error mitigation to a statistical inference problem and shows that, even at shallow circuit depths comparable to present experiments, a superpolynomial number of samples is needed in the worst case to estimate expectation values of noiseless observables. The construction implies that scrambling due to noise can kick in at exponentially smaller depths than previously thought, and that noise also constrains kernel estimation in quantum machine learning [1]. The quantifier is the worst case over noise channels."
+        },
+        {
+          "heading": "Full correction has crossed threshold, raising the stakes",
+          "text": "A distance-7 surface-code memory on 101 qubits reaches 0.143% ± 0.003% error per cycle, with logical error suppressed by Λ = 2.14 ± 0.02 per two units of distance and a lifetime 2.4 ± 0.3 times that of its best physical qubit, decoded in real time over a million cycles [2]. On trapped ions, error detection with post-selection on a 12-qubit Knill-type code and a 16-qubit tesseract colour code gave logical error improvements of 11× to 800× over physical circuit baselines [3]. Earlier repetition codes on 5 to 21 qubits reduced logical error per round more than 100-fold [5]."
+        },
+        {
+          "heading": "Noise parameters are learnable from limited data",
+          "text": "A recurrent transformer decoder outperforms established decoders on real-world surface-code data and on simulated noise with crosstalk and leakage up to distance 11; after training on approximate synthetic data, it adapts to the more complex, unknown experimental error distribution with a limited budget of experimental samples [4]. If a learned model can capture the noise distribution from limited data to decoding accuracy, then the number of noise parameters is small and measurable, which is the premise of the structured-noise hypothesis."
+        },
+        {
+          "heading": "Overhead gap between codes shows noise models matter",
+          "text": "Low-density parity-check codes were shown to achieve a 0.7% error threshold for the standard circuit-based noise model, on par with the surface code, and 12 logical qubits could be preserved for nearly one million syndrome cycles using 288 physical qubits at a physical error rate of 0.1%, where the surface code would need nearly 3,000 [6]. That analysis assumes a specified circuit-level noise model whose parameters are known; how far real devices conform to such a model, and how learnable its parameters are, is exactly what an inference-based theory of mitigation must quantify."
+        }
+      ],
+      "limitations": [
+        "The worst-case bound may already be realised by physically plausible noise, for example local depolarising noise at a fixed rate, so structure does not soften it; the conjecture would then be false.",
+        "Learnability of noise parameters from characterisation data is an assumption: at high qubit numbers, parameter drift between calibration and computation could reintroduce the unknown-channel regime.",
+        "Error mitigation is a broad class; a structured-noise result for probabilistic error cancellation or zero-noise extrapolation may not transfer to subspace-expansion or learning-based schemes.",
+        "Polynomial scaling can still be infeasible: a quadratic or cubic overhead in system size becomes prohibitive for hundred-qubit circuits, so the practical crossover to codes may arrive long before the asymptotic one."
+      ],
+      "followups": [
+        "For a fixed mitigation protocol on a chain of qubits with a parameterised local Pauli channel, how does sample cost scale with qubit number when the channel is learned versus treated as unknown?",
+        "Does the crossover depth to superpolynomial cost move with the correlation length or the number of generator layers of the noise?",
+        "Can a decoder-style learned model provide the noise parameters accurately enough to achieve the structured-noise scaling on real hardware?",
+        "Where do detection-plus-post-selection schemes [3] sit on the same sample-cost axis as mitigation?"
+      ],
+      "data_sources": [
+        "Benchmark datasets for the surface-code transformer decoder [4]",
+        "Detection-event records from the below-threshold surface-code memory [2]",
+        "Channel families and simulation code underlying the mitigation bound [1] (published supplementary materials)"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "quantum error mitigation",
+        "quantum error correction",
+        "statistical inference",
+        "noise learning",
+        "resource estimation"
+      ],
+      "bridge": "Statistical inference: learnable-parameter sample complexity applied to noisy circuits",
+      "related": [
+        "MAT-45-11"
+      ]
+    },
+    {
+      "id": "MAT-45-15",
+      "refs": [
+        "X11039",
+        "X11096",
+        "X13309",
+        "M05652",
+        "X14127",
+        "X09006",
+        "X09925"
+      ],
+      "title": "A second, late decoding pass can rescue errors that real-time surface-code decoders mis-correct",
+      "card_short": "Late re-decoding as anaphase correction",
+      "card_text": "Fast decoders decide with limited lookahead, so a cluster of detection events near the edge of the window can be mis-paired and recorded as a logical error. A slower second pass over the full record, like Aurora B correcting lagging chromosomes after the spindle checkpoint, should recover a share of these failures.",
+      "significance_if_true": "If a substantial share of logical errors in below-threshold memories are decoding mistakes rather than uncorrectable noise, the measured suppression factor understates what the same hardware can deliver with more lookahead, and latency-first real-time architectures carry a hidden penalty. It would also give experimentalists a way to separate decoder-limited from noise-limited errors in archived data and to judge where classical compute, not cryogenic hardware, is the cheaper upgrade.",
+      "conjecture": "Re-decoding archived syndrome records of real-time-decoded surface-code memories with an unlimited-latency decoder will convert a significant fraction of logical failures into correct outcomes. The recoverable fraction will grow with decoder lookahead and with the density of clustered detection events, will be concentrated near the trailing edge of the real-time decoder's window, and will be predictable from the decoder's own per-round uncertainty.",
+      "summary": "Below-threshold surface-code memories are decoded in real time: a distance-7 memory on 101 qubits reached 0.143% ± 0.003% error per cycle, with Λ = 2.14 ± 0.02 per two units of distance, and the distance-5 decoder ran over a million cycles with an average latency of 63 microseconds against a 1.1 microsecond cycle [1]. Repetition codes up to distance 29 in the same experiment were limited by rare correlated events about once per hour, or 3 × 10^9 cycles [1]. A distance-3 surface-code experiment reported 3% logical error per cycle after rejecting runs with detected leakage [5], and a distance-25 repetition code showed a 1.7 × 10^-6 per-cycle floor traced to a single high-energy event [3]. A recurrent transformer decoder outperforms other state-of-the-art decoders on the same kind of real-world data, keeping its advantage under simulated crosstalk and leakage up to distance 11 [2], and correlated decoding with partial syndrome information [7] likewise changes logical outcomes without new hardware.\n\nWhat is new: these facts indicate that logical error is a mixture of genuine noise and inference error. I propose a two-pass architecture. The fast pass produces the real-time Pauli frame; a slower pass revisits only flagged windows with a more expressive model and unlimited lookahead, analogous to Aurora B, which corrects most lagging kinetochores in anaphase after the spindle checkpoint has already been satisfied and whose metaphase behaviour forecasts that fate [4]. In trapped-ion detection schemes, post-selection already improves logical error 11× to 800× by deciding what to accept [6], the extreme limit of a second pass. The hypothesis predicts that re-decoding archived records changes a measurable fraction of outcomes and that a decoder uncertainty score identifies which runs will fail. Confirmation is an offline comparison of optimal and real-time decoding on the same records.",
+      "evidence": [
+        {
+          "heading": "Real-time decoding runs for a million cycles",
+          "text": "The Willow distance-5 and distance-7 surface-code memories reached logical error per cycle of 0.143% ± 0.003% at distance 7 with Λ = 2.14 ± 0.02 per two units of distance, and the system maintained below-threshold performance while decoding in real time, with an average decoder latency of 63 microseconds at distance 5 over a million cycles and a cycle time of 1.1 microseconds; repetition codes up to distance 29 remained limited by rare correlated events about once per hour, or 3 × 10^9 cycles [1]."
+        },
+        {
+          "heading": "Stronger decoders still change logical outcomes",
+          "text": "A recurrent transformer decoder outperforms other state-of-the-art decoders on real-world distance-3 and distance-5 data from Google's Sycamore processor and maintains its advantage on simulated noise with crosstalk and leakage up to distance 11, using soft readouts and leakage information [2]. Because the hardware data are identical and only the inference changes, this is direct evidence that a share of logical error is decoding error, the quantity a second pass would target."
+        },
+        {
+          "heading": "Event floors and small-code rates delimit the mixture",
+          "text": "A distance-5 surface-code logical qubit achieved 2.914% ± 0.016% error per cycle against 3.028% ± 0.023% at distance 3, and a distance-25 repetition code showed a logical error per cycle floor of 1.7 × 10^-6 set by a single high-energy event, or 1.6 × 10^-7 excluding it [3]. The distance-3 surface code reached 3% per cycle when runs with detected leakage were rejected [5], and trapped-ion error detection with post-selection on 12-qubit and 16-qubit codes improved logical error by 11× to 800× over physical baselines [6]."
+        },
+        {
+          "heading": "Anaphase correction: a second chance that forecasts its own failures",
+          "text": "Following more than 10^4 kinetochore life histories in human cells, most lagging ('lazy') kinetochores were corrected rapidly in anaphase by Aurora B, and uncorrected ones led to more micronuclei; a dynamic signature of metaphase kinetochore oscillations forecasts their anaphase fate [4]. The transferred logic is a second, later correction pass after a deadline-bound first pass, plus an observable that predicts which cases the second pass will rescue; the causal mechanism differs, since Aurora B acts mechanically on attachments rather than on a stored record."
+        }
+      ],
+      "limitations": [
+        "Real-time decoders already buffer syndromes and use lookahead, so the gap to unlimited-latency decoding may be small; if offline optimal decoding of the same records rarely changes the logical outcome, the conjecture fails.",
+        "The dominant logical failures may be genuine burst events that corrupt many stabilisers at once [3]; no lookahead can recover those, and their share sets the ceiling on the rescueable fraction.",
+        "A decoder trained on the experimental records [2] may simply re-fit the same noise with more capacity; decoder capacity and lookahead must be varied separately to attribute any gain to the second pass.",
+        "A late correction must revise a Pauli frame that has already conditioned adaptive choices or lattice-surgery outcomes; for memory experiments this is trivial, but for feedforward computation the revision may come too late."
+      ],
+      "followups": [
+        "On archived below-threshold records [1], what fraction of logical failures are re-decoded correctly when the real-time decoder is replaced by a full-history maximum-likelihood decoder?",
+        "Is a decoder's soft output a better predictor of logical failure than detection-event count or syndrome weight?",
+        "Does a two-pass scheme triggered only on flagged windows reduce logical error per cycle more than its added latency costs at distances 5, 7 and 9?",
+        "How does the recoverable fraction change when the first pass is given one more round of lookahead?"
+      ],
+      "data_sources": [
+        "Archived per-round detection-event records and decoder decisions from the below-threshold surface-code experiments [1]",
+        "Training and validation syndrome dataset for the transformer surface-code decoder [2]",
+        "Repetition-code records up to distance 29 including the flagged high-energy event [3]"
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "quantum error correction",
+        "decoding",
+        "surface code",
+        "real-time control"
+      ],
+      "bridge": "Molecular & Cellular Life: Aurora-B anaphase correction as a second-chance decoding pass",
+      "related": [
+        "MAT-45-10",
+        "MAT-45-11"
+      ]
+    },
+    {
+      "id": "MAT-45-16",
+      "refs": [
+        "X15369",
+        "P03425",
+        "P02859",
+        "X11039",
+        "X11096",
+        "X26010"
+      ],
+      "title": "Shared optical control links turn independent qubit errors into module-wide common mode",
+      "card_short": "Shared fibre links create common mode",
+      "card_text": "Scaled superconducting processors will move control and readout onto shared optical fibres, photodetectors and transducers. Noise in one photodetector or laser then reaches every qubit it serves at once, creating correlated errors that a decoder trained on independent per-qubit noise will underestimate.",
+      "significance_if_true": "Optical links are a leading answer to the wiring bottleneck of large cryogenic processors, since coaxial lines limit a processor to a few thousand qubits [1]. If each shared link is a common-mode noise source, error correlation is set by the network topology, that is, how many qubits share a fibre, rather than by the chip layout, so the surface code's local-noise assumption breaks in a new and predictable way; links would then need to be designed like low-crosstalk control networks.",
+      "conjecture": "In superconducting qubit modules addressed through shared photonic links, operation or readout errors of qubits served by the same fibre and photodetector are correlated at a level that rises with the optical power fluctuations and shot noise of that link. The logical error rate of a distance-d surface code whose qubits are assigned to few links will be limited by link-level rather than qubit-level error, and the correlation between simultaneous errors on qubits sharing a link will exceed that between qubits on different links at fixed per-qubit power.",
+      "summary": "Superconducting quantum processors are limited by wiring: each qubit is individually addressed with microwave lines from room-temperature electronics, and the heat load of coaxial lines limits a processor to a few thousand qubits. A photonic link that guides modulated laser light through an optical fibre to a cryogenic photodetector delivers shot-noise-limited microwave signals at millikelvin with high-fidelity control and readout, enabling massively multiplexed delivery [1]. All-optical radio-over-fibre readout at millikelvin uses one device for up-conversion and down-conversion, needs no active or passive cryogenic microwave equipment, and showed single-shot readout without observing direct radiation impact on the qubit state [2]. Integrated microwave-to-optics transducers reach 0.9% efficiency at 1 microwatt of continuous optical power and 14.8 MHz bandwidth, with added noise limited to a few photons using short pulses at up to 100 kHz repetition, and are intended to scale to many transducers on one chip [3].\n\nWhat is new: each demonstration validates one link with one or few qubits, and the measured noise budget is averaged. When a module multiplexes many qubits onto a shared fibre, photodetector and laser, noise processes of that link, including intensity fluctuations of the source, shot noise, and detector effects such as afterpulsing, act on all served qubits with the same time structure. In a code this appears as a correlated error pattern aligned with the link topology, the class of error that decoders using soft information must model [4,5], and that spectator qubits are otherwise used to sense and cancel [6]. The prediction is a measurable link-aligned covariance of errors and a code performance that depends on how qubits are assigned to links. Confirmation: syndrome correlations grouped by link exceed those grouped by chip neighbourhood, and a distance-5 patch whose data qubits share one link has a smaller suppression factor than an otherwise identical spread patch.",
+      "evidence": [
+        {
+          "heading": "Optical links deliver multiplexed cryogenic control",
+          "text": "Because each superconducting qubit is addressed by microwave lines from room-temperature electronics, wire heat load limits a processor to a few thousand qubits. A photonic link using an optical fibre to guide modulated laser light from room temperature to a cryogenic photodetector was shown to deliver shot-noise-limited microwave signals at millikelvin and to support high-fidelity control and readout, exploiting the low thermal conductivity and large bandwidth of fibre for massively multiplexed delivery [1]."
+        },
+        {
+          "heading": "All-optical readout at millikelvin",
+          "text": "A radio-over-fibre scheme at millikelvin uses one device to up-convert and down-convert between microwave and optical frequencies, eliminating active and passive cryogenic microwave equipment, and demonstrates all-optical single-shot readout in a circulator-free scheme; the authors report no direct radiation impact on the qubit state despite the absence of shielding elements [2]. This makes the optical link a practical readout channel, whose noise then becomes part of the syndrome record itself."
+        },
+        {
+          "heading": "Transducers will be many per chip and add photons",
+          "text": "An integrated transducer based on a planar superconducting resonator coupled through a lithium-niobate-on-silicon mechanical oscillator to a silicon photonic cavity achieved 0.9% transduction efficiency with 1 microwatt of continuous optical power and 14.8 MHz bandwidth; with short optical pulses added noise was limited to a few photons at repetition rates up to 100 kHz, and the device is designed to scale to many transducers on a single chip [3]. Shared optical carriers and many transducers per chip are exactly the conditions under which one source's fluctuations reach many qubits."
+        },
+        {
+          "heading": "Correlated errors and decoders that model them",
+          "text": "Below-threshold surface-code memories with a real-time decoder reach Λ = 2.14 ± 0.02 per two units of distance and 0.143% ± 0.003% per cycle, yet repetition codes up to distance 29 remain limited by rare correlated events about once per hour [4]. A learned decoder keeps its advantage over matching decoders on simulated noise including crosstalk and leakage up to distance 11 [5]. Spectator qubits have been used to correct correlated phase errors on data qubits mid-circuit in neutral-atom arrays [6]. Link-level common-mode noise would be a distinguishable member of this family, identified by its network-aligned pattern rather than by spatial proximity."
+        }
+      ],
+      "limitations": [
+        "The demonstrations report shot-noise-limited signals [1] and no observed direct radiation impact on the qubit [2]; link-induced correlations may be negligible at present fan-out and appear only at much higher multiplexing.",
+        "A laser shared by an entire module would act as a global calibration offset rather than a per-qubit error and could be removed by feed-forward normalisation from a pick-off photodiode, so the hypothesised correlation might not reach the logical error rate.",
+        "Detector afterpulsing, dark counts and amplifier noise of cryogenic photodetectors are not characterised in these abstracts; conventional electronic crosstalk or mechanical noise of the cryostat could produce similar syndrome correlations.",
+        "Time-multiplexed readout interrogates qubits on a link sequentially, so a fluctuation during one qubit's readout may not coincide with the others; the hypothesised correlation is strongest for simultaneous or continuous readout."
+      ],
+      "followups": [
+        "Measure the joint error covariance of qubits grouped by photonic link versus grouped by chip neighbourhood at fixed fan-out.",
+        "Does the suppression factor of a distance-5 surface-code patch drop when its data qubits are deliberately assigned to a single link?",
+        "Does forward normalisation on a pick-off photodiode remove link-correlated syndrome fluctuations?",
+        "How does added noise per transducer scale when many transducers are driven by one optical carrier?"
+      ],
+      "data_sources": [
+        "Characterisation and readout records of the photonic-link qubit control experiment [1]",
+        "Single-shot radio-over-fibre readout traces [2]",
+        "Efficiency and added-noise data of the integrated transducer [3]",
+        "Surface-code detection-event records exhibiting correlated events [4]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "superconducting qubits",
+        "photonic links",
+        "correlated noise",
+        "quantum error correction",
+        "cryogenic wiring"
+      ],
+      "bridge": "Optical telecom: common-mode noise of shared radio-over-fibre links in qubit arrays",
+      "related": [
+        "MAT-45-10"
+      ]
+    },
+    {
+      "id": "MAT-45-17",
+      "refs": [
+        "X13344",
+        "X24256",
+        "P02874",
+        "X13837",
+        "X11971",
+        "X11039"
+      ],
+      "title": "Shared gate electrodes make exchange-fluctuation errors correlated across hopping spin qubits",
+      "card_short": "Shared electrodes correlate gate errors",
+      "card_text": "Silicon spin-qubit architectures replace microwave lines with voltage pulses on shared crossbar electrodes and spin hopping. The same electrodes set exchange in many neighbouring dots, so slow charge or defect fluctuations should move many two-qubit gate errors together, along rows and columns, not at random.",
+      "significance_if_true": "Spin qubits in silicon are attractive because they inherit industrial fabrication and can be driven by voltage pulses or hopping instead of microwave fields, which removes a known source of correlated error. If the price is a different correlation, organised by shared electrodes, then independent-noise threshold estimates do not apply and array layouts, not only gate fidelities, decide whether error correction works. Two-qubit gate fidelity is already near the quoted threshold range, so whether its errors are shared is central to the roadmap.",
+      "conjecture": "In hopping-controlled silicon spin-qubit arrays addressed by shared crossbar electrodes, the dominant two-qubit gate error, about 0.7% at present fidelities, is largely a common exchange fluctuation shared by gates that use the same electrode. The off-diagonal error correlation between such gates will exceed that between gates on distinct electrodes, and the correlation will track electrode assignment when qubits are moved.",
+      "summary": "Energy-degenerate spin qubits in silicon can be controlled by nearest-neighbour contact interactions that partially swap electrons between dots, using calibrated sequences of voltage pulses; this bypasses microwave-associated correlated error sources and was implemented in a six-dot 28Si/SiGe array [1]. Hopping spins between quantum dots with a site-dependent spin quantization axis gave discrete-signal control with single-qubit gate fidelity of 99.97%, coherent shuttling fidelity of 99.992% per hop and two-qubit gate fidelity of 99.3% on a device whose coherence was mapped across a 10-quantum-dot system [2]. A shared-control crossbar in planar germanium tuned 16 quantum dots to the few-hole regime and gave selective control of interdot coupling with tunnel-coupling tunability over 10 GHz using fewer control terminals than tunable experimental parameters [3]. A three-qubit phase-correcting code in silicon corrected any single phase-flip error through a single-step resonantly driven iToffoli gate [4].\n\nWhat is new: the move to hopping and shared control trades microwave crosstalk for electrode-shared coupling. A voltage line that tunes tunnel coupling for several dots sets exchange for every gate along it; charge noise and two-level defects on its dielectric shift that exchange for all of them at once. The two-qubit error, about 0.7%, is roughly twenty times the single-qubit error and ninety times the per-hop error [2], and it sits at the edge of the 0.7% circuit-level error threshold quoted for low-density parity-check codes and the surface code [5], the regime where below-threshold scaling is observed [6]. If that error is shared, standard independent-Pauli threshold estimates overstate what the hardware tolerates. Prediction: a positive gate-error covariance among gates sharing an electrode, and a code layout dependence. Confirmation: the covariance tracks electrode assignment and persists after qubit rearrangement.",
+      "evidence": [
+        {
+          "heading": "Pulse-controlled spin qubits avoid microwave crosstalk",
+          "text": "For many qubit technologies, correlated errors arise from injecting microwave energy at qubit resonances. In silicon, energy-degenerate encoded qubit states controlled by nearest-neighbour contact interactions that partially swap spin states, implemented with only voltage pulses, gave universal quantum control while bypassing microwave-associated correlated error sources, in an array of six 28Si/SiGe quantum dots [1]. Hopping spins with a site-dependent spin quantization axis achieved single-qubit gate fidelity of 99.97%, coherent shuttling fidelity of 99.992% per hop and two-qubit gate fidelity of 99.3%, and mapped coherence across 10 quantum dots [2]."
+        },
+        {
+          "heading": "Shared crossbar: fewer terminals than tunable parameters",
+          "text": "Inspired by random-access architectures in classical electronics, shared control of semiconductor quantum dots was introduced for a two-dimensional crossbar array in planar germanium; 16 quantum dots were tuned to the few-hole regime with an unpaired spin per dot, selective control of interdot coupling was shown on vertical and horizontal double quantum dots, and tunnel-coupling tunability over 10 GHz was achieved. The device operated with fewer control terminals than tunable experimental parameters [3]."
+        },
+        {
+          "heading": "Two-qubit gates are the error bottleneck",
+          "text": "In the hopping-spin device, two-qubit gate fidelity of 99.3% corresponds to an error about twenty times larger than the single-qubit error (99.97%) and about ninety times larger than the per-hop shuttling error (99.992%) [2]. The three-qubit phase-correcting code in silicon relies on a single-step iToffoli gate for its correction [4]; every one of these entangling operations is set by exchange tuned through voltage pulses, so the physics of exchange noise is the limiting resource for spin-qubit error correction."
+        },
+        {
+          "heading": "The threshold is close enough for correlation to matter",
+          "text": "A family of low-density parity-check codes was shown to reach an error threshold of 0.7% for the standard circuit-based noise model, on par with the surface code [5], and below-threshold surface-code memories show logical error falling by Λ = 2.14 ± 0.02 per two units of distance, with 0.143% ± 0.003% per cycle at distance 7 [6]. A two-qubit gate error of 0.007 sits at this quoted threshold, so whether it is independent across gates or shared by groups of gates decides whether a spin-qubit code scales below threshold or saturates."
+        }
+      ],
+      "limitations": [
+        "No cited abstract reports the error covariance between gates in a shared-control array; the correlation could be small if fast exchange pulses use dedicated barrier gates that are only weakly coupled to other dots, with shared lines used mainly for tuning.",
+        "Even with shared electrodes, the dominant two-qubit error could be high-frequency charge noise or nuclear-spin fluctuations local to each dot pair, which would wash out the correlation.",
+        "The 99.3% two-qubit fidelity is a single-gate figure; the distribution over gates is unknown, and a low-fidelity tail of bad gates could dominate logical error without any correlation.",
+        "Sparse occupation of dense arrays [2] would allow logical qubits to be laid out so that neighbours never share a control line, making the effect irrelevant in practice."
+      ],
+      "followups": [
+        "Measure the gate-error covariance matrix on a crossbar array by repeating two-qubit gates that share a row or column and comparing joint error with the product of marginal errors.",
+        "Do two-qubit gate errors sharing a line drift together on the timescale of charge noise?",
+        "Does a distance-3 repetition code built along one electrode line have a smaller suppression factor than one interleaved across lines?",
+        "Can a single global exchange offset calibrate the shared component, or must it be tracked per line?"
+      ],
+      "data_sources": [
+        "Gate-fidelity and coherence statistics across the 10-quantum-dot hopping-spin device [2]",
+        "Tunnel-coupling and charge-sensor data from the 16-dot shared-control crossbar [3]",
+        "Single-gate and iToffoli fidelity data from the silicon three-qubit code [4]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "spin qubits",
+        "silicon quantum dots",
+        "quantum error correction",
+        "correlated noise",
+        "shared control"
+      ],
+      "related": [
+        "MAT-45-10"
+      ]
+    },
+    {
+      "id": "MAT-45-18",
+      "refs": [
+        "P01341",
+        "X11971",
+        "X11039",
+        "X18440",
+        "X09795",
+        "X03493"
+      ],
+      "title": "Elevated-temperature quantum error correction needs syndrome cycles a hundredfold shorter than T1",
+      "card_short": "Hot qubits need 100x faster cycles",
+      "card_text": "All-nitride transmons keep microsecond relaxation times above 300 millikelvin, raising hopes of error correction where cooling is plentiful. But a 1.1-microsecond cycle then exceeds T1, and relaxation alone would breach the circuit-level threshold unless cycles or lifetimes improve by about two orders of magnitude.",
+      "significance_if_true": "Running error correction at a few hundred millikelvin or above would remove much of the cooling and wiring bottleneck of large cryogenic processors. This hypothesis puts a quantitative condition on that prospect: the relevant figure of merit is not the transition temperature of the junction material or T1 at a single temperature but the ratio of T1 to the syndrome-cycle time, which must exceed the inverse of the circuit-level error threshold. It predicts where hot-qubit error correction must fail and what materials or readout advances would be needed for it to work.",
+      "conjecture": "Below-threshold superconducting quantum error correction at temperatures above 300 mK requires T1 divided by the syndrome-cycle time to exceed roughly 100, so that relaxation alone adds less error per cycle than the circuit-level threshold of about 0.7%. With microsecond-scale relaxation times reported for all-nitride NbN/AlN/NbN transmons above 300 mK and current surface-code cycles near 1.1 microseconds, this demands either a hundredfold longer T1 or nanosecond-scale readout, reset and gates; no intermediate regime exists where both are only modestly improved.",
+      "summary": "All-nitride superconducting qubits grown by atomic layer deposition (NbN/AlN/NbN trilayers) show Josephson tunnelling through barriers of different thickness, with critical current density spanning seven orders of magnitude, and transmon qubits based on these trilayers exhibit microsecond-scale relaxation times even at temperatures above 300 mK; the authors position them as a platform for operation at elevated temperatures [1]. At the same time, error correction is paced in microseconds: the surface-code cycle time is 1.1 microseconds, with a decoder latency of 63 microseconds at distance 5 over a million cycles, and logical error per cycle breaks even below threshold at 0.143% ± 0.003% at distance 7 [3]. Fast readout has been proposed to change this: simulations of a quarton coupler with a cross-Kerr above 200 MHz predict a 5-nanosecond readout with readout fidelity above 99% and quantum-nondemolition fidelity above 99.9% [4].\n\nWhat is new: I make explicit a condition that hot-qubit proposals leave implicit. Error per cycle is bounded below by t_cycle/T1, and a surface code needs that contribution well under the circuit-level threshold, about 0.7% for standard circuit-based noise [2]. Hence T1 must exceed the cycle time by roughly a factor of 100. At 300 mK with T1 of order 1 microsecond [1] and a 1.1 microsecond cycle [3], relaxation alone gives an error per cycle of order one: the device is in an incoherent regime. Even with 5-nanosecond readout [4], gate, reset and syndrome-extraction times would have to shrink to tens of nanoseconds to use microsecond lifetimes, far below present 1.1-microsecond cycles [3]; otherwise T1 of order 0.1 ms is needed, the range reached near base temperature with high-resistivity silicon substrates [5] and tantalum metallisation [6]. Confirmation or refutation is a measured T1(T) and error-per-cycle(T) curve for one device over 20 to 500 mK; the hypothesis predicts that error per cycle becomes dominated by t_cycle/T1 and crosses the threshold wherever T1 falls below about 100 cycle times.",
+      "evidence": [
+        {
+          "heading": "All-nitride transmons work above 300 mK",
+          "text": "Superconducting qubits based on NbN/AlN/NbN trilayers deposited entirely by atomic layer deposition showed Josephson tunnelling through barriers of different thickness, with critical current density spanning seven orders of magnitude; owing to the high critical temperature of NbN, transmon qubits based on these trilayers exhibit microsecond-scale relaxation times even at temperatures above 300 mK. The authors present the process as a viable low-temperature deposition technique and the all-nitride ALD qubits as promising for operation at elevated temperatures [1]."
+        },
+        {
+          "heading": "Threshold and cycle time set the requirement",
+          "text": "Low-density parity-check codes reach an error threshold of 0.7% for the standard circuit-based noise model, on par with the surface code [2]. The distance-7 superconducting surface-code memory operates with a 1.1-microsecond cycle time and reaches 0.143% ± 0.003% error per cycle [3]. A relaxation error per cycle of about t_cycle/T1 must therefore stay well below 0.007, which places T1/t_cycle above roughly 100 as a minimum condition for the code to see a coherent qubit."
+        },
+        {
+          "heading": "Readout can be made ten times faster, in simulation",
+          "text": "For superconducting qubits, state-of-the-art dispersive readout is limited to about 50 nanoseconds by a cross-Kerr of about 10 MHz. A quarton coupler is proposed to provide a cross-Kerr above 200 MHz between a transmon and its readout resonator; full master-equation simulations show a 5-nanosecond readout time with greater than 99% readout fidelity and greater than 99.9% quantum-nondemolition fidelity, while preserving the coherence properties of the qubit [4]. This is the scale on which cycle times would need to shrink for microsecond lifetimes to be usable at elevated temperature."
+        },
+        {
+          "heading": "Long lifetimes are a base-temperature, materials achievement",
+          "text": "Two-dimensional transmons on high-resistivity silicon reach time-averaged quality factors of 9.7 × 10^6 across 45 qubits and a best lifetime up to 1.68 ms [5]; replacing niobium with tantalum gave lifetimes and coherence times above 0.3 ms across 17 devices [6]. These values come from reduced substrate and surface dielectric loss at dilution-refrigerator temperatures, showing that the margin needed for a 100-fold ratio of T1 to cycle time depends on materials quality, not on junction transition temperature alone."
+        }
+      ],
+      "limitations": [
+        "The microsecond T1 reported above 300 mK [1] may be limited by junction and fabrication quality rather than by temperature, so improved all-nitride devices could reach sub-millisecond lifetimes at 300 mK and satisfy the ratio without nanosecond cycles.",
+        "Thermal photon occupation at 300 mK is modest for gigahertz qubits, so the T1 penalty of elevated temperature may be far smaller than the material difference between these devices and state-of-the-art tantalum transmons; the hypothesis could be a statement about materials rather than about temperature.",
+        "The threshold of about 0.7% is for a particular circuit-based noise model and code family [2]; codes with higher thresholds or erasure conversion of leakage would relax the factor-of-100 requirement.",
+        "Error per cycle is not only relaxation: thermal excitation, leakage and readout-induced errors may scale differently with temperature, so the ratio T1/t_cycle may not be the sole figure of merit."
+      ],
+      "followups": [
+        "Measure T1(T) and logical error per cycle on the same transmon or small code from 20 to 500 mK and test whether error per cycle tracks t_cycle/T1.",
+        "What is the lowest temperature at which the all-nitride transmon lifetime falls below 100 cycle times of a repetition code?",
+        "Can reset and readout be shortened to tens of nanoseconds without adding heating that raises the effective temperature of the qubit?",
+        "Does erasure conversion of thermal leakage errors raise the allowed cycle-to-T1 ratio enough to open a warm error-correction regime?"
+      ],
+      "data_sources": [
+        "Relaxation-time and junction data across fabrication conditions for all-nitride ALD transmons [1] (published supplementary data)",
+        "Device-to-device quality-factor tables for the 45-qubit tantalum-on-silicon array [5]",
+        "Lifetime and coherence data for the 17 tantalum transmon devices [6]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "superconducting qubits",
+        "quantum error correction",
+        "elevated-temperature operation",
+        "materials",
+        "cryogenics"
+      ],
+      "related": [
+        "MAT-45-13"
+      ]
+    }
+  ]
+}

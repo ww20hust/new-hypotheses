@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public-benchmark gains of medical imaging foundation models track pretraining-test overlap · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Medical imaging foundation models are pretrained on images scraped from public forums and repositories that also feed benchmark test sets; reported zero-shot gains should fall in proportion to measurable case-level overlap with pretraining data and shrink on institution- or year-held-out tests.">
+<meta property="og:title" content="Public-benchmark gains of medical imaging foundation models track pretraining-test overlap · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-51/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-51</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Public-benchmark gains of medical imaging foundation models track pretraining-test overlap</h1>
+      <p class="lede">Medical imaging foundation models are pretrained on images scraped from public forums and repositories that also feed benchmark test sets; reported zero-shot gains should fall in proportion to measurable case-level overlap with pretraining data and shrink on institution- or year-held-out tests.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Clinical adoption of foundation models rests partly on zero-shot and few-shot scores from public benchmarks. If those scores partly measure overlap and memorisation rather than transferable representation, the field&#x27;s reference comparisons are inflated and procurement decisions should depend on temporally and geographically held-out evaluation. The claim also converts a qualitative worry into a measurable audit that developers and regulators could require before claims of generalist capability are accepted.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-51</span>Across medical imaging foundation models pretrained on web-scraped or repository-sourced corpora, reported zero-shot advantage on public test sets scales with the measurable rate of patient- or image-level near-duplicates between pretraining corpus and test set; after removing overlapping cases no more than half of the advantage remains, and relative rankings change where overlap rates differ.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Benchmark-driven claims in medical imaging date to a CNN trained on 129,450 clinical images and tested against 21 board-certified dermatologists <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. PLIP, trained on OpenPath, 208,414 pathology images paired with natural-language descriptions collected from medical Twitter, achieved zero-shot F1 scores of 0.565-0.832 across four external datasets, against 0.030-0.481 for a previous contrastive model <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. PanDerm was pretrained on more than 2 million real-world skin images from 11 clinical institutions across four imaging modalities and reported state-of-the-art results on 28 benchmarks, often with only 10% of labels <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Two adjacent fields show how much this matters. Latent diffusion models trained on patient imaging memorised data: about 37.2% of patient data were detected as memorised and 68.7% of synthetic samples as patient copies, using a self-supervised copy-detection approach <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In binding-affinity prediction, leakage between PDBbind and the CASF benchmark severely inflated deep models, and retraining on a leakage-free split caused large performance drops <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Data-leakage checklists <a class="cite" href="#ref-5" data-ref="ref-5">5</a> and external-validation studies <a class="cite" href="#ref-6" data-ref="ref-6">6</a> warn that in-distribution evaluation overstates generalisability, while self-supervised pretraining cut out-of-distribution retraining data needs to 1-33% of supervised baselines&#x27; requirements <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The new claim is that web-sourced pretraining corpora and public benchmark sets are not independent, and that their overlap rate is a hidden predictor of reported zero-shot advantage. Confirmation is a dose-response relation across models and benchmarks and a drop after de-duplication.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Web-sourced corpora underpin headline zero-shot scores</span></summary><div class="ev-body"><div class="prose"><p>PLIP was trained on OpenPath, a dataset of 208,414 pathology images paired with natural-language descriptions curated from medical Twitter. Across four external datasets it reached zero-shot F1 scores of 0.565-0.832 compared with 0.030-0.481 for a previous contrastive language-image model, and a supervised classifier on its embeddings improved F1 by 2.5% <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. PanDerm was pretrained on over 2 million images from 11 clinical institutions across 4 modalities and evaluated on 28 benchmarks, often with 10% of labelled data, plus three reader studies <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Both corpora draw on clinical material that is also distributed through public repositories and shared case collections.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Memorisation and leakage are measurable and inflate metrics</span></summary><div class="ev-body"><div class="prose"><p>Unconditional latent diffusion models trained on medical imaging datasets showed a high degree of patient memorisation, with approximately 37.2% of patient data detected as memorised and 68.7% of synthetic samples identified as patient data copies; augmentation, smaller architectures and larger datasets reduced it <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In affinity prediction, train-test leakage between PDBbind and the Comparative Assessment of Scoring Function benchmark severely inflated deep-learning metrics, and retraining top models on a leakage-free split caused benchmark performance to drop substantially <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A set of seven guiding questions was proposed to prevent such data leakage in biological machine learning <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>External and out-of-distribution tests tell a different story</span></summary><div class="ev-body"><div class="prose"><p>REMEDIS, a representation-learning strategy combining natural-image transfer and contrastive self-supervision, improved in-distribution accuracy by up to 11.5% and, in out-of-distribution settings across six imaging domains and 15 test datasets, needed only 1-33% of the data required by supervised baselines to reach comparable performance <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. External validation is the stricter test of generalisability, and its interpretation depends on the population characteristics of training and external datasets <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Federated platforms such as MedPerf were built precisely to evaluate models at diverse facilities without moving data <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. The hypothesis predicts that de-duplicated and held-out evaluation will reproduce the pattern of degradation seen in these studies.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Pretraining corpora are often undisclosed, so overlap must be estimated indirectly (membership inference, nearest-neighbour retrieval) and estimates may be noisy.</li><li>Curated test sets that predate current pretraining may have been widely downloaded, but the duplicate rate could be low; the hypothesis would then predict little inflation.</li><li>Removing duplicates reduces test-set size and statistical power, and apparent ranking changes may reflect power loss rather than true reordering.</li><li>Institutions contributing to multi-site corpora may also contribute test images without that being reported, so site-level provenance may be unavailable.</li><li>Zero-shot performance also depends on label phrasing and class names, which can mimic or mask an overlap effect.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>What fraction of images in ISIC, TCGA, CheXpert or MIMIC-CXR test splits are near-duplicates of published corpora such as OpenPath and the PanDerm pretraining set?</li><li>Does membership inference applied to closed foundation models recover the same overlap ranking as direct corpus comparison?</li><li>Do rankings of foundation models change after de-duplication, and do they agree with performance on temporally held-out cohorts collected after pretraining?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>OpenPath: 208,414 pathology images with natural-language descriptions shared on medical Twitter [1].</span></li><li><span>TCGA: whole-slide pathology images with public patient barcodes enabling patient-level overlap checks.</span></li><li><span>ISIC Archive: public dermoscopy and clinical skin images with diagnoses.</span></li><li><span>MIMIC-CXR and CheXpert: public chest radiograph datasets with labels and reports.</span></li><li><span>MedPerf: federated benchmarking platform for evaluating models across institutions [8].</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">A visual-language foundation model for pathology image analysis using medical Twitter</span> <span class="rm">Huang Z, Bianchi F, Yuksekgonul M et al. · <em>Nature medicine</em> · 2023.</span> <a href="https://doi.org/10.1038/s41591-023-02504-3" rel="noopener">doi:10.1038/s41591-023-02504-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37592105/" rel="noopener">PMID 37592105</a></li><li id="ref-2"><span class="rt">A multimodal vision foundation model for clinical dermatology</span> <span class="rm">Yan S, Yu Z, Primiero C et al. · <em>Nature medicine</em> · 2025.</span> <a href="https://doi.org/10.1038/s41591-025-03747-y" rel="noopener">doi:10.1038/s41591-025-03747-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40481209/" rel="noopener">PMID 40481209</a></li><li id="ref-3"><span class="rt">Unconditional latent diffusion models memorize patient imaging data</span> <span class="rm">Dar SUH, Seyfarth M, Ayx I et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01468-8" rel="noopener">doi:10.1038/s41551-025-01468-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40790276/" rel="noopener">PMID 40790276</a></li><li id="ref-4"><span class="rt">Resolving data bias improves generalization in binding affinity prediction</span> <span class="rm">Graber D, Stockinger P, Meyer F et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01124-5" rel="noopener">doi:10.1038/s42256-025-01124-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41143208/" rel="noopener">PMID 41143208</a></li><li id="ref-5"><span class="rt">Guiding questions to avoid data leakage in biological machine learning applications</span> <span class="rm">Bernett J, Blumenthal DB, Grimm DG et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02362-y" rel="noopener">doi:10.1038/s41592-024-02362-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39122953/" rel="noopener">PMID 39122953</a></li><li id="ref-6"><span class="rt">External validation improves generalizability, replicability and reproducibility in predictive models for neuroimaging</span> <span class="rm">Rosenblatt M, Foster ML, Adkinson BD et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03115-9" rel="noopener">doi:10.1038/s41592-026-03115-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42203860/" rel="noopener">PMID 42203860</a></li><li id="ref-7"><span class="rt">Robust and data-efficient generalization of self-supervised machine learning for diagnostic imaging</span> <span class="rm">Azizi S, Culp L, Freyberg J et al. · <em>Nature biomedical engineering</em> · 2023.</span> <a href="https://doi.org/10.1038/s41551-023-01049-7" rel="noopener">doi:10.1038/s41551-023-01049-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37291435/" rel="noopener">PMID 37291435</a></li><li id="ref-8"><span class="rt">Federated benchmarking of medical artificial intelligence with MedPerf</span> <span class="rm">Karargyris A, Umeton R, Sheller MJ et al. · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00652-2" rel="noopener">doi:10.1038/s42256-023-00652-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38706981/" rel="noopener">PMID 38706981</a></li><li id="ref-9" class="classic"><span class="rt">Dermatologist-level classification of skin cancer with deep neural networks.</span> <span class="rm">Esteva A, Kuprel B, Novoa RA et al. · <em>Nature</em> · 2017.</span> <a href="https://doi.org/10.1038/nature21056" rel="noopener">doi:10.1038/nature21056</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28117445/" rel="noopener">PMID 28117445</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>medical AI</span><span>foundation models</span><span>benchmark leakage</span><span>memorisation</span><span>pathology</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-45/index.html"><span class="no">MAT-42-45</span><span class="rt">Background-reliance audit scores predict where dermoscopy AI loses fairness off-site</span></a><a class="f-mat" href="../MAT-42-52/index.html"><span class="no">MAT-42-52</span><span class="rt">LLM diagnostic agents will over-test in low-prevalence primary care</span></a><a class="f-mat" href="../MAT-42-50/index.html"><span class="no">MAT-42-50</span><span class="rt">AlphaFold single-state docking misses cryptic-pocket drugs and pLDDT does not warn</span></a><a class="f-mat" href="../MAT-42-49/index.html"><span class="no">MAT-42-49</span><span class="rt">Zero-shot repurposing gains vanish where a disease label spans two mechanistic modules</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-50/index.html"><span class="dir">← Previous</span><span class="ttl">AlphaFold single-state docking misses cryptic-pocket drugs and pLDDT does not warn</span></a>
+      <a class="next" href="../MAT-42-52/index.html"><span class="dir">Next →</span><span class="ttl">LLM diagnostic agents will over-test in low-prevalence primary care</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

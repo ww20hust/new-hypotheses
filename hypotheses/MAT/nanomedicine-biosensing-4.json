@@ -1,0 +1,608 @@
+{
+  "chapter": "nanomedicine-biosensing",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MAT-47-28",
+      "refs": [
+        "P02863",
+        "T01184",
+        "T01280",
+        "T01914",
+        "T00756",
+        "X16617",
+        "C14540",
+        "K00133",
+        "P03385"
+      ],
+      "title": "Sweat-to-plasma ratios of systemic analytes are set by sweat rate, not a fixed partition",
+      "card_short": "Sweat rate sets sweat-plasma ratio",
+      "card_text": "Wearable sweat sensors report concentrations and compare them with blood. If the sweat-to-plasma ratio of a hormone, protein or drug depends on how fast the gland secretes, cross-person sweat-blood correlations are partly an artefact of sweat rate, and flux rather than concentration should be reported.",
+      "significance_if_true": "Sweat sensing is promoted as a route to continuous, needle-free monitoring of hormones, inflammatory proteins and drugs, and its clinical credibility rests on reported correlations between sweat and serum concentrations [1,2]. If those ratios are flow-dependent, a single sweat measurement cannot be mapped to blood without knowing local sweat rate, and the field's central validation claim becomes conditional on an uncontrolled variable. Establishing the partition rule would tell developers which analytes can be reported as concentrations and which must be reported as flux, and would change how wearable validation trials are designed and regulated.",
+      "conjecture": "For systemically delivered analytes that reach eccrine sweat from plasma (oestradiol, C-reactive protein, most drugs), the sweat-to-plasma ratio is not a constant partition coefficient but varies with local sweat rate: at constant plasma concentration the ratio should shift at least twofold across the physiological sweat-rate range, and adjusting for sweat rate should weaken reported between-person sweat-blood correlations.",
+      "summary": "Wearable sweat sensors now reach picomolar limits for steroids [1], detect serum-correlated C-reactive protein in patients [2] and track amino acids and vitamins during rest and exercise [3]. In each case the validation argument is the same: sweat concentration is plotted against blood concentration and a correlation is reported. Yet the field's own assessments note that, outside cystic fibrosis and regional nerve function, the physiological meaning of sweat analytes remains unsettled [4], and that the relation between blood and non-invasive biofluid concentrations needs far better characterisation [8].\n\nWhat is new here is the proposal that the sweat-to-plasma ratio is a flow-dependent quantity rather than a fixed partition. The eccrine gland is a two-stage organ: a secretory coil produces a primary fluid from interstitial fluid and a duct modifies it, so anything that changes residence time or dilution changes final concentration. Devices already contain the missing measurement: sweat rate is derived from microfluidic channel filling [6,7] and measured by paper microfluidics that also quantify uric acid [6], yet it is used to report sweat loss, not to normalise analyte concentration. Regenerable imprinted sensors operating for up to 21 days [5] make the question urgent, because long records will span wide ranges of sweat rate.\n\nThe hypothesis borrows a logic from bacterial chemosensing [9]: a biological sensor can be limited by its own internal processing rather than by arrival of the analyte. If the gland's flow physiology is the dominant noise source, then the correlation between sweat and blood is partly a correlation between two regulated physiological states, strongest when sweat rate is narrow (iontophoresis at rest) and weakest across exercise, heat or diurnal variation.\n\nDecisive observation: a within-person clamp in which plasma analyte is held steady (steady-state infusion, or a fixed menstrual-cycle phase) while sweat rate is varied by heat, exercise or pilocarpine dose, showing a systematic shift in the sweat-to-plasma ratio that tracks sweat rate.",
+      "evidence": [
+        {
+          "heading": "Sweat-blood correlations are reported without flow normalisation",
+          "text": "The wearable oestradiol aptamer sensor achieves a 0.14 pM limit of detection, induces sweat at rest by iontophoresis and calibrates for temperature, pH and ionic strength; it found cyclical sweat oestradiol fluctuations across menstrual cycles and a high correlation between sweat and blood oestradiol [1]. The wireless CRP patch combines iontophoretic extraction, microfluidic sampling and calibration for ionic strength, pH and temperature; in patients with COPD, infection or heart failure, elevated sweat CRP correlated well with serum CRP [2]. Neither report normalises concentration to sweat rate."
+        },
+        {
+          "heading": "Wearables already measure sweat rate but do not use it to normalise",
+          "text": "The metabolite sensor regenerates molecularly imprinted electrodes in situ and measures amino acids and vitamins at rest and during exercise, relating serum and sweat amino-acid levels to metabolic-syndrome risk [3]. A plasmonic paper microfluidic device quantifies sweat loss and sweat rate alongside SERS detection of uric acid [6], and the cystic fibrosis sweat sticker measures chloride by smartphone imaging with near-perfect collection efficiency [7]. A regenerable multimodal sensor tracks cortisol, urea, lactate and glucose for up to 21 days [5]. Flow is therefore measurable; the claim here is that it is a confounder, not merely a covariate for volume reporting."
+        },
+        {
+          "heading": "Field-level acknowledgement of the physiological gap",
+          "text": "The 2024 assessment of sweat sensing lists measuring sweat-secretion rate and collecting sufficient volume among the challenges that have been addressed, yet concludes that, apart from cystic fibrosis and regional nerve function, the ability to measure analytes accurately and establish their physiological relevance remains undetermined [4]. The classic wearable-biosensor review makes the same point: correlations between analyte concentrations in blood and non-invasive biofluids need better understanding before clinical acceptance [8]. An information-theoretic study of bacterial chemosensing shows that a sensor can be limited by its internal signal-processing noise rather than by stochastic arrival of molecules [9], the analogy used here: the gland's flow state may be the internal noise of sweat sensing."
+        }
+      ],
+      "limitations": [
+        "Sweat rate may correlate with the plasma concentration of the same analyte (exercise raises lactate and sweat rate together), so an observed rate dependence could be driven by plasma rather than by the gland; the clamp experiment must hold plasma fixed.",
+        "Iontophoresis at rest samples a sweat whose formation differs from exercise sweat, so a rate effect measured by pilocarpine dose may not generalise to thermoregulatory sweating.",
+        "Microfluidic sweat-rate estimates are local and lag behind gland secretion; errors in the rate measurement could attenuate or fake the normalisation.",
+        "Partition coefficients also depend on pH, temperature and protein binding, which already vary between people and are partly calibrated; sweat rate may explain only part of the residual variance."
+      ],
+      "followups": [
+        "Does sweat-rate normalisation (concentration divided by local sweat rate) collapse the between-person variance of the sweat-to-plasma ratio for oestradiol, CRP and a protein-bound drug?",
+        "In a within-person heat or exercise clamp with steady-state plasma analyte, does the sweat-to-plasma ratio of a passively filtered macromolecule fall, stay flat or rise with sweat rate?",
+        "Can a dual-channel device report flux (nmol per gland per minute) directly, and does flux predict plasma concentration better than concentration does?",
+        "Which analytes are rate-invariant (actively secreted) and could therefore serve as an on-chip internal reference for sweat rate?"
+      ],
+      "data_sources": [
+        "Dryad and Zenodo supplements of sweat-patch studies: paired sweat and blood concentrations with iontophoresis or exercise metadata",
+        "PhysioNet wearable datasets with concurrent exercise intensity or sweat-loss annotations",
+        "Cystic Fibrosis Foundation Patient Registry: quantitative sweat chloride results recorded with collection rate",
+        "NHANES: population reference distributions of serum analytes for sanity checks on plausible plasma levels"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "sweat sensing",
+        "wearable biosensor",
+        "biofluid calibration",
+        "sweat rate",
+        "clinical validity"
+      ],
+      "bridge": "Renal physiology: flow-dependent solute handling in the distal nephron",
+      "related": [
+        "MAT-47-35"
+      ]
+    },
+    {
+      "id": "MAT-47-29",
+      "refs": [
+        "T01626",
+        "T00905",
+        "T01224",
+        "C07806",
+        "X09299",
+        "T01300",
+        "R00965",
+        "K00173",
+        "P02378"
+      ],
+      "title": "Interstitial-fluid drug sensors need delay-compensated control because the plasma-ISF lag varies",
+      "card_short": "Variable plasma-ISF lag defeats fixed-delay dosing",
+      "card_text": "A microneedle sensor reads drug concentration in dermal interstitial fluid, not plasma, and the lag between them is set by local blood flow and circadian phase. A closed-loop pump that assumes a fixed lag will overshoot when the lag lengthens; estimating the lag as a state alongside concentration prevents the overshoot.",
+      "significance_if_true": "Wearable microneedle sensors are now being tested to guide dosing of drugs with narrow therapeutic windows, first for vancomycin and insulin [1,2]. Their value depends on the assumption that interstitial-fluid readings map onto plasma concentrations with a delay that can be calibrated once. If the delay is itself a regulated physiological variable, then a fixed-delay controller is wrong precisely when perfusion changes (sleep, cooling, circadian phase, critical illness), the situations in which closed-loop dosing matters most. Treating the lag as an estimated state turns a device problem into a control problem, and gives a clear criterion for when a wearable drug sensor is safe to close the loop with.",
+      "conjecture": "The plasma-to-dermal-interstitial-fluid equilibration lag of drugs measured by microneedle sensors varies at least twofold with circadian phase and local perfusion rather than being a fixed device constant; a closed-loop controller that assumes a fixed lag will overshoot plasma drug concentration when the lag lengthens, whereas a controller that co-estimates lag and concentration keeps overshoot within the therapeutic window.",
+      "summary": "Continuous drug monitoring with microneedle patches reached humans in a pilot trial of six healthy people: aptamer sensors on solid needles captured vancomycin in dermal interstitial fluid at 5-minute resolution over 24 hours, although sensor degradation confined usable data mostly to the first 12 hours, and compartmental modelling of paired interstitial and plasma concentrations revealed distribution and clearance dynamics missed by sparse sampling [1]. Insulin has been measured in interstitial fluid of diabetic rats with antibody-protecting zwitterionic microneedles, revealing circadian alterations in insulin absorption and its distribution between interstitial fluid and plasma [2]. Arrays sensing lactate, glucose or alcohol in interstitial fluid correlate with blood or breath standards [6], and strain-isolated microneedles monitored serotonin and glucose for 12 hours in freely moving rats, capturing stress-, feeding- and circadian-related dynamics [9].\n\nThe caveat is well documented: dermal interstitial fluid is not generally a proxy for blood, because extraction disturbs local pressure balance and triggers inflammation that skews concentrations [3]. A wearable sensor reads a small volume in situ rather than extracting bulk fluid, but inherits the same capillary-to-dermis transport step. Circadian biology shows that dosing time can optimise the therapeutic index [7]; the closed-loop CLAUDIA system kept 5-fluorouracil near target in rabbits where body-surface-area dosing gave concentrations seven times above target [4]; and reviews of intelligent drug-delivery devices make adaptive control a defining feature [5]. Longitudinal wearable and multi-omic profiling in 109 people enriched for type 2 diabetes risk showed the value of dense sampling [8].\n\nWhat is new is the claim that the plasma-to-interstitial lag is not a constant to be calibrated but a state to be estimated. If circadian phase alters insulin's distribution between interstitial fluid and plasma [2], and local perfusion and inflammation alter dermal exchange [3], a controller with one fixed delay uses a model known to be wrong at predictable times. Decisively, pair an interstitial sensor with frequent arterial sampling across the day: the estimated lag should vary systematically, and a fixed-delay controller should overshoot when the lag is long while a delay-estimating observer should not.",
+      "evidence": [
+        {
+          "heading": "Human and animal microneedle drug sensing",
+          "text": "In a pilot trial in six healthy participants, aptamer-based electrochemical sensors on solid microneedles were safe and nearly pain-free and captured vancomycin in dermal interstitial fluid at 5-minute resolution over 24 hours; because of sensor degradation, the authors mainly report the first 12 hours [1]. Fitting interstitial and plasma concentrations to compartmental pharmacokinetic models revealed distribution and clearance dynamics not seen with sparse blood sampling [1]. Zwitterionic microneedle patches with molecular pendulum sensors measured insulin in the interstitial fluid of rats with type 1 diabetes and uncovered circadian-dependent changes in insulin absorption and distribution between interstitial fluid and plasma [2]."
+        },
+        {
+          "heading": "Dermal ISF is not a simple proxy for plasma",
+          "text": "A perspective on dermal interstitial fluid notes that interstitial fluid volume is three times that of blood, yet extraction disrupts the pressure balance between interstitial fluid, blood and lymph and triggers local inflammation that skews many analytes [3]. It argues that continuous dermal sensing is most promising for small-molecule drugs and immune status, not as a general blood proxy. Microneedle arrays that sense lactate and glucose, or alcohol and glucose, correlated well with blood or breath standards in volunteers but need validation in larger populations [6]. Strain-isolated microneedles with multiplexed aptameric and enzymatic sensors tracked serotonin and glucose for 12 hours in freely moving rats and resolved stress-, feeding- and circadian-related dynamics [9]."
+        },
+        {
+          "heading": "Closed-loop dosing and circadian timing",
+          "text": "CLAUDIA, a closed-loop automated infusion regulator, adjusted infusion rate to hold 5-fluorouracil at target in rabbits over a range of concentration-time profiles and pharmacokinetic conditions; in one experiment body-surface-area dosing gave concentrations seven times above the target range [4]. A review of intelligent, miniaturized drug-delivery devices identifies real-time sensing and adaptive control as defining features [5]. Circadian biology shows that dosing time can be used to maximise therapeutic index [7], and longitudinal wearable and multi-omic profiling in 109 people enriched for type 2 diabetes risk showed the value of dense time series over multi-year follow-up [8]. If the interstitial lag varies with circadian phase, realising a chronomodulated concentration profile depends on estimating it [2,4,7]."
+        }
+      ],
+      "limitations": [
+        "Sensor degradation in the first 12 hours [1] could masquerade as a changing lag; lag estimates must come from a model that separates signal loss from transport delay.",
+        "Vancomycin and insulin differ in size and protein binding; a circadian lag for insulin does not guarantee the same for small-molecule antibiotics.",
+        "Much of the evidence comes from rats, whose circadian physiology and skin anatomy differ from humans.",
+        "The lag may be constant within a patch on well-perfused skin and vary mostly between patients, in which case a single per-patient calibration would suffice."
+      ],
+      "followups": [
+        "In pigs or rats with an interstitial microneedle sensor and arterial sampling, how many-fold does the estimated plasma-to-interstitial lag vary across the 24-hour cycle?",
+        "Does a closed-loop controller with a fixed delay overshoot plasma drug concentration only at circadian phases where the estimated lag is long?",
+        "Can a two-site sensor pair (two skin locations with different perfusion) identify the lag without blood sampling?",
+        "How does the lag change during fever, cooling or vasopressor infusion, and does an observer-based controller remain stable?"
+      ],
+      "data_sources": [
+        "Zenodo and OSF deposits of in vivo microneedle and electrochemical aptamer sensor time series (interstitial and plasma drug concentrations)",
+        "PhysioNet multimodal wearable datasets with concurrent skin temperature and perfusion proxies",
+        "ClinicalTrials.gov records of closed-loop drug-delivery and artificial-pancreas trials",
+        "Australian New Zealand Clinical Trials Registry ACTRN12622000280707: registered pilot trial of the electrochemical aptamer patch"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "interstitial fluid",
+        "closed-loop dosing",
+        "therapeutic drug monitoring",
+        "microneedle sensor",
+        "circadian phase"
+      ],
+      "bridge": "Control theory: Smith-predictor observer for a transport lag that varies with time",
+      "related": [
+        "MAT-47-31"
+      ]
+    },
+    {
+      "id": "MAT-47-30",
+      "refs": [
+        "P02832",
+        "P02666",
+        "T00808",
+        "P02525",
+        "T03700",
+        "K00068",
+        "K00121",
+        "T01655",
+        "E02956"
+      ],
+      "title": "First-pass uptake by target-organ cells suppresses metastasis-tropic tumour EVs from plasma",
+      "card_short": "Organotropism clears tumour EV subsets from plasma",
+      "card_text": "Tumour exosomes that home to lung, liver or brain are taken up by those organs' resident cells. If that uptake also clears them from blood, the plasma level of a metastasis-prognostic EV subset reflects how fast its target organ removes it, not only how much the tumour sheds it.",
+      "significance_if_true": "Plasma EV protein panels are being advanced as multi-cancer tests, with accuracy and specificity that rival imaging [3]. Their implicit model is that plasma EV concentration is proportional to tumour EV production. If EV organotropism is a clearance route as well as a homing route, then the clinically most informative subsets (those tied to a metastatic organ) are systematically depleted from plasma, and plasma panels under-sample the very vesicles that predict where the cancer will go. Quantifying first-pass EV extraction would change how EV diagnostics are normalised, for example by correcting for organ uptake or by sampling upstream lymph, and would explain why some highly prognostic tumour-EV markers look weak in blood.",
+      "conjecture": "Tumour EVs bearing organotropic integrins (alpha6beta4 and alpha6beta1 for lung, alphavbeta5 for liver) are removed from the circulation by the resident cells of their target organ faster than non-tropic EVs, so their steady-state plasma concentration is capped by extraction; depleting Kupffer cells or blocking alphavbeta5 should raise plasma levels of liver-tropic EVs without any change in tumour production.",
+      "summary": "Tumour-derived EVs are widely assumed to enter blood and carry a signal proportional to tumour burden. Two lines of evidence unsettle that assumption. First, EV organotropism is real and specific: exosomes from lung-, liver- and brain-tropic tumour cells fuse preferentially with resident cells of those organs - lung fibroblasts and epithelial cells, liver Kupffer cells and brain endothelial cells - and exosomal integrins alpha6beta4 and alpha6beta1 are associated with lung metastasis while alphavbeta5 is linked to liver metastasis; targeting these integrins reduced exosome uptake and metastasis [6]. Second, the routes by which EVs enter and leave the blood are still poorly understood, with the lymphatic system and paracellular or transcellular endothelial transport proposed but unresolved [1].\n\nWhat is new is the consequence of joining these two findings: if the same receptor-mediated uptake that makes an EV organotropic also clears it from the circulation on first pass, then plasma is a filtering compartment, not a passive collection tube. The organ that an EV would prepare for metastasis is also the organ that removes it. Plasma EV panels already achieve high accuracy from 150 microlitres of whole blood [3], and new isolation methods capture EVs directly from whole blood or plasma at scale [4], yet all interpret plasma EV signal as shedding. Composition is itself disputed: density-gradient fractionation showed that many proteins and RNAs attributed to exosomes are non-vesicular [7], and L1CAM, widely used to capture neuron-derived EVs, was not associated with EVs in plasma or cerebrospinal fluid [5]. EV heterogeneity in size and molecular composition is already named as the main obstacle to translation [2].\n\nCell-free nucleic-acid liquid biopsy has begun to model mixed sources [8], and environmental-DNA surveys face the same problem of inferring sources from a transported, degraded mixture [9].\n\nConfirming observation: labelled liver-tropic EVs injected into mice should show rapid Kupffer-cell uptake and a short plasma half-life; Kupffer-cell depletion or integrin blockade should raise their plasma concentration and reveal the subset where it was previously undetectable, whereas non-tropic EVs should be unaffected.",
+      "evidence": [
+        {
+          "heading": "Organotropism uses resident cells as docking targets",
+          "text": "Exosomes from mouse and human lung-, liver- and brain-tropic tumour cells fuse preferentially with resident cells at their predicted destination: lung fibroblasts and epithelial cells, liver Kupffer cells and brain endothelial cells. Uptake by these organ-specific cells prepares the pre-metastatic niche; treatment with lung-tropic exosomes redirected the metastasis of bone-tropic tumour cells [6]. Exosomal integrins alpha6beta4 and alpha6beta1 were associated with lung metastasis and alphavbeta5 with liver metastasis, and targeting these integrins decreased exosome uptake and lung or liver metastasis [6]."
+        },
+        {
+          "heading": "Circulation entry and exit remain unresolved",
+          "text": "A 2024 review concludes that the mechanisms by which EVs enter and exit the blood circulation are poorly understood, and discusses the lymphatic system and paracellular or transcellular endothelial transport as candidate pathways for entry and exit [1]. Diagnostic approaches that detect organ-derived EVs in blood implicitly treat plasma concentration as reflecting organ release. EV subpopulation heterogeneity in size and molecular composition both confers diagnostic value and has impeded clinical translation [2]."
+        },
+        {
+          "heading": "Plasma EV panels read output, not clearance",
+          "text": "SpinEx, a disc device that isolates and immunolabels EVs from 150 microlitres of whole blood for 16 protein targets in under 75 minutes, processed 221 plasma samples for 30 vesicle-associated proteins and distinguished cancer from non-cancer samples with 90% accuracy and 97% specificity, classifying five tumour types with 96% accuracy [3]. A meso-macroporous hydrogel with about 400 nm pores captures EVs directly from whole blood, plasma, ascites, saliva, urine and milk by surface charge at microlitre to litre scale [4]. Neither design measures clearance. Direct immunoaffinity capture shows that non-vesicular material co-isolates with vesicles [7], and the presumed neuron-derived EV marker L1CAM is not associated with EVs in plasma or cerebrospinal fluid [5], so the measured proteome is itself sensitive to isolation route."
+        },
+        {
+          "heading": "Ecology: what a mixed sample reveals",
+          "text": "Cell-free nucleic-acid liquid biopsy now uses single-cell transcriptomes to infer which cell types contributed to a plasma sample [8], and environmental DNA surveys showed that deep sequencing of air, water or sand recovers human genomic material as readily as the intended target species [9]. Both fields illustrate the ecological principle that what is detected in a transported mixture reflects shedding, decay and transport as well as abundance; applying that principle to EVs implies that plasma panels should model extraction by recipient organs."
+        }
+      ],
+      "limitations": [
+        "Injected or culture-derived EVs are dosed supra-physiologically and may saturate clearance routes that endogenous tumour EVs never saturate.",
+        "Organ tropism was established in a few tumour models; lung, liver and brain homing may not represent other organs or human tumours.",
+        "The first-pass route might apply to a minority subpopulation, too small to affect the protein panels that multiplexed plasma tests measure.",
+        "Tumours that metastasise to liver may also shed more EVs overall; a sublinear plasma relation could arise from necrosis, hypoxia or shedding kinetics rather than clearance.",
+        "Kupffer-cell depletion can confound clearance with systemic inflammation, which itself alters EV production and uptake."
+      ],
+      "followups": [
+        "What is the plasma half-life of labelled lung-, liver- and brain-tropic EVs in mice, and how does it change after Kupffer-cell depletion or integrin blockade?",
+        "In patients with liver metastasis, is the plasma concentration of alphavbeta5+ EVs sublinear with metastatic burden, and do lymph or portal-vein levels exceed peripheral blood levels?",
+        "Does the diagnostic accuracy of a plasma EV panel fall for the tumour type whose organ clears its EVs most avidly?",
+        "Can a brief counter-receptor blockade be used as a liberation step before plasma EV sampling?"
+      ],
+      "data_sources": [
+        "EV-TRACK: curated database of extracellular-vesicle isolation and reporting experiments",
+        "exoRBase 2.0: circulating extracellular-vesicle RNA profiles across human body fluids and diseases",
+        "Vesiclepedia: curated extracellular-vesicle cargo database",
+        "TCGA and ICGC cohorts: primary tumours with organ-specific metastasis annotations"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "extracellular vesicles",
+        "liquid biopsy",
+        "organotropism",
+        "pharmacokinetics",
+        "cancer diagnostics"
+      ],
+      "bridge": "Ecology: source, transport and decay in environmental DNA surveys",
+      "related": [
+        "MAT-47-34"
+      ]
+    },
+    {
+      "id": "MAT-47-31",
+      "refs": [
+        "T01626",
+        "T00969",
+        "P01076",
+        "T00756",
+        "K00133",
+        "P02801",
+        "X11918",
+        "T03418",
+        "P03500"
+      ],
+      "title": "Kinetic occupancy readout cancels probe-loss drift in continuous aptamer biosensors",
+      "card_short": "Dwell-time readout outlasts sensor probe loss",
+      "card_text": "Continuous aptamer sensors lose signal in vivo because recognition probes are degraded or shed, and calibrations fail within hours to days. If probe loss is multiplicative and binding kinetics per probe are unchanged, the occupancy inferred from bound and unbound dwell times stays accurate after amplitude has drifted.",
+      "significance_if_true": "Continuous molecular monitoring in vivo is limited by sensor drift: the recognition layer that binds a drug in serum also degrades in blood, and the calibration that made the device quantitative is lost. Current strategies add protective layers and coatings [2]. If drift is predominantly a loss of active probes, then the temporal statistics of the binding signal contain a drift-invariant measure of concentration, and the usable lifetime of continuous aptamer sensors could be extended by signal processing alone, without new chemistry. This would matter for therapeutic drug monitoring, closed-loop dosing and any application that needs weeks rather than hours of continuous data.",
+      "conjecture": "In continuous aptamer biosensors, in vivo drift is predominantly a multiplicative loss of active probes that leaves per-probe binding and unbinding rate constants unchanged; the occupancy estimated from the ratio of bound and unbound dwell times therefore remains an accurate measure of concentration after amplitude-based calibration has drifted, extending the quantitative window beyond the roughly 12 hours now usable in patients and the roughly 1 week reported in rat blood vessels.",
+      "summary": "Continuous affinity sensors face an unglamorous barrier: the signal fades. In a first-in-human pilot, electrochemical aptamer-based patches on microneedles measured vancomycin in dermal interstitial fluid over 24 hours, yet sensor degradation meant that the authors mainly reported the first 12 hours [1]. A biomimetic sensor built from a three-dimensional bicontinuous nanoporous structure, a polymer coating and aptamer switches stayed stable for at least one month in undiluted serum and one week in rat femoral veins, retaining over half its baseline signal [2]. Continuous wearable monitoring has been a goal for years [5], and the main response to drift has been better materials, including regenerable imprinted polymers that allow 21 days of sweat monitoring [4].\n\nWhat is new is the proposal that the degradation process is itself informative and can be inverted. If probe loss removes active recognition elements at random while leaving the kinetics of the survivors unchanged, amplitude decays by a factor f(t) while the two-state kinetics of each surviving probe - bound dwell time and unbound dwell time - are untouched. The ratio of these dwell times gives the occupancy directly and does not depend on f(t). Kinetic, time-resolved readouts already exist: the molecular pendulum measures field-induced transport of a DNA pendulum through the electron-transfer kinetics of its reporter and tracks bound analyte in real time in blood, saliva, urine, tears, sweat and living animals [3].\n\nThe transfer comes from single-molecule biophysics: FRET fingerprinting resolves amino acids in single proteins [6], digital colloid-enhanced Raman counting is limited only by Poisson noise [7], and interferometric scattering plus self-supervised learning detects label-free single proteins below 10 kDa [8]. An information-theoretic view of bacterial chemotaxis makes the complementary point that sensing accuracy is limited by how information is extracted from the signal [9].\n\nThe test: in serum under flow at high and low drug concentrations, amplitude-calibrated readings should drift while dwell-time occupancy stays flat; a rise in the unbinding rate constant would refute the multiplicative-loss model.",
+      "evidence": [
+        {
+          "heading": "In vivo sensor lifetime is short and set by degradation",
+          "text": "In a pilot trial in six healthy participants, aptamer-based electrochemical patches captured vancomycin in dermal interstitial fluid at 5-minute resolution over 24 hours, but sensor degradation restricted the primary analysis to the first 12 hours [1]. A biomimetic multicomponent sensor achieved at least one month of stability in undiluted serum and one week implanted within free-moving rat femoral veins, retaining over 50% baseline signal, and tracked pharmacokinetics after 4 days of exposure to flowing blood [2]. The authors attribute in vivo failure to biofouling, probe degradation and signal drift [2]."
+        },
+        {
+          "heading": "Time-resolved kinetics are already measurable",
+          "text": "The molecular pendulum senses proteins by the field-induced transport of an inverted DNA pendulum, which is modulated by bound analyte and read through the electron-transfer kinetics of an attached reporter. Time-resolved electrochemical measurements drive unidirectional motion and track analyte continuously in real time; the approach worked in blood, saliva, urine, tears and sweat and in living animals [3]. Aptamer switches in a biomimetic coating [2] and in situ regenerable imprinted polymers usable for 21 days [4] show that the field is moving towards long continuous records, where drift correction becomes the limiting requirement. Continuous wearable biosensing has long been pursued as a route to real-time physiological information [5]."
+        },
+        {
+          "heading": "Single-molecule counting is immune to amplitude drift",
+          "text": "Single-molecule biophysics turns binding into countable events rather than an ensemble intensity. FRET-based fingerprinting maps amino acids and modifications in single full-length proteins with subnanometre resolution using DNA exchange [6]. Digital colloid-enhanced Raman spectroscopy achieves reproducible quantification at low concentration with single-molecule counting limited only by Poisson noise [7]. Interferometric scattering with an unsupervised anomaly-detection algorithm detects label-free single proteins below 10 kDa [8]. In these methods a change in brightness shifts the amplitude, not the event statistics, which is the property the hypothesis exploits."
+        },
+        {
+          "heading": "Information-limited sensing",
+          "text": "Chemotaxis in E. coli is information-limited: cells make decisions with less than one bit and still climb gradients within a factor of two of the theoretical bound set by their information rate [9]. The lesson for continuous sensors is that accuracy is set by how efficiently the temporal signal is used, not only by signal amplitude. Averaging an amplitude that drifts downwards wastes information; extracting dwell-time statistics exploits the binding events that continue as long as any probes survive."
+        }
+      ],
+      "limitations": [
+        "If in vivo degradation changes probe chemistry, for example partial oxidation of an aptamer that raises the unbinding rate, rather than removing probes, dwell-time occupancy drifts with amplitude and the invariant fails.",
+        "Dwell-time estimation needs temporal resolution short enough to resolve binding transitions; at therapeutic drug concentrations the sensor may report only a time-averaged ensemble signal.",
+        "Non-specific adsorption of proteins could create a drifting background that shifts both occupancy and kinetics.",
+        "Reference-electrode drift and temperature dependence of electron-transfer kinetics could masquerade as kinetic change.",
+        "The multiplicative-loss model has not been measured directly in vivo; it is inferred from amplitude decay."
+      ],
+      "followups": [
+        "Does the apparent unbinding rate of surface-bound aptamers stay constant while amplitude decays over a week in flowing serum?",
+        "Can fluctuation or voltage-step analysis of a standard electrochemical aptamer sensor recover the bound and unbound dwell-time ratio in vivo?",
+        "Does a dwell-time-based calibration recover vancomycin concentration after the 12-hour amplitude window of the microneedle patch?",
+        "Which degradation modes (nuclease, oxidation, desorption) break the invariant, and can coatings be chosen to favour multiplicative loss?"
+      ],
+      "data_sources": [
+        "OSF and Zenodo repositories of electrochemical aptamer sensor calibration and drift time series",
+        "Dryad datasets of in vivo microneedle sensor recordings with paired blood concentrations",
+        "PDB entries of ligand-bound aptamer structures for kinetic model parameters",
+        "PubChem BioAssay: aptamer binding assays for target affinities"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "aptamer biosensor",
+        "sensor drift",
+        "in vivo sensing",
+        "single-molecule kinetics",
+        "electrochemistry"
+      ],
+      "bridge": "Single-molecule kinetics: dwell-time distributions replace intensity-based readout",
+      "related": [
+        "MAT-47-29",
+        "MAT-47-33"
+      ]
+    },
+    {
+      "id": "MAT-47-32",
+      "refs": [
+        "C04384",
+        "C01431",
+        "C04704",
+        "T00963",
+        "T01155",
+        "T01297",
+        "T01281",
+        "C07009"
+      ],
+      "title": "Omicron's higher antigen-to-RNA ratio explains why lateral-flow tests detect it at equal viral load",
+      "card_short": "Omicron antigen-to-RNA ratio lifts LFD positivity",
+      "card_text": "In UK testing, Omicron infections were more likely than Delta infections to give a positive lateral-flow test at the same RT-PCR result. The conjecture is that Omicron-infected cells make more nucleocapsid antigen per viral RNA copy, which is why the antigen test finds them more often.",
+      "significance_if_true": "Antigen lateral-flow tests are the only diagnostic that can be deployed at population scale without instruments, yet their sensitivity is moderate and varies with variant, symptoms and time since onset [1,2]. If part of that variation comes from how much antigen a variant produces per RNA copy, then the analytical limit of detection is the wrong figure of merit for comparing variants and settings; the antigen-to-RNA ratio is the right one. This would explain why ever more sensitive molecular assays have not removed variant- and symptom-dependent differences [4,5], and would let developers calibrate lateral-flow tests to the antigen output of current lineages.",
+      "conjecture": "The higher odds of a positive lateral-flow test for Omicron versus Delta at the same RT-PCR viral load (adjusted odds ratio 1.63) reflect a variant-specific difference in antigen produced per viral RNA copy in the upper respiratory tract, not higher infectiousness or different swabbing; paired antigen-mass and RNA-copy measurements on the same swab should show a higher antigen-to-RNA ratio for Omicron, and adjusting for it should remove the variant effect.",
+      "summary": "Antigen lateral-flow devices (LFDs) remained able to detect most SARS-CoV-2 infections across the alpha, delta and omicron waves: in 75,382 paired LFD and RT-PCR tests in England, sensitivity was 63.2% and specificity 99.71%, rising with viral load (adjusted odds ratio 2.85 per log10 copies per mL) and higher in symptomatic (68.7%) than asymptomatic (52.8%) participants [1]. An independent US household cohort of 225 people who completed 3,044 antigen tests found sensitivity of 50% during the infectious period, 64% against same-day RT-PCR and 84% against same-day viral culture, peaking at 77% four days after onset and improving when a second test was taken 1 to 2 days later [2]. WHO's recommended minimum for antigen tests is 80% sensitivity and 97% specificity, and false negatives after the acute phase are expected [3].\n\nA puzzling detail sits inside the English data. At matched viral load, delta infection was no more likely than earlier lineages to give an LFD-positive result (adjusted odds ratio 1.00), but omicron infection was more likely (adjusted odds ratio 1.63), after adjustment for manufacturer, setting, age, sex, test assistance, symptoms, vaccination and variant [1]. One explanation is that omicron-infected people carry more antigen at a given RNA copy number, for example through greater nucleocapsid protein production per genome or more soluble antigen shed from infected cells. This is a question about the analyte, not the device.\n\nWhat is new is the claim that the variant effect is an antigen-to-RNA ratio effect that can be measured and corrected. Assay engineering has pushed analytic sensitivity far beyond first-generation LFDs: a bioluminescence cascade boosted signal more than 500-fold with an 8-fold gain in persistence and exceeded 94% accuracy on 177 infected patient samples and 130 spiked serum samples [4]; a plasmonic microarray reached single-RNA-copy sensitivity with 98.8% sensitivity and 100% specificity in 1,034 individuals [5]; SHINEv.2, which visually discriminates alpha, beta, gamma, delta and omicron, reached 90.5% sensitivity and 100% specificity [6]; and a Cas13 saliva assay detected 40 copies per microlitre [7]. Molecular tests of viral protein and RNA remain the recommended confirmation route [8].\n\nThe decisive test is paired N-antigen mass and RNA copies from the same swab, stratified by variant.",
+      "evidence": [
+        {
+          "heading": "The variant effect at matched viral load",
+          "text": "In 75,382 paired LFD and RT-PCR tests in UK community settings, LFD sensitivity was 63.2% and specificity 99.71%. Viral load was independently associated with a positive LFD (adjusted odds ratio 2.85 per 1 log10 copies per mL), and a model adjusting for manufacturer, setting, age, sex, assistance, symptoms, vaccination and variant found no difference for delta versus alpha or pre-alpha (adjusted odds ratio 1.00) but higher odds for omicron (adjusted odds ratio 1.63, 95% CI 1.02-2.59) [1]. Sensitivity was 68.7% in symptomatic and 52.8% in asymptomatic participants, and 78.3% of index patients with probable onward transmission were estimated to be detectable [1]."
+        },
+        {
+          "heading": "Antigen tests track culture better than RNA",
+          "text": "In a prospective cohort of 225 people with RT-PCR-confirmed infection who completed 3,044 home antigen tests, sensitivity was 50% during the infectious period, 64% compared with same-day RT-PCR and 84% compared with same-day viral culture; it peaked at 77% four days after illness onset and improved with a second antigen test 1 to 2 days later [2]. The gap to culture-based infectiousness is therefore smaller than the gap to RT-PCR, consistent with antigen abundance rather than RNA being the quantity that links the test to infectious virus. WHO recommends at least 80% sensitivity and 97% specificity, and notes that antigen tests may give high rates of false negatives when viral load has fallen [3]."
+        },
+        {
+          "heading": "Sensitivity can be engineered; analyte biology still varies",
+          "text": "Analytic advances are large: a sequential enzyme cascade gave a greater than 500-fold increase in bioluminescence signal and 8-fold better signal persistence, with under 23 minutes to result, no external power and over 94% accuracy in 177 viral-infected patient samples and 130 spiked serum samples [4]. A plasmonic-gold-enhanced microarray based on isothermal amplification reached single-RNA-copy sensitivity, discriminated 12 SARS-CoV-2 lineages and detected the virus in nasopharyngeal swabs from 1,034 individuals with 98.8% sensitivity and 100% specificity [5]. SHINEv.2 detected SARS-CoV-2 with 90.5% sensitivity and 100% specificity and visually distinguished five variants [6], and a Cas13 microfluidic assay detected 40 copies per microlitre in saliva [7]. Molecular tests remain the recommended confirmatory assays and antigen tests are expected to be less sensitive [8]. If assay limits of detection differ by orders of magnitude while variant effects persist, the remaining variance lies in the analyte."
+        }
+      ],
+      "limitations": [
+        "The omicron odds ratio is modest and its confidence interval wide (1.02-2.59); it could reflect residual confounding by time since infection or testing behaviour rather than antigen output.",
+        "The comparison spans different calendar periods with different vaccines, prior immunity and dominant LFD brands, so variant is confounded with population immunity.",
+        "RT-PCR cycle threshold is an imperfect proxy for viral load and may itself differ between variants in RNA yield or subgenomic RNA content.",
+        "Omicron's higher LFD positivity could also arise from antigen at other sites or from different swab sampling by users, not from antigen per RNA copy.",
+        "If N antigen is measured with an antibody whose epitope differs between variants, apparent antigen mass may be assay-dependent."
+      ],
+      "followups": [
+        "On the same swab, is nucleocapsid antigen mass per viral RNA copy higher for omicron than delta after adjusting for days since onset and vaccination?",
+        "Does adding the measured antigen-to-RNA ratio to the adjusted model remove the omicron odds ratio?",
+        "Do subgenomic RNA ratios or N-protein translation efficiency differ between variants in infected cells?",
+        "Can a variant-calibrated LFD threshold restore symptom-independent sensitivity for the next variant?"
+      ],
+      "data_sources": [
+        "GISAID: SARS-CoV-2 genome metadata for lineage assignment",
+        "UK Health Security Agency published LFD and RT-PCR positivity datasets",
+        "Zenodo and Dryad depositions of paired antigen, viral culture and RT-PCR measurements with variant calls",
+        "SRA and BioProject: upper-respiratory RNA sequencing of SARS-CoV-2 variants for subgenomic RNA analysis"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "rapid antigen test",
+        "SARS-CoV-2 variants",
+        "point-of-care diagnostics",
+        "viral load",
+        "diagnostic accuracy"
+      ],
+      "bridge": "Virology: subgenomic RNA and nucleocapsid output as a variant trait",
+      "related": [
+        "MAT-47-36"
+      ]
+    },
+    {
+      "id": "MAT-47-33",
+      "refs": [
+        "T00969",
+        "T01626",
+        "S00750",
+        "T01404",
+        "X07619",
+        "T00985",
+        "X18798",
+        "T00807"
+      ],
+      "title": "Stiffness mismatch, not surface chemistry, drives foreign-body encapsulation of implantable biosensors",
+      "card_short": "Stiffness drives the capsule that kills sensors",
+      "card_text": "Implanted biosensors stop working as a fibrous capsule isolates them from tissue. Work on breast implants and biomaterials shows that stiffness itself triggers this response through mechanosensing macrophages. Matching a sensor's compliance to soft tissue should delay encapsulation and extend its working life.",
+      "significance_if_true": "The lifetime of an implanted sensor is usually treated as a materials chemistry problem: fouling, oxidation and probe degradation. If the foreign-body response is triggered by mechanical stiffness through a defined mechanosensor, the design variable shifts from surface chemistry to the mechanical compliance of the whole device, and the biological target, a mechanosensitive ion channel, becomes drug-like. This would matter for every implantable sensor whose useful life is now a week rather than months, from continuous metabolite monitors to deep-organ probes, and it would explain why chemically diverse devices fail with a similarly timed capsule.",
+      "conjecture": "Encapsulation-driven failure of implantable biosensors is governed by mechanosensing of the stiffness mismatch at the device-tissue interface: a rigid sensor body triggers TRPV4-dependent macrophage fusion, giant-cell formation and myofibroblast collagen deposition, whereas a compliance-matched hydrogel-based sensor provokes little capsule formation and retains function longer; the advantage of soft devices should disappear in TRPV4-deficient or TRPV4-inhibited hosts.",
+      "summary": "Implanted biosensors lose function with a common trajectory: biofouling, probe degradation and signal drift [1]. Even the best biomimetic interfaces, with a three-dimensional bicontinuous nanoporous structure and polymer coating, hold stable calibration for one week in rat blood vessels, whereas a human microneedle aptamer patch yielded primary data for about 12 hours [1,2]. The response has been to redesign the sensor-tissue interface at the molecular scale.\n\nA separate literature shows that the host response around implants is mechanical. TRPV4, a mechanosensitive ion channel, is required specifically for the foreign-body response to implant stiffness, independently of biochemical cues, and TRPV4 deficiency reduced collagen deposition and the accumulation of macrophages, foreign-body giant cells and myofibroblasts at stiff, but not soft, implants; it also blocked implant-adjacent tissue stiffening in vivo [3]. Surface topography modulates the same response: miniaturised silicone implants with an average roughness of 4 micrometres largely suppressed the foreign-body response and fibrosis in mice and rabbits, an effect absent in T-cell-deficient mice and accompanied by FOXP3+ regulatory T cells [4]. The response also has an immune circuit that changes with host state: gamma-delta T cells accumulate at implant sites, type-17 cells persist as interleukin-17 producers and expand with ageing and high-fat diet, and their deletion alters matrix composition and vessel size [5].\n\nWhat is new is joining these to sensor design: the packaging that carries a transducer, not only the recognition layer, determines how long the sensor works. Hydrogel-based transducers such as the ultrasonic metagel, a two-dimensional phononic crystal of air columns in soft hydrogel that reports tissue strain through shifts in its ultrasonic bandgap [6], are already mechanically tissue-like. Bioresorbable optical and electrochemical probes avoid retrieval but still schedule their lifetime [7,8]. The decisive experiment compares the same sensing chemistry on stiff and compliant substrates, with and without TRPV4.",
+      "evidence": [
+        {
+          "heading": "TRPV4 is required for stiffness-induced foreign body response",
+          "text": "TRPV4, a mechanosensitive ion channel, was required specifically for the foreign-body response induced by implant stiffness, independently of biochemical cues, and for intracellular stiffening that promotes foreign-body giant cell formation. TRPV4 deficiency reduced collagen deposition and the accumulation of macrophages, giant cells and myofibroblasts at stiff, but not soft, implants in vivo, and inhibited macrophage-induced differentiation of fibroblasts into myofibroblasts in vitro. Atomic force microscopy showed that TRPV4 was required for implant-adjacent tissue stiffening in vivo [3]."
+        },
+        {
+          "heading": "Topography and immune state tune the same response",
+          "text": "Clinically approved silicone breast implants with different surface topographies (average roughness 0-90 micrometres) provoked different foreign-body responses in mice, rabbits and tissue around human implants collected at revision surgery. Miniaturised implants with an average roughness of 4 micrometres largely suppressed the response and fibrosis in mice, but not in T-cell-deficient mice, and tissue around them had higher levels of FOXP3+ regulatory T cells [4]. At murine implant sites, type-1 and type-17 gamma-delta T cells accumulate acutely; type-17 cells persist as dominant interleukin-17 producers, expand with ageing and high-fat diet, and their genetic deletion alters matrix composition and increases vessel size within the fibrotic matrix [5]."
+        },
+        {
+          "heading": "Sensor lifetime is short and chemistry-focused",
+          "text": "A biomimetic sensor combining a three-dimensional bicontinuous nanoporous structure, a polymer coating and aptamer switches was stable for at least one month in undiluted serum in vitro and one week implanted in the femoral veins of free-moving rats, retaining over 50% of baseline signal and reproducible calibration curves [1]. In a human pilot, aptamer patches on solid microneedles captured vancomycin in dermal interstitial fluid at 5-minute resolution over 24 hours, but sensor degradation meant that results were mainly described for the first 12 hours [2]. Neither study varied the mechanical compliance of the device body as a primary variable."
+        },
+        {
+          "heading": "Compliant transducers make the test possible",
+          "text": "A two-dimensional phononic crystal of periodic air columns in soft hydrogel (an ultrasonic metagel) acts as an implantable strain sensor whose deformation shifts its ultrasonic bandgap, read wirelessly by an external ultrasound probe [6]. An ultrathin bioresorbable optical sensor amplified doxorubicin fluorescence to track the drug through skin in live mice and showed complete biodegradation with no observed toxicity over a three-month biocompatibility study [7]; a bioresorbable microneedle array with electrically programmable self-destruction monitored electrolytes, metabolites and oxygenation in deep organs for at least 7 days [8]. These devices show that soft and degradable mechanics are compatible with sensing; what is missing is the test of whether compliance itself prevents encapsulation."
+        }
+      ],
+      "limitations": [
+        "TRPV4-dependent stiffness sensing was shown for subcutaneous implants; whether the same channel governs encapsulation of intravascular or intraparenchymal sensors is unknown.",
+        "The roughness effect at 4 micrometres may reflect T-cell recruitment rather than mechanics, and it does not establish stiffness as the dominant variable over surface chemistry.",
+        "A capsule is only one failure mode; probe degradation and fouling can dominate, especially in blood-contacting devices.",
+        "Soft hydrogel transducers may fail for other reasons (swelling, dehydration, poor signal), so the comparison must hold sensing chemistry constant.",
+        "Systemic TRPV4 inhibition has cardiovascular and other effects that could confound the host response."
+      ],
+      "followups": [
+        "In mice bearing identical aptamer-coated electrodes on stiff versus compliant substrates, how do capsule thickness, giant-cell density and retained calibration differ at 2 and 4 weeks?",
+        "Does the benefit of a compliant sensor disappear in TRPV4-knockout or TRPV4-inhibitor-treated animals?",
+        "Does the gamma-delta T-cell and interleukin-17 axis of the foreign-body response change the lifetime of implanted sensors in aged or high-fat-diet animals?",
+        "Can a device whose own deformation reports the capsule state be used to schedule recalibration before signal loss?"
+      ],
+      "data_sources": [
+        "FDA MAUDE: medical device adverse-event reports for implanted sensors",
+        "Dryad and Zenodo datasets of explanted-sensor histology, capsule thickness and signal traces",
+        "GEO: transcriptomic datasets of foreign-body response around implants",
+        "Materials Project and PubChem: mechanical and chemical properties of candidate sensor substrates"
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "implantable biosensor",
+        "foreign body response",
+        "mechanobiology",
+        "hydrogel",
+        "sensor lifetime"
+      ],
+      "bridge": "Mechanobiology: TRPV4 stiffness sensing in macrophage fusion and fibrosis",
+      "related": [
+        "MAT-47-31"
+      ]
+    },
+    {
+      "id": "MAT-47-34",
+      "refs": [
+        "T00808",
+        "P02525",
+        "T03754",
+        "T03700",
+        "P02666",
+        "T01655",
+        "K00121"
+      ],
+      "title": "Most plasma 'exosomal RNA' is non-vesicular; only the vesicle-protected fraction tracks tumour output",
+      "card_short": "Exosome RNA signatures are mostly non-vesicular",
+      "card_text": "Plasma RNA measured as 'exosomal' is a mixture of RNA inside vesicles and RNA carried by non-vesicular particles and proteins that co-isolate. The conjecture is that most of the diagnostic signal sits in the non-vesicular part, and that only the RNase-protected vesicular fraction reports what tumour cells actually released.",
+      "significance_if_true": "Exosome-based RNA tests promise multi-cancer detection from a blood draw, and much of the mechanistic story ('tumour RNA is delivered in exosomes') rests on preparations that isolate vesicles without excluding non-vesicular carriers. If most of the measured RNA is not vesicle-encapsulated, then biomarker discovery is measuring the wrong compartment, and clinical correlations may come from the systemic state that generates non-vesicular RNA rather than from the tumour's vesicles. Defining which fraction carries a tumour-specific signal is a prerequisite for reproducibility across isolation methods, with direct consequences for assay design, regulatory review and the interpretation of a decade of plasma-miRNA studies.",
+      "conjecture": "In human plasma, a substantial majority of RNA recovered in 'exosomal' preparations is non-vesicular and co-isolates with vesicles; after density-gradient fractionation, the vesicle-encapsulated, nuclease-protected RNA fraction is smaller and compositionally distinct, and the diagnostic performance attributed to exosomal RNA should largely persist in the non-vesicular fraction unless markers are measured specifically on membrane-protected vesicles.",
+      "summary": "Exosome composition was reassessed using high-resolution density-gradient fractionation and direct immunoaffinity capture: extracellular RNA and RNA-binding proteins differed between exosome and non-vesicle compartments; Argonaute 1-4, glycolytic enzymes and cytoskeletal proteins were not detected in exosomes; annexin A1 marked microvesicles shed from the plasma membrane; and small extracellular vesicles were not vehicles of active DNA release [7]. The same problem of compartment misattribution has already invalidated a widely used marker: a panel of single-molecule array assays showed that L1CAM, presumed to sit on neuron-derived EVs, was not associated with EVs in human plasma or cerebrospinal fluid [4].\n\nNew isolation platforms claim high yield and purity. A meso-macroporous hydrogel with about 400 nm pores captures EVs by surface charge from whole blood, plasma, ascites, saliva, urine and milk at microlitre to litre scale [2]. EXODUS purifies exosomes by negative-pressure oscillation and coupled membrane vibration and was used for exosomal RNA profiling of urine from 113 patients [3]. SpinEx isolates and immunolabels EVs from 150 microlitres of whole blood for 16 protein targets in under 75 minutes [1]. Each defines 'EV' by its own criterion (size, charge, density, marker), and EV heterogeneity in size and molecular composition is itself flagged as the obstacle to translation [5].\n\nWhat is new is the quantitative claim that the non-vesicular fraction dominates in plasma and carries much of the diagnostic signal, so that 'exosomal RNA' results need to be re-read as compartment-mixed results. The tools exist: cell-free nucleic-acid liquid biopsy now uses single-cell transcriptomes to deconvolve which cell types contributed to a plasma sample [6], and nuclease protection plus density fractionation [7] separates vesicle-encapsulated from non-vesicular RNA.\n\nDecisive observation: paired RNA profiles of vesicle and non-vesicular fractions from the same plasma samples, with and without nuclease treatment.",
+      "evidence": [
+        {
+          "heading": "The composition reassessment",
+          "text": "High-resolution density-gradient fractionation and direct immunoaffinity capture characterised RNA, DNA and proteins of exosomes and other non-vesicular material: extracellular RNA and RNA-binding proteins were differentially expressed between exosomes and non-vesicle compartments; Argonaute 1-4, glycolytic enzymes and cytoskeletal proteins were not detected in exosomes; annexin A1 was identified as a specific marker for microvesicles shed directly from the plasma membrane; and small EVs were not vehicles of active DNA release, which instead followed an autophagy- and multivesicular-endosome-dependent but exosome-independent route [7]."
+        },
+        {
+          "heading": "A marker invalidated by compartment misattribution",
+          "text": "Single-molecule array assays tested whether L1CAM, a transmembrane protein expressed on neurons and presumed to mark neuron-derived EVs, could be used to isolate them. L1CAM was not associated with extracellular vesicles in human plasma or cerebrospinal fluid, and the authors recommend against its use as a marker in neuron-derived EV isolation protocols [4]. The case shows that an entire diagnostic niche can rest on a marker that is not on the vesicle at all."
+        },
+        {
+          "heading": "Isolation platforms and heterogeneity",
+          "text": "SpinEx integrates on-disc chromatography, centripetal liquid transfer, bead-based vesicle capture and antibody labelling; it processed 221 plasma samples for 30 vesicle-associated proteins, and its vesicles distinguished cancer from non-cancer samples with 90% accuracy and 97% specificity and classified five tumour types with 96% accuracy [1]. A meso-macroporous hydrogel captures EVs by surface charge from multiple biofluids at microlitre to litre scale [2]. EXODUS purified exosomes from urine of 113 patients and validated exosomal RNA profiling [3]. A review of EV heterogeneity argues that subpopulation diversity in size and molecular composition impedes translation and calls for single-particle resolution [5]. None of these methods separates vesicle-encapsulated RNA from co-isolated non-vesicular RNA."
+        },
+        {
+          "heading": "Deconvolution is now possible",
+          "text": "Cell-free nucleic-acid liquid biopsy is moving towards inferring cell-type contributions to a plasma sample from single-cell transcriptomic definitions of human cell types, and distinguishes the respective strengths of cell-free DNA and cell-free RNA [6]. The same logic applied to vesicles requires that the RNA first be assigned to its carrier: vesicle-encapsulated, non-vesicular ribonucleoprotein or other particle [7]. The hypothesis predicts that, once carriers are separated, the tumour-cell-type signal enriched in the protected fraction will exceed that in total 'exosomal' RNA, even though the protected fraction contains less total RNA."
+        }
+      ],
+      "limitations": [
+        "The original compositional reassessment used cell-culture-derived vesicles; plasma lipoprotein and ribonucleoprotein backgrounds differ and may change the balance.",
+        "Density gradients and nuclease treatments can lyse vesicles or leave protected RNA inaccessible, which would make the vesicle fraction look smaller than it is.",
+        "If non-vesicular RNA is also tumour-derived, for example released from dying tumour cells, its diagnostic value is not artefactual; the hypothesis would then concern carrier identity, not validity.",
+        "Isolation by surface charge or size may co-isolate different amounts of non-vesicular material, so results are method-dependent.",
+        "Extracellular RNA in plasma is present at low concentration, so apparent contamination may vary with blood collection, haemolysis and storage."
+      ],
+      "followups": [
+        "In paired plasma fractions separated by density gradient, what share of total recovered RNA is nuclease-protected, and does that share differ between cancer patients and controls?",
+        "Do miRNA or mRNA signatures attributed to exosomes retain diagnostic accuracy in the non-vesicular fraction?",
+        "Does immunocapture against a transmembrane epitope combined with nuclease protection enrich tumour-specific RNA relative to charge- or size-based isolation?",
+        "How much of the circulating RNA signal is haemolysis- or platelet-derived, and does standardisation remove it?"
+      ],
+      "data_sources": [
+        "exoRBase 2.0: curated extracellular-vesicle RNA profiles in human body fluids",
+        "EV-TRACK: reporting and isolation-experiment knowledge base for extracellular vesicles",
+        "GEO and ArrayExpress: paired vesicular and non-vesicular RNA-seq datasets from plasma",
+        "Vesiclepedia: curated extracellular-vesicle cargo database"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "exosome diagnostic",
+        "extracellular RNA",
+        "liquid biopsy",
+        "vesicle isolation",
+        "biomarker validity"
+      ],
+      "related": [
+        "MAT-47-30"
+      ]
+    },
+    {
+      "id": "MAT-47-35",
+      "refs": [
+        "P01646",
+        "T01280",
+        "T00756",
+        "X16617",
+        "T01914",
+        "X15977",
+        "K00133"
+      ],
+      "title": "Solid-state skin biomarkers are a sweat-flux integrator, not an instantaneous readout of blood",
+      "card_short": "Solid skin biomarkers integrate sweat flux",
+      "card_text": "Hydrogel sensors now read solid lactate and cholesterol directly off the skin surface. If these solids are the dried residue of sweat, their density integrates analyte flux since the last wash, so they report time-averaged exposure and depend on wash timing: excellent for cumulative markers, lagging for acute ones.",
+      "significance_if_true": "Wearable sensing has struggled with sweat volume and dilution; reading solid biomarkers straight from the skin avoids collecting any fluid. If the skin surface is an accumulator, then the meaning of a reading depends on when the skin was last washed and how much sweat has evaporated since, a controllable pre-analytical variable like the timing of a blood draw. Recognising solid-state readings as integrals would let chronic exposures (lipids, urea, cumulative lactate) be measured robustly while saving acute monitoring for liquid sweat, and would explain why solid-state values correlate with blood yet dynamically follow activity.",
+      "conjecture": "Solid-state epidermal biomarkers sensed on unwashed skin are evaporative sweat residue whose surface density (nmol per square centimetre) integrates analyte flux (sweat concentration times volume) since the last skin wash; their reading should therefore grow with cumulative sweat volume and wash interval and should lag acute blood-concentration excursions, unlike liquid-sweat sensors that sample freshly secreted sweat.",
+      "summary": "A stretchable ionic-electronic bilayer hydrogel was shown to dissolve, diffuse and react solid-state analytes present on human skin, detecting water-soluble lactate and water-insoluble cholesterol with limits of 0.51 and 0.26 nmol per square centimetre, reducing motion artefacts threefold relative to liquid-sensing interfaces and, in a clinical study, correlating highly with blood biomarkers and varying dynamically with physiological activity [1]. The design explicitly avoids biofluid acquisition. In parallel, liquid-sweat devices measure amino acids and vitamins during rest and exercise [2], track cortisol, urea, lactate and glucose for up to 21 days with in situ regenerable imprinted polymers [3], and quantify sweat loss, sweat rate and uric acid in a plasmonic paper microfluidic device [4]. A wearable plasmonic metasurface extracts sweat by iontophoresis and fingerprints drugs and their metabolic profiles by SERS [6].\n\nWhat is new is the proposal that the solid state is not a separate compartment but a time integral of sweat. Dissolved analyte delivered to the skin surface by sweat, and by keratinocyte turnover or sebum, stays there when water evaporates; surface density therefore accumulates in proportion to sweat volume until it is removed by washing, clothing or desquamation. That converts the reported high correlation with blood [1] into a correlation with cumulative exposure, which is strongest for analytes whose blood concentration is stable over hours to days. The field's own reviews still call for a better understanding of blood-biofluid correlations [7] and of the physiological relevance of sweat analytes beyond cystic fibrosis [5].\n\nThe idea borrows the hydrological bookkeeping in which load equals concentration times discharge. It predicts the solid-phase analogue of a sweat-rate confound: two people with identical blood lactate but different recent sweat volume or washing will differ in solid lactate. It also predicts that solid cholesterol, being water-insoluble, reports sebaceous and stratum-corneum lipid rather than serum cholesterol, a distinction the blood correlation alone cannot make.",
+      "evidence": [
+        {
+          "heading": "Solid-state epidermal sensing works and correlates with blood",
+          "text": "An ionic-electronic bilayer hydrogel enables in situ electrochemical detection of solid-state epidermal biomarkers by sequentially dissolving, diffusing and reacting them. It monitored water-soluble lactate and water-insoluble cholesterol with detection limits of 0.51 and 0.26 nmol per square centimetre, reduced motion artefacts threefold compared with conventional liquid-sensing interfaces, and in a clinical study solid-state biomarkers correlated highly with biomarkers in human blood and dynamically with physiological activities [1]. No biofluid was collected, so the sampled quantity is a surface density rather than a concentration in a volume."
+        },
+        {
+          "heading": "Liquid-sweat devices sample freshly secreted fluid",
+          "text": "A wearable electrochemical sensor with graphene electrodes regenerated in situ and molecularly imprinted polymers measured essential amino acids and vitamins in sweat at rest and during exercise, and related serum and sweat amino-acid levels to metabolic-syndrome risk [2]. A battery-free multimodal sensor with automated voltage-based regeneration of imprinted polymer layers monitored cortisol, urea, lactate and glucose for up to 21 days [3]. A plasmonic paper microfluidic device measured sweat loss and sweat rate alongside label-free SERS quantification of uric acid [4]. These systems control for flow; the solid-state device does not."
+        },
+        {
+          "heading": "The field still lacks a validated interpretation",
+          "text": "A 2024 review notes that measuring sweat-secretion rate and collecting sufficient volume without intense exercise have been addressed, yet, apart from cystic fibrosis and regional nerve function, accurate measurement of analytes and their physiological relevance remain to be determined [5]. The classic review of wearable biosensors likewise calls for a better understanding of blood-biofluid correlations [7]. A wearable plasmonic metasurface with iontophoretic sweat extraction tracked trace drugs and obtained an individual's drug metabolic profile by SERS [6]; if the skin surface retains drug residues from earlier sweat, such fingerprints may integrate recent dosing rather than report the current concentration."
+        }
+      ],
+      "limitations": [
+        "Solid lactate may also arise from keratinocyte glycolysis or skin-surface bacteria, so accumulated surface density is not purely sweat-derived.",
+        "The bilayer hydrogel dissolves and reacts solid analytes locally; partial dissolution, re-spreading or lateral diffusion could blur the relationship between surface density and cumulative flux.",
+        "Cholesterol is water-insoluble and largely sebaceous; its blood correlation might reflect a different mechanism, so the integrator model may apply to lactate but not lipids.",
+        "Skin washing in everyday life is frequent and variable, which would add noise; it must be measured, not assumed.",
+        "The proposed accumulation is inferred from one clinical study; time-resolved data on surface density after washing are lacking."
+      ],
+      "followups": [
+        "After a standardised skin wash, how does solid lactate density grow over time and with measured sweat volume at constant blood lactate?",
+        "Does solid lactate track the time integral of sweat lactate rather than instantaneous blood lactate during an exercise ramp?",
+        "Does solid cholesterol correlate with sebum lipids or with serum LDL under standardised washing?",
+        "Can a wash-and-wait protocol turn a solid-state patch into a calibrated detector of cumulative sweat flux?"
+      ],
+      "data_sources": [
+        "Zenodo and Dryad datasets from hydrogel skin-sensor studies: time-resolved solid-state lactate and cholesterol with parallel blood draws",
+        "PhysioNet wearable exercise datasets providing sweat-volume or activity context",
+        "NHANES: population serum lipid and metabolite distributions for setting expected ranges"
+      ],
+      "approach": "both",
+      "difficulty": "low",
+      "topics": [
+        "solid-state sensing",
+        "wearable biosensor",
+        "skin surface",
+        "sweat flux",
+        "hydrogel electronics"
+      ],
+      "bridge": "Hydrology: solute load as concentration times discharge",
+      "related": [
+        "MAT-47-28"
+      ]
+    },
+    {
+      "id": "MAT-47-36",
+      "refs": [
+        "T01155",
+        "P00199",
+        "T01297",
+        "T01281",
+        "T01284",
+        "P02927",
+        "K00159"
+      ],
+      "title": "Single-nucleotide variant calling by CRISPR point-of-care assays erodes as viral load rises",
+      "card_short": "SNP calling loses specificity at high load",
+      "card_text": "CRISPR and other point-of-care assays tell variants apart by a single-base mismatch. Their specificity is a thermodynamic preference that weakens as target concentration rises. The claim is that variant-calling accuracy will be high at low viral loads and drop at high ones, the opposite of the assumption that more target always means a better result.",
+      "significance_if_true": "Point-of-care variant surveillance depends on assays that combine single-copy sensitivity with single-nucleotide specificity, and recent devices report both together on large clinical cohorts [1,2,3]. If specificity is concentration-dependent, those accuracy figures hold only for the viral-load range of the samples tested, and the highest-load patients, often the most infectious, are where variant misclassification will concentrate. That would call for load-stratified reporting of variant calls, for kinetic rather than endpoint discrimination criteria, and for a different design rule for the next generation of CRISPR and isothermal point-of-care genotyping assays.",
+      "conjecture": "In CRISPR-Cas13 and Cas12 assays and other isothermal point-of-care assays that discriminate single nucleotides by mismatch destabilisation, variant-calling specificity is load-dependent: the ratio of matched to mismatched signal falls as target copy number rises, so accuracy reported at 97-100% in mixed-load cohorts drops in the highest viral-load stratum (lowest RT-PCR cycle threshold), and a kinetic rate-ratio criterion restores discrimination.",
+      "summary": "Point-of-care variant discrimination is a crowded stage. A plasmonic-gold-enhanced microarray reached single-RNA-copy sensitivity without extraction, discriminated 12 SARS-CoV-2 lineages in three Spike hotspots, and agreed with genome sequencing in 97.6% of cases among 1,034 individuals [1]. FARSIGHT RNA switches with single-nucleotide specificity activate in as little as 5 minutes, and after isothermal amplification distinguished omicron from alpha, beta and gamma with 100% accuracy in saliva RNA [2]. SHINEv.2, built on Cas13 collateral cleavage, gave 90.5% sensitivity and 100% specificity and visually discriminated alpha, beta, gamma, delta and omicron [3].\n\nEach assay converts a single-base difference into a difference in how much reporter is activated. That conversion is a thermodynamic or kinetic preference: a mismatched guide-target duplex has a smaller free-energy gain, so the matched-to-mismatched activation ratio depends on concentration and approaches 1 when both targets are abundant enough to saturate enzyme or probe. FARSIGHT's authors describe a 'delicate balance' between sequence-specific recognition, RNA structural stability and functional efficacy and emphasise low leakage [2]; SHINEv.2 can run on body heat [3]; and microfluidic Cas13 assays such as DISCoVER detect 40 copies per microlitre in saliva [4], far below loads where saturation is expected.\n\nWhat is new is the prediction that the sensitivity-specificity trade-off is not fixed by guide design but is a function of analyte load. Cohorts dominated by moderate loads would then overstate specificity for high-load patients, and the remedy is a kinetic readout comparing activation at short and long times before mismatched leakage accumulates. The argument should extend to Cas12a lab-on-chip assays in saliva [5] and to nanoplasmonic loop-mediated amplification claiming single-nucleotide resolution [6]. Cas12a, first described as Cpf1 with a T-rich protospacer-adjacent motif and a staggered cut [7], is itself the enzyme in several of these tests.\n\nDecisive test: a dilution series of sequence-confirmed alpha and omicron RNA probed with matched and variant-specific guides; at low input only the matched guide should activate, at high input both.",
+      "evidence": [
+        {
+          "heading": "Assays report single-nucleotide specificity with single-copy sensitivity",
+          "text": "A multiplexed microarray using isothermal amplification and plasmonic-gold-enhanced near-infrared fluorescence achieved single-nucleotide specificity for variant discrimination and single-RNA-copy sensitivity without RNA extraction; it discriminated 12 SARS-CoV-2 lineages in three Spike mutational hotspots and detected the virus in nasopharyngeal swabs from 1,034 individuals with 98.8% sensitivity, 100% specificity and 97.6% concordance with genome sequencing [1]. FARSIGHT aptamer-based RNA switches activate in as little as 5 minutes, separate from upstream amplification, and after isothermal amplification distinguished omicron from alpha, beta and gamma with 100% accuracy in RNA from clinical saliva samples [2]."
+        },
+        {
+          "heading": "CRISPR collateral assays deliver variant calls at point of care",
+          "text": "SHINEv.2, based on Cas13, detected SARS-CoV-2 in nasopharyngeal samples with 90.5% sensitivity and 100% specificity in under 90 minutes using lateral flow and 37 degrees C incubation, visually discriminated alpha, beta, gamma, delta and omicron, and ran without performance loss using body heat [3]. DISCoVER couples extraction-free lysis, isothermal amplification, T7 transcription and Cas13 cleavage of a quenched fluorophore in a gravity-driven cartridge and detects SARS-CoV-2 in saliva with a sensitivity of 40 copies per microlitre, identifying all 10 positive clinical saliva samples [4]. A 3D-printed lab-on-a-chip automates RNA extraction, concentration and Cas12a detection of SARS-CoV-2 RNA in saliva together with anti-SARS-CoV-2 immunoglobulins within 2 hours [5]."
+        },
+        {
+          "heading": "Nanoplasmonic acceleration pushes amplification to SNP resolution",
+          "text": "QolorEX integrates a plasmonic nano-surface into an autonomous microfluidic cartridge; plasmonic hot-electron injection gave a ninefold kinetic acceleration of loop-mediated and rolling-circle amplification, and with machine-learning-assisted colorimetric analysis it detected SARS-CoV-2 and its variants at single-nucleotide-polymorphism level with 95% accuracy in saliva and a 13-minute sample-to-answer time [6]. All of these readouts are sums of reporter production over minutes to an hour, not first-pass rate differences, so any mismatch leakage has time to accumulate."
+        },
+        {
+          "heading": "Why specificity should depend on load",
+          "text": "Discriminating assays generally rely on the free-energy penalty of a mismatch. When the matched target is scarce, only the matched probe is occupied often enough to produce signal; when target is abundant, mismatched complexes, although weaker, are populated enough to generate the same chemistry. FARSIGHT's authors explicitly note the delicate balance between sequence-specific recognition, RNA structural stability and functional efficacy, and report low leakage as a key property [2], and CRISPR assays amplify on top of this through enzyme turnover [3,4,5]. The hypothesis is that this balance shifts with input copy number and is therefore testable by dilution."
+        }
+      ],
+      "limitations": [
+        "CRISPR collateral cleavage is irreversible per reporter molecule, so specificity might be governed by activation rate rather than equilibrium occupancy; the direction of a load effect then depends on enzyme kinetics and could be weak.",
+        "Co-infected or mixed-variant samples with two targets, not a single high-load target, may be the only realistic case in which mismatched activation matters.",
+        "The published accuracy estimates come from cohorts whose viral-load distribution may already include high-load samples; a load dependence might have been masked rather than absent.",
+        "Target RNA sequence, secondary structure and variant-specific mutations inside the guide-binding region differ between variants, confounding load with intrinsic mismatch strength.",
+        "Subgenomic RNA and amplicon concatemers can make the effective target concentration far higher than the genomic copy number suggests."
+      ],
+      "followups": [
+        "Does the mismatched-versus-matched activation rate ratio rise with input copy number in a dilution series of in-vitro-transcribed variant RNA?",
+        "Is variant-calling accuracy of SHINEv.2 and FARSIGHT lower for samples with low RT-PCR cycle threshold than for moderate-load samples?",
+        "Does a two-timepoint kinetic criterion restore discrimination at high load without losing sensitivity at low load?",
+        "Can variant calls be reported with an explicit load-dependent confidence, analogous to sequencing quality scores?"
+      ],
+      "data_sources": [
+        "GISAID: sequence-confirmed variant panels for designing matched and mismatched targets",
+        "Zenodo and Dryad depositions of fluorescent CRISPR and isothermal assay time series across dilution series",
+        "SRA and BioProject: clinical SARS-CoV-2 amplicon and RNA sequencing datasets with cycle-threshold metadata"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "CRISPR diagnostics",
+        "point-of-care diagnostics",
+        "variant discrimination",
+        "single-nucleotide specificity",
+        "thermodynamics"
+      ],
+      "bridge": "Enzyme kinetics: mismatch discrimination as a concentration-dependent rate ratio",
+      "related": [
+        "MAT-47-32"
+      ]
+    }
+  ]
+}

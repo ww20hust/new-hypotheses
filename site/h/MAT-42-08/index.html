@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Design pipelines discard candidates that a structure predictor does not confidently recover. Because predictors learned evolution&#x27;s fold set, they should become less accurate as designs depart from natural folds, while alignment-free language models, which do not rely on homologous evolution, should">
+<meta property="og:title" content="Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-08/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-08</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span></div>
+      <h1>Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter</h1>
+      <p class="lede">Design pipelines discard candidates that a structure predictor does not confidently recover. Because predictors learned evolution&#x27;s fold set, they should become less accurate as designs depart from natural folds, while alignment-free language models, which do not rely on homologous evolution, should hold up better on the most novel designs.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Generative protein design now proposes backbones that no natural evolution produced, and how such designs are filtered before synthesis decides which topologies ever reach the bench. If the standard filter, a confidence score from a predictor trained on natural proteins, is biased against the very designs that are most novel, the field is silently selecting against new folds and confining itself to variants of what already exists. A predictor-calibrated novelty filter would change which designs get made and would give a direct measure of how far generative models have escaped evolution&#x27;s repertoire.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-08</span>At matched confidence thresholds, the accuracy of alignment-based predictors such as AlphaFold2 on experimentally validated designed proteins declines more steeply with structural distance from the PDB than that of alignment-free language-model predictors such as ESMFold, EMBER2 and RGN, so that confidence-based AlphaFold filtering makes successful designs systematically less novel than unfiltered or language-model-filtered selection.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Generative models now propose folds outside evolution&#x27;s repertoire: SCUBA-diffusion, trained without a pretrained structure-prediction backbone, matched RFdiffusion on experimentally realisable structures yet readily generated folds different from those predictable with RoseTTAFold, confirmed by X-ray structures of 16 designed proteins and a complex <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Relaxed-sequence design produced more than 100 characterised proteins <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, RFdiffusion was validated on hundreds of assemblies and binders <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and a variational autoencoder explored dark-matter folds with encouraging success in protease-resistance assays <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. Practical pipelines use structure predictors as guides and final filters. Alignment-based predictors are accurate because they read co-evolutionary information from multiple sequence alignments <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, a picture of how evolution populated fold space: clustering 214 million predicted structures gave 2.30 million clusters, most ancient and 31% unannotated <a class="cite" href="#ref-10" data-ref="ref-10">10</a>. Language-model predictors were motivated by orphans and designed proteins for which no alignment exists <a class="cite" href="#ref-5" data-ref="ref-5">5,6,8</a>, and a 15-billion-parameter model produced atomic-level structures for over 617 million metagenomic proteins <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The new hypothesis is that predictor accuracy is a function of distance from evolutionary fold space and that the two predictor families degrade at different rates. The test is a novelty-stratified benchmark of designed proteins with solved structures. Confirmation would imply that pipelines should filter with alignment-free models, or with both classes, exactly where novelty matters. The logic mirrors the founding premise of deep learning, that multi-layer models learn the statistical structure of their training data and discover intricate structure in large datasets <a class="cite" href="#ref-11" data-ref="ref-11">11</a>; a predictor is only as general as the distribution it learned.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Design has moved beyond evolution&#x27;s folds</span></summary><div class="ev-body"><div class="prose"><p>SCUBA-diffusion generated protein structures with not-yet-observed folds different from those predictable with RoseTTAFold, and its accuracy was confirmed by X-ray structures of 16 designed proteins and a protein complex <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Relaxed-sequence hallucination produced more than 100 characterised proteins, with crystal and cryo-EM structures validating single-chain designs up to 1,000 amino acids <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. RFdiffusion was confirmed by a cryo-EM structure of a designed binder with influenza haemagglutinin <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. A generative model of dark-matter folds gave encouraging stability success rates in a high-throughput protease-resistance assay <a class="cite" href="#ref-9" data-ref="ref-9">9</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Two predictor families draw on different information</span></summary><div class="ev-body"><div class="prose"><p>AlphaFold2 achieves accuracy by exploiting co-evolutionary relationships encoded in multiple sequence alignments <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A language-model predictor improved accuracy over AlphaFold2 on orphan and designed proteins <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. An end-to-end network using the AminoBERT language model was built for orphan and rapidly evolving proteins, rapid exploration of designed structures and the rules of folding <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. ProtT5 embeddings gave competitive alignment-free distance predictions <a class="cite" href="#ref-8" data-ref="ref-8">8</a>, and ESMFold produced atomic-level structures directly from sequence for over 617 million metagenomic proteins <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>A novelty gradient is expected but unmeasured</span></summary><div class="ev-body"><div class="prose"><p>Clustering 214 million AlphaFold database structures found 2.30 million non-singleton clusters, 31% without annotation, with most clusters ancient in origin and only 4% species-specific <a class="cite" href="#ref-10" data-ref="ref-10">10</a>. That distribution reflects the folds evolution explored. Alignment-based predictors infer contacts from the covariation of homologue columns; a designed sequence with no homologue family can supply no such columns, whereas a language model predicts from local and non-local sequence statistics learned across all proteins. The prediction is therefore a crossover: small on natural folds, growing with distance from the PDB. No current benchmark reports predictor accuracy as a function of design novelty, so the claim is open and directly testable.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Most designed proteins with solved structures are short, helical and chosen to be designable; the novelty range covered by validated designs may be too narrow to show a gradient.</li><li>Alignment-free models are also trained on the PDB, so any advantage may reflect lower sensitivity to alignment noise rather than escape from evolutionary bias.</li><li>A low AlphaFold score for a novel design may be a correct warning that the design is unfolded, so the benchmark needs experimentally confirmed successes across the novelty range.</li><li>Structural distance from the PDB is not distance from a predictor&#x27;s training data, and leakage through shared folds can blur the gradient.</li><li>Predictors are updated continuously, and a crossover seen for alignment-based AlphaFold2 may shrink or vanish in newer unified models.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Collect all designed proteins with experimentally determined structures and deposited coordinates, compute alignment-based and alignment-free prediction accuracy, and regress it on structural distance from the training PDB with controls for length and secondary structure.</li><li>Score a large generated library with both predictor classes, select the designs where they disagree most (low AlphaFold confidence, high language-model confidence), and test experimentally whether the language-model-trusted set succeeds more often.</li><li>Test whether the crossover is stronger for designed proteins than for natural orphans with equally shallow alignments.</li><li>Ask whether AlphaFold-based filters reduce the topological novelty of accepted designs relative to unfiltered generative output.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>PDB: coordinates of experimentally validated de novo designs with deposition dates.</span></li><li><span>AlphaFold Protein Structure Database and AlphaFold Server: alignment-based predictions for design sequences.</span></li><li><span>ESM Metagenomic Atlas and EMBER2: alignment-free predictions.</span></li><li><span>Foldseek: structural similarity searches of designs against the PDB to quantify novelty.</span></li><li><span>Zenodo and supplementary files of the cited design studies: design sequences and success labels.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">De novo protein design with a denoising diffusion network independent of pretrained structure prediction models</span> <span class="rm">Liu Y, Wang S, Dong J et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02437-w" rel="noopener">doi:10.1038/s41592-024-02437-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39384986/" rel="noopener">PMID 39384986</a></li><li id="ref-2"><span class="rt">Scalable protein design using optimization in a relaxed sequence space</span> <span class="rm">Frank C, Khoshouei A, Fuβ L et al. · <em>Science</em> · 2024.</span> <a href="https://doi.org/10.1126/science.adq1741" rel="noopener">doi:10.1126/science.adq1741</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39446959/" rel="noopener">PMID 39446959</a></li><li id="ref-3"><span class="rt">De novo design of protein structure and function with RFdiffusion</span> <span class="rm">Watson JL, Juergens D, Bennett NR et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06415-8" rel="noopener">doi:10.1038/s41586-023-06415-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37433327/" rel="noopener">PMID 37433327</a></li><li id="ref-4"><span class="rt">Highly accurate protein structure prediction with AlphaFold</span> <span class="rm">Jumper J, Evans R, Pritzel A et al. · <em>Nature</em> · 2021.</span> <a href="https://doi.org/10.1038/s41586-021-03819-2" rel="noopener">doi:10.1038/s41586-021-03819-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34265844/" rel="noopener">PMID 34265844</a></li><li id="ref-5"><span class="rt">A language model beats alphafold2 on orphans</span> <span class="rm">Michaud JM, Madani A, Fraser JS · <em>Nature biotechnology</em> · 2022.</span> <a href="https://doi.org/10.1038/s41587-022-01466-0" rel="noopener">doi:10.1038/s41587-022-01466-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36192635/" rel="noopener">PMID 36192635</a></li><li id="ref-6"><span class="rt">Single-sequence protein structure prediction using a language model and deep learning</span> <span class="rm">Chowdhury R, Bouatta N, Biswas S et al. · <em>Nature biotechnology</em> · 2022.</span> <a href="https://doi.org/10.1038/s41587-022-01432-w" rel="noopener">doi:10.1038/s41587-022-01432-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36192636/" rel="noopener">PMID 36192636</a></li><li id="ref-7"><span class="rt">Evolutionary-scale prediction of atomic-level protein structure with a language model</span> <span class="rm">Lin Z, Akin H, Rao R et al. · <em>Science</em> · 2023.</span> <a href="https://doi.org/10.1126/science.ade2574" rel="noopener">doi:10.1126/science.ade2574</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36927031/" rel="noopener">PMID 36927031</a></li><li id="ref-8"><span class="rt">Protein language-model embeddings for fast, accurate, and alignment-free protein structure prediction</span> <span class="rm">Weissenow K, Heinzinger M, Rost B · <em>Structure</em> · 2022.</span> <a href="https://doi.org/10.1016/j.str.2022.05.001" rel="noopener">doi:10.1016/j.str.2022.05.001</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35609601/" rel="noopener">PMID 35609601</a></li><li id="ref-9"><span class="rt">Exploring &quot;dark-matter&quot; protein folds using deep learning</span> <span class="rm">Harteveld Z, Van Hall-Beauvais A, Morozova I et al. · <em>Cell systems</em> · 2024.</span> <a href="https://doi.org/10.1016/j.cels.2024.09.006" rel="noopener">doi:10.1016/j.cels.2024.09.006</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39383860/" rel="noopener">PMID 39383860</a></li><li id="ref-10"><span class="rt">Clustering predicted structures at the scale of the known protein universe</span> <span class="rm">Barrio-Hernandez I, Yeo J, Jänes J et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06510-w" rel="noopener">doi:10.1038/s41586-023-06510-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37704730/" rel="noopener">PMID 37704730</a></li><li id="ref-11" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>protein design</span><span>protein structure prediction</span><span>protein language models</span><span>generative biology</span><span>benchmark</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-02/index.html"><span class="no">MAT-42-02</span><span class="rt">Species-specific fold clusters in the AlphaFold database are mostly alignment-starvation artefacts</span></a><a class="f-mat" href="../MAT-42-03/index.html"><span class="no">MAT-42-03</span><span class="rt">Catalytic efficiency of de novo enzymes is limited by designed rigidity, not active-site geometry</span></a><a class="f-mat" href="../MAT-42-09/index.html"><span class="no">MAT-42-09</span><span class="rt">Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants</span></a><a class="f-mat" href="../MAT-42-07/index.html"><span class="no">MAT-42-07</span><span class="rt">One-shot binder design succeeds only against epitopes already open in the static structure</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-07/index.html"><span class="dir">← Previous</span><span class="ttl">One-shot binder design succeeds only against epitopes already open in the static structure</span></a>
+      <a class="next" href="../MAT-42-09/index.html"><span class="dir">Next →</span><span class="ttl">Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

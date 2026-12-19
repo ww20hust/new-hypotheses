@@ -1,0 +1,598 @@
+{
+  "chapter": "robotics-autonomous-systems",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MAT-48-28",
+      "refs": [
+        "X20453",
+        "X20452",
+        "X20317",
+        "X20293",
+        "X20143",
+        "K00125",
+        "P02173"
+      ],
+      "title": "Tissue-modulus contrast, not visual appearance, bounds autonomous surgical policies",
+      "card_short": "Stiffness contrast breaks autonomy",
+      "card_text": "Autonomous suturing and needle-steering policies are trained and tested on tissue of nearly uniform stiffness. Their success should hold only while the modulus contrast between target and surrounding tissue is modest, then fall steeply at tumour, scar and fibrotic margins.",
+      "significance_if_true": "Autonomous surgical robots are still evaluated on ex vivo organs of one texture [1,2], yet the tissues where autonomy would help most, such as tumour margins, cirrhotic liver, irradiated or fibrotic fields, are mechanically heterogeneous. If failure is governed by one measurable stiffness contrast rather than by visual complexity, graded-modulus phantoms become regulatory stress tests, stiffness sensing becomes the decisive hardware requirement, and surgical autonomy can be certified for defined tissue-contrast envelopes instead of by case counts alone.",
+      "conjecture": "Autonomous surgical policies (suturing, steerable-needle targeting) keep their reported success rates only while the ratio of target-to-surrounding tissue elastic modulus stays below a threshold of roughly three; above it, insertion-force overshoot and targeting error grow steeply with the contrast and are predicted by that contrast alone at fixed visual appearance.",
+      "summary": "Step-level autonomy has arrived in controlled settings: a hierarchical language-conditioned policy completed ex vivo cholecystectomy on eight gallbladders without human help [1], an embodied surgical simulator transferred simulation-trained policies zero-shot to ex vivo animal tissues and a live-animal trial [2], and an autonomous steerable needle reached lung targets in vivo with errors below the radius of clinically relevant nodules [3]. In every case the mechanical environment was animal tissue of a narrow, familiar range. Two other literatures suggest what is missing. Legged robots trained across sand, asphalt and soft air mattresses succeed because they implicitly identify terrain parameters while feeling the ground [4], and a burrowing robot showed that drag in granular media changes nonlinearly with depth and flow angle, so a controller tuned at one condition extrapolates badly [5]. Cancer physics adds that tumours differ from normal tissue not only in stiffness but in solid stress, interstitial fluid pressure and microarchitecture [6], and soft tribology shows that even lubricated friction on soft substrates follows non-obvious scaling laws [7]. The new step is to treat tissue-modulus contrast as the state variable and predict a steep, appearance-independent dose-response of autonomous-policy failure against it. Test by embedding stiff or soft inclusions of graded modulus in visually identical ex vivo liver or bowel, and by checking whether giving the policy an explicit stiffness estimate (probing or ultrasound elastography) flattens the curve.",
+      "evidence": [
+        {
+          "heading": "Autonomy demonstrated on mechanically narrow tissue",
+          "text": "SRT-H planned in language space and ran a low-level trajectory policy over long-horizon steps, reaching 100% success across eight ex vivo gallbladders fully autonomously and recovering from suboptimal states [1]. Surgical embodied intelligence transferred zero-shot from an open-source simulator to seven da Vinci Research Kit skill tasks, five ex vivo assistive tasks on animal tissue and three tasks in a live-animal trial [2]. An autonomous steerable needle reached targets in vivo in porcine lung with errors smaller than clinically relevant nodule radii and outperformed standard manual bronchoscopy [3]. None of these studies varied tissue modulus systematically, so the mechanical envelope of success remains undefined."
+        },
+        {
+          "heading": "Terrain identification in legged locomotion as template",
+          "text": "A quadrupedal policy trained with a granular-media model ran at 3.03 m/s on soft beach sand with its feet fully buried during stance, and an adaptive controller implicitly identified terrain properties as the robot felt the terrain [4]. A root-like burrowing robot showed that tip extension reduces total drag by the skin drag of the body, and that granular aeration via tip-based airflow reduces drag with a nonlinear dependence on depth and flow angle [5]. Both results show that performance in deformable media is governed by a small set of mechanically identified parameters, and that controllers tuned at one parameter value do not extrapolate to another."
+        },
+        {
+          "heading": "Tissue mechanics vary most where surgery is hardest",
+          "text": "The physical-sciences view of cancer identifies four traits absent from normal tissue: elevated solid stress, elevated interstitial fluid pressure, altered material properties such as increased stiffness, and altered microarchitecture [6]. Soft-contact tribology adds that peak friction values on patterned soft substrates arise from a separation of length scales and follow a scaling law that predicts both a robotic fingertip and human fingers [7]. Surgical targets therefore present contrast in several coupled mechanical variables at once, which a visually trained policy cannot perceive."
+        }
+      ],
+      "limitations": [
+        "Contrast is not one number: modulus, poroelastic relaxation time, surface friction and prestress co-vary, so an apparent contrast threshold could be an artefact of one phantom material.",
+        "Ex vivo tissue degrades after excision and its modulus drifts; failure attributed to contrast may partly reflect ischaemia time or preparation artefact.",
+        "Policies may already use cues correlated with stiffness (colour, vessel pattern, instrument deflection), which would narrow the predicted boundary or make it observable without modulus as such.",
+        "The proposed three-fold threshold is a conjecture; ultrasound elastography underestimates stiffness in some lesions, which would bias any clinical test toward the null.",
+        "Porcine liver and bowel lack the desmoplasia of human tumours, so the clinically relevant contrast range and the failure mode may differ."
+      ],
+      "followups": [
+        "Map success against elastic-modulus contrast from 1-fold to 10-fold with visual appearance held constant by tinting inclusions identically, for suturing and needle steering.",
+        "Test whether supplying the policy with an explicit modulus estimate (probe or elastography channel) straightens the steep part of the curve.",
+        "Examine whether recorded intraoperative failures of semi-autonomous systems cluster at tumour margins, scar and re-operative fields where contrast is highest."
+      ],
+      "data_sources": [
+        "JIGSAWS (da Vinci surgical gesture and skill dataset) — suturing, needle-passing and knot-tying kinematics and video for baseline policy stratification.",
+        "Cholec80 laparoscopic cholecystectomy video dataset — phase and tool annotations for locating high-contrast moments such as dissection at the liver bed.",
+        "Open-source dVRK surgical embodied-intelligence simulator released with [2] — for contrast-randomised simulation sweeps.",
+        "FDA MAUDE — narratives of instrument injury and needle events during robotic procedures, searchable for margin-related failures."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "autonomous surgery",
+        "tissue mechanics",
+        "sim-to-real",
+        "elastography"
+      ],
+      "bridge": "Transferred tumour-mechanics traits (solid stress, stiffness) to surgical robot control",
+      "related": [
+        "MAT-48-29",
+        "MAT-48-32"
+      ]
+    },
+    {
+      "id": "MAT-48-29",
+      "refs": [
+        "C02943",
+        "C02095",
+        "T01217",
+        "C10581",
+        "T00793",
+        "C01898",
+        "K00143"
+      ],
+      "title": "Robot-assisted surgery's outcome advantage is a skill-gated effect masked by trial averages",
+      "card_short": "Skill-gated robotic surgery gain",
+      "card_text": "Randomised trials of robot-assisted versus open surgery show faster recovery but no difference in recurrence or survival. That average may hide a step: the robotic advantage on technique-critical endpoints may appear only once the operating surgeon's video-decoded skill passes a proficiency threshold.",
+      "significance_if_true": "Surgical robotics is being adopted faster than evidence about who benefits from it. If operative benefit is gated by a measurable skill threshold, then trials that do not stratify randomisation by proficiency mis-estimate the technology, credentialing and proctoring standards acquire a quantitative basis, and video-based skill decoding becomes a stratification variable rather than a feedback gadget. It would also reconcile the paradox that robotic platforms improve process outcomes while leaving oncologic outcomes unchanged.",
+      "conjecture": "The effect of robot-assisted over open or laparoscopic surgery on technique-critical endpoints (margin or anastomotic adequacy, operative complications) is a step function of the operating surgeon's technical skill: equivalent or worse below a video-decoded proficiency threshold and superior above it, so randomised trials that pool surgeons across the threshold yield null average oncologic results.",
+      "summary": "The largest recent randomised test of robot-assisted radical cystectomy with intracorporeal urinary diversion against open surgery found a median of 82 versus 80 days alive and out of hospital within 90 days (adjusted difference 2.2 days), fewer thromboembolic (1.9% vs 8.3%) and wound (5.6% vs 16.0%) complications, but no significant difference in recurrence (18% vs 16%) or overall mortality (14.3% vs 14.7%) at a median follow-up of 18.4 months [1]. In low rectal cancer, laparoscopy and open surgery gave similar complete mesorectal excision rates (85.3% vs 85.8%) while negative circumferential and distal margins were 98.2% versus 99.7% (P = .09) [2]. Skill is not a footnote to these numbers: a cohort study examined the association between assessed surgical technical skill and overall survival after colectomy for colon cancer [6], and a vision transformer with supervised contrastive learning decoded surgical steps, actions and action quality from robotic videos from three hospitals on two continents [3]. The IDEAL Robotics Colloquium names learning curves as a core concern for comparative evaluation [4], and a video foundation model trained on 1.1 million ophthalmic clips improved wet-lab cataract performance and reduced skill gaps among ten surgeons [5]. What is new is the claim that skill is not a covariate to adjust for but a threshold that flips the sign of the treatment effect. Test it by decoding proficiency from unannotated case videos [3] in trial cohorts and estimating the treatment-by-skill interaction.",
+      "evidence": [
+        {
+          "heading": "Randomised recovery gain without oncologic separation",
+          "text": "In the cystectomy trial (338 randomised, 317 operated), robot-assisted radical cystectomy with intracorporeal diversion gave a median 82 days alive and out of hospital within 90 days versus 80 for open surgery (adjusted difference 2.2 days, 95% CI 0.50-3.85, P = .01), with less thromboembolism (1.9% vs 8.3%) and fewer wound complications (5.6% vs 16.0%) but no significant difference in cancer recurrence (18% vs 16%) or overall mortality (14.3% vs 14.7%) at median 18.4 months [1]. In the LASRE trial of low rectal cancer (1070 randomised), laparoscopic and open surgery did not differ in complete mesorectal excision (85.3% vs 85.8%) and margins were borderline (98.2% vs 99.7%, P = .09) [2]."
+        },
+        {
+          "heading": "Skill is measurable from routine surgical video",
+          "text": "A vision transformer with supervised contrastive learning identified surgical steps, actions, the quality of actions and the relative contribution of individual video frames, using videos routinely collected during robotic surgeries from three hospitals on two continents; it generalised across videos, surgeons, hospitals and procedures and extracted gesture and skill information from unannotated videos [3]. An ophthalmic video foundation model trained by self-supervised learning on 1.1 million clips across 144 surgical types was distilled for deployment on microscope units and, in cataract surgery by ten surgeons on wet-lab porcine eyes, enhanced performance and reduced skill gaps [5]."
+        },
+        {
+          "heading": "Evaluation frameworks and precedent for machine scoring",
+          "text": "The IDEAL Robotics Colloquium recommends structured evaluation across development, comparative study and long-term monitoring, noting that comparative clinical studies must account for intervention context, learning curves and standardised outcomes [4]. A cohort study examined the association between surgical technical skill and long-term overall survival after colectomy for colon cancer [6]. Automated scoring of expert perceptual judgement has a precedent: a single CNN trained on 129,450 clinical images of 2,032 diseases achieved performance on par with 21 board-certified dermatologists on two diagnostic tasks [7]."
+        }
+      ],
+      "limitations": [
+        "Video-decoded skill may capture case difficulty, camera ergonomics or operating style rather than proficiency, in which case a skill-by-treatment interaction reflects case selection.",
+        "Surgeon skill correlates with case volume, hospital resources and tumour stage; confounding by centre can mimic a treatment-by-skill interaction.",
+        "Randomised trials seldom archive full-length videos, so the hypothesis may be testable only in selected video-linked registries.",
+        "Oncologic endpoints need long follow-up; the cystectomy trial's median 18.4 months [1] is immature for survival.",
+        "An interaction needs far larger samples than a main effect, so a null interaction in an existing trial would not falsify equivalence below the threshold."
+      ],
+      "followups": [
+        "Re-analyse video-archived trial or registry cohorts for treatment-by-proficiency interaction using decoded skill scores from unannotated videos [3].",
+        "Run a proficiency-stratified randomised or stepped-wedge trial that randomises within skill strata.",
+        "Test whether AI guidance of the kind trialled in wet-lab cataract surgery [5] moves low-skill surgeons across the threshold on technique-critical but not on wound or access endpoints.",
+        "Check whether recurrence and survival diverge only in high-skill strata after at least five years of follow-up."
+      ],
+      "data_sources": [
+        "ACS NSQIP — procedure-level postoperative outcomes for colectomy and cystectomy cohorts linked to surgeon identifiers.",
+        "JIGSAWS — da Vinci kinematic and video data with gesture and skill ratings for calibrating decoded skill scores.",
+        "Cholec80 and CholecT50 — laparoscopic cholecystectomy videos with phase and tool annotations.",
+        "ClinicalTrials.gov NCT03049410 — the cystectomy trial registration for [1], for linkage to publication-level surgeons.",
+        "The ophthalmic surgical video corpus used to pretrain the foundation model in [5] (1.1 million clips), if access can be negotiated."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "surgical skill",
+        "randomised trials",
+        "vision transformer",
+        "learning curves"
+      ],
+      "related": [
+        "MAT-48-33",
+        "MAT-48-28"
+      ]
+    },
+    {
+      "id": "MAT-48-30",
+      "refs": [
+        "X08322",
+        "X20413",
+        "X20427",
+        "X20317",
+        "X20487",
+        "X20115"
+      ],
+      "title": "Telesurgery error follows tail latency locked to physiological motion, not mean delay",
+      "card_short": "Latency jitter meets physiological motion",
+      "card_text": "A transcontinental telesurgery trial completed every procedure without network-related interruption, yet robotic punctures fail when the target moves. Risk may track tail jitter, the brief stalls that overlap respiratory or cardiac motion, rather than mean latency, so local autonomy should absorb motion during stalls.",
+      "significance_if_true": "Telesurgery is proposed to extend scarce surgical expertise to underserved regions, and a transcontinental FDA IDE trial has shown that dedicated connectivity can deliver procedures without network-related interruptions [1]. The open question is what happens on the ordinary networks such regions have. If risk is set by jitter synchronised with respiration and heartbeat rather than by average delay, link specifications, contingency pathways and training are aimed at the wrong metric, and a division of labour, with the remote surgeon deciding and local autonomy tracking motion, could make telesurgery safe on ordinary links.",
+      "conjecture": "In telesurgery, targeting error and complication risk attributable to the network scale with tail latency (for example 99th-percentile jitter and packet-loss bursts) that overlaps the phase of physiological target motion, not with mean latency; delegating motion compensation to a local autonomous controller whenever jitter exceeds a fraction of the motion period removes that latency-attributable error.",
+      "summary": "Telesurgery has moved from demonstration to prospective regulatory evaluation: in an FDA IDE trial linking the USA and Angola, all procedures were completed without network-related interruptions or serious perioperative complications, under dedicated connectivity, continuous system monitoring and predefined contingency pathways [1]. Reviews stress that requirements differ vastly by context, with high-urgency, skill-sparse procedures best suited [2]. Autonomy work shows that motion is the relevant error source: deep-learning-based autonomous retinal vein cannulation succeeded in 90% of 20 ex vivo porcine eyes at rest but 83% in six eyes moving sinusoidally to simulate breathing [3]; autonomous steerable-needle steering in vivo replanned around respiratory motion and scheduled insertions into safe time windows, beating manual bronchoscopy [4]; and an autonomous intraocular robot reduced positioning error by 54.61% relative to teleoperated robotic surgery and 79.87% relative to manual surgery [5]. The error budget of remote surgery is therefore dominated by timing relative to motion. The new hypothesis is that the risk-relevant network variable is the tail of the latency distribution, aligned in phase with physiological motion, and that teleoperation should be redefined as a hybrid in which the surgeon decides and a local controller tracks motion during stalls. A roadmap of autonomy across endovascular, endoluminal, laparoscopic, ophthalmic and orthopedic surgery describes the controllers such a hybrid would need [6]. Confirm by mock telesurgery at fixed mean latency with controlled tail and burst phase locked or unlocked to a sinusoidally moving target.",
+      "evidence": [
+        {
+          "heading": "A trial without interruptions sets a new baseline",
+          "text": "An FDA Investigational Device Exemption trial (NCT07130708) evaluated robotic surgery performed between the USA and Angola, testing surgical outcomes and the stability and consistency of the communication systems. Transcontinental telesurgery was performed reproducibly within a prospectively defined framework incorporating dedicated connectivity, continuous system monitoring, predefined contingency pathways and regulatory oversight; all procedures in the prospective cohort were completed without network-related interruptions or serious perioperative complications [1]. The abstract reports no latency statistics, so the distributional features that matter must come from measurement rather than from the trial's outcomes alone."
+        },
+        {
+          "heading": "Motion, not teleoperation as such, concentrates error",
+          "text": "Autonomous retinal vein cannulation used two Steady-Hand Eye Robots with a 100-micrometre needle and three CNNs predicting needle direction, contact and puncture; it succeeded in 20 ex vivo porcine eyes at 90%, falling to 83% in six eyes moving sinusoidally to simulate breathing, while less demanding steps were left to a supervising user [3]. Autonomous steerable-needle steering in vivo accounted for respiratory motion using replanning and safe insertion time windows and achieved targeting errors below the radius of clinically relevant lung nodules [4]. An autonomous intraocular injection robot achieved 100% success ex vivo and in vivo and cut positioning error by 54.61% versus teleoperation and 79.87% versus manual surgery [5]."
+        },
+        {
+          "heading": "Context and the needed building blocks",
+          "text": "A review of telesurgery argues that adoption has been slow because the contexts for telesurgery differ vastly in their requirements, and that high-urgency, skill-sparse procedures are particularly suitable [2]. A perspective spanning endovascular, endoluminal, laparoscopic, ophthalmic and orthopedic surgery maps the advances in autonomy, from partially automated laparoscopic tasks to microrobotic interventions, that would be needed for autonomous robotic-assisted surgery to enter mainstream practice [6]."
+        }
+      ],
+      "limitations": [
+        "The trial abstract reports neither latency statistics nor case counts [1], so the distributional features that matter must be inferred from separate measurement campaigns.",
+        "Physiological motion is quasi-periodic and variable; jitter bursts may only rarely align with motion phase on real links, in which case mean latency could regain explanatory power.",
+        "Surgeons slow down when delayed; the predicted error may appear only under urgency, so laboratory protocols must impose time pressure.",
+        "Sinusoidal motion mimicking breathing [3] omits cardiac pulsation, patient movement and the natural variability of respiratory waveforms.",
+        "Local autonomy during stalls creates hand-off risk (abrupt take-over, mode confusion) that the hypothesis does not yet weigh."
+      ],
+      "followups": [
+        "Measure latency distributions and their alignment with target-motion phase prospectively during live telesurgery, logging near misses as well as complications.",
+        "Run phase-randomised mock telesurgery: identical latency histograms with stalls locked or unlocked to target motion.",
+        "Test a hybrid controller that holds the instrument tip on the moving target during detected stalls, measuring error at hand-off.",
+        "Check whether the same tail-phase quantity predicts outcomes across urgent and elective contexts."
+      ],
+      "data_sources": [
+        "ClinicalTrials.gov NCT07130708 — the transcontinental FDA IDE telesurgery trial [1].",
+        "RIPE Atlas — public active-measurement probes giving intercontinental latency, jitter and packet-loss distributions.",
+        "Ophthalmic intraoperative OCT recordings and cannulation videos from the autonomous retinal vein cannulation benchmark [3] as realistic motion traces.",
+        "Physiological motion traces from porcine retinal OCT recordings [3] for replaying target motion in mock telesurgery."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "telesurgery",
+        "surgical autonomy",
+        "network latency",
+        "physiological motion",
+        "human-robot interaction"
+      ],
+      "related": [
+        "MAT-48-34",
+        "MAT-48-28"
+      ]
+    },
+    {
+      "id": "MAT-48-31",
+      "refs": [
+        "X18383",
+        "X10122",
+        "T00701",
+        "X16999",
+        "X20267",
+        "K00207",
+        "E01896",
+        "P03308"
+      ],
+      "title": "Endovascular millirobot swarms gain more from weaver-ant division of labour than from more active robots",
+      "card_short": "Force-ratchet millirobot teams",
+      "card_text": "Magnetic millirobots driven by one external field cannot be steered independently, so adding active robots gives diminishing returns. Weaver ants instead have active pullers load passive resisters into a force ratchet. An endovascular swarm could use unactuated anchors to turn shared-field motion into net pull.",
+      "significance_if_true": "Endovascular and endoluminal interventions are moving towards wireless magnetic millirobots, yet one external field cannot steer several robots independently, which is why multirobot demonstrations rely on subtle differences in lumen resistance or on in situ reprogramming. If passive, unactuated robots can be recruited as ratchet elements that store and rectify the work of one active robot, then swarm performance is limited by task-role design rather than by magnet count or robot independence. That would give a biological precedent for super-additive scaling in physically coupled robot collectives and a concrete design rule for thrombus retrieval and flow diversion.",
+      "conjecture": "In a lumen driven by one shared magnetic field, a heterogeneous team of one magnetically actuated millirobot plus several passively anchored resister millirobots yields super-additive net pull or flow per active robot compared with the same number of active robots, because the passive units form a force ratchet as in weaver-ant pulling teams.",
+      "summary": "Several miniature robots in the body could deliver cargo to several sites, divert flow or cooperate physically, but independent control under one magnetic field is the central barrier. A framework using shape-adaptive design and heterogeneous robot-lumen resistance individually controlled multiple magnetic soft millirobots in 3D multilayer lumen networks under medical imaging, with multilocation cargo delivery and flow diversion [1]; in situ magnetization reprogramming lets several magnetic instruments share one field [2]. An endovascular soft robot decouples navigation from flow regulation, driving flow with cilia-generated metachronal waves and accelerating clot dissolution in vessel phantoms and large-animal studies [3], and ferrofluidic robots reconfigure from centimetres to micrometres [4]. Weaver-ant pulling teams do not suffer the Ringelmann effect: average force contribution per individual almost doubled with team size, through a division of labour in which active pullers load chains of passive resisters held by friction, a force ratchet [7]. Magnetically responsive soft robots already use programmed ferromagnetic domains for fast shape change and dose transport [6], and synthetic micro-swarms can show consensus decision-making from simple chemical coupling [8]. Swarms are fragile: one Byzantine robot can disrupt coordination, which a token economy neutralised in experiments with up to 24 physical robots [5]. Hypothesis: role-asymmetric teams outperform symmetric ones. Test in vessel phantoms with systolic-like flow, counting net recanalisation per active robot for k active robots versus one active plus k-1 passive anchors.",
+      "evidence": [
+        {
+          "heading": "Independent control of many is the bottleneck",
+          "text": "Multiple soft millirobots face the lack of effective mechanisms for independent control in three-dimensional tubular structures; a framework using shape-adaptive robots and heterogeneous resistance from robot-lumen interactions computed influence and actuation regions, planned the trajectory of a permanent magnet, and controlled robots individually in multilayer lumen networks under medical imaging, with demonstrations of multilocation cargo delivery and flow diversion [1]. Real-time in situ magnetization reprogramming rearranges magnetic units to give diverse profiles and lets multiple instruments operate cooperatively or independently under the same magnetic field [2]. Ferrofluidic robots reconfigure in scale from centimetres to a few micrometres and squeeze through gaps in sharply variable spaces [4]."
+        },
+        {
+          "heading": "Single-robot endovascular flow work as benchmark",
+          "text": "A miniature endovascular soft robot couples a magnetic body for navigation with cilia that generate metachronal waves to drive flow; navigation and flow regulation are decoupled, so the device is positioned first and then enhances local flow. Tested in vessel phantoms with biologically relevant conditions and in large-animal studies, it restored flow in occluded branches and improved delivery of therapeutic agents, accelerating clot dissolution with reduced residual obstruction and shorter recanalisation time [3]. This sets the per-robot force and flow benchmark against which any team advantage must be measured."
+        },
+        {
+          "heading": "Weaver ants' force ratchet",
+          "text": "Measuring the force produced by weaver-ant pulling teams of varying sizes during nest construction, Stewardson and colleagues found that the average force contribution per individual almost doubled as team size increased, the opposite of the Ringelmann effect. They attribute this superefficiency to division of labour: active pullers generate pulling force that is stored in chains of passive resisters, which exploit the frictional strength of weaver-ant attachment organs, so the team acts as a force ratchet [7]. The authors suggest this may inspire optimisation of superefficient teams in swarm robotics."
+        },
+        {
+          "heading": "Foundations and fragility of magnetic robot teams",
+          "text": "3D printing of programmed ferromagnetic domains reoriented microparticles along a field applied during dispensing, giving complex fast shape transformations with actuation speed and power density orders of magnitude above earlier 3D-printed active materials, and a soft robot that crawls, rolls, catches fast-moving objects and transports a pharmaceutical dose [6]. A single Byzantine robot can disrupt an entire swarm's coordination; a blockchain-based token economy regulated by a smart contract left Byzantine robots without tokens in experiments with up to 24 physical robots and more than 100 simulated robots [5]. An ion-exchange reaction coupled self-propelled ZnO nanorods and sulfonated polystyrene microbeads into a swarm capable of macroscopic phase segregation and consensus decision-making [8]."
+        }
+      ],
+      "limitations": [
+        "Passive anchors help only if they grip the lumen wall; endothelial friction may be too low, or damaging, for a ratchet to form in blood vessels.",
+        "Weaver ants align through legs and substrate; a magnetic field acts on all magnetic units at once, so anchors must be designed to be magnetically inert or to slip unless loaded.",
+        "Thrombus is deformable and dissolving; gains measured as recanalisation could reflect the flow effect of the active cilia robot alone [3] rather than cooperative force.",
+        "Super-additivity per active robot is a narrow metric; absolute recanalisation time or cargo delivered may still favour more active robots.",
+        "Extra passive units add embolisation or migration risk if a ratchet or anchor is dislodged."
+      ],
+      "followups": [
+        "Fabricate anchors with load-activated friction (grip when pulled, slip when released) and test whether one active robot can pull k anchors and a cargo against flow.",
+        "Map net pull against team composition (active-to-passive ratio) in vascular phantoms and porcine vessels.",
+        "Check whether simple role assignment suffices where token-based schemes [5] would be impractical inside the body.",
+        "Test whether the force ratchet generalises to cooperative retraction by several laparoscopic instruments."
+      ],
+      "data_sources": [
+        "MicroSyn-X open-source X-ray dataset of miniature medical devices for localising multi-robot configurations.",
+        "The open-source dVRK surgical embodied-intelligence simulator for scripting multi-agent lumen tasks.",
+        "FDA MAUDE — reports of embolisation or device migration during endovascular procedures, for safety baselines.",
+        "Vascular Model Repository (SimTK) — patient-specific vascular geometries for flow phantoms.",
+        "Open flow-phantom data and large-animal endpoints reported with the endovascular cilia robot [3], if released."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "swarm robotics",
+        "micro-robots",
+        "endovascular",
+        "magnetic actuation",
+        "biomimetics"
+      ],
+      "bridge": "Transferred the weaver-ant force ratchet (pullers, passive resisters) to millirobot swarms",
+      "related": [
+        "MAT-48-35",
+        "MAT-48-32"
+      ]
+    },
+    {
+      "id": "MAT-48-32",
+      "refs": [
+        "X20452",
+        "X20206",
+        "P02173",
+        "X20477",
+        "X20487",
+        "X20453",
+        "X11306"
+      ],
+      "title": "Force feedback prevents surgical tissue injury mainly when vision is obscured",
+      "card_short": "Haptics matter when vision fails",
+      "card_text": "Robotic surgery removes direct touch, but trials of force feedback disagree. Force feedback may matter little while the operative field is clear and matter most when blood, smoke or an instrument hides the contact, so trial averages cancel opposite effects.",
+      "significance_if_true": "Haptic feedback has been debated for two decades in robot-assisted surgery, with inconclusive average effects while engineers keep adding force sensing. If the benefit is conditional on visual obscuration, the debate is resolved by an interaction rather than a main effect: force sensing should be specified and tested for bleeding-prone, smoke-heavy steps, trial analysis should stratify by visual quality, and sensor bandwidth and range should be set by the obscured-field regime. It also reframes touch as a fallback channel when vision degrades, which matters more as visual policies take over autonomous steps.",
+      "conjecture": "Adding force feedback to teleoperated robot-assisted surgery reduces tissue injury (peak applied force, unintended tissue damage) by an amount that increases with visual obscuration of the operative field: negligible when the contact is fully visible and largest during bleeding, smoke or occlusion, so conflicting trial results reflect averaging over this interaction.",
+      "summary": "Robot-assisted surgery removes the surgeon's direct touch, and substitution by vision is usually assumed adequate. Recent work both supports and undercuts that assumption. Optoelectronic robotic flesh encoded temperature into wavelength and force into light intensity and inferred contact, force, gestures and damage from whole-sensor images with errors below 5% [2]; soft tribology produced a scaling law for elastohydrodynamic friction peaks on patterned soft substrates that predicted both a robotic fingertip and human fingers [3]; and a surgical embodied-intelligence system uses haptic-assisted training on the da Vinci Research Kit as a practical application [1]. The clearest causal evidence for haptic communication comes from outside surgery: in 20 violin duos, robot-mediated haptic coupling outperformed the musicians' extensively trained auditory-visual feedback and improved spatiotemporal coordination [4]. Meanwhile autonomous intraocular surgery names restricted perception and depth estimation as its central difficulties [5], and step-level autonomous surgery relies on language-guided policies whose corrective instructions come from a high-level planner rather than from touch [6]. Human-in-the-loop optimisation warns that optimal device characteristics are user- and task-specific [7]. New synthesis: in a clear field vision already specifies the contact and force adds little; when the field is obscured, vision's precision collapses and force becomes the only channel that still resolves contact. Confirm by a crossover experiment in ex vivo or porcine tissue varying visual clutter and force feedback orthogonally.",
+      "evidence": [
+        {
+          "heading": "Touch can be engineered back to the surgeon",
+          "text": "Robotic flesh innervated with stretchable lightguides converted temperature into wavelength through thermochromic dyes and force into light intensity through mechanical deformation; machine learning inferred temperature, contact location, normal and shear force, gestures and damage from temporal snapshots of light with errors below 5% [2]. A scaling law for elastohydrodynamic lubrication on patterned soft surfaces predicted peak friction for a bioinspired robotic fingertip and human fingers, with applications including remote surgery [3]. A surgical embodied-intelligence simulator and learning pipeline, validated on ex vivo tissues and in a live-animal trial, used haptic-assisted skill training as its practical application [1]."
+        },
+        {
+          "heading": "Haptic communication can outperform well-trained vision",
+          "text": "In a within-subject experiment with 20 violin duos, bidirectionally coupled upper-limb exoskeletons rendered viscoelastic torques proportional to the joint angular deviation between partners. Across auditory, auditory-visual, auditory-haptic and auditory-visual-haptic conditions at two tempi of 72 and 100 beats per minute, haptic feedback substantially enhanced spatiotemporal coordination and dynamic musical alignment compared with the extensively trained auditory-visual feedback, and the multisensory condition yielded the highest performance [4]."
+        },
+        {
+          "heading": "Vision is the weak link in micro-surgery and autonomy",
+          "text": "The autonomous intraocular surgery system ARISE was built around two perception devices, multiview spatial fusion to correct dynamic spatial misalignments and a criterion-weighted fusion of multisensor data, because intraocular surgery suffers restricted environmental perception and difficult instrument depth estimation; it achieved 100% success for subretinal and retinal vein injections and reduced positioning error by 54.61% versus teleoperated robotic surgery [5]. The hierarchical SRT-H framework for cholecystectomy relies on a language-space planner that issues corrective instructions to a trajectory policy [6]. Human-in-the-loop optimisation holds that the best device characteristics are specific to each user and application [7]."
+        }
+      ],
+      "limitations": [
+        "Force feedback can slow the surgeon or distract; in clear fields it may add workload without benefit, so the interaction could reverse under time pressure.",
+        "Visual obscuration is often caused by bleeding, itself a consequence of tissue injury, so observational data can show the predicted association through reverse causation; only orthogonal randomisation of clutter and feedback avoids it.",
+        "Ex vivo models lack perfusion and healing, so peak-force surrogates may not map onto clinical injury.",
+        "Many surgical platforms provide no direct force sensing, so a null result could reflect poor rendering fidelity rather than absence of an effect.",
+        "Surgeon experience moderates reliance on vision; novices may benefit from force feedback even with a clear field."
+      ],
+      "followups": [
+        "Factorial crossover (force feedback on or off, by visual clutter level) in ex vivo porcine bowel or vessel with blinded injury scoring.",
+        "Measure whether force feedback alters gaze patterns and instrument speed under clutter.",
+        "Test whether benefit is larger for bleeding-prone steps such as parenchymal transection than for well-exposed steps.",
+        "Use human-in-the-loop optimisation to tune feedback gains under clutter rather than in clear conditions."
+      ],
+      "data_sources": [
+        "JIGSAWS — da Vinci kinematic and video data for suturing, needle-passing and knot-tying tasks as a no-feedback baseline.",
+        "Cholec80 — laparoscopic videos annotated by phase and tool for identifying smoke-heavy and bleeding segments in real procedures.",
+        "FDA MAUDE — narratives of thermal or mechanical tissue injury during robotic procedures.",
+        "The open-source surgical embodied-intelligence simulator released with [1] for scripting visual clutter and force conditions."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "haptic feedback",
+        "teleoperation",
+        "tissue injury",
+        "human-robot interaction"
+      ],
+      "bridge": "Transferred multisensory cue weighting from human perception science to surgical haptics",
+      "related": [
+        "MAT-48-28",
+        "MAT-48-33"
+      ]
+    },
+    {
+      "id": "MAT-48-33",
+      "refs": [
+        "X20427",
+        "X20453",
+        "X20487",
+        "T00793",
+        "T01217",
+        "C09635",
+        "C10481",
+        "C10581",
+        "C01427",
+        "T00650",
+        "X08322"
+      ],
+      "title": "Step-level surgical autonomy concentrates errors in the seconds after control returns to the surgeon",
+      "card_short": "Surgical autonomy fails at handback",
+      "card_text": "When an autonomous surgical policy executes a step and hands control back, the supervising surgeon must rebuild situation awareness. Errors should cluster in the first seconds after handback, more than inside the robotic step, and shrink when the robot previews its intended motion.",
+      "significance_if_true": "Step-level autonomy is entering the operating room: learning-based systems now complete whole surgical steps in ex vivo organs and animal eyes [1–3], and real-time foundation models are being built for surgical microscopes [4]. Evaluation asks whether the robot can perform the step, not whether the surgeon can safely take it back. If the dominant residual risk sits in the handback window, the safety case for autonomy depends on human-factors design—state displays, motion previews, take-back checks—that current benchmarks and registries do not measure. Telesurgery, promoted as an autonomy benefit [3], would inherit a risk that grows with time out of the loop.",
+      "conjecture": "In shared-autonomy procedures where a robot executes a bounded step and returns control, errors peak in the first execution after handback: time to first corrective action will exceed that after a surgeon-executed step by an amount that grows with the duration of autonomous execution and with the opacity of the robot's state, and falls to baseline when the robot previews its intended motion.",
+      "summary": "Robot-assisted surgery is moving to bounded autonomy. An autonomous deep-learning system performed retinal vein cannulation in porcine eyes, the user supervising critical steps [1]; SRT-H reached 100% success on eight ex vivo gallbladders fully autonomously [2]; and an autonomous intraocular robot injected retinal veins ex vivo and in vivo with 54.61% lower positioning error than teleoperation [3]. Foundation models now recognise ophthalmic steps on the microscope [4], and vision transformers decode surgical actions from unannotated video [5].\n\nWhat is unmeasured is the moment control returns to the surgeon. In an emergency-department test of a large language model decision-support system, physician adoption fell from 68% to 30% through workload-sensitive disengagement, while 99 of 100 outputs were judged clinically appropriate [6]. Reviews of AI in surgery expect foundation models to enter surgery [7], and the IDEAL Robotics Colloquium asks comparative evaluations to account for learning curves and human factors [8]. Yet registries are blunt: overnight operating showed no excess of next-day death or major complications [9], and surgical-AI validation rarely resolves events in time [10].\n\nNew hypothesis: the residual safety cost of step-level autonomy concentrates in the handback window, the first execution after control returns. A surgeon who has watched holds a weaker forward model of the next move, so time to first corrective action should exceed that after surgeon-executed steps, scaling with autonomous-step duration and state opacity, not step difficulty. Video models can time this window [5]; telesurgery contingency pathways log handbacks [11].",
+      "evidence": [
+        {
+          "heading": "Autonomy already runs bounded surgical steps",
+          "text": "A deep-learning-based autonomous retinal vein cannulation system performed the critical steps on ex vivo porcine eyes, with less technically demanding tasks assigned to the user, who also supervised the robot during the critical steps [1]. SRT-H, a hierarchical framework with a language-space planner and a low-level trajectory policy, reached 100% success across eight ex vivo gallbladders fully autonomously without human intervention; the planner issues corrective instructions that help recover from errors made by the low-level policy, a design in which the human no longer executes the step [2]. An autonomous intraocular robot achieved 100% success for subretinal and retinal vein injections in ex vivo porcine eyeballs (n = 20 per task) and in vivo animal eyeballs (n = 16 per task), reducing positioning error by 54.61% versus teleoperated robotic surgery [3]."
+        },
+        {
+          "heading": "Supervision disengages under workload",
+          "text": "In a four-week prospective DECIDE-AI stage 1 evaluation of a large language model clinical decision-support system across two parallel emergency units (1,138 patients), clinical adoption declined from 68% to 30% owing to workload-sensitive disengagement (odds ratio 0.72 per shift hour, 95% CI 0.62–0.83), while expert review rated 99 of 100 sampled outputs clinically appropriate and no adverse events were detected [6]. This is the closest clinical evidence that sustained engagement, rather than model accuracy, limits the value of deployed AI advice. In surgery, registry outcomes may be similarly blunt: among 498,234 daytime operations by 1,131 surgeons, operating overnight was not associated with in-hospital death or major complications the next day (5.89% vs 5.87%) [9]."
+        },
+        {
+          "heading": "Video models can time the handback window",
+          "text": "A vision transformer trained with supervised contrastive learning decoded surgical steps, the actions performed, the quality of those actions and the relative contribution of individual video frames from unannotated robotic surgery videos, and generalised across three hospitals on two continents [5]. An ophthalmic video foundation model trained on 1.1 million clips across 144 surgical types was distilled for real-time deployment on surgical microscope units and, in cataract surgery by ten surgeons on wet-lab porcine eyes, enhanced performance and reduced skill gaps [4]. The IDEAL Robotics Colloquium requires comparative studies to address context, learning curves and standardised outcomes, and lists human factors among its perspectives [8]; in an FDA IDE transcontinental telesurgery trial, all procedures were completed without network-related interruptions or serious perioperative complications under predefined contingency pathways [11]."
+        }
+      ],
+      "limitations": [
+        "The construct is imported from aviation and automated driving, where operators are out of the loop for minutes; surgical steps are shorter and the surgeon usually keeps both hands on the console masters, so any decrement may be small when handbacks last seconds.",
+        "Errors after handback may reflect the difficulty of the next step or a preceding robot error rather than the control transition; the test therefore needs the same execution after handback, after a surgeon-performed step and after an uninterrupted robot step.",
+        "Current autonomous systems report near-100% success on ex vivo organs or porcine eyes [2,3], so handback failures may be too rare to estimate rates without in vivo cases or experimentally induced interruptions.",
+        "Laboratory handbacks are scripted by the protocol, whereas clinical ones are triggered by the surgeon or by robot uncertainty [1]; anticipation could differ, making laboratory latency estimates optimistic.",
+        "Video-derived timing [5] is confounded by smoke, blood and occlusion, and by an arbitrary definition of what counts as a corrective action; console kinematic logs would be a cleaner but less available measure."
+      ],
+      "followups": [
+        "In a porcine-eye wet lab, randomise the first execution after handback to follow an autonomous step, a surgeon-executed step or an uninterrupted robot step, and compare time to first corrective action and error rates.",
+        "Vary autonomous-step duration and whether the supervisor's hands rest on or off the masters, to test whether the handback penalty scales with time out of the loop.",
+        "Add a motion preview or a confidence display of the robot's state and test whether the handback penalty falls to baseline; if it does, define a display standard for supervised autonomy.",
+        "Re-analyse logged handback events from telesurgery contingency pathways [11] and autonomous ophthalmic cases [1,3] for clustering of adverse events in the re-entry window."
+      ],
+      "data_sources": [
+        "JIGSAWS — public kinematic, video and skill-rating recordings of robot-assisted suturing and knot-tying tasks, usable to study control transitions.",
+        "Cholec80 and CholecT50 — public annotated laparoscopic cholecystectomy videos with phase, action and tool labels, usable to time sub-steps and handbacks.",
+        "ClinicalTrials.gov NCT07130708 — the FDA IDE transcontinental telesurgery trial [11], whose predefined contingency pathways record when and why control returns to the surgeon.",
+        "Wet-lab ophthalmic datasets from [1,4] (ex vivo porcine-eye retinal vein cannulation and cataract surgery videos), if released, for frame-level handback latency analysis."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "shared autonomy",
+        "human factors",
+        "situational awareness",
+        "patient safety"
+      ],
+      "bridge": "Transfers out-of-the-loop takeover theory from aviation to surgical autonomy",
+      "related": [
+        "MAT-48-29",
+        "MAT-48-36"
+      ]
+    },
+    {
+      "id": "MAT-48-34",
+      "refs": [
+        "X08322",
+        "X20413",
+        "X20231",
+        "X20293",
+        "X26114",
+        "X20317",
+        "X20487",
+        "X20427"
+      ],
+      "title": "Sub-millimetre telesurgery from legged field platforms is limited by gait phase, not link delay",
+      "card_short": "Gait-bound field telesurgery",
+      "card_text": "Telesurgery trials show that dedicated links can carry operations across continents. A harder setting is a surgical robot carried by a legged platform over rough ground: gait-induced base motion may dominate tip error, so critical actions should be scheduled in quiet gait phases or isolated from the chassis.",
+      "significance_if_true": "Telesurgery is promoted as a way to extend scarce surgical expertise to underserved or isolated regions, and a prospective transcontinental trial has shown that dedicated connectivity and contingency planning can make it work between a high-resource and a low-resource site [1]. Many such sites are reachable only over rough terrain, where the patient-side platform may have to walk or drive. If the limiting error there is gait motion rather than the network, design and evaluation targets change: gait scheduling, chassis isolation and short quiet phases matter more than bandwidth, and field trials should report base-motion spectra alongside latency.",
+      "conjecture": "For a surgical robot mounted on a legged field platform, instrument-tip error relative to the patient is dominated by gait-induced base motion (trunk and stance-foot oscillation at step frequency and its harmonics) rather than by network latency, and confining irreversible actions to low-acceleration gait phases or to a decoupled stage restores sub-millimetre accuracy without improving the link.",
+      "summary": "Telesurgery has left the demonstration phase: an FDA IDE trial between the USA and Angola completed all procedures without network-related interruptions or serious perioperative complications under dedicated connectivity, continuous monitoring and predefined contingency pathways [1], and a review argues that high-urgency, skill-sparse contexts suit telesurgery best [2]. In parallel, legged robots now walk reliably in the wild: an attention-based recurrent encoder fusing proprioception and exteroception supported an hour-long hike in the Alps at the time recommended for human hikers [3]; a granular-media model with adaptive terrain identification let a quadruped run at 3.03 m/s on beach sand with its feet completely buried in stance [4]; and serially connected legged robots achieved provable matter transport over rugose landscapes through spatial redundancy, without sensing or control, by analogy with communication over noisy channels [5]. Surgical accuracy is meanwhile sensitive to motion in the millimetre range: autonomous steerable needles in vivo replanned around respiratory motion and used safe insertion time windows [6]; autonomous intraocular injection cut positioning error by 54.61% relative to teleoperation [7]; and retinal vein cannulation fell from 90% success at rest to 83% when eyes moved sinusoidally to mimic breathing [8]. The new step is to treat gait-induced base motion as the dominant error source for surgery from mobile field platforms and to import the safe-time-window and redundant-transport ideas. Confirm on a benchtop quadruped carrying a tissue phantom and instrument: measure tip error versus gait phase and link delay in a factorial design.",
+      "evidence": [
+        {
+          "heading": "Telesurgery is feasible but link-centred",
+          "text": "In the FDA IDE trial NCT07130708, robotic surgery was performed between the USA and Angola within a framework of dedicated connectivity, continuous system monitoring, predefined contingency pathways and regulatory oversight; all procedures were completed without network-related interruptions or serious perioperative complications [1]. A review of telesurgery's slow adoption concludes that requirements differ vastly across contexts and that high-urgency, skill-sparse procedures are particularly suitable, pointing to connectivity and systems research as key areas for progress [2]."
+        },
+        {
+          "heading": "Legged robots carry load over rough ground",
+          "text": "An attention-based recurrent encoder integrated proprioceptive and exteroceptive input for quadrupedal locomotion, tested across natural and urban environments over multiple seasons, and completed an hour-long hike in the Alps in the time recommended for human hikers [3]. A granular-media model that can be parameterised from very soft beach sand to hard asphalt, with adaptive identification of terrain properties, supported running at 3.03 m/s on soft beach sand with the feet completely buried during stance [4]. Serially connected legged robots used spatial redundancy to generate provable noninertial transport over noisy rugose landscapes without sensing or control [5]."
+        },
+        {
+          "heading": "Surgical accuracy is a millimetre-scale motion problem",
+          "text": "Autonomous steerable-needle steering in vivo accounted for anatomical obstacles, tissue-needle uncertainty and respiratory motion through replanning, control and safe insertion time windows, achieving targeting errors below the radius of clinically relevant lung nodules [6]. The autonomous intraocular system ARISE achieved 100% success for subretinal and retinal vein injections ex vivo and in vivo and reduced positioning error by 54.61% versus teleoperated robotic surgery [7]. Deep-learning-based autonomous retinal vein cannulation succeeded in 90% of 20 ex vivo porcine eyes at rest but 83% in six eyes moving sinusoidally to simulate breathing [8]."
+        }
+      ],
+      "limitations": [
+        "A patient cannot yet be carried on a legged robot; a real platform would carry a compact surgical station, and motion transmission through that enclosure is unknown.",
+        "Field systems will have both gait vibration and degraded links, which may interact rather than one dominating.",
+        "Tissue damps vibration and surgeons already compensate for breathing, so base-motion effects may matter only for microsurgery and needle interventions.",
+        "Laboratory gait on flat ground understates the irregular, non-periodic footfalls of natural terrain, where phase scheduling may be unpredictable.",
+        "A legged operating platform is a speculative design; wheeled or fixed field hospitals may be the realistic comparison, making the hypothesis true but irrelevant."
+      ],
+      "followups": [
+        "Measure base-motion spectra of a quadruped carrying an instrumented stage during stance and swing phases on rock, sand and stairs.",
+        "Test whether gating insertion or cutting to low-acceleration stance windows recovers sub-millimetre accuracy at equal link quality.",
+        "Compare a passive isolation stage with gait-phase scheduling at equal cost and mass.",
+        "Check whether redundant multi-segment support reduces motion transmission as spatial redundancy does in transport [5]."
+      ],
+      "data_sources": [
+        "ClinicalTrials.gov NCT07130708 — the telesurgery FDA IDE trial [1].",
+        "legged_gym — open-source simulated legged locomotion environments for scripting gait phases with a carried payload.",
+        "Locomotion-controller and terrain configurations reported with the quadruped studies [3,4].",
+        "Ophthalmic cannulation motion traces from [8] for replaying realistic respiratory-like target motion on a shaking stage.",
+        "FDA MAUDE — reports of instrument motion adverse events during robotic procedures."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "telesurgery",
+        "legged locomotion",
+        "field robotics",
+        "microsurgery",
+        "motion compensation"
+      ],
+      "related": [
+        "MAT-48-30",
+        "MAT-48-28"
+      ]
+    },
+    {
+      "id": "MAT-48-35",
+      "refs": [
+        "X14800",
+        "X16194",
+        "X10122",
+        "T02471",
+        "P01400",
+        "X20487",
+        "K00207"
+      ],
+      "title": "Eddy-current magnetic fields can steer conductive surgical objects without embedded magnets",
+      "card_short": "Eddy-current steering of metal tools",
+      "card_text": "Magnetic steering of needles and catheters usually needs a ferromagnetic tip. Rotating magnetic dipole fields also push and rotate conductive objects through eddy currents. Time-varying external fields may therefore steer guidewires, needles or ingested batteries through tissue without attaching anything to them.",
+      "significance_if_true": "Every magnetically steered needle, catheter or millirobot in development carries a ferromagnetic element, which complicates fabrication and leaves metal in the body. Eddy-current actuation needs no such element: any conductor, stainless steel, nitinol, copper or a battery casing, becomes manipulable by time-varying magnetic fields. If the effect survives tissue attenuation and reaches useful magnitudes for common surgical metals, navigation of standard guidewires, retrieval of retained needles and clips, and non-invasive handling of ingested batteries could be done contactlessly with coils outside the body. If it does not, the result defines the conductivity, size and depth boundary where eddy-current manipulation fails.",
+      "conjecture": "Multi-axis rotating magnetic dipole fields exert clinically useful torques and forces, enough to rotate, translate or retrieve conductive non-ferromagnetic surgical objects (guidewire tips, needles, clips, ingested batteries) through several centimetres of tissue, with magnitudes scaling with conductivity, size and field frequency as the free-space six-degree-of-freedom eddy-current model predicts.",
+      "summary": "Magnetic manipulation in surgery normally means a magnetic tip: 3D-printed ferromagnetic domains can be programmed for fast shape change and dose transport [7], magnet arrays with gradients on the order of 7 T/m drive a cylindrical millirobot through ex vivo porcine brain with sub-millimetre precision [2], and a 4D-printed magnetically actuated catheter with six liquid-metal channels navigated rabbit and porcine vessels and sensed metabolites in situ [5]. Yet many surgical objects are metallic but non-ferromagnetic. A rotating magnetic dipole field induces eddy currents in conductors, and the interaction of those currents with the field yields forces and torques; using multiple rotating dipole fields, Pham et al. achieved six-degree-of-freedom manipulation of conductive spheres in simulation and physical experiment, characterised by dimensional analysis and multiphysics simulation [1]. Reprogramming magnetization in situ lets several magnetic instruments work under one field [3], synthetic X-ray images train real-time teleoperation of magnetic millidevices in vivo [4], and autonomous intraocular platforms show the sub-millimetre positioning needed for delicate tool control [6]. The untested step is tissue. Eddy-current force and torque scale with field frequency, object size and conductivity and decay with distance; whether they can pivot a standard guidewire tip or dislodge an ingested battery through centimetres of tissue is unknown. Confirm by measuring torque and force on stainless-steel and nitinol objects embedded in ex vivo tissue slabs under rotating fields and testing the free-space scaling law.",
+      "evidence": [
+        {
+          "heading": "Eddy currents give six-degree-of-freedom control of conductors",
+          "text": "Time-varying magnetic fields generate eddy currents in conductive materials, and the resulting forces and torques from the interaction of those currents with the field had previously been used only to induce drag on objects passing through a static field or to apply force in a single direction. Using multiple rotating magnetic dipole fields, combined with dimensional analysis, multiphysics numerical simulation and experiment, Pham et al. characterised the forces and torques on a conductive sphere and performed six-degree-of-freedom manipulation of conductive non-magnetic objects in simulation and physical experiment [1]."
+        },
+        {
+          "heading": "Magnetic tools in tissue rely on ferromagnetic bodies",
+          "text": "An array of around 100 permanent magnets created a magnetic force trap with gradients on the order of 7 T/m and propelled a cylindrical magnetic millirobot through ex vivo porcine brain along paths with extreme curvatures at sub-millimetre precision under fluoroscopic X-ray imaging [2]. A 4D multichannel printed ferromagnetic catheter with six liquid-metal microchannels navigated blood vessels and intestines under magnetic steering and performed in situ multiplexed biosensing in rabbit and porcine models [5]. Printed ferromagnetic domains enable fast shape transformation and a soft robot that crawls, rolls and transports a pharmaceutical dose [7]."
+        },
+        {
+          "heading": "Infrastructure for multi-device magnetic control and tracking",
+          "text": "Real-time in situ magnetization reprogramming rearranges magnetic units into new profiles in structures from one-dimensional tubes to three-dimensional frameworks, letting multiple instruments operate cooperatively or independently under the same magnetic field and reducing reliance on complex field generation [3]. Synthetic, pixel-accurate, auto-labelled and domain-randomised X-ray images trained vision models for real-time localisation and teleoperation of magnetic soft and magnetic liquid millidevices in ex vivo and dynamic in vivo environments, with the dataset open-sourced [4]. Autonomous intraocular surgery demonstrated sub-millimetre positioning, reducing error by 54.61% versus teleoperated robotic surgery [6]."
+        }
+      ],
+      "limitations": [
+        "Eddy-current manipulation was characterised on conductive spheres [1]; thin wires and flat battery casings are anisotropic, so sphere scaling may not transfer.",
+        "Force falls steeply with distance and frequency is limited by tissue heating and nerve stimulation, so useful torque may exist only near the body surface or within lumens.",
+        "Steel needles and clips are both ferromagnetic and conductive, so separating eddy-current from ferromagnetic torque would be confounded unless non-magnetic conductors are studied first.",
+        "Alternating fields can heat conductive casings, a thermal hazard the hypothesis ignores.",
+        "Tissue is itself conductive and inhomogeneous, so eddy currents in tissue may attenuate the field or cause off-target heating."
+      ],
+      "followups": [
+        "Measure torque and translational force on guidewire tips, needles and battery casings versus frequency and depth in ex vivo tissue and fit the scaling law from [1].",
+        "Test whether rotating fields can pivot a standard non-ferromagnetic guidewire tip in a vascular phantom against flow.",
+        "Map tissue heating against achievable torque to define the safe operating envelope.",
+        "Compare contactless eddy-current retrieval with endoscopy or forceps for superficial metallic foreign bodies in ex vivo models."
+      ],
+      "data_sources": [
+        "MicroSyn-X open-source X-ray dataset [4] — labelled images of magnetic soft and liquid miniature devices for tracking under X-ray.",
+        "FDA MAUDE — narratives of retained surgical items and foreign-body retrieval procedures.",
+        "Materials Project — computed and measured properties of candidate metallic alloys for parameterising the scaling law.",
+        "Vascular Model Repository (SimTK) — patient-specific vessel geometries for guidewire navigation phantoms."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "manipulation",
+        "magnetic actuation",
+        "eddy currents",
+        "surgical robotics",
+        "foreign bodies"
+      ],
+      "related": [
+        "MAT-48-31",
+        "MAT-48-32"
+      ]
+    },
+    {
+      "id": "MAT-48-36",
+      "refs": [
+        "C01236",
+        "C03255",
+        "C10581",
+        "X20453",
+        "X08887",
+        "X08322",
+        "C02943"
+      ],
+      "title": "Surgical-robot deaths hide in malfunction codes and are inherited along 510(k) predicate chains",
+      "card_short": "Recode MAUDE and trace predicates",
+      "card_text": "The FDA's MAUDE database records device harm, but about a quarter of reports mentioning a death are filed under another category. For surgical robots, autonomy-related failures may be coded as malfunctions, and devices cleared via recalled predicate devices may inherit the same failure modes.",
+      "significance_if_true": "Postmarket surveillance is how the safety of rapidly iterating surgical robots is judged, yet it depends on voluntary, uncoded narratives. If autonomy-related deaths are filed as malfunctions, newer autonomous and telesurgical systems will look safer than they are precisely in the category that would capture their novel failure modes. Linking this to 510(k) predicate lineages would show whether the clearance pathway propagates known control failures into new surgical platforms, with direct consequences for FDA, monitoring consortia and hospital technology committees.",
+      "conjecture": "Among US surgical-robot adverse-event reports, at least 23% of death-narrative reports are classified as malfunction or injury rather than death, autonomy-related failures cluster in reports coded as malfunction, and surgical robots cleared through 510(k) predicates with prior Class I recalls inherit the same failure modes and a recall-risk excess of at least 6.4-fold.",
+      "summary": "Most postmarket medical-device safety data come from FDA's MAUDE database, where reporters classify events as injury, malfunction, death or other. Applying a natural-language-processing screen followed by manual review, one study identified 290,141 reports mentioning serious injury or death: 52.1% were classified as death and 47.9% as malfunction, injury, other or missing; 23% (95% CI, 20-25%) of reports with a death narrative were not classified as death, and the overall percentage of missed deaths was 17% (95% CI, 16-19%) [1]. Separately, of 510(k) devices subject to Class I recalls from 2017 to 2021, 44 of 156 index devices (28.2%) had prior Class I recalls, and devices authorised using predicates with Class I recalls had a 6.40-fold higher risk of subsequent Class I recall (95% CI, 3.59-11.40) [2]. Surgical robots sit at this intersection, which is why the IDEAL Robotics Colloquium calls for long-term monitoring through collaborative, transparent consortia [3]. Autonomy is arriving: hierarchical policies complete ex vivo cholecystectomy [4], humanoid robots are being evaluated for laparoscopic tasks in vivo in pigs [5], and telesurgery has been tested in an FDA IDE trial [6], while a randomised cystectomy trial found fewer thromboembolic and wound complications but no survival or recurrence difference [7]. The untested synthesis is that the reporting artefact and the regulatory lineage interact, so the riskiest surgical robots are also the least visible in the death category. Test by reclassifying MAUDE surgical-robot narratives and linking them to recalls and predicate chains.",
+      "evidence": [
+        {
+          "heading": "Deaths missed in MAUDE categories other than death",
+          "text": "A natural-language-processing algorithm identified 290,141 MAUDE reports in which serious injury or death was reported; 151,145 (52.1%) were classified as death and 47.9% as malfunction, injury, other or missing. Manual review of a random sample of 1000 reports not classified as death, and of reports for 62 terms associated with death, found that 23% (95% CI, 20-25%) of reports with a death narrative were not classified as death, an estimated 31,552 reports, and the overall percentage of missed deaths was 17% (95% CI, 16-19%) [1]."
+        },
+        {
+          "heading": "Recalled predicates propagate risk to descendants",
+          "text": "Of 156 index 510(k) devices subject to Class I recall from 2017 to 2021, 44 (28.2%) had prior Class I recalls; 56 of 127 (44.1%) used predicates with a Class I recall; and 104 index devices were used as predicates for 265 descendants, with 50 (48.1%) authorising a descendant with a Class I recall. Compared with matched controls, devices authorised using predicates with Class I recalls had a higher risk of subsequent Class I recall (risk ratio 6.40, 95% CI 3.59-11.40, P < .001) [2]."
+        },
+        {
+          "heading": "Surgical robots are an evolving, autonomy-adding class",
+          "text": "The IDEAL Robotics Colloquium notes that surgical robots are complex, evolving systems whose evaluation must cover development, comparative study and long-term monitoring, and recommends collaborative, transparent consortia for real-world data collection [3]. Autonomy is advancing rapidly: a hierarchical language-conditioned framework completed ex vivo cholecystectomy fully autonomously [4], humanoids were evaluated for laparoscopic teleoperation in benchtop tests, user studies and in vivo porcine studies [5], and telesurgery has been prospectively tested in an FDA IDE trial [6]. A randomised trial of robot-assisted radical cystectomy found more days alive and out of hospital and fewer wound and thromboembolic complications, but no difference in recurrence or mortality [7]."
+        }
+      ],
+      "limitations": [
+        "MAUDE is passive, with under-reporting and duplicate or biased reports; reclassification cannot fix missing reports.",
+        "Surgical robots are a small subset of MAUDE, so the overall 23% misclassification and 6.4-fold recall figures may not transfer quantitatively.",
+        "Predicate lineage is confounded with manufacturer and device class; inherited risk may reflect a quality system rather than the predicate's failure modes.",
+        "Autonomous surgery is still mostly preclinical, so autonomy-related reports may be too few to test the clustering claim now.",
+        "Death narratives give context but not causality; NLP recoding may over- or under-count ambiguous reports."
+      ],
+      "followups": [
+        "Quantify the share of death-narrative surgical-robot reports coded as malfunction and compare it with the all-device figure.",
+        "Link Class I recalls of surgical robots to their predicates and test whether free-text failure modes (unintended motion, software) are similar.",
+        "Check whether recall risk rises with the software or autonomy content of surgical-robot descendants.",
+        "Build a prospective registry with structured reporting of autonomy-related events, as IDEAL monitoring recommends."
+      ],
+      "data_sources": [
+        "FDA MAUDE — adverse-event reports with injury, malfunction, death and other categories and free-text narratives.",
+        "FDA medical device recall listings — Class I recall index devices and dates.",
+        "FDA Devices@FDA — 510(k) summaries and predicate device records.",
+        "ClinicalTrials.gov NCT07130708 — the telesurgery FDA IDE trial [6]."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "surgical robotics",
+        "postmarket surveillance",
+        "regulatory science",
+        "patient safety",
+        "MAUDE"
+      ],
+      "bridge": "Transferred pharmacovigilance screening (drug safety) to MAUDE surgical-robot reports",
+      "related": [
+        "MAT-48-29",
+        "MAT-48-30"
+      ]
+    }
+  ]
+}

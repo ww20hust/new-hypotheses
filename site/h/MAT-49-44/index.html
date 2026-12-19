@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Generative models trained on patient scans memorise a large fraction of their training data. The conjecture is that memorisation concentrates in rare and outlier records, so synthetic medical data leak most for the under-represented subgroups whose data are scarcest, and average rates understate tha">
+<meta property="og:title" content="Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-44/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-44</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span></div>
+      <h1>Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups</h1>
+      <p class="lede">Generative models trained on patient scans memorise a large fraction of their training data. The conjecture is that memorisation concentrates in rare and outlier records, so synthetic medical data leak most for the under-represented subgroups whose data are scarcest, and average rates understate that risk.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Synthetic data are promoted as a privacy-preserving route to sharing clinical images and genomes across institutions, and federated learning as a way to analyse them without pooling. If memorisation concentrates in rare and outlier patients, the promise fails precisely where privacy is most fragile: small rare-disease cohorts and under-represented subgroups. Audit practices that report a single average memorisation rate would understate risk for these groups, and privacy-preserving training would need to be stratified by subgroup rarity rather than only averaged.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-44</span>Memorisation by generative models of medical images depends on a record&#x27;s isolation in the training distribution: the fraction of training records reproduced as near-copies rises as subgroup size falls or a record becomes atypical. Rare-disease and under-represented-subgroup records therefore carry disproportionate re-identification risk, which adding typical records will not dilute proportionally.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Synthetic data are widely proposed as surrogates for sharing patient data. A systematic assessment of unconditional latent diffusion models trained on several medical imaging datasets found high memorisation in all of them: about 37.2% of patient data were detected as memorised and 68.7% of synthetic samples were identified as copies of patient data. Latent diffusion models were more susceptible than autoencoders and GANs; augmentation, small architecture and larger datasets reduced memorisation <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The missing variable is which patients get memorised: generative training allocates capacity by density, common anatomies are modelled smoothly, while isolated records are either fitted by a near-exact copy or not fitted at all. The conjecture is that isolation wins: rare appearances, rare pathologies and under-represented subgroups are memorised disproportionately, so aggregate rates hide a tail risk landing on the least-represented patients. Privacy-preserving alternatives are also judged in aggregate: a decentralised differentially private federated learning method for omics data was validated through privacy attacks across three sequencing technologies, three tasks and three models, outperforming comparisons at the same privacy guarantee <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Reviews stress cryptic leakage from raw reads to derived quantities such as expression values <a class="cite" href="#ref-3" data-ref="ref-3">3</a> and the need for sociotechnical safeguards <a class="cite" href="#ref-4" data-ref="ref-4">4</a>; multi-site clinical studies report pooled performance across hospitals and patients <a class="cite" href="#ref-5" data-ref="ref-5">5,6</a>. None stratifies privacy risk by record rarity. The test: memorisation scores stratified by record isolation, and a down-sampling experiment in which subgroup memorisation rises as subgroups shrink.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Medical latent diffusion models memorise many records</span></summary><div class="ev-body"><div class="prose"><p>Unconditional latent diffusion models were trained on a variety of medical imaging datasets for synthetic data generation, and memorisation was detected with a self-supervised copy-detection approach. A high degree of patient data memorisation was found across all datasets, with approximately 37.2% of patient data detected as memorised and 68.7% of synthetic samples identified as patient data copies. Latent diffusion models were more susceptible to memorisation than autoencoders and generative adversarial networks, and they outperformed non-diffusion models in synthesis quality. Augmentation during training, small architecture size and increasing dataset size reduced memorisation, while overtraining increased it <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Privacy attacks are evaluated in aggregate</span></summary><div class="ev-body"><div class="prose"><p>PPML-Omics is a decentralised differentially private federated learning method for omic data, applied to three sequencing technologies, three major omic tasks and three representative deep learning models. Privacy breaches were examined through privacy attack experiments, the method outperformed comparison methods under the same level of privacy guarantee, and theoretical proof of its privacy-preserving capability was given <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Such evaluations report average attack success across the whole evaluation set; they do not ask whether attack success varies with how rare a record is, which is the gap this hypothesis targets.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Derived data leak, and multi-site studies pool performance</span></summary><div class="ev-body"><div class="prose"><p>Functional-genomics data pose privacy challenges that are partly analogous to genetic variant data but also unique, arising from cryptic information leakage during processing and summarisation of data from raw reads to derived quantities such as gene expression values <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. A companion review appraises threats to genomic privacy and how well legal and technical safeguards mitigate them <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Multi-site and federated clinical studies, meanwhile, typically report pooled performance across sites: for example, a federated chest-CT diagnostic model built on 9,573 scans from 3,336 patients at 23 hospitals <a class="cite" href="#ref-5" data-ref="ref-5">5</a> and a federated model for histological response in triple-negative breast cancer <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Generative models may underfit rare records rather than copy them, in which case memorisation would fall with isolation; the direction of the effect is the hypothesis.</li><li>Copy-detection scores are themselves similarity-based and may flag unusual images as copies more readily, producing the predicted pattern as an artefact.</li><li>Outlier records may be recognised through scanner or site artefacts rather than rarity in the clinical distribution, so the relevant notion of isolation must be defined clinically.</li><li>Memorisation does not equal re-identification: an attacker still needs matching auxiliary data and knowledge that the patient&#x27;s record is in the training set.</li><li>Architecture size, augmentation and training duration all change memorisation in [1] and may interact with rarity, complicating a clean test.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Stratify copy-detection scores from trained latent diffusion models by record isolation (density in latent space, subgroup size, atypical anatomy) and test for a monotone relationship.</li><li>Down-sample a subgroup in a fixed generative model and measure whether its memorisation rate rises relative to controls.</li><li>Evaluate whether augmentation or differential privacy targeted at tail records removes the excess memorisation without degrading synthesis of typical anatomy.</li><li>Extend the audit to omics generative models and to federated setups where subgroups are concentrated at single sites.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Public medical imaging collections used for generative training, such as chest radiograph and brain MRI datasets on MIMIC-CXR and TCIA</span></li><li><span>The patient imaging datasets evaluated in the memorisation study [1]</span></li><li><span>Omics datasets and privacy-attack benchmarks from the differentially private federated study [2]</span></li><li><span>Zenodo releases of synthetic-sample sets and copy-detection scores</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Unconditional latent diffusion models memorize patient imaging data</span> <span class="rm">Dar SUH, Seyfarth M, Ayx I et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01468-8" rel="noopener">doi:10.1038/s41551-025-01468-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40790276/" rel="noopener">PMID 40790276</a></li><li id="ref-2"><span class="rt">PPML-Omics: A privacy-preserving federated machine learning method protects patients&#x27; privacy in omic data</span> <span class="rm">Zhou J, Chen S, Wu Y et al. · <em>Science advances</em> · 2024.</span> <a href="https://doi.org/10.1126/sciadv.adh8601" rel="noopener">doi:10.1126/sciadv.adh8601</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38295178/" rel="noopener">PMID 38295178</a></li><li id="ref-3"><span class="rt">Functional genomics data: privacy risk assessment and technological mitigation</span> <span class="rm">Gürsoy G, Li T, Liu S et al. · <em>Nature reviews. Genetics</em> · 2022.</span> <a href="https://doi.org/10.1038/s41576-021-00428-7" rel="noopener">doi:10.1038/s41576-021-00428-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34759381/" rel="noopener">PMID 34759381</a></li><li id="ref-4"><span class="rt">Sociotechnical safeguards for genomic data privacy</span> <span class="rm">Wan Z, Hazel JW, Clayton EW et al. · <em>Nature reviews. Genetics</em> · 2022.</span> <a href="https://doi.org/10.1038/s41576-022-00455-y" rel="noopener">doi:10.1038/s41576-022-00455-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35246669/" rel="noopener">PMID 35246669</a></li><li id="ref-5"><span class="rt">Advancing COVID-19 diagnosis with privacy-preserving collaboration in artificial intelligence</span> <span class="rm">Bai X, Wang H, Ma L et al. · <em>Nature machine intelligence</em> · 2021.</span> <a href="https://doi.org/10.1038/s42256-021-00421-z" rel="noopener">doi:10.1038/s42256-021-00421-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38264185/" rel="noopener">PMID 38264185</a></li><li id="ref-6"><span class="rt">Federated learning for predicting histological response to neoadjuvant chemotherapy in triple-negative breast cancer</span> <span class="rm">Ogier du Terrail J, Leopold A, Joly C et al. · <em>Nature medicine</em> · 2023.</span> <a href="https://doi.org/10.1038/s41591-022-02155-w" rel="noopener">doi:10.1038/s41591-022-02155-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36658418/" rel="noopener">PMID 36658418</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>data privacy</span><span>generative models</span><span>memorisation</span><span>rare disease</span><span>health equity</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-39/index.html"><span class="no">MAT-49-39</span><span class="rt">Secure genomic pipelines bias rare-variant and admixed-ancestry associations despite common-variant parity</span></a><a class="f-mat" href="../MAT-49-45/index.html"><span class="no">MAT-49-45</span><span class="rt">Memorisation risk in medical generative models is concentrated in rare-phenotype patients</span></a><a class="f-mat" href="../MAT-49-43/index.html"><span class="no">MAT-49-43</span><span class="rt">Adaptive ligand optimization will show little single-edit advantage over the random-perturbation background</span></a><a class="f-mat" href="../MAT-49-46/index.html"><span class="no">MAT-49-46</span><span class="rt">A single differential-privacy budget protects the majority and penalises the minority in omics models</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-43/index.html"><span class="dir">← Previous</span><span class="ttl">Adaptive ligand optimization will show little single-edit advantage over the random-perturbation background</span></a>
+      <a class="next" href="../MAT-49-45/index.html"><span class="dir">Next →</span><span class="ttl">Memorisation risk in medical generative models is concentrated in rare-phenotype patients</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

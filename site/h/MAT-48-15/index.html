@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Embodied language-model planners retrieve past examples to plan long-horizon robot tasks. If retrieved examples act as a curriculum of sub-computations, indexing the knowledge base by which sub-tasks each example covers should beat similarity search, and coverage should matter more than example coun">
+<meta property="og:title" content="Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-15/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-15</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory</h1>
+      <p class="lede">Embodied language-model planners retrieve past examples to plan long-horizon robot tasks. If retrieved examples act as a curriculum of sub-computations, indexing the knowledge base by which sub-tasks each example covers should beat similarity search, and coverage should matter more than example count.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Embodied language models are now proposed as the planning layer for robots <a class="cite" href="#ref-1" data-ref="ref-1">1</a> and for scientific instruments <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Their knowledge bases are built by similarity search, and scaling them means adding whole-task demonstrations. If the benefit of retrieval is compositional, each example supplying a reusable sub-computation, as in curricula that teach simple sub-tasks before complex decisions <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, then knowledge bases can be built deliberately and small distilled controllers can inherit the plan, reducing the latency, cost and opacity of calling a large model at every step. The result would also tell us what such planners actually learn.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-15</span>In retrieval-augmented language-model planners for embodied tasks, retrieved examples help by supplying reusable sub-computations. Indexing the knowledge base by covered sub-computations and retrieving for compositional coverage should at least double success on held-out task compositions relative to similarity-based retrieval from the same pool, and success should track coverage more than example count.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>ELLMER combines GPT-4 with retrieval-augmented generation: it extracts contextually relevant examples from a knowledge base and produces action plans that incorporate force and visual feedback, letting a robot complete long-horizon tasks such as coffee making and plate decoration <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Each task is a sequence of sub-tasks, from opening a drawer to pouring, each needing different feedback <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The recipe is spreading to instruments: an embodied-intelligence microscope translates AI reasoning into hardware control and workflow decisions <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and BacterAI drives laboratory robots through active-learning games <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Nothing in this literature specifies why retrieved examples help. In cognitive modelling, a compositional pretraining curriculum of simpler tasks reflecting relevant sub-computations, called kindergarten curriculum learning, improved learning efficacy and was critical for recurrent networks to adopt rat-like strategies <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Brains are proposed to plan with cognitive maps, stochastic sampling and compositional coding, solving problems with never-encountered states <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. If retrieved plans act as a curriculum in the same sense, coverage of sub-computations, not surface similarity or raw example count, should predict planner success. Test: hold the number of retrieved examples constant and vary only the retrieval key, then vary pool size versus coverage. Confirmation would be a large gain on held-out compositions from coverage-based retrieval, and a matching small recurrent policy trained on retrieved sub-trajectories. Falsified if similarity retrieval is as good or example count dominates. Educational research warns that generative assistants can become a crutch <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Retrieval-augmented LLM planning in robots</span></summary><div class="ev-body"><div class="prose"><p>The ELLMER framework uses GPT-4 and a retrieval-augmented generation infrastructure to extract contextually relevant examples from a knowledge base and turn them into action plans that incorporate force and visual feedback, enabling a robot to adapt to changing conditions. It was tested on coffee making and plate decoration, sequences of sub-tasks from drawer opening to pouring, each benefiting from distinct feedback types and methods, and enabled completion of long-horizon tasks in unpredictable settings <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The knowledge base is the component that carries task knowledge, yet the study does not vary how examples are indexed or which sub-skills they cover.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Kindergarten curricula build reusable internal dynamics</span></summary><div class="ev-body"><div class="prose"><p>A recent cognitive-modelling study designed a pretraining curriculum of simpler tasks reflecting the sub-computations of a complex temporal wagering task previously studied in rats, calling it kindergarten curriculum learning. This compositional pretraining substantially improved learning efficacy and was critical for recurrent networks to adopt rat-like strategies, including long-timescale inference of latent states that conventional pretraining approaches failed to capture. Mechanistically, the curriculum supported slow dynamical features needed for both inference and value-based decision-making, giving the network inductive biases for layered cognition <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. If retrieved examples act the same way, their value should come from which sub-computations they instantiate.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Agents for instruments and for games</span></summary><div class="ev-body"><div class="prose"><p>The embodied-intelligence microscope treats the instrument as a semi-autonomous robot and translates general-purpose AI reasoning into hardware control and data-acquisition workflows, generating generalised action sequences for multi-step missions, exploring new spatiotemporal contexts and optimising imaging parameters <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. BacterAI converts scientific questions into simple games played with laboratory robots and distils its findings into logical rules; it learned the amino acid requirements of Streptococcus gordonii and Streptococcus sanguinis without prior knowledge <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Both systems succeed with modest data, which suggests that structured decomposition rather than scale is doing the work, and both would be natural testbeds for compositional retrieval.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Cognitive maps and the crutch problem</span></summary><div class="ev-body"><div class="prose"><p>A neural model built on cognitive maps, stochastic computing and compositional coding plans and solves problems involving states never encountered before, using only self-supervised local synaptic plasticity and suitable for neuromorphic hardware <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. In education, a review of generative AI for human learning notes promises of personalised support and timely feedback alongside the danger of a crutch that undermines learners&#x27; own abilities <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The parallel for embodied planners is that a retrieved answer can substitute for the computation rather than teach it. Deep layered representation learning <a class="cite" href="#ref-7" data-ref="ref-7">7</a> made such pretraining possible, and the compositional pretraining result <a class="cite" href="#ref-2" data-ref="ref-2">2</a> suggests which pretraining will transfer.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Retrieved examples may help purely through in-context imitation of trajectories, in which case retrieval by perceptual similarity is the rational key and coverage adds little.</li><li>Coverage is hard to annotate; imperfect sub-task labelling could erase the predicted advantage.</li><li>The effect may hold only for tasks with clear compositional structure such as coffee making, and not for contact-rich steps that depend on continuous feedback.</li><li>Large planners may already encode sub-task knowledge in their weights, leaving retrieval a minor contributor that no indexing change can improve.</li><li>Distillation success could come from the planner&#x27;s action labels rather than from sub-computations, confounding the mechanism.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Compare compositional-coverage retrieval, nearest-neighbour retrieval and random retrieval from the same example pool on held-out task compositions.</li><li>Distil retrieved sub-trajectories into a small recurrent policy pretrained on simple sub-tasks [2] and compare latency and success with the LLM planner.</li><li>Test whether adding examples that cover already-covered sub-computations has no effect while adding a new sub-computation helps.</li><li>Check whether force-feedback sub-tasks benefit more from coverage than vision-only sub-tasks do.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Open X-Embodiment (RT-X) demonstration corpus: cross-robot manipulation trajectories for building a knowledge base and held-out composition splits.</span></li><li><span>LIBERO and ALFRED long-horizon benchmarks: standardised task compositions for testing coverage-based retrieval.</span></li><li><span>robomimic public demonstration datasets: long-horizon manipulation tasks with structured sub-stages.</span></li><li><span>Knowledge base, prompt logs and task definitions of the ELLMER coffee and plate-decoration study [1] for re-analysis.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Embodied large language models enable robots to complete complex tasks in unpredictable environments</span> <span class="rm">Mon-Williams R, Li G, Long R et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01005-x" rel="noopener">doi:10.1038/s42256-025-01005-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40391151/" rel="noopener">PMID 40391151</a></li><li id="ref-2"><span class="rt">Compositional pretraining improves computational efficiency and matches animal behaviour on complex tasks</span> <span class="rm">Hocker D, Constantinople CM, Savin C · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01029-3" rel="noopener">doi:10.1038/s42256-025-01029-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42991881/" rel="noopener">PMID 42991881</a></li><li id="ref-3"><span class="rt">Embodied intelligence enables agentic automation in microscopy</span> <span class="rm">Huang G, Zhang Z, Zhuang S et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03312-6" rel="noopener">doi:10.1038/s41592-026-03312-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43161395/" rel="noopener">PMID 43161395</a></li><li id="ref-4"><span class="rt">BacterAI maps microbial metabolism without prior knowledge</span> <span class="rm">Dama AC, Kim KS, Leyva DM et al. · <em>Nature microbiology</em> · 2023.</span> <a href="https://doi.org/10.1038/s41564-023-01376-0" rel="noopener">doi:10.1038/s41564-023-01376-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37142775/" rel="noopener">PMID 37142775</a></li><li id="ref-5"><span class="rt">Neural sampling from cognitive maps enables goal-directed imagination and planning</span> <span class="rm">Lin H, Yang Y, Zhao R et al. · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01254-4" rel="noopener">doi:10.1038/s42256-026-01254-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42499994/" rel="noopener">PMID 42499994</a></li><li id="ref-6"><span class="rt">Promises and challenges of generative artificial intelligence for human learning</span> <span class="rm">Yan L, Greiff S, Teuber Z et al. · <em>Nature human behaviour</em> · 2024.</span> <a href="https://doi.org/10.1038/s41562-024-02004-5" rel="noopener">doi:10.1038/s41562-024-02004-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39438686/" rel="noopener">PMID 39438686</a></li><li id="ref-7" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>embodied AI</span><span>robot learning</span><span>language models</span><span>retrieval</span><span>curriculum learning</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-14/index.html"><span class="no">MAT-48-14</span><span class="rt">Contribution-priced robot swarms must pay load-bearing and redundant robots, not only actors</span></a><a class="f-mat" href="../MAT-48-16/index.html"><span class="no">MAT-48-16</span><span class="rt">Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact</span></a><a class="f-mat" href="../MAT-48-17/index.html"><span class="no">MAT-48-17</span><span class="rt">Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh</span></a><a class="f-mat" href="../MAT-48-13/index.html"><span class="no">MAT-48-13</span><span class="rt">Surgical skill is encoded as relative tissue change and should transfer from animal wet-lab to humans</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-14/index.html"><span class="dir">← Previous</span><span class="ttl">Contribution-priced robot swarms must pay load-bearing and redundant robots, not only actors</span></a>
+      <a class="next" href="../MAT-48-16/index.html"><span class="dir">Next →</span><span class="ttl">Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+{
+  "chapter": "evolution-of-disease-one-health",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "PLN-37-45",
+      "refs": [
+        "X21474",
+        "T02171",
+        "X13991",
+        "U02212",
+        "X28934",
+        "X29072"
+      ],
+      "title": "Wastewater nucleotide diversity counts co-circulating transmission lineages, not infections",
+      "card_short": "Sewage diversity counts lineages",
+      "card_text": "Sewage sequencing sees a mix of viral haplotypes, near one per infected person. Because transmission passes through a narrow bottleneck, that mix should mostly reflect how many distinct transmission lineages are circulating, so a rise in diversity should forecast variant replacement.",
+      "significance_if_true": "Wastewater sequencing is now a routine, cheap layer of pathogen surveillance, but the standard readout is viral load, which is noisy and says only how much virus is present. If diversity indexes lineage richness rather than incidence, sewage becomes a phylodynamic instrument: cities could count co-circulating transmission lineages without clinical sampling, date the arrival of an importation or an escape variant, and attribute a diversity rise to lineage turnover rather than to an outbreak wave. Agencies could then set sequencing depth against the quantity they actually want, lineage richness, and base variant early-warning thresholds on a principled statistic.",
+      "conjecture": "At matched sequencing depth, SARS-CoV-2 nucleotide diversity in municipal wastewater mainly counts the transmission lineages co-circulating in a catchment, not the number of infected shedders: diversity stays flat while concentration swings several-fold during a single-lineage wave, and a diversity excess over the concentration-predicted baseline precedes replacement by a new variant.",
+      "summary": "Deconvolution of mixed sewage reads detects variants of concern up to 14 days before clinical sequencing and reveals transmission missed clinically [3]; co-occurrence-adjusted calling detected Alpha up to 13 days early and, with replicate sampling, yielded variant prevalence and transmission advantage [4]. Nationally, 3,413 samples from 94 Austrian catchments reproduced records from over 311,000 cases, showed elevated genetic diversity during the Delta period and yielded variant-specific reproduction numbers [2]. Across 12,290 wastewater sequences, within-sample diversity correlated with weekly new infections and indicated transmission better than viral concentration did [1].\n\nWhat diversity measures is open. One reading is that more infections mean more viral genomes and so more observed variants. Within-host data suggest another: deep sequencing of 1,313 clinical samples found low within-host diversity at high viral loads, a narrow transmission bottleneck and minimal shared diversity between donors and recipients [5]. Each infection reaches sewage as an almost clonal haplotype, so pooling samples a transmission tree, not a case count. Consistently, regional lineage diversity in 50,887 UK genomes fell with lineage importation after lockdown [6].\n\nThe claim is that, with depth, catchment size and concentration controlled, sewage diversity estimates lineage richness, and a positive residual over the concentration-predicted value marks a lineage that will replace the resident one. Confirmatory: sewage diversity tracks clinical lineage counts rather than case counts, and the residual predicts the growth-rate advantage of the invader.",
+      "evidence": [
+        {
+          "heading": "Wastewater diversity outpredicts concentration",
+          "text": "Across 12,290 SARS-CoV-2 wastewater sequences, average weekly genetic diversity correlated significantly with average weekly new COVID-19 infections; the authors report that diversity is a better indicator of transmission than viral concentration because it is unhampered by the noise inherent in wastewater, and that several diversity measures gave similar results [1]. Nationally, deep sequencing of 3,413 wastewater samples from 94 catchments covering more than 59% of Austria, validated against records of more than 311,000 cases, showed elevated viral genetic diversity during the Delta period and allowed variant-specific reproduction numbers to be computed from sewage [2]."
+        },
+        {
+          "heading": "Lead time and cryptic transmission from sewage",
+          "text": "In a 295-day paired wastewater and clinical sequencing effort on a university campus and the surrounding county, deconvolved sewage reads detected emerging variants of concern up to 14 days before clinical surveillance and identified several instances of virus spread that clinical genomic surveillance missed [3]. In Switzerland, co-occurrence-adjusted calling (COJAC) of read pairs carrying multiple variant-specific signature mutations made a local Alpha outbreak visible in wastewater up to 13 days before clinical reporting, and confirmed early detection for Delta across an additional 1,339 samples [4]."
+        },
+        {
+          "heading": "Narrow bottleneck makes each infection one haplotype",
+          "text": "Deep sequencing of 1,313 SARS-CoV-2 clinical samples from the United Kingdom showed low within-host diversity when viral loads are high, a narrow bottleneck at transmission, and minimal persistence of shared diversity between donors and recipients, with most variants either lost or only occasionally fixed at the moment of transmission [5]. If infected individuals contribute essentially clonal haplotypes, a pooled sewage sample is a sample of lineages: diversity then scales with the number of distinct haplotypes present rather than with the number of shedders."
+        },
+        {
+          "heading": "Lineage diversity follows importation, not incidence",
+          "text": "In 50,887 UK genomes from the first wave, more than 1,000 lineages were imported; lineages introduced before national lockdown were larger and more dispersed, and after lockdown both lineage importation and regional lineage diversity declined, while lineage elimination was size-dependent [6]. This coupling of lineage diversity to importation flux, rather than to case numbers alone, is the population-level pattern the hypothesis predicts for pooled samples."
+        }
+      ],
+      "limitations": [
+        "Depth and primer artefacts: diversity rises mechanically with sequencing depth and with amplicon drop-out at mutated primer sites; without rarefaction and mock communities, a concentration-diversity correlation can be produced by sequencing effort alone.",
+        "Wastewater hydrology: catchment transit time, dilution by rainfall and in-sewer RNA decay act as a low-pass filter, so a diversity excess may reflect slow-flushing sewage or retention of older lineages rather than a new arrival.",
+        "Chronic shedders: a single immunocompromised individual can shed a polymorphic population for months, so diversity could scale with the number of infections if within-host diversity is high in a small subset of shedders.",
+        "Institutional catchments: sewers draining hospitals, care homes or dormitories sample non-random subpopulations and could inflate or deflate the relation between diversity and lineage richness.",
+        "Evenness versus richness: one lineage with a long branch, such as a heavily mutated variant, can raise nucleotide diversity without any increase in the number of lineages."
+      ],
+      "followups": [
+        "Rarefy wastewater samples to equal depth and fit diversity jointly on concentration and on the number of co-circulating clinical lineages across catchments; test whether the lineage term dominates.",
+        "Per catchment, measure the lead time between a rise in the diversity residual and clinical replacement of the resident lineage by an invader, and compare it with the 13-14 days reported for direct variant detection.",
+        "Use mock communities of known lineage mixtures at known concentrations to calibrate diversity against lineage richness and sequencing depth.",
+        "Apply the same framework to influenza A and RSV wastewater amplicon data to test whether the rule generalises beyond SARS-CoV-2."
+      ],
+      "data_sources": [
+        "GISAID EpiCoV: clinical SARS-CoV-2 genomes and metadata used to count co-circulating lineages per catchment.",
+        "NCBI SRA and ENA: municipal wastewater sequencing runs from Austria, Switzerland and California.",
+        "CDC National Wastewater Surveillance System (NWSS): wastewater viral concentration time series for the concentration baseline.",
+        "Zenodo: deconvolved variant-frequency tables from national wastewater surveillance studies [2,4]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "wastewater-based epidemiology",
+        "SARS-CoV-2",
+        "lineage diversity",
+        "phylodynamics",
+        "genomic surveillance"
+      ],
+      "bridge": "Community ecology: Hill-number diversity partitioning applied to sewage viromes",
+      "related": [
+        "PLN-37-47"
+      ]
+    },
+    {
+      "id": "PLN-37-46",
+      "refs": [
+        "U00538",
+        "U01832",
+        "I00836",
+        "X12518",
+        "E03186",
+        "X09873",
+        "X23792"
+      ],
+      "title": "Birth-cohort imprinting, not adult immunity, sets the direction of influenza antigenic drift",
+      "card_short": "Imprinting steers antigenic drift",
+      "card_text": "Haemagglutinin mutations escape sera of different ages unequally, and early-life infection fixes which lineage a birth cohort is susceptible to. Influenza drift may therefore be steered by the age groups that transmit most: variants that escape younger, more recently imprinted hosts should sweep; others should stall.",
+      "significance_if_true": "Antigenic drift forces annual reformulation of influenza vaccines and defeats many monoclonal antibodies. Current forecasting relies on antigenic maps built largely from adult sera and on growth rates from sequence counts. If drift direction is set by age-structured immunity, then a variant can be advantageous in a young population and neutral in an old one, vaccine strain selection should weight sera from transmission-driving age groups, and age-stratified deep mutational scanning becomes a predictive fitness landscape. It would also tie immune imprinting, a central clinical concern for next-generation vaccines, to the phylodynamic question of which escape mutant comes next.",
+      "conjecture": "For human influenza A(H3N2), a haemagglutinin variant's fixation probability is predicted by its escape from sera of younger, more recently imprinted birth cohorts rather than the population-wide average: mutations whose deep mutational scanning escape profile is skewed toward children and young adults should rise, whereas variants escaping mainly older adults' sera should not.",
+      "summary": "Influenza escapes polyclonal immunity through haemagglutinin (HA) substitutions; what sets the direction of the next one is unclear. Deep mutational scanning of HA from two H3N2 strains against sera of donors of different ages showed that mutation effects differ across age groups partly explained by exposure history, and that mutations fixed after 2020 escape sera of younger individuals more than those of adults [1]. Testing 1,451 sera collected in 1992-2020 against influenza B isolates from 1940 to 2021 showed that early-life infection confers lineage-specific cross-reactivity on a birth cohort towards future isolates and predicted cohort-specific rates of medically attended infection [2]. Affinity maturation of imprinted memory B cells restricts escape routes for the eliciting H1 strain, yet escape occurs readily in drifted strains through epistasis within HA [3]. EVEscape, trained on pre-2020 sequences, matched scans for SARS-CoV-2 and generalised to influenza [4].\n\nThe new element is to treat age-specific escape as the selection gradient. If children and young adults drive transmission and carry the most recent imprinting, escape from the young is worth more than escape from the old. Antigenic-escape theory predicts that non-equilibrium escape favours higher transmission and virulence [5], and antigenically central H5 antigens elicit antibodies covering the antigenic space [6]. Post-pandemic lineage movement returned to pre-pandemic intensity once air traffic recovered, except B/Yamagata [7].\n\nTest: score emerging HA variants with age-resolved escape profiles weighted by the age distribution of infections, and test prospectively whether the score predicts growth.",
+      "evidence": [
+        {
+          "heading": "HA mutations escape age groups unequally",
+          "text": "Deep mutational scanning mapped how mutations in the HA of two H3N2 strains, A/Hong Kong/45/2019 and A/Perth/16/2009, affect neutralisation by serum from donors of a range of ages. Effects differed across age groups in ways partly rationalised by exposure history, and mutations fixed in influenza variants after 2020 caused greater escape from sera of younger individuals than of adults, leading the authors to conclude that influenza faces distinct antigenic selection regimes in different age groups [1]."
+        },
+        {
+          "heading": "Early-life imprinting fixes cohort susceptibility",
+          "text": "Haemagglutination-inhibition titres in 1,451 cross-sectional sera collected between 1992 and 2020 from people born between 1917 and 2008, tested against influenza B isolates from 1940 to 2021 including future isolates, showed that early-life infection confers lineage-specific cross-reactivity on a birth cohort. This produced differential susceptibility of birth cohorts to B/Yamagata and B/Victoria and predicted the birth-cohort distribution of observed medically attended infections [2]."
+        },
+        {
+          "heading": "Imprinting breadth and epistasis shape escape paths",
+          "text": "Deep mutational scanning of H1 haemagglutinins showed that affinity maturation of memory B cells towards a drifted strain restricts escape routes from the eliciting strain through adjusted antigen-antibody contacts, but escape occurred readily in drifted strains, which the authors attribute to epistatic networks within HA [3]. EVEscape, which combines a deep learning fitness model trained on historical sequences with biophysical and structural information, matched high-throughput experimental scans in anticipating pandemic variation for SARS-CoV-2 when trained only on pre-2020 data, and generalised to influenza, HIV, Lassa and Nipah viruses [4]."
+        },
+        {
+          "heading": "Escape dynamics, central antigens and post-pandemic drift",
+          "text": "Theory shows that antigenic drift and escape produce non-equilibrium dynamics that select for the long-term persistence of more acute pathogens with higher virulence and predict rising variation in antigenicity and virulence before an escape event [5]. A high-resolution antigenic map of A(H5) haemagglutinin was used to design antigenically central vaccine antigens that elicited antibodies broadly covering the antigenic space and protected ferrets against two antigenically distinct viruses [6]. After the COVID-19 pandemic, global movement of influenza lineages returned to pre-pandemic intensity once air traffic recovered, except for B/Yamagata [7]."
+        }
+      ],
+      "limitations": [
+        "Deep mutational scanning uses monovalent sera and lab-adapted HA; polyclonal breadth from repeated exposure and Fc-mediated effects are not captured.",
+        "Age-specific escape measured in vitro may not translate into infectiousness: a variant could escape young sera yet lose receptor binding or stability.",
+        "Children are over-represented in infection surveys and under-represented in hospital samples, so the apparent age structure of detections is itself partly a sampling artefact.",
+        "Population age structure and vaccination history differ between countries, so a pattern seen in one country may reflect cohort size rather than imprinting.",
+        "Reverse causation: a variant may first spread in children because of school contact patterns, producing an apparent escape-from-the-young signal without age-structured selection."
+      ],
+      "followups": [
+        "Compute age-weighted escape scores for every HA variant emerging in GISAID EpiFlu and test whether they predict frequency growth in the next season, controlling for clade.",
+        "Test the same sera panel before and after a season: does the margin of escape against younger cohorts widen before a variant fixates?",
+        "Compare variant growth rates in an ageing population and in a young population to test whether the same variant behaves differently.",
+        "Extend the age-resolved map to influenza B and test whether the apparent extinction of B/Yamagata follows from birth-cohort susceptibility structure."
+      ],
+      "data_sources": [
+        "GISAID EpiFlu: haemagglutinin sequences with collection dates and host ages for growth-rate estimation.",
+        "WHO FluNet and FluID: age-stratified global influenza surveillance counts.",
+        "CDC FluView and UKHSA influenza surveillance: age-stratified positivity and hospitalisation data.",
+        "NCBI SRA: raw reads of deep mutational scanning haemagglutinin libraries with age-linked sera."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "antigenic drift",
+        "influenza",
+        "immune imprinting",
+        "deep mutational scanning",
+        "phylodynamics"
+      ],
+      "bridge": "Immunity: age-stratified imprinting serology as a fitness landscape for drift"
+    },
+    {
+      "id": "PLN-37-47",
+      "refs": [
+        "X28934",
+        "U02256",
+        "X29106",
+        "X22037",
+        "C13646",
+        "U02164"
+      ],
+      "title": "High-titre superspreaders transmit near-clonal virus: bottleneck diversity is decoupled from shed titre",
+      "card_short": "Superspreaders transmit clonal virus",
+      "card_text": "Superspreading is usually treated as more of the same: more virus, more transmission. Within-host sequencing shows that diversity is lowest at peak viral load. Perhaps high-titre donors transmit large but near-clonal inocula, and de novo variants travel mostly from lower-titre, earlier-stage donors.",
+      "significance_if_true": "If the donors who transmit most virus are not the donors who transmit most viral diversity, two assumptions fail together: that superspreading events are the main launch pad for new variants, and that interventions lowering viral load also lower the chance of transmitting an escape or drug-resistant mutant. The claim matters for whom to treat to prevent variant emergence, for transmission-blocking vaccine design, and for genomic surveillance that attributes new variants to large clusters. It also offers a reason why variants can spread without a detectable rise in population-level viral loads, as reported for Alpha.",
+      "conjecture": "The number of polymorphic sites a donor transmits is not an increasing function of donor infectious virus titre: because within-host diversity is lowest at peak viral load, high-titre superspreaders shed large but near-clonal inocula, and de novo variants are transmitted preferentially from donors with low or moderate titres early in infection.",
+      "summary": "Transmission bottlenecks in SARS-CoV-2 are narrow. Deep sequencing of 1,313 UK clinical samples found low within-host diversity when viral loads are high, a narrow bottleneck at transmission and minimal sharing of diversity between donors and recipients [1]. Yet the propensity to transmit varies widely. Daily sampling of 60 individuals for up to 14 days revealed substantial person-to-person heterogeneity in infectious virus shedding, implicating individual viral dynamics in superspreading; Alpha (B.1.1.7) viral loads and clearance were mostly indistinguishable from earlier viruses [2]. Analysis of 772 Boston genomes found two superspreading events that differed substantially in the genetic variation they generated [3].\n\nThese observations are in tension: if superspreaders shed more infectious virus, they should transmit a wider sample of the within-host population. The hypothesis resolves it by separating the amount transmitted from the diversity transmitted. Because one haplotype dominates at high load [1], a larger sample is still nearly clonal; donors sampled earlier or with lower titres carry more haplotypes and transmit more of them. Barcode lineage tracing makes founding-population size directly measurable [4], and deep sequencing of pneumococcal carriage doubled detection of an invasive serotype, showing that mixed carriage is common [6].\n\nConfirmatory: donor-recipient deep sequencing with measured infectious titre shows a flat or negative relation between donor titre and transmitted polymorphic sites, while prolonged infections in severely immunocompromised hosts generate the most within-host evolution [5].",
+      "evidence": [
+        {
+          "heading": "Narrow bottleneck, low diversity at high viral load",
+          "text": "Deep sequencing of 1,313 SARS-CoV-2 clinical samples from the United Kingdom showed that infections have low within-host diversity when viral loads are high and a narrow bottleneck at transmission; most variants are lost or only occasionally fixed at transmission, with minimal persistence of shared diversity between donors and recipients. The authors infer that transmission-enhancing or immune-escape variants arise infrequently but could spread rapidly if successfully transmitted [1]."
+        },
+        {
+          "heading": "Heterogeneous infectiousness without higher viral load",
+          "text": "Daily longitudinal sampling of 60 individuals for up to 14 days captured infectious virus and viral RNA shedding; mechanistic models estimated expansion, clearance and overall infectiousness for each individual, and significant person-to-person variation in infectious virus shedding suggested that individual-level viral dynamics contribute to superspreading. Viral genome loads peaked days earlier in saliva than in nasal swabs, and viral loads and clearance kinetics of Alpha (B.1.1.7) and of previously circulating non-variant viruses were mostly indistinguishable, indicating that Alpha's enhanced transmissibility is not explained simply by higher viral loads or delayed clearance [2]."
+        },
+        {
+          "heading": "Superspreading events differ in the variation they generate",
+          "text": "Analysis of 772 complete SARS-CoV-2 genomes from the early Boston-area epidemic showed numerous introductions, a small number of which led to most cases. Two superspreading events were identified: one in a skilled nursing facility, which caused rapid transmission and significant mortality but little broader spread, and one at an international business conference, which produced sustained community transmission and export. The two events differed substantially in the genetic variation they generated, suggesting varying transmission dynamics in superspreading events [3]."
+        },
+        {
+          "heading": "Founding populations and immunocompromised shedders",
+          "text": "Genomic barcoding introduces trackable diversity into otherwise isogenic bacterial populations, so that comparing barcodes in the inoculum with those in the host quantifies founding population size, infection bottlenecks, routes of dissemination and within-host evolution [4]. Deep sequencing of whole pneumococcal populations in 3,761 longitudinal nasopharyngeal samples from 468 infants and 145 mothers doubled the rate at which invasive serotype 1 bacteria were detected in carriage compared with standard methods [6]. Severe immunosuppression from haematologic malignancy or transplantation prolonged median nasal viral RNA clearance to 72 days and culture clearance to 40 days, with greater SARS-CoV-2 evolution and a higher risk of resistance to therapeutics [5]."
+        }
+      ],
+      "limitations": [
+        "Bulk sequencing cannot separate true low diversity at high load from dominance of one haplotype masking minor variants; single-molecule or ultra-deep sequencing may reveal hidden diversity at peak titre.",
+        "Low-titre, early-stage donors may be sampled less often, so the apparent concentration of variant transmission in them could reflect surveillance bias.",
+        "Most donor-recipient pairs lack a known transmission direction and time since infection, so titre is measured at an unknown point on the within-host trajectory.",
+        "Immunocompromised long shedders accumulate diversity but may have fewer contacts or shed less culturable virus; absence of onward transmission would not refute the within-host part of the model.",
+        "The relation may be hump-shaped rather than monotonic, and its direction could differ between SARS-CoV-2 and other respiratory viruses such as influenza or RSV."
+      ],
+      "followups": [
+        "Perform paired donor-recipient deep sequencing with measured infectious titre and symptom-onset dates; plot transmitted polymorphic-site count against donor titre and time since onset.",
+        "Calibrate with barcoded inocula of varying diversity in animal transmission models to relate founding population size to titre directly.",
+        "Test whether clusters seeded by immunocompromised long shedders [5] are larger or show more onward variants than matched clusters from non-immunocompromised cases.",
+        "Re-analyse existing household transmission studies with intra-host variant data to compare superspreading events with small clusters for transmitted diversity."
+      ],
+      "data_sources": [
+        "NCBI SRA and BioProject: donor-recipient deep-sequencing libraries of SARS-CoV-2 from UK and household transmission studies.",
+        "GISAID EpiCoV: consensus genomes and metadata for cluster size and variant attribution.",
+        "Zenodo: published intra-host single-nucleotide variant call sets from paired transmission studies.",
+        "NCBI Pathogen Detection: within-host and outbreak sample metadata linked to epidemiological clusters."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "transmission bottleneck",
+        "superspreading",
+        "within-host diversity",
+        "intra-host variants",
+        "SARS-CoV-2"
+      ],
+      "bridge": "Molecular & Cellular Life: barcoded lineage tracing of transmission founding populations",
+      "related": [
+        "PLN-37-45"
+      ]
+    },
+    {
+      "id": "PLN-37-48",
+      "refs": [
+        "X05652",
+        "U02145",
+        "X14578",
+        "X11385",
+        "X21619",
+        "E03172"
+      ],
+      "title": "Convergent substitutions across independent white-tailed deer introductions define a short deer-adaptive set",
+      "card_short": "Deer converge on a short adaptive set",
+      "card_text": "SARS-CoV-2 has jumped from people into white-tailed deer dozens of times in one region and evolves about three times faster there. If the same few sites change again and again across those independent introductions, they mark a short, predictable set of deer-adaptive changes whose acquisition signals spillback risk.",
+      "significance_if_true": "White-tailed deer are the first known free-ranging wildlife reservoir of SARS-CoV-2, and deer-to-human transmission has been reported. Whether deer are a passive sink accumulating random mutations or a selective environment steering the virus along a repeatable path determines whether future variants can be forecast from wildlife surveillance. A short convergent set would give molecular markers for spillback risk assessment, let deer genomes serve as an early-warning panel, and show whether the three-fold rate acceleration is selection or a mutation-spectrum accident.",
+      "conjecture": "The three-fold faster evolution of SARS-CoV-2 in white-tailed deer reflects convergent selection on a small set of sites rather than a deer-specific mutational bias: substitutions at the same nucleotide positions recur across the more than 30 independent human-to-deer introductions more often than the local mutational spectrum predicts, and receptor-binding-domain changes seen in deer but rare in humans recur most.",
+      "summary": "Free-ranging white-tailed deer are highly susceptible to SARS-CoV-2. In northeast Ohio, 129 of 360 nasal swabs (35.8%) collected in January-March 2021 were positive for three human lineages, with probable deer-to-deer transmission and substitutions in spike and ORF1 observed infrequently in humans [3]. In Ontario, a highly divergent lineage (B.1.641) carrying 76 mutations, 37 previously associated with non-human mammals, was found in deer and linked to a human infection [2]. In Ohio (November 2021-March 2022), SARS-CoV-2 entered deer from humans more than 30 times, transmission persisted for 2-8 months, and evolution was three times faster in deer than in humans [1].\n\nTwo readings are possible: deer as a passive mixing vessel whose accelerated evolution reflects a shifted mutational spectrum, or the repeated introductions as replicate experiments in natural selection. The new claim is that the two can be separated quantitatively: recurrent substitutions at the same positions across independent deer lineages, in excess of the deer mutational spectrum, are the signature of adaptive convergence. Human activity structures exchange: traded mammals are 1.5-fold as likely to share pathogens with humans as non-traded ones [5], and management such as hunting alters transmission and the role of evolutionary forces in a wildlife virus [6]. Fur-farmed mammals are another interface, with cross-species jumps to raccoon dogs and mink [4].\n\nThe key test is a site-wise recurrence analysis across the Ohio introductions; no position-level convergence, with substitutions fitting a deer-specific spectrum, would refute the conjecture.",
+      "evidence": [
+        {
+          "heading": "Thirty-plus introductions, three-fold faster evolution",
+          "text": "In Ohio between November 2021 and March 2022, SARS-CoV-2 was introduced from humans into white-tailed deer more than 30 times; deer-to-deer transmission persisted for 2-8 months and disseminated across hundreds of kilometres. Bayesian phylogenetic methods quantified evolution as three times faster in deer than in humans, driven by different mutational biases and selection pressures, although no critical phenotypic changes were detected in animal models using deer-origin viruses [1]."
+        },
+        {
+          "heading": "A divergent deer lineage and deer-to-human transmission",
+          "text": "Surveillance of 300 deer in Ontario in November and December 2021 identified a highly divergent SARS-CoV-2 lineage, B.1.641, with 76 mutations including 37 previously associated with non-human mammalian hosts. From five complete and two partial deer-derived genomes, phylogenomic, recombination, selection and mutation-spectrum analyses supported evolution and transmission in deer and shared ancestry with mink-derived virus, and an epidemiologically linked human infection indicated deer-to-human transmission [2]."
+        },
+        {
+          "heading": "Independent deer infections acquire rare spike changes",
+          "text": "In northeast Ohio in January to March 2021, 129 of 360 (35.8%) nasal swabs from free-ranging white-tailed deer were positive for SARS-CoV-2, with three human lineages (B.1.2, B.1.582 and B.1.596) across six locations and probable deer-to-deer transmission. Deer viruses acquired amino acid substitutions in the spike protein, including the receptor-binding domain, and in ORF1 that are observed infrequently in humans; no spillback to humans was observed in that study [3]."
+        },
+        {
+          "heading": "Mammalian interfaces and management as evolutionary forces",
+          "text": "Single-sample metatranscriptomic sequencing of internal tissues from 461 farmed fur animals identified 125 virus species, 36 novel and 39 at potentially high risk of cross-species transmission, including cross-species jumps of a canine respiratory coronavirus to raccoon dogs and of bat HKU5-like coronaviruses to mink [4]. Over 40 years of global wildlife trade data, traded mammals were 1.5-fold as likely to share pathogens with humans as non-traded mammals, and each decade in trade added on average one human-shared pathogen [5]. In pumas, removing hunting pressure increased the viral population growth rate of feline immunodeficiency virus and the role of evolutionary forces, compared with when hunting was reinstated [6]."
+        }
+      ],
+      "limitations": [
+        "Genetic drift within small deer herds can produce site recurrence without selection if the number of deer-adapted lineages is small and variants are shared by descent; linkage and transmission chains must be accounted for.",
+        "Sampling intensity in Ohio may be correlated with particular lineages or locations, creating apparent recurrence.",
+        "The deer mutational spectrum has not been measured directly and may be inferred from the same data, risking circularity between the two explanations.",
+        "The three-fold rate acceleration was estimated under clock assumptions; rate variation or tree error could mimic acceleration.",
+        "Deer-origin viruses showed no critical phenotypic change in animal models so far, so adaptive convergence in deer need not imply increased human transmissibility."
+      ],
+      "followups": [
+        "Enumerate site-wise recurrences across the independent Ohio introductions and compare them with the local mutational spectrum and with a matched sample of human genomes.",
+        "Extend the test to deer genomes from other states and to mink, asking whether the same positions recur across species.",
+        "Test whether deer-origin viruses carrying the convergent set show altered receptor binding or antigenicity relative to viruses without it.",
+        "Use deep mutational scanning of spike in a deer ACE2 background to test whether the convergent substitutions are beneficial in deer."
+      ],
+      "data_sources": [
+        "GISAID EpiCoV: SARS-CoV-2 genomes from white-tailed deer and humans for recurrence analysis.",
+        "NCBI SRA and BioProject: raw reads from Ohio and Ontario deer surveillance.",
+        "GenBank: white-tailed deer SARS-CoV-2 genome assemblies and host metadata.",
+        "USDA APHIS reports of SARS-CoV-2 in animals: species, location and date of wildlife detections."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "white-tailed deer",
+        "reverse zoonosis",
+        "parallel evolution",
+        "SARS-CoV-2",
+        "wildlife reservoir"
+      ],
+      "bridge": "Evolutionary ecology: parallel-evolution tests in replicate populations",
+      "related": [
+        "PLN-37-52"
+      ]
+    },
+    {
+      "id": "PLN-37-49",
+      "refs": [
+        "M03501",
+        "X25373",
+        "M04191",
+        "C11826",
+        "X09808",
+        "G00436"
+      ],
+      "title": "APOBEC3-attributable mutation load predicts which mpox lineages sustain human transmission",
+      "card_short": "APOBEC3 load predicts mpox spread",
+      "card_text": "Mpox genomes carry a mutational signature of the host enzyme APOBEC3 acquired during human infection. The share of these mutations, rather than overall genomic diversity, may separate lineages that sustain human chains from repeated animal spillovers, and so forecast which clusters will grow.",
+      "significance_if_true": "Mpox is a public health emergency on two continents, with more than 45,000 reported cases in Africa in 2022-2024, and the distinction between a new zoonotic spark and a human-adapted lineage is operationally crucial. If an APOBEC3-based index could classify a genome within days of sequencing and predict whether its cluster will grow, surveillance could direct containment toward lineages already adapted to people. It would also put the dual-process molecular clock on firmer ground, clarify when that clock can date cryptic circulation, and give a quantitative currency for comparing clade I and clade II outbreaks.",
+      "conjecture": "Across mpox virus clade I genomes from central Africa, the APOBEC3-attributable fraction of substitutions, rather than total diversity or clade label, predicts onward human transmission: chains seeded by genomes above a critical APOBEC3 load will sustain multiple human generations, whereas highly diverse APOBEC3-poor genomes mark repeated dead-end spillovers.",
+      "summary": "The 2022 mpox outbreak overturned the view of mpox as a pure zoonosis: the first genomes shared 42 nucleotide differences from the closest previously sampled mpox virus, nearly all characteristic of APOBEC3 deaminase editing, and a dual-process molecular clock inferring about 6 APOBEC3 mutations per year dated sustained human circulation to 2016 [2]. Genomes from 337 patients across 14 provinces of the Democratic Republic of the Congo (2018-2024) showed two patterns: clade Ib from South Kivu (17 of 337, 4.8%), enriched in APOBEC3 mutations, showed sustained human-to-human transmission, whereas clade Ia genomes were highly diverse but had few APOBEC3 mutations, suggesting multiple zoonotic introductions [1]. Reported cases in 12 African countries totalled 45,652 with 1,492 deaths (3.3%) by August 2024 [4].\n\nThe new claim is that APOBEC3-attributable load is an adaptation index with forward predictive value. A phylogenetic analysis found no change in selection intensity immediately before human outbreaks of Ebola, Marburg, mpox, influenza A or SARS-CoV-2 relative to reservoir circulation [3]; where human adaptation occurs it must therefore be detected after spillover, where APOBEC3 editing is visible. Phylogenetic placement is uncertain at pandemic scale and tree uncertainty affects mutation-rate estimates [5]. Signature decomposition comes from cancer genomics, where APOBEC-associated mutations were detected in 92% of 115 metastatic urothelial carcinoma genomes [6].\n\nConfirmatory: a clade-blind APOBEC3 index scored before cluster size is known predicts secondary cases; no relation, or one explained by time since introduction, refutes the claim.",
+      "evidence": [
+        {
+          "heading": "Two mpox transmission regimes in the DRC",
+          "text": "High-quality genomes were generated for 337 mpox patients from 14 of 26 provinces of the Democratic Republic of the Congo in 2018-2024. All 17 new sequences from eastern South Kivu (4.8%) were clade Ib, associated with sexual contact and sustained human-to-human transmission, with enrichment of APOBEC3 mutations linked to human adaptation. All other genomes were clade Ia, which showed high genetic diversity but low numbers of APOBEC3 mutations compared with clade Ib, suggesting multiple zoonotic introductions [1]."
+        },
+        {
+          "heading": "APOBEC3 clock dates cryptic human circulation",
+          "text": "The first 2022 mpox genomes shared 42 nucleotide differences from the closest previously sampled mpox virus, nearly all characteristic of APOBEC3 deaminases. Assuming APOBEC3 editing characterises human infection, a dual-process phylogenetic molecular clock inferring a rate of about 6 APOBEC3 mutations per year estimated that the lineage had been circulating in humans since 2016, a shift from the view of mpox as purely zoonotic [2]. Reported mpox in 12 African countries from January 2022 to August 2024 totalled 45,652 cases and 1,492 deaths, a case fatality rate of 3.3% [4]."
+        },
+        {
+          "heading": "No selection shift marks spillover; editing must follow it",
+          "text": "Using a phylogenetic framework to characterise natural selection, analysis of the zoonotic emergence of Ebola virus, Marburg virus, mpox virus, influenza A virus and SARS-CoV-2 found no evidence of a change in selection intensity immediately before outbreaks in humans compared with typical selection in reservoir hosts; a shift was seen for SARS-CoV in an intermediate host, and the 1977 re-emergence of H1N1 influenza A was preceded by a selection shift consistent with laboratory passage. The authors conclude that extensive pre-zoonotic adaptation is not necessary for human-to-human transmission [3]."
+        },
+        {
+          "heading": "Uncertain placement; APOBEC attribution from cancer genomics",
+          "text": "Subtree pruning and regrafting-based tree assessment (SPRTA), applied to a global SARS-CoV-2 tree relating more than two million genomes, highlighted plausible alternative evolutionary origins of many variants, assessed reliability in the Pango outbreak lineage classification and demonstrated the effect of phylogenetic uncertainty on inferred mutation rates [5]. In cancer genomics, mutational-signature decomposition is routine: whole-genome mapping of APOBEC mutagenesis in 115 metastatic urothelial carcinomas identified driver hotspot mutations and a novel mutational signature, with APOBEC-associated mutations detected in 92% of tumours [6]."
+        }
+      ],
+      "limitations": [
+        "Reverse causation: lineages with more human passages have both more APOBEC3 mutations and more opportunities to cause clusters, so prediction must be prospective rather than retrospective.",
+        "Clade Ib is already defined partly by APOBEC3 enrichment, so an association with transmission could be circular unless tested within clade Ia or with clade-blind scoring.",
+        "The APOBEC3 editing rate may vary with host innate immune status, age or co-infection, so load may not map linearly onto the number of passages.",
+        "Animal hosts might also edit mpox with APOBEC3-like enzymes, contributing mutations misattributed to human passage.",
+        "Sequencing and reporting effort differs between clades and provinces, so apparent dead-end spillovers may be under-sampled chains."
+      ],
+      "followups": [
+        "Score early outbreak genomes with a clade-blind APOBEC3-attributable index and test prospectively whether the index predicts cluster size over the following weeks.",
+        "Compare APOBEC3 substitution counts per unit time between isolates from hosts of different age and immune status to test whether the clock rate is host-state dependent.",
+        "Apply the index within clade Ia to see whether APOBEC3-rich sublineages exist that are currently classified as zoonotic.",
+        "Propagate phylogenetic placement uncertainty into the dual-process clock to obtain credible intervals for time since spillover of clade Ib."
+      ],
+      "data_sources": [
+        "GISAID and GenBank mpox virus genomes (clades Ia, Ib, IIa, IIb) with collection dates and metadata.",
+        "NCBI SRA and BioProject: raw mpox sequencing reads for re-calling APOBEC3-context mutations.",
+        "WHO and Africa CDC mpox case and cluster reports and epidemiological line lists.",
+        "Nextstrain and Pango mpox lineage designations and phylogenetic trees."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "mpox",
+        "APOBEC3",
+        "zoonotic spillover",
+        "molecular clock",
+        "phylodynamics"
+      ],
+      "bridge": "Cancer genomics: mutational-signature attribution of APOBEC editing applied to mpox",
+      "related": [
+        "PLN-37-51"
+      ]
+    },
+    {
+      "id": "PLN-37-50",
+      "refs": [
+        "X22459",
+        "X02953",
+        "U01453",
+        "E02799",
+        "C13729",
+        "X21685"
+      ],
+      "title": "Back-migrating Aedes aegypti aegypti, not virus import, gates urban dengue in Africa",
+      "card_short": "Vector ancestry gates African dengue",
+      "card_text": "Dengue lineages enter African cities repeatedly but rarely establish. Recent back-migration of the highly anthropophilic, insecticide-resistant Aedes aegypti aegypti from the Americas into Africa may be the permissive condition, so local mosquito ancestry could predict which imported dengue lineages take off.",
+      "significance_if_true": "Dengue is expanding in Africa and Aedes aegypti is its main urban vector. If establishment is gated by vector population ancestry rather than by virus importation, dengue risk maps should be built from mosquito genomes as much as from case counts, and vector control aimed at the invasive subspecies would have a direct disease payoff. It would also tie vector population genomics to viral phylodynamics, giving a rule for when an imported arbovirus lineage becomes a sustained epidemic and explaining why some cities import dengue many times without outbreaks.",
+      "conjecture": "Urban dengue establishment in African cities is vector-limited: an imported dengue virus lineage sustains transmission only where local Aedes aegypti carry a sufficiently high fraction of ancestry from the anthropophilic, insecticide-resistant Aedes aegypti aegypti subspecies that back-migrated from the Americas; cities below that threshold should show repeated importations with short, non-expanding chains.",
+      "summary": "Aedes aegypti is the main urban vector of dengue, Zika and chikungunya. Whole genomes of 1,206 mosquitoes from 73 locations showed that the invasive subspecies Ae. aegypti aegypti (Aaa) emerged in the Americas after the Atlantic slave trade and expanded globally; recent back-to-Africa Aaa migration introduced insecticide resistance and anthropophily into regions with recent dengue outbreaks [1]. Whether this vector change is a permissive cause of African dengue emergence, or a correlate of urbanisation, has not been tested.\n\nViral phylodynamics in the Americas shows what establishment looks like where Aaa dominates. In Colombia, 11,443 dengue virus 2 and 3 genomes revealed repeated introductions and exportations, and emergent lineages clustered distinctly in antigenic space [2]. In Brazil, sylvatic yellow fever virus was driven by a single genetic cluster introduced during high abundance of its Haemagogus vector, with R0 estimated at 8.2 (95% CI 5.1-12.2) [3]. Vector identity is a strong determinant of amplification for zoonotic mosquito-borne arboviruses [5]. Mosquito virome composition is strongly associated with host phylogeny [4], and vector genomes show deep geographic structure and signals of insecticide selection [6].\n\nThe new claim is that Aaa ancestry fraction is the missing variable behind repeated African dengue importations without sustained spread. Test: pair phylodynamic estimates of dengue lineage establishment in African cities with local Aaa ancestry from mosquito genomes, controlling for climate, density and surveillance. Equal establishment where Aaa ancestry is low would refute the hypothesis.",
+      "evidence": [
+        {
+          "heading": "Back-to-Africa Aaa brought anthropophily and resistance",
+          "text": "Sequencing 1,206 Aedes aegypti genomes from 73 globally distributed locations showed that after evolving a preference for humans in Sahelian West Africa, the invasive subspecies Ae. aegypti aegypti (Aaa) emerged in the Americas after the Atlantic slave trade era and expanded globally. Recent back-to-Africa Aaa migration introduced insecticide resistance and anthropophily into regions with recent dengue outbreaks, raising concern that Aaa movement could increase arbovirus risk in urban Africa [1]."
+        },
+        {
+          "heading": "What sustained urban transmission looks like",
+          "text": "Analysis of 11,443 complete dengue virus 2 and 3 genomes from Colombia and the Americas revealed multiple independent introductions and exportations of the DENV-2 lineages II and III and of DENV-3 lineage III_C.2, with Colombia acting as both a source and a sink of viral traffic; emergent lineages clustered distinctly in antigenic space, consistent with immune-escape-driven turnover [2]. In Sao Paulo, a sylvatic yellow fever outbreak in a 186-hectare forest fragment was driven by a single genetic cluster introduced during high abundance of Haemagogus leucocelaenus, with an estimated R0 of 8.2 (95% CI 5.1-12.2) [3]."
+        },
+        {
+          "heading": "Vector ecology and phylogeny constrain amplification",
+          "text": "Zoonotic mosquito-borne arboviruses are emerging through growing mosquito populations, geographic expansion and control challenges, calling for global preparedness for spillover and spillback [5]. Metatranscriptomic viromes of 2,438 individual mosquitoes of 81 species spanning about 4,000 km in China identified 393 mosquito-associated viral species, with composition strongly associated with host phylogeny and many viruses shared among mosquito species or genera [4]. Whole genomes of 1,094 Anopheles darlingi from six South American countries showed deep geographic population structure, 13 putative segregating inversions and strong signals of selection plausibly driven by insecticides, especially on cytochrome P450 genes [6]."
+        }
+      ],
+      "limitations": [
+        "Aaa ancestry and dengue reporting may be jointly confounded by urbanisation and healthcare access; more urbanised cities have both more Aaa and more diagnosed dengue.",
+        "Aedes albopictus is also competent for dengue and may confound the relationship with Aedes aegypti ancestry.",
+        "Aaa may already be widespread in African cities, so absence of dengue may reflect low virus importation rather than vector limitation.",
+        "Ancestry fraction is a proxy: adaptive alleles for insecticide resistance or host preference may segregate independently of genome-wide Aaa ancestry.",
+        "Sylvatic yellow fever in U01453 has different vectors and hosts and does not directly inform urban dengue transmission."
+      ],
+      "followups": [
+        "For each African city with sequencing data, reconstruct dengue importation events and estimate the posterior probability of establishment, then relate it to local Aaa ancestry.",
+        "Test whether Aedes aegypti from high- versus low-Aaa cities differ in vector competence and biting rate for local dengue lineages.",
+        "Prospectively track Aaa ancestry in cities with recent dengue outbreaks and in cities that have imported dengue without outbreaks.",
+        "Include Aedes albopictus competence and climate covariates in a joint model of vector-population assignment and viral growth."
+      ],
+      "data_sources": [
+        "NCBI SRA and ENA: Aedes aegypti whole-genome resequencing data, including the 1,206-genome panel, and African mosquito genome panels.",
+        "GenBank: dengue virus 1-4 envelope and complete genomes from African and American outbreaks.",
+        "VectorBase and Ensembl Metazoa: Aedes aegypti reference genome and gene models for ancestry assignment.",
+        "WHO and Africa CDC dengue case reports and weekly surveillance bulletins."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "Aedes aegypti",
+        "dengue",
+        "vector ecology",
+        "arbovirus",
+        "phylogeography"
+      ]
+    },
+    {
+      "id": "PLN-37-51",
+      "refs": [
+        "M03951",
+        "E03186",
+        "U01737",
+        "X04796",
+        "U00847",
+        "U01606"
+      ],
+      "title": "Drug-resistant tuberculosis will drive antigenic escape: EsxA/B-low lineages erode T-cell diagnostics",
+      "card_short": "TB antigen escape erodes diagnostics",
+      "card_text": "Mycobacterium tuberculosis isolates that express less of the immunodominant antigens EsxA and EsxB transmit more, especially drug-resistant strains. This may be bacterial antigenic escape under drug pressure, raising the share of antigen-low strains and reducing the sensitivity of ESAT-6/CFP-10 tests.",
+      "significance_if_true": "Tuberculosis control relies on antigens that are also virulence factors: ESAT-6 and CFP-10 are the basis of interferon-gamma release assays and of much subunit vaccine design. If transmission selects for their down-regulation, and drug resistance amplifies that selection, then the most transmissible TB lineages will be those that diagnostic and vaccine antigens detect least well. The hypothesis predicts a measurable, predictable loss of diagnostic sensitivity that programmes can anticipate and monitor, and it joins two literatures that rarely meet: bacterial transcription regulation and the eco-evolutionary theory of antigenic escape.",
+      "conjecture": "Decreased expression of the dominant T-cell antigens EsxA and EsxB in Mycobacterium tuberculosis is a form of antigenic escape that raises transmission, so selection by prolonged drug treatment will increase the frequency of EsxA/B-low variants in drug-resistant lineages, and ESAT-6/CFP-10-dependent immunodiagnostic sensitivity will decline measurably where drug-resistant TB is common.",
+      "summary": "Mycobacterium tuberculosis varies in virulence, transmissibility and disease phenotype. RNA-seq and phylogenomic tools applied to 274 clinical isolates revealed unexpected diversity in virulence gene expression; many isolates carried variants associated with decreased expression of EsxA (Esat6) and EsxB (Cfp10), virulence effectors that are also dominant T-cell antigens and immunodiagnostic targets, and across more than 55,000 isolates these variants were associated with increased transmissibility, especially in drug-resistant strains [1].\n\nThe new synthesis connects this observation to eco-evolutionary theory. Non-equilibrium dynamics driven by antigenic escape select for more acute pathogens with higher transmission and virulence [2]. For an antigenically conserved bacterium, the analogue of antigenic variation need not be sequence change in the antigen: reduced expression achieves the same reduction in T-cell recognition. Similar regulatory mechanisms act elsewhere: in Listeria monocytogenes, stress responsiveness of isolates determines virulence in vivo [3]; in Staphylococcus aureus, independent mutations in the regulator sarZ increased virulence of USA300 bloodstream isolates [5]; and within-host evolution of bacteria generates immune-evasion phenotypes [6].\n\nThe consequence is directional. Because the transmission advantage of EsxA/B-low variants is largest in drug-resistant strains [1], as resistance rises the frequency of antigen-low variants should rise and ESAT-6/CFP-10-dependent tests will lose sensitivity. Confirmatory: lineage-resolved analysis linking EsxA/B expression to resistance, secondary case rate, and IGRA positivity in contacts.",
+      "evidence": [
+        {
+          "heading": "EsxA/B-low variants transmit more, especially if resistant",
+          "text": "New RNA-seq and phylogenomic tools captured transcriptomes of hundreds of M. tuberculosis isolates linked to genotype and epidemiological traits. Across 274 clinical isolates, virulence gene expression varied unexpectedly; many isolates harboured variants associated with decreased expression of EsxA (Esat6) and EsxB (Cfp10), which are virulence effectors, dominant T-cell antigens and immunodiagnostic targets. Across more than 55,000 isolates, these variants were associated with increased transmissibility, especially in drug-resistant strains [1]."
+        },
+        {
+          "heading": "Antigenic escape favours more transmissible, virulent pathogens",
+          "text": "An eco-evolutionary model of antigenic drift and escape in a generalised pathogen, analysed with an oligomorphic method that tracks the mean and variance of traits, showed that non-equilibrium escape dynamics select for the long-term persistence of more acute pathogens with higher virulence. The analysis predicts the timing and outcome of antigenic shifts leading to repeated epidemics and predicts rising variation in both antigenicity and virulence before an antigenic escape event [2]."
+        },
+        {
+          "heading": "Regulatory variation as the substrate for escape",
+          "text": "In Listeria monocytogenes, combining comparative genomics, transcriptomics, time-lapse microscopy, in vitro evolution and in vivo experiments across a large isolate collection showed that individual stress responsiveness determines virulence in vivo and reflects degree of host adaptation [3]. In Staphylococcus aureus USA300 from bloodstream infections, repeated and independent mutations in the transcriptional regulator sarZ resulted in increased virulence of the isolates [5]. Whole-genome monitoring of bacterial pathogens is revealing selective processes in within-host evolution that drive immune evasion phenotypes and adaptations enabling sustained human-to-human transmission [6]."
+        },
+        {
+          "heading": "Virulence is multi-component; diagnostic stakes for TB",
+          "text": "In Drosophila melanogaster, sustained persistent infection and clearance are both possible outcomes across bacterial species spanning a range of virulence, and variation in virulence arises from differences in its distinct components [4]. For M. tuberculosis, EsxA and EsxB are the antigens on which interferon-gamma release assays and several vaccine designs depend, so any transmission advantage linked to their reduced expression [1] translates directly into a problem for diagnosis and prevention."
+        }
+      ],
+      "limitations": [
+        "Decreased EsxA/B expression might not be antigenic escape at all: it could reduce immunopathology and prolong host survival, increasing transmission indirectly.",
+        "The association across more than 55,000 isolates is observational; drug resistance and lineage background are confounded with EsxA/B variants, and the direction of causation is not established.",
+        "Expression was measured in vitro in one growth condition and need not match expression in vivo in the granuloma.",
+        "Interferon-gamma release assays use peptides of ESAT-6 and CFP-10; the reduction in antigen load may be too small to change diagnostic sensitivity.",
+        "The theory was built for viruses with immune escape under non-equilibrium dynamics; transferring it to a slowly evolving bacterium with durable immunity is an assumption."
+      ],
+      "followups": [
+        "Test prospectively whether contacts of patients infected with EsxA/B-low variants have higher conversion rates per exposure after adjustment for resistance and lineage.",
+        "Compare IGRA positivity given infection in contact investigations of index cases with high versus low EsxA/B expression within the same lineage.",
+        "Track the frequency of EsxA/B-low variants over time and across countries alongside drug-resistance prevalence.",
+        "Measure EsxB and EsxA expression directly in sputum or granuloma RNA from the same patients to verify the in vitro phenotype."
+      ],
+      "data_sources": [
+        "NCBI SRA and BioProject: M. tuberculosis RNA-seq and whole-genome sequencing reads with linked epidemiological metadata.",
+        "NCBI Pathogen Detection: more than 55,000 M. tuberculosis genomes with resistance predictions and EsxA/B variants.",
+        "WHO Global TB Programme mutation catalogue and national drug-resistance surveys.",
+        "ReSeqTB: relational sequencing TB data platform with phenotypic drug resistance and genome data."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "Mycobacterium tuberculosis",
+        "antigenic escape",
+        "virulence evolution",
+        "drug resistance",
+        "immunodiagnostics"
+      ],
+      "bridge": "Evolutionary theory: antigenic-escape virulence theory applied to bacterial regulation",
+      "related": [
+        "PLN-37-49"
+      ]
+    },
+    {
+      "id": "PLN-37-52",
+      "refs": [
+        "X11521",
+        "X23121",
+        "C04191",
+        "X12505",
+        "X09873",
+        "X11385"
+      ],
+      "title": "Milk is H5N1's high-titre compartment: cow-to-cow diversity and bottlenecks centre on the mammary gland",
+      "card_short": "Milk is H5N1's high-titre compartment",
+      "card_text": "H5N1 in dairy cattle grows in the milk-producing epithelium and is shed at high levels in milk. Perhaps the milk-borne population, not the respiratory one, is the larger, more diverse source of cow-to-cow spread and the first place where markers of mammalian adaptation appear.",
+      "significance_if_true": "H5N1 in US dairy cattle is the largest mammalian amplification of a pandemic-potential influenza virus so far, with associated human cases. If the mammary gland rather than the respiratory tract is the main evolutionary and transmission compartment, control should prioritise milking hygiene, equipment and raw-milk movement, and surveillance should sample milk for within-host variants rather than relying on nasal swabs of cows or workers. It also predicts where to look for substitutions signalling altered receptor preference or transmission efficiency, before they appear in people.",
+      "conjecture": "Within infected dairy cattle, the mammary gland supports larger and more diverse H5N1 populations than the respiratory or gastrointestinal tract, and cow-to-cow transmission occurs mainly through milk: markers of altered receptor binding or transmission efficiency will be higher in milk than in nasal or faecal samples, and within-herd transmission bottlenecks will be wider than typical for respiratory influenza.",
+      "summary": "Highly pathogenic avian influenza H5N1 of the 2.3.4.4b clade has spread from farmed poultry through wild birds to many mammals, and in 2024 to dairy cattle in the United States with associated human cases [3]. Affected cows showed decreased feed intake and milk production; infectious virus and viral RNA were consistently detected in milk, and tissue analyses revealed tropism for epithelial cells lining the alveoli of the mammary gland. Whole genomes from cows, birds, domestic cats and a raccoon on affected farms indicated multidirectional interspecies transmission [1]. Genomic and epidemiological investigation indicated that a wild-bird reassortment preceded a single wild bird-to-cattle transmission, that movement of asymptomatic or presymptomatic cattle likely spread the virus between states, and that markers that may change transmission efficiency or phenotype were detected at low frequency [2].\n\nThe new claim concerns compartment and route. Influenza A is usually studied as a respiratory pathogen; if the mammary gland dominates replication in cattle, respiratory surveillance samples a minority compartment. The virus is dynamic: 2.3.4.4b H5N8 emerged in African poultry with mutations altering HA structure and receptor binding, a new H5N1 evolved through reassortment in wild birds in Europe in 2021-2022 [4], A(H5) haemagglutinin explores a wide antigenic space [5], and fur-farmed mammals are another interface for cross-species influenza A [6].\n\nThe decisive test is paired milk, nasal and faecal sampling from the same cows, deep-sequenced and linked to herd transmission chains; greater diversity in milk and a wider milk-mediated bottleneck would confirm it.",
+      "evidence": [
+        {
+          "heading": "Mammary tropism and infectious virus in milk",
+          "text": "In the 2024 US spillover of H5N1 clade 2.3.4.4b to dairy cattle, affected cows showed decreased feed intake, altered faecal consistency, respiratory distress and decreased milk production with abnormal milk. Infectious virus and viral RNA were consistently detected in milk from affected cows, and immunohistochemistry and in situ hybridisation revealed distinct tropism of the virus for epithelial cells lining the alveoli of the mammary gland. Whole viral genomes from cows, birds, domestic cats and a raccoon on affected farms indicated multidirectional interspecies transmission [1]."
+        },
+        {
+          "heading": "One bird-to-cow jump, asymptomatic cattle movement",
+          "text": "Genomic analysis and epidemiological investigation of H5N1 in US dairy cattle showed that a reassortment event in wild bird populations preceded a single wild bird-to-cattle transmission episode. Movement of asymptomatic or presymptomatic cattle likely contributed to spread within the US dairy herd, and some molecular markers that may lead to changes in transmission efficiency and phenotype were detected at low frequencies [2]. H5N1 sublineage 2.3.4.4b spread globally by wild birds to many mammal species, resulting in 2024 in transmission among dairy cattle with associated human cases [3]."
+        },
+        {
+          "heading": "A virus that repeatedly reorganises at interfaces",
+          "text": "Outbreak data revealed key resurgent H5 events in 2016-2017 and 2020-2021 that contributed to the panzootic of H5N1 in 2021-2022. In 2020-2021, 2.3.4.4b H5N8 viruses emerged in African poultry with mutations altering HA structure and receptor binding, and in 2021-2022 a new H5N1 virus evolved through reassortment in wild birds in Europe, undergoing further reassortment [4]. A high-resolution antigenic map of A(H5) haemagglutinin was used to design antigenically central vaccine antigens that protected ferrets as well as homologous vaccines against two antigenically distinct viruses [5]. In farmed fur animals, influenza A subtypes H1N2, H5N6 and H6N2 were detected in the lungs of guinea pig, mink and muskrat, among 125 virus species from 461 animals [6]."
+        }
+      ],
+      "limitations": [
+        "Milk is heavily contaminated by secretion and environment; higher apparent diversity in milk could reflect pooling from teats, equipment or several infection sources rather than within-gland replication.",
+        "Cows were usually sampled after clinical signs, so milk and respiratory samples are not time-matched and the stage of infection is unknown.",
+        "Respiratory and faecal shedding may appear low only because those sites were sampled late or with less sensitive assays; absence of diversity there is not established.",
+        "Observed tropism does not prove that milk drives most within-herd transmission; mechanised milking could make fomites the main route instead.",
+        "H5N1 preference for alpha-2,3-linked sialic acids may be maintained in mammary epithelium; markers of human adaptation could instead arise in respiratory epithelium."
+      ],
+      "followups": [
+        "Deep-sequence paired milk, nasal and faecal samples from the same cows daily through early infection to compare within-host variant counts and spectra.",
+        "Reconstruct within-herd transmission chains from consensus genomes to test whether shared variants track the milking stage and whether the bottleneck is wider than for respiratory viruses.",
+        "Compare intramammary and intranasal inoculation in cattle for viral load, within-host diversity and receptor usage in mammary epithelium.",
+        "Screen archived milk and bulk-tank samples for low-frequency markers of receptor-binding or polymerase changes."
+      ],
+      "data_sources": [
+        "GISAID EpiFlu: H5N1 genomes from US dairy cattle, poultry, wild birds and humans with farm and species metadata.",
+        "NCBI SRA and BioProject: raw sequencing reads from USDA and USGS cattle and milk surveillance.",
+        "USDA APHIS Veterinary Services HPAI dairy cattle epidemiological reports and herd data.",
+        "USDA National Milk Testing Strategy bulk-tank milk surveillance results."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "H5N1",
+        "dairy cattle",
+        "influenza",
+        "transmission bottleneck",
+        "One Health"
+      ],
+      "related": [
+        "PLN-37-48"
+      ]
+    }
+  ]
+}

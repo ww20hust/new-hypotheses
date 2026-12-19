@@ -1,0 +1,573 @@
+{
+  "chapter": "machine-learning-biology",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MAT-42-37",
+      "refs": [
+        "T02809",
+        "T02910",
+        "T01704",
+        "T00234",
+        "X05854",
+        "K00145",
+        "X28654",
+        "M02402",
+        "T03229"
+      ],
+      "title": "Basal transcriptional covariance predicts the direction of unseen genetic perturbation responses",
+      "card_short": "Noise as a response compass",
+      "card_text": "Even before any perturbation, a cell line's own cell-to-cell transcriptional variability marks the directions in which it will respond. A virtual cell could read those directions from unperturbed cells and predict unseen knockdowns that current models miss.",
+      "significance_if_true": "If the response of a cell to genetic perturbation is already latent in its unperturbed fluctuations, an idea from statistical physics becomes an operating principle for virtual cells: the directions cells can move under an intervention are set by the directions they explore without one. The practical gain would be a low-parameter, cell-line-specific predictor that needs only control cells, exactly the situation in every perturbation screen and in the zero-shot unseen-cell-line tests now posed to the field. It would also explain why large observational models plateau for perturbation prediction and tell experimentalists which outputs a given knockdown can switch on.",
+      "conjecture": "In any human cell line, the leading axes of cell-to-cell covariance among unperturbed cells span the mean transcriptional shifts of weak to moderate CRISPRi knockdowns in that line. A linear-response predictor built on these axes and a few perturbation-level features will match or beat foundation-model embeddings on unseen perturbations, capturing at least half of the variance they leave unexplained.",
+      "summary": "Deep-learning foundation models were expected to predict the transcriptome after gene knockdown, but benchmarks say otherwise: five foundation models and two other deep-learning methods did not outperform deliberately simple baselines for single or double perturbations [2]; a 27-method, 29-dataset benchmark concluded that generalisation depends on encoding cellular context [1]; and in ten datasets much reported accuracy was systematic variation shared by all perturbed cells rather than perturbation-specific signal [3]. Sparse dictionary models also show that responses vary with basal cell state and decompose into reusable programmes [4]. None of these papers ties the failure to a physical property of the unperturbed state. The Onsager regression theorem states that near equilibrium the relaxation after a small push follows the same dynamics as spontaneous fluctuations; in a photon Bose-Einstein condensate, two-time particle-number correlations matched the response to a sudden perturbation of the bath even beyond linear response [5]. If a cell is a driven but locally linear system, control-cell covariance proxies its susceptibility; RNA velocity shows that unperturbed cells carry a measurable direction of change [6], and transcriptional noise can itself promote state transitions [7]. The test uses control cells of published perturbational screens [8,9]: alignment of knockdown mean shifts with top covariance eigenvectors should exceed that of shuffled directions, and a covariance-projected predictor should close part of the zero-shot gap.",
+      "evidence": [
+        {
+          "heading": "Benchmarks: context, not perturbation, is the bottleneck",
+          "text": "Across independent evaluations, deep models fail to predict unseen perturbation responses. Ahlmann-Eltze et al. compared five single-cell foundation models and two other deep-learning methods with deliberately simple baselines for predicting transcriptome changes after single or double perturbations and found that none outperformed the baselines [2]. Wei et al. benchmarked 27 methods on 29 datasets with six complementary metrics and concluded that progress requires cellular context embeddings [1]. Vinas Torne et al. quantified systematic variation, the consistent difference between perturbed and control cells caused by selection biases or confounders, in ten datasets spanning three technologies and five cell lines, and showed that common metrics overestimate performance while unseen-perturbation prediction is substantially harder than those metrics suggest [3]."
+        },
+        {
+          "heading": "Unperturbed cells carry measurable directions of change",
+          "text": "CellCap uses sparse dictionary learning in a latent space to deconstruct cell-state-specific perturbation responses into a set of transcriptional response programmes, with an attention mechanism capturing the correspondence between cell state and perturbation response [4]. RNA velocity estimates the time derivative of a cell's expression state from unspliced and spliced mRNA and predicts the future state of individual cells on a timescale of hours [6]. In a related link between fluctuations and state change, the DNA base-excision-repair protein Apex1 amplifies transcriptional noise to facilitate cellular reprogramming [7]. Together these results show that unperturbed cells possess directions of change whose statistics can be measured before any intervention."
+        },
+        {
+          "heading": "Physical precedent: from spontaneous fluctuations to response",
+          "text": "Onsager's regression hypothesis and the fluctuation-dissipation theorem link spontaneous fluctuations to the response to a small external field. Sazhin et al. observed this directly in a photon Bose-Einstein condensate in a dye-filled microcavity: two-time particle-number correlations followed the same dynamics as the condensate response to a sudden perturbation of the dye-molecule bath, with the perturbation acting on the bath and only the condensate monitored; for strong perturbations, nonlinear relaxation dynamics remained related to the equilibrium fluctuations, extending the regression theorem beyond linear response [5]. Applied to cells, this suggests a quantitative route: estimate the covariance of control cells, then predict the direction and early dynamics of a perturbation response from how a push on one or a few genes projects onto its eigenvectors."
+        },
+        {
+          "heading": "Where to test it now",
+          "text": "Genome-scale CRISPRi Perturb-seq provides single-cell transcriptional phenotypes for nearly all expressed genes in one line, with more than 2.5 million human cells profiled [8]. scPerturb harmonised 44 public single-cell perturbation datasets across transcriptomic, proteomic and epigenomic readouts [9]. For each dataset, control (non-targeting guide) cells define the covariance matrix and each knockdown defines a mean shift; comparing the alignment against permutation-matched directions, and testing a covariance-projected linear predictor against foundation-model embeddings under metrics that strip systematic variation, directly decides the hypothesis."
+        }
+      ],
+      "limitations": [
+        "Onsager regression holds near equilibrium and in the linear-response regime; knockdowns that arrest the cell cycle or trigger apoptosis may leave the covariance-defined subspace, so perturbations must be stratified by inferred strength and viability.",
+        "Control-cell covariance in droplet scRNA-seq is dominated by technical sources such as library size, mitochondrial fraction, cell cycle and ambient RNA; these must be regressed out before alignment, otherwise any mean shift will appear to be aligned.",
+        "Alignment can be trivial when both the mean shift and the covariance are driven by cell-cycle or integrated-stress states; the prediction must beat a surrogate based only on those programmes.",
+        "Static control snapshots may reflect slow drift of cultured populations rather than the response timescale; alignment could hold at 24 to 48 hours and vanish at early time points.",
+        "A cell line's covariance is itself context-specific, so the approach might improve within-line prediction yet fail zero-shot tests in unseen cell lines."
+      ],
+      "followups": [
+        "Does the alignment decay with knockdown strength, as nonlinear fluctuation-response theory predicts, and can a higher-order correction extend the subspace to strong perturbations?",
+        "Is the leading covariance eigenvector identical to the systematic-variation axis identified by Systema-style metrics, and does removing it change which perturbation effects become predictable?",
+        "Does the same relation hold for chemical perturbations, by comparing L1000-style signatures with control-cell covariance in the same cell line?",
+        "Can RNA velocity computed in control cells directly predict the sign of a knockdown shift for genes with high unspliced-to-spliced ratios?"
+      ],
+      "data_sources": [
+        "scPerturb (44 harmonised single-cell perturbation datasets with controls; transcriptomic, proteomic, epigenomic)",
+        "GEO: genome-scale Perturb-seq (CRISPRi in K562; more than 2.5 million cells)",
+        "Arc Virtual Cell Challenge datasets (CRISPRi knockdown screens with non-targeting controls)",
+        "L1000 / Connectivity Map chemical perturbation signatures for cross-modality tests",
+        "GEO Perturb-seq series with non-targeting guides and unspliced/spliced count matrices, including time-resolved screens"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "single-cell perturbation",
+        "fluctuation-response",
+        "RNA velocity",
+        "linear response"
+      ],
+      "bridge": "Physics: Onsager regression links basal fluctuations to the response to a perturbation",
+      "related": [
+        "MAT-42-44"
+      ]
+    },
+    {
+      "id": "MAT-42-38",
+      "refs": [
+        "M04409",
+        "T02809",
+        "T00234",
+        "M08588",
+        "T03282",
+        "T01704",
+        "T02306",
+        "M02402",
+        "T03229"
+      ],
+      "title": "Much of the cross-cell-line error of perturbation predictors is cell-state composition shift",
+      "card_short": "Composition, not response",
+      "card_text": "When a virtual cell predicts a knockdown in an unseen cell line, much of its error may come from shifts in the proportions of basal cell states, not from wrong responses inside those states. Decomposing the response into composition and within-state parts should make zero-shot predictions portable.",
+      "significance_if_true": "Zero-shot prediction of perturbation responses in unseen cell lines is the current test of whether virtual cells can replace preclinical experiments and eventually bridge to human biology. If most of the error is compositional, the field has been modelling the wrong object: it needs explicit cell-state proportions and how perturbations reweight them, not only mean expression shifts. Clinically, this reframes a drug's transcriptional effect as a mixture of state-specific effects and selection, which matters when cultured lines, organoids and patient tumours differ in the states they contain.",
+      "conjecture": "In knockdown screens of unseen human cell lines, most of the zero-shot squared error of pseudobulk perturbation predictors lies in shifts in the proportions of basal cell states (cycling, stressed, lineage-primed), not in within-state mean shifts. A model that predicts state proportions separately from state-specific responses will cut held-out-line error by at least a third versus a mean-shift foundation model.",
+      "summary": "Virtual cell benchmarks now ask for zero-shot prediction of gene knockdowns in cell lines the model has never seen [1]. A 27-method benchmark across 29 datasets concluded that generalisation hinges on how cellular context is embedded [2], and systematic variation shared by all perturbed cells inflates the apparent accuracy of current methods [6]. Cell-state structure is a strong candidate for the missing context. CellCap decomposes perturbation responses into cell-state-specific transcriptional programmes and relates them to basal state through attention [3]; CINEMA-OT pairs cells by optimal transport to separate confounding variation from perturbation effects and computes individual treatment effects [5]. Perturb-seq across more than 1,500 perturbations in six cell lines and five signalling contexts recovered conserved molecular signatures [4], and genome-scale Perturb-seq showed that aneuploidy and stress states are themselves perturbation-responsive [8]. What is new is the claim that the cross-line generalisation gap is mostly a composition problem: the same within-state plasticities may be shared, while lines differ in the fraction of cells sitting in each state, and a perturbation changes that fraction over days. This borrows from community ecology, which separates composition change from within-species performance. Milo provides cluster-free differential abundance testing on k-nearest-neighbour graphs to measure such shifts [7]. Key observation: after state reweighting, the single-cell residual should be much smaller than the raw pseudobulk error, and a composition-plus-shift model should then outperform mean-shift models on harmonised benchmarks [9].",
+      "evidence": [
+        {
+          "heading": "Zero-shot benchmarks define the gap",
+          "text": "The Virtual Cell Challenge 2026 asks participants to predict gene knockdown responses in unseen cell lines zero-shot, to determine whether models can meaningfully close the gap between preclinical experimental predictions and human biology [1]. A benchmark of 27 methods on 29 datasets with six complementary metrics evaluated generalisability, including that of foundation models, and concluded that cellular context embedding is needed [2]. In ten datasets spanning three technologies and five cell lines, systematic variation between perturbed and control cells, caused by selection biases or confounders, accounted for much of the apparent accuracy of current methods [6]."
+        },
+        {
+          "heading": "Responses are heterogeneous across basal states",
+          "text": "CellCap uses sparse dictionary learning in a latent space to deconstruct cell-state-specific perturbation responses into transcriptional response programmes and uses attention to capture the correspondence between cell state and response, explicitly criticising prevailing methods for predicting only average cellular responses and disregarding response heterogeneity linked to cell-state diversity [3]. CINEMA-OT separates confounding sources of variation from perturbation effects through optimal-transport counterfactual cell pairs and supports individual treatment-effect and synergy analyses, for example revealing how cigarette-smoke exposure dulls the antiviral response of airway organoids [5]."
+        },
+        {
+          "heading": "Conserved signatures and measurable composition",
+          "text": "Perturb-seq of more than 1,500 perturbations across six cell lines and five biological signalling contexts yielded conserved molecular signatures and a framework (Mixscale) that addresses variation in perturbation efficiency between cells [4]. Genome-scale CRISPRi Perturb-seq across more than 2.5 million human cells systematically identified genetic drivers and consequences of aneuploidy [8], a basal karyotype difference between cancer lines that can alter the states a line contains. Milo tests differential abundance on k-nearest-neighbour graphs rather than discrete clusters, capturing continuous shifts in cell-state abundance between conditions [7]."
+        },
+        {
+          "heading": "Test on harmonised data",
+          "text": "scPerturb harmonises 44 public single-cell perturbation datasets, many capturing single-cell responses alongside controls [9]. The decisive analysis fits, for each perturbation and cell line, a mixture with two terms: weights over basal states and state-specific mean shifts. If state weights alone reproduce most of the predicted pseudobulk change, and reweighting held-out lines to the training line's state composition removes most error, the compositional account holds; if within-state shifts dominate the error, it fails."
+        }
+      ],
+      "limitations": [
+        "Composition changes seen days after CRISPRi can be a technical artefact of differential capture or viability rather than a biological reweighting; they must be confirmed by orthogonal staining or lineage barcoding.",
+        "States defined by clustering on the same genes that make up the pseudobulk response create circularity; state markers should be fixed on external atlases or held-out genes.",
+        "Selection changes the population over days while primary transcriptional responses occur within hours; at short time points the within-state term may dominate and the claim could be timescale-specific.",
+        "The effect may be specific to aneuploid cancer lines with unstable karyotypes; diploid or primary lines could show tightly shared within-state responses.",
+        "Variation in guide efficiency between lines and experiments can masquerade as cell-line-specific response heterogeneity."
+      ],
+      "followups": [
+        "Does decomposing a time course into acute (hours, within-state) and chronic (days, composition) components reproduce the predicted division of error?",
+        "Can state proportions measured by cluster-free differential abundance predict per-gene zero-shot error better than model confidence or ensemble variance?",
+        "Does the same decomposition explain why ex vivo organoid drug responses diverge from the cell lines they were derived from?",
+        "Do in vivo Perturb-seq screens show larger composition terms than in vitro screens because tissue context adds competition among cell states?"
+      ],
+      "data_sources": [
+        "Arc Virtual Cell Challenge 2025/2026 datasets (CRISPRi knockdowns in cell lines with non-targeting controls)",
+        "scPerturb (44 harmonised single-cell perturbation datasets across transcriptomic, proteomic and epigenomic modalities)",
+        "GEO: genome-scale Perturb-seq (CRISPRi in K562; more than 2.5 million cells)",
+        "GEO/ArrayExpress: Perturb-seq signalling screens across six cell lines (more than 1,500 perturbations)",
+        "Human Cell Atlas cell-type references for fixed state markers"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "zero-shot generalisation",
+        "cell-state heterogeneity",
+        "compositional shift",
+        "single-cell perturbation"
+      ],
+      "bridge": "Ecology: separating composition change from within-type response in community data",
+      "related": [
+        "MAT-42-43",
+        "MAT-42-39"
+      ]
+    },
+    {
+      "id": "MAT-42-39",
+      "refs": [
+        "X08682",
+        "M03769",
+        "T01630",
+        "T02910",
+        "T01704",
+        "M04049",
+        "T03229",
+        "M02402"
+      ],
+      "title": "Protein half-life sets a predictable limit on transcriptome-only virtual cells",
+      "card_short": "The half-life lag",
+      "card_text": "mRNA-based virtual cells cannot see post-translational timing. The mismatch between transcript-predicted and measured protein responses should scale with protein half-life, marking in advance which drug and gene responses require proteomic models.",
+      "significance_if_true": "Virtual cells are mostly trained and judged on transcriptomes because single-cell RNA sequencing is cheap and abundant. Yet most drugs act on proteins, and the cellular protein state lags and filters its transcriptome. If the discrepancy between mRNA-based predictions and measured proteomes is predictable from turnover kinetics, the field gains a principled map of where transcriptome models suffice and where perturbation proteomics is required, and a way to audit clinical predictions that depend on post-translational mechanism.",
+      "conjecture": "For human genes, the divergence between the protein-level response predicted from mRNA and the measured protein response is a function of protein half-life: divergence rises with half-life relative to the mRNA response timescale, with rank correlation of at least 0.3 across perturbed genes. Adding a half-life-scaled decay term will cut protein-level prediction error by at least a quarter.",
+      "summary": "ProteinTalks was pretrained on more than 38 million temporal protein-abundance measurements from systematically perturbed breast cancer cell lines and predicts drug efficacy and synergy, new combinations, resistance-associated proteins and patient responses, transferring to patient-derived organoids and clinical biopsies [1]. Single-cell pSILAC now measures protein abundance and turnover together in individual cells [2], and single-cell proteomics of the developing human brain was motivated by the known discordance between transcript and protein abundance in the cerebral cortex [3]. Yet the perturbation-prediction benchmarks that guide the field measure transcriptome changes only, where simple linear baselines still match foundation models [4] and systematic variation inflates apparent accuracy [5]. The gap this leaves is quantitative: no one has asked whether the disagreement between transcriptome-trained and proteome-trained virtual cells is structured. The hypothesis is that it is, and that protein half-life is the structuring variable. A protein with a long half-life integrates transcription over hours to days, so its abundance after a knockdown cannot follow an mRNA-predicted drop on the timescale of standard screens. Whole-cell digital twins that simulate mesoscale organelle dynamics from 4D imaging [6] make the same point from the other side: a model without explicit mechanistic state variables cannot capture temporal responses. Test: match temporal proteomic trajectories [1] to mRNA trajectories from Perturb-seq in the same line [7,8], regress divergence on measured half-lives [2], and check whether a half-life-aware predictor closes the gap.",
+      "evidence": [
+        {
+          "heading": "Temporal perturbation proteomics exists",
+          "text": "ProteinTalks generated more than 38 million temporal protein-abundance measurements from systematically perturbed breast cancer cell lines and learned transferable dynamical latent representations from temporal proteome trajectories. It predicted drug efficacy and synergy, discovered new drug combinations, probed proteins associated with drug resistance, stratified patient responses and prioritised drug candidates for patient organoids, with robust transfer beyond cell lines to patient-derived organoids and clinical biopsies [1]."
+        },
+        {
+          "heading": "Turnover is measurable per protein",
+          "text": "SC-pSILAC combines pulsed stable isotope labelling with single-cell proteomics to analyse protein abundance and turnover simultaneously in single cells [2]. Single-cell mass-spectrometry proteomics of the developing human brain was developed explicitly because transcript and protein abundance are discordant in studies of the human cerebral cortex [3]. These data make half-life a per-gene, measurable covariate rather than a hidden nuisance for models that predict protein state from mRNA."
+        },
+        {
+          "heading": "Transcript-only benchmarks cannot see the lag",
+          "text": "Benchmarks of perturbation response prediction evaluate predicted transcriptome changes, and in that setting five foundation models and two other deep-learning methods were matched by deliberately simple linear baselines for single and double perturbations [4]; systematic variation shared across perturbed cells further inflates apparent performance in ten datasets spanning three technologies and five cell lines [5]. A model selected on such metrics can be optimal for mRNA and blind to the protein responses that drugs engage."
+        },
+        {
+          "heading": "A mechanistic analogue and the test",
+          "text": "Whole-cell digital twins built from 4D lattice light-sheet microscopy with particle-based reaction-diffusion simulations in ReaDDy model mesoscale organelle dynamics in live Cal27 cells, showing the value of explicit mechanistic state variables [6]. The decisive test pairs temporal proteomic responses [1] with mRNA responses from Perturb-seq [7] and genome-scale CRISPRi Perturb-seq [8] in the same line: if divergence between predicted and measured protein shifts tracks measured half-life and a half-life-scaled decay term reduces error, the half-life limit is real; if divergence is unrelated to half-life, the transcriptome-proteome gap is mainly post-translational regulation."
+        }
+      ],
+      "limitations": [
+        "mRNA and protein are often measured in different labs, cell lines and times after perturbation; batch and time-point mismatches could generate a spurious correlation if long-lived proteins are also sampled later.",
+        "Protein half-life measured during unperturbed growth can change after knockdown through degradation pathways; turnover itself is regulated.",
+        "Perturbation-proteomics coverage is limited to a subset of proteins, mostly abundant ones, biasing toward long-lived housekeeping proteins and potentially inflating any association.",
+        "Translational control and synthesis on existing mRNAs can decouple protein changes from mRNA on fast timescales independently of half-life; if these dominate, the half-life term will add little.",
+        "A correlation could reflect protein homeostasis that keeps long-lived complex subunits constant rather than a lag; the two explanations make different predictions for acute time courses."
+      ],
+      "followups": [
+        "Does the half-life correlation hold in acute (0.5 to 6 hour) time courses, where the lag mechanism predicts the largest effect?",
+        "Can half-life-aware predictions identify drugs whose efficacy is driven by protein degradation or stabilisation rather than transcription?",
+        "Do slow-turnover complex subunits show coordinated, delayed responses predictable from complex membership and half-life together?",
+        "Would a virtual cell pretrained jointly on proteomic and transcriptomic trajectories beat transcriptome-only models exactly on the genes flagged by the half-life model?"
+      ],
+      "data_sources": [
+        "ProteinTalks temporal perturbation proteomics resource (breast cancer cell lines; more than 38 million measurements)",
+        "GEO: genome-scale Perturb-seq and other CRISPRi Perturb-seq datasets (mRNA responses in matched lines)",
+        "Published protein turnover and half-life proteomics datasets from pSILAC and SC-pSILAC experiments",
+        "scPerturb (harmonised single-cell perturbation datasets for matching transcriptomic responses)",
+        "DepMap/CCLE expression profiles to match cell-line context"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "proteomics",
+        "protein turnover",
+        "dynamics",
+        "drug response"
+      ],
+      "bridge": "Molecular & Cellular Life: protein half-life kinetics applied to virtual-cell prediction",
+      "related": [
+        "MAT-42-44"
+      ]
+    },
+    {
+      "id": "MAT-42-40",
+      "refs": [
+        "T01973",
+        "T02910",
+        "M04134",
+        "M08588",
+        "T00435",
+        "G00191",
+        "M02402",
+        "T03229",
+        "T01704"
+      ],
+      "title": "Transcriptional epistasis between human gene pairs is confined to genetic-interaction modules",
+      "card_short": "Modular epistasis",
+      "card_text": "Two knocked-down genes may combine non-additively only if they sit in the same functional module of the human genetic-interaction network. If so, much of the apparent failure to predict double perturbations is a missing structural prior, and a modular additivity rule should beat global deep models.",
+      "significance_if_true": "Predicting the cellular effect of combining two perturbations is the virtual cell's most clinically relevant task, because combination therapy is the norm. Current models either learn all gene-gene interactions from data or fall back on additivity, and benchmarks disagree about which works. If non-additivity is bounded by a gene-interaction module map that now exists at genome scale for human cells, the problem becomes tractable: new combinations could be predicted from single-knockdown data plus a static network, guiding combinatorial screens and combination drug design.",
+      "conjecture": "In human cells, non-additive transcriptional responses to pairs of CRISPRi knockdowns are enriched within the hierarchical modules of the human genetic-interaction network and near zero between modules. A modular-additivity predictor (additive across modules, learned interactions within them) will predict held-out double-perturbation transcriptomes better than global graph or foundation models.",
+      "summary": "GEARS integrated deep learning with a knowledge graph of gene-gene relationships and reported 40% higher precision than existing approaches in predicting four genetic-interaction subtypes, identifying the strongest interactions twice as well [1]. Yet five foundation models and two other deep-learning methods did not beat deliberately simple baselines for double perturbation transcriptome changes [2], and confounders inflate performance through systematic variation [9]. Both statements can be true if epistasis is sparse and structured. The human genetic-interaction network, mapped by CRISPR perturbation of about 4 million gene pairs in HAP1, contains about 89,000 high-confidence interactions that organise genes into hierarchical modules corresponding to complexes, pathways, processes and compartments and complements DepMap co-essentiality [3]; an imaging-based map in Drosophila covered more than 6,800 genes [5]. What is new is to treat these modules as a support constraint for transcriptional epistasis: non-additivity should be allowed only within a module. Two results make this plausible: conserved molecular signatures were recovered across more than 1,500 Perturb-seq perturbations in six cell lines and five signalling contexts [4], implying portable single-gene effects; and genome-scale Perturb-seq provides the single-knockdown baseline for additive prediction [7]. Co-regulated risk-gene modules are already the unit for network repurposing [6]. The key observation is a within- versus between-module contrast in epistasis magnitude, with better held-out prediction by a module-constrained model; harmonised datasets allow this test now [8].",
+      "evidence": [
+        {
+          "heading": "A tension: multigene prediction claimed and denied",
+          "text": "GEARS combines deep learning with a knowledge graph of gene-gene relationships to predict single and multigene perturbation outcomes from single-cell RNA-sequencing screens, and reported 40% higher precision than existing approaches in predicting four distinct genetic-interaction subtypes and identified the strongest interactions twice as well as prior approaches [1]. In contrast, Ahlmann-Eltze et al. compared five foundation models and two other deep-learning models with deliberately simple baselines for single or double perturbations and found that none outperformed the baselines [2]. Systema showed that selection bias and confounders create systematic variation that inflates standard metrics across ten datasets [9]."
+        },
+        {
+          "heading": "The human genetic-interaction module map",
+          "text": "Billmann et al. built a genome-scale genetic interaction map of the haploid human cell line HAP1 from CRISPR-based perturbation of about 4 million gene pairs, yielding about 89,000 high-confidence interactions that organise genes into hierarchical modules corresponding to protein complexes and pathways, biological processes and cellular compartments, mirroring principles observed in yeast and complementing the DepMap co-essentiality network [3]. In Drosophila, synthetic genetic interactions and cell morphology profiles for more than 6,800 genes built an analogous global map used for machine-learning gene function discovery [5]."
+        },
+        {
+          "heading": "Single-gene effects are portable; modules are functional units",
+          "text": "Perturb-seq across more than 1,500 perturbations in six cell lines and five biological signalling contexts recovered conserved molecular signatures and provided Mixscale to handle variation in perturbation efficiency [4]. Genome-scale CRISPRi Perturb-seq across more than 2.5 million human cells supplied transcriptional phenotypes for nearly all expressed genes in one line [7], the natural additive baseline for double perturbations. Single-cell gene regulatory network analysis across schizophrenia, bipolar disorder and autism identified 23 cell-type-level networks with druggable transcription factors converging into cell-type-specific co-regulated modules used for gene prioritisation and network drug repurposing [6]."
+        },
+        {
+          "heading": "Decisive observation",
+          "text": "Using combinatorial screens harmonised in scPerturb [8], estimate the interaction residual of each gene pair as the double-perturbation mean shift minus the sum of the two single-knockdown mean shifts, and assign the pair to same-module or different-module by the hierarchical network [3]. The hypothesis predicts a heavy-tailed interaction distribution within modules and a narrow, near-zero distribution between them, and that a module-constrained predictor using only single-knockdown profiles generalises to unseen pairs better than GEARS-type models. Flat distributions in both classes, or no predictive gain, falsify it."
+        }
+      ],
+      "limitations": [
+        "Modules defined by fitness interactions in HAP1 need not match transcriptional modules in K562, RPE1 or primary cells; module definitions may be cell-type specific.",
+        "If modules are derived from co-essentiality or co-expression in the same screens, the test is circular; module boundaries must come from an independent fitness interaction map.",
+        "Strong between-module epistasis can arise trivially when one knockdown arrests growth or triggers stress, changing every other response; growth-rate and systematic-variation confounders must be regressed out first.",
+        "GEARS-type models may already implicitly learn modules; the claim then becomes about generalisation to unseen pairs and must be tested under zero-shot splits.",
+        "Transcriptional additivity may hide non-additive phenotypes such as fitness or morphology, on which the interaction network was actually built."
+      ],
+      "followups": [
+        "Do transcriptional modules align with fitness-based genetic-interaction modules, or is the relevant unit a transcription-factor regulon?",
+        "Can module-constrained prediction be reversed to discover interactions that the fitness map missed?",
+        "Does the enrichment hold for chemical-genetic pairs in which a drug is paired with a knockdown of its target?",
+        "Are between-module pairs predictable as the simple sum of single effects, and what fraction of variance does that leave unexplained?"
+      ],
+      "data_sources": [
+        "HAP1 genome-scale genetic interaction map (Billmann et al.; about 4 million gene pairs)",
+        "scPerturb combinatorial and single-cell perturbation datasets (44 harmonised datasets)",
+        "GEO: combinatorial Perturb-seq screens used in GEARS evaluation",
+        "GEO: genome-scale Perturb-seq (Replogle et al.; single-knockdown baselines)",
+        "DepMap co-essentiality and gene dependency data"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "genetic interactions",
+        "epistasis",
+        "network medicine",
+        "combinatorial perturbation"
+      ],
+      "bridge": "Network medicine: module-bounded epistasis from the human genetic-interaction hierarchy",
+      "related": [
+        "MAT-42-43",
+        "MAT-42-42"
+      ]
+    },
+    {
+      "id": "MAT-42-41",
+      "refs": [
+        "T00755",
+        "T01187",
+        "T02729",
+        "T00675",
+        "T00801",
+        "T02515",
+        "T00702",
+        "T02511"
+      ],
+      "title": "Manifold-edit stress tests predict external-validation failure of medical imaging models",
+      "card_short": "Edit the manifold, test the clinic",
+      "card_text": "A diagnostic imaging model can look accurate in its training hospital and fail elsewhere. Editing its low-dimensional class-association manifold along site- or scanner-like directions, without external labels, should reproduce the drop and flag the models that will fail external validation.",
+      "significance_if_true": "External validation is the gate between a medical imaging model and clinical use, and many models that pass internal tests fail it. A pre-deployment test that needs no external labels, only an editable generative representation of what the model has learned, would let developers and regulators rank models by robustness before multicentre evaluation. It also joins two literatures that have run in parallel, explainability and out-of-distribution robustness, by proposing that what a model's explanation exposes is the same geometry that breaks when site or scanner shifts.",
+      "conjecture": "For diagnostic imaging classifiers, the accuracy drop produced by a counterfactual site-shift edit of the class-association manifold, a generative displacement of class-related patterns along scanner- or hospital-correlated directions, will predict the actual drop on independent external cohorts, with rank correlation above 0.6 across models trained on the same task. It will also flag models that pass internal tests.",
+      "summary": "Medical imaging models can match specialists on the data they were trained on and deteriorate substantially when the setting differs [2]; predictive models often fail external validation in independent datasets, a stricter test than held-out splits of the same data [3]; and adult-trained radiology systems generalise poorly to neonates, with fewer than one in five commercially available models cleared for paediatric use [4]. Explainability has been pursued separately: class-association manifold learning decouples common decision-related patterns from individual backgrounds, represents global class-associated knowledge in a low-dimensional mapping while preserving near-perfect diagnostic accuracy, and uses the learned manifold to generate modifications on arbitrary samples [1]. Concept-based vision-language models add explanations too [7]. What is new is to use the generative edit as a stress test rather than an explanation: if a class is partly recognised through site, scanner or acquisition cues, moving class-associated patterns along those cues should lower the score of exactly the models that depend on them, in proportion to their true external drop. This converts the interpretability toolbox into a pre-deployment robustness assay needing no external labels, only unlabelled target-domain metadata or synthetic acquisition shifts. Morphology-preserving generative brain MRI models show such edits can be realistic [8]. Observation: across models trained on public multi-site data such as CT-RATE [5] and evaluated in federated benchmarks such as MedPerf [6], edit-induced accuracy loss should rank-correlate with external loss and beat internal test accuracy as a predictor.",
+      "evidence": [
+        {
+          "heading": "External validation fails too often",
+          "text": "Models for medical tasks can match or surpass clinical experts, but performance can deteriorate substantially in settings differing from the training distribution; REMEDIS, a self-supervised representation-learning strategy tested across six imaging domains and 15 test datasets, improved in-distribution accuracy by up to 11.5% and in out-of-distribution settings needed only 1-33% of the data for retraining to match supervised models retrained on all data [2]. External validation in an independent dataset is a stricter test than held-out splits, and predictive models often fail it [3]. Adult-trained radiograph models generalise poorly to neonates, and fewer than one in five commercially available radiology models are cleared for paediatric use [4]."
+        },
+        {
+          "heading": "An editable low-dimensional decision manifold",
+          "text": "Class-association manifold learning is a generative approach that decouples common decision-related patterns from individual backgrounds, represents global class-associated knowledge in a low-dimensional mapping while preserving near-perfect diagnostic accuracy, and uses the extracted knowledge to enable AI-generated modifications on arbitrary samples [1]. Concept-enhanced vision-language pretraining similarly seeks human-interpretable explanations at state-of-the-art diagnostic accuracy [7]. If the low-dimensional mapping is real, displacements along nuisance-correlated directions are well defined and can be applied to test a model's reliance without new labels."
+        },
+        {
+          "heading": "Public multi-site data make the test possible",
+          "text": "CT-RATE pairs 25,692 non-contrast 3D chest CT scans from 21,304 unique patients with radiology reports, enough to train models and stratify them by site and scanner metadata [5]. MedPerf enables federated benchmarking of medical AI across large, heterogeneous multi-site datasets, which yields the external-cohort performance needed as the target [6]. Morphology-preserving generative models of brain MRI show that synthetic edits can remain realistic [8]. Together these allow edit-induced drop and external drop to be measured for the same model families."
+        },
+        {
+          "heading": "What would confirm the conjecture",
+          "text": "Train several classifiers for one finding across multi-site data, construct each model's class-association manifold, and compute accuracy under graded counterfactual shifts along directions predictable from hospital, scanner or acquisition metadata. The hypothesis holds if the resulting drop predicts external-cohort drop with rank correlation above 0.6 and if manifold dimension beyond the disease axis is higher in models that fail externally. It is falsified if edit-induced drop is uncorrelated with external drop, or if edit effects are explained entirely by generic sensitivity to any perturbation of the input image."
+        }
+      ],
+      "limitations": [
+        "Site metadata may be perfectly confounded with disease in the training set, so nuisance directions cannot be estimated; semi-synthetic shifts of intensity, resolution or contrast would be needed instead.",
+        "Generative edits can create off-manifold images that classifiers penalise for reasons unrelated to shortcuts; realism checks by radiologists or morphology-preserving models are needed.",
+        "External drop can come from prevalence or label shift rather than shortcut reliance, in which case a manifold edit will not track it.",
+        "The dimension of the class-associated manifold may partly reflect genuine disease heterogeneity such as subtypes rather than nuisance reliance.",
+        "Results on CT or chest radiographs may not transfer to pathology or retinal imaging, where acquisition varies less across centres."
+      ],
+      "followups": [
+        "Does removing the top nuisance-correlated component from the manifold raise external accuracy without retraining on external labels?",
+        "How does the manifold-edit stress test compare with saliency-based checks and with REMEDIS-style self-supervised robustness training as a predictor of external failure?",
+        "Which nuisance dimensions matter most: scanner vendor, reconstruction kernel, contrast phase or patient positioning?",
+        "Can the test be run federated, with manifolds computed locally and only edit-induced drops shared?"
+      ],
+      "data_sources": [
+        "CT-RATE (25,692 3D chest CT scans from 21,304 patients paired with radiology reports)",
+        "MedPerf benchmark tasks (federated, multi-site medical AI evaluation)",
+        "Public external-validation cohorts for chest radiography and neuroimaging in benchmark suites of independent hospitals",
+        "Synthetic morphology-preserving brain MRI generators for controlled acquisition shifts"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "medical artificial intelligence",
+        "model interpretability",
+        "external validation",
+        "shortcut learning",
+        "generative editing"
+      ],
+      "bridge": "Safety engineering: counterfactual stress-testing of a decision boundary before deployment",
+      "related": [
+        "MAT-42-42"
+      ]
+    },
+    {
+      "id": "MAT-42-42",
+      "refs": [
+        "T00470",
+        "T00234",
+        "M02402",
+        "X08682",
+        "T01195",
+        "G00191",
+        "T02580",
+        "M08588",
+        "T03229"
+      ],
+      "title": "Drug transcriptional signatures unmix into single-gene perturbation programs that predict synergy",
+      "card_short": "Drugs as gene-program mixtures",
+      "card_text": "A drug's transcriptional signature may be a sparse mixture of the same response programs that single-gene knockdowns use. Unmixing drug signatures into a genetic reference dictionary would turn chemical screens and perturbation screens into one coordinate system for target and synergy prediction.",
+      "significance_if_true": "Small-molecule and genetic perturbation screens are produced at great cost in separate experimental traditions and largely separate computational models. If chemical signatures can be decomposed into a shared dictionary of single-gene response programmes, a drug can be matched to the knockdowns it mimics or opposes, repurposing candidates can be triaged by programme overlap rather than by correlation of whole signatures, and synergy between a drug and a genetic perturbation becomes predictable from how their programme loadings align. This would let virtual cells trained on genetic perturbations make quantitative predictions for drugs, the main therapeutic modality.",
+      "conjecture": "In a given human cell line, the transcriptional response to a small molecule is a sparse linear combination of single-gene perturbation programmes from a dictionary learned on Perturb-seq data. A drug's sparse coordinates recover its target or mechanism better than its top differentially expressed genes, and alignment between a drug's coordinates and a gene's knockdown coordinates predicts synergy between them.",
+      "summary": "Chemical and genetic perturbations give complementary views of cell state. In A549 cells profiled with L1000 expression and Cell Painting across 1,327 small molecules from the Drug Repurposing Hub at six doses, the assays captured shared and complementary information on mechanism of action and targets, Cell Painting being more reproducible but measuring fewer distinct feature groups [1]. CellCap showed that perturbation responses can be decomposed by sparse dictionary learning into transcriptional programmes that depend on basal cell state [2], and genome-scale Perturb-seq gave single-knockdown phenotypes for nearly all expressed genes in one line [3]. ProteinTalks, a virtual cell pretrained on temporal perturbation proteomes, predicted drug efficacy, synergy and new combinations [4]. What is new is to treat genetic response programmes as a fixed basis and unmix drug signatures into it, as chemistry unmixes spectra into reference components. Two observations motivate this: ensembles of explainable models can uncover expression signatures of synergistic drug responses, though correlated, high-dimensional transcriptomes complicate naive explanation [5]; and co-regulated modules are the relevant unit, as single-cell gene regulatory networks in schizophrenia, bipolar disorder and autism defined cell-type modules that supported network drug repurposing [6]. Conserved signatures across more than 1,500 perturbations in six cell lines suggest portability [8]. Test: learn a sparse dictionary from Perturb-seq, then score sparsity, target recovery and synergy prediction of unmixed responses, using clinical real-world data for validation [7] and harmonised datasets as test beds [9].",
+      "evidence": [
+        {
+          "heading": "Chemical signatures: shared with and complementary to omics",
+          "text": "Way et al. perturbed human A549 lung cancer cells with 1,327 small molecules from the Drug Repurposing Hub across six doses and profiled gene expression (L1000) and morphology (Cell Painting). The two assays captured both shared and complementary information for mapping cell state; Cell Painting profiles were more reproducible and showed more diversity but measured fewer distinct groups of features; both supported prediction of compounds' mechanisms of action and gene targets [1]."
+        },
+        {
+          "heading": "A sparse genetic basis exists",
+          "text": "CellCap uses sparse dictionary learning in a latent space to deconstruct cell-state-specific perturbation responses into a set of transcriptional response programmes and links cell state to perturbation response through attention [2]. Genome-scale CRISPRi Perturb-seq profiled all expressed genes across more than 2.5 million human cells and produced transcriptional phenotypes that assign function to poorly characterised genes [3], providing the single-gene basis against which a dictionary can be fixed."
+        },
+        {
+          "heading": "Synergy and protein-level evidence",
+          "text": "Ensembles of explainable machine-learning models can uncover expression signatures of synergistic drug responses, while highlighting that highly correlated, high-dimensional transcriptomic data complicate naive interpretation [5]. ProteinTalks, trained on more than 38 million temporal protein-abundance measurements from systematically perturbed breast cancer lines, predicted drug efficacy and synergy and discovered new drug combinations [4]. Frameworks that emulate clinical trials on real-world patient data such as electronic health records and insurance claims offer a clinical validation route [7], while single-cell regulatory networks defined cell-type co-regulated modules used to nominate repurposed drugs [6]."
+        },
+        {
+          "heading": "What would confirm it",
+          "text": "In a cell line with both a large chemical screen and a Perturb-seq experiment, fit each drug's response vector by sparse regression onto a dictionary of single-gene knockdown programmes learned without using the drugs. The hypothesis predicts high sparsity, recovery of each drug's annotated targets at a higher rate than from its top differentially expressed genes, and elevated synergy in combination screens for drugs whose loadings align with a gene's knockdown loading. Perturbation efficiency varies between cells and lines and must be controlled [8]; harmonised single-cell perturbation data such as scPerturb provide reference programmes across modalities [9]."
+        }
+      ],
+      "limitations": [
+        "Most drug and genetic screens are done in different cell lines (A549 for L1000, K562 and RPE1 for major Perturb-seq screens); line mismatch may make drug signatures look poorly spanned even if the dictionary is correct.",
+        "A sparse decomposition can always be found with enough basis vectors; dictionary size must be fixed and sparsity penalised fairly against a null basis of unrelated genes.",
+        "Drug off-target effects and cellular stress responses could dominate the fit and create spurious alignment with generic stress programmes.",
+        "Concentration matters: at high doses drugs trigger toxicity programmes unrelated to target engagement, and synergy may depend on dose ratio.",
+        "Predicting synergy from transcriptional programme overlap ignores pharmacokinetics, target occupancy and cell-state dependence."
+      ],
+      "followups": [
+        "Does the dictionary learned on one cell line transfer to drug signatures from another line, and which programmes are universal?",
+        "Can a drug's programme coordinates predict which knockdown it phenocopies without any shared target annotation?",
+        "Do drugs that induce selective protein degradation unmix onto the knockdown programme of their target?",
+        "Does programme overlap measured in vitro predict drug-gene synergy in patient-derived organoids or clinical cohorts?"
+      ],
+      "data_sources": [
+        "L1000 / Connectivity Map chemical perturbation signatures (gene expression after small-molecule treatment)",
+        "GEO: genome-scale Perturb-seq (CRISPRi; more than 2.5 million cells)",
+        "scPerturb (44 harmonised single-cell perturbation datasets, including chemical and genetic perturbations)",
+        "ProteinTalks temporal perturbation proteomics resource (breast cancer cell lines)",
+        "Real-world clinical databases (electronic health records and insurance claims) for repurposing validation"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "virtual cell",
+        "drug repurposing",
+        "model interpretability",
+        "sparse dictionary learning",
+        "chemical genetics"
+      ],
+      "bridge": "Chemistry: spectral unmixing of drug responses into genetic response programs",
+      "related": [
+        "MAT-42-40"
+      ]
+    },
+    {
+      "id": "MAT-42-43",
+      "refs": [
+        "T02809",
+        "M04409",
+        "M08588",
+        "M04134",
+        "M02402",
+        "T00234",
+        "T01704",
+        "T03229"
+      ],
+      "title": "Paralogue buffering makes some knockdown responses intrinsically cell-line specific",
+      "card_short": "Buffered genes resist zero-shot",
+      "card_text": "Why do some knockdowns give the same transcriptional response in every cell line while others differ widely? Genes whose products are backed up by expressed paralogues should be the unpredictable ones, making per-gene zero-shot difficulty predictable from network position and basal context.",
+      "significance_if_true": "Zero-shot generalisation to unseen cell lines is the benchmark now set for virtual cells, but error is reported as a single average. If part of that error is structural, concentrated in genes whose function is buffered by paralogues and whose effect therefore depends on which paralogues the cell line expresses, then uniform model improvements cannot remove it. A gene-level predictability map would tell benchmark designers which perturbations any context-free model should be expected to call, would justify context-aware models only where they are needed, and would connect virtual-cell error to classical genetic buffering theory.",
+      "conjecture": "Across human cell lines, the between-line variance of a knockdown's transcriptional response is predicted by the perturbed gene's redundancy: genes with more expressed paralogues or higher buffering degree in the human genetic-interaction network show larger, less predictable between-line differences. Paralogue expression in a new line will predict per-gene zero-shot error better than a model blind to gene structure.",
+      "summary": "Benchmarks now evaluate generalisation across unseen cell lines and contexts: 27 methods across 29 datasets were compared and the authors called for cellular context embeddings [1], and the Virtual Cell Challenge 2026 asks for zero-shot prediction of gene knockdowns in unseen cell lines [2]. Perturb-seq across more than 1,500 perturbations in six cell lines and five signalling contexts showed that conserved molecular signatures can be recovered [3], and genome-scale Perturb-seq in one line assigned functions to poorly characterised genes [5]. CellCap showed that responses are cell-state dependent and decompose into programmes [6]. What is unknown is why some genes have conserved responses while others diverge. The hypothesis borrows from evolutionary genetics the idea of genetic buffering: when a gene product is backed up by a paralogue, the consequence of losing the gene depends on how much backup the cell expresses, so redundancy converts a fixed genotype-phenotype map into a context-dependent one. The human genetic-interaction network, built from about 4 million CRISPR-perturbed gene pairs in HAP1, quantifies buffering and identifies molecular determinants of cell-line-specific genetic dependencies [4]. If buffering operates at the transcriptional level as on fitness, between-line variance of knockdown responses should scale with paralogue number and interaction degree, and a new line's paralogue expression should predict which knockdowns generalise. Systematic variation that inflates metrics [7] must be removed first. Harmonised datasets [8] make the test direct.",
+      "evidence": [
+        {
+          "heading": "The zero-shot context problem",
+          "text": "Wei et al. benchmarked 27 methods for single-cell perturbation response prediction on 29 datasets with six metrics and underscored the need for cellular context embedding approaches to improve generalisability to previously unseen cellular contexts [1]. The Virtual Cell Challenge 2026 asks participants to predict gene knockdown responses in unseen cell lines zero-shot, to test whether models can close the gap between preclinical predictions and human biology [2]. Yet systematic variation between perturbed and control cells inflates apparent performance when confounders are not removed [7]."
+        },
+        {
+          "heading": "Conserved and divergent signatures across lines",
+          "text": "Perturb-seq of more than 1,500 perturbations across six cell lines and five biological signalling contexts recovered conserved molecular signatures and introduced Mixscale to address heterogeneity in perturbation efficiency between cells [3]. Genome-scale CRISPRi Perturb-seq across more than 2.5 million cells gave single-knockdown transcriptional phenotypes for nearly all expressed genes in one line [5], and CellCap showed that responses are cell-state specific and decompose into programmes whose coupling to basal state can be learned [6]."
+        },
+        {
+          "heading": "Buffering is quantified by the human interaction map",
+          "text": "Billmann et al. mapped genetic interactions in HAP1 by CRISPR-based perturbation of about 4 million gene pairs, obtaining about 89,000 high-confidence interactions that organise genes into hierarchical modules and identifying molecular determinants of cancer-cell-line-specific genetic dependencies [4]. In classical genetic-buffering terms, a gene whose product is backed up by paralogues or by an alternative pathway shows weak effects until the backup is also limiting; if the backup's expression varies between cell lines, the transcriptional consequence of losing the gene should vary too."
+        },
+        {
+          "heading": "How to test it",
+          "text": "For each gene perturbed in cross-cell-line screens, compute between-line variance of its response and regress it on paralogue count, co-functional interaction degree and the expression of its top paralogue in each line. A per-gene predictability score can then be computed for an unseen line from its basal expression alone and compared with observed zero-shot error on harmonised datasets [8] and on Virtual Cell Challenge data. The hypothesis holds if paralogue expression explains a significant share of per-gene error beyond response magnitude; it fails if between-line variance is unrelated to redundancy and is instead dominated by guide efficiency or cell-cycle state."
+        }
+      ],
+      "limitations": [
+        "Guide efficiency and CRISPRi knockdown depth vary between lines; apparent between-line variance could be technical rather than buffered.",
+        "Some genes have no paralogues yet respond differently across lines; lineage-specific transcription factors and chromatin state could dominate over redundancy.",
+        "Buffering may act on fitness but not on mRNA levels; if compensation is purely post-translational, the transcriptional hypothesis fails even though buffering theory is right.",
+        "Paralogue count is confounded with gene age and expression level; expression-matched or age-matched controls are needed.",
+        "Interaction degree comes from HAP1 fitness screens, a different phenotype from transcriptional response, and the relevant network may be co-expression or protein-complex membership."
+      ],
+      "followups": [
+        "Do paralogue-buffered genes show compensation at the protein level even when their mRNA responses vary?",
+        "Can a small set of context covariates (paralogue expression, cell-cycle score, lineage factors) recover most of the benefit claimed for large cellular embeddings?",
+        "Which paralogue pairs show synthetic transcriptional effects when both are knocked down, linking this hypothesis to modular epistasis?",
+        "Would benchmark reporting stratified by gene redundancy change which models appear best?"
+      ],
+      "data_sources": [
+        "Arc Virtual Cell Challenge 2025/2026 datasets (unseen-cell-line CRISPRi knockdown screens)",
+        "scPerturb (44 harmonised perturbation datasets across cell lines and modalities)",
+        "GEO: Perturb-seq across six cell lines and five signalling contexts (more than 1,500 perturbations)",
+        "GEO: genome-scale Perturb-seq (Replogle et al.; K562)",
+        "HAP1 genetic interaction map and DepMap co-essentiality data"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "generalisation",
+        "genetic buffering",
+        "network medicine",
+        "single-cell perturbation"
+      ],
+      "bridge": "Evolutionary genetics: genetic redundancy and buffering in cross-cell-line prediction",
+      "related": [
+        "MAT-42-38",
+        "MAT-42-40"
+      ]
+    },
+    {
+      "id": "MAT-42-44",
+      "refs": [
+        "T02723",
+        "T02910",
+        "T02809",
+        "T03152",
+        "T03208",
+        "M02402",
+        "X08682",
+        "M08588",
+        "T01704"
+      ],
+      "title": "Interventional, not observational, data will restore scaling laws for perturbation prediction",
+      "card_short": "Scaling needs interventions",
+      "card_text": "Single-cell foundation models do not improve as expected when fed more observational atlas cells. If cell-type identity dominates those atlases while perturbation responses live in lower-variance within-type directions, scaling perturbation screens rather than atlases is what should restore data scaling laws.",
+      "significance_if_true": "Large consortium atlases rest on the assumption that more single-cell data will keep improving cell models. If the observed plateau is structural rather than a quirk of current architectures, the field should redirect scaling effort from observational atlases to interventional perturbation screens and proteomic trajectories, where each new perturbation adds a response direction rather than another view of the same cell types. The claim also disciplines how virtual-cell benchmarks are interpreted: better models will come from data that vary the perturbation, not from more cells under the same conditions.",
+      "conjecture": "The lack of data scaling laws for single-cell foundation models reflects a variance mismatch: leading atlas directions separate cell types, whereas perturbation responses lie in lower-variance within-type directions. Observational pretraining will keep plateauing for perturbation prediction, whereas interventional pretraining will scale with the number of perturbation-context pairs, not with cell count alone.",
+      "summary": "Single-cell foundation models have been trained on atlases that grew from about one million to more than one hundred million cells. Testing 400 models pretrained on a corpus of 22.2 million cells across 6,400 experiments, DenAdel et al. found that performance plateaus with pretraining sets only a fraction of current corpora and that, unlike large language models, these models show no clear data scaling laws [1]. Large models such as scFoundation, with about 100 million parameters covering roughly 20,000 genes [4], and scGPT [5] follow the assumption that scale helps. Meanwhile the task that matters most for a virtual cell, predicting perturbation responses, is still matched by simple baselines [2] and depends on cellular context [3]. What is new is a variance-based explanation with a different scaling prediction. Observational atlases vary cell identity across tissues, so the axes explaining most variance are lineage programmes. Perturbation responses operate inside a cell type and are nearly orthogonal to lineage axes. Adding observational cells refines the same lineage axes; adding perturbations adds new response vectors. Interventional resources are now large enough to test this: genome-scale Perturb-seq across more than 2.5 million cells [6], more than 38 million temporal protein-abundance measurements from perturbed cell lines [7], and more than 1,500 perturbations in six cell lines and five signalling contexts [8]. The prediction is that observational directions explain little perturbation variance beyond low ranks [3], that interventional scaling laws emerge with perturbation count, and that systematic variation [9] must be removed for them to be visible.",
+      "evidence": [
+        {
+          "heading": "No scaling laws from observational corpora",
+          "text": "DenAdel et al. pretrained 400 single-cell foundation models on a corpus of 22.2 million cells and evaluated them in 6,400 experiments. Current methods plateaued at pretraining sizes that are only a fraction of current corpora, and, in contrast to large language models, the models showed no clear data scaling laws, leading the authors to recommend balancing model capacity, dataset size and computational resources rather than indiscriminately increasing all three [1]. Large models such as scFoundation, with about 100 million parameters covering about 20,000 genes [4], and scGPT [5] were built on the assumption that more atlas data would help."
+        },
+        {
+          "heading": "Perturbation prediction remains the weak task",
+          "text": "For predicting transcriptome changes after single or double perturbations, five foundation models and two other deep-learning models did not outperform deliberately simple baselines [2]. A 27-method benchmark across 29 datasets concluded that generalisation to diverse and unseen contexts requires cellular context embeddings [3], and much of the apparent accuracy comes from systematic variation shared by all perturbed cells rather than perturbation-specific effects [9]."
+        },
+        {
+          "heading": "Interventional data now exist at scale",
+          "text": "Genome-scale CRISPRi Perturb-seq covers nearly all expressed genes across more than 2.5 million human cells [6]. ProteinTalks was pretrained on more than 38 million temporal protein-abundance measurements from systematically perturbed breast cancer cell lines and predicted drug efficacy, synergy and new combinations with transfer to patient organoids and biopsies [7]. Perturb-seq across more than 1,500 perturbations in six cell lines and five biological signalling contexts recovered conserved signatures [8]. These resources vary the perturbation as well as the context, which observational atlases do not."
+        },
+        {
+          "heading": "Decisive tests",
+          "text": "First, quantify the overlap between perturbation mean-shift vectors and the leading principal components of observational atlases across increasing ranks: the hypothesis predicts small overlap for top lineage components and concentration at high ranks. Second, pretrain matched models on interventional corpora that grow in the number of distinct perturbations and cell lines at fixed cell count, with and without systematic variation removed [9], and test for a power-law decline in held-out perturbation error. If interventional scaling with perturbation count is absent, or if observational scaling emerges once test metrics exclude systematic variation, the variance-mismatch account is wrong."
+        }
+      ],
+      "limitations": [
+        "The plateau may be a capacity or optimisation limit rather than a data limit; if interventional scaling also plateaus, the variance-mismatch explanation fails.",
+        "Interventional atlases are small, concentrated in a few transformed cell lines and confounded with guide efficiency; scaling them may hit their own ceiling below clinical relevance.",
+        "Overlap between atlas components and perturbation shifts depends on how components are computed and on the gene set; preprocessing choices can change the apparent orthogonality.",
+        "Transcriptional responses are not the only readout; observational atlases may still scale well for annotation, spatial mapping or variant interpretation.",
+        "Removing systematic variation can itself remove predictable signal, making interventional scaling look weaker than it is."
+      ],
+      "followups": [
+        "Do models pretrained on interventional data transfer better to unseen perturbations or to unseen cell lines, which are different scaling axes?",
+        "Does scaling the number of cell lines at fixed perturbation count improve zero-shot generalisation more than scaling cell number?",
+        "Would hybrid pretraining (observational pretraining then interventional fine-tuning) show a phase transition in scaling?",
+        "Does the same variance-mismatch argument apply to protein-level virtual cells trained on temporal perturbation proteomics?"
+      ],
+      "data_sources": [
+        "Arc Virtual Cell Challenge / Arc Virtual Cell Atlas perturbation datasets",
+        "GEO: genome-scale Perturb-seq (Replogle et al.; more than 2.5 million cells)",
+        "scPerturb (44 harmonised single-cell perturbation datasets across modalities)",
+        "ProteinTalks temporal perturbation proteomics resource (more than 38 million measurements)",
+        "GEO/ArrayExpress: Perturb-seq signalling screens across six cell lines (more than 1,500 perturbations)"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "virtual cell",
+        "foundation models",
+        "scaling laws",
+        "single-cell omics",
+        "perturbation prediction"
+      ],
+      "bridge": "Statistical physics: variance hierarchy - response modes hide in low-variance subspaces",
+      "related": [
+        "MAT-42-37"
+      ]
+    }
+  ]
+}

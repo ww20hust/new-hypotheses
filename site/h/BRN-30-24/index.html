@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive DBS should estimate the symptom drive hidden beneath its own beta suppression · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Beta-driven adaptive DBS turns stimulation up when beta is high, yet stimulation itself lowers beta. The controller therefore cannot tell the patient&#x27;s true symptom drive from its own effect. Modelling that effect and adding integral action should remove the residual error, cut energy use and work a">
+<meta property="og:title" content="Adaptive DBS should estimate the symptom drive hidden beneath its own beta suppression · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/BRN-30-24/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-brn">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/brain/neurotech-ai-mind/index.html">Chapter: Neurotechnology, AI and the mind</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">BRN-30-24</span><span class="pill field f-brn"><i class="d"></i>Brain, Mind &amp; Behaviour</span><span class="pill chapter f-brn"><i class="d"></i>Neurotechnology, AI and the mind</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Adaptive DBS should estimate the symptom drive hidden beneath its own beta suppression</h1>
+      <p class="lede">Beta-driven adaptive DBS turns stimulation up when beta is high, yet stimulation itself lowers beta. The controller therefore cannot tell the patient&#x27;s true symptom drive from its own effect. Modelling that effect and adding integral action should remove the residual error, cut energy use and work across medication states.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Adaptive DBS is entering the clinic as the next generation of Parkinson&#x27;s therapy, but its control laws are ad hoc: thresholds or proportional gains on beta chosen by trial and error. Control engineering already solved the underlying problem, regulating a variable under an unknown, slowly varying disturbance when the actuator also perturbs the sensor, with model-based observers and integral feedback. Applying those tools would turn adaptive DBS into a predictable design problem, avoid under-dosing the most affected patients, reduce battery drain, and give a framework for controllers that combine several signals.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · BRN-30-24</span>Adaptive DBS acts on a signal that stimulation itself suppresses, so beta-driven controllers cannot separate endogenous beta drive from their own effect. Estimating that drive with a forward model of the stimulation-to-beta response and adding integral action should lower energy use and residual symptoms at equal average energy across medication states.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Adaptive deep brain stimulation (aDBS) varies stimulation in real time with sensed subthalamic beta activity (13-30 Hz) and related physiomarkers, and is being compared with conventional continuous DBS <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Trials report benefits: stimulation-entrained gamma oscillations in subthalamic nucleus or motor cortex identified high versus low dopaminergic states and adaptive DBS improved motor symptoms and quality of life in four patients <a class="cite" href="#ref-2" data-ref="ref-2">2</a>; decoding locomotor activity from subthalamic dynamics improved gait across activities of daily living <a class="cite" href="#ref-4" data-ref="ref-4">4</a>; gait-phase-synchronised stimulation reduced falls compared with continuous stimulation in five patients <a class="cite" href="#ref-5" data-ref="ref-5">5</a>; and a movement-responsive decoder improved hand speed and typing speed and reduced dyskinesia <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Yet the sensed signal is context-dependent: subthalamic beta bursts during free drawing parallel reductions in acceleration <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and stimulation bursts during fast movements change subsequent speed more than bursts during slow movements <a class="cite" href="#ref-8" data-ref="ref-8">8</a>.</p>
+<p>What is new is framing the problem in control-theoretic terms. Most controllers are effectively proportional: the stimulus is a function of how far the sensed beta sits above a target. Proportional control of a system under a constant disturbance leaves a steady-state offset, and here the disturbance, the patient&#x27;s endogenous medication-dependent beta drive, is exactly what the clinician wants to normalise. Worse, stimulation itself suppresses beta and entrains gamma <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, so the sensor sees the actuator&#x27;s own output. The controller can reach its beta setpoint at a low dose while a large endogenous drive remains unmet.</p>
+<p>The hypothesis is that two engineering modules will fix this: a forward model of the stimulation-to-beta response, which lets the device subtract its own effect and estimate endogenous drive, as in a disturbance observer; and an integral term, which keeps accumulating dose while endogenous drive stays above target. Integral feedback gives perfect adaptation and improved disturbance rejection in synthetic regulators <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The predicted gain is a lower residual symptom score at equal or lower energy, and an end to systematic under-dosing in patients with high loop gain.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Adaptive DBS in trials: efficacy and markers</span></summary><div class="ev-body"><div class="prose"><p>Adaptive DBS provides real-time modulation of stimulation amplitude based on subthalamic beta (13-30 Hz) activity and related physiomarkers, with clinical evidence reviewed for motor improvement, side-effect reduction and energy efficiency <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. In a blinded randomized crossover trial in four patients, stimulation-entrained gamma oscillations in the subthalamic nucleus or motor cortex were optimal markers of high versus low dopaminergic states and their residual motor signs; adaptive DBS improved motor symptoms and quality of life compared with clinically optimized continuous stimulation <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Activity-dependent adaptive DBS decoded ongoing locomotor activities from subthalamic dynamics and improved locomotor deficits while preserving efficacy for cardinal motor symptoms <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A movement-responsive decoder increased stimulation during movement using decoded motor signals, improving dominant-hand movement speed and typing speed and reducing dyskinesia compared with conventional DBS <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>The biomarker is context-dependent and reacts to stimulation</span></summary><div class="ev-body"><div class="prose"><p>In 19 patients with Parkinson&#x27;s disease performing template-guided and free spiral drawing, subthalamic beta bursts occurred during movement with reduced duration and amplitude compared with rest; exclusively in free drawing they paralleled reductions in acceleration, and DBS increased acceleration around beta bursts in addition to raising drawing velocity <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In 24 patients, DBS bursts during fast movements enhanced future movement speed more than bursts during slow movements, raising speed to the level of healthy controls <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Gait-phase-synchronised adaptive DBS reduced falls compared with continuous stimulation in five patients <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Effective control therefore requires representing behavioural state, not only beta height.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Integral feedback from synthetic biology</span></summary><div class="ev-body"><div class="prose"><p>In synthetic gene circuits, antithetic integral feedback achieves robust perfect adaptation, but standard implementations can be slow and noisy; sensor-based antithetic integral feedback yields effective proportional-integral behaviour without adding a separate proportional module, implemented in E. coli using split inteins, and improves disturbance rejection and noise in defined regimes <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The engineering principle is that a controller with integral action drives a regulated variable to setpoint despite unknown constant disturbances, whereas proportional control retains an offset that grows with the disturbance. Here the unknown disturbance is the patient&#x27;s endogenous beta drive, which the actuator partly cancels before it reaches the sensor.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Beta is an imperfect marker, and trials have used diverse markers including entrained gamma, locomotor decoding and gait phase [2,4,5], so the benefit of integral action may be smaller in practice than the control-theory argument suggests.</li><li>Integral and observer-based controllers can oscillate or wind up when actuator-sensor delays are long and the actuator suppresses the sensed signal; stability must be shown in simulation and in animals before clinical testing.</li><li>Proportional adaptive DBS may already deliver a near-maximal effective dose in many patients; the predicted gain is largest when endogenous drive varies widely, for example across OFF- and ON-medication states.</li><li>The analogy from bacterial gene circuits to neural tissue is conceptual; neural dynamics change with plasticity and disease progression, so a fixed model of the stimulation-to-beta response may need online adaptation.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Fit an individual stimulus-to-beta impulse response from step changes in stimulation, then compare proportional, integral and disturbance-observer controllers by simulation on the same recorded subthalamic traces.</li><li>Run a crossover trial comparing proportional with proportional-integral adaptive DBS at matched average energy, stratified by the size of stimulation-evoked beta suppression.</li><li>Test whether estimated endogenous beta drive, rather than raw beta, predicts residual symptom severity across medication states and activities.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Chronic subthalamic local field potential and kinematic datasets from adaptive DBS trials, including sensing-enabled devices used in [2] and [5].</span></li><li><span>Step-response recordings of subthalamic activity to changes in stimulation parameters, obtainable from the stimulation-condition datasets of Ren et al. 2026 (14 patients, seven conditions).</span></li><li><span>Synthetic-biology integral-feedback controller models and simulation benchmarks ([7]) for translating control laws.</span></li><li><span>Public Parkinson&#x27;s disease wearable kinematic datasets for testing state decoding of movement.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Adaptive deep brain stimulation in Parkinson&#x27;s disease</span> <span class="rm">de Neeling MGJ, Keulen BJ, Stam MJ et al. · <em>Lancet</em> · 2026.</span> <a href="https://doi.org/10.1016/S0140-6736(25)02274-3" rel="noopener">doi:10.1016/S0140-6736(25)02274-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41722605/" rel="noopener">PMID 41722605</a></li><li id="ref-2"><span class="rt">Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson&#x27;s disease: a blinded randomized feasibility trial</span> <span class="rm">Oehrn CR, Cernera S, Hammer LH et al. · <em>Nature medicine</em> · 2024.</span> <a href="https://doi.org/10.1038/s41591-024-03196-z" rel="noopener">doi:10.1038/s41591-024-03196-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39160351/" rel="noopener">PMID 39160351</a></li><li id="ref-3"><span class="rt">Subthalamic stimulation modulates context-dependent effects of beta bursts during fine motor control</span> <span class="rm">Bange M, Gonzalez-Escamilla G, Herz DM et al. · <em>Nature communications</em> · 2024.</span> <a href="https://doi.org/10.1038/s41467-024-47555-3" rel="noopener">doi:10.1038/s41467-024-47555-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38605062/" rel="noopener">PMID 38605062</a></li><li id="ref-4"><span class="rt">Activity-dependent adaptive deep brain stimulation improves gait in Parkinson&#x27;s disease</span> <span class="rm">Scafa S, de Seta V, Wang R et al. · <em>Nature medicine</em> · 2026.</span> <a href="https://doi.org/10.1038/s41591-026-04432-4" rel="noopener">doi:10.1038/s41591-026-04432-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42297979/" rel="noopener">PMID 42297979</a></li><li id="ref-5"><span class="rt">Adaptive deep brain stimulation for dynamic gait control in Parkinson&#x27;s disease: a randomized feasibility trial</span> <span class="rm">Louie KH, Balakid JP, Bath JE et al. · <em>Nature medicine</em> · 2026.</span> <a href="https://doi.org/10.1038/s41591-026-04434-2" rel="noopener">doi:10.1038/s41591-026-04434-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42297980/" rel="noopener">PMID 42297980</a></li><li id="ref-6"><span class="rt">Movement-responsive deep brain stimulation for Parkinson&#x27;s disease using a remotely optimized neural decoder</span> <span class="rm">Dixon TC, Strandquist G, Zeng A et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01438-0" rel="noopener">doi:10.1038/s41551-025-01438-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40579487/" rel="noopener">PMID 40579487</a></li><li id="ref-7"><span class="rt">Antithetic integral feedback control redesigned for improved dynamics and lower noise</span> <span class="rm">Hu CY · <em>Cell systems</em> · 2026.</span> <a href="https://doi.org/10.1016/j.cels.2026.101565" rel="noopener">doi:10.1016/j.cels.2026.101565</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41856043/" rel="noopener">PMID 41856043</a></li><li id="ref-8"><span class="rt">Differential modulation of movement speed with state-dependent deep brain stimulation in Parkinson&#x27;s disease</span> <span class="rm">Cavallo A, Köhler RM, Busch JL et al. · <em>Science advances</em> · 2025.</span> <a href="https://doi.org/10.1126/sciadv.adx6849" rel="noopener">doi:10.1126/sciadv.adx6849</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40929271/" rel="noopener">PMID 40929271</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>adaptive deep brain stimulation</span><span>closed-loop control</span><span>Parkinson&#x27;s disease</span><span>biomarker decoding</span><span>control theory</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-brn" href="../BRN-30-25/index.html"><span class="no">BRN-30-25</span><span class="rt">Therapeutic DBS is chronotherapy: circadian phase sets the target circuit&#x27;s response</span></a><a class="f-brn" href="../BRN-30-19/index.html"><span class="no">BRN-30-19</span><span class="rt">Vesicle-pool replenishment kinetics set the therapeutic frequency window of STN stimulation</span></a><a class="f-brn" href="../BRN-30-23/index.html"><span class="no">BRN-30-23</span><span class="rt">Inhibitory focused ultrasound works through tension-gated TRAAK and TREK-1 channels</span></a><a class="f-brn" href="../BRN-30-26/index.html"><span class="no">BRN-30-26</span><span class="rt">Temporal interference stimulation of deep targets is relayed through the overlying cortex</span></a></div></div>
+    <div class="pn">
+      <a href="../BRN-30-23/index.html"><span class="dir">← Previous</span><span class="ttl">Inhibitory focused ultrasound works through tension-gated TRAAK and TREK-1 channels</span></a>
+      <a class="next" href="../BRN-30-25/index.html"><span class="dir">Next →</span><span class="ttl">Therapeutic DBS is chronotherapy: circadian phase sets the target circuit&#x27;s response</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+{
+  "chapter": "materials-by-design",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MAT-43-01",
+      "refs": [
+        "X12373",
+        "X12372",
+        "X09225",
+        "X11153",
+        "X18965",
+        "H00842",
+        "C01429"
+      ],
+      "title": "Prospective synthesis registries will expose and correct outcome-reporting bias in materials discovery",
+      "card_short": "Register every synthesis attempt",
+      "card_text": "Successful syntheses fill the literature while failures vanish. A trial-registry-style, pre-registered record of autonomous-laboratory synthesis attempts would show that literature-trained synthesizability and recipe models overstate success, and correcting for this would re-rank predicted materials.",
+      "significance_if_true": "The central bottleneck of computational materials discovery is that predictions vastly outnumber realised compounds. If published syntheses are a censored sample that excludes failures, then both human intuition and machine-learned synthesizability models are calibrated to an optimistic world, and reported success rates cannot be compared across labs or routes. A prospective registry, borrowed from clinical trials, would make the success of a synthesis attempt a measurable, comparable quantity. It would also give active-learning and autonomous laboratories a clean training signal that includes negative outcomes, so that the next generation of screening models is calibrated rather than merely confident.",
+      "conjecture": "Published synthesis corpora overstate the probability that a computationally predicted, stable phase can be made in a first attempt, because failed attempts are rarely reported. Pre-registering targets and outcomes in a shared synthesis registry will lower measured success rates below literature-derived priors and remove the ranking bias of models trained only on published successes.",
+      "summary": "Computational screening now produces stable-crystal candidates far faster than experiments can test them. Graph networks trained at scale proposed 2.2 million structures below the convex hull, of which 736 had been experimentally realised by the time of publication [1]; recommendation engines have added tens of thousands of zero-kelvin stable compounds to the Open Quantum Materials Database [5]. Yet the experimental outcome distribution behind these numbers is unknown. The A-Lab reported realising 41 of 58 targets in 17 days of autonomous operation and noted that analysis of failed syntheses gave actionable lessons [2], but those lessons stay in-house and individual failures are almost never published. Standardised closed-loop platforms now record fabrication data with reproducibility about five times that of manual work [3], and mobile robots can check the reproducibility of their own hits [4], so the infrastructure for logging every attempt exists. The new claim is that the missing negative outcomes are not random: they constitute a selection that inflates apparent synthesizability and distorts learned recipe models. Prospective registration in medicine and psychology shows that committing to an outcome before seeing it changes reporting and lets bias be measured [6,7]. Treating each closed-loop synthesis attempt as a registered trial would turn the realised fraction of predictions into an estimable quantity, and would test whether models retrained on failures make better recommendations for unseen targets.",
+      "evidence": [
+        {
+          "heading": "Prediction outpaces experimental realisation",
+          "text": "Graph networks trained on 48,000 stable crystals proposed 2.2 million structures below the current convex hull, an order-of-magnitude expansion of known stable materials; 736 of them had already been independently realised experimentally [1]. Improved recommendation engines, with neural-network formation-enthalpy prediction best for Heusler compounds, identified tens of thousands of compounds stable at zero temperature and pressure for the Open Quantum Materials Database [5]. The experimental denominator behind such counts is undocumented: there is no shared record of how often a predicted compound was attempted and not obtained, so the realised fraction conflates never tried, tried and failed, and not yet reported."
+        },
+        {
+          "heading": "Failures are recorded locally, not publicly",
+          "text": "In 17 days the A-Lab realised 41 novel compounds from 58 oxide and phosphate targets chosen using Materials Project and DeepMind phase-stability data, with recipes proposed by language models and refined by active learning grounded in thermodynamics; its failed syntheses gave actionable lessons for screening [2]. Those outcomes were analysed inside one platform and not registered publicly. Autonomous platforms are now standardised: a closed-loop perovskite framework achieved efficiency reproducibility nearly five times that of manual fabrication and retained 98.7% of initial efficiency after 1,200 h of operation [3], and mobile robots combining liquid chromatography-mass spectrometry with benchtop NMR automatically re-check the reproducibility of hits [4]. Such systems could log every attempt, yet only hits are typically carried forward."
+        },
+        {
+          "heading": "Registration changes reporting in medicine and psychology",
+          "text": "Clinical trial registration, introduced to make outcome reporting traceable, has been analysed across randomised trials published from 2002 to 2017 for whether trials were registered and whether primary outcomes entered in the registry were substantively changed after the trial started [7]. In psychology and neuroscience, registered reports receive in-principle acceptance before outcomes are known. When 353 researchers reviewed pairs of papers from 29 published registered reports and 57 comparison papers, registered reports scored numerically higher on all 19 criteria (mean difference 0.46 on a -4 to +4 scale), with sizeable gains in rigour of methodology (0.99) and analysis (0.97) and no loss of novelty (0.13, credible interval overlapping zero) [6]. Pre-commitment therefore improves reporting without penalising interest."
+        }
+      ],
+      "limitations": [
+        "Registry participation is likely to be selective: laboratories and companies may withhold targets with commercial value, so a voluntary registry could oversample academic targets that differ in difficulty from the literature.",
+        "Success is route-dependent rather than target-dependent: a phase may fail from oxide precursors and succeed from carbonates, so the unit of registration must be a target-precursor pair, complicating comparison with target-level hull databases.",
+        "Autonomous laboratories currently target narrow classes such as oxides and phosphates with a fixed characterisation suite, so the estimated reporting bias may not transfer to MOFs, molecular crystals or thin-film materials.",
+        "An apparent shortfall of realised predictions could reflect errors in the computed convex hull rather than reporting bias; the two can be separated only if failed attempts are registered alongside computational settings.",
+        "The A-Lab success rate comes from a non-random target set pre-selected for predicted stability and synthesizability, so it is not by itself an unbiased estimate of the literature's reporting rate."
+      ],
+      "followups": [
+        "Create a shared registry of at least 200 targets spanning three or more autonomous laboratories, with a primary outcome such as phase-pure product above a pre-set fraction by Rietveld analysis fixed before any attempt.",
+        "Test whether recipe and synthesizability models retrained on registry data that include failures improve prospective success on held-out registered targets while lowering overconfident predictions.",
+        "Estimate the historical reporting rate by auditing supplementary information, theses and laboratory notebooks for synthesis attempts that are not mentioned in the published article."
+      ],
+      "data_sources": [
+        "Materials Project phase-stability entries, the source of predicted-stable inorganic targets.",
+        "Convex-hull list of the 2.2 million predicted structures from scaled graph networks, with the 736 experimentally realised entries.",
+        "Open Quantum Materials Database (OQMD) stable-compound entries from recommendation engines.",
+        "A-Lab public description and supplement listing the 58 targets and their realised outcomes.",
+        "OSF registries and ClinicalTrials.gov as templates for registry structure and outcome pre-specification."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "materials discovery",
+        "reporting bias",
+        "synthesizability",
+        "autonomous laboratory",
+        "meta-research"
+      ],
+      "bridge": "Clinical trial registration and registered reports (outcome-reporting bias)",
+      "related": [
+        "MAT-43-02",
+        "MAT-43-06"
+      ]
+    },
+    {
+      "id": "MAT-43-02",
+      "refs": [
+        "P01247",
+        "X12373",
+        "X12372",
+        "P01374",
+        "X19308",
+        "P00544",
+        "T02464"
+      ],
+      "title": "Cross-ion transport kinetics, not hull distance alone, decide which predicted stable phases can be synthesised",
+      "card_short": "Kinetics filter hull-stable candidates",
+      "card_text": "Millions of phases sit on computed convex hulls, yet only a few hundred have been made. When a target competes with a nearly degenerate phase, the product is set by how fast ions cross the transient product layer; a precursor-specific transport term should predict which candidates fail.",
+      "significance_if_true": "The convex hull is the default gatekeeper of computational materials discovery: a phase below it is treated as worth pursuing. If a large share of hull-stable phases is unreachable because a competing phase captures the precursors first, then stability screening alone misallocates experimental effort and mis-scores generative models. A transport-aware criterion would explain why some predicted compounds are made easily while others fail repeatedly, would prioritise candidates that are both stable and kinetically accessible, and would give synthesis planning the kinetic complement it lacks.",
+      "conjecture": "For precursors yielding target and competing phases close in formation energy, the product is decided by cross-ion transport coefficients of the transient product layer, not the sign of the formation-energy difference. Adding a precursor-pair-specific transport term to hull distance will reclassify a large, predictable fraction of hull-stable candidates as kinetically inaccessible.",
+      "summary": "High-throughput density-functional theory has made thermodynamic stability cheap to compute and abundant. Graph networks generated 2.2 million structures below the convex hull, 736 since realised [2], and A-Lab could not make every predicted-stable target: it realised 41 of 58 in 17 days [3]. Thermodynamic screening also misleads inside single material families. Across about 1.03 trillion candidate zeolite intergrowths, interfacial energy separated hydrothermally synthesised pairs from hypothetical ones with an area under the curve of 0.995, and the workflow rejected 99.3% of hypothetical pairs while one surviving candidate was synthesised [4]. Karan and colleagues showed in the Ba-Ti-O system that prior pairwise thermodynamics-based pathway models lack kinetic information, and that a cellular reaction model fed with machine-learning transport properties through liquid-like product layers predicted phase formation versus BaO:TiO2 ratio, time and temperature; cross-ion transport coefficients were critical for diffusion-limited selectivity [1]. Separately, an inducer that forms a favoured intermediate steered synthesis along a chosen pathway for a garnet, a perovskite and a pyrochlore [5]. The new step is to turn this insight into a screening-level rule: for a given precursor pair, estimate cross-ion transport in the likely transient product layer with a general reactive potential [6], check its reliability through cross-model agreement [7], and add the resulting score to hull distance. Confirmation would be that failed and realised A-Lab targets, or prospective competing-phase reactions, are separated better by this transport score than by hull distance.",
+      "evidence": [
+        {
+          "heading": "Hull stability leaves realisation unexplained",
+          "text": "Graph networks trained at scale proposed 2.2 million structures below the current convex hull, of which 736 had already been independently realised experimentally [2]. The A-Lab synthesised 41 novel oxides and phosphates from 58 targets chosen using large-scale ab initio phase-stability data from the Materials Project and Google DeepMind, over 17 days, and reported that its failed syntheses held actionable lessons for screening [3]. Inside one family, a non-bulk energy can prune sharply: across roughly 1.03 trillion atomistic zeolite intergrowth structures, interfacial energy classified hydrothermally synthesised pairs against the rest almost perfectly (area under the curve 0.995), rejected 99.3% of hypothetical pairs, and one hypothetical candidate that passed was realised experimentally [4]. Failures cluster where such terms were not modelled."
+        },
+        {
+          "heading": "Cross-ion diffusion sets competing-phase outcomes",
+          "text": "In the Ba-Ti-O system, known for competitive polymorphism, earlier pairwise pathway design navigated thermodynamics but lacked kinetic information, leading to poor precursor selection especially when competing phases have similar formation energies and ion diffusion matters [1]. Karan and colleagues added machine-learning-derived transport properties through liquid-like product layers to a thermodynamic cellular reaction model. It predicted phase formation as a function of BaO:TiO2 ratio, time and temperature; diffusion-thermodynamics interplay governed phase composition, and cross-ion transport coefficients were critical for diffusion-limited selectivity [1]. A complementary inducer-facilitated route used intermediates that were thermodynamically favoured to form first and kinetically preferred for the final product to make high-purity garnet, perovskite and pyrochlore oxides [5]."
+        },
+        {
+          "heading": "Potentials and uncertainty estimates for transport",
+          "text": "The transport term requires interatomic force fields that transfer across chemistries. ANI-1xnr is a general reactive machine-learning potential for condensed-phase C, H, N and O chemistry, built by automated sampling of reactions and applied without refitting to five chemically distinct systems [6]. For oxide chemistries beyond its scope, foundation potentials from different architectures are becoming comparable: projecting embeddings of seven machine-learning interatomic potentials into a common latent space preserved chemical periodicity and structural invariants, and deviations in that space flagged atypical structures and signalled physical prediction failures without ground truth [7]. Such cross-model checks could certify a computed transport coefficient before it is used to rule a candidate phase out, guarding against confident but wrong kinetic filtering."
+        }
+      ],
+      "limitations": [
+        "The cellular reaction model was validated in one ternary system, Ba-Ti-O; whether liquid-like product layers and their transport coefficients carry over to phosphates, silicates, halides or multicomponent oxides is untested.",
+        "Hull distances come from DFT with functional-dependent errors; if the real thermodynamic driving force differs from the computed one, a transport term could appear predictive simply by absorbing energy error.",
+        "A precursor pair can fail for reasons unrelated to cation transport, such as precursor volatility, crucible reactions, incomplete mixing or a product below diffraction detection limits.",
+        "Transport coefficients could be fitted only after the product is known, making the score circular; they must be computed for each precursor pair before synthesis.",
+        "In many systems the competing phase forms from amorphous or nanocrystalline precursors, not from a stable crystalline product layer, so the assumed layer may not exist in early reaction stages."
+      ],
+      "followups": [
+        "For the targets the A-Lab did not realise, compute cross-ion transport coefficients for the attempted precursor pairs and test whether they separate failed from realised targets better than hull distance does.",
+        "Assemble a prospective benchmark of at least 50 solid-state reactions with two accessible competing products, publish the product predicted by the transport score, and then synthesise.",
+        "Ask whether swapping only the precursor (oxide versus carbonate) at fixed stoichiometry flips the product in the direction predicted by the transport score."
+      ],
+      "data_sources": [
+        "Materials Project convex-hull entries and computed reaction energies for precursor pairs.",
+        "GNoME list of convex-hull structures and the 736 experimentally realised entries.",
+        "A-Lab supplement listing the 58 targets, precursors and outcomes.",
+        "Open Quantum Materials Database (OQMD) stable-compound entries.",
+        "Inorganic Crystal Structure Database (ICSD) for observed reaction products."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "solid-state synthesis",
+        "reaction kinetics",
+        "ion transport",
+        "machine-learning potentials",
+        "materials discovery"
+      ],
+      "related": [
+        "MAT-43-01"
+      ]
+    },
+    {
+      "id": "MAT-43-03",
+      "refs": [
+        "P01627",
+        "X26492",
+        "P01038",
+        "P01855",
+        "X28123",
+        "X28337"
+      ],
+      "title": "Aperiodic topology should slow water-driven hydrolysis of metal-organic frameworks, not only elastic collapse",
+      "card_short": "Aperiodic MOFs resist hydrolysis",
+      "card_text": "Ordered MOFs such as MOF-5 collapse under pressure and degrade in humid steam. Because the aperiodic TRUMOF-1 quenches cooperative elastic collapse, its non-repeating connectivity should also frustrate the cooperative water-insertion cascade that starts hydrolysis, giving durability independent of chemistry.",
+      "significance_if_true": "Hydrolytic stability limits MOFs in carbon capture, water harvesting and catalysis. Present remedies are chemical: hydrophobic linkers, high connectivity, defect elimination, or CO2 that outcompetes water. If an aperiodic, non-repeating topology suppresses hydrolysis because water insertion must propagate cooperatively through the lattice, then topology becomes an independent design axis that can be combined with any pore chemistry. The same logic would link mechanical metastability, guest-driven transformation and chemical durability into one framework.",
+      "conjecture": "In topologically aperiodic MOFs, the absence of a repeating lattice raises the barrier to concerted, lattice-wide water-insertion and ligand-displacement steps that initiate hydrolysis. TRUMOF-1 should keep its crystallinity and porosity under steam or humid acid gas that collapse its ordered congener MOF-5, after normalising for pore chemistry and crystal size.",
+      "summary": "TRUMOF-1, a zinc framework of 1,3-benzenedicarboxylate, is an atomic-scale Truchet tiling: identical zinc-containing clusters are connected uniformly but in a well-defined disordered fashion, giving a topologically aperiodic microporous network attributed to geometric frustration of the building units [2]. Variable-pressure diffraction and coarse-grained lattice dynamics showed that this aperiodicity quenches the elastic instability responsible for the pressure-induced collapse of the ordered congener MOF-5, in the same way that irregular stones prevent cooperative failure of drystone walls [1]. Hydrolytic degradation, by contrast, is normally attributed to chemistry (labile metal-linker bonds) or to defects: in MOF membranes, lattice defects enlarge pores and degrade sieving, and eliminating them yields high-connectivity membranes with angstrom-sized apertures [4]. Durable ordered materials such as CALF-20 achieve steam stability (over 450,000 cycles) and CO2 selectivity over water through pore chemistry [5]. Meanwhile, water intrusion in MOF-303 is known to be sequential: first water molecules bind polar organic linkers, then form isolated clusters, then chains of clusters, and finally a percolating water network, and tuning the first-water binding strength tunes the uptake [6]. The new claim joins these observations: if hydrolysis requires a water network or a coordinated displacement wave to propagate through neighbouring nodes, then a lattice that forbids translational repetition should raise the threshold for that propagation. Confirmation would be slower amorphisation and lower metal leaching for TRUMOF-1 than for MOF-5 at equal crystal size and surface area.",
+      "evidence": [
+        {
+          "heading": "Aperiodicity quenches cooperative collapse",
+          "text": "TRUMOF-1, [OZn4][1,3-benzenedicarboxylate]3, is a crystalline realisation of a three-dimensional Truchet tiling: a periodically arranged assembly of identical zinc-containing clusters connected uniformly in a well-defined but disordered fashion to form a topologically aperiodic microporous network, suggested to arise from geometric frustration of the building units [2]. Combining variable-pressure single-crystal X-ray diffraction with coarse-grained lattice-dynamical calculations, Meekel and colleagues compared TRUMOF-1 with its ordered congener MOF-5 and showed that the aperiodic topology quenches the elastic instability responsible for pressure-induced framework collapse in MOF-5, likening the effect to irregular stones preventing cooperative failure in drystone walls [1]."
+        },
+        {
+          "heading": "Defects and ordered pores are the vulnerable case",
+          "text": "In MOF molecular-sieving membranes, defects enlarge pores and reduce selectivity; a theoretical coordination strategy that supplies enough chemical potential to connect ligands fully to metal clusters eliminated lattice defects and produced high-connectivity membranes with angstrom-sized apertures for gas separation, water desalination and an organic-solvent azeotrope [4]. Durable ordered sorbents instead rely on chemistry: CALF-20 physisorbs CO2 preferentially over water below 40% relative humidity, shows suppression of water sorption by CO2 in competitive separations corroborated by modelling, and is durable to steam over more than 450,000 cycles and to wet acid gases [5]. Ordered frameworks can therefore be made durable, but through specific chemistry or defect control; topology has not been used as the stabilising variable."
+        },
+        {
+          "heading": "Water enters as a growing, cooperative network",
+          "text": "Single-crystal diffraction and DFT for the water-harvesting framework MOF-303 resolved the water-filling sequence: the first water molecules bind strongly to the polar organic linkers, additional molecules then form isolated clusters, then chains of clusters, and finally a water network [6]. Multivariate modification of the linkers changed the binding strength of the first water molecules and tuned regeneration temperature and enthalpy without loss of capacity or stability [6]. If a network or a chain of adjacent water sites is a prerequisite for the collective steps of hydrolysis, water filling is a cooperative process with a threshold, and disrupting spatial periodicity should raise it. The guest-switchable disorder states of DUT-8(Ni), in which guest exchange reversibly switches between configurationally distinct disordered frameworks [3], show that topologically disordered variants can be prepared and addressed experimentally."
+        }
+      ],
+      "limitations": [
+        "TRUMOF-1 and MOF-5 differ in linker geometry (1,3- versus 1,4-benzenedicarboxylate) and cluster packing, so any stability difference could come from chemistry rather than from topology; isoreticular or solid-solution controls are needed.",
+        "Aperiodicity may create a broader distribution of local environments, including strained or under-coordinated nodes that hydrolyse faster, so the net effect could be negative.",
+        "Elastic collapse is a collective mechanical instability, whereas hydrolysis may begin as a local molecular attack at a single node, in which case translational disorder would matter little.",
+        "Observed durability can be confounded by crystal size, surface area, defect density and trace water or acid in the test, all of which vary between reported syntheses.",
+        "Hydrolysis products or surface barriers may passivate the aperiodic crystal and create an apparent slowdown unrelated to lattice topology."
+      ],
+      "followups": [
+        "Measure hydrolysis rates for TRUMOF-1 and MOF-5 powders matched in crystal size and surface area under controlled steam and humid acid gas, tracking amorphisation and metal leaching.",
+        "Compute water-insertion free energies and the site-percolation threshold of hydrogen-bonded water networks in ordered and aperiodic zinc-benzenedicarboxylate models.",
+        "Test whether other disordered or Truchet-tile MOFs and the guest-switchable disordered states of DUT-8(Ni) show the same durability ordering."
+      ],
+      "data_sources": [
+        "Cambridge Structural Database entries for TRUMOF-1, MOF-5 and DUT-8(Ni) phases.",
+        "CoRE MOF structural database for computed water-stability screening.",
+        "NIST/ARPA-E adsorbent isotherm database for water uptake comparisons.",
+        "Published variable-pressure diffraction data for TRUMOF-1 and MOF-5."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "metal-organic frameworks",
+        "hydrolytic stability",
+        "aperiodic topology",
+        "framework collapse",
+        "disorder"
+      ],
+      "related": [
+        "MAT-43-04",
+        "MAT-43-08"
+      ]
+    },
+    {
+      "id": "MAT-43-04",
+      "refs": [
+        "P00119",
+        "X19594",
+        "P01038",
+        "X05156",
+        "X06286",
+        "X07733"
+      ],
+      "title": "Guest-labile gate clusters turn blocked MOF apertures into donor-selective molecular gates",
+      "card_short": "Coordination-gated MOF selectivity",
+      "card_text": "A MOF with apertures fully blocked by potassium-ion clusters still passes methanol, because the guest reorganises the cluster's coordination bonds, separating methanol from dimethyl carbonate with selectivity above 3,300. Access thus tracks bond reconfiguration: donor strength, not size, should rank permeants.",
+      "significance_if_true": "Molecular separations have been designed around size exclusion, yet many industrial azeotropes and close-boiling pairs are hard to separate because their molecules differ little in size. If a blocked aperture can open transiently only for a guest that can reconstitute the gate's coordination bonds, then chemical donor strength becomes a usable handle for selectivity, and transport is governed by gate reconfiguration rather than by pore diameter. This would widen the design space for membranes and sorbents and connect the cooperative flexibility seen in breathing MOFs to chemical recognition.",
+      "conjecture": "When a MOF aperture is blocked by a metal-ion cluster, a guest passes only if it can transiently reconstitute the gate's coordination bonds; among similarly sized guests, permeation should track donor strength and gate-reconfiguration energy, not aperture diameter. The potassium-cluster gate separating methanol from dimethyl carbonate should extend to other alcohol-carbonate pairs in that order.",
+      "summary": "Molecular sieving in MOFs normally relies on a static aperture between a guest and a pore window. A 2026 study broke that picture: an ionic MOF with tetrahedral potassium-ion clusters as pore gates completely blocks its aperture, yet methanol still passes by selectively reconstituting coordination bonds and cooperatively deforming the cluster, giving a methanol/dimethyl carbonate selectivity above 3,300 and single-pass dimethyl carbonate purity above 99.9999% from an equimolar azeotrope [1]. Related observations show that framework response to guests is common: Flex-Cd-MOF-3 adapts cooperatively with propane, which swells and shrinks the pore differently from rigid propylene and gives phase-switchable propylene/propane selectivity [2]; DUT-8(Ni) switches reversibly between disorder states on guest exchange [3]; thin-film MOFs with two distinct pore windows can show interpore diffusion orthogonal to the concentration gradient [4]; and even a fluorinated MOF with no solvent-accessible voids takes up oxygen in a dissolution-like manner [5]. Photo-responsive nanosheets, in turn, show interlayer spacing can be tuned after synthesis [6]. The new conjecture is that such gating is not a one-off: the gate behaves as a chemical filter whose open state is a transient coordination complex with the guest. If true, the activation energy for permeation should scale with the guest-gate binding strength, so a single gate material should separate pairs whose members differ in donor chemistry, and the selectivity order across probes should follow that energy.",
+      "evidence": [
+        {
+          "heading": "A blocked aperture that opens only for methanol",
+          "text": "Zhou and colleagues designed an ionic MOF with tetrahedral potassium-ion clusters as pore gates to break the methanol/dimethyl carbonate azeotrope, a bottleneck for battery-grade dimethyl carbonate [1]. The ion cluster completely blocks the pore aperture, yet the framework permits methanol transport through selective coordination-bond reconstitution and cooperative deformation of the cluster. The resulting methanol/dimethyl carbonate selectivity exceeds 3,300 and produces dimethyl carbonate above 99.9999% purity in a single adsorption from an equimolar azeotropic mixture [1]. The authors describe this as a guest-binding counterion-cluster gating mechanism different from conventional sieving of individual ions, which implies that the discriminating step is chemical bond reorganisation at the gate rather than a size cut-off."
+        },
+        {
+          "heading": "Guests reshape frameworks cooperatively",
+          "text": "Flexible frameworks respond to specific guests with collective motions. In Flex-Cd-MOF-3, a descendant of Flex-Cd-MOF-2 with more rigid and functionalised linkers, propane and the framework undergo mutually beneficial conformational changes that are not possible with rigid propylene; the distinct interactions lead to pore swelling and shrinking at different pressures and switchable propylene/propane selectivity [2]. In DUT-8(Ni), nonlinear linkers arrange nickel paddle-wheel clusters into closed loops of different local symmetry that propagate as complex tilings, and guest exchange reversibly switches between configurationally distinct disordered states [3]. These systems show that transport and adsorption can be governed by the kinetics of a guest-specific structural transition of the host, exactly the regime in which donor strength should matter."
+        },
+        {
+          "heading": "Pathways without static open pores exist",
+          "text": "Transport in porous films need not follow a straight, open channel. In a model MOF with two chemically and geometrically distinct pore windows oriented by epitaxial layer-by-layer growth, mass uptake was governed by interpore diffusion orthogonal to the concentration gradient, and chemical carving of the pores accelerated interpore transport and kinetic diffusion selectivity [4]. PFAC-2, a MOF with pores densely filled with perfluoroalkyl chains and no solvent-accessible voids, still captures oxygen without changing its framework structure, in a dissolution-like process that is selective for oxygen over argon [5]. Photo-responsive azobenzene-functionalised NUS-8 nanosheets show that interlayer spacing can be switched after synthesis [6]. Pores with no permanently open channel can therefore still be selective, supporting the plausibility of gated transport."
+        }
+      ],
+      "limitations": [
+        "In a polycrystalline membrane, methanol may diffuse through grain boundaries or defects rather than through the gated aperture; single-crystal uptake measurements are needed to exclude this.",
+        "The tetrahedral potassium-ion cluster gate is a specific ionic motif; whether neutral MOFs can host similarly labile gates is unknown.",
+        "Water is a strong donor and could compete for the gate; humid feeds could both poison the gate and hydrolyse the framework, so practical selectivity may differ from dry measurements.",
+        "Donor strength co-varies with molecular size, polarisability and boiling point in the alcohol-carbonate series; probe molecules matched in size and volatility but differing in donor strength are required to isolate the mechanism.",
+        "Preferential uptake under static conditions does not guarantee kinetic selectivity in a flowing mixture; the azeotrope break could depend on column design."
+      ],
+      "followups": [
+        "Measure single-component and mixture uptake kinetics and permeation activation energies for a donor-graded series of probes of similar size, such as methanol, ethanol, acetonitrile, acetone and dimethyl carbonate, on the potassium-cluster gate MOF.",
+        "Test whether ethanol/diethyl carbonate or butanol/dibutyl carbonate azeotropes are broken with the predicted selectivity order.",
+        "Compute minimum-energy paths for gate opening with different guests bound to the cluster using DFT or machine-learning potentials and compare barriers with measured activation energies."
+      ],
+      "data_sources": [
+        "Cambridge Structural Database entries for the potassium-cluster gate MOF, Flex-Cd-MOF-3 and DUT-8(Ni) phases.",
+        "CoRE MOF database of computed framework structures for candidate gate motifs.",
+        "NIST/ARPA-E adsorbent isotherm database for single-component and mixture isotherms."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "metal-organic frameworks",
+        "molecular separation",
+        "gate opening",
+        "azeotrope",
+        "cooperative flexibility"
+      ],
+      "related": [
+        "MAT-43-03",
+        "MAT-43-08"
+      ]
+    },
+    {
+      "id": "MAT-43-05",
+      "refs": [
+        "X28302",
+        "P00426",
+        "P01177",
+        "P00111",
+        "X06878",
+        "X12373",
+        "P01393",
+        "K00195"
+      ],
+      "title": "Hybrid MOF glasses can stabilize hull-adjacent predicted phases as nanocrystal composites",
+      "card_short": "MOF glass as stabilizer for predicted phases",
+      "card_text": "Lead halide perovskites were stabilized in MOF glasses, and flux-assisted melting now extends hybrid glasses to non-meltable carboxylate MOFs. Sintering hull-adjacent predicted compounds into such a glass should slow their conversion to competing phases, opening a route to realise predicted metastable materials.",
+      "significance_if_true": "Computational prediction has produced millions of near-hull and metastable inorganic structures, but many can be made only as transient intermediates that relax into competing phases. A general, chemically tunable matrix that slows that relaxation would let such compounds be isolated and characterised, turning predictions into materials. Hybrid MOF glasses are attractive matrices because their melting temperature, porosity and composition can now be adjusted and because they have already been shown to stabilise a notoriously unstable semiconductor family.",
+      "conjecture": "Liquid-phase sintering of a hull-adjacent predicted compound into a melt-quenchable MOF glass, including flux-enabled carboxylate glasses, will suppress conversion to competing stable phases during synthesis and storage compared with bulk synthesis. The retained fraction of the predicted phase should rise with the viscosity of the glass at the processing temperature.",
+      "summary": "Hybrid glasses obtained by melt-quenching coordination polymers and MOFs form a fourth category of glass chemistry with tunable structure [2]. A landmark demonstration showed that lead halide perovskites could be stabilised as nonequilibrium phases by liquid-phase sintering with MOF glasses: the glass matrix passivated surface defects, preserved bright narrow-band photoluminescence, protected the composite against water, organic solvents, heat, light, air and humidity, and sequestered lead [1]. At the time, that route was limited to the few MOFs that melt cleanly. Two recent advances remove that limit: flux-mediated ligand exchange with 1,10-phenanthroline lowers glass transition temperatures and was extended to otherwise non-meltable carboxylate-based MOFs [3], and alkali-ion modifiers tune glass transition temperature, fragility and porosity of ZIF glasses [4]; topology engineering has also kept large-ring porosity in MOF glasses [5]. In parallel, computational prediction has exploded: 2.2 million structures below the convex hull [6], and a constrained generative model produced ten million inorganic compounds with Archimedean and Lieb lattices, more than 10% passing multistage stability screening, with DFT on 26,000 showing 53% structural stability and only two materials synthesised [7]. The new proposal is to use the glass as a kinetic trap for these predicted phases, generalising the perovskite success. Confirmation would be higher retention of a predicted hull-adjacent phase after equal thermal treatment in glass than in bulk.",
+      "evidence": [
+        {
+          "heading": "MOF glass stabilises a nonequilibrium semiconductor",
+          "text": "Lead halide perovskites suffer from polymorphism, instability to polar solvents, phase segregation and lead leaching. Hou and colleagues fabricated scalable composites by liquid-phase sintering of lead halide perovskites with MOF glasses; the glass acted as a matrix that stabilised nonequilibrium perovskite phases through interfacial interactions, passivated surface defects, and gave bright narrow-band photoluminescence suitable for white light-emitting diodes [1]. The composites were stable against immersion in water and organic solvents and against heat, light, air and ambient humidity, and showed lead self-sequestration [1]. Compositional engineering had shown that an otherwise unstable phase, formamidinium lead iodide, can be stabilised by methylammonium lead bromide, reaching more than 18% power conversion efficiency [8]. A surrounding phase can therefore change which polymorph survives."
+        },
+        {
+          "heading": "The glass toolbox is now broad and tunable",
+          "text": "Three recent results make the matrix adaptable. First, 1,10-phenanthroline acts as an organic flux that lowers the glass transition temperature of selected MOFs, induces ligand exchange during melting, and was extended to otherwise non-meltable carboxylate-based MOFs, enabling control over local coordination and global topology [3]. Second, Li(bim) and Na(bim) act as glass modifiers of ZIF-62: increasing Na(bim) content gave a systematic decrease in glass transition temperature and increased fragility, heat capacity and density, and extraction of the modifier by water treatment increased porosity [4]. Third, topology engineering preserved large 12-membered-ring pores in melt-quenched ZIF glasses, including an agAFI glass membrane with CO2 permeance of 3.7 x 10^4 GPU and CO2/N2 selectivity of 14.8 [5]. The glass matrix can be tuned in thermal, chemical and porosity terms to suit a target compound."
+        },
+        {
+          "heading": "A large supply of predicted phases needs matrices",
+          "text": "Deep-learning screening has produced an order-of-magnitude expansion of known stable inorganic crystals, with 2.2 million structures below the convex hull [6]. A diffusion-based generative model constrained to honeycomb, kagome and related lattices generated ten million inorganic compounds, more than 10% of which passed multistage stability screening; DFT was run on 26,000 candidates with over 95% convergence and 53% structural stability, and only two predicted materials, TiPd0.22Bi0.88 and Ti0.5Pd1.5Sb, were synthesised and characterised [7]. Thousands of near-hull or metastable predictions will never be made in bulk if they transform rapidly into competing phases. A chemically inert, tunable glass that slows nucleation and growth of those competitors offers a general way to isolate them, testable by the same diffraction-based phase analysis used for the perovskite composites."
+        }
+      ],
+      "limitations": [
+        "Glass processing temperatures may exceed the temperature at which the metastable guest converts, so the glass must be processed low enough without reacting with the guest.",
+        "Fluxes and modifiers such as phenanthroline or alkali benzimidazolates are coordinating species that could chemically attack the guest or change its composition rather than merely confine it.",
+        "Retention may simply reflect encapsulation of coarse grains with little contact; dissolution or grazing-incidence probes are needed to show the predicted phase is really stabilised, not just physically separated.",
+        "The amounts isolated in a glass are likely small, which limits bulk property measurement and device fabrication.",
+        "If the predicted phase transforms only above the glass transition, a rise in retention with glass viscosity would be trivially explained by slower guest diffusion rather than any specific interfacial stabilisation."
+      ],
+      "followups": [
+        "Select a set of hull-adjacent predicted compounds, process half in a MOF glass and half as bulk powders at the same temperature-time profile, and quantify retention by Rietveld analysis or synchrotron total scattering.",
+        "Vary glass transition temperature and viscosity through modifier loading and flux amount and test whether retention of the predicted phase tracks the glass viscosity.",
+        "Check whether flux-enabled carboxylate glasses stabilise predicted halides and oxides without ligand exchange altering the guest composition."
+      ],
+      "data_sources": [
+        "Materials Project convex-hull entries with small energy-above-hull distances.",
+        "GNoME list of 2.2 million predicted stable structures.",
+        "SCIGEN generated structures with honeycomb, kagome and related lattices.",
+        "Cambridge Structural Database entries for melt-quenched MOF glasses such as ZIF-62, ZIF-C and agAFI glasses."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "MOF glasses",
+        "metastable phases",
+        "materials discovery",
+        "confinement",
+        "synthesis"
+      ],
+      "related": [
+        "MAT-43-01",
+        "MAT-43-02"
+      ]
+    },
+    {
+      "id": "MAT-43-06",
+      "refs": [
+        "P01764",
+        "X26890",
+        "X16058",
+        "P02783",
+        "X03472",
+        "T03727",
+        "T00362",
+        "T01674",
+        "X14616"
+      ],
+      "title": "Pick-and-validate active learning from protein engineering can close the synthesis loop for inorganic solids",
+      "card_short": "Pick-and-validate for synthesis",
+      "card_text": "Protein engineers reach the top 1% of combinatorial libraries with a few rounds of about a dozen assays guided by a zero-shot prior; inorganic synthesis has not adopted this low-N regime. Four rounds of 12 to 24 model-selected syntheses should recover most of the top 1% of compositions, beating one-shot selection.",
+      "significance_if_true": "Finding a top-performing composition in a large inorganic space currently needs either many experiments or very accurate simulation. Protein engineering has already shown that a strong prior plus a handful of feedback rounds can replace brute-force screening. If the same regime transfers to solids, thousands of computationally generated candidate lists could be triaged with small, inexpensive experimental campaigns, and autonomous synthesis laboratories could be used with round sizes chosen by design rather than by throughput.",
+      "conjecture": "Given an inorganic composition space of 10^3 to 10^4 candidates scored by a pretrained prior, four rounds of synthesising and characterising 12 to 24 model-selected compositions will recover the majority of the true top 1% and will outperform both one-shot selection of the top 48 candidates and random sampling at equal total budget. Two rounds of 24 should approach four rounds of 12.",
+      "summary": "Materials discovery faces an asymmetry: simulation and language models rank candidates in the millions, whereas each synthesis and characterisation is slow. Materials active-learning campaigns have succeeded with compact totals: 17 new alloys characterised out of millions gave two high-entropy Invar alloys with near-zero thermal expansion [2]; Bayesian optimization in an eight-dimensional polyelemental space produced 18 heterojunction nanomaterials [3]; 286 training films and 14 active-learning loops produced 135 all-natural nanocomposites [4]; small-data active learning found a four-metal perovskite oxide with intrinsic overpotential of 391 mV at 10 mA cm-2oxide [1]; and Pareto-dominance active learning reduced the polymers needed to reconstruct a Pareto front [5]. None deliberately used the small-round protocol developed for proteins. There, as few as 24 assayed mutants built a virtual fitness landscape used to screen ten million sequences, and top candidates from a single round were as active as variants from earlier high-throughput efforts [6]. A follow-up formalised low-N pick-and-validate: four rounds of 12 variants achieved up to 92.6% accuracy in selecting the true top 1% of combinatorial libraries, and two rounds of 24 also worked [7]. In small-molecule screening, a model trained on about two million compounds improved the hit rate 90-fold on a virtual library of more than 1.4 billion [8], and hierarchical synthon-based screening of over 11 billion compounds gave a 33% hit rate [9]. The conjecture is that this protocol transfers to inorganic solids; a prospective head-to-head campaign on a library with measurable ground truth would confirm it.",
+      "evidence": [
+        {
+          "heading": "Materials active learning succeeds with small totals",
+          "text": "An active-learning closed loop combining machine learning, DFT, thermodynamic calculations and experiments processed and characterised 17 new alloys out of millions of possible compositions and identified two high-entropy Invar alloys with thermal expansion coefficients around 2 x 10^-6 per kelvin at 300 kelvin [2]. A closed-loop Bayesian campaign in an eight-dimensional space of Au, Ag, Cu, Co, Ni, Pd, Sn and Pt guided the synthesis of 18 heterojunction nanomaterials [3]. A robotic workflow prepared 286 films to train a classifier, then ran 14 active-learning loops to make 135 all-natural nanocomposites [4]. Active learning on a small perovskite-oxide dataset supplemented by structural characterisation found a four-metal catalyst with intrinsic overpotential of 391 mV at 10 mA cm-2oxide [1], and Pareto-dominance active learning cut the number of polymers evaluated to recover a Pareto front [5]."
+        },
+        {
+          "heading": "The low-N pick-and-validate protocol in proteins",
+          "text": "Biswas and colleagues showed that as few as 24 functionally assayed mutant sequences could train an accurate virtual fitness landscape and screen ten million sequences by in silico directed evolution; for two unrelated proteins, GFP and TEM-1 beta-lactamase, top candidates from a single round were diverse and as active as engineered mutants from earlier high-throughput efforts, and a learned latent representation of unnaturalness steered search away from nonfunctional regions [6]. Chu and colleagues then integrated zero-shot prediction with multi-round sampling so that each round experiments on only a few predicted top variants: four rounds of 12 variants gave the best accuracy, up to 92.6%, for selecting the true top 1% of combinatorial mutant libraries, two rounds of 24 worked almost as well, and the approach found high-performance variants from several protein families including CRISPR genome editors [7]."
+        },
+        {
+          "heading": "Learn a prior once, then screen billions cheaply",
+          "text": "In antibacterial discovery, a deep-learning model trained on a high-throughput screen of about two million small molecules was used to screen more than 1.4 billion synthetically accessible compounds; 82 showed activity on the training strain, a 90-fold improved hit rate over the high-throughput experiment used for training, with many candidates dissimilar to known antibiotics and with validated targets [8]. In structure-based ligand discovery, V-SYNTHES first identified the best scaffold-synthon seeds and then elaborated them, docking less than 0.1% of an 11-billion-compound REAL Space library; chemical synthesis and testing gave a 33% hit rate including 14 submicromolar ligands and a best inhibitory constant of 0.9 nM [9]. Both results show that a pretrained prior plus staged enumeration converts a huge candidate space into few experiments; the materials version is the same logic with stability or activity models in place of docking."
+        }
+      ],
+      "limitations": [
+        "Protein fitness landscapes are built from point mutations around one parent and are relatively smooth, whereas inorganic synthesis outcomes can be discontinuous (a phase forms or it does not) and multi-step, which may make 12 to 24 points too sparse per round.",
+        "Each inorganic experiment costs far more than a typical protein assay and requires structural characterisation, adding noise in phase purity and yield that lowers the effective sample size.",
+        "A zero-shot prior must be good enough; if the pretrained model is systematically wrong for a new chemistry class, pick-and-validate will reinforce it rather than correct it, because only top candidates are tested.",
+        "There may be no measurable continuous property in a given library (for example, a binary phase-formation label), making top-1% selection ill-defined; activity often requires device fabrication with additional variance.",
+        "The true top 1% is unavailable outside simulations, so retrospective benchmarks can overstate the advantage."
+      ],
+      "followups": [
+        "Run a prospective comparison on a library with known ground truth, such as a solid-solution oxide series for oxygen evolution: hold out 90% of compositions and compare four rounds of 12, two rounds of 24, one-shot 48 and random 48.",
+        "Test whether adding a zero-shot prior from a foundation machine-learning potential reduces round-1 synthesis failures and narrows the initial candidate set.",
+        "Extend the design to multi-objective pick-and-validate (activity plus stability) and test whether the protocol covers the Pareto front as well as single-objective optima."
+      ],
+      "data_sources": [
+        "Materials Project and OQMD computed-formation-energy libraries as priors and candidate spaces.",
+        "GNoME list of predicted stable structures as a candidate pool.",
+        "Published high-entropy alloy data from the active-learning Invar study.",
+        "Published perovskite oxide oxygen-evolution activity datasets."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "active learning",
+        "materials discovery",
+        "small-data learning",
+        "protein engineering",
+        "screening"
+      ],
+      "bridge": "Protein engineering low-N pick-and-validate active learning; drug virtual screening",
+      "related": [
+        "MAT-43-01",
+        "MAT-43-02"
+      ]
+    },
+    {
+      "id": "MAT-43-07",
+      "refs": [
+        "X16148",
+        "X15250",
+        "P00344",
+        "X16562",
+        "P01346",
+        "P01764",
+        "P01235",
+        "K00183"
+      ],
+      "title": "Operando reconstruction, not bulk descriptors, sets oxygen-evolution activity once the redox onset is crossed",
+      "card_short": "Pre-catalyst versus active state",
+      "card_text": "Catalyst databases label materials by the as-made phase, yet operando studies show Ni- and Co-based catalysts transform into oxyhydroxides before turnover. For candidates whose metal redox onset lies below the operating potential, activity should track the reconstructed surface, and bulk descriptors fail.",
+      "significance_if_true": "Descriptor-based screening and volcano plots built on bulk oxides underpin much of electrocatalyst design and populate public materials databases. If the working surface of most active transition-metal catalysts is a reconstructed oxyhydroxide, then bulk descriptors are proxies of limited validity, and databases rank candidates for the wrong reason. The claim identifies a measurable boundary: which catalysts remain intact and which reconstruct. It also explains why descriptor success and failure coexist across families without discarding either the theory or the operando evidence.",
+      "conjecture": "For oxygen-evolution catalysts whose metal redox and reconstruction onset lies negative of the operating potential, steady-state activity is set by the reconstructed surface and is uncorrelated with descriptors computed for the as-synthesised bulk. Bulk-composition descriptor models therefore predict activity across a mixed catalyst series only for the subset that remains intact at the operating potential.",
+      "summary": "Descriptors computed for bulk oxides, such as the binding strength of reaction intermediates, are the basis of modern electrocatalyst design [8]. Yet operando measurements repeatedly find that the active material differs from the material placed in the cell. Conductive Ni-based MOF hollow prisms transform successively from the pristine MOF to a beta-Ni(OH)2 analogue and then to gamma-NiOOH during oxygen evolution; the post-formed gamma-NiOOH has an overpotential of 306 mV at 10 mA cm-2 [1]. Single-crystal beta-Co(OH)2 platelets swell at pre-catalytic voltages to an alpha-CoO2H1.5.0.5H2O-like phase, then contract on oxygen evolution to beta-CoOOH with Co3+; current is restricted mainly to edge facets and Tafel behaviour tracks local edge Co3+ [2]. Operando X-ray absorption has tied the pH dependence of cobalt catalysts to interfacial cobalt oxidation and the flat-band potential [3]. Even in barium-containing perovskites, segregated BaO and BaO2 carry oxygen activation and are more active than the B-site [4]. Descriptor screening has nevertheless succeeded for classes that do not reconstruct in this way, such as tensile-strained Pt{111} nanosheets on PdHx [5], and active learning over perovskite oxides has found a four-metal oxide with intrinsic overpotential of 391 mV at 10 mA cm-2oxide [6,7]. The conjecture resolves this tension with a hidden variable, whether the reconstruction onset lies below the working potential: bulk descriptors should hold only for intact catalysts, with reconstructed-surface descriptors taking over above onset. Confirmation would be a paired dataset where bulk descriptor correlation vanishes for reconstructing catalysts but holds for intact ones.",
+      "evidence": [
+        {
+          "heading": "Catalysts that turn over differ from those loaded",
+          "text": "Br-confined conductive Ni-based MOF hollow prisms were followed by operando X-ray absorption fine structure during oxygen evolution. The pristine MOF transformed successively to a beta-Ni(OH)2 analogue and then to a gamma-NiOOH phase; the post-formed gamma-NiOOH analogue gave an overpotential of 306 mV at 10 mA cm-2 and a turnover frequency of 0.051 s-1 at an overpotential of 300 mV, and DFT attributed the activity to strong Br-Ni electronic coupling accelerating formation of the key oxygen intermediate [1]. In cobalt hydroxide platelets, correlative operando microscopy showed swelling at pre-catalytic voltages to an alpha-CoO2H1.5.0.5H2O-like phase (cobalt +2.5) and contraction to beta-CoOOH with Co3+ on oxygen evolution; current was restricted mainly to edge facets and Tafel behaviour correlated with local Co3+ concentration at those edges [2]."
+        },
+        {
+          "heading": "Reconstruction depends on pH and extends beyond oxides",
+          "text": "Tracking cobalt oxidation by operando X-ray absorption spectroscopy across pH-directed interfaces linked cobalt redox dynamics and the flat-band potential to oxygen-evolution activity: alkaline conditions gave a low flat-band potential and a low-potential redox transformation favouring surface reconstruction, whereas neutral and acidic conditions shifted the transformation anodically and increased overpotential [3]. In barium-containing perovskites, surface-segregated BaO and BaO2 were directly observed participating in oxygen activation through formation and decomposition of BaO2; introducing barium oxides raised catalytic activity tens of times, and BaO for reduction and BaO2 for evolution were more active than the B-site [4]. The active phase is thus not guaranteed by nominal composition."
+        },
+        {
+          "heading": "Where bulk descriptors do succeed",
+          "text": "The descriptor framework was built by relating theoretical intermediate binding energies to measured performance across water, hydrogen and oxygen reactions and extending the same principles to peroxide production, CO2 reduction and nitrogen reduction [8]. It still succeeds where the designed surface is the working one: a modified volcano plot guided Pt nanosheets on PdHx nanosheets whose tensile-strained Pt{111} facets reached a specific activity of 1.71 mA cm-2 at 0.95 V versus RHE, 49-fold above Pt/C, with peak power density of 1.67 W cm-2 at a cathode loading of 10 micrograms of platinum-group metals per square centimetre [5]. Data-driven models over perovskite oxides [6] and cross-material co-descriptors predicting activity for single-atom catalysts on perovskite oxides [7] likewise report success from bulk or nominal compositions, defining the regime the conjecture reinterprets."
+        }
+      ],
+      "limitations": [
+        "Reconstruction is often partial; the residual bulk could still correlate with activity if it templates the reconstructed layer, so correlation with bulk descriptors would not by itself refute the hypothesis.",
+        "Activity normalisation is uncertain: differences attributed to reconstructed edge sites may reflect electrochemically active surface area, loading or conductivity artefacts.",
+        "Most operando evidence concerns hydroxides and MOFs in alkaline media; in acidic polymer-electrolyte cells dissolution and redeposition dominate, and the onset argument may not apply.",
+        "Mixed-metal oxides differ in reconstruction extent from single-metal ones; a mixed series can show high correlation with bulk descriptors purely because bulk stability and reconstruction potential share the same features.",
+        "The boundary statement risks circularity if the reconstruction onset is only inferred from activity itself; an independent electrochemical or spectroscopic measure is required."
+      ],
+      "followups": [
+        "Assemble a paired dataset of at least 15 to 20 nickel, cobalt and iron catalysts with as-made and operando surface characterisation and activity normalised to active-site count; test whether bulk descriptors lose predictive power for catalysts whose onset lies below the working potential.",
+        "Use pH as an experimental knob: predict and test whether the activity ranking of two catalysts reverses when pH moves the cobalt redox onset across the working potential.",
+        "Prospectively select a candidate with a poor bulk descriptor but a favourable reconstruction potential and compare its measured activity with a bulk-descriptor champion."
+      ],
+      "data_sources": [
+        "Materials Project electrode stability, convex-hull and electronic-structure entries for oxide catalysts.",
+        "CATAPP adsorption-energy database for oxygen-evolution intermediates.",
+        "Inorganic Crystal Structure Database (ICSD) structures of as-made catalysts and reconstructed oxyhydroxides.",
+        "Published operando X-ray absorption and microscopy datasets for nickel and cobalt oxygen-evolution catalysts."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "electrocatalysis",
+        "oxygen evolution",
+        "operando spectroscopy",
+        "surface reconstruction",
+        "descriptor screening"
+      ],
+      "related": [
+        "MAT-43-09"
+      ]
+    },
+    {
+      "id": "MAT-43-08",
+      "refs": [
+        "P00288",
+        "X28337",
+        "X28123",
+        "P01579",
+        "P01950",
+        "X06286"
+      ],
+      "title": "Humidity failure of CO2 sorbents is set by whether first water sites percolate, not by average hydrophilicity",
+      "card_short": "Water-site percolation in CO2 sorbents",
+      "card_text": "Water uptake in porous sorbents starts at isolated polar sites, then clusters, chains and a pore-filling network. Whether a CO2 sorbent resists humidity should depend on whether its strongest water sites are dense enough to percolate: strong but isolated sites should keep capacity in wet gas without hydrophobicity.",
+      "significance_if_true": "Capturing CO2 from flue gas or air competes with water vapour, which is usually present in vast excess and binds more strongly to most polar sites. Current remedies are to make pores hydrophobic or to rely on specific chemistry. If humidity resistance is governed by the spatial connectivity of strong water-binding sites, then site spacing and occupancy become design variables alongside binding enthalpy, and existing sorbents could be improved by diluting or isolating their strongest water sites without making the pore less hospitable to CO2.",
+      "conjecture": "In microporous CO2 sorbents, humid capture fails when the strongest water-binding sites are close enough to form a hydrogen-bonded network that percolates across the pore, and succeeds when those sites are strong but spatially isolated. At matched mean water binding enthalpy, water uptake at low relative humidity should be a threshold function of site-percolation probability, not of mean hydrophilicity.",
+      "summary": "Polar water molecules bind more strongly than non-polar CO2 to most porous solids, a barrier for both flue-gas and direct-air capture [1]. Computational screening of 27,446 molecular fragments against CO2 and water found that most favour water, while bent, clip-like aromatic molecules can show reverse selectivity because several weak pi-pi contacts with CO2 outweigh fewer but stronger dipole-pi contacts with water; molecular prisms designed this way kept their CO2 capacity at high relative humidity [1]. A leading ordered sorbent, CALF-20, is selective for CO2 over water below 40% relative humidity, suppresses water sorption in the presence of CO2, and survives steam for more than 450,000 cycles [3]. These successes are explained by chemistry and binding energy. Yet water filling is known to be structured: in MOF-303 the first water molecules bind strongly to polar organic linkers, additional molecules form isolated clusters, then chains of clusters, and finally a water network, and multivariate tuning of the first-water binding strength tunes uptake and regeneration enthalpy [2]. That sequence is a percolation process: clusters must connect before the pore fills. The new conjecture is that the threshold is set by the spatial arrangement of the strongest sites, not only their enthalpy. Confirmation would be an isostructural series in which diluting strong water-binding sites, so that they cannot connect, delays water uptake to higher humidity without lowering dry CO2 capacity.",
+      "evidence": [
+        {
+          "heading": "Water fills a pore through a sequence of clusters and chains",
+          "text": "Extensive single-crystal X-ray diffraction and density-functional calculations for the water-harvesting MOF-303 resolved the water-filling sequence: the first water molecules bind strongly to the polar organic linkers, followed by additional molecules that form isolated clusters, then chains of clusters, and finally a water network [2]. Guided by this picture, the authors used a multivariate approach to modify the pores and precisely modulate the binding strength of the first water molecules, which changed the uptake profile, regeneration temperature and enthalpy without compromising capacity or stability [2]. Because each stage connects previously isolated water clusters, the onset of pore filling has the structure of a percolation threshold in which site occupancy and site connectivity are both variables."
+        },
+        {
+          "heading": "Humidity resistance has been built from chemistry",
+          "text": "Most molecules bind water more strongly than CO2. A bottom-up computational workflow calculated binding energies of 27,446 diverse molecular fragments with both CO2 and water and found that bent, clip-like aromatic molecules can invert this preference by making multiple weak pi-pi interactions with CO2 that surpass stronger but less numerous dipole-pi interactions with water; two water- and acid-stable prisms with triangular and square geometries were synthesised, and their CO2 capture capacity was unaffected by high relative humidity, surpassing benchmark commercial porous materials [1]. CALF-20 physisorbs CO2 preferentially below 40% relative humidity and shows suppression of water sorption by CO2 in competitive separations corroborated by modelling, with durability to steam over more than 450,000 cycles [3]. Both routes alter site binding energies rather than the arrangement of sites."
+        },
+        {
+          "heading": "Site geometry and heat management shape performance",
+          "text": "Site-level decoration can protect adsorption under moist air: MIL-125 with single-atom metal centres on structural defects adsorbed 7.63 mmol g-1 of benzene at 1.2 mbar and 5.33 mmol g-1 at 0.12 mbar, and breakthrough experiments removed trace benzene from 5 to below 0.5 ppm from air even after exposure to moisture [4]. Regeneration energetics also depend on the sorbent heat capacity, which a data-science model trained on DFT predicted for zeolites, MOFs and COFs; for a temperature-swing process capturing CO2 from coal flue gas, using the correct heat capacity reduced the heat requirement by as much as a factor of two for some materials [5]. And PFAC-2, a MOF with no solvent-accessible voids, captures O2 by adsorptive dissolution and separates O2 from Ar [6], showing that spatial packing of functional groups, not only summed affinities, controls what enters a pore."
+        }
+      ],
+      "limitations": [
+        "Water uptake near saturation can be driven by capillary condensation set by pore-size distribution, which would obscure any percolation threshold set by site connectivity.",
+        "It is hard to vary the spatial arrangement of binding sites while holding average binding enthalpy and porosity fixed; any isostructural dilution also changes pore volume and CO2 affinity.",
+        "The strongest water sites may be framework defects or surface groups that vary between batches, adding noise that looks like a site-density effect.",
+        "CO2 and water compete dynamically; CALF-20 shows water sorption suppressed by CO2, which static percolation of water sites alone does not capture.",
+        "Trace acidic gases (SO2, NOx) and high temperature may degrade the framework by hydrolysis before percolation matters, so the threshold may be operationally irrelevant."
+      ],
+      "followups": [
+        "Build a mixed-linker MOF-303 series that dilutes first-water-binding linkers across a range of fractions, measure water isotherms, and compare the onset humidity with percolation thresholds computed from the crystal structures.",
+        "Use grand-canonical simulation or DFT to compute the occupancy at which hydrogen-bonded water clusters first span the pore for each composition, and test whether measured uptake tracks that threshold.",
+        "Ask whether adding a few isolated, very strong water-binding defect sites raises rather than lowers the humidity resistance of a weakly binding framework."
+      ],
+      "data_sources": [
+        "CoRE MOF database of structural models for site-percolation analysis.",
+        "NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials for water and CO2 isotherms.",
+        "Cambridge Structural Database entries for MOF-303, CALF-20 and MIL-125 defect structures.",
+        "Published MOF-303 single-crystal water-filling structures."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "metal-organic frameworks",
+        "CO2 capture",
+        "water sorption",
+        "percolation",
+        "sorbent design"
+      ],
+      "bridge": "Percolation theory (statistical physics) applied to water-cluster networks in pores",
+      "related": [
+        "MAT-43-03",
+        "MAT-43-04"
+      ]
+    },
+    {
+      "id": "MAT-43-09",
+      "refs": [
+        "X16562",
+        "P01764",
+        "P01235",
+        "P01437",
+        "K00183",
+        "X16148",
+        "P00344"
+      ],
+      "title": "Segregated BaO/BaO2, not B-site redox, is the active site family in Ba-containing perovskite oxygen catalysts",
+      "card_short": "Barium oxide exsolution as active site",
+      "card_text": "Barium-containing perovskites are screened by their B-site metal, yet surface BaO and BaO2 segregate and carry oxygen reduction and evolution activity, more active than the B-site. Screening should therefore score A-site exsolution propensity and surface chemistry, which bulk descriptor databases largely ignore.",
+      "significance_if_true": "Perovskite oxides are among the most studied oxygen electrocatalysts and are central to data-driven catalyst design. If much of the activity attributed to the B-site transition metal actually resides in segregated BaO and BaO2, then composition-activity models learn a proxy and can mislead optimisation, for instance by suggesting B-site substitutions that do not change the true active site. The hypothesis redirects design toward A-site chemistry and controlled exsolution, and it can be tested directly by removing surface barium oxides.",
+      "conjecture": "In Ba-containing perovskite-derived oxygen catalysts, a substantial share of activity comes from surface-segregated BaO and BaO2 rather than from B-site transition-metal centres, so bulk B-site descriptors predict activity mainly through covariance with A-site exsolution. Removing surface barium oxides, or replacing barium at the A-site, should cut activity by a large factor and reorder descriptor-based rankings.",
+      "summary": "Perovskite oxides are central to oxygen electrocatalysis, and screening typically scores the B-site transition metal through its electronic structure or intermediate binding energies, as framed in the theory-and-experiment framework for electrocatalysis [5]. Machine-learning campaigns are designed around such bulk descriptors: active learning over perovskite oxides with small datasets and structural data found a four-metal oxide with intrinsic overpotential of 391 mV at 10 mA cm-2oxide [2]; cross-material co-descriptors derived from single-atom catalysts on carbon and bulk perovskite oxides predicted oxygen-evolution activity for an untrained class of single-atom catalysts on perovskite oxides [3]; and the Materials Project provides open computed electronic-structure data used by a large community [4]. A direct operando observation complicates this: on Ba-containing materials, BaO and BaO2 segregate on the surface and participate in oxygen activation through formation and decomposition of BaO2, and barium oxides introduced into a traditional perovskite and onto inert gold electrodes raised catalytic activity tens of times [1]. In other oxygen catalyst families the working phase is likewise produced by transformation: nickel-MOF hollow prisms become gamma-NiOOH [6], and cobalt interfacial oxidation governs the pH dependence of oxygen evolution [7]. The new claim is that A-site exsolution is a major source of the activity attributed to B-site perovskites. Confirmation would be a large activity drop after selective removal of surface barium oxides, and a better correlation of activity with surface segregation than with bulk B-site descriptors.",
+      "evidence": [
+        {
+          "heading": "Segregated barium oxides carry oxygen activation",
+          "text": "Zhu and colleagues directly observed that BaO and BaO2 segregated on the surface of Ba-containing materials participate in oxygen activation through the formation and decomposition of BaO2 [1]. Introducing barium oxides into a traditional perovskite and onto inert gold electrodes increased catalytic activity tens of times, indicating that barium oxides are critical for oxygen activation. BaO and BaO2 were more active than the B-site of the perovskite for oxygen reduction and oxygen evolution, respectively, and the authors closely related them to the high activity of Ba-containing perovskites [1]. This establishes a mechanism in which the nominal B-site is not necessarily the dominant catalytic centre and provides specific species (surface BaO and BaO2) whose abundance can be measured and perturbed."
+        },
+        {
+          "heading": "Screening models rank perovskites by bulk descriptors",
+          "text": "Descriptor-based frameworks rationalise electrocatalyst performance by relating theoretical intermediate binding to measured activity across water, hydrogen and oxygen reactions [5]. Active learning applied to a small perovskite-oxide dataset, supplemented with structural-characterisation data and coupled to closed-loop experiments, produced a four-metal perovskite oxide with an intrinsic overpotential of 391 mV at 10 mA cm-2oxide, among the lowest known for such oxides [2]. Co-descriptors derived from single-atom catalysts on carbon and bulk perovskite oxides were used to build a crossbreeding neural network that predicted oxygen-evolution activity for single-atom catalysts on perovskite oxides, including a multimetallic catalyst more active than previous candidates, with surface atomic contributions linked to activity [3]. Public DFT data from the Materials Project underpin many such screening studies [4]."
+        },
+        {
+          "heading": "Working phases elsewhere are made by transformation",
+          "text": "The identity of the working catalyst frequently differs from the as-synthesised one. Br-confined nickel-based MOF hollow prisms transform successively to a beta-Ni(OH)2 analogue and then to gamma-NiOOH during oxygen evolution, reaching an overpotential of 306 mV at 10 mA cm-2 with the post-formed oxyhydroxide as the active phase [6]. For cobalt oxides and hydroxides, operando X-ray absorption spectroscopy showed that the oxidation state of interfacial cobalt controls the pH dependence of oxygen-evolution activity: alkaline conditions lower the flat-band potential and the cobalt redox transformation and favour surface reconstruction, whereas neutral and acidic conditions shift the redox transformation anodically and increase overpotential [7]. Surface-segregated phases are therefore a general alternative explanation for activity trends attributed to bulk composition."
+        }
+      ],
+      "limitations": [
+        "The role of BaO/BaO2 was demonstrated on particular Ba-containing materials; it may depend on conditions such as humidity and CO2 (which forms BaCO3) and may not extend to all Ba-containing perovskites.",
+        "The activity increase after adding barium oxides could partly arise from better interfacial contact, higher surface area or electronic conductivity rather than from a new catalytic site.",
+        "BaO is insulating, and in composite electrodes the exposed perovskite or gold could still provide most of the current; separating the contributions needs model systems.",
+        "Barium-containing perovskites may be underrepresented in descriptor databases because they carbonate and degrade, so the practical impact on screening models could be modest.",
+        "Both A-site exsolution and B-site redox respond to the same variables such as A-site deficiency, temperature and oxygen chemical potential, so correlations with surface segregation may be confounded."
+      ],
+      "followups": [
+        "Across a series of Ba-based perovskites with differing A- and B-site compositions, quantify surface BaO/BaO2 by X-ray photoelectron spectroscopy and compare oxygen-evolution activity before and after selective acid washing to remove surface barium oxides.",
+        "Compile literature activity data for Ba-containing perovskites and test whether activity correlates with measured surface barium segregation better than with bulk B-site descriptors.",
+        "Substitute barium partially with strontium or calcium at fixed B-site and test whether activity tracks the calculated A-site exsolution tendency."
+      ],
+      "data_sources": [
+        "Materials Project electronic-structure and stability entries for perovskite oxides.",
+        "Published oxygen-evolution and oxygen-reduction activity compilations for perovskite oxides.",
+        "Inorganic Crystal Structure Database (ICSD) for perovskite structures.",
+        "NIST X-ray Photoelectron Spectroscopy Database for reference surface oxide spectra."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "electrocatalysis",
+        "perovskite oxides",
+        "surface segregation",
+        "oxygen evolution",
+        "oxygen reduction"
+      ],
+      "related": [
+        "MAT-43-07"
+      ]
+    }
+  ]
+}

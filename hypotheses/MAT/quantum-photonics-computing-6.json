@@ -1,0 +1,535 @@
+{
+ "chapter": "quantum-photonics-computing",
+ "batch": 6,
+ "hypotheses": [
+  {
+   "id": "MAT-45-45",
+   "refs": [
+    "P01363",
+    "P02500",
+    "P02429",
+    "P03100",
+    "P03293",
+    "P03120",
+    "P03192"
+   ],
+   "title": "On-chip indistinguishability of solid-state emitters is limited by cladding-interface traps",
+   "card_short": "Cladding traps cap on-chip HOM",
+   "card_text": "Waveguide-coupled quantum dots interfere with visibility near 0.73, whereas molecules wired without nanofabrication exceed 0.97. The gap is predicted to arise from charge traps at the dielectric cladding; air cladding or charge reset should restore near-lifetime-limited on-chip indistinguishability.",
+   "significance_if_true": "If borne out, this would recast loss of photon indistinguishability on a chip as an interface-materials problem rather than a property of quantum dots, and so as fixable by design. Indistinguishability sets the size of linear-optical processors and quantum networks: every missing percent of Hong-Ou-Mandel visibility is paid for with extra photons or lower clock rates. Removing the cladding trap bath would let many waveguide-coupled sources on one chip approach the 0.97-level visibility now seen only for isolated emitters or molecules, making on-chip boson sampling, fusion gates and repeater nodes realistic with deterministic solid-state sources.",
+   "conjecture": "The roughly 20-point Hong-Ou-Mandel visibility gap between waveguide-integrated quantum dots (about 0.73) and nanofabrication-free molecular emitters (above 0.97) is set by charge traps at the cladding interface within tens of nanometres of the emitter, not by the dot material. Removing the dielectric or neutralising its traps should restore on-chip visibility above 0.95 at usable rates (at least 10 MHz).",
+   "summary": "Deterministic solid-state emitters have reached the performance needed for photonic quantum technologies in isolation: gated quantum dots in a tunable open microcavity deliver single photons into a fibre with probability up to 57% and an average two-photon interference visibility of 97.5% at 1 GHz [5]; separate GaAs dots show two-photon interference of (93.0 +/- 0.8)% without post-selection, enabling a controlled-NOT circuit [4]; and stimulated emission pushes a quantum-dot source to 0.926 indistinguishability with 0.998 purity [6]. Yet when sources are wired into a circuit, visibility drops: twenty deterministic quantum-dot sources integrated in lithium niobate waveguides, tuned for individual dots by up to 7.7 meV with local piezoelectric strain, gave 0.73 interference between two sources [1]. By contrast, organic molecules coupled to single-mode waveguides without any nanofabrication reach Hong-Ou-Mandel visibilities above 0.97 [2]. Waveguide-integrated InAs dots in the telecom O-band show that integration per se need not spoil coherence: their linewidths are only 8% above the inverse-lifetime limit [3]. The hypothesis is that the interfacial trap bath, acting through the Stark shift, is the dominant dephasing channel for waveguide-coupled dots and that its strength scales with dielectric cladding proximity. Air-clad or suspended waveguides, or a charge-reset illumination, should then narrow spectral diffusion and lift pair visibility towards the lifetime limit, while phonon-sideband and nuclear-spin dephasing stay unchanged. A null result over all cladding distances would revive intrinsic dephasing, for example from tuning electrodes, as the cause [7].",
+   "evidence": [
+    {
+     "heading": "Isolated dots already reach 0.93-0.975 visibility",
+     "text": "Gated quantum dots in an open, tunable microcavity produced on-demand photons at a fibre output with probability up to 57% and an average two-photon interference visibility of 97.5%, with coherence persisting over trains of thousands of photons at 1 GHz [5]. Two completely separate GaAs dots, with only the weak phonon sideband rejected, interfered with visibility of (93.0 +/- 0.8)%, yielding a photonic controlled-NOT circuit and entanglement fidelity of (85.0 +/- 1.0)% [4]. Stimulated emission from a ladder-type dot gave 0.926(4) indistinguishability at 0.998(1) purity [6]."
+    },
+    {
+     "heading": "Integration onto a chip costs visibility",
+     "text": "A hybrid lithium niobate platform integrated twenty deterministic quantum-dot sources in waveguides and used local piezoelectric strain to tune individual dots by up to 7.7 meV, yet the interference visibility between two spatially separated waveguide-coupled sources was only 0.73 [1]. By contrast, molecules embedded in a single-crystalline organic nanosheet and coupled to waveguides without nanofabrication reached Hong-Ou-Mandel visibilities above 0.97, with 100 waveguide-coupled molecules tuned to one frequency by the Stark effect [2]."
+    },
+    {
+     "heading": "The linewidth leaves room for a dipolar trap bath",
+     "text": "Waveguide-integrated InAs quantum dots operating in the telecom O-band showed transform-limited linewidths only 8% broader than the inverse lifetime, with bright 41.7 MHz emission under 80 MHz pi-pulse excitation [3]. The authors of the molecular chip attribute the usual spectral diffusion to charge noise near surfaces produced by nanofabrication [2]. If this noise enters as a Stark shift from individually fluctuating traps, its variance should grow as the dielectric interface approaches; the phonon sideband, by contrast, is fixed by the emitter material [7]."
+    },
+    {
+     "heading": "Why the tuning hardware could also be the culprit",
+     "text": "The 0.73 visibility was measured with strain-tuned dots on a piezoelectrically active substrate; tuning over 7.7 meV implies strong local fields and electrodes close to the emitter, which can themselves supply charge fluctuators [1]. The review of deterministic photon-emitter interfaces stresses that on-demand entanglement and photon-photon nonlinearity for scaling rest on indistinguishable photons from independent emitters [7]. Separating interface traps from electrode noise therefore decides whether the fix is materials and geometry or a different tuning mechanism."
+    }
+   ],
+   "limitations": [
+    "Visibility in [1] was measured between two selected sources out of twenty; residual frequency mismatch left after finite strain tuning may contribute to the 0.73, independent of any charge noise.",
+    "Waveguide-coupled dots and molecules differ in more than their cladding: molecules emit at liquid-helium temperatures with slower rates, so the comparison mixes emitter classes and operating temperatures.",
+    "Removing the dielectric changes the optical mode, Purcell factor and collection efficiency; a drop in brightness or beta-factor could mask a real gain in indistinguishability.",
+    "The 8% linewidth excess in [3] is an optical linewidth, not a two-photon visibility measurement; visibility also depends on the zero-phonon-line fraction and on detection jitter.",
+    "Strain tuning itself could generate the traps, in which case air cladding without changing the tuning scheme would not help."
+   ],
+   "followups": [
+    "Fabricate the same epitaxial dot wafer as dielectric-clad, air-clad and suspended waveguides and measure spectral diffusion and pair Hong-Ou-Mandel visibility for each.",
+    "Apply an off-resonant charge-reset illumination or a gate-voltage ramp during interference and test whether visibility rises while the emission rate is unchanged.",
+    "Measure the visibility-versus-linewidth relation across many dot pairs to see whether 0.95 visibility requires linewidths within about 10% of the lifetime limit.",
+    "Replace piezoelectric strain tuning with a low-charge-noise alternative and compare visibility at matched tuning range."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits of integrated quantum photonics papers: time-tagged two-photon interference histograms and linewidth-versus-time traces.",
+    "arXiv (quant-ph) preprints with supplementary coincidence data for waveguide-coupled quantum-dot interference.",
+    "Publisher supplementary data of the cited Nature Materials and Nature Nanotechnology articles: Hong-Ou-Mandel histograms and resonance fluorescence spectra."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "photonics",
+    "quantum emitters",
+    "indistinguishability",
+    "integrated quantum optics",
+    "charge noise"
+   ],
+   "related": [
+    "MAT-45-50",
+    "MAT-45-51"
+   ]
+  },
+  {
+   "id": "MAT-45-46",
+   "refs": [
+    "P01387",
+    "P03083",
+    "P03262",
+    "P03261",
+    "X16480",
+    "P02354"
+   ],
+   "title": "Phase-change photonic weights drift through structural relaxation; motif-engineered glasses can stop it",
+   "card_short": "Phase-change optical weights drift",
+   "card_text": "Phase-change cells store multilevel optical weights for photonic computing, yet the structural relaxation that drifts their resistance should drift their optical transmission too. CrTe3-type glasses built from molecule-like motifs, shown to be electrically drift-free, are predicted to make photonic weights stable.",
+   "significance_if_true": "Non-volatile phase-change photonic cells are a leading candidate for storing weights in analog optical computing, with switching energies already within a factor of ten of the thermodynamic limit. If their optical states drift on the hour-to-month timescales that compromise electrical phase-change memory, every analog photonic processor would need periodic recalibration and would lose the zero-static-power advantage that motivates it. A glass-design rule that removes drift would turn phase-change photonics into a genuinely non-volatile computing substrate, affecting optical neural networks, in-sensor processing and photonic accelerators.",
+   "conjecture": "Partially crystallised phase-change photonic cells (Ge2Sb2Te5, Sb2Se3, Ge2Sb2Se4Te) used as multilevel weights lose their programmed optical transmission and phase through the glass structural relaxation that drifts electrical resistance, at a rate set by the glass's structural motifs. Amorphous CrTe3, whose molecule-like motifs prevent resistance drift from -200 to 165 C, should show drift-free optical states.",
+   "summary": "Phase-change materials make photonic hardware programmable without static power. Monolayer-graphene heaters switch Ge2Sb2Te5 and Sb2Se3 cells in silicon photonics at a programming energy density of 8.7 +/- 1.4 aJ per cubic nanometre, within an order of magnitude of the thermodynamic limit [2]. Electrically reconfigurable GSST metasurfaces tune quasi-continuously over a half-octave with contrast above 400% [3], and phase-change antennas give multiphase reflectance modulation of more than fourfold at 755 nm [4]. Ge2Sb2Te5 cells have already served as accumulative analog memory in a photonic engine that detects temporal correlations in data streams in parallel [5]. Analog weights must hold intermediate states accurately for long periods. In electrical memory this is where glasses fail: structural relaxation of the amorphous phase drifts resistance with time. Wang et al. designed CrTe3 glasses of robust molecule-like motifs with practically no resistance drift from -200 to 165 C, and showed multilevel opto-electronic encoding [1]. Relaxation also changes the refractive index and extinction defining an optical weight; the two readouts sense the same glass through different susceptibilities, so their drifts should correlate but need not be equal. The hypothesis is that optical drift in partially crystallised cells is measurable, scales with electrical drift, and vanishes in motif-engineered glasses. The test: program intermediate optical levels in Ge2Sb2Te5, Sb2Se3 and CrTe3 cells and follow them optically and electrically at 85 C. If optical weights stay stable while resistance drifts, the analogy fails [6].",
+   "evidence": [
+    {
+     "heading": "Non-volatile photonic weights already exist",
+     "text": "Graphene-heater phase-change silicon photonic switches based on Ge2Sb2Te5 and Sb2Se3 reached a programming energy density of 8.7 +/- 1.4 aJ per cubic nanometre, within an order of magnitude of the PCM thermodynamic switching limit (about 1.2 aJ per cubic nanometre), with more than 1,000 cycles [2]. Electrically reconfigurable Ge2Sb2Se4Te metasurfaces showed quasi-continuous tuning over a half-octave with optical contrast above 400% [3], and phase-change antennas gave reversible multiphase tuning with more than fourfold reflectance modulation at 755 nm [4]."
+    },
+    {
+     "heading": "Analog accumulation, not just binary switching",
+     "text": "A phase-change photonic engine exploited the accumulative response of Ge2Sb2Te5 cells together with wavelength-division multiplexing to compute temporal correlations in parallel, demonstrated on social-media streams and high-traffic computing nodes [5]. Such engines treat the cell as an analog weight whose state is set by the history of optical pulses. That is the same regime in which electrical phase-change memory suffers resistance drift from structural relaxation, a problem a photonic weight inherits if its optical state is read out of the same glass [1,5]."
+    },
+    {
+     "heading": "Drift is a property of structural motifs",
+     "text": "Amorphous CrTe3 thin films built from robust molecule-like motifs showed practically no resistance drift at any working temperature from -200 C to 165 C, in both films and melt-quenched devices, and supported multilevel encoding by a hybrid opto-electronic approach [1]. The logic is that removing the structural ingredients responsible for relaxation removes drift. Optical constants are governed by the same resonant bonding and network structure, so the same design rule could act on refractive index and absorption, although the photonic readout weighs electronic polarisability differently from resistance [6]."
+    },
+    {
+     "heading": "Where the prediction could fail",
+     "text": "Resistance drift is read at low bias and can be dominated by carrier transport through the amorphous phase, whereas index drift depends on the dielectric function integrated over the whole cell; the two could differ by more than an order of magnitude. Moreover, the optical contrast of CrTe3 in the near-infrared is not established by its electrical data, and a drift-free glass with negligible optical contrast would be useless as a photonic weight [1,6]. The hypothesis therefore also predicts a measurable optical contrast for CrTe3-type glasses."
+    }
+   ],
+   "limitations": [
+    "Electrical resistance drift in phase-change cells can include contact, electrode and grain-boundary contributions that do not affect the optical dielectric function, so electrical and optical drift coefficients need not track each other.",
+    "The optical readout of a multilevel cell is a transmission or phase measurement through a small volume; shot noise, laser-induced crystallisation and thermal drift can mimic or mask slow structural drift.",
+    "CrTe3 was characterised as a no-drift electronic material; its refractive-index contrast, switching temperature and optical absorption at telecom or visible wavelengths are unknown.",
+    "The photonic demonstrations cited use binary or few-level switching; if drift matters only for deeply scaled, heavily partially crystallised states the practical impact on binary switches may be small."
+   ],
+   "followups": [
+    "Program intermediate levels by partial crystallisation in Ge2Sb2Te5 and Sb2Se3 microrings and track resonance wavelength and extinction at 85 C for 10^4 s alongside the cell resistance.",
+    "Test whether optical drift follows a logarithmic-in-time law with a coefficient proportional to the electrical drift coefficient of the same cell.",
+    "Fabricate a CrTe3 or related motif-glass photonic phase shifter and ask whether any optical drift remains and what optical contrast it offers.",
+    "If drift exists, does a write-verify or differential reference-cell scheme remove it without static power?"
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits for phase-change photonic devices: time-resolved optical transmission and resistance traces after partial crystallisation.",
+    "arXiv (physics.optics, cond-mat.mtrl-sci) preprints with supplementary drift data for phase-change memory and photonic switches.",
+    "Materials Project: computed dielectric functions and structures of GST, Sb2Se3 and CrTe3 polymorphs for screening drift-resistant optical glasses."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "metamaterial",
+    "phase-change photonics",
+    "optical computing",
+    "non-volatile memory",
+    "structural relaxation"
+   ],
+   "related": [
+    "MAT-45-47"
+   ]
+  },
+  {
+   "id": "MAT-45-47",
+   "refs": [
+    "P01606",
+    "K00057",
+    "P02360",
+    "P02836",
+    "P01264",
+    "P01652",
+    "K00206"
+   ],
+   "title": "Moire flat bands in twisted chi(2) photonic crystals should sharply lower optical parametric thresholds",
+   "card_short": "Twisted chi(2) moire flat-band gain",
+   "card_text": "Twist-angle engineering flattens photonic bands as it does in magic-angle graphene. In a twisted bilayer with second-order nonlinearity, a hybrid resonance of flat-band modes from the two layers is predicted to concentrate the density of states and lower the optical parametric oscillation threshold.",
+   "significance_if_true": "Optical parametric oscillators and frequency converters need a pump power that scales inversely with the product of nonlinearity and quality factor; making them chip-scale usually means high-Q resonators that are fragile to fabrication error. A purely geometric knob, the twist angle, that lowers threshold by concentrating the density of states would allow a wafer of nominally identical nonlinear photonic crystals to be tuned into gain by twisting, with no change of material or cavity design. It would also give classical photonics a genuinely twistronic mechanism, distinct from the quantum correlated states of twisted graphene.",
+   "conjecture": "In a twisted bilayer photonic crystal slab with in-plane second-order nonlinearity (lithium niobate or GaAs/AlGaAs), an interlayer hybrid mode of a flat moire band concentrates the density of states and field overlap at a magic twist angle. There the optical parametric oscillation threshold should fall at least tenfold relative to an untwisted cavity of equal quality factor, provided the flat band stays bound.",
+   "summary": "Twistronics began with the observation that two graphene sheets rotated by about 1.1 degrees form flat electronic bands near zero energy, producing correlated insulating states at half filling and superconductivity up to 1.7 K [2]. Oudich et al. describe how the same two ingredients, twist angle and interlayer coupling, tailor band structures and effective properties of photonic and phononic superlattices [1]. Classical wave analogues add dispersion, loss and radiation. Nonlinear photonics has meanwhile produced giant effective susceptibilities: a GaAs/AlGaAs multi-quantum-well heterostructure with a dielectric metasurface reached an effective second-order nonlinearity of about 14 nm/V at 1.57 microns, from 1.6 nm/V in the bare quantum well [3]; nonlinear metasurfaces route upconverted telecom light among diffraction orders with efficiency up to 90% [4]; and lithium niobate microrings generate vortex microcombs and optical skyrmions [5]. Programmable photonic chips now address individual artificial atoms, so disorder statistics of photonic lattices can be measured directly [6]. What has not been proposed is a twist-tuned nonlinear resonance: the interlayer mixing that flattens a photonic band can also open a channel for sum-frequency and parametric processes. Flat bands raise the joint density of states for pair creation, while dielectric metasurface design [7] lets the radiative lifetime of the flat band be engineered independently. The hypothesis predicts a sharp peak of second-harmonic and parametric fluorescence when the twist crosses the flat-band condition, with threshold reduction tracking inverse band curvature rather than total field enhancement.",
+   "evidence": [
+    {
+     "heading": "Twist makes flat bands for classical waves too",
+     "text": "Two graphene sheets twisted by about 1.1 degrees develop flat electronic bands near the Fermi energy, correlated insulating states at half filling and superconductivity with critical temperature up to 1.7 K [2]. The moire photonic framework builds on this: twist angle and interlayer coupling are presented as independent knobs to engineer band structures and effective material properties of photonic and phononic superlattices [1]. Flat bands concentrate modes at a few frequencies, which is what an optical nonlinear process needs."
+    },
+    {
+     "heading": "Nonlinearities are already large in metasurfaces",
+     "text": "A GaAs/AlGaAs multi-quantum-well heterostructure with an engineered interband transition gave a second-order nonlinear tensor element of 1.6 nm/V at 1.57 microns, and patterning it into a high-quality-factor dielectric metasurface boosted the effective nonlinearity to about 14 nm/V [3]. A nonlinear periodic metasurface routed telecom photons upconverted to visible between diffraction orders with modulation efficiency up to 90%, by interfering third-harmonic and sum-frequency generation [4]. Thin-film lithium niobate microrings produce structured vortices, optical skyrmions and vortex microcombs [5]."
+    },
+    {
+     "heading": "Flat bands could supply the missing density of states",
+     "text": "In a twisted bilayer of high-index metasurface slabs, the moire potential forms minibands whose curvature can vanish at a magic angle, just as electronic bands do in twisted graphene [1,2]. A chi(2) tensor present in each layer then acts on hybrid modes with strongly enhanced local density of states, lowering the pump intensity at which parametric oscillation starts. The enhancement should follow the inverse band curvature and thus appear only near the magic angle, not grow smoothly with twist as field overlap alone would [3,5]."
+    },
+    {
+     "heading": "Loss and symmetry are the counter-forces",
+     "text": "Flat-band modes tend to lie above the light line and radiate; the hybrid modes must be bound, and dielectric metasurfaces built from high-contrast elliptical nanoposts achieve complete phase and polarization control with measured efficiency of 72-97% [7], the design freedom needed to keep them bound. Twisting a crystalline layer by 180 degrees also reverses its chi(2) orientation, so the bilayers can cancel rather than add. The programmable topological photonic chip, which addresses individual artificial atoms to measure disorder statistics and disorder-induced topological Anderson phases [6], offers a way to test how much of the angular dependence is disorder-related."
+    }
+   ],
+   "limitations": [
+    "Flat-band modes of twisted photonic slabs are often leaky; a radiative loss that rises with density of states could cancel the predicted threshold drop entirely.",
+    "Second-order nonlinearity is a tensor; for a twist that gives magic-angle band flattening the two layers' chi(2) contributions may add with a phase that vanishes, forbidding the predicted process by symmetry.",
+    "The analogy to magic-angle graphene is with fermions and interlayer tunnelling; photons are bosons, so the flat-band condition itself must be computed rather than assumed.",
+    "The 1.6 to 14 nm/V enhancement came from a resonant interband transition in quantum wells, not from density of states; combining the two enhancements may bring extra absorption.",
+    "Fabrication disorder in twist angle and interlayer spacing may wash out the flat-band peak."
+   ],
+   "followups": [
+    "Compute the band structure and the chi(2) overlap integral of a twisted bilayer high-index slab versus twist angle to find whether a bound flat band exists and at which angle.",
+    "Measure second-harmonic generation and parametric fluorescence versus twist on a series of otherwise identical devices, with quality factors measured by angle-resolved scattering.",
+    "Test whether reversed-polarity layer stacking cancels the predicted signal, as a chi(2) symmetry check.",
+    "If it holds, use the twist angle as a post-fabrication tuning knob for on-chip parametric sources."
+   ],
+   "data_sources": [
+    "Materials Project: band structures and optical constants of lithium niobate and GaAs/AlGaAs as input dielectric functions.",
+    "Zenodo and figshare raw-data deposits with angle-resolved nonlinear spectra from metasurface experiments.",
+    "arXiv (physics.optics) preprints with photonic moire band calculations and supplementary datasets."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "metamaterial",
+    "nonlinear photonics",
+    "twistronics",
+    "photonic crystals",
+    "parametric oscillation"
+   ],
+   "related": [
+    "MAT-45-46"
+   ]
+  },
+  {
+   "id": "MAT-45-48",
+   "refs": [
+    "P02859",
+    "P01662",
+    "P02340",
+    "P01500",
+    "P02852",
+    "P01264"
+   ],
+   "title": "Electron-mediated phononic parametric gain should close the microwave-to-optical transduction gap",
+   "card_short": "Phonon gain for microwave-photon links",
+   "card_text": "Microwave-to-optical transducers convert under 1% of a quantum signal. Millisecond phonon lifetimes in lithium niobate and giant electron-mediated phononic nonlinearity in piezoelectric-semiconductor heterostructures suggest that parametric gain inside the mechanical mode could push conversion to unity efficiency.",
+   "significance_if_true": "Linking superconducting quantum processors into a network needs a device that converts microwave photons to optical photons with efficiency near unity and less than one quantum of added noise. Present electro-optomechanical transducers reach about 1% efficiency. If parametric gain could be generated directly in the mechanical mode by the piezoelectric-semiconductor heterostructure that carries the signal, gain would be available before transduction rather than as noisy optical amplification afterwards. This would change the design of modular quantum computers and distributed quantum sensing, where microwave links are lossy and cannot span long distances.",
+   "conjecture": "A piezoelectric-semiconductor heterostructure (lithium niobate on InGaAs) patterned into a phononic crystal resonator, with electron-mediated three-wave phononic mixing and millisecond phonon lifetimes, can act as a phase-sensitive amplifier of the mechanical mode inside an electro-optomechanical transducer, lifting its 0.9% microwave-to-optical efficiency towards unity without adding a full quantum of noise.",
+   "summary": "Microwave-to-optical transduction is a bottleneck for networking superconducting qubits. An integrated transducer coupling a planar superconducting resonator to a silicon photonic cavity through a lithium niobate mechanical oscillator reached 0.9% efficiency with 1 microwatt of continuous optical power and a 14.8 MHz bandwidth, with added noise of a few photons in pulsed operation [1]. The electro-optic part is not the bandwidth limit: Pockels coefficients of lithium niobate are constant from 100 MHz to 330 GHz, whereas barium titanate is strongly dispersive [4]. Two advances change the mechanical side. First, electron-mediated phononic nonlinearity: integrating high-mobility InGaAs with lithium niobate produced very efficient three- and four-wave phononic mixing, with bias fields amplifying the phonons [2]. Second, millisecond phonon lifetimes: lithium niobate phononic crystal resonators reached inferred lifetimes up to 21 ms at 3.6 GHz, with quality factors above 4x10^8 at millikelvin temperatures, limited only by coupling to the measurement circuit [3]. Together they suggest a mechanical mode can be both long-lived and strongly nonlinear, the condition for parametric amplification. The photonic analogue is familiar: quasi-phase-matched lithium niobate waveguides reach 104%/W second-harmonic efficiency [5], and chi(2)/chi(3) microrings generate vortex microcombs [6]. The hypothesis is that the same gain, built in the phononic domain with an electron-mediated nonlinearity, boosts transduction efficiency exponentially above threshold. The decisive measurement is whether the gain comes with added noise from the same electrons.",
+   "evidence": [
+    {
+     "heading": "Where transduction stands",
+     "text": "An integrated transducer based on a planar superconducting resonator coupled to a silicon photonic cavity through a lithium niobate-on-silicon mechanical oscillator achieved a transduction efficiency of 0.9% with 1 microwatt of continuous optical power and a spectral bandwidth of 14.8 MHz; with short optical pulses the added noise was limited to a few photons, at repetition rates up to 100 kHz [1]. Useful entanglement links need efficiency near unity and less than a single quantum of added noise."
+    },
+    {
+     "heading": "Long-lived phonons are now available",
+     "text": "Lithium niobate phononic crystal resonators, protected by chemical restoration of ion-milled surfaces and shadow-mask metallization, reached inferred internal phonon lifetimes up to 21 ms at 3.6 GHz, corresponding to quality factors above 4x10^8 at millikelvin temperatures; varying the electrode spacing showed the measured lifetime was set by external circuit coupling rather than material loss [3]. The authors conclude that lithium niobate, once surface damage is removed, rivals the best mechanical materials while remaining piezoelectric."
+    },
+    {
+     "heading": "Electrons make the phonons nonlinear",
+     "text": "Heterogeneous integration of lithium niobate with high-mobility InGaAs produced very efficient three- and four-wave phononic mixing, enhanced by orders of magnitude over piezoelectric materials alone, and semiconductor bias fields amplified the phonons; the authors modelled the mixing and extrapolated still larger nonlinearities for confined waveguide geometries [2]. Optical analogues in the same material show the payoff: adapted poling in lithium niobate waveguides gave 104%/W second-harmonic efficiency, with above 80% pump-to-harmonic conversion at 20 mW [5], and chi(2)/chi(3) microrings yield vortex microcombs [6]."
+    },
+    {
+     "heading": "Bandwidth and noise decide",
+     "text": "Pockels coefficients of lithium niobate are constant from 100 MHz to 330 GHz, whereas barium titanate is strongly dispersive over the same span, so a lithium niobate-based amplifier is not intrinsically limited by its electro-optic response [4]. The risk is noise: the electronic nonlinearity is tied to carrier motion in the semiconductor, and the same carriers can introduce thermal and shot noise. Whether the parametric gain raises the signal-to-noise ratio of the optical output, or only its mean amplitude, is the central question [1,2]."
+    }
+   ],
+   "limitations": [
+    "The electron-mediated nonlinearity lives in the semiconductor; its electrons also dissipate and radiate noise, so the gain may be noisy or may shorten rather than extend phonon lifetime.",
+    "Millisecond lifetimes were measured at millikelvin temperatures and 3.6 GHz in a phononic crystal; the transducer of [1] works at different frequencies and with optical pumping that can heat the mechanics.",
+    "Parametric amplification needs pump power, and the pump may saturate the nonlinearity or shift the mechanical resonance through the same bias that tunes it.",
+    "Efficiency in [1] is also limited by optical and microwave coupling rates and by mode overlap, which gain in the mechanical mode can only partly overcome.",
+    "Three-wave mixing in a piezoelectric-semiconductor heterostructure may be narrowband, limiting gain bandwidth below what quantum networking requires."
+   ],
+   "followups": [
+    "Measure phonon parametric gain and added noise versus bias field in a lithium niobate/InGaAs phononic resonator cooled to millikelvin temperatures.",
+    "Integrate such a resonator into an electro-optomechanical transducer and test whether efficiency rises exponentially above the parametric threshold while added noise stays below one quantum.",
+    "Determine whether the bias that amplifies phonons also shortens their lifetime and whether both scale with the same semiconductor conductance.",
+    "Compare phase-sensitive and phase-insensitive gain to find whether the amplifier is quantum-limited."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits for microwave-optical transducer papers: efficiency-versus-pump-power curves and noise spectra.",
+    "arXiv (quant-ph, cond-mat.mes-hall) preprints containing phonon-mixing and mechanical quality-factor datasets.",
+    "Publisher supplementary data of the cited Nature Nanotechnology and Nature Materials articles: phonon lifetime traces and transduction statistics."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "photonics",
+    "microwave-optical transduction",
+    "phononics",
+    "nonlinear mechanics",
+    "quantum networks"
+   ]
+  },
+  {
+   "id": "MAT-45-49",
+   "refs": [
+    "P02311",
+    "P02312",
+    "P01127",
+    "P01655",
+    "P01325",
+    "P01360",
+    "P02721"
+   ],
+   "title": "Molecular spin coherence on hexagonal boron nitride is limited by a nuclear-spin bath, not the surface",
+   "card_short": "What limits molecular spin coherence on hBN",
+   "card_text": "Pentacene molecules on hexagonal boron nitride keep spin coherence longer than expected for a surface, and deuteration extends it over tenfold. Coherence is predicted to be limited by the nuclear spins of the molecules and first substrate layers, not by surface disorder, making isotopic design the route to coherence.",
+   "significance_if_true": "Molecular spin qubits placed directly on a two-dimensional material promise atomic-scale sensors that need no shallow implantation. Whether their coherence is limited by the host surface or by the nuclear spins around the molecule decides what to engineer: substrates and encapsulation, or isotopic chemistry. If the nuclear bath controls it, the chemistry that already exists for deuterating organic molecules becomes a precision quantum-engineering tool, and the surface only has to be flat and magnetically quiet. That would make surface spin sensing more predictable and let molecular qubits be designed rather than found.",
+   "conjecture": "In pentacene spin ensembles on hexagonal boron nitride, the Hahn-echo coherence time is governed by the remaining nuclear-spin bath (deuterons, residual protons and nearby hBN nuclei), not by electronic or structural disorder of the surface. Coherence should track nuclear-spin content and positions, be insensitive to hBN thickness beyond a few layers, and exceed 22 microseconds under site-selective isotope labelling.",
+   "summary": "Spin defects a few nanometres from a surface sense magnetic and electric fields with nanometre resolution, but coherence usually degrades near an interface. Pentacene molecules anchored edge-on on hexagonal boron nitride are an exception: spin ensembles gave optically detected magnetic resonance from 4 K to room temperature, with a Hahn-echo coherence time of 3.4 microseconds at 4 K that already exceeded bulk organic crystals [1]. Replacing protons by deuterium increased the coherence time more than tenfold, and dynamical decoupling extended it to the intrinsic lifetime limit, beyond 300 microseconds, while still detecting proximal proton spins and the stray field of a 2D magnet beneath the hBN [1]. A related qubit of fully deuterated pentacene showed a Hahn-echo coherence time of 22 microseconds and 214 microseconds under decoupling, outperforming shallow nitrogen-vacancy centres [2]. Hexagonal boron nitride itself hosts carbon-related triplet defects whose coherence is governed by only a few proximal nuclei, one of which has been entangled with a 13C nuclear spin at room temperature [3,4]; thermal processing yields spin-active hBN emitters in S=1 and S=1/2 manifolds [5]. An alternative to the unusually quiet surface story is that hBN is simply non-magnetic, flat and dangling-bond-free, and that the decoherence remaining after deuteration is carried by nuclear spins still present: spin-1 deuterons in the molecule and boron and nitrogen nuclei of the hBN beneath. Partially deuterated pentacenes on hBN, the same molecules on other flat substrates and in bulk, and hBN of different thickness would separate the explanations.",
+   "evidence": [
+    {
+     "heading": "An unexpected coherence on a surface",
+     "text": "Pentacene anchored on hexagonal boron nitride formed edge-on molecular aggregates with spin-active ensembles detected by optically detected magnetic resonance from 4 K to room temperature; the Hahn-echo spin coherence time was 3.4 microseconds at 4 K, outperforming bulk organic crystals, which the authors noted is at odds with the prevailing expectation that spin inevitably deteriorates on approaching a surface [1]. The optical readout remained stable from cryogenic to ambient conditions [2]."
+    },
+    {
+     "heading": "Deuteration and decoupling set the record",
+     "text": "Chemical modification by deuteration increased the Hahn-echo coherence time of pentacene on hBN by over a factor of ten, and dynamical decoupling prolonged it to the intrinsic lifetime limit, exceeding 300 microseconds [1]. Fully deuterated pentacene in a surface-scaffolded qubit reached a Hahn-echo time of 22 microseconds and 214 microseconds under dynamical decoupling, outperforming shallow nitrogen-vacancy centres in diamond despite sitting directly on the surface [2]."
+    },
+    {
+     "heading": "Few nuclei, in the molecule and in hBN",
+     "text": "Carbon-related defects in hBN have a spin-triplet ground state whose coherence at ambient conditions is governed predominantly by coupling to only a few proximal nuclei and is prolonged by decoupling [4]; one such electron spin has been entangled with a strongly coupled 13C nuclear spin at room temperature, with coherence extended to 38 microseconds [3]. hBN is non-magnetic and has no dangling bonds, but its boron (11B, 10B) and nitrogen (14N) nuclei do carry spins, whereas perdeuterated pentacene still contains spin-1 deuterons and residual protons."
+    },
+    {
+     "heading": "Why substrate quality may be the smaller term",
+     "text": "Shallow silicon carbide divacancies a few nanometres below a surface operate stably at room temperature and are used as bioinert sensors [6], and a single molecule at a scanning-tunnelling-microscope tip reaches about 100 neV energy resolution and sub-angstrom spatial resolution [7]. Proximity to a surface therefore need not destroy coherence if the near-surface nuclear-spin bath is controlled, consistent with the view that molecular coherence on hBN is limited by a small number of nuclei rather than by the interface as such [1,2]."
+    }
+   ],
+   "limitations": [
+    "Pentacene aggregates are ensembles; coherently coupled pairs or small clusters can show exchange or motional narrowing, so the measured coherence need not reflect a single molecule.",
+    "hBN's boron and nitrogen isotopes all carry nuclear spins, so a spin-free substrate is not attainable in hBN itself; the claim of insensitivity to the substrate must be tested against thickness and against other flat, spin-poor substrates.",
+    "Partial deuteration can alter crystal packing, orientation and electronic structure of the aggregates, so changes in coherence may come from a different mesoscopic arrangement rather than the nuclear-spin density.",
+    "Fully deuterated pentacene is chemically not identical to protonated pentacene; effects attributed to nuclear spins might be electronic, through changed zero-field splitting or hyperfine-free but altered orbital character.",
+    "Hahn-echo times of molecular ensembles on different substrates were measured under different temperatures and decoupling protocols, so literature comparisons need a single-protocol series."
+   ],
+   "followups": [
+    "Prepare a matched series of pentacene isotopologues (protonated, partially and perdeuterated) on the same hBN flakes and measure Hahn-echo coherence under one protocol at 4 K.",
+    "Measure the same perdeuterated pentacene on hBN, on another flat spin-poor substrate and in a bulk crystal to test whether the surface contributes at all.",
+    "Compare hBN flakes of different thickness, and hBN enriched in particular nuclear isotopes, to bound the substrate nuclear-spin contribution.",
+    "Design site-selective deuteration that leaves protons only at strongly coupled positions and test whether coherence exceeds a millisecond under decoupling."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits of ODMR and Hahn-echo traces from molecular spin-qubit papers.",
+    "arXiv (quant-ph, cond-mat.mes-hall) preprints on molecular spins on 2D materials with supplementary spin-echo data.",
+    "Publisher supplementary data of the cited Nature Nanotechnology and Nature Materials articles: coherence decay curves and ODMR spectra."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "two-dimensional material",
+    "quantum sensing",
+    "molecular spin qubits",
+    "hexagonal boron nitride",
+    "nuclear spins"
+   ],
+   "bridge": "Protein deuteration in neutron scattering -> nuclear-spin engineering of molecular qubits",
+   "related": [
+    "MAT-45-52",
+    "MAT-45-51"
+   ]
+  },
+  {
+   "id": "MAT-45-50",
+   "refs": [
+    "P01652",
+    "P01363",
+    "P02429",
+    "P03004",
+    "P01264",
+    "T03301",
+    "T02758"
+   ],
+   "title": "Programmable photonic chips can be calibrated from their own single-photon statistics",
+   "card_short": "Self-calibrating photonic chips",
+   "card_text": "Programmable photonic meshes hold hundreds of interferometers whose phase errors are hard to measure. Adaptive optics for brain microscopy infers hidden wavefront distortions from single-molecule images alone. Transferred to photonics, a chip's own output photon statistics should reveal its internal phase-error map.",
+   "significance_if_true": "Large-scale programmable photonic processors are only as good as their calibration: fabrication variations, thermal crosstalk and drift make the implemented unitary differ from the intended one, and the cost of measuring and compensating phase error scales poorly with size. If the chip could be calibrated from photons it already produces, using sparse embedded emitters as guide stars, every additional stage of a photonic mesh would come pre-calibrated and recalibration could run continuously. This matters for photonic quantum computers, programmable topological lattices, and analog optical processors whose kernels must be synthesized accurately.",
+   "conjecture": "The internal phase-error map of a programmable photonic mesh can be recovered from the chip's own output single-photon statistics, without external references, by a self-supervised model mapping transmission and two-photon coincidence patterns to realised phase settings. The number of settings needed should grow linearly, not quadratically, with the number of modes, with residual error below one per cent of pi.",
+   "summary": "Programmable photonic chips now integrate many photonic artificial atoms and resonators that can be addressed individually, allowing arbitrary adjustment of lattice parameters and observation of dynamic topological transitions and disorder-induced topological Anderson phases [1]. Hybrid circuits integrating twenty strain-tuned quantum-dot sources [2] and telecom-band waveguide emitters with near-lifetime-limited lines [3] show that on-chip sources with near-ideal statistics exist. Inverse-designed metagratings [4] and lithium niobate chip-space interfaces [5] add free-space kernels and structured light. In each case the realised transformation differs from the programmed one through phase errors, thermal crosstalk and drift, hidden inside the device. Adaptive optics in microscopy faces the same problem: a deep neural network watching individual single-molecule emission patterns infers their shared wavefront distortion and drives a deformable mirror, compensating 28 wavefront deformation shapes and improving resolution through more than 130 micrometres of brain tissue [6]; a neural field estimates aberration and structure jointly from a 3D stack without external training data [7]. The transfer proposed here treats each reconfiguration of a mesh as a probe of its hidden phase screen, with single-photon statistics as the image. Two-photon interference breaks the gauge freedom that leaves some internal phases invisible to single-photon intensities alone. The hypothesis is that a self-supervised model can invert these statistics for the phase-error map with settings scaling linearly with system size.",
+   "evidence": [
+    {
+     "heading": "Programmable chips have hidden phase errors",
+     "text": "A programmable topological photonic chip integrated silicon photonic nanocircuits and microresonators whose artificial atoms and interactions are individually addressed, enabling arbitrary tuning of lattice parameters, dynamic topological transitions and statistical studies of disorder-induced topological Anderson phases [1]. Phase errors from fabrication, thermal crosstalk and drift make the realised unitary differ from the programmed one, and such platforms do not report an in-situ map of their own errors."
+    },
+    {
+     "heading": "Single-photon resources are on the chip",
+     "text": "A hybrid lithium niobate platform integrated twenty deterministic quantum-dot single-photon sources in waveguides with local strain tuning of 7.7 meV and 0.73 on-chip interference visibility [2], and waveguide-integrated InAs dots in the O-band showed linewidths only 8% above the lifetime limit with bright 41.7 MHz emission [3]. Inverse-designed silicon metagratings synthesize prescribed scattering kernels for solving integral equations in free space [4], and lithium niobate microrings generate structured vortices and vortex microcombs [5]."
+    },
+    {
+     "heading": "Microscopy learned to infer hidden wavefronts",
+     "text": "For single-molecule localisation microscopy, a deep neural network monitors individual emission patterns, infers the shared wavefront distortion, and drives a deformable mirror, simultaneously estimating and compensating 28 wavefront deformation shapes and improving three-dimensional localisation through brain tissue thicker than 130 micrometres [6]. NeAT, a neural-field framework, estimates wavefront aberration and recovers sample structure from a 3D image stack without external training data and corrects motion and conjugation errors in living mouse brain [7]."
+    },
+    {
+     "heading": "Why the transfer can work, and why it can fail",
+     "text": "In an adaptive-optics microscope the unknown is a phase screen probed by many point emitters; in a photonic mesh the unknown is a set of internal phase offsets probed by photons traversing many paths. Single-photon intensities alone are insensitive to some internal phases, so the method must use two-photon coincidences or heralded correlations to lift the ambiguity. If the statistics prove blind even to coincidence data for balanced meshes, the hypothesis fails; if they succeed, calibration becomes an inference problem with settings linear in the number of modes [1,6]."
+    }
+   ],
+   "limitations": [
+    "Output photon statistics may not identify all internal phases of a balanced interferometer mesh (gauge or permutation ambiguities), so the error map may be recoverable only up to transformations that matter for some tasks and not others.",
+    "The microscopy methods were trained on images with a known forward model; here the forward model of the chip is itself uncertain, so self-supervision may fit the wrong solution.",
+    "Recovering errors from two-photon coincidences needs on-chip single-photon detection and time tagging, which add hardware that the calibration was meant to avoid.",
+    "Phase errors drift with temperature on timescales faster than the inference, so a recovered map may be outdated before it is applied.",
+    "A model trained on injected synthetic errors may fail on the correlated errors that real fabrication produces."
+   ],
+   "followups": [
+    "Simulate a mesh of Mach-Zehnder interferometers with known random phase errors and test how many settings are needed to recover them from output intensities and from coincidence counts.",
+    "Implement the inference on a small programmable chip with intentionally biased heaters and compare recovered and applied phase shifts.",
+    "Test whether a few fixed heralded emitters acting as guide stars reduce the number of settings needed.",
+    "Determine whether the recovered error map can be applied in a closed loop to stabilise a programmed topological phase."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits for programmable photonic chips: transmission matrices and coincidence histograms across applied phase settings.",
+    "arXiv (physics.optics, quant-ph) preprints containing measured unitary or scattering matrices of programmable photonic meshes.",
+    "Publisher supplementary data of the cited Nature Materials and Nature Nanotechnology articles: calibration curves and device parameters."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "photonics",
+    "programmable photonic chips",
+    "quantum inference",
+    "adaptive optics",
+    "calibration"
+   ],
+   "bridge": "Deep-learning adaptive optics in microscopy -> sensorless calibration of photonic chips",
+   "related": [
+    "MAT-45-45",
+    "MAT-45-51"
+   ]
+  },
+  {
+   "id": "MAT-45-51",
+   "refs": [
+    "P03306",
+    "P02356",
+    "P03100",
+    "P03293",
+    "P03301",
+    "T02758"
+   ],
+   "title": "Adaptive optics should restore OAM-encoded single-photon interference through scattering tissue",
+   "card_short": "Adaptive optics for OAM single photons",
+   "card_text": "Solid-state quantum dots emit single photons carrying orbital angular momentum (OAM), a route to high-dimensional quantum links, but scattering mixes OAM modes, more so at higher charge. Deep-learning adaptive optics, proven on brain tissue, is predicted to restore their interference up to a cutoff charge.",
+   "significance_if_true": "Free-space quantum links and quantum imaging inside biological tissue both need to carry quantum states through aberrating media. Orbital angular momentum offers many modes per photon and is generated directly by solid-state emitters, but higher-order modes are exactly the ones most fragile to aberration. Showing that a learned wavefront corrector can restore OAM-resolved two-photon interference would connect high-dimensional quantum photonics to the adaptive-optics tools of deep-tissue microscopy. It would also define the topological-charge cutoff set by residual aberration, which determines how many OAM channels a practical free-space or in-tissue link can carry.",
+   "conjecture": "Residual mode crosstalk of OAM-carrying single photons transmitted through thin scattering tissue scales with the square of the topological charge. Correcting the low-order wavefront modes estimated from single-molecule emission patterns, as in deep-tissue microscopy, should restore two-photon interference visibility of OAM single photons above 0.9 up to a charge of about 3 to 5, higher charges remaining decohered.",
+   "summary": "Solid-state sources now deliver single photons in spatial modes beyond the two-level qubit. A quantum-dot source produced single photons in orbital-angular-momentum superposition states with single-photon purity g(2)(0) = 0.115(1) and 23(4)% collection efficiency [1]; placing a dot at the periphery of a micropillar with four structured cavity modes produced cavity-enhanced single photons with spin-locked chiral orbital angular momentum and engineerable spin-orbit entanglement [2]. Interference of such photons from independent sources underpins high-dimensional linear-optical protocols, benchmarked by Hong-Ou-Mandel visibility of (93.0 +/- 0.8)% for remote GaAs dots [3] and 97.5% for a gated dot in a microcavity [4]. In free space or tissue, aberrations mix OAM modes; a phase error of a fraction of a radian across the beam perturbs more strongly a mode of larger ring radius and phase gradient. Adaptive optics solves the same problem for imaging deep in brain tissue: a deep network infers shared wavefront distortion from individual single-molecule emission patterns and compensates 28 deformation shapes through more than 130 micrometres of tissue [5], and a neural field achieves real-time correction in living mouse brain without external training data [6]. The hypothesis transfers this to quantum light: low-order correction should restore interference of OAM single photons, while residual higher-order aberration imposes a cutoff topological charge. The experiment is a Hong-Ou-Mandel interferometer with OAM-sorting detection and tissue phantoms of graded thickness.",
+   "evidence": [
+    {
+     "heading": "OAM single photons from a solid-state emitter",
+     "text": "A bright solid-state source produced single photons in OAM superposition states with g(2)(0) = 0.115(1) and 23(4)% collection efficiency, with mode purity verified by projection measurements [1]. In a micropillar cavity, a single InAs quantum dot placed at the periphery emitted into four spectrally close structured modes with spin-locked chiral orbital angular momentum and engineerable spin-orbit entanglement within one wavelength-scale device [2]."
+    },
+    {
+     "heading": "Interference benchmarks for high-dimensional protocols",
+     "text": "Photons from two completely separate GaAs quantum dots showed two-photon interference with visibility (93.0 +/- 0.8)% without temporal post-selection, supporting a photonic controlled-NOT circuit and entanglement fidelity of (85.0 +/- 1.0)% [3]. Gated dots in a tunable microcavity reached 97.5% average two-photon interference visibility with up to 57% fibre-output probability [4]. These numbers set the interference visibility that a scattering channel should be shown to preserve."
+    },
+    {
+     "heading": "Learned wavefront correction through brain tissue",
+     "text": "A deep-learning adaptive-optics method for single-molecule localisation infers shared wavefront distortion from individual emission patterns and drives a deformable mirror, simultaneously estimating and compensating 28 wavefront deformation shapes and improving resolution and fidelity through brain tissue thicker than 130 micrometres [5]. NeAT uses neural fields to estimate aberration and sample structure jointly from a 3D image stack without external training data, with real-time correction in living mouse brain [6]."
+    },
+    {
+     "heading": "Aberrations hit higher charges harder",
+     "text": "An OAM mode of charge l has a phase that winds l times around the beam axis and a bright ring whose radius grows with the absolute charge. A smooth aberration imprinted by tissue therefore couples neighbouring charges most strongly where the phase gradient is largest, so the crosstalk probability after partial correction should grow with charge. Correcting the low-order modes removes the dominant aberration, leaving a residual whose coupling matrix is off-diagonal in charge and measurable by OAM-resolved detection [1,5]. A null result, with visibility independent of charge after correction, would rule out this geometric mechanism."
+    }
+   ],
+   "limitations": [
+    "Solid-state OAM sources are few-photon-rate devices and the higher-charge components have lower collection efficiency, which can mimic charge-dependent loss.",
+    "A deformable mirror compensates a single phase screen; multiply scattering tissue or thick specimens mix amplitude as well as phase and cannot be inverted by one correction.",
+    "Two-photon interference of OAM photons depends on the full spatial mode overlap, so visibility loss can come from mode filtering by the optics rather than from OAM crosstalk.",
+    "The quadratic scaling assumed here is a geometric expectation; high-charge purity relies on spin-orbit coupling in the micropillar that also ties charge to spin, confounding charge and spin dephasing.",
+    "The tissue-optics results were obtained for fluorescence in the visible or near-infrared, not at the telecom wavelengths where fibre loss is lowest."
+   ],
+   "followups": [
+    "Measure OAM-resolved Hong-Ou-Mandel visibility of two single photons after a thin scattering phantom with and without learned correction, as a function of charge.",
+    "Determine the largest charge whose visibility exceeds 0.9 after correcting a fixed number of wavefront modes and how that cutoff scales with tissue thickness.",
+    "Test whether a learned model trained on the single photons themselves can act as the wavefront sensor when no point emitter is available.",
+    "Check whether spin-orbit-entangled OAM photons retain spin-orbit entanglement fidelity after correction."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits for single-photon OAM sources and adaptive-optics microscopy: OAM projection counts and measured wavefront modes.",
+    "arXiv (quant-ph, physics.optics) preprints with supplementary interference data and aberration-mode coefficients.",
+    "Publisher supplementary data of the cited Nature Nanotechnology and Nature Methods articles."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "photonics",
+    "orbital angular momentum",
+    "quantum imaging",
+    "adaptive optics",
+    "structured light"
+   ],
+   "bridge": "Brain-tissue adaptive optics microscopy -> OAM single-photon interference in tissue",
+   "related": [
+    "MAT-45-45",
+    "MAT-45-50"
+   ]
+  },
+  {
+   "id": "MAT-45-52",
+   "refs": [
+    "P01752",
+    "P01205",
+    "P02311",
+    "P02721",
+    "T02877",
+    "P02312"
+   ],
+   "title": "Depth-multiplexed spin-defect layers should give widefield quantum magnetometry a third dimension",
+   "card_short": "3D widefield quantum magnetometry",
+   "card_text": "Widefield spin-defect magnetometers map stray fields only in two dimensions. Volumetric microscopy gets 3D from one low-format camera by computational reconstruction. Transferred to quantum sensing, spin-defect layers at several depths read through one optical channel should invert for 3D magnetic charge distributions.",
+   "significance_if_true": "Magnetic textures in antiferromagnets and van der Waals magnets are three-dimensional objects, such as monopoles, skyrmion strings and heliknotons, whose depth structure carries their topology. Widefield quantum magnetometry is sensitive and non-invasive but projects the stray field onto a plane, while scanning probes that can in principle sense depth are limited by their point-by-point speed. If a small stack of spin-defect layers could be read through one optical channel and inverted computationally, widefield quantum sensing would gain the depth axis without losing its field of view or speed. That would let emergent magnetic charge distributions already seen in haematite be followed in three dimensions and in motion.",
+   "conjecture": "Two or more spin-defect layers at different depths, read through a single widefield optical channel with layer-specific microwave resonances, yield stray-field maps at several heights that can be jointly inverted for the three-dimensional magnetic charge distribution. For sources within 100 nanometres, three layers should locate them to better than 20 nanometres in depth over a 100-micrometre field of view.",
+   "summary": "Diamond quantum magnetometry measures vector magnetic fields with negligible backaction and has revealed monopolar, dipolar and quadrupolar emergent magnetic charge distributions in the antiferromagnet haematite, linking spin-texture vorticity to magnetic charge by a duality relation [1]. Reviews of scanning-probe quantum sensing describe spin defects as high-sensitivity, high-resolution probes of quantum materials and note newer spin defects in one- and two-dimensional materials beyond nitrogen-vacancy centres [2]. Widefield magnetometry lacks depth: the sensor layer measures the field in a plane, so three-dimensional textures are integrated along the sensor normal. Surface molecular spin ensembles on hexagonal boron nitride already sense the stray field of a two-dimensional magnet beneath the hBN layer [3]. A single molecule at a scanning-tunnelling-microscope tip reached about 100 neV energy resolution and sub-angstrom resolution, but by point-by-point scanning [4]. Three-dimensional imaging at kilohertz rates has been achieved in microscopy by a different route: squeezed light field microscopy records over 1,000 volumes per second across a 550 micrometre diameter field of view and 300 micrometre depth using a single low-format camera and computational reconstruction [5]. The transfer is the same logic in the magnetic domain: multiplex across depth, then invert computationally. The hypothesis is that a depth-multiplexed stack of spin-defect layers yields an overdetermined stray-field data set from which the three-dimensional magnetic charge distribution can be recovered, with depth resolution set by layer spacing and source distance.",
+   "evidence": [
+    {
+     "heading": "Emergent magnetic charge is a 3D quantity",
+     "text": "Diamond quantum magnetometry of the archetypal antiferromagnet haematite revealed rich monopolar, dipolar and quadrupolar emergent magnetic charge distributions, with direct read-out of the previously inaccessible vorticity of antiferromagnetic spin textures linked to magnetic charge by a duality relation [1]. Whether such charges form lines, tubes or closed surfaces is a depth question that a single two-dimensional field map cannot answer."
+    },
+    {
+     "heading": "Sensor layers can sit right at the surface",
+     "text": "Pentacene spin ensembles anchored directly on hexagonal boron nitride detected proximal proton spins and the magnetic stray field of a two-dimensional magnet beneath the hBN layer, with coherence from 4 K to room temperature and dynamical-decoupling times beyond 300 microseconds after deuteration [3]. A surface-scaffolded molecular qubit on hBN reached 214 microseconds under decoupling [6], and reviews survey spin defects in one- and two-dimensional materials beyond nitrogen-vacancy centres [2]."
+    },
+    {
+     "heading": "Speed versus depth in present sensors",
+     "text": "Scanning-probe quantum sensing offers high sensitivity and high spatial resolution, with multimodal operation, but it is serial [2]. A single-molecule sensor at a scanning-tunnelling-microscope tip achieved about 100 neV energy resolution and measured magnetic and electric dipole fields from a single iron atom and a silver dimer with sub-angstrom resolution, at the cost of a point-by-point scan [4]. Widefield magnetometry reverses the trade-off, with large field of view and high frame rate but no depth axis [1]."
+    },
+    {
+     "heading": "Volumetric imaging from one low-format sensor",
+     "text": "Squeezed light field microscopy captures high-resolution three-dimensional signals using only a single low-format camera sensor, recording over 1,000 volumes per second across a 550 micrometre diameter field of view and 300 micrometre depth, with 3.6 micrometre lateral and 6 micrometre axial resolution, and resolving voltage dynamics in mouse hippocampus and leech ganglion [5]. Its lesson is that depth can be encoded in multiplexed measurements and recovered by a forward model rather than by scanning. For spin defects, multiplexing across depth means a vertical stack of layers with distinguishable resonances [3,6]."
+    }
+   ],
+   "limitations": [
+    "Shallow spin-defect layers suffer surface noise; a second and third layer at tens of nanometres may have shorter coherence than the first, so the depth gain could be paid for in sensitivity.",
+    "Depth inversion from stray-field maps is ill-posed for sources small compared with their distance; the predicted resolution holds only when the sources are nearer to the surface than the layer spacing allows.",
+    "The magnetic-field to charge inversion depends on the assumed representation of magnetisation, and different three-dimensional textures can produce the same field at a few planes.",
+    "Fabricating two or more optically addressable spin-defect layers with distinguishable resonances in one crystal at the required spacing and uniformity has not been shown.",
+    "The analogy to light-field microscopy assumes depth multiplexing is efficient; for spin sensors each layer's signal is collected with solid-angle losses and microwave addressing is not purely local."
+   ],
+   "followups": [
+    "Model the stray field of a point magnetic charge, a vortex line and a skyrmion tube at three depths and test how well a three-layer field map recovers their positions.",
+    "Create a bilayer of nitrogen-vacancy or silicon-vacancy layers by multi-energy implantation or overgrowth with a spacer and measure their optical and spin resonances.",
+    "Compare a three-layer reconstruction with a single-layer result on a known micromagnet or haematite platelet to quantify the depth resolution.",
+    "Ask whether layer-resolved microwave driving can give axial vector magnetometry, not just depth of sources."
+   ],
+   "data_sources": [
+    "Zenodo and figshare raw-data deposits for diamond quantum magnetometry and spin-defect sensing: widefield stray-field maps and spin spectra.",
+    "arXiv (cond-mat.mes-hall, physics.optics) preprints with supplementary magnetic field map datasets.",
+    "Publisher supplementary data of the cited Nature Materials articles: field maps and depth profiles."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "quantum sensing",
+    "two-dimensional material",
+    "magnetometry",
+    "spin defects",
+    "volumetric imaging"
+   ],
+   "bridge": "Light-field microscopy from one camera (SLIM) -> 3D spin-defect magnetometry",
+   "related": [
+    "MAT-45-49",
+    "MAT-45-51"
+   ]
+  }
+ ]
+}

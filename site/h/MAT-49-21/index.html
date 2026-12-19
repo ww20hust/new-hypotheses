@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Interatomic potentials that recover bond-dissociation energies do so because they learn bond-local features, not merely because they are scaled up. Models matched on force accuracy but held in the lazy, kernel-like regime should not acquire chemical concepts.">
+<meta property="og:title" content="Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-21/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-21</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Emergent bond-energy concepts in machine-learning potentials require rich feature learning, not scale</h1>
+      <p class="lede">Interatomic potentials that recover bond-dissociation energies do so because they learn bond-local features, not merely because they are scaled up. Models matched on force accuracy but held in the lazy, kernel-like regime should not acquire chemical concepts.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Machine-learning interatomic potentials now reach near-quantum accuracy and scale predictably with data and model size, and their use for reactive chemistry, catalysis and drug design depends on whether they represent chemically meaningful quantities such as bond energies or merely interpolate. Showing that interpretable chemistry is a property of the feature-learning regime would replace a vague promise of emergence with scale by a testable training criterion, and would tell practitioners when a cheaper or larger model can be trusted to extrapolate to transition states and unusual bonding.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-21</span>In machine-learning interatomic potentials, recovery of bond-dissociation-energy concepts is a property of the rich feature-learning regime, not of scale: models matched on force accuracy but trained in the lazy, kernel-like regime should miss bond-energy structure, and the alignment of their average gradient outer product with bond-local directions should predict bond-energy accuracy.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Hattori et al. showed that an E(3)-equivariant machine-learning interatomic potential (Allegro), trained on SPICE2, a dataset of stable molecular structures, learns local bond information without direct supervision of bond properties. An edge-wise energy-decomposition framework produced bond-dissociation energy estimates for archetypal bond types that agree quantitatively with literature values, were consistent across models trained on organic and inorganic data, and shifted when a hybrid training set improved transition-state energy prediction <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p>
+<p>Why such concepts should appear is unclear. Kernel regression, which also describes infinitely wide neural networks, has an inductive bias toward simple functions and a generalisation error governed by task-model alignment <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In contrast, the average gradient outer product (AGOP) captures the features that finite networks actually learn across architectures <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and networks in the rich regime privilege task-relevant over irrelevant features, unlike lazy learners built on random projections <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>The hypothesis is that bond-energy concepts are a marker of the rich regime. A wide potential inside its kernel regime can still fit forces accurately, so aggregate accuracy cannot distinguish regimes; AGOP alignment with bond-local structure can. The claim goes beyond <a class="cite" href="#ref-1" data-ref="ref-1">1</a> by predicting a dissociation: two potentials with equal force error should differ in extracted bond-dissociation energies, and training changes that alter the regime should move bond-energy accuracy in the direction predicted by AGOP alignment.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>A potential acquires bond concepts without supervision</span></summary><div class="ev-body"><div class="prose"><p>Trained on SPICE2 stable molecular structures, an E(3)-equivariant machine-learning interatomic potential was analysed with an edge-wise emergent energy-decomposition framework that combines edge-wise energy contributions, their distributions and information entropy. Estimated bond-dissociation energies for archetypal bond types agreed quantitatively with literature values, were consistent across models trained on organic and inorganic datasets, and the bond representations were reshaped by hybrid training data that improved transition-state energy prediction <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Kernel limits and spectral bias</span></summary><div class="ev-body"><div class="prose"><p>Generalisation error in kernel regression can be derived analytically for any kernel and data distribution; the kernel has an inductive bias toward explaining data with simple functions, and the theory characterises whether a kernel is compatible with a learning task <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. The same theory describes infinitely wide neural networks and allows more data to hurt when data are noisy or not expressible by the kernel, a limit in which task-specific concepts cannot form by construction <a class="cite" href="#ref-3" data-ref="ref-3">3</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>AGOP captures learned features</span></summary><div class="ev-body"><div class="prose"><p>AGOP provided a unifying mechanism that characterised feature learning in convolutional networks, transformers, multilayer perceptrons and recurrent networks and, without backpropagation, turned kernel machines that could not identify task-specific features into feature learners <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. It is therefore a direct, computable measure of whether a trained potential has moved from fitting a fixed feature map to learning new features from the data.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Rich versus lazy coding; scaling is not decisive</span></summary><div class="ev-body"><div class="prose"><p>Networks solving context-dependent tasks trade a fast lazy solution based on random projections against a slower, more robust rich solution whose units acquire structured representations privileging relevant features; human and macaque prefrontal data were consistent with rich coding <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. In another domain, scaling network size from 1.2 to 42 million parameters, with more than 100 million motion frames and 21,000 GPU hours, improved performance steadily <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, a pattern compatible with either regime. Atomically detailed MD simulations are the practical setting for which learned potentials are developed <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Bond-dissociation energies in [1] were extracted by edge-wise decomposition of one architecture (Allegro) on SPICE2; without an independent reactive dataset or experimental bond energies they may be properties of the decomposition rather than of the model.</li><li>Matching rich and lazy models on force accuracy is difficult because richer models usually also have larger gradient norms; the alignment-accuracy relation could be confounded with effective learning rate.</li><li>AGOP for an E(3)-equivariant potential must be computed on covariant gradients and may be dominated by symmetry directions rather than bond-local ones.</li><li>SPICE2 contains stable molecules only; transfer to transition states or unusual bonding may obey a different regime boundary.</li><li>Alternative explanation: emergent bond energies reflect the known correlation of local atomic energies with bond order in the density-functional reference used for training, independent of feature learning.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Train the same E(3)-equivariant architecture across widths and learning rates that interpolate from lazy to rich, match force error, and compare edge-decomposition and AGOP-probed bond energies.</li><li>Repeat the analysis on a reactive dataset containing bond breaking and transition states to test whether the rich regime is required for transfer to rare bond types.</li><li>Test whether AGOP alignment predicts bond-energy error across architectures, from training-free kernel models to fully trained potentials.</li><li>Falsification test: a very wide potential in the lazy regime should still reproduce literature bond-dissociation energies if scale is sufficient.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>SPICE2 molecular structures with quantum-mechanical energies and forces, as used in [1]</span></li><li><span>QM9 and MD17 public quantum-chemistry datasets of small molecules and conformers</span></li><li><span>Materials Project and OQMD for inorganic energetics and bond-length references</span></li><li><span>Public E(3)-equivariant potential checkpoints (e.g., Allegro, MACE) and training code for reanalysis</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Chemical intuition on bond-dissociation energies as an emergent ability of universal machine-learning interatomic potentials</span> <span class="rm">Hattori S, Shimamura K, Nomura KI et al. · <em>Nature communications</em> · 2026.</span> <a href="https://doi.org/10.1038/s41467-026-74919-8" rel="noopener">doi:10.1038/s41467-026-74919-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42393032/" rel="noopener">PMID 42393032</a></li><li id="ref-2"><span class="rt">Mechanism for feature learning in neural networks and backpropagation-free machine learning models</span> <span class="rm">Radhakrishnan A, Beaglehole D, Pandit P et al. · <em>Science</em> · 2024.</span> <a href="https://doi.org/10.1126/science.adi5639" rel="noopener">doi:10.1126/science.adi5639</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38452048/" rel="noopener">PMID 38452048</a></li><li id="ref-3"><span class="rt">Spectral bias and task-model alignment explain generalization in kernel regression and infinitely wide neural networks</span> <span class="rm">Canatar A, Bordelon B, Pehlevan C · <em>Nature communications</em> · 2021.</span> <a href="https://doi.org/10.1038/s41467-021-23103-1" rel="noopener">doi:10.1038/s41467-021-23103-1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34006842/" rel="noopener">PMID 34006842</a></li><li id="ref-4"><span class="rt">SONIC: Supersizing motion tracking for natural humanoid whole-body control</span> <span class="rm">Luo Z, Yuan Y, Wang T et al. · <em>Science robotics</em> · 2026.</span> <a href="https://doi.org/10.1126/scirobotics.aed4592" rel="noopener">doi:10.1126/scirobotics.aed4592</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42585281/" rel="noopener">PMID 42585281</a></li><li id="ref-5" class="classic"><span class="rt">Molecular Dynamics Simulation for All.</span> <span class="rm">Hollingsworth SA, Dror RO · <em>Neuron</em> · 2018.</span> <a href="https://doi.org/10.1016/j.neuron.2018.08.011" rel="noopener">doi:10.1016/j.neuron.2018.08.011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30236283/" rel="noopener">PMID 30236283</a></li><li id="ref-6"><span class="rt">Orthogonal representations for robust context-dependent task performance in brains and neural networks</span> <span class="rm">Flesch T, Juechems K, Dumbalska T et al. · <em>Neuron</em> · 2022.</span> <a href="https://doi.org/10.1016/j.neuron.2022.01.005" rel="noopener">doi:10.1016/j.neuron.2022.01.005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35085492/" rel="noopener">PMID 35085492</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>machine-learning potentials</span><span>feature learning</span><span>interpretability</span><span>generalisation theory</span><span>molecular simulation</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-20/index.html"><span class="no">MAT-49-20</span><span class="rt">Loss of plasticity in continual deep learning is presaged by collapse of the average gradient outer product</span></a><a class="f-mat" href="../MAT-49-19/index.html"><span class="no">MAT-49-19</span><span class="rt">Noise-limited single-cell representation learning scales non-monotonically in cells per donor</span></a><a class="f-mat" href="../MAT-49-22/index.html"><span class="no">MAT-49-22</span><span class="rt">Tail retention and patient memorisation are coupled in generative medical imaging</span></a><a class="f-mat" href="../MAT-49-23/index.html"><span class="no">MAT-49-23</span><span class="rt">Leakage-inflated benchmark gains are predicted by the effective fraction of novel test items</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-20/index.html"><span class="dir">← Previous</span><span class="ttl">Loss of plasticity in continual deep learning is presaged by collapse of the average gradient outer product</span></a>
+      <a class="next" href="../MAT-49-22/index.html"><span class="dir">Next →</span><span class="ttl">Tail retention and patient memorisation are coupled in generative medical imaging</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab of origin, not composition, explains most variance in literature-curated materials performance data · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Machine-learning models trained on literature-extracted materials data treat every measurement as comparable. If laboratory-specific fabrication and testing conventions set a large share of reported variance, random-split cross-validation is optimistic and leave-one-laboratory-out tests will reveal ">
+<meta property="og:title" content="Lab of origin, not composition, explains most variance in literature-curated materials performance data · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-43-18/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/materials-by-design/index.html">Chapter: Materials by design</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-43-18</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Materials by design</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Easy to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Lab of origin, not composition, explains most variance in literature-curated materials performance data</h1>
+      <p class="lede">Machine-learning models trained on literature-extracted materials data treat every measurement as comparable. If laboratory-specific fabrication and testing conventions set a large share of reported variance, random-split cross-validation is optimistic and leave-one-laboratory-out tests will reveal the gap, as external validation does in clinical prediction models.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Materials machine learning draws heavily on aggregated literature and database data. If the laboratory of origin explains much of the variance in reported performance, models learn who measured as much as what was measured, reported accuracies are inflated, and closed-loop campaigns that rely on literature priors inherit those biases. Establishing laboratory-level variance would motivate laboratory metadata, leave-one-laboratory-out validation and automation as ways to make materials predictions transferable.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-43-18</span>In literature-curated materials datasets (perovskite solar-cell efficiencies, electrocatalyst overpotentials or alloy tensile properties), a substantial share of the variance in reported performance is attributable to the reporting laboratory, and models validated on random splits lose predictive accuracy under leave-one-laboratory-out validation; adding laboratory as a random effect or calibrating predictions per laboratory restores transfer to unseen laboratories.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Data-driven materials science depends on aggregated experimental records. A high-throughput experimentation analyser disclosed 39,000+ previously proprietary reactions and showed statistically significant hidden relationships between reaction components and outcomes, while explicitly highlighting dataset bias and reaction spaces that need further investigation <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Text mining of 6.4 million abstracts scores chemical elements by context similarity and recovered the Cantor and Senkov alloys, screening 2.6 million candidates down to nearly 500 <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The Materials Project, launched in 2011, has become an open platform used by more than 600,000 researchers <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Yet in such compilations measurements made in different laboratories are pooled as if comparable.</p>
+<p>Biomedical prediction research has learned that this pooling is dangerous. External validation in an independent dataset is a stricter test than internal splits, and models often fail it; the reasons include illusory generalizability, bias, data leakage and dataset shift <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. A survey of 511 papers across machine-learning subfields found that machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, prompting proposed standards for data, model and code publication <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Assay artifacts are also well documented in screening: the intrinsic fluorescence of chemical libraries confounds fluorescence-based sensors, and a BRET calcium sensor reported receptor responses even in the presence of fluorescein, which interfered with a standard dye <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Virtual screening likewise warns of out-of-distribution generalization and activity cliffs <a class="cite" href="#ref-9" data-ref="ref-9">9</a>.</p>
+<p>The new claim for materials is that laboratory identity acts as a large batch effect in literature-curated performance data, and that measuring it is a practical step toward transferable models.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Literature and HTE data carry hidden structure</span></summary><div class="ev-body"><div class="prose"><p>High-throughput experimentation has the potential to map reactivity systematically, but publicly available large-scale datasets are few and their hidden structure needs interpretation. An analyser applicable to any such dataset yields interpretable correlations between starting materials, reagents and outcomes; it was validated on cross-coupling and hydrogenation datasets, disclosed 39,000+ previously proprietary reactions including cross-coupling and chiral salt resolutions, and highlighted areas of dataset bias and reaction spaces needing further study <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Text mining of 6.4 million abstracts introduced context similarity to select alloying elements, recovered the Cantor and Senkov high-entropy alloys and found nearly 500 promising alloys among 2.6 million six- and seven-component lightweight candidates <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The Materials Project provides computed structures and properties to over 600,000 users <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Experimental records in such compilations generally lack structured laboratory or instrument metadata.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>External validation exposes what internal splits hide</span></summary><div class="ev-body"><div class="prose"><p>In neuroimaging prediction, internal generalization to unseen data from the same dataset is weaker than external validation in an independent dataset, and models often fail the latter; the perspective attributes illusory generalizability to bias, data leakage and data manipulation, and links external validation to replicability and reproducibility, with dataset shift affecting interpretations even when validation succeeds <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. A survey of 511 scientific papers across several machine-learning subfields found that machine learning for health compared poorly to other areas regarding reproducibility metrics such as dataset and code accessibility, and proposed recommendations <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Standards for the life sciences accordingly call for data, model and code publication, best practices and workflow automation <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Platform and assay effects masquerade as signal</span></summary><div class="ev-body"><div class="prose"><p>Screening campaigns show how apparatus-dependent artifacts can look like hits. Intrinsic fluorescence of compounds in large libraries confounds fluorescence-based sensors; a BRET calcium sensor, CalfluxCTN, reliably reported agonist and antagonist responses of the human muscarinic M1 receptor even in the presence of fluorescein, which interfered with the standard fluorescent sensor Fluo-8 <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. In antibacterial virtual screening, a deep-learning model trained on hits from screening about 2 million compounds against Escherichia coli was validated for out-of-distribution generalization and activity cliffs before virtual screening of more than 1.4 billion synthetically accessible compounds <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. An autonomous closed-loop platform for perovskite solar cells replaces human trial-and-error with active learning, quantum modelling, Bayesian optimization and symbolic regression <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Standardised automation is one route to smaller laboratory effects, which makes its spread a testable predictor.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Decisive test on public materials data</span></summary><div class="ev-body"><div class="prose"><p>The hypothesis can be tested now. Take a literature-curated dataset such as the Perovskite Database or a compiled electrocatalyst overpotential set, assign each record to its reporting group, and fit a mixed model with composition descriptors as fixed effects and laboratory as a random effect. The conjecture predicts that the laboratory variance component is substantial relative to residual variance and that a model validated by random k-fold splits overestimates accuracy relative to leave-one-laboratory-out validation. It further predicts that per-laboratory calibration or a laboratory random effect recovers accuracy on held-out laboratories, and that data produced by standardised automated platforms <a class="cite" href="#ref-3" data-ref="ref-3">3</a> show smaller laboratory variance than manually fabricated data.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Laboratory identity is an imperfect label: groups merge, split and move, and multi-group papers blur attribution to apparatus or protocol.</li><li>Composition and laboratory are confounded because groups specialise in particular materials, so a large laboratory variance component can partly stand for unmeasured chemistry.</li><li>Publication bias truncates within-laboratory distributions toward high performance, which compresses rather than inflates apparent laboratory differences.</li><li>A laboratory effect may be a legitimate materials variable (for example a specific interlayer or solvent), in which case it is signal to be modelled, not noise to be removed.</li><li>The hypothesis applies to experimental, literature-curated data only; computed databases such as the Materials Project have no laboratory variance.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Quantify laboratory variance components for several materials classes and compare with variance explained by composition.</li><li>Test whether laboratory random effects or target encoding improve prediction on held-out laboratories.</li><li>Check whether automated platforms reduce between-laboratory variance for the same recipe.</li><li>Draft minimal reporting metadata that would allow laboratory effects to be estimated from published papers.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>The Perovskite Database: literature-extracted device efficiencies and stability data with author affiliations.</span></li><li><span>Materials Project: computed structures and properties, a laboratory-free reference set.</span></li><li><span>High-throughput experimentation datasets of the kind analysed in [1].</span></li><li><span>MaveDB and ProteinGym: deep mutational scanning datasets with known batch structure.</span></li><li><span>Optimization logs from closed-loop platforms such as [3].</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Probing the chemical &#x27;reactome&#x27; with high-throughput experimentation data</span> <span class="rm">King-Smith E, Berritt S, Bernier L et al. · <em>Nature chemistry</em> · 2024.</span> <a href="https://doi.org/10.1038/s41557-023-01393-w" rel="noopener">doi:10.1038/s41557-023-01393-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38168924/" rel="noopener">PMID 38168924</a></li><li id="ref-2"><span class="rt">Toward the design of ultrahigh-entropy alloys via mining six million texts</span> <span class="rm">Pei Z, Yin J, Liaw PK et al. · <em>Nature communications</em> · 2023.</span> <a href="https://doi.org/10.1038/s41467-022-35766-5" rel="noopener">doi:10.1038/s41467-022-35766-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36599862/" rel="noopener">PMID 36599862</a></li><li id="ref-3"><span class="rt">Autonomous closed-loop framework for reproducible perovskite solar cells</span> <span class="rm">Gao D, Lu S, Zhang C et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10482-y" rel="noopener">doi:10.1038/s41586-026-10482-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41981326/" rel="noopener">PMID 41981326</a></li><li id="ref-4"><span class="rt">Accelerated data-driven materials science with the Materials Project</span> <span class="rm">Horton MK, Huck P, Yang RX et al. · <em>Nature materials</em> · 2025.</span> <a href="https://doi.org/10.1038/s41563-025-02272-0" rel="noopener">doi:10.1038/s41563-025-02272-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40610673/" rel="noopener">PMID 40610673</a></li><li id="ref-5"><span class="rt">External validation improves generalizability, replicability and reproducibility in predictive models for neuroimaging</span> <span class="rm">Rosenblatt M, Foster ML, Adkinson BD et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03115-9" rel="noopener">doi:10.1038/s41592-026-03115-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42203860/" rel="noopener">PMID 42203860</a></li><li id="ref-6"><span class="rt">Reproducibility in machine learning for health research: Still a ways to go</span> <span class="rm">McDermott MBA, Wang S, Marinsek N et al. · <em>Science translational medicine</em> · 2021.</span> <a href="https://doi.org/10.1126/scitranslmed.abb1655" rel="noopener">doi:10.1126/scitranslmed.abb1655</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33762434/" rel="noopener">PMID 33762434</a></li><li id="ref-7"><span class="rt">Reproducibility standards for machine learning in the life sciences</span> <span class="rm">Heil BJ, Hoffman MM, Markowetz F et al. · <em>Nature methods</em> · 2021.</span> <a href="https://doi.org/10.1038/s41592-021-01256-7" rel="noopener">doi:10.1038/s41592-021-01256-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34462593/" rel="noopener">PMID 34462593</a></li><li id="ref-8"><span class="rt">A BRET Ca2+ sensor enables high-throughput screening in the presence of background fluorescence</span> <span class="rm">Cumberbatch D, Mori T, Yang J et al. · <em>Science signaling</em> · 2022.</span> <a href="https://doi.org/10.1126/scisignal.abq7618" rel="noopener">doi:10.1126/scisignal.abq7618</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35973028/" rel="noopener">PMID 35973028</a></li><li id="ref-9"><span class="rt">Deep-learning-based virtual screening of antibacterial compounds</span> <span class="rm">Scalia G, Rutherford ST, Lu Z et al. · <em>Nature biotechnology</em> · 2026.</span> <a href="https://doi.org/10.1038/s41587-025-02814-6" rel="noopener">doi:10.1038/s41587-025-02814-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41136774/" rel="noopener">PMID 41136774</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>reproducibility</span><span>machine learning</span><span>literature mining</span><span>external validation</span><span>high-throughput screening</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-43-10/index.html"><span class="no">MAT-43-10</span><span class="rt">Closed-loop screening hides untested candidates; positive-unlabeled corrections restore discovery yield</span></a><a class="f-mat" href="../MAT-43-19/index.html"><span class="no">MAT-43-19</span><span class="rt">Humid-air hydrolysis of water-sorbing MOFs is autocatalytic and tracks the water-filling sequence</span></a><a class="f-mat" href="../MAT-43-17/index.html"><span class="no">MAT-43-17</span><span class="rt">Chemical short-range order makes composition-only screens non-unique for high-entropy alloys</span></a><a class="f-mat" href="../MAT-43-20/index.html"><span class="no">MAT-43-20</span><span class="rt">Ion-cluster pore gates sieve by labile coordination: a binding-strength volcano and flux anomalies</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-43-17/index.html"><span class="dir">← Previous</span><span class="ttl">Chemical short-range order makes composition-only screens non-unique for high-entropy alloys</span></a>
+      <a class="next" href="../MAT-43-19/index.html"><span class="dir">Next →</span><span class="ttl">Humid-air hydrolysis of water-sorbing MOFs is autocatalytic and tracks the water-filling sequence</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative-control outcomes should shrink apparent benefit of early antibiotics in EHR causal models · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="In electronic health records, clinicians&#x27; decisions to start treatment early reflect unmeasured severity. Using outcomes that the treatment cannot plausibly affect as negative controls should reveal how much of an apparent benefit of early antibiotics is confounding, and shrink it accordingly.">
+<meta property="og:title" content="Negative-control outcomes should shrink apparent benefit of early antibiotics in EHR causal models · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-05/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-05</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Negative-control outcomes should shrink apparent benefit of early antibiotics in EHR causal models</h1>
+      <p class="lede">In electronic health records, clinicians&#x27; decisions to start treatment early reflect unmeasured severity. Using outcomes that the treatment cannot plausibly affect as negative controls should reveal how much of an apparent benefit of early antibiotics is confounding, and shrink it accordingly.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Electronic health records are used to emulate trials for questions that randomisation cannot answer, such as how fast antibiotics should follow a sepsis diagnosis or how long to wait before surgery. Machine-learning estimators of time-to-treatment effects adjust for recorded physiology but not for the clinician&#x27;s unrecorded judgement about who is deteriorating. If negative-control outcomes can quantify that hidden confounding, they provide an audit that needs no new trial and can be applied before observational causal claims inform guidelines.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-05</span>In EHR emulations of time-to-treatment effects, unmeasured clinician-judged severity is the dominant confounder. Calibrating causal-ML estimates against a pre-specified suite of negative-control outcomes unaffected by the treatment should shift apparent early-antibiotic benefit toward the null, and the size of the shift should grow with the imbalance of negative controls and with poorer recorded confounder quality across sites.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>EHR-based studies of time-to-treatment effects try to estimate what would happen if the timing of treatment were shifted. T4 recurrently encodes temporal and static variables as potential confounders and decodes outcomes under alternative treatment sequences, using mini-batch balancing to mimic randomisation, and reports individual treatment effects for antibiotic timing in sepsis on two real-world datasets with uncertainty quantification <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Journals increasingly accept causal language for well-conducted observational studies when assumptions are explicit: a JAMA framework asks six questions covering the causal question, estimand, design, assumptions, identification and whether a causal reading is tenable <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Causal machine learning for treatment outcomes is advocated for individualised efficacy and toxicity prediction but warned to avoid biased or incorrect predictions <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and deep causal models have already been applied to randomised trials, for example concluding that age is causally associated with worse endometrial cancer outcomes (hazard ratio 1.02 per year for recurrence and 1.03 per year for cancer-specific death in 1,801 women from PORTEC-1, -2 and -3) <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>What is new here is a specific audit for the hidden variable that these methods cannot encode: the treating clinician&#x27;s evolving assessment of severity. Negative-control outcomes, outcomes a treatment cannot plausibly change, are standard in pharmacoepidemiology but are not built into ML time-to-treatment estimators. The conjecture says that the unmeasured severity driving both early treatment and survival leaves a measurable footprint on negative-control outcomes, so the footprint can estimate and remove its bias. Related work notes that methods tuned to one causal challenge often worsen another, and that interference, timescales and complex treatments are usually ignored <a class="cite" href="#ref-5" data-ref="ref-5">5</a>; ecological epidemiology makes the same point about study design and bias assessment for observational weather-disease data <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Confirmatory observation: calibrated estimates should shrink while the rank order of sites by apparent benefit tracks negative-control imbalance.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Time-to-treatment estimation from EHR</span></summary><div class="ev-body"><div class="prose"><p>Liu et al. propose T4, which recurrently encodes temporal and static variables as potential confounders and decodes outcomes under different treatment sequences; mini-batch balancing matching mimics the randomisation of a trial, attention gives global-level interpretability, variable importance is examined, and an uncertainty quantification helps prevent overconfident recommendations <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The method is evaluated on two real-world datasets for antibiotic stewardship in sepsis and on a synthetic dataset, where it identifies effective treatment timing and individual treatment effects. It assumes that recorded temporal and static variables suffice to adjust for confounding by indication.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Frameworks demand assumption audits for observational causal claims</span></summary><div class="ev-body"><div class="prose"><p>Dahabreh and Bibbins-Domingo propose a structured framework for when causal language is appropriate for observational studies, organised around six core questions: the causal question, the quantity that would answer it, the study design, the causal assumptions, how observed data can answer the question in principle and in practice, and whether a causal interpretation is tenable <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Feuerriegel et al. review causal machine learning for predicting treatment outcomes and caution that it must avoid biased or incorrect predictions when applied to trial data, registries and electronic health records <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Wakkerman et al. applied a deep-learning causal inference model, AutoCI, to three randomised endometrial cancer trials (1,801 women), finding age independently and causally related to recurrence and cancer-specific death <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Hidden confounding and analogy from other fields</span></summary><div class="ev-body"><div class="prose"><p>Bailey et al. list interference, timescales, complex treatments and effect heterogeneity among the challenges of causal inference on human behaviour, and observe that methods optimised for one challenge frequently exacerbate another <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Barrero Guevara et al. show how causal-inference concepts can guide study design, site choice, bias reduction and interpretation for climate effects on infectious disease <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. In Mendelian randomization, the analogous problem is horizontal pleiotropy: MR-PRESSO detected it in over 48% of significant causal relationships and showed it can distort estimates by -131% to 201% and create false positives in up to 10% of relationships <a class="cite" href="#ref-7" data-ref="ref-7">7</a>, a warning that assumption violations in observational causal models are common and large.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Negative-control outcomes must satisfy an exclusion restriction; antibiotics or the clinical decisions around them may affect many outcomes (for example through length of stay or subsequent infection), which would bias the correction.</li><li>Proximal causal inference needs valid proxies for the unmeasured confounder, both treatment-side and outcome-side; negative controls alone may identify bias but not correct it.</li><li>Documentation intensity varies by patient and clinician: sicker patients get more tests, so negative-control imbalance may reflect measurement rather than confounding.</li><li>The two real-world datasets and in-hospital mortality as the outcome limit generalisation to other treatments, hospitals and long-term outcomes.</li><li>An alternative explanation for early-treatment benefit is genuine biological time-dependence; calibration should shrink only the confounded component, not erase a real effect.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Implement proximal causal estimators with a pre-registered set of negative-control outcomes on MIMIC-IV and eICU-CRD sepsis cohorts.</li><li>Compare calibrated estimates with a hospital-level or clinician-preference instrumental variable analysis of antibiotic timing.</li><li>Simulate hidden severity confounding with known magnitude to check recovery of the true effect by negative-control calibration.</li><li>Test whether calibration removes implausible site differences in apparent benefit across hospitals.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>MIMIC-IV: publicly available ICU electronic health records with hourly vitals, laboratory results and medication timestamps</span></li><li><span>eICU Collaborative Research Database: multi-hospital ICU records for site-level analyses</span></li><li><span>The two real-world sepsis treatment-timing datasets analysed by T4 [1]</span></li><li><span>PORTEC trial data and published results for trial-based benchmarking [4]</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Estimating treatment effects for time-to-treatment antibiotic stewardship in sepsis</span> <span class="rm">Liu R, Hunold KM, Caterino JM et al. · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00638-0" rel="noopener">doi:10.1038/s42256-023-00638-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37125081/" rel="noopener">PMID 37125081</a></li><li id="ref-2"><span class="rt">Causal Inference About the Effects of Interventions From Observational Studies in Medical Journals</span> <span class="rm">Dahabreh IJ, Bibbins-Domingo K · <em>JAMA</em> · 2024.</span> <a href="https://doi.org/10.1001/jama.2024.7741" rel="noopener">doi:10.1001/jama.2024.7741</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38722735/" rel="noopener">PMID 38722735</a></li><li id="ref-3"><span class="rt">Causal machine learning for predicting treatment outcomes</span> <span class="rm">Feuerriegel S, Frauen D, Melnychuk V et al. · <em>Nature medicine</em> · 2024.</span> <a href="https://doi.org/10.1038/s41591-024-02902-1" rel="noopener">doi:10.1038/s41591-024-02902-1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38641741/" rel="noopener">PMID 38641741</a></li><li id="ref-4"><span class="rt">Prognostic impact and causality of age on oncological outcomes in women with endometrial cancer: a multimethod analysis of the randomised PORTEC-1, PORTEC-2, and PORTEC-3 trials</span> <span class="rm">Wakkerman FC, Wu J, Putter H et al. · <em>The Lancet. Oncology</em> · 2024.</span> <a href="https://doi.org/10.1016/S1470-2045(24)00142-6" rel="noopener">doi:10.1016/S1470-2045(24)00142-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38701815/" rel="noopener">PMID 38701815</a></li><li id="ref-5"><span class="rt">Causal inference on human behaviour</span> <span class="rm">Bailey DH, Jung AJ, Beltz AM et al. · <em>Nature human behaviour</em> · 2024.</span> <a href="https://doi.org/10.1038/s41562-024-01939-z" rel="noopener">doi:10.1038/s41562-024-01939-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39179747/" rel="noopener">PMID 39179747</a></li><li id="ref-6"><span class="rt">Causal inference concepts can guide research into the effects of climate on infectious diseases</span> <span class="rm">Barrero Guevara LA, Kramer SC, Kurth T et al. · <em>Nature ecology &amp; evolution</em> · 2025.</span> <a href="https://doi.org/10.1038/s41559-024-02594-3" rel="noopener">doi:10.1038/s41559-024-02594-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39587221/" rel="noopener">PMID 39587221</a></li><li id="ref-7" class="classic"><span class="rt">Detection of widespread horizontal pleiotropy in causal relationships inferred from Mendelian randomization between complex traits and diseases.</span> <span class="rm">Verbanck M, Chen CY, Neale B et al. · <em>Nature genetics</em> · 2018.</span> <a href="https://doi.org/10.1038/s41588-018-0099-7" rel="noopener">doi:10.1038/s41588-018-0099-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29686387/" rel="noopener">PMID 29686387</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>target trial emulation</span><span>electronic health records</span><span>sepsis</span><span>negative control outcomes</span><span>causal machine learning</span><span>confounding</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-09/index.html"><span class="no">MAT-49-09</span><span class="rt">Federated external-control-arm estimates need site-stratified confounding models, not pooled weighting</span></a><a class="f-mat" href="../MAT-49-02/index.html"><span class="no">MAT-49-02</span><span class="rt">Participation weighting can amplify self-report bias in biobank Mendelian randomization</span></a><a class="f-mat" href="../MAT-49-06/index.html"><span class="no">MAT-49-06</span><span class="rt">Genetic correlation with education predicts when observational and Mendelian randomization estimates disagree</span></a><a class="f-mat" href="../MAT-49-04/index.html"><span class="no">MAT-49-04</span><span class="rt">Perturbation-response models generalise across cell contexts only when conditioned on continuous cell state</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-04/index.html"><span class="dir">← Previous</span><span class="ttl">Perturbation-response models generalise across cell contexts only when conditioned on continuous cell state</span></a>
+      <a class="next" href="../MAT-49-06/index.html"><span class="dir">Next →</span><span class="ttl">Genetic correlation with education predicts when observational and Mendelian randomization estimates disagree</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

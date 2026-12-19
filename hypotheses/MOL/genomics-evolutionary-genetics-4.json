@@ -5,74 +5,76 @@
     {
       "id": "MOL-18-28",
       "refs": [
-        "X09205",
-        "G00921",
+        "G01721",
         "X13035",
-        "X08763",
-        "T03096",
         "G00053",
-        "X28953",
-        "X11381",
         "X12312",
+        "X09259",
+        "M02441",
+        "X13040",
+        "G00208",
+        "T03096",
+        "X28108",
         "K00050",
-        "X28108"
+        "T02009"
       ],
-      "title": "Pangenome-graph remapping of ancient genomes exposes structural-variant selection missed by SNP scans",
-      "card_short": "Ancient selection scans are blind to SVs",
-      "card_text": "Time-series scans of ancient genomes test only variants callable against one linear reference. Remapping ancient short reads to a multi-ancestry pangenome graph should recover directional selection on structural and non-reference alleles, especially at duplicated immune and metabolic loci.",
-      "significance_if_true": "Ancient DNA has made natural selection directly observable through time, and the largest time-series scan to date reports many hundreds of alleles under strong directional selection in West Eurasia over the past ten millennia [1]. But such scans score only variants callable from short reads mapped to one linear reference, while structural variants and non-reference haplotypes carry much of the variation at multi-copy loci. If they hide selected alleles, the catalogue of recent adaptation is biased toward the SNP-taggable genome and polygenic trait change inferred from ancient genomes is underestimated. Correcting this would redefine which loci and disease-relevant structural haplotypes were targets of recent selection.",
-      "conjecture": "Because ancient short reads are mapped to one linear reference, allele-frequency trajectories at structural and non-reference haplotypes are attenuated. Remapping ancient time series to pangenome graphs will uncover directional selection on structural and non-reference alleles missed by SNP scans and add at least 20% more selected loci over the past 10,000 years.",
-      "summary": "Time-series tests on ancient genomes detect sustained allele-frequency change: in 15,836 West Eurasians, 10,016 newly reported, the past ten millennia show many hundreds of strongly selected alleles at 9.7 million variants, alongside one-standard-deviation shifts in alleles that predict complex traits today [1,2]. Yet every scan maps short, damaged reads to one linear reference. Pangenome references change that measurement: the draft human pangenome cut small-variant discovery errors by 34% and raised structural variants detected per haplotype by 104% [3]; mapping 57,630 Icelanders to an Icelandic pangenome called 6.17% more variants [4]; personalized subgraphs cut genotyping errors fourfold [5]; and 11.7% of variants on the draft graph have a reference allele absent from GRCh38 [6].\nWe propose a structural blind spot in SNP-based selection scans. In long-read assemblies 68% of structural variants were missed by short-read discovery, with 278 hotspots in gene-rich sequence [7]; at the amylase locus near-identical haplotypes arose recurrently at rates up to more than 10,000-fold the SNP rate, and duplication haplotypes rose over 12,000 years in 533 ancient genomes [8]. Up to 62% of structural variants in under-sampled populations are unannotated [9], and the short-read 1000 Genomes catalogue held only 60,000 structural variants [10]. Pangenome genotyping already types such alleles efficiently [11].\nTests: allele trajectories simulated under graph versus linear mapping should diverge most where haplotypes diverge most from GRCh38; empirically, SNP-scan selection coefficients should correlate with local mappability, and graph remapping should yield structural variants with consistent upward trajectories that SNP scans scored as flat.",
+      "title": "Pangenome graphs will uncover haplotype-specific CRISPR off-targets missed by reference screens",
+      "card_short": "Pangenome screens for cryptic CRISPR off-targets",
+      "card_text": "Variant-aware off-target tools test SNPs and indels against one linear reference. Screening therapeutic guides on personalized pangenome graphs should expose extra cleavage sites on non-reference sequence, structural-variant junctions or duplicated protospacers, concentrated in underrepresented ancestries.",
+      "significance_if_true": "Therapeutic CRISPR guides are cleared for off-target activity against one linear reference plus known SNPs and indels, yet the sequence absent from that reference is where populations underrepresented in genomics differ most. If non-reference sequence, structural-variant junctions and duplicated paralogues create additional cleavage sites, then reference-based safety assessments understate risk for every patient and most for African, East Asian and Indigenous Oceanian patients. Haplotype-specific pangenome screening would change how guides, donors and ancestry-specific risk are evaluated before first-in-human editing, and would make pangenome graphs a routine input to editing-safety assessment rather than a population-genetics resource.",
+      "conjecture": "SNP- and indel-aware off-target nomination against a linear reference misses CRISPR cleavage sites that exist only on non-reference haplotypes. Searching protospacers on a personalized pangenome graph will add a validated off-target for at least one therapeutic guide in five, sited on non-reference sequence, structural-variant junctions or duplicated protospacers, in proportion to the donor's non-reference sequence.",
+      "summary": "Off-target nomination for therapeutic CRISPR guides searches a linear reference plus known SNPs and indels. CRISPRme showed why: for a BCL11A enhancer guide for sickle cell disease and β-thalassemia, the top off-target is created by an allele common in African-ancestry populations that supplies a PAM, and SpCas9 made strictly allele-specific indels and pericentric inversions in CD34+ haematopoietic stem/progenitor cells [1]. Structural variation and non-reference sequence lie outside that search.\nPangenomes show how much lies outside. The draft human pangenome adds 119 million base pairs of polymorphic euchromatic sequence and 1,115 gene duplications to GRCh38, about 90 million of them structural [2], and 3.5 million of 29.6 million graph variants (11.7%) have a reference allele absent from GRCh38 [3]. Four Indigenous Australian communities yielded 159,912 long-read structural variants [4]; the 1000 Chinese Pangenome adds 405.3 million base pairs absent from GRCh38 and CHM13 [5]. Recurrent inversions [6], interlocus gene conversion [7] and copy-variable NPIP paralogs [8] make such differences common.\nWe propose that variant-aware off-target risk is often a structural problem: non-reference sequence can carry a cryptic protospacer, a duplication a second copy of the target site, and a rearranged junction a near-match or PAM that no linear scan sees [1,6]. Personalized subgraphs [9], graph genotyping of 167,000 structural variants [10], 1000 Genomes donors [11] and Minigraph-Cactus assemblies [12] make the search feasible. Unbiased capture in donors of different ancestries, read against personalized graphs, would confirm it; no added validated site would refute it.",
       "evidence": [
         {
-          "heading": "SNP-anchored time-series scans of ancient genomes",
-          "text": "Akbari et al. tested for consistent allele-frequency trends over time in 15,836 West Eurasians, 10,016 of them new, and estimated selection coefficients at 9.7 million variants [1]. Classic hard sweeps were rare over the broad span of human evolution, yet in the past ten millennia many hundreds of alleles were affected by strong directional selection, and combinations predicting complex traits shifted by about one standard deviation of modern variation [1]. A companion review stresses that ancient DNA can now track selection against changes in diet, mobility and pathogen exposure, but calls for approaches that separate selection from migration and structure [2]. All such scans operate on variants callable from short reads or capture data aligned to one linear reference."
+          "heading": "Variant-aware off-target search stays on the linear reference",
+          "text": "CRISPRme nominates off-target sites by scanning SNP and indel variants alongside a linear reference. For the BCL11A enhancer guide used in sickle cell disease and β-thalassemia, its top candidate is not a reference-sequence mismatch but an allele present at 4.5% minor allele frequency in African-ancestry populations that creates a protospacer adjacent motif; SpCas9 made strictly allele-specific indels and pericentric inversions at this site in CD34+ haematopoietic stem and progenitor cells, although high-fidelity Cas9 mitigated the off-target [1]. A single inherited base difference can therefore convert an innocuous near-match into a cleaved site. The same result marks the limit of the approach: the search enumerates substitutions and small indels at loci that exist in the reference, leaving sequence absent from the reference, structural-variant breakpoints and paralogous copies unqueried."
         },
         {
-          "heading": "Pangenome graphs change what a short read can see",
-          "text": "The draft human pangenome, built from 47 phased diploid assemblies, added 119 million base pairs of euchromatic polymorphic sequence and 1,115 gene duplications to GRCh38, about 90 million base pairs of it from structural variation, and reduced small-variant discovery errors by 34% while increasing structural variants per haplotype by 104% [3]. Mapping short reads of 57,630 Icelanders to a pangenome of 698 Icelandic haplotypes produced 98.96 million variants, 6.17% more than a linear reference, and uncovered a pathogenic GBA1 SNP and a CBS missense variant in low-mappability regions [4]. Personalized pangenome subgraphs lowered genotyping errors fourfold relative to GATK [5], and 3.5 million variants (11.7%) on the draft graph have a reference allele absent from GRCh38 [6]."
+          "heading": "Non-reference sequence is large and unevenly distributed",
+          "text": "The draft human pangenome, built from 47 phased diploid assemblies, adds 119 million base pairs of polymorphic euchromatic sequence and 1,115 gene duplications to GRCh38, roughly 90 million base pairs of it structural [2]. On the Minigraph-Cactus draft graph, 3.5 million of 29.6 million variants (11.7%) have a reference allele not on GRCh38 and sit in tangled multiallelic regions; in HLA-A and RHD thousands of small variants are entangled with several structural variants [3]. Long-read sequencing of four remote Indigenous Australian communities catalogued 159,912 structural variants, with up to 62% not previously annotated and a lower-bound 12% exclusive to Indigenous Australians [4]. The 1000 Chinese Pangenome adds 405.3 million base pairs absent from GRCh38 and CHM13, 26.2 million base pairs of it genic or predicted regulatory [5]. A guide's off-target space should therefore be larger in genomes ancestrally distant from the reference."
         },
         {
-          "heading": "Structural variants are recurrent and poorly captured",
-          "text": "Across 64 haplotype-resolved assemblies from 32 individuals, 107,590 structural variants were identified, 68% of which had not been discovered from short reads; 63% arose through homology-mediated mechanisms, and 278 hotspots covered megabases of gene-rich sequence [7]. At the amylase locus, 94 long-read assemblies and about 5,600 modern and ancient genomes revealed 28 structural architectures, nearly identical structures arose repeatedly on different haplotype backgrounds, and AMY1 and AMY2A duplicated or deleted at rates up to more than 10,000-fold the SNP mutation rate [8]. Pangenome genotyping of short reads already types 167,000 known structural variants in 5,202 genomes [11], so the barrier is reference choice, not technology."
+          "heading": "Duplication and inversion make ectopic protospacers",
+          "text": "Three structural mechanisms can create sites absent from the reference. Duplications can copy an on-target protospacer verbatim, letting a guide cleave a second locus perfectly; NPIP is a positively selected, independently duplicated gene family whose high-identity paralogs short reads cannot distinguish and whose content varies widely among 169 long-read haplotypes [8]. In 41 human genomes, 72% of balanced larger inversions are flanked by segmental duplications or retrotransposons, and 40 recurrent inversions covering 0.6% of the genome recur at up to 2.7 × 10−4 per locus per generation, creating junctions absent from the reference [6]. Interlocus gene conversion elevates SNVs in segmental duplications by 60%, converts up to 4.3 megabase pairs per haplotype, and has hotspots affecting exons of about 800 protein-coding genes [7]. Each can bring a PAM and a seed match together on a haplotype that reference scans never query."
         },
         {
-          "heading": "Reference panels are sparse and population-specific",
-          "text": "Long-read profiling of four remote Indigenous Australian communities found 159,912 structural variants (50 base pairs to 50 kilobases) and 156 copy-number-variable regions, with up to 90% composed of tandem repeat or mobile element sequence, up to 62% not previously annotated, and a lower-bound 12% exclusive to Indigenous Australians, most of them seen in only one community [9]. The 1000 Genomes Project, built from low-coverage whole-genome sequencing, deep exome sequencing and dense microarray genotyping, catalogued over 88 million variants in 2,504 individuals from 26 populations but only 60,000 structural variants [10]. Ancient genomes from under-represented regions therefore carry haplotypes that no linear-reference scan was built to count."
+          "heading": "Haplotype-resolved off-target enumeration is now feasible",
+          "text": "Personalized pangenome subgraphs sampled from k-mer counts in a sample's reads reduce small-variant genotyping errors fourfold relative to GATK and make short-read structural-variant genotyping competitive with long-read discovery [9]. Giraffe maps reads to thousands of haplotypes threaded through a sequence graph and genotypes 167,000 known structural variants in 5,202 diverse short-read genomes [10]. Donors and assemblies for such graphs exist at scale: 2,504 individuals from 26 populations in the 1000 Genomes Project [11] and the 90 Human Pangenome Reference Consortium haplotypes used to build Minigraph-Cactus graphs from whole-genome alignments [12]. Enumerating protospacers across the full node set of a personalized graph, rather than along one path, is therefore a tractable computation whose output can go directly into unbiased off-target capture assays in matched donor cells."
         }
       ],
       "limitations": [
-        "Ancient read depth is often below 1x, and imputation or pseudo-haploid calls will limit recovery of structural alleles; if gains appear only in high-coverage genomes the practical advance is small.",
-        "Graph mapping can still be biased by template switching between paralogues in duplicated regions, so some apparent selected structural variants could be mismapping artefacts rather than real alleles.",
-        "Allele-frequency change driven by migration or changing ancestry composition can mimic directional selection [1]; graph-derived variants must be tested with local-ancestry or genealogy-based controls that do not assume a single reference.",
-        "Power to detect selection on rare structural alleles is low, so a null result would be uninformative; the test needs structural variants common enough to track in time series.",
-        "A structural variant with a consistent trajectory may simply hitchhike with a selected linked SNP; showing that the structural allele, not a linked substitution, is the target requires recombination-aware fine-mapping."
+        "Most non-reference sequence is rare or private to a community [4,5]; for any one donor a population-matched pangenome adds little sequence unless the donor's own haplotype or a close population's assemblies are on the graph, so an ancestry-averaged graph can misplace or overstate the added sites.",
+        "Predicted sites on repetitive non-reference sequence and at structural-variant junctions are enriched for mismapping artefacts in capture data, so confirmation requires donor-matched haplotype-resolved assemblies and an unbiased assay rather than a mismatch score alone.",
+        "A site on non-reference sequence or at a junction may lie in closed chromatin or in a cell type that the therapeutic nuclease never reaches; an ex vivo CD34+ haematopoietic stem-cell therapy is exposed only to sites open in those cells.",
+        "High-fidelity Cas9 variants mitigated the validated BCL11A allele-specific site [1]; if they equally suppress cleavage at structural sites, the clinical effect could be much smaller than predicted off-target counts imply.",
+        "The added sites could simply track higher heterozygosity and SNP burden in some populations rather than non-reference sequence itself; the hypothesis requires the added count to scale with structural non-reference content after adjusting for SNP count."
       ],
       "followups": [
-        "Remap the published West Eurasian ancient-genome time series to HPRC and 1KCP graphs and recompute selection coefficients at the 9.7 million variants plus structural alleles.",
-        "Test whether SNP-based selection coefficients scale with local structural divergence from GRCh38 or with mappability, which would directly demonstrate the blind spot.",
-        "Apply the same analysis to pathogens and domestic animals with dense ancient time series to test whether the bias is general.",
-        "Check by simulation how much of an inferred polygenic shift is missed when causal alleles are structural."
+        "Enumerate protospacers on personalized haplotype-resolved graphs for a panel of clinically advanced guides (BCL11A enhancer, HBG promoters, PCSK9, TTR) across 1000 Genomes and 1KCP donors and quantify the added high-scoring sites.",
+        "Test whether the per-guide count of added sites scales with the donor's megabases of non-reference sequence and with population-level unannotated structural variant content, after adjusting for SNP heterozygosity.",
+        "In primary CD34+ haematopoietic stem and progenitor cells or lymphoblastoid lines from African, East Asian and Indigenous donors, use unbiased off-target capture with reads mapped to personalized graphs to ask whether any added site yields indels.",
+        "Ask whether high-fidelity Cas9 or narrowed-window editors remove the structural off-target burden, or whether ectopic protospacers on duplicated or non-reference sequence are cleaved regardless of nuclease fidelity."
       ],
       "data_sources": [
-        "Allen Ancient DNA Resource (AADR): curated ancient Eurasian genomes with genotypes for time-series scans",
-        "HPRC draft pangenome assemblies (47 diploid) and Minigraph-Cactus pangenome graphs",
-        "1000 Chinese Pangenome (1KCP) assemblies and variant catalogue",
-        "ENA/SRA raw reads for ancient West Eurasian genomes reported by the time-series study",
-        "1000 Genomes Project long-read assemblies (32 genomes, 64 haplotypes)"
+        "Human Pangenome Reference Consortium draft pangenome (47 diploid assemblies) and Minigraph-Cactus pangenome graphs",
+        "1000 Genomes Project short-read whole-genome sequences and phased variant calls (2,504 individuals, 26 populations)",
+        "1000 Chinese Pangenome (1KCP) diploid assemblies and variant catalogue, including non-reference sequence and structural variants",
+        "Indigenous Australian long-read structural-variant catalogue from four remote communities",
+        "NCBI SRA/ENA: CD34+ haematopoietic stem and progenitor cell off-target capture (GUIDE-seq/CHANGE-seq-type) datasets for therapeutic guides"
       ],
-      "approach": "dry",
+      "approach": "both",
       "difficulty": "medium",
       "topics": [
-        "ancient DNA",
+        "CRISPR off-targets",
         "pangenome graphs",
         "structural variation",
-        "natural selection",
-        "reference bias"
+        "non-reference sequence",
+        "genome editing safety",
+        "haplotype diversity"
       ],
-      "bridge": "Computation & Engineering: graph alignment applied to ancient-DNA selection scans",
+      "bridge": "Biomedicine: pangenome graphs for patient-specific CRISPR off-target assessment",
       "related": [
-        "MOL-18-33",
+        "MOL-18-34",
         "MOL-18-30"
       ]
     },

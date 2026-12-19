@@ -1,0 +1,515 @@
+{
+  "chapter": "data-computation-methods",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MAT-49-37",
+      "refs": [
+        "X19726",
+        "X11545",
+        "X19531",
+        "X12826",
+        "X25312",
+        "X11165",
+        "K00118"
+      ],
+      "title": "Coupled-loop gain, not offline accuracy, predicts multi-year drift of hybrids with online ML parameterizations",
+      "card_short": "Loop gain predicts hybrid drift",
+      "card_text": "Hybrid climate models with online-learned components are validated by offline error or short hindcasts. The conjecture is that multi-year stability is predicted not by that error but by the gain of the closed emulator-host feedback loop, which can be measured before deployment.",
+      "significance_if_true": "Hybrid models that embed learned components in physics-based simulators promise orders-of-magnitude savings for weather and climate prediction, but the field has no a priori way to know whether a given hybrid will remain physically stable for decades. A cheap linear-response criterion that separates stable from drifting hybrids before deployment would let modellers screen candidate machine-learning parameterizations and regularize training toward stability, shortening the path from prototype to trusted climate projection.",
+      "conjecture": "In coupled models with online-learned parameterizations, multi-year stability is governed by the closed-loop gain G of the emulator-host feedback: schemes with G below 1 stay stable over decade-long runs, schemes with G above 1 drift to unphysical states within a few simulated years whatever their offline error, and G can be measured by a short perturbation-growth probe over one feedback cycle.",
+      "summary": "Data-driven weather models now rival physics-based forecasts at a fraction of the cost; GraphCast predicts 10 days at 0.25 degrees in under one minute and beats operational systems on 90% of 1,380 targets [5]. Embedded in differentiable general circulation models, learned components also reach climate timescales: NeuralGCM matches the ECMWF ensemble at 1-15 days and tracks climate metrics for decades at orders-of-magnitude lower cost, but does not extrapolate to substantially different climates [2]. The clearest warning is a coupled sea-ice hybrid: trained without ice-atmosphere-ocean feedbacks (HybridIO), its emulator triggered a chain of Southern Ocean feedbacks and ice-free Antarctic summers, whereas the feedback-trained HybridCPL cut Antarctic errors more than twofold at 4-6 month leads [1]. Other hybrids improve accuracy with distribution-matching or error-accumulation fixes [3,4] but offer no pre-deployment criterion for drift. The new proposal is to treat the hybrid as a feedback amplifier: whatever the emulator's offline accuracy, stability depends on how an anomaly propagates around the loop from emulator to host and back. Biomolecular simulation has long faced the same logic, because an approximate force field is usable only if its integration stays stable over hundreds of nanoseconds [6,7]. A short perturbation probe can measure loop gain, which can also be penalized during training. The decisive observation would be a monotone relation, across independently built hybrids and perturbation protocols, between measured loop gain and time to drift in decade-long runs, together with stable hybrids produced by a gain penalty without loss of offline skill.",
+      "evidence": [
+        {
+          "heading": "Uncoupled training triggered runaway feedbacks",
+          "text": "In coupled retrospective forecasts with the GFDL SPEAR climate model, two hybrids with embedded ML sea-ice correction were compared: HybridCPL, trained with coupled ice-atmosphere-ocean feedbacks, and HybridIO, trained on ice-ocean data only. Relative to SPEAR, HybridCPL systematically reduced Arctic seasonal forecast errors and considerably reduced Antarctic errors for May to December, with more than twofold error reduction in 4- to 6-month lead forecasts of Antarctic winter sea-ice extent. HybridIO instead showed out-of-sample behaviour that could trigger a chain of Southern Ocean feedbacks, leading to ice-free Antarctic summers [1]. The failure therefore arose from how the emulator behaved inside the coupled loop, not from its offline fit."
+        },
+        {
+          "heading": "Cheap hybrids do not extrapolate to new climates",
+          "text": "NeuralGCM couples a differentiable solver for atmospheric dynamics with machine-learning components; it is competitive with machine-learning models at 1-10 days and with the ECMWF ensemble at 1-15 days, tracks climate metrics for decades with prescribed sea surface temperature, and shows realistic tropical cyclone frequency at 140-km resolution, all at orders-of-magnitude lower cost, yet it does not extrapolate to substantially different future climates [2]. ArchesWeatherGen projects deterministic predictions onto the distribution of ERA5 states by flow matching and surpasses IFS ENS and NeuralGCM on all WeatherBench headline variables except NeuralGCM's geopotential [3], while Pangu-Weather's hierarchical temporal aggregation reduces accumulation errors over medium-range forecasts [4]. Each addresses a different failure mode; none measures closed-loop stability."
+        },
+        {
+          "heading": "Approximate dynamics have a stability budget",
+          "text": "Biomolecular simulation offers the precedent. AI2BMD uses protein fragmentation and a machine-learning force field to reach ab initio accuracy for proteins above 10,000 atoms, cutting computational time versus density functional theory by several orders of magnitude; several hundred nanoseconds of dynamics reproduce 3J couplings matching NMR and follow folding and unfolding [6]. Molecular dynamics generally trades accuracy against accessible time and relies on long integrations with atomistic detail [7]. In both settings an approximate force term is only useful if the integrator stays on a physical attractor for the whole trajectory, which is a property of the closed loop between force evaluation and dynamics rather than of any single-step error."
+        }
+      ],
+      "limitations": [
+        "A linear gain measured around the mean state may miss finite-amplitude instabilities: a hybrid can have gain below 1 to small perturbations yet still cross a threshold when a large anomaly occurs.",
+        "HybridIO's failure may reflect the sea-ice training data rather than loop gain per se, so a poor emulator could also be a poor hybrid without any feedback-based explanation.",
+        "Gain depends on how variables are scaled and on which norm is used; different weightings could reorder schemes, so the criterion must be defined in an energy-like norm fixed in advance.",
+        "Only a handful of online hybrids have been published, so a criterion fitted to them risks overfitting; seasonal and regional variation of gain also complicates a single-number summary."
+      ],
+      "followups": [
+        "Compute the loop gain for existing hybrids (HybridCPL, HybridIO, NeuralGCM components) with one standardized perturbation protocol and test whether it ranks them by observed drift.",
+        "Add a differentiable penalty on loop gain during emulator training and test whether stable hybrids retain offline skill and ensemble spread.",
+        "Test whether the local, seasonally varying gain predicts where and in which season drift begins, for example the Southern Ocean in austral spring."
+      ],
+      "data_sources": [
+        "ERA5 reanalysis and WeatherBench headline variables used by ML weather models [3]",
+        "GFDL SPEAR coupled-model output and the HybridCPL/HybridIO configurations [1]",
+        "NeuralGCM open-source model code and checkpoints [2]",
+        "Zenodo archives of hybrid emulator weights and perturbation-probe scripts"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "hybrid modelling",
+        "climate emulation",
+        "feedback stability",
+        "machine-learning parameterization",
+        "coupled GCM"
+      ],
+      "bridge": "Control theory: closed-loop gain margin for online ML parameterizations",
+      "related": [
+        "MAT-49-38",
+        "MAT-49-42"
+      ]
+    },
+    {
+      "id": "MAT-49-38",
+      "refs": [
+        "X22781",
+        "X11165",
+        "P01044",
+        "T03438",
+        "T03266",
+        "K00118"
+      ],
+      "title": "Emulator protein ensembles are limited by retraining variance, not by the number of structures generated",
+      "card_short": "Emulator ensembles: effective sample size",
+      "card_text": "Generative emulators output thousands of protein structures per GPU-hour and call them statistically independent samples. If their errors are shared across samples from one model, the effective sample size is capped by variance between independently trained emulators, not by the number of structures drawn.",
+      "significance_if_true": "Conformational ensembles, cryptic-pocket probabilities and folding free energies are increasingly computed with generative emulators rather than long molecular dynamics. If the uncertainty of these predictions is dominated by which emulator was trained rather than by how many structures it draws, then current sampling-based error bars are too narrow and GPU hours spent drawing more structures are partly wasted. The result would redirect effort toward ensembles of independently trained models and change how structural biologists report confidence in emulator-derived mechanisms.",
+      "conjecture": "In emulator-generated protein ensembles, variance splits into within-emulator sampling variance and between-emulator (retraining) variance. Beyond roughly 1,000 structures per emulator, the intraclass correlation across independently retrained emulators dominates: effective sample size saturates near the number of training runs, and a second trained model adds more accuracy than tenfold more samples from the first.",
+      "summary": "Generative emulators now dominate how structural biology samples conformational space. BioEmu generates thousands of statistically independent structures per hour on one GPU after training on more than 200 milliseconds of MD, static structures and experimental stabilities; it captures cryptic-pocket formation, local unfolding and domain rearrangements and predicts relative free energies within about 1 kcal per mole of millisecond-scale MD and experiment [1]. AI2BMD pairs protein fragmentation with a machine-learning force field to simulate proteins above 10,000 atoms at ab initio accuracy, orders of magnitude faster than density functional theory, matching NMR 3J couplings over hundreds of nanoseconds [2]. Exascale volunteer computing simulated 0.1 seconds of the viral proteome [3]. The issue is what 'statistically independent' means: structures drawn from one trained emulator are independent conditional on that model, not with respect to model error, since refitting on another split or seed shifts the distribution every structure inherits. This is survey sampling's design effect, where clustering inflates variance by the intraclass correlation. The concern is concrete: single-structure predictors give one structure, not a distribution [4]; very high-confidence predictions can still differ from experimental maps [5]; long molecular dynamics remains the reference [6]. Confirmation would be a variance decomposition across independently retrained emulators: between-emulator variance in a folding free energy or pocket probability would greatly exceed within-emulator sampling variance, so effective sample size tracks models trained, not structures generated.",
+      "evidence": [
+        {
+          "heading": "Emulators generate large nominal samples cheaply",
+          "text": "BioEmu emulates protein equilibrium ensembles by generating thousands of statistically independent structures per hour on a single GPU; it integrates more than 200 milliseconds of molecular dynamics, static structures and experimental protein stabilities, captures cryptic pocket formation, local unfolding and domain rearrangements, and predicts relative free energies with 1 kcal per mole accuracy compared with millisecond-scale MD and experiment [1]. AI2BMD uses a protein fragmentation scheme and a machine-learning force field for proteins above 10,000 atoms, reducing time relative to density functional theory by several orders of magnitude; several hundred nanoseconds of dynamics reproduce NMR 3J couplings and show folding and unfolding, with free energies aligned with experiment [2]."
+        },
+        {
+          "heading": "Direct simulations are also correlated samples",
+          "text": "Folding@home aggregated more than a million citizen scientists to build the first exascale computer and simulate 0.1 seconds of the SARS-CoV-2 proteome with adaptive sampling. The simulations predicted dramatic opening of the apo spike complex beyond what was seen experimentally, more than 50 cryptic pockets, and different probabilities of open and closed structures for different spike variants [3]. Adaptive sampling and volunteer-node heterogeneity make such ensembles non-independent too, so the field already needs reweighting; the reference standard of atomistic molecular dynamics remains expensive but physically grounded [6]."
+        },
+        {
+          "heading": "Model-level error is systematic and observable",
+          "text": "AlphaFold2 and its peers predict only a single structure rather than a structural distribution [4]. When AlphaFold predictions were compared directly with experimental crystallographic maps, many matched closely, but in other cases even very high-confidence predictions differed from the experimental maps on a global scale, through distortion and domain orientation, and on a local scale in backbone and side-chain conformation [5]. Errors of this kind are properties of a trained model, shared by every structure it outputs; an emulator ensemble sampled from one model contains no information about them, which is why the model rather than the draw is the natural replication unit."
+        }
+      ],
+      "limitations": [
+        "Between-emulator variance can reflect differences in training data (which MD trajectories, force fields or experimental stabilities were used) as well as random seed, so it is partly an estimand choice rather than pure error.",
+        "Some observables, such as states densely represented in training data, may show little between-emulator variance; the intraclass correlation is observable-specific and must be measured per quantity.",
+        "If the emulator is well calibrated, within-emulator sampling could legitimately dominate for well-constrained equilibria, which would falsify the predicted dominance in that regime.",
+        "Independent retraining may converge to nearly identical models, which would lower between-emulator variance and make the nominal sample size more honest than predicted.",
+        "Millisecond-scale MD and experimental free energies are themselves imperfect references, so agreement with them does not validate the uncertainty."
+      ],
+      "followups": [
+        "Train at least ten independent BioEmu-like emulators with different seeds and data splits, and estimate the intraclass correlation for cryptic-pocket open probability and folding free energies.",
+        "Compare a single emulator with tenfold more structures against ten emulators with fewer structures each at equal GPU time to decide which allocation lowers error.",
+        "Test whether between-emulator disagreement flags the observables where emulators diverge from NMR or crystallographic data."
+      ],
+      "data_sources": [
+        "BioEmu released model weights and training ensembles [1]",
+        "Folding@home public SARS-CoV-2 trajectory and model archive [3]",
+        "NMR 3J-coupling and thermodynamic unfolding datasets used to validate AI2BMD [2]",
+        "PDB experimental structures and Zenodo archives of emulator ensembles"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "protein dynamics",
+        "generative emulators",
+        "uncertainty quantification",
+        "effective sample size",
+        "molecular simulation"
+      ],
+      "bridge": "Survey sampling: intraclass correlation and design effect for emulator ensembles",
+      "related": [
+        "MAT-49-37",
+        "MAT-49-41"
+      ]
+    },
+    {
+      "id": "MAT-49-39",
+      "refs": [
+        "T00574",
+        "T00545",
+        "X06835",
+        "T00490",
+        "G00309",
+        "G01227",
+        "R01231",
+        "K00113"
+      ],
+      "title": "Secure genomic pipelines bias rare-variant and admixed-ancestry associations despite common-variant parity",
+      "card_short": "Privacy parity hides rare-variant bias",
+      "card_text": "Cryptographic imputation, quantification and GWAS pipelines reproduce plaintext results for common variants, mostly in European cohorts. The conjecture is that value-blind surrogates attenuate rare-variant effects and inflate false positives in admixed and under-represented ancestry samples.",
+      "significance_if_true": "Multi-site genomic studies are the main route to the sample sizes needed for rare-variant and ancestry-diverse discovery, and cryptographic computation is the only legal way to pool many cohorts without moving individual data. If the privacy-preserving pipelines that currently report parity with plaintext analysis are biased in the rare-variant and admixed strata, federated studies would systematically misestimate the effects that matter most for under-represented populations, and the bias would be invisible to benchmarks restricted to common variants. Privacy technology would then be reproducing the existing ancestry gap in genomic medicine.",
+      "conjecture": "Secure genomic pipelines that replace data-dependent steps with value-blind surrogates (block imputation, perturbed PCA, encrypted quantification) will show frequency-dependent error: effect-size attenuation and false-positive inflation rise as minor allele frequency falls and are largest in admixed and under-represented ancestries. Common-variant parity will not extend to rare variants.",
+      "summary": "Genomic discovery depends on pooling cohorts held by separate institutions, and cryptographic computation is the main technical route. Homomorphic-encryption imputation matches three non-secure methods for common variants with comparable or lower time and memory [1]; p-Impute imputes in encrypted form within genomic blocks from relatives' genotypes [2]. TrustGWAS recapitulates PLINK gold-standard results, using pseudorandom perturbations for PCA and multi-key homomorphic encryption elsewhere, in a 50-hour workflow for 100,000 individuals and 1 million variants [4]. privateQTL, using secure multiparty computation, outperformed meta-analysis by correcting covariates and batch effects [5]. SF-GWAS runs PCA and linear mixed-model GWAS on five datasets including 410,000 UK Biobank participants with an order-of-magnitude runtime gain [6]; that resource holds about 500,000 genotyped participants imputed to around 96 million testable variants [8]. Parity is claimed for common variants and tested mainly in large, mostly European cohorts. The approximations are not neutral: block imputation borrows information from relatives, perturbed PCA substitutes noise for data-dependent eigenvectors, and encrypted quantification approximates alignments. Each should lose accuracy as alleles become rarer, and admixed genomes, whose linkage-disequilibrium structure differs from the reference panel, should suffer more. Confirmation would be a benchmark stratified by allele frequency and ancestry comparing each pipeline with pooled plaintext analysis, testing whether effect-size attenuation and false-positive inflation grow as frequency falls and concentrate in admixed samples.",
+      "evidence": [
+        {
+          "heading": "Encrypted assays match plaintext for common variants",
+          "text": "Homomorphic-encryption genotype imputation was compared with three state-of-the-art non-secure methods: it provided genetic data security with comparable accuracy for common variants, and time and memory requirements that were comparable or lower than the non-secure methods [1]. p-Impute is an encrypted k-nearest-neighbour-like algorithm that infers missing genotypes in a genomic block from the SNP genotypes of genetically related individuals in the same block, agrees with state-of-the-art plaintext solutions, and scales linearly in samples [2]. pQuant performs RNA-seq quantification on encrypted data with accuracy comparable to STAR and kallisto, and its runtime and memory do not depend on the number of reads [3]."
+        },
+        {
+          "heading": "Federated genomics already corrects for site-level effects",
+          "text": "TrustGWAS recapitulates PLINK gold-standard results without compromising privacy and supports quality control, PCA, association tests and covariate-adjusted regression; it uses pseudorandom perturbations for PCA and multi-key homomorphic encryption elsewhere, completing the workflow for 100,000 individuals and 1 million variants in 50 hours and recovering fasting-blood-glucose loci consistent with ChinaMAP [4]. privateQTL, built on secure multi-party computation, outperformed meta-analysis by correcting covariates and batch effects and retained higher accuracy and precision for eGene-eVariant mapping and effect-size estimation [5]. SF-GWAS supports PCA-based and linear mixed-model GWAS on five datasets including a 410,000-person UK Biobank cohort, with an order-of-magnitude runtime improvement [6]. UK Biobank provides genome-wide genotype data for about 500,000 participants, phased and imputed to around 96 million testable variants [8]."
+        },
+        {
+          "heading": "Derived genomic quantities leak and depend on the cohort",
+          "text": "A review of functional-genomics privacy stresses that privacy challenges arise from cryptic information leakage during processing and summarization of data from raw reads to derived quantities such as gene expression values [7]. The same derived quantities are where privacy-preserving pipelines gain their accuracy advantage over simple meta-analysis: covariate and batch correction, relatedness-aware imputation and read-level quantification all depend on cohort-specific structure. A benchmark that uses predominantly common variants in one ancestry group can therefore report parity while leaving frequency- and ancestry-dependent error unmeasured."
+        }
+      ],
+      "limitations": [
+        "Several pipelines may already evaluate accuracy across allele-frequency bins or ancestries; if parity holds there, the conjecture fails.",
+        "Differences from plaintext analysis could stem from reference-panel or caller choices that also affect non-secure pipelines, rather than from privacy-preserving surrogates.",
+        "Cryptographic approximation error may be small and tunable: higher-precision approximate arithmetic could reduce it below sampling error, making the predicted bias a design choice.",
+        "Rare variants have low counts, so sampling variance may swamp the predicted attenuation unless very large biobanks are analysed.",
+        "Simulated benchmarks may not reproduce real linkage disequilibrium, relatedness and read-depth structure in admixed samples."
+      ],
+      "followups": [
+        "Benchmark TrustGWAS, SF-GWAS, privateQTL, p-Impute and pQuant against pooled plaintext PLINK, STAR or kallisto across minor-allele-frequency bins and ancestry groups.",
+        "Decompose the bias by component: perturbed PCA, block imputation and encrypted quantification separately.",
+        "Design frequency-aware surrogates, such as exact paths for rare variants, and test whether the predicted bias disappears.",
+        "Test whether admixed samples show larger bias because of mismatch with the reference panel's LD structure."
+      ],
+      "data_sources": [
+        "1000 Genomes Project phased haplotypes, including admixed American and African populations",
+        "UK Biobank genotypes as used by SF-GWAS [6]",
+        "ChinaMAP genotypes and fasting-blood-glucose summary statistics referenced by TrustGWAS [4]",
+        "GTEx multi-tissue expression for eQTL mapping in the privateQTL design [5]",
+        "Zenodo and GitHub releases of p-Impute and pQuant code [2,3]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "secure multiparty computation",
+        "homomorphic encryption",
+        "GWAS",
+        "eQTL",
+        "rare variants",
+        "health equity"
+      ],
+      "related": [
+        "MAT-49-44"
+      ]
+    },
+    {
+      "id": "MAT-49-40",
+      "refs": [
+        "X07623",
+        "X09641",
+        "X20607",
+        "X05578",
+        "X10010",
+        "P03291"
+      ],
+      "title": "Analog probabilistic Ising machines can be calibrated as Boltzmann samplers for partition functions",
+      "card_short": "Ising machines as calibrated Boltzmann samplers",
+      "card_text": "Probabilistic Ising machines built from magnetic tunnel junctions, memristors or photonics return low-energy spin states by exploiting physical noise. If their outputs follow a Boltzmann distribution at one instance-independent effective temperature, they could estimate partition functions, not just ground states.",
+      "significance_if_true": "Ising machines are judged almost exclusively by time-to-solution on Max-Cut and similar problems. If noise-driven devices are also calibrated Boltzmann samplers, their value extends to statistical inference, Boltzmann-machine training and generating functions, where sampling is the bottleneck. A measurable effective temperature would also give the first common currency for comparing analog, photonic and digital stochastic optimizers, and would show which claimed hardware advantages are thermodynamic rather than algorithmic.",
+      "conjecture": "Probabilistic Ising machines sample configurations from a Boltzmann distribution at an effective temperature set by anneal schedule and coupling scale, not by the problem instance. Calibrated on enumerable instances, their output histograms should yield densities of states and partition functions with error falling as sample count grows, extending them from ground-state search to sampling-based inference.",
+      "summary": "Special-purpose Ising machines now solve small combinatorial problems in hardware. A probabilistic machine built from 250 spin-transfer-torque magnetic tunnel junctions combines tunable true random number generators with annealing and reports a 20-fold solution-quality gain from simulated quantum annealing [1]. A room-temperature photonic oscillator machine handles up to 256 fully connected spins with best-in-class Max-Cut solution quality among photonic Ising machines [2]. A memristor chip closes the optimization loop in analog dynamics on 96 all-to-all spins and scales beyond crossbar capacity via a hierarchical multilevel framework [3]. Analog optical computing adds a fixed-point abstraction that enhances noise robustness [5]. All benchmark ground-state quality or time-to-solution. Yet a probabilistic machine is a physical stochastic system: if detailed balance holds at fixed couplings, its stationary distribution is Boltzmann, with an inverse temperature set by noise strength and coupling magnitude. An atomic Boltzmann machine already realizes tunable probability distributions in the orbital dynamics of cobalt atoms on black phosphorus [6]. The untested step is whether macroscopic hardware machines are calibrated samplers, not merely annealers; if so, they could compute partition functions and densities of states. The key observation is a collapse of output histograms on spin-glass instances with enumerable spectra onto a single-temperature Boltzmann form whose temperature is the same across instances; partition-function estimates should then converge as sample count grows.",
+      "evidence": [
+        {
+          "heading": "Probabilistic hardware already samples stochastically",
+          "text": "The 250-spin magnetic-tunnel-junction machine is explicitly probabilistic: it integrates spintronic tunable true random number generators with annealing techniques, gains a 10-fold acceleration for sparse graphs from a cluster parallel update, and shows that simulated quantum annealing boosts solution quality 20-fold over conventional simulated annealing while increasing robustness to device variability [1]. At the atomic scale, a Boltzmann machine is emulated directly in the orbital dynamics of cobalt atoms on black phosphorus, with gated multi-well energy landscapes, multi-valued interlinking synapses and tunable probability distributions that reorganize autonomously under electrical stimuli [6]. Physical noise in these systems is therefore not merely an error to be suppressed; it is the source of stochasticity that sampling requires."
+        },
+        {
+          "heading": "Optimization benchmarks do not test the output distribution",
+          "text": "Photonic, memristor and analog optical machines are evaluated by solution quality on Max-Cut or travelling-salesman instances, throughput and energy: the optoelectronic oscillator machine scales linearly in spin representation to 256 fully connected spins and more than 41,000 sparse spins at above 200 giga-operations per second [2]; the 96-spin memristor chip solves Max-Cut autonomously in analog hardware and uses a quantum-inspired annealing protocol to improve quality [3]; analog memristor crossbars apply quantum-inspired parallel annealing to unweighted and weighted Max-Cut and the travelling-salesman problem [4]. These protocols quench or anneal, so the stationary statistics of the outputs at fixed coupling are never measured."
+        },
+        {
+          "heading": "Noise-robust abstractions make calibration plausible",
+          "text": "Analog noise is usually treated as an accuracy penalty. The analog optical computer, however, uses a rapid fixed-point search that avoids digital conversions and enhances noise robustness, and implements compute-bound neural models with recursive reasoning potential as well as gradient-descent-like optimization [5]. If an appropriate abstraction can make analog dynamics robust to noise, the complementary question arises: whether the same noise, at fixed coupling strength, produces a Boltzmann distribution with a well-defined temperature that can be estimated from output histograms. That is the calibration test proposed here, and it is a measurement rather than a redesign."
+        }
+      ],
+      "limitations": [
+        "Annealing machines quench toward low-energy states, so detailed balance may be violated; the output could look Boltzmann-like only at the end of a schedule rather than at equilibrium.",
+        "Device variability and readout or programming errors distort histogram weights, and uncorrected errors could mimic or mask an instance-dependent temperature.",
+        "Small spin-glass instances may have spectra that are too sparse to identify a temperature with useful precision; calibration on enumerable cases may not extrapolate to large sparse graphs.",
+        "Histograms may appear Boltzmannian because many random couplings produce a generic distribution, not because of thermal sampling; a multi-temperature fit could be needed to distinguish these.",
+        "Partition-function estimation on hardware remains computationally hard beyond small instances even if sampling is exact."
+      ],
+      "followups": [
+        "At fixed coupling strength and no annealing, draw many independent samples per instance and fit one-temperature and multi-temperature Boltzmann models; test invariance of the fitted temperature across random instances and graph densities.",
+        "Check detailed-balance ratios from observed transitions between nearby states on small instances where transition dynamics can be tracked.",
+        "Use calibrated machines to estimate densities of states for spin-glass benchmarks and compare with exact enumeration.",
+        "Determine whether device variability acts only as a temperature shift or creates site-dependent effective temperatures."
+      ],
+      "data_sources": [
+        "G-set and Biq Mac Max-Cut benchmark libraries (instances small enough for exact enumeration)",
+        "Zenodo or GitHub sample archives released with probabilistic Ising-machine studies [1-4]",
+        "Exact densities of states for small spin-glass instances generated in-house or from published spin-glass databases"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "Ising machines",
+        "analog computing",
+        "Boltzmann sampling",
+        "partition functions",
+        "spin glasses",
+        "combinatorial optimization"
+      ],
+      "bridge": "Statistical physics: Boltzmann sampling and partition-function estimation",
+      "related": [
+        "MAT-49-43"
+      ]
+    },
+    {
+      "id": "MAT-49-41",
+      "refs": [
+        "T03002",
+        "K00103",
+        "H00117",
+        "C14552",
+        "T03661",
+        "C09584"
+      ],
+      "title": "Learned acceleration of imaging pipelines will attenuate effect sizes in atypical brains, not on average",
+      "card_short": "Accelerated pipelines bias atypical brains",
+      "card_text": "Deep-learning replacements for iterative preprocessing run tenfold faster and are applied to tens of thousands of scans. The conjecture: outside the training distribution they compress inter-individual variation, attenuating brain-behaviour effects in atypical brains while typical-group averages look preserved.",
+      "significance_if_true": "Neuroimaging has entered an era of very large samples and population-scale processing, which is feasible only with pipelines that are an order of magnitude faster than iterative references. If that speed is obtained by a learned prior that pulls unusual brains toward typical anatomy, the resulting large studies will systematically understate or mislocalise effects in exactly the participants who are clinically most relevant, and will do so without any visible drop in mean image quality. Reproducibility standards that check only average agreement between pipelines would not detect it.",
+      "conjecture": "Learned acceleration of neuroimaging preprocessing acts as a prior toward the training distribution: for participants far from it (atrophy, lesions, developmental conditions), a tenfold-faster learned pipeline will compress inter-individual variation, attenuating and shifting brain-behaviour effects, while typical-group means stay within tolerance; attenuation grows with distance from that distribution.",
+      "summary": "Large neuroimaging studies now process tens of thousands of scans, and deep-learning pipelines make this feasible: DeepPrep, built on deep learning and a workflow manager, was evaluated on more than 55,000 scans and reported tenfold acceleration and robustness relative to the state-of-the-art pipeline [1]. The reference pipeline is itself built for robustness: fMRIPrep adapts a best-in-breed workflow to each dataset and introduces less uncontrolled spatial smoothness than commonly used tools [2]. Acceleration by a learned model changes the guarantee: an iterative optimiser fits each image individually, whereas a network trained on a corpus interpolates toward the anatomy distribution it saw. For participants near that distribution the difference may be invisible, but atrophy, lesions and extreme head sizes push images into tails where the learned prior can dominate, compressing individual differences and changing which features carry associations. Such divergence is documented: across four neuroimaging datasets (more than 12,000 participants, 13 outcomes), edges discarded by univariate selection still predicted significantly while yielding different neurobiological interpretations [3]. The reproducibility record makes it urgent: machine learning for health compared poorly with other subfields on dataset and code accessibility across 511 papers [4]; proposed standards emphasise data, model and code publication and workflow automation [5]; and reproducible practices remain inconsistently implemented [6]. None of these checks asks whether learned pipelines are distribution-free. The test: attenuated, shifted effects in atypical strata with preserved typical-group means.",
+      "evidence": [
+        {
+          "heading": "Tenfold acceleration is becoming the default",
+          "text": "DeepPrep is an accelerated, scalable and robust neuroimaging preprocessing pipeline empowered by deep learning and a workflow manager. Evaluated on more than 55,000 scans, it reports tenfold acceleration relative to the state-of-the-art pipeline while meeting the scalability requirements of neuroimaging [1]. The iterative reference it competes with was designed for robustness and reproducibility: fMRIPrep is analysis-agnostic, adapts a best-in-breed workflow to the idiosyncrasies of virtually any dataset, produces high-quality results on diverse collections, and introduces less uncontrolled spatial smoothness than commonly used preprocessing tools [2]. The contrast is between per-subject optimisation and a learned function of image appearance."
+        },
+        {
+          "heading": "Discarded features still predict, with different meaning",
+          "text": "Feature selection in brain-based machine learning is widespread, yet its effect on interpretation is not benign. Across four large neuroimaging datasets spanning more than 12,000 participants and 13 outcomes, edges discarded by univariate feature selection still achieved significant prediction accuracies while yielding different neurobiological interpretations; the results held for functional connectivity from MRI and structural connectomes from diffusion tensor imaging and survived external validation [3]. In other words, several distinct feature sets can carry the same predictive accuracy, so a preprocessing change that reshapes which variance survives cannot be detected from accuracy alone."
+        },
+        {
+          "heading": "Reproducibility checks would not catch it",
+          "text": "Evaluating 511 scientific papers across machine learning subfields, machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [4]. Proposed standards for computational reproducibility in the life sciences rest on data, model and code publication, programming best practices and workflow automation [5]. A broader review notes that reproducible practices remain inconsistently implemented despite policies and guidelines, and outlines a practical framework to promote uniform adoption [6]. These criteria target access, transparency and automation; none tests whether a learned pipeline preserves variance in participants unlike those on which it was trained."
+        }
+      ],
+      "limitations": [
+        "The accelerated model may have been trained on a deliberately heterogeneous corpus that includes pathological scans, in which case the predicted attenuation would not appear.",
+        "Attenuation may be caused by generic smoothing or regularisation that any fast approximation shares, not by a learned prior; classical fast approximations would be the appropriate control.",
+        "In large samples, small individual-level compression may be swamped by sampling noise, or may accumulate into a large group-level shift; both directions need to be tested.",
+        "The iterative reference is not a gold standard: for atypical anatomy it may itself be biased, so 'attenuation' relative to it may mean less noise or less signal.",
+        "Effect sizes in atypical groups depend on phenotype definition and comorbidity; heterogeneity within the group may dilute the predicted gradient."
+      ],
+      "followups": [
+        "Compare effect sizes from a learned pipeline and an iterative reference stratified by atrophy score, lesion load, developmental condition and head size in one dataset.",
+        "Retrain the acceleration with importance weights or a loss that preserves variance in tail cases, and test whether the attenuation disappears.",
+        "Use a classical fast approximation as a control to isolate the learned prior from speed itself.",
+        "Replication check: reanalyse published large-sample findings in a subset processed with the reference pipeline."
+      ],
+      "data_sources": [
+        "UK Biobank brain MRI (population-scale, includes neurological conditions)",
+        "Human Connectome Project and its lifespan and clinical releases",
+        "Alzheimer's Disease Neuroimaging Initiative (ADNI) MRI for atrophy and lesion strata",
+        "OpenNeuro public neuroimaging datasets"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "reproducibility",
+        "neuroimaging pipelines",
+        "learned acceleration",
+        "effect-size attenuation",
+        "distribution shift"
+      ],
+      "related": [
+        "MAT-49-38",
+        "MAT-49-42"
+      ]
+    },
+    {
+      "id": "MAT-49-42",
+      "refs": [
+        "X25312",
+        "X11048",
+        "X12826",
+        "X19531",
+        "X11545",
+        "X08702",
+        "T03266"
+      ],
+      "title": "Reanalysis-trained weather emulators will lose much of their target win rate against independent observations",
+      "card_short": "Circular verification of weather emulators",
+      "card_text": "Machine-learning weather models are trained on reanalysis and scored against the same reanalysis as truth, winning 90-97% of targets. The conjecture is that much of this margin is shared training-verification error: against independent observations, win rates shrink and some rankings reverse.",
+      "significance_if_true": "The shift of operational forecasting toward data-driven emulators rests on head-to-head benchmarks in which win rates of about 90% or more are routinely reported. If a substantial share of that margin comes from emulating the verifying analysis rather than the atmosphere, then operational and research resources could be misallocated, confidence in extreme-event and climate-adjacent predictions may be overstated, and benchmark design becomes a first-order scientific issue. Observation-based verification with the same models and lead times is feasible now and would settle it.",
+      "conjecture": "For emulators trained on a reanalysis product, much of their margin over physics-based forecasts on reanalysis-verified targets is shared with the verifying analysis: verified against independent observations (radiosondes, aircraft, satellites), the same models should show lower win rates and a changed ordering among reanalyses. Shrinkage will be largest for near-surface, fast-evolving variables.",
+      "summary": "Data-driven forecasting advances through head-to-head benchmarks. GraphCast predicts hundreds of weather variables for 10 days at 0.25 degrees in under one minute and outperforms operational deterministic systems on 90% of 1,380 verification targets [1]; GenCast produces 15-day stochastic ensembles in 8 minutes with greater skill than the ECMWF ensemble on 97.2% of 1,320 targets [2]; Pangu-Weather reports stronger deterministic results on reanalysis data than the IFS in all tested variables [3]. NeuralGCM keeps a differentiable dynamical solver and tracks climate metrics for decades but does not extrapolate to substantially different climates [5]. Independent evaluation is not entirely absent: the operational cyclone model WN-C reports a lead-time gain of one day or more on 2023-2025 storms [6]. Yet in almost all comparisons the emulator is trained on reanalysis and verified against reanalysis. Reanalysis is itself a data-assimilation model product with its own resolution and physics, so an emulator can score well by reproducing the analysis as well as the atmosphere. Structural biology met the same question: AlphaFold predictions compared with experimental crystallographic maps mostly matched closely, but some very high-confidence predictions differed globally in distortion and domain orientation and locally in backbone and side-chain conformation, making them useful hypotheses rather than replacements for experiment [7]. The decisive test is to score the same frozen models against radiosonde, aircraft and satellite observations; shrinking win rates would confirm the circularity, unchanged win rates would refute it.",
+      "evidence": [
+        {
+          "heading": "Win rates are measured against reanalysis",
+          "text": "GraphCast predicts hundreds of weather variables for the next 10 days at 0.25-degree resolution in under one minute and significantly outperforms the most accurate operational deterministic systems on 90% of 1,380 verification targets, with better severe-event prediction [1]. GenCast generates stochastic 15-day ensembles at 0.25 degrees for more than 80 surface and atmospheric variables in 8 minutes and has greater skill than the ECMWF ensemble on 97.2% of 1,320 targets, including extreme weather and cyclone tracks [2]. Pangu-Weather, trained on 39 years of global data with Earth-specific priors and hierarchical temporal aggregation that reduces accumulation errors, reports stronger deterministic results on reanalysis data than the operational IFS in all tested variables [3]."
+        },
+        {
+          "heading": "Benchmarks and operational tests share a verifying analysis",
+          "text": "ArchesWeatherGen is trained to project deterministic weather predictions onto the distribution of ERA5 weather states and surpasses IFS ENS and NeuralGCM on all WeatherBench headline variables except NeuralGCM's geopotential [4]. NeuralGCM, a differentiable dynamical core with learned components, is competitive with the ECMWF ensemble for 1-15-day forecasts and tracks climate metrics for decades, but does not extrapolate to substantially different future climates [5]. Independent evaluation is not entirely absent: the operational cyclone model WN-C reports a lead-time advantage of one day or more over leading operational models when evaluated on tropical cyclones from 2023 to 2025, with inputs orders of magnitude coarser than regional models [6], which makes it a useful out-of-sample test of how far reanalysis-verified gains survive."
+        },
+        {
+          "heading": "Independent ground truth changed verdicts in structural biology",
+          "text": "When AlphaFold predictions were compared directly with experimental crystallographic maps, many matched remarkably closely, but in other cases even very high-confidence predictions differed from the maps on a global scale through distortion and domain orientation, and on a local scale in backbone and side-chain conformation [7]. The authors concluded that predictions are exceptionally useful hypotheses and that experimental structure determination remains necessary for interactions not included in the prediction. A forecast emulator verified only against a model-generated reanalysis is in the same position as a structure predictor never checked against an experimental map: its agreement with its training target cannot reveal shared systematic error."
+        }
+      ],
+      "limitations": [
+        "Operational centres already verify forecasts against observations; the claim concerns the published target win rates on reanalysis-based benchmarks, which may still rank models correctly even if levels are inflated.",
+        "Reanalysis errors may be small compared with forecast error at medium range, so the predicted shrinkage could be modest rather than dramatic.",
+        "Observational references have their own representativeness and instrument errors, which can penalise data-driven models trained never to compensate for them.",
+        "Some emulators are fine-tuned on observation-based products for specific tasks such as air quality or ocean waves, confounding the comparison.",
+        "A model trained on one reanalysis may nevertheless win because it generalised the atmosphere; unchanged win rates would support that alternative."
+      ],
+      "followups": [
+        "Re-score frozen GraphCast, GenCast, Pangu-Weather and ArchesWeatherGen against radiosonde, aircraft and satellite-retrieval verification, and compare win rates with reanalysis-based targets.",
+        "Train comparable emulators on two different reanalyses and test whether each is most advantaged where its training reanalysis differs from the verifying analysis.",
+        "Test whether the margin decays with lead time, as expected if shared analysis error is the source, or persists, as expected for genuine forecast skill.",
+        "Relate emulator-minus-analysis differences at short leads to the margin over physics models."
+      ],
+      "data_sources": [
+        "ERA5 reanalysis served through WeatherBench (headline variables used in [4])",
+        "IGRA radiosonde archive and AMDAR aircraft observations for independent verification",
+        "IBTrACS tropical cyclone best-track archive (used for 2023-2025 cyclone evaluations such as [6])",
+        "WeatherBench 2 evaluation code and baselines"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "forecast verification",
+        "machine-learning weather prediction",
+        "data assimilation",
+        "circularity",
+        "benchmark design"
+      ],
+      "bridge": "Structural biology: independent experimental-map validation of AI structure predictions",
+      "related": [
+        "MAT-49-37",
+        "MAT-49-38"
+      ]
+    },
+    {
+      "id": "MAT-49-43",
+      "refs": [
+        "X08661",
+        "X15493",
+        "X12081",
+        "P00488",
+        "X25024",
+        "H00558"
+      ],
+      "title": "Adaptive ligand optimization will show little single-edit advantage over the random-perturbation background",
+      "card_short": "Random background bounds ligand optimization",
+      "card_text": "About one in nine random single-atom changes to a lead compound improves potency tenfold or more. The conjecture is that adaptive algorithms and expert chemists achieve most single-step potency gains within this random background, so algorithmic superiority appears only in multi-step or multi-property optimization.",
+      "significance_if_true": "Medicinal chemistry and reaction development increasingly rely on Bayesian optimization and bandit algorithms to allocate expensive experiments. If most single-step potency gains are already present at a random background rate of about 11%, then claims of algorithmic efficiency are partly claims about the background, and the right investment may be larger enumerable libraries or multi-property objectives rather than more sophisticated sequential policies. Proper null models would change how optimization tools are evaluated and bought.",
+      "conjecture": "For single-edit ligand optimization, the chance that an analogue improves potency tenfold or more is about 0.11 whether the edit is chosen at random, by an expert or by a Bayesian or bandit algorithm. Algorithmic gains over this random-perturbation background will appear mainly in multi-edit steps or when a second property is constrained, so reported gains should shrink toward the random-edit baseline.",
+      "summary": "Medicinal chemistry has acquired a quantitative null model. Systematically making single-atom changes to 18 lead molecules across six targets yielded 257 synthesised compounds, and 11.3% of these random small perturbations improved potency tenfold or more, although they typically had worse in vitro pharmacokinetics; the landscape is frustrated [1]. Adaptive methods, meanwhile, report large efficiencies. Bayesian reaction optimization outperformed expert human decision-making in average optimization efficiency (number of experiments) and consistency on a palladium-catalysed arylation benchmark [2]. Bandit optimization identified generally applicable reaction conditions after surveying less than 15% of the expert-designed space, with up to 31% improvement over baselines [3]. Closed-loop Bayesian optimization found photocatalyst formulations competitive with iridium after exploring 107 of 4,500 conditions (2.4%) [4], and a robotic flow platform coupled a photoreactor and in-line NMR to closed-loop Bayesian optimization [5]. Human exploration has been benchmarked against stochastic optimizers: among 281 participants aged 5 to 55, none of the algorithms tested reliably discovered better strategy regions than adult participants [6]. The new claim is that the 11.3% figure is not only a property of ligand libraries but a null model for every single-edit step, algorithmic or human; the advantage of adaptive design would then be concentrated where one edit cannot reach, in combinations and trade-offs. Confirmation would come from reanalysing optimization traces against a random single-edit distribution and from a prospective trial with the same leads and budget.",
+      "evidence": [
+        {
+          "heading": "Random single-atom edits often give tenfold potency gains",
+          "text": "To establish a background expectation for ligand optimization, 18 lead molecules across six targets were systematically modified with single-atom changes, and 257 compounds were synthesised. Unexpectedly, 11.3% of these random small-perturbation analogues improved potency by tenfold or more; conversely, they typically had worse in vitro pharmacokinetics. Some analogues compensated in vivo, but overall the study revealed a frustrated landscape for ligand optimization, and it noted that earlier estimates near 10% were clouded by reporting bias, intentional improvement and inter-group variability [1]."
+        },
+        {
+          "heading": "Adaptive optimizers report large efficiency gains",
+          "text": "Bayesian reaction optimization, benchmarked through an online game linking expert chemists and engineers to real experiments on a palladium-catalysed direct arylation reaction, outperformed human decision-making in average optimization efficiency (number of experiments) and in consistency (variance of outcome against initially available data), and was applied to Mitsunobu and deoxyfluorination reactions [2]. Bandit optimization models reported up to 31% improvement over baselines that mimic state-of-the-art approaches and identified generally applicable conditions after surveying less than 15% of the expert-designed reaction space in three reactions [3]. A closed-loop Bayesian strategy identified metallophotocatalyst formulations competitive with iridium catalysts after exploring 107 of 4,500 conditions (2.4%) [4], and an automated flow platform coupled a photoreactor and in-line NMR to closed-loop Bayesian optimization [5]."
+        },
+        {
+          "heading": "Humans and algorithms can both be benchmarked as optimizers",
+          "text": "Human exploration has also been framed as stochastic optimization. Using data from 281 participants aged 5 to 55, developmental changes were shown to resemble an optimization process over several learning parameters, including reward generalization, uncertainty-directed exploration and random temperature, with trajectories similar to several stochastic optimization algorithms; yet the algorithms did not reliably discover better regions of the strategy space than adult participants [6]. This precedent suggests how algorithmic chemistry claims can be judged: against a well-specified stochastic baseline on the same landscape, not against unaided intuition alone."
+        }
+      ],
+      "limitations": [
+        "The 11.3% background was measured on 257 compounds from 18 leads and six targets, so it is imprecise and may vary widely by target; a lower background for a given target would weaken the conjecture.",
+        "Algorithmic steps often change larger groups or several atoms, so they are not exchangeable with random single-atom edits; restricting to single edits may understate adaptive design.",
+        "Random analogues improving potency often had worse pharmacokinetics, which is exactly the trade-off adaptive multi-objective optimization targets; the advantage may lie there rather than in single-step potency.",
+        "Success rates also depend on whether the objective is yield, potency or selectivity and on assay noise, which can alter apparent per-step improvement.",
+        "Selection of which published campaigns to reanalyse could bias toward well-performing algorithms."
+      ],
+      "followups": [
+        "Reanalyse optimization traces from published Bayesian and bandit campaigns step by step against a random single-edit null model drawn from the 11.3% background.",
+        "Run a prospective trial from the same leads where single-edit steps chosen by an algorithm, by experts and at random compete under an equal budget.",
+        "Stratify steps by number of simultaneous changes and by whether a second property is constrained, testing where algorithmic advantage appears.",
+        "Estimate background improvement rates for reaction yield, not only potency, to test whether the same null model applies."
+      ],
+      "data_sources": [
+        "ChEMBL potency data for retrospective single-edit analysis of lead series",
+        "The palladium-catalysed direct arylation benchmark dataset released with [2]",
+        "Reaction-condition datasets from the bandit-optimization study [3]",
+        "PubChem for enumerating single-atom analogues of leads",
+        "Zenodo archives of closed-loop optimization traces [4,5]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "ligand optimization",
+        "Bayesian optimization",
+        "bandit optimization",
+        "null models",
+        "medicinal chemistry"
+      ],
+      "bridge": "Cognitive science: human exploration benchmarked against stochastic optimisers",
+      "related": [
+        "MAT-49-40"
+      ]
+    },
+    {
+      "id": "MAT-49-44",
+      "refs": [
+        "T00904",
+        "X18190",
+        "R01231",
+        "R01216",
+        "T02564",
+        "C10875"
+      ],
+      "title": "Medical generative models memorise outlier patients most, concentrating privacy risk in rare subgroups",
+      "card_short": "Memorisation concentrates in rare patients",
+      "card_text": "Generative models trained on patient scans memorise a large fraction of their training data. The conjecture is that memorisation concentrates in rare and outlier records, so synthetic medical data leak most for the under-represented subgroups whose data are scarcest, and average rates understate that risk.",
+      "significance_if_true": "Synthetic data are promoted as a privacy-preserving route to sharing clinical images and genomes across institutions, and federated learning as a way to analyse them without pooling. If memorisation concentrates in rare and outlier patients, the promise fails precisely where privacy is most fragile: small rare-disease cohorts and under-represented subgroups. Audit practices that report a single average memorisation rate would understate risk for these groups, and privacy-preserving training would need to be stratified by subgroup rarity rather than only averaged.",
+      "conjecture": "Memorisation by generative models of medical images depends on a record's isolation in the training distribution: the fraction of training records reproduced as near-copies rises as subgroup size falls or a record becomes atypical. Rare-disease and under-represented-subgroup records therefore carry disproportionate re-identification risk, which adding typical records will not dilute proportionally.",
+      "summary": "Synthetic data are widely proposed as surrogates for sharing patient data. A systematic assessment of unconditional latent diffusion models trained on several medical imaging datasets found high memorisation in all of them: about 37.2% of patient data were detected as memorised and 68.7% of synthetic samples were identified as copies of patient data. Latent diffusion models were more susceptible than autoencoders and GANs; augmentation, small architecture and larger datasets reduced memorisation [1]. The missing variable is which patients get memorised: generative training allocates capacity by density, common anatomies are modelled smoothly, while isolated records are either fitted by a near-exact copy or not fitted at all. The conjecture is that isolation wins: rare appearances, rare pathologies and under-represented subgroups are memorised disproportionately, so aggregate rates hide a tail risk landing on the least-represented patients. Privacy-preserving alternatives are also judged in aggregate: a decentralised differentially private federated learning method for omics data was validated through privacy attacks across three sequencing technologies, three tasks and three models, outperforming comparisons at the same privacy guarantee [2]. Reviews stress cryptic leakage from raw reads to derived quantities such as expression values [3] and the need for sociotechnical safeguards [4]; multi-site clinical studies report pooled performance across hospitals and patients [5,6]. None stratifies privacy risk by record rarity. The test: memorisation scores stratified by record isolation, and a down-sampling experiment in which subgroup memorisation rises as subgroups shrink.",
+      "evidence": [
+        {
+          "heading": "Medical latent diffusion models memorise many records",
+          "text": "Unconditional latent diffusion models were trained on a variety of medical imaging datasets for synthetic data generation, and memorisation was detected with a self-supervised copy-detection approach. A high degree of patient data memorisation was found across all datasets, with approximately 37.2% of patient data detected as memorised and 68.7% of synthetic samples identified as patient data copies. Latent diffusion models were more susceptible to memorisation than autoencoders and generative adversarial networks, and they outperformed non-diffusion models in synthesis quality. Augmentation during training, small architecture size and increasing dataset size reduced memorisation, while overtraining increased it [1]."
+        },
+        {
+          "heading": "Privacy attacks are evaluated in aggregate",
+          "text": "PPML-Omics is a decentralised differentially private federated learning method for omic data, applied to three sequencing technologies, three major omic tasks and three representative deep learning models. Privacy breaches were examined through privacy attack experiments, the method outperformed comparison methods under the same level of privacy guarantee, and theoretical proof of its privacy-preserving capability was given [2]. Such evaluations report average attack success across the whole evaluation set; they do not ask whether attack success varies with how rare a record is, which is the gap this hypothesis targets."
+        },
+        {
+          "heading": "Derived data leak, and multi-site studies pool performance",
+          "text": "Functional-genomics data pose privacy challenges that are partly analogous to genetic variant data but also unique, arising from cryptic information leakage during processing and summarisation of data from raw reads to derived quantities such as gene expression values [3]. A companion review appraises threats to genomic privacy and how well legal and technical safeguards mitigate them [4]. Multi-site and federated clinical studies, meanwhile, typically report pooled performance across sites: for example, a federated chest-CT diagnostic model built on 9,573 scans from 3,336 patients at 23 hospitals [5] and a federated model for histological response in triple-negative breast cancer [6]."
+        }
+      ],
+      "limitations": [
+        "Generative models may underfit rare records rather than copy them, in which case memorisation would fall with isolation; the direction of the effect is the hypothesis.",
+        "Copy-detection scores are themselves similarity-based and may flag unusual images as copies more readily, producing the predicted pattern as an artefact.",
+        "Outlier records may be recognised through scanner or site artefacts rather than rarity in the clinical distribution, so the relevant notion of isolation must be defined clinically.",
+        "Memorisation does not equal re-identification: an attacker still needs matching auxiliary data and knowledge that the patient's record is in the training set.",
+        "Architecture size, augmentation and training duration all change memorisation in [1] and may interact with rarity, complicating a clean test."
+      ],
+      "followups": [
+        "Stratify copy-detection scores from trained latent diffusion models by record isolation (density in latent space, subgroup size, atypical anatomy) and test for a monotone relationship.",
+        "Down-sample a subgroup in a fixed generative model and measure whether its memorisation rate rises relative to controls.",
+        "Evaluate whether augmentation or differential privacy targeted at tail records removes the excess memorisation without degrading synthesis of typical anatomy.",
+        "Extend the audit to omics generative models and to federated setups where subgroups are concentrated at single sites."
+      ],
+      "data_sources": [
+        "Public medical imaging collections used for generative training, such as chest radiograph and brain MRI datasets on MIMIC-CXR and TCIA",
+        "The patient imaging datasets evaluated in the memorisation study [1]",
+        "Omics datasets and privacy-attack benchmarks from the differentially private federated study [2]",
+        "Zenodo releases of synthetic-sample sets and copy-detection scores"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "data privacy",
+        "generative models",
+        "memorisation",
+        "rare disease",
+        "health equity"
+      ],
+      "related": [
+        "MAT-49-39"
+      ]
+    }
+  ]
+}

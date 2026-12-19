@@ -1,0 +1,579 @@
+{
+ "chapter": "machine-learning-biology",
+ "batch": 3,
+ "hypotheses": [
+  {
+   "id": "MAT-42-19",
+   "refs": [
+    "M00105",
+    "M09285",
+    "M09423",
+    "M00851",
+    "X10902",
+    "K00042"
+   ],
+   "title": "Chemically diverse glues converge on a small, structurally defined neosubstrate repertoire per E3 ligase",
+   "card_short": "Glue neosubstrates are attractors",
+   "card_text": "Small molecules that glue an E3 ligase to a new protein may not act through their own contacts: each ligase pocket could reach only a few composite-surface 'attractors', so chemically unrelated glues recruit the same small set of neosubstrates.",
+   "significance_if_true": "Molecular glues are among the most promising routes to degrading proteins that lack classical pockets, yet they are still found largely by serendipity. If the neosubstrates an E3 ligase can be induced to bind are a small, structurally defined set, then chemically induced protein interactions are predictable from ligase structures rather than from screening. Generative design of glues would become a target-directed engineering problem, and the inducible human interactome could be mapped systematically.",
+   "conjecture": "For a given E3 ligase and ligand pocket, chemically distinct glues recruit a shared small repertoire of neosubstrates, and this repertoire is predictable in silico: a complementarity score built only from protein surface fingerprints and ligase conformers will rank the experimentally recruited neosubstrate near the top of a proteome-wide scan for most glues.",
+   "summary": "Molecular glues rewrite the interactome by promoting new protein-protein contacts, and recent structural work shows that the ligand rarely contacts the recruited protein directly. PRLX-93936 makes the E3 ligase TRIM21 bind NUP98 through a composite ligase-ligand surface, so multiple structurally diverse TRIM21 ligands can trigger the same degradation of the nuclear pore [1]. CLEO4-88 binds only the CTLH ligase subunit GID4 yet induces a conformational change that lets GID4 capture the thiolase ACAA1 [2]; a small molecule binding the HIF1alpha pocket of VHL recruits CDO1 into the VHL-Cullin-RING complex [3]. Together with the observation that glues exploit the intrinsic tendency of proteins to form higher-order assemblies [4], these findings suggest that the identity of the recruited protein is written mainly into the ligase surface, not into the ligand. What is new here is the claim that this induces a countable attractor structure: per ligase pocket, only a few composite surfaces are presentable, and each has a limited set of competent human partners. The hypothesis is testable in silico because geometric deep learning models trained only on protein surfaces already generalise to ligand-induced neosurfaces, as shown by designed binders against three drug-bound complexes [5]. If true, one can enumerate the neosubstrates of a ligase from structures and surface fingerprints, much as affinity-purification interactomics once enumerated virus-host contacts of SARS-CoV-2 [6]. The decisive observation would be convergence: diverse ligands of one ligase pocket should repeatedly pull down the same small set of proteins.",
+   "evidence": [
+    {
+     "heading": "Composite surfaces, not direct ligand contacts",
+     "text": "PRLX-93936 alters the substrate specificity of the ubiquitin ligase TRIM21: it makes TRIM21 bind NUP98 and destroys nuclear pore complexes. The structure shows that ternary assembly depends on a composite TRIM21-small molecule surface competent for NUP98 binding, and that direct small molecule-NUP98 contacts are scarce, which the authors argue explains how structurally diverse TRIM21 ligands can all induce nuclear pore degradation [1]. An enhanced glue, MAN-021, was also discovered [1]. In the same vein, CLEO4-88 promotes the GID4-ACAA1 interaction with an EC50 of 12.5 nM, and its ternary complex structure shows that it binds solely to GID4 and induces a conformational change conducive to ACAA1 binding [2]."
+    },
+    {
+     "heading": "Each ligase pocket recruits specific neosubstrates",
+     "text": "The recruited partner depends on which ligase pocket is occupied. A single small molecule found in protein-array screens binds the HIF1alpha-binding pocket of pVHL and acts as a molecular glue degrader of cysteine dioxygenase 1 (CDO1), recruiting it into the VHL-Cullin-RING E3 complex; X-ray structures of the VHL-CDO1-degrader ternary complexes confirm the predicted CDO1-binding region and the glue contacts [3]. A review of the field argues that such drugs exploit the intrinsic property of proteins to form higher-order assemblies: modification of a protein surface by a bound small molecule can change the interactome of the target, letting one ligase be reprogrammed by monovalent compounds [4]."
+    },
+    {
+     "heading": "Surface fingerprints transfer to ligand-induced neosurfaces",
+     "text": "Geometric deep learning on learned molecular surface representations was used to design binders against neosurfaces, meaning surfaces that exist only when a protein is complexed with a small molecule. Binders were validated against Bcl2-venetoclax, DB3-progesterone and PDF1-actinonin, and all showed high affinities and accurate specificities by mutational and structural characterisation. Surface fingerprints trained only on proteins applied to neosurfaces induced by small molecules [5]. In parallel, systematic perturbation interactomics has precedent: affinity-purification mass spectrometry of 26 SARS-CoV-2 proteins identified 332 high-confidence virus-human interactions and 66 druggable human proteins targeted by 69 compounds [6]."
+    }
+   ],
+   "limitations": [
+    "Discovery bias is the main rival explanation: glues are usually found because a screen reads out degradation of a known target or loss of viability, so the apparent convergence on a few NUP98-like partners may reflect which proteins are abundant, ubiquitinatable or essential rather than which composite surfaces exist.",
+    "A pocket is partly defined by the ligand; if a bound glue reshapes the ligase surface, grouping ligands by pocket is circular and the testable entity becomes the ligase conformational state.",
+    "Convergence on a shared neosubstrate could reflect physical stickiness of a few proteins for many ligases rather than a specific composite surface; non-glue controls matched for affinity and abundance are needed.",
+    "E3 ligase, adaptor and neosubstrate abundance differ across cell types, so a repertoire measured in one line may not describe another.",
+    "The prediction is only as good as the protein surface representation; glycans, disordered tails and post-translational modifications on the recruited partner are not captured."
+   ],
+   "followups": [
+    "Incubate a DNA-encoded library of chemically diverse binders of the same VHL or GID4 pocket with a proteome-wide pull-down or limited proteolysis-mass spectrometry assay and test whether the number of distinct recruits saturates far below the number of ligands.",
+    "Score all human proteins against ligase-ligand composite surfaces with protein-only surface fingerprints and check whether the true neosubstrates rank near the top.",
+    "Ask whether a point mutant that removes the induced ligase conformational change abolishes recruitment without lowering ligand affinity, which would separate composite-surface from ligand-contact mechanisms.",
+    "Test whether glues with unknown mechanism recruit partners from the same attractor set predicted for their ligase pocket."
+   ],
+   "data_sources": [
+    "PDB: ternary structures of ligase-degrader-neosubstrate complexes (TRIM21, VHL, GID4, CRBN) for training and testing surface models.",
+    "ChEMBL: bioactivity and degradation data for molecular glue degraders and their analogues.",
+    "ProteomeXchange/PRIDE: mass-spectrometry proteomics from cells treated with glues and diverse ligase ligands.",
+    "DepMap: gene dependency data to flag neosubstrates whose loss is selectively toxic."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "molecular glues",
+    "induced proximity",
+    "geometric deep learning",
+    "protein-protein interactions",
+    "targeted protein degradation"
+   ],
+   "bridge": "Geometric deep learning: surface fingerprints for ligand-induced neosurfaces",
+   "related": [
+    "MAT-42-24"
+   ]
+  },
+  {
+   "id": "MAT-42-20",
+   "refs": [
+    "X10292",
+    "P01003",
+    "M09257",
+    "X13305",
+    "X20837",
+    "R00391"
+   ],
+   "title": "Designed enzymes match natural efficiency only when the active site is coupled to a distal dynamical network",
+   "card_short": "Enzyme rate is set by transition-state dynamics",
+   "card_text": "Deep-learning enzyme design now packs active sites well, yet designed catalysts often fall short of natural rates. The missing ingredient may be dynamics: a network linking the active site to distant loops that tightens the transition-state ensemble, visible as a negative activation heat capacity.",
+   "significance_if_true": "Catalysis is the one protein function where generative design still lags nature. If the residual gap is a dynamics gap rather than a geometry gap, then static structure-based design has a ceiling and generator models must learn conformational ensembles, loop flexibility and temperature-dependent kinetics. The payoff would be designer enzymes that rival natural catalysts in efficiency and thermoadaptation, and a physical criterion for which designed catalysts to pursue.",
+   "conjecture": "Across deep-learning-designed enzymes with similar active-site geometry, efficiency is predicted by transition-state dynamics: designs showing a negative activation heat capacity and non-Arrhenius kinetics, signs of a network linking the active site to distal loops, will reach at least tenfold higher kcat/Km at 25-45 C than rigid designs matched for design score.",
+   "summary": "Deep-learning enzyme design has moved from rare activity to natural-like rates. A fully computational workflow built Kemp eliminases in TIM-barrel folds from natural backbone fragments without mutant-library screening; three designs exceeded 2,000 M-1 s-1, and the best, more than 140 mutations from any natural protein with a novel active site, reached 12,700 M-1 s-1 and 2.8 s-1, and altering a residue thought essential raised efficiency above 10^5 M-1 s-1 [1]. In parallel, directed evolution of an early computational Kemp eliminase showed that improved catalysis came with new protein dynamics: closure of solvent-exposed loops, better active-site packing, and a correlated dynamical network linking the transition state to large parts of the protein, which tightened the transition-state ensemble and produced a negative activation heat capacity and non-Arrhenius kinetics [2]. Ensemble-based redesign of a lid-bearing minimal TIM barrel likewise raised efficiency more than 1,600-fold [3], deep-learning-designed luciferases reached kcat/Km values comparable to native luciferases [4], and zero-shot free-atom diffusion produced active phosphotriesterases and zinc proteases [5]. Loop dynamics are now recognised as general levers of enzyme activity [6]. Yet these are single-temperature successes scored mainly by active-site geometry. The new claim is that dynamics is not an optional refinement but the hidden variable separating fast from slow designs, and that it can be read from a single thermal scan. Key observation: a thermal profile of kcat/Km across a panel of generated designs should separate efficient from inefficient catalysts better than design score or active-site RMSD.",
+   "evidence": [
+    {
+     "heading": "Designed catalysts now reach natural rates",
+     "text": "Listov and colleagues designed Kemp elimination enzymes in TIM-barrel folds using backbone fragments from natural proteins and no mutant-library screening. Three designs had catalytic efficiencies above 2,000 M-1 s-1; the best, with more than 140 mutations from any natural protein and a novel active site, was stable above 85 C and reached 12,700 M-1 s-1 and 2.8 s-1. Changing a residue considered essential in all previous Kemp eliminase designs raised efficiency above 10^5 M-1 s-1 and rate to 30 s-1 [1]. Deep-learning-designed luciferases reached catalytic efficiencies of 10^6 M-1 s-1 on diphenylterazine, comparable to native luciferases, with melting temperature above 95 C [4]."
+    },
+    {
+     "heading": "Evolution shows catalysis is gained through dynamics",
+     "text": "Directed evolution of a computationally designed Kemp eliminase reshaped protein dynamics and produced an activation heat capacity absent from the original design [2]. Molecular dynamics showed closure of solvent-exposed loops and better packing of the active site, creating a correlated dynamical network that involves the transition state and large parts of the protein; this network tightens the transition-state ensemble, giving a negative activation heat capacity and non-linearity in the activity-temperature dependence [2]. A review of loop dynamics likewise argues that tailoring conformational dynamics of key loops can alter enzyme activity without targeting active-site residues [6]."
+    },
+    {
+     "heading": "Ensemble-based redesign and generative design panels",
+     "text": "After introducing a designed structural lid into minimal de novo TIM barrels, nine Kemp elimination variants were built, four showed measurable activity and the best reached 21,000 M-1 s-1; a cocrystal with a transition-state analogue confirmed the designed lid and active site. Ensemble-based design starting from the structure of a lower-activity variant then increased efficiency more than 1,600-fold, to 32,000 M-1 s-1 [3]. Free-atom diffusion with RFdiffusion3 produced active phosphotriesterases containing a carbamylated lysine coordinating two metal ions, and zinc proteases specific for transthyretin, with active catalysts obtained in zero-shot 96-construct campaigns [5]."
+    }
+   ],
+   "limitations": [
+    "A negative activation heat capacity can come from temperature-dependent ionisation of catalytic residues or from substrate binding enthalpy rather than from a dynamical network, so thermal scans alone cannot identify the mechanism.",
+    "Correlation is not causation: high catalytic efficiency may create the apparent transition-state coupling, so prospective design is needed to show that engineering the network raises activity.",
+    "Thermal unfolding of the scaffold can confound kcat/Km at higher temperatures unless activity is normalised to the fraction of folded protein.",
+    "Designs differ in fold, substrate and evolutionary origin, so efficiency and dynamics may both track protein family rather than a causal coupling.",
+    "Most designs are characterised in vitro at saturating substrate; the prediction need not hold in cells, where proteostasis and crowding reshape dynamics."
+   ],
+   "followups": [
+    "Measure kcat/Km between 15 and 45 C for the 96 RFdiffusion3 designs and for the CANVAS lid variants, fit activation heat capacity, and test whether it predicts efficiency at matched design score.",
+    "Compute dynamical cross-correlation or transition-path networks from long molecular dynamics of top and bottom designs and check whether they recover the loops identified experimentally in the evolved Kemp eliminase.",
+    "Design distal loop mutations predicted to couple to the active site and test whether they increase catalysis without changing the designed active-site geometry.",
+    "Compare generators trained on static crystal structures with those trained on NMR ensembles or molecular-dynamics snapshots for the efficiency of the enzymes they produce."
+   ],
+   "data_sources": [
+    "PDB: crystal and cryo-EM structures of designed enzymes, including the transition-state analogue complex, for geometric comparison.",
+    "MaveDB: deep mutational scanning and activity maps for enzyme families used to calibrate dynamics-activity relationships.",
+    "Zenodo: temperature-dependent kcat/Km series and molecular-dynamics observables that this study would generate and deposit."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "enzyme design",
+    "protein dynamics",
+    "catalysis",
+    "generative protein design",
+    "transition-state ensemble"
+   ],
+   "bridge": "Physical chemistry: activation heat capacity of transition-state ensembles",
+   "related": [
+    "MAT-42-21",
+    "MAT-42-22"
+   ]
+  },
+  {
+   "id": "MAT-42-21",
+   "refs": [
+    "X12409",
+    "X23851",
+    "T03075",
+    "T01875",
+    "X23543",
+    "X10889",
+    "T00024"
+   ],
+   "title": "Score-landscape margin, not sequence novelty, predicts experimental success of generative protein designs",
+   "card_short": "Designability is a margin, not a distance",
+   "card_text": "Generative models produce thousands of proteins that look designable but fail in the lab. Rather than how far a design sits from natural sequences, its chance of experimental success may depend on how firmly the model's score landscape traps it in the designed basin, a margin borrowed from materials design.",
+   "significance_if_true": "Hundreds of proteins are now generated and tested each year, yet success and failure are still read post hoc. A model-independent margin score would let designers rank candidates before synthesis, explain why some far-from-natural designs work while near-natural ones fail, and give the field a common yardstick across diffusion, hallucination and language-model generators that is closer to experiment than current computational filters.",
+   "conjecture": "Experimental success of generative protein designs is governed by the score-landscape margin, the gap between the generative model's score in the designed basin and its best alternative state once constraints are relaxed, rather than by sequence distance from natural proteins. At matched novelty, top-margin designs will succeed at least fivefold more often.",
+   "summary": "Generative protein design is evaluated largely by whether samples look like proteins and by computational filters. Chroma samples structures and sequences conditioned on symmetries, substructure, shape or text prompts; of 310 experimentally characterised proteins, the samples were highly expressed, folded and had favourable biophysical properties, and crystal structures agreed with the designs [1]. Hallucination-style optimisation in relaxed sequence space produced more than 100 characterised proteins, three crystal structures and two cryo-EM maps, including chains up to 1,000 amino acids [2]. SCUBA-diffusion matched RFdiffusion on experimentally realisable structures and made not-yet-observed folds, confirmed by 16 X-ray structures [3]. A benchmark of over 500 natural and generated enzyme sequences with 70-90% identity to the nearest natural protein showed that computational filters can raise the experimental success rate by 50-150% [4], and a protein language model generated functional proteins far from known proteins [5]. What is missing is a predictor that applies across generators. Materials science offers an analogue: MatterGen reports how close generated structures sit to a local energy minimum, yielding structures more than twice as likely to be new and stable and more than ten times closer to the local energy minimum, and one synthesised example had a property within 20% of target [6]. For protein fitness models, data size and assay noise, not model scale, were limiting [7]. The new hypothesis is that the protein analogue of an energy-above-hull margin, defined on the generative score landscape and independent of naturalness, organises these observations.",
+   "evidence": [
+    {
+     "heading": "Success is real but candidate ranking is weak",
+     "text": "Chroma, a diffusion model that respects polymer conformational statistics, was conditioned on symmetries, shape, substructure and semantics; of 310 experimentally characterised proteins, the samples were highly expressed, folded and had favourable biophysical properties, and crystal structures of two designs agreed with the samples [1]. Relaxed-sequence hallucination produced more than 100 characterised proteins, with three high-resolution crystal structures and two cryo-EM maps, including chains up to 1,000 amino acids [2]. SCUBA-diffusion, which needs no pretrained structure predictor, matched RFdiffusion on experimentally realisable designs and made not-yet-observed folds confirmed by 16 X-ray structures and a complex [3]."
+    },
+    {
+     "heading": "Filters help, but novelty and success are poorly related",
+     "text": "Expressing and purifying more than 500 natural and generated enzyme sequences, from three contrasting generative approaches, with 70-90% identity to the most similar natural sequence, showed that a filter built from 20 computational metrics raised the experimental success rate by 50-150% [4]. Even so, the base failure rate was substantial, and a multimodal language model reported functional proteins far from known proteins [5]. Noise-aware fitness inference showed that data size, not model scale, limits protein fitness models, and that accounting for assay noise improves model performance [7]."
+    },
+    {
+     "heading": "A stability margin has already worked for crystals",
+     "text": "In inorganic materials design, a structure is useful if its energy sits low relative to competing phases; MatterGen generates structures more than twice as likely to be new and stable and more than ten times closer to the local energy minimum than earlier generative models, can be fine-tuned to chemistry, symmetry and mechanical, electronic or magnetic targets, and one generated structure was synthesised with a measured property within 20% of the target [6]. Protein design has no equivalent margin: designability is estimated by per-design confidence scores or nearest-neighbour identity, which deal only with one basin and its distance from nature."
+    }
+   ],
+   "limitations": [
+    "The margin is model-relative: a badly trained generator may assign low margins to designs that still fold, so the hypothesis could fail even if a true physical margin exists.",
+    "Margin and novelty are likely to be correlated; without matched pairs of designs that vary one variable at a time, the claim that margin dominates cannot be separated from novelty.",
+    "Published design outcomes come from different laboratories, expression systems and solubility thresholds, so pooled success rates may reflect protocol more than design.",
+    "Failures are under-reported relative to successes, which biases any retrodictive regression toward showing that computational scores work.",
+    "Model scores are not energies; if a generative model's landscape is multimodal and miscalibrated, the margin may capture model artefacts rather than the steepness of a folding funnel."
+   ],
+   "followups": [
+    "Compute the margin for archived designs from Chroma, relaxed-sequence hallucination and SCUBA-diffusion and regress published outcomes on margin and identity jointly.",
+    "Prospectively order 96 designs into high, middle and low margin quartiles at matched identity and measure expression, solubility and structure.",
+    "Test whether fine-tuning a generator with an added margin term raises experimental success more than adding a naturalness term.",
+    "Check whether margin transfer across generators predicts success better than any single generator's own filter."
+   ],
+   "data_sources": [
+    "PDB: experimental structures of designed proteins and complexes used as ground truth for design success.",
+    "Zenodo: archived generated design sequences and experimental outcomes from published generative-design studies.",
+    "MaveDB: deep mutational scanning data around design sequences as a proxy for local score-landscape width."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "protein design",
+    "generative models",
+    "designability",
+    "score landscapes",
+    "materials informatics"
+   ],
+   "bridge": "Materials science: MatterGen stability margin for generated crystals",
+   "related": [
+    "MAT-42-20",
+    "MAT-42-22"
+   ]
+  },
+  {
+   "id": "MAT-42-22",
+   "refs": [
+    "M02064",
+    "T03438",
+    "M09596",
+    "T01821",
+    "T03075",
+    "X12409"
+   ],
+   "title": "Generative design must target two conformational states, not one, to yield ligand-responsive proteins",
+   "card_short": "Design state pairs, not single structures",
+   "card_text": "Structure predictors and design models return one conformation per protein, yet function depends on populations of states. Generative design should specify a pair of states and their free-energy gap, so that binding an effector shifts the population and switches activity.",
+   "significance_if_true": "Allostery, signalling and many drug responses depend on which of several conformations a protein occupies, not on its single lowest-energy structure. If conformational populations were a designable output of generative models, de novo switches, sensors and allosteric proteins could be specified rather than screened. It would also change what structure prediction must deliver: not a sharper single model but a calibrated distribution over functional states.",
+   "conjecture": "Single-state backbone or sequence models optimise one free-energy minimum and will rarely couple an effector to a second functional state. Conditioning a generative model on two backbone states with a set energy gap will yield designs that populate both states near the intended ratio and redistribute between them on effector binding, in most two-state designs and under one in ten single-state designs.",
+   "summary": "Function in proteins is distributed across conformational states. For the adenosine A2A receptor in complex with heterotrimeric G protein, fluorine-19 NMR resolved an ensemble of inactive states, a G-protein-bound activation intermediate and distinct nucleotide-free states associated with partial or full agonists, with G-beta-gamma needed for ligand-dependent allosteric transmission [1]. Structure prediction, in contrast, delivers a single model: AlphaFold2 and its peers are limited by predicting one structure rather than a structural distribution [2], and for non-globular proteins their single static snapshots need to be extended toward conformational ensembles and alternative biologically relevant states [3]. Generative design inherits this single-state assumption. Multistate design does exist in a narrow form: sequence-space diffusion produced parent-child triples in which one sequence adopts different supersecondary structures when intact or when split [4], and backbone diffusion has generated folds not predictable by the network used to train it [5]. Neither approach specifies populations. The new hypothesis is that the designable object should be a pair of states with a free-energy gap, which a generative model can encode by bridging diffusion trajectories or logit averages between two structural constraints. The prediction is quantitative: designed populations should match the intended gap and respond to ligand. The decisive observation is NMR or cryo-EM of two-state designs showing the second state at the designed population and its shift on effector binding.",
+   "evidence": [
+    {
+     "heading": "GPCR function is an ensemble of distinct states",
+     "text": "Using fluorine-19 NMR on the adenosine A2A receptor complexed with heterotrimeric G protein in a phospholipid membrane, Huang and colleagues resolved a signalling ensemble represented by inactive states, a G-protein-bound activation intermediate and distinct nucleotide-free states associated with either partial- or full-agonist-driven activation. G-beta-gamma was critical for facilitating ligand-dependent allosteric transmission [1]. This is the behaviour a generative design would have to reproduce: one sequence, several states, and a ligand that shifts their relative populations."
+    },
+    {
+     "heading": "Structure predictors return one state, not a distribution",
+     "text": "AlphaFold2 and its peers predict only a single structure instead of a structural distribution, which Lane argues is the key limitation for the next generation of structure prediction [2]. For non-globular proteins, Agarwal and McShan highlight pitfalls in treating AlphaFold2 models as ground truth and argue for moving beyond rigid, static snapshots toward conformational ensembles and alternate biologically relevant states [3]. Training data for backbone generators are dominated by such single-state models, so the conformational width they learn is biased toward compact crystallographic basins."
+    },
+    {
+     "heading": "Multistate generation exists but does not set populations",
+     "text": "ProteinGenerator, a sequence-space diffusion model built on RoseTTAFold, designed multistate parent-child protein triples: the same sequence folds to different supersecondary structures when intact in the parent compared with the two split child domains, and its trajectories can be guided by experimental sequence-activity data [4]. SCUBA-diffusion, trained without a pretrained structure predictor, generated protein structures with not-yet-observed folds distinct from those predictable with RoseTTAFold, confirmed by 16 X-ray structures and a protein complex [5]. Chroma is a diffusion model that respects the conformational statistics of polymer ensembles, and 310 designs were experimentally characterised as well expressed and folded [6]. None of these methods specifies the free-energy gap between two states, so population control remains untested."
+    }
+   ],
+   "limitations": [
+    "Two-state designs may resolve into two independently folding subdomains, as in split parent-child designs, rather than an allosteric pair whose populations interconvert.",
+    "Populations measured in dilute buffer by NMR may not match populations in cells, where crowding and binding partners can select one state.",
+    "Designed switches may be marginally stable and populate the second state through misfolding or aggregation rather than through a designed equilibrium.",
+    "The alternative states that a diffusion model proposes are not guaranteed to correspond to functional states; the model's second basin may be a non-physiological artefact.",
+    "Specifying two states may reduce foldability, so failure could reflect designability limits rather than a flaw in two-state reasoning."
+   ],
+   "followups": [
+    "Design matched sets of single-state and two-state proteins and measure state populations by NMR line shape or cryo-EM classes, testing whether populations track the specified energy gap.",
+    "Fuse a two-state design to a metal-binding site or small-molecule pocket and test whether effector binding redistributes populations as predicted.",
+    "Subsample input alignments for AlphaFold2 on the A2A receptor and ask whether NMR-observed states appear as subdominant clusters.",
+    "Ask whether generative models trained on NMR ensembles produce designs with wider conformational distributions than models trained on crystal structures alone."
+   ],
+   "data_sources": [
+    "PDB: structures of distinct functional states of receptors, kinases and switches for training and evaluation.",
+    "BMRB: NMR chemical-shift data reporting conformational populations and ligand-dependent state shifts.",
+    "GPCRdb: curated GPCR structures, mutations and ligand-state annotations for benchmarking state ensembles."
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "protein design",
+    "conformational ensembles",
+    "allostery",
+    "generative diffusion",
+    "GPCR signalling"
+   ],
+   "bridge": "Molecular & Cellular Life: 19F-NMR GPCR conformational ensembles",
+   "related": [
+    "MAT-42-20"
+   ]
+  },
+  {
+   "id": "MAT-42-23",
+   "refs": [
+    "T01704",
+    "X19995",
+    "X08682",
+    "T02809",
+    "M04409",
+    "M03458"
+   ],
+   "title": "Time-differenced perturbation trajectories transfer across cell lines better than static states",
+   "card_short": "Dynamics, not static state, generalise",
+   "card_text": "Perturbation models are trained and scored on static expression levels, where cell-line-specific offsets dominate. Training and scoring on the time derivative of the response may strip away those static confounds, so that a model learned in one set of cell lines predicts unseen lines far better.",
+   "significance_if_true": "Virtual-cell models promise to predict how any cell will respond to a drug or genetic perturbation before experiment. Their main failure is moving to a new cellular context. If the transferable part of a perturbation response is its dynamics, then benchmarks that score static levels are measuring the wrong quantity, and the design of virtual-cell pretraining, data collection and challenges such as the Virtual Cell Challenge should shift toward time-resolved assays.",
+   "conjecture": "A large part of the cross-cell-line error of perturbation-response models is a static, time-invariant offset of the kind captured by systematic variation. Models trained on the time derivative of time-resolved responses will generalise zero-shot to unseen cell lines better than models trained on abundance levels, especially for small-effect perturbations.",
+   "summary": "Perturbation-response models are usually trained on a single time point and evaluated by how close predicted profiles are to observed ones. Recent benchmarks show why this overstates progress. Across ten datasets spanning three technologies and five cell lines, Vinas Torne and colleagues found that methods struggle to generalise beyond systematic variation, the consistent transcriptional differences between perturbed and control cells arising from selection biases or confounders, and that common metrics reward it; predicting responses to unseen perturbations is substantially harder than standard metrics suggest [1]. In a comparison of 13 methods and baselines on 25 datasets with 24 metrics, performance depended strongly on effect size, expression-level agreement was highest for small-effect perturbations that resemble controls, fine-tuned foundation models compressed variance and underestimated synergy, and no method consistently generalised across cell types [2]. Yet a model pretrained on more than 38 million temporal protein-abundance measurements from perturbed breast cancer cell lines learned transferable dynamical latent representations, predicted drug efficacy and synergy, and transferred to patient-derived organoids and clinical biopsies [3]. Benchmarks now test zero-shot prediction across independent cellular contexts and unseen cell lines [4,5], and the field roadmap calls for multi-scale virtual cells [6]. The new idea is that differencing over time acts as a common-mode filter: a static offset cancels, leaving the perturbation-specific trajectory. Re-scoring existing time-course data with derivative-based metrics is the decisive test.",
+   "evidence": [
+    {
+     "heading": "Static confounds inflate perturbation benchmarks",
+     "text": "The Systema framework quantified systematic variation in ten datasets spanning three technologies and five cell lines: consistent transcriptional differences between perturbed and control cells that arise from selection biases or confounders. Common metrics are susceptible to these biases, which overestimates performance, and the framework shows that predicting responses to unseen perturbations is substantially harder than standard metrics suggest [1]. A benchmark of 13 representative methods and baselines across 25 datasets and 24 metrics found that expression-level agreement was highest for small-effect perturbations resembling controls, and that fine-tuned foundation models compressed variance and underestimated synergistic effects in combinations [2]."
+    },
+    {
+     "heading": "Biological variation is context-bound",
+     "text": "Benchmarking 27 methods for single-cell perturbation response prediction across 29 datasets and six complementary metrics, including emerging foundation models, Wei and colleagues assessed generalisability across diverse and previously unseen cellular contexts and concluded that cellular context embedding is needed to improve it [4]. The Virtual Cell Challenge 2026 will test zero-shot prediction across multiple independent cellular contexts using gene knockdown responses in a new dataset of unseen cell lines [5]. The AI virtual cell roadmap likewise envisages multi-scale, multi-modal models of molecules, cells and tissues across diverse states [6]."
+    },
+    {
+     "heading": "Temporal trajectories carry transferable information",
+     "text": "ProteinTalks was pretrained on more than 38 million temporal protein-abundance measurements generated from systematically perturbed breast cancer cell lines. It learns transferable dynamical latent representations from temporal proteome trajectories and models how proteins respond conditionally to different perturbations. The model predicted drug efficacy and synergy, discovered new drug combinations, probed proteins associated with drug resistance, stratified patient responses and prioritised drug candidates for patient organoids, with robust transfer beyond cell lines to patient-derived organoids and clinical biopsies [3]."
+    }
+   ],
+   "limitations": [
+    "Temporal proteomics and static transcriptomics differ in molecule and timescale, so derivative transfer between them may not hold; matched time-resolved transcriptomic perturbation data are scarce.",
+    "Differencing amplifies measurement noise and can create apparent generalisation simply because derivative features are smaller and less variable; noise-matched controls are needed.",
+    "Systematic variation may itself be time-dependent, for example through growth-rate drift or stress kinetics, in which case differencing will not cancel it.",
+    "Response kinetics may differ between cell lines, so derivative profiles could misalign in time even when the underlying biology is conserved.",
+    "ProteinTalks was trained on breast cancer lines and its transfer to organoids or biopsies could reflect a shared oncogenic programme rather than generic temporal invariances."
+   ],
+   "followups": [
+    "Re-analyse public time-course Perturb-seq and drug-response datasets with matched level and derivative metrics and compare leave-one-cell-line-out transfer.",
+    "Subtract time-averaged control trajectories before fitting and test whether the systematic-variation component of predictions shrinks.",
+    "Ask which derivative features, early slope, peak time or sign of change, carry the cross-line signal.",
+    "Simulate a Virtual Cell Challenge submission that predicts only derivative profiles and reconstructs levels by integration, testing zero-shot accuracy on unseen lines."
+   ],
+   "data_sources": [
+    "Arc Institute Virtual Cell Challenge datasets: perturbation screens designed for zero-shot prediction.",
+    "scPerturb: harmonised single-cell perturbation datasets across cell types and modalities.",
+    "GEO: time-course Perturb-seq and drug-response studies for derivative-based reanalysis.",
+    "ProteomeXchange/PRIDE: temporal perturbation proteomics underlying the ProteinTalks resource."
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "virtual cell",
+    "perturbation prediction",
+    "single-cell genomics",
+    "time-resolved proteomics",
+    "generalisation"
+   ],
+   "bridge": "Signal processing: temporal differencing as common-mode rejection of static confounds",
+   "related": [
+    "MAT-42-24"
+   ]
+  },
+  {
+   "id": "MAT-42-24",
+   "refs": [
+    "X19995",
+    "T02809",
+    "G00191",
+    "X08682",
+    "M04409",
+    "T01704"
+   ],
+   "title": "Cross-cell-type transfer of perturbation effects is predictable from gene-regulatory module conservation",
+   "card_short": "Module conservation predicts transfer",
+   "card_text": "Some gene perturbations give the same response in every cell type; others do not. Whether a perturbation transfers may be predictable from single-cell gene regulatory networks: it should transfer when its effect runs through a conserved co-regulated module, not a cell-type-specific hub.",
+   "significance_if_true": "If the ability of a perturbation to generalise is a property of the gene regulatory module it acts through, then benchmarks that report one average transfer score per method are asking the wrong question: transfer is heterogeneous and predictable gene by gene. This would let virtual-cell models abstain on perturbations that cannot transfer, prioritise conserved modules as drug targets with shared effects across tissues, and design cell-type-specific interventions.",
+   "conjecture": "Whether a perturbation's transcriptional response transfers zero-shot from one cell type to another is set by whether the perturbed gene acts through a conserved co-regulated module rather than a cell-type-specific module hub. A module-conservation score from population-scale single-cell regulatory networks will predict which perturbations transfer well above chance, where context embeddings alone fail.",
+   "summary": "Cross-context generalisation is the benchmark frontier for perturbation-response models. Across 25 datasets, 13 methods and 24 metrics, Li and colleagues found that no method consistently generalised across cell types, where biological consistency dominated outcomes [1]. A 27-method, 29-dataset benchmark reached a similar conclusion and called for better cellular context embeddings [2]. Single-cell network medicine offers an explanation of which perturbations travel: population-scale single-cell genomics was integrated into 23 cell-type-level gene regulatory networks across schizophrenia, bipolar disorder and autism, showing that risk genes converge into cell-type-specific co-regulated modules whose druggable transcription factors can be targeted by graph neural networks; of 220 prioritised molecules, 37 had evidence of reversing disorder-associated transcriptional phenotypes [3]. Transfer is possible when contexts are related: a virtual-cell model pretrained on temporal perturbation proteomics transferred from breast cancer cell lines to patient-derived organoids and clinical biopsies [4], and the 2026 Virtual Cell Challenge tests zero-shot prediction of gene knockdowns in unseen cell lines [5]. Analyses of systematic variation show that confounders inflate apparent performance on unseen perturbations [6]. The new hypothesis joins these strands: a perturbation should cross cell types when its downstream targets sit inside a regulatory module whose wiring is conserved, and fail when it hits a cell-type-specific hub. Module conservation predicting cross-cell-type transfer in leave-one-cell-type-out benchmarks is the decisive observation.",
+   "evidence": [
+    {
+     "heading": "Transfer across cell types fails unpredictably",
+     "text": "In a systematic comparison of 13 representative methods and baselines across 25 datasets and 24 metrics, Li and colleagues evaluated generalisation to unseen single-gene perturbations, prediction of combinatorial interactions and transfer across cell types. No method consistently generalised across cell types, and the authors concluded that biological consistency dominated outcomes [1]. A separate benchmark of 27 methods on 29 datasets with six metrics, which included emerging foundation models, concluded that better cellular context embedding is needed [2], and an analysis of systematic variation showed that common metrics inflate performance for unseen perturbations [6]."
+    },
+    {
+     "heading": "Perturbations cascade through modular regulatory networks",
+     "text": "Integrating population-scale single-cell genomics, Gupta and colleagues analysed 23 cell-type-level gene regulatory networks across schizophrenia, bipolar disorder and autism. Druggable transcription factors co-regulating known risk genes converged into cell-type-specific co-regulated modules; graph neural networks on these modules prioritised novel risk genes and supported a network-based drug repurposing framework that identified 220 drug molecules. Evidence for 37 drugs reversing disorder-associated transcriptional phenotypes was found, and 335 drug-cell expression quantitative trait loci showed how genetic variation influences drug target expression at the cell-type level [3]."
+    },
+    {
+     "heading": "Some perturbations do transfer to related contexts",
+     "text": "ProteinTalks, pretrained on more than 38 million temporal protein-abundance measurements in perturbed breast cancer cell lines, showed robust transferability beyond cell lines to patient-derived organoids and clinical biopsies, generally achieving higher performance than the selected benchmark implementations [4]. The 2026 Virtual Cell Challenge asks for zero-shot prediction across multiple independent cellular contexts, using gene knockdown responses in an unseen set of cell lines [5]. Such transfer poses a puzzle for models that fail when the cell type changes [1,2]: either the perturbations that transfer are a special subset, or the target context shares the relevant network modules. The module-conservation hypothesis explains both, since tumour organoids and biopsies share lineage wiring with the cell lines, whereas unrelated cell types do not."
+    }
+   ],
+   "limitations": [
+    "Module conservation is defined relative to the inferred network; different single-cell gene regulatory network inference methods and thresholds could produce different conservation scores and tune the prediction ad hoc.",
+    "Transferring perturbations might simply be those with large effects or highly expressed targets, so module conservation must be compared against basal expression and effect size as baselines.",
+    "Drug-cell expression quantitative trait loci show that genetic background modifies target expression within cell types, which could confound population-level module inference.",
+    "Most single-cell perturbation benchmarks use only a handful of cell lines, so apparent module conservation may reflect shared immortalised-cell wiring rather than general biology.",
+    "A causal role for module hubs is not shown by association; CRISPR perturbation of the hub itself would be needed."
+   ],
+   "followups": [
+    "For each leave-one-cell-type-out benchmark in existing perturbation atlases, compute a module-conservation score and test whether it predicts transfer better than effect size or expression.",
+    "Construct a prospective test set enriched for perturbations to conserved modules versus cell-type-specific hubs and evaluate zero-shot transfer.",
+    "Ask whether graph-neural-network context embeddings trained on cell-type gene regulatory networks outperform unstructured embeddings at holding out cell types.",
+    "Test whether targeting a conserved module hub with a drug produces a transcriptional signature shared across tissues."
+   ],
+   "data_sources": [
+    "Arc Institute Virtual Cell Challenge datasets: gene knockdown screens in unseen cell lines.",
+    "scPerturb: harmonised single-cell perturbation datasets across cell types for leave-one-cell-type-out tests.",
+    "GEO: population-scale single-cell RNA-seq atlases for inferring cell-type gene regulatory networks.",
+    "CellxGene: curated single-cell expression atlases across tissues for module conservation scoring."
+   ],
+   "approach": "dry",
+   "difficulty": "medium",
+   "topics": [
+    "virtual cell",
+    "gene regulatory networks",
+    "perturbation prediction",
+    "network medicine",
+    "generalisation"
+   ],
+   "related": [
+    "MAT-42-23",
+    "MAT-42-19"
+   ]
+  },
+  {
+   "id": "MAT-42-25",
+   "refs": [
+    "G01003",
+    "X14152",
+    "X07805",
+    "M07364",
+    "M06702",
+    "T02660"
+   ],
+   "title": "Generative enhancer design needs cooperative element pairs, not single 200-bp elements",
+   "card_short": "Design enhancer pairs, not single elements",
+   "card_text": "Generative models now produce compact cell-type-specific enhancers that work in reporter assays. At native loci, however, many elements are inactive alone and only amplify an autonomous neighbour. Designed enhancers may therefore need to come as cooperating pairs: a seed plus a context-dependent amplifier.",
+   "significance_if_true": "Synthetic enhancers are central to cell-type-specific gene therapy and to programming cell state. If the unit of design is a single 200-bp element, many will fail when moved to their endogenous target. If the unit is a cooperating pair, with an autonomous seed and a context-dependent amplifier placed at a defined spacing, then generative design can reproduce the logic natural developmental loci use, making designed expression more robust over distance and across promoter classes.",
+   "conjecture": "Single designed regulatory elements will lose activity at endogenous loci where native enhancers are context dependent, unless paired with a cooperating partner: a designed autonomous seed element plus a context-dependent amplifier at a native-like spacing will restore cell-type-specific activation over distances at which either element alone fails.",
+   "summary": "Generative models for regulatory DNA are trained to produce elements that are active and cell-type specific in reporter assays. DNA-Diffusion, trained on DNA accessibility data from diverse cell lines, generated 200-base-pair synthetic elements that recapitulate endogenous transcription factor binding grammar with enhanced cell-type specificity, validated in a 5,850-element STARR-seq library across three cell lines, and used EXTRA-seq to reactivate AXIN2 in its native genomic context [1]. Yet the rules of enhancer action are not those of a single element. Testing 1,000 enhancers against 1,000 promoters in K562 cells, Bergman and colleagues found that most enhancers activate all promoters by similar amounts, that intrinsic enhancer and promoter activities combine multiplicatively (R2 = 0.82), and that housekeeping promoters carry built-in GABPA and YY1 motifs that reduce their responsiveness to distal enhancers [2]. Promoters and enhancers can each exert both activities, share a motif syntax, and modulate each other reciprocally [3]. At the endogenous Sox2 locus, two DNase I hypersensitive sites were each sufficient for long-range activation, whereas three nearby sites had no activity alone but dramatically augmented the autonomous ones [4]. Enhancer synergy also depends on distance, and a weak enhancer placed between a strong enhancer and the promoter can strongly increase expression over long distances [5]. Tools that distil motif syntax from genomic models [6] can test the prediction that generative design should target element pairs and their spacing.",
+   "evidence": [
+    {
+     "heading": "Single elements can be designed and validated",
+     "text": "DNA-Diffusion, a generative model trained on DNA accessibility data from diverse cell lines, produces 200-base-pair synthetic regulatory elements that recapitulate endogenous transcription factor binding grammar while showing enhanced cell-type specificity. The authors validated these elements using a 5,850-element STARR-seq library across three cell lines and demonstrated endogenous gene modulation with EXTRA-seq, reactivating the leukemia-protective gene AXIN2 in its native genomic context. The approach was reported to outperform existing computational methods in balancing functional activity with cell-type specificity while maintaining sequence diversity [1]."
+    },
+    {
+     "heading": "Enhancer and promoter activities are multiplicative",
+     "text": "In human K562 cells, an enhancer-promoter STARR-seq assay of 1,000 enhancer and 1,000 promoter sequences showed that most enhancers activate all promoters by similar amounts, and that intrinsic enhancer and promoter activities combine multiplicatively to determine RNA output (R2 = 0.82). Promoters of housekeeping genes contain built-in activating motifs for factors such as GABPA and YY1, which decrease the responsiveness of promoters to distal enhancers, whereas promoters of variably expressed genes lack these motifs [2]. A dual reporter assay further showed that promoters and enhancers share a motif syntax and modulate each other reciprocally [3]."
+    },
+    {
+     "heading": "Many native enhancers are context dependent",
+     "text": "At the endogenous mouse Sox2 locus, two DNase I hypersensitive sites comprising a handful of key transcription factor recognition sequences were each sufficient for long-range activation of Sox2 expression. By contrast, three nearby DHSs were entirely context dependent: they showed no activity alone but dramatically augmented the activity of the autonomous DHSs [4]. In a synthetic bottom-up platform in mouse embryonic stem cells, the effect of genomic distance depended on enhancer strength, and introducing a weak enhancer between a strong enhancer and the promoter strongly increased reporter expression, allowing enhancers to act from increased distances [5]. Computational tools such as tangermeme distil learned cis-regulatory syntax from genomic models and can compare designed against native motif grammar [6]."
+    }
+   ],
+   "limitations": [
+    "STARR-seq is episomal and was done mostly in one cell line; multiplicative compatibility in K562 may break down for enhancers integrated into native chromatin.",
+    "Single designed elements were shown to work at the endogenous AXIN2 locus, so endogenous failure is not universal and may depend on the promoter or locus.",
+    "An autonomous seed plus amplifier may not be more specific than a single element; the amplifier could raise expression in off-target cell types.",
+    "The cooperativity observed at the Sox2 locus could be specific to a developmental gene with a poised promoter rather than a general design rule.",
+    "Delivering two elements with a defined spacing exceeds the cargo limit of many viral vectors, so a pair design may not be therapeutically practical."
+   ],
+   "followups": [
+    "Assemble minimal synthetic loci containing designed seed-only, amplifier-only and seed-plus-amplifier elements at two spacings and measure cell-type-specific output at an endogenous site.",
+    "Use the 5,850-element STARR-seq dataset to test whether predicted element activity predicts endogenous activity as a function of the target promoter class.",
+    "Ask whether motif-level attribution from deep-learning accessibility models identifies amplifier elements that have no autonomous activity.",
+    "Test whether designed amplifiers are inactive alone but increase expression of a weak native enhancer at the Sox2 locus."
+   ],
+   "data_sources": [
+    "GEO: STARR-seq, MPRA and DNA accessibility datasets in diverse human cell lines.",
+    "ENCODE: candidate cis-regulatory elements, chromatin states and transcription factor ChIP-seq tracks for GABPA, YY1 and cofactors.",
+    "MaveDB: massively parallel reporter assay data mapping regulatory element activity."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "regulatory genomics",
+    "generative DNA design",
+    "enhancers",
+    "promoters",
+    "synthetic biology"
+   ],
+   "bridge": "Molecular & Cellular Life: synthetic regulatory genomics of the endogenous Sox2 locus",
+   "related": [
+    "MAT-42-27"
+   ]
+  },
+  {
+   "id": "MAT-42-26",
+   "refs": [
+    "X21105",
+    "X23779",
+    "G00005",
+    "U02244",
+    "T00123",
+    "X08613"
+   ],
+   "title": "Genome-scale generative design will fail on hidden translation-level rules, not on sequence grammar",
+   "card_short": "Genomes also obey translational design rules",
+   "card_text": "Genome language models can now write entire phage genomes with plausible architecture. Viability may still fail for reasons invisible in nucleotide grammar: codon compression, codon usage and programmed stop-codon recoding that times late gene expression, rules that host translation imposes on any designed genome.",
+   "significance_if_true": "Generative genome design is the next frontier after protein and regulatory-element design, with applications in phage therapy against resistant bacteria. If the main barrier is translational rather than syntactic, genomes can be generated more reliably by layering a host-translation model over the sequence model. It would also connect synthetic genomics to evolutionary biology, where recoding is used as regulation, and explain why some synonymous recodings are far from neutral.",
+   "conjecture": "Genome language models learn nucleotide and gene grammar but not the host-translation rules that set viability, so generated genomes will show normal architecture yet fitness defects traceable to codon compression, codon usage and mistimed stop-codon recoding. Conditioning genome generation on a host-translation model will raise the fraction of viable designs several-fold.",
+   "summary": "Genome-scale generative design has arrived. Genome language models produced viable bacteriophages with target host tropism using phage PhiX174 as a template; testing yielded 16 phages with diverse fitness profiles, cryo-electron microscopy confirmed that one uses an evolutionarily distant DNA packaging protein, and a cocktail rapidly overcame PhiX174-resistant Escherichia coli [1]. Evo, trained on millions of prokaryotic and phage genomes, generates functional CRISPR-Cas and transposon systems and megabase-scale sequences with plausible genomic architecture [2]. Yet viability depends on how the host translates the genome. Systematic alanine codon compression in Saccharomyces cerevisiae, replacing 34 essential genes under four recoding rules, showed that individual gene recoding is largely tolerated, but extensive replacement with lower-frequency codons causes systemic fitness collapse while higher-frequency codons maintain wild-type-like fitness, with site-specific effects during respiratory growth [3]. In natural phages, stop-codon recoding has evolved in diverse clades and is over-represented in structural and lysis genes, plausibly to prevent premature production of late proteins [4]. Reviews of generative synthetic biology [5] and function-preserving watermarked designed proteins [6] show that sequence-level modification can retain function. The new claim is that translation-level rules are the hidden fitness layer sequence-only generative models miss. Key observation: fitness variation among generated phages should correlate with codon and recoding features rather than with sequence plausibility scores.",
+   "evidence": [
+    {
+     "heading": "Complete phage genomes and megabase sequences can be generated",
+     "text": "Using genome language models and phage PhiX174 as a design template, King and colleagues reported the generative design of complete bacteriophage genomes with target host tropism. Experimental testing yielded 16 phages with diverse fitness profiles in laboratory conditions, cryo-electron microscopy confirmed that a generated phage uses an evolutionarily distant DNA packaging protein in its capsid, and a cocktail of generated phages rapidly overcame PhiX174-resistant Escherichia coli strains [1]. Evo, a long-context genomic foundation model trained on millions of prokaryotic and phage genomes, generates functional CRISPR-Cas and transposon systems and megabase-scale sequences with plausible genomic architecture [2]."
+    },
+    {
+     "heading": "Synonymous recoding is far from neutral",
+     "text": "In yeast, four rules for compressing alanine codons were tested by synthesising and replacing 34 recoded essential genes, about 100 kb per rule. Individual gene recoding was largely tolerated, but extensive replacement with lower-frequency codons (rule A4, GCG) led to systemic fitness collapse, whereas higher-frequency codon compression (rule A1, GCT) maintained wild-type-like fitness. Site-specific recoding constraints also underpinned cryptic fitness impairment during respiratory growth [3]. Synonymous changes are therefore subject to sequence-wide and context-dependent design rules that a nucleotide language model has no explicit reason to respect."
+    },
+    {
+     "heading": "Phages use stop-codon recoding as a timing layer",
+     "text": "Analysing 9,422 phage genomes, Borges and colleagues found that stop-codon recoding has evolved in diverse clades of phages that infect bacteria of human and animal gut microbiota. Recoded stop codons were particularly over-represented in phage structural and lysis genes, and the authors proposed that they might prevent premature production of late-stage proteins. Recoding evolved several times in closely related lineages, suggesting that adaptive recoding can occur over short evolutionary timescales [4]. Generative synthetic biology has advanced from parts to circuits and genomes [5], and function-preserving embedding of watermarks into designed proteins shows that sequence-level modifications can be made while retaining function [6], but no generative genome model yet represents this timing layer explicitly."
+    }
+   ],
+   "limitations": [
+    "PhiX174 has a compact genome with overlapping genes, which may make it unusually sensitive to recoding; results may not transfer to larger phages or bacteria.",
+    "Sixteen generated phages are a small sample, and fitness profiles measured in laboratory conditions may reflect growth in the chosen host strain rather than intrinsic design quality.",
+    "Fitness defects of generated genomes could stem from DNA-level features such as repeats, secondary structure or packaging signals rather than from translation-level rules.",
+    "Genome language models may implicitly learn codon usage from natural genomes, so the proposed failures may be smaller than expected without explicit instruction.",
+    "Codon effects depend on the host tRNA pool; designs tuned to one host may fail in a different host or under different growth conditions."
+   ],
+   "followups": [
+    "Compare generated and natural phage genomes for recoded stop codons in structural and lysis genes and for codon adaptation, and regress these features on measured fitness profiles.",
+    "Regenerate phages with translation-aware constraints such as matched codon adaptation and preserved recoding sites, and test whether the viable fraction and fitness rise.",
+    "Test in yeast whether generative expression of multi-gene cassettes follows the high-frequency versus low-frequency codon rule seen for alanine.",
+    "Ask whether recoding sites can be used deliberately as design elements to time expression of a toxic late gene in an engineered phage."
+   ],
+   "data_sources": [
+    "NCBI GenBank: complete phage and prokaryotic genome sequences for training and comparative analysis.",
+    "RefSeq: curated phage genomes for codon usage and recoding statistics.",
+    "Zenodo: sequences and fitness measurements of generated phages for reanalysis."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "genome language models",
+    "bacteriophage",
+    "codon usage",
+    "synthetic genomics",
+    "translational control"
+   ],
+   "bridge": "Evolution: programmed stop-codon recoding as a regulatory layer in phage genomes",
+   "related": [
+    "MAT-42-25"
+   ]
+  },
+  {
+   "id": "MAT-42-27",
+   "refs": [
+    "G01003",
+    "T00216",
+    "X12333",
+    "I01072",
+    "I00004",
+    "M08213",
+    "G00836",
+    "G00852",
+    "G00430",
+    "G00868"
+   ],
+   "title": "Resting-cell accessibility training yields constitutive, not inducible, synthetic enhancers",
+   "card_short": "Designed enhancers come out on, not switchable",
+   "card_text": "Nearly all enhancer design models learn from resting cells. They should therefore yield elements that are already on at baseline, and building stimulus-inducible enhancers (off without, on with inflammation) will require training on stimulated-versus-resting chromatin rather than more optimisation on the same labels.",
+   "significance_if_true": "Synthetic enhancers are promoted for gene and cell therapy, where the useful behaviour is often a switch: expression only in inflamed tissue, in activated immune cells, or upon a drug. If models trained on steady-state accessibility can only recover constitutive activity, the current generation of designed elements will be strong but always on, and their apparent specificity in a cell line will not translate to an inducible therapeutic. Showing that inducibility is a separate, learnable property would make stimulus-gated expression a design objective rather than a matter of trial and error, and would change how training data for generative regulatory models are collected.",
+   "conjecture": "Generative enhancer models trained on resting-cell accessibility learn the primed enhancer class and output elements active without stimulation. In macrophages or T cells, under 20% of top resting-state designs will be induced 5-fold or more by LPS or TCR engagement, whereas models trained on stimulated-minus-resting accessibility will make most designs 5-fold inducible at low baseline.",
+   "summary": "Generative models now design short, cell-type-specific enhancers from chromatin accessibility or reporter data: DNA-Diffusion validated 5,850 generated 200-bp elements by STARR-seq in three cell lines [1], iterative deep learning yielded human enhancers specific down to 50 bp [2], fly designs for Kenyon cells or glia balanced activator and repressor motifs [3], and 15 synthetic mouse enhancers for heart, limb and central nervous system were active in the intended tissue [7]. These labels describe steady-state activity in unstimulated cells.\n\nThe new claim is that this regime has a systematic blind spot. Primed enhancers are accessible at rest, carry pre-bound lineage factors and bind NF-kB after stimulation even without RelA Ser276 phosphorylation; latent enhancers are nucleosome-occluded, lack active marks and pre-bound factors, and need phosphorylated NF-kB to recruit CBP/p300 and open [4]. Resting macrophages hold some inflammatory enhancers in a poorly permissive state marked by MEF2A [5], and at Ccl2 corepressors GPS2 and SMRT keep enhancers silent until inflammatory signalling triggers activation [6]. A model rewarded for resting accessibility is therefore rewarded for the primed signature: added activator motifs raise baseline transcription rather than poise an element for induction.\n\nResting-cell designs should thus be active without stimulation and barely change on LPS, whereas designs built from stimulated-minus-resting accessibility should be silent at baseline and switch on. Because activation frequency reflects cumulative factor binding and p300 activity [8], and fast-response enhancers raise cell-to-cell noise [9], inducible designs should be burstier.",
+   "evidence": [
+    {
+     "heading": "Design models learn steady-state activity",
+     "text": "DNA-Diffusion trains on DNA accessibility from diverse cell lines and generates 200-bp elements recapitulating endogenous transcription factor binding grammar with enhanced cell-type specificity; it validated 5,850 elements by STARR-seq in three cell lines and reactivated AXIN2 by EXTRA-seq [1]. Iterative deep learning on published enhancer activity and accessibility datasets embedded transcription factor binding site motifs more frequently than comparable endogenous enhancers, with a more selective motif vocabulary, and yielded specific elements as short as 50 bp [2]. Fly designs for Kenyon cells or glia were characterized by the strength, combination and arrangement of activator and repressor motifs [3]. Fifteen synthetic enhancers for heart, limb and central nervous system were all active in the intended tissue of mouse embryos [7]. In each case the training signal is accessibility or activity in unstimulated cells."
+    },
+    {
+     "heading": "Primed and latent enhancers differ at rest",
+     "text": "In macrophages, NF-kB binds primed enhancers that carry pre-bound transcription factors and active histone marks even when RelA phosphorylation at Ser276 is mutated to alanine. The same mutation blocks recruitment to nucleosome-occluded regions lacking pre-bound factors and active marks: these latent enhancers need phosphorylated NF-kB to recruit CBP/p300, gain histone acetylation and open chromatin, and Rela S276A mice resist endotoxin shock yet are susceptible to bacterial infection [4]. A separate study found that enhancers of LPS-induced genes antagonised by PGE2 already show poorly permissive chromatin organisation in unstimulated macrophages and are marked by MEF2A, whose deletion phenocopies PGE2 and abolishes type I interferon induction [5]."
+    },
+    {
+     "heading": "Resting cells actively hold enhancers silent",
+     "text": "At the Ccl2 locus, the corepressors GPS2 and SMRT co-occupy candidate enhancers together with the coactivators CBP and MED1 and antagonise eRNA transcription-coupled H3K27 acetylation. Genome editing and 4C-seq showed that enhancer and silencer elements control Ccl2 transcription in opposite ways and that corepressor depletion or inflammatory signalling acts in a mechanistically similar way to trigger enhancer activation; macrophage-selective depletion of the Ccl2 enhancer eRNA reduced metaflammation in ob/ob mice [6]. Such enhancers are poorly represented in resting accessibility labels, because the features that make them inducible (nucleosome occlusion, absence of pre-bound lineage factors, clustered signal-dependent motifs) are scored as negative at baseline."
+    },
+    {
+     "heading": "Inducibility, activation frequency and noise",
+     "text": "Single-molecule footprinting shows that most transcription factors individually open chromatin in only a small fraction of cells, that cumulative factor binding controls enhancer activation frequency, and that p300 activity is required for full activation of hundreds of enhancers inserted at an ectopic genomic location [8]. In a single-cell RNA-seq time course of estrogen response, genes with multiple active enhancers responded faster, manipulating enhancer activity changed the timing of target-gene response, and active enhancers were linked to high transcriptional noise, pointing to a trade-off between fast responses and low cell-to-cell variation [9]. Live imaging likewise shows that enhancer position changes the frequency of clustered transcriptional bursts [10]. Inducible designs are therefore expected to be switchable but heterogeneous."
+    }
+   ],
+   "limitations": [
+    "Resting-state accessibility atlases already include activated and inflamed cell states from many tissues, so a model described as resting-trained may have seen stimulated labels; the prediction depends on auditing which states are in the training set.",
+    "STARR-seq is usually episomal, where nucleosome occlusion is weak; latent enhancers that depend on nucleosome eviction and p300 recruitment may behave differently in an episomal reporter than at native chromatin.",
+    "Inducibility may be largely reducible to adding one signal-dependent motif, such as an NF-kB or STAT site, to any accessible design; resting-trained designs would then fail only quantitatively and a single motif graft would rescue them.",
+    "Optimising for low baseline and high induction may select bursty enhancers with high cell-to-cell variance [9], so mean induction in bulk assays can overstate the fraction of cells that actually switch on.",
+    "Most designs will be tested in cell lines such as THP-1 that differ from primary macrophages in lineage-determining factor levels and Toll-like receptor responsiveness, which could mask a real difference between resting-trained and contrast-trained models."
+   ],
+   "followups": [
+    "Train matched models on untreated versus LPS-stimulated (1-24 h) macrophage ATAC-seq, generate designs from each and from a stimulated-minus-resting contrastive objective, and test all three in a reporter library in THP-1 or iPSC-derived macrophages with and without stimulation.",
+    "Graft NF-kB, IRF or STAT motifs at varying spacing onto resting-optimised designs to test whether inducibility is a separable module or requires removal of pre-bound lineage-factor motifs.",
+    "Measure single-cell burst frequency and noise of inducible versus constitutive designs to test whether faster switching necessarily raises cell-to-cell variability [9,10].",
+    "Test a latent-class design driving a reporter or a transgene in endotoxemic versus homeostatic mice to see whether stimulus-gated expression holds at native chromatin."
+   ],
+   "data_sources": [
+    "GEO: resting and LPS-stimulated macrophage or T-cell ATAC-seq and RNA-seq time courses, plus STARR-seq and MPRA enhancer libraries used to train design models.",
+    "ENCODE: candidate cis-regulatory elements and transcription factor ChIP-seq in myeloid and lymphoid cell types to define primed versus latent enhancer features.",
+    "MaveDB: massively parallel reporter assay measurements of enhancer activity for re-analysis of baseline versus induced activity.",
+    "ImmGen: immunological genome project baseline and activated immune-cell expression atlases for choosing stimulus-responsive target loci."
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "generative DNA design",
+    "inducible enhancers",
+    "macrophage activation",
+    "chromatin accessibility",
+    "gene switches"
+   ],
+   "bridge": "Immunology: primed versus latent enhancers in macrophage activation",
+   "related": [
+    "MAT-42-25"
+   ]
+  }
+ ]
+}

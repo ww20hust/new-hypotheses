@@ -1,0 +1,422 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "MAT-41-45",
+      "refs": ["T02482", "C09702", "C10110", "X04643", "C03594", "C09856", "X09273", "X11309", "T02470", "X09484", "M09874"],
+      "title": "Frontier LLM scores on scientific QA benchmarks decay with benchmark age, beyond item difficulty",
+      "card_short": "Benchmark age as a leak detector",
+      "card_text": "Accuracy of frontier language models on scientific question-answering benchmarks should fall as benchmark items age, after matching item difficulty, because older items are more likely to have entered training corpora. The decay rate measures leakage.",
+      "significance_if_true": "Near-expert performance on medical and scientific licensing exams (USMLE accuracy 0.92 for DeepSeek-R1 and 0.95 for ChatGPT-o1 [3]) is increasingly used to justify deploying language models in research and clinical care. If part of that accuracy is memory for published benchmark items rather than reasoning over them, static leaderboards overstate capability, the advantage of general-purpose LLMs over curated, retrieval-grounded clinical tools [2] is partly an artefact of exposure, and every fixed benchmark needs an age-based audit. Benchmark saturation [4] and benchmark contamination are two readings of one curve, and only a difficulty-matched age analysis separates them.",
+      "conjecture": "On scientific question-answering benchmarks, a model's accuracy on items released before its training cutoff falls as benchmark age increases after items are matched on rubric-based difficulty; specialised retrieval-grounded tools close their deficit to general-purpose LLMs [2] on the oldest, most-exposed items, and open-weight models' accuracy drops abruptly across their documented cutoff date.",
+      "summary": "Static exam-style benchmarks dominate evaluation of AI in science and medicine: of 519 health-care LLM evaluations, 44.5% tested medical knowledge through licensing-type questions and 84.2% were question answering, while only 5% used real patient care data [5]. Frontier models are near ceiling (USMLE accuracy 0.92 for DeepSeek-R1, 0.95 for ChatGPT-o1 [3]), and three general-purpose LLMs outperformed two specialised clinical AI tools on MedQA, HealthBench and 100 real clinical queries adjudicated by 12 clinicians [2]. Across 3,765 benchmarks many saturate quickly and scores show unpredictable bursts [4]; accuracy is better predicted by rubric-based demand profiles than by benchmark identity [7]; larger, more instructable models increasingly give sensible-looking wrong answers [8].\n\nWhat is new. Molecular modelling showed that train-test leakage between PDBbind and the CASF benchmark inflated scoring-function metrics [1], and a bioactivity foundation model failed to reproduce its cross-domain accuracy on natural products [9]. We propose that scientific QA benchmarks obey a related law with benchmark age as the exposure variable.\n\nThe logic and the test. Older items, and items echoed in indexed papers of the kind literature-synthesis systems retrieve [10], are more likely to enter pretraining corpora. If exposure rather than difficulty drives scores, item-level accuracy declines with age after matching on rubric demand. Shared evaluation platforms of the Therapeutics Data Commons type [11] can host such leakage audits.",
+      "evidence": [
+        {
+          "heading": "Leakage can explain benchmark gains in molecular ML",
+          "text": "In structure-based affinity prediction, train-test leakage between the PDBbind database and the Comparative Assessment of Scoring Function benchmark datasets severely inflated reported metrics; retraining top deep-learning models on a leakage-free split, PDBbind CleanSplit, made benchmark performance drop substantially, leading the authors to conclude that existing performance was largely driven by leakage [1]. A graph neural network with sparse interaction modelling and transfer learning from language models kept high performance on CleanSplit and generalised to strictly independent test sets [1]. In a separate reusability study, a meta-learning bioactivity foundation model fine-tuned on antibacterial natural products did not reach the accuracy it had shown on other cross-domain tasks [9]."
+        },
+        {
+          "heading": "Benchmarks saturate quickly and scores jump unpredictably",
+          "text": "An analysis of 3,765 benchmarks spanning computer vision and natural language processing found that a large fraction trend quickly toward near-saturation, that many fail to find widespread utilisation, and that performance gains are prone to unforeseen bursts; benchmark dataset creation is also increasingly centralised [4]. A steady accumulation of item-level exposure after release offers a simple mechanism: a benchmark moves from a test of skill to a test of recall without any change in its published metric, which would look like saturation from the outside. Distinguishing this mechanism from genuine capability limits requires item-level dating rather than aggregate scores."
+        },
+        {
+          "heading": "Exam items dominate; real patient data are rare",
+          "text": "A systematic review of 519 health-care LLM evaluations found that only 5% used real patient care data, that 44.5% assessed medical knowledge through licensing-type examination questions and that 84.2% were question answering, with summarisation (8.9%) and dialogue (3.3%) infrequent [5]. A holistic framework built around a clinician-validated taxonomy of 121 tasks and 37 evaluations argues that near-perfect licensing-exam scores do not reflect the complexity of practice [6]. Yet blinded clinician review of 1,800 annotations found frontier general-purpose LLMs ahead of two specialised clinical AI tools on exam items, on HealthBench items and on real clinical queries [2]."
+        },
+        {
+          "heading": "Difficulty can be modelled and must be matched",
+          "text": "General scales derived from 18 rubrics place task instances from 63 tasks on common demand dimensions, explain what benchmarks actually measure, and predict LLM performance on new task instances better than strong baselines, especially out of distribution, using 15 LLMs [7]. Separately, scaled-up and shaped-up language models often give apparently sensible yet wrong answers, including on difficult questions that human supervisors frequently overlook [8]. Difficulty-matched comparisons are therefore possible and necessary: an age effect that survives matching on such demand profiles cannot be attributed simply to older benchmarks being easier."
+        }
+      ],
+      "limitations": [
+        "Older benchmarks differ from newer ones in style, answer format and scope (for example single-best-answer exams versus open clinical queries), so age may proxy for construct drift rather than exposure.",
+        "Training cutoffs and corpora of closed frontier models are undisclosed, so exposure must be inferred from open-weight models or from the prevalence of items in indexed literature, which is itself noisy.",
+        "Models may be exposed to an answer through textbooks or reviews without the benchmark item being present, so item age underestimates exposure for classical knowledge.",
+        "Specialised clinical tools may lose on real clinical queries for reasons unrelated to memorisation, such as narrow source coverage, so a closing gap would not by itself prove leakage in general models.",
+        "Newer benchmarks are designed to avoid public leakage, so an age effect may be confined to older, widely circulated benchmarks and fail to generalise."
+      ],
+      "followups": [
+        "Compute item-level accuracy as a function of item release date within a single benchmark for open-weight models with documented cutoffs, and test for a break at the cutoff.",
+        "Build difficulty-matched pairs of pre-cutoff and post-cutoff items with equivalent rubric demand profiles and compare accuracy gaps.",
+        "Ask whether the gap between general LLMs and retrieval-grounded clinical tools [2] is larger on items whose answers are retrievable from open-access literature.",
+        "Test whether excluding items with high lexical overlap with indexed abstracts abolishes the age slope."
+      ],
+      "data_sources": [
+        "MedQA and USMLE-style question sets with item release dates",
+        "HealthBench items and the RCQ real clinical queries benchmark [2]",
+        "ScholarQABench: 2,967 expert-written queries and 208 long-form answers [10]",
+        "PubMed and the PMC Open Access Subset for dating and retrieval of item answers",
+        "Therapeutics Data Commons as a template for leakage-audited shared benchmarks [11]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["benchmark leakage", "LLM evaluation", "scientific question answering", "data contamination", "clinical AI"],
+      "bridge": "Biomedicine: PDBbind CleanSplit train-test leakage audit applied to LLM benchmarks",
+      "related": ["MAT-41-51", "MAT-41-50"]
+    },
+    {
+      "id": "MAT-41-46",
+      "refs": ["T02464", "T02506", "X07165", "X08230", "X12373", "R00521", "T02729"],
+      "title": "Cross-model latent disagreement, not force error, predicts MLIP failures in dynamics",
+      "card_short": "Latent disagreement predicts MLIP failure",
+      "card_text": "Leaderboards rank machine-learning interatomic potentials by held-out force error, but derived observables such as ionic conductivity need long dynamics. Cross-model disagreement in a shared latent space should predict observable-level failures better than force error does.",
+      "significance_if_true": "Machine-learning interatomic potentials are becoming the simulation engine for screening batteries, catalysts and ferroelectrics, and screening campaigns now generate millions of candidate structures [5]. Which potential is adopted is decided mostly by held-out force or energy error. If that error does not rank potentials reliably for slow, collective, out-of-distribution processes, the errors pass silently into downstream screening. A ground-truth-free failure signal built from how models represent a structure, rather than from how accurately they fit forces, would let practitioners certify simulations before trusting their predictions.",
+      "conjecture": "Across foundation machine-learning interatomic potentials run on the same out-of-domain systems, such as superionic solid electrolytes and ferroelectric perovskites, error in derived observables such as ionic diffusivity or transition temperature is predicted better by the mean latent-space deviation of visited environments from the models' shared representation [1] than by held-out force RMSE, and cross-model spread of the observable tracks that deviation.",
+      "summary": "Machine-learned interatomic potentials (MLIPs) now sit in one unified design space of E(3)-equivariant, atom-centred models, and ablations examine in-domain, out-of-domain and far-extrapolation accuracy [2]. Foundation potentials add explicit physics because local message passing misses what matters for dynamics: a polarizable long-range model trained across the periodic table up to Pu reproduced polarisation in external fields and was applied to ionic diffusivity in solid electrolytes and ferroelectric transitions [3], and an equivariant potential reproduced bond-dissociation energies without bond supervision [4]. A review predicts that scaled potentials will be more robust out of distribution [6].\n\nWhat is new. Independently developed MLIPs converge on a common geometric organisation of atomic environments, and projecting seven models into one latent space gives a ground-truth-free deviation score that flags atypical structures and signals prediction failures [1]. That work targeted single structures; we extend it to observables, since dynamical failures arise from rare environments visited along a trajectory.\n\nThe test. Run a panel of foundation MLIPs on identical out-of-domain trajectories and compare held-out force RMSE with latent deviation as predictors of error in derived observables. If force RMSE ranks observable error equally well the hypothesis is false. The gap between 2.2 million predicted stable structures and 736 independently realised ones [5] shows why observable-level reliability matters.",
+      "evidence": [
+        {
+          "heading": "One design space, but extrapolation differs by design",
+          "text": "A unified mathematical framework shows that the atomic cluster expansion is a single layer of a multi-layer architecture and that linearised NequIP is a particular sparsification of a larger polynomial model, giving a practical tool for probing choices in this unified design space [2]. An ablation of NequIP examined in-domain and out-of-domain accuracy and smooth extrapolation very far from the training data [2]. A review of foundation models for atomistic simulation argues that scaling datasets and architectures should make potentials more robust out of distribution and sets out criteria and evaluation strategies for such models [6]."
+        },
+        {
+          "heading": "Dynamics need physics that local forces do not score",
+          "text": "A foundation potential that integrates explicit polarizable long-range interactions with an equivariant graph neural network, trained across the periodic table up to Pu, captures long-range interactions that are hard for message-passing models, reproduces polarisation under external electric fields, and was applied to ionic diffusivity in solid-state electrolytes and to ferroelectric phase transitions [3]. Separately, an equivariant potential trained on SPICE2 without supervision of bond properties produced bond-dissociation energy estimates for archetypal bond types that agree quantitatively with literature values, and mixing organic and inorganic data improved transition-state energies [4]."
+        },
+        {
+          "heading": "Models share a representation; deviation flags failures",
+          "text": "Seven independently developed MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, show statistically consistent geometric organisation of atomic environments; projecting embeddings relative to a set of atomic anchors unifies their latent spaces while preserving chemical periodicity and structural invariants [1]. The unified space enables cross-model optimal transport, interpretable embedding arithmetic and detection of representational biases, and deviation in this space provides a ground-truth-free measure for atypical structures and signals physical prediction failures [1]."
+        },
+        {
+          "heading": "Prediction at scale outruns experimental validation",
+          "text": "Graph networks trained at scale on first-principles data identified 2.2 million structures below the convex hull, an order-of-magnitude expansion of known stable crystals, of which 736 had been independently realised experimentally at the time of publication [5]. Reliability of downstream observables, not only of formation energies, decides whether such candidates survive contact with experiment. External-validation practice in neuroimaging makes the same point for predictive models generally: apparent generalisability often reflects dataset shift and leakage, and independent external validation is the stricter test [7]."
+        }
+      ],
+      "limitations": [
+        "Derived observables depend on simulation protocol (system size, timestep, thermostat, nuclear quantum effects) as much as on the potential, so model disagreement can reflect protocol sensitivity.",
+        "The latent deviation score was demonstrated for atypical single structures [1]; trajectory-visited configurations may be typical by construction, so the signal may not transfer to dynamics.",
+        "Reference values for ionic conductivity and transition temperatures from experiment are noisy and processing-dependent, giving a weak ground truth for ranking models.",
+        "Only a handful of foundation MLIPs exist, and many share training data, so cross-model disagreement underestimates error where models share the same bias.",
+        "Latent deviation and force RMSE may be strongly correlated; the hypothesis is only interesting if they rank observable error differently."
+      ],
+      "followups": [
+        "Assemble an observable-level leaderboard scoring every public foundation MLIP on ionic conductivity, thermal conductivity and transition temperatures across out-of-domain material classes.",
+        "Test whether latent deviation computed only on configurations visited during molecular dynamics predicts divergence of the trajectory from a first-principles reference.",
+        "Fit a deliberate long-range error term into one model and check whether latent deviation flags it before observable errors are measured.",
+        "Ask whether disagreement among models with different training corpora predicts experimental error better than disagreement among models trained on the same data."
+      ],
+      "data_sources": [
+        "Materials Project: DFT energies, structures and phonon data",
+        "SPICE2 molecular dataset used to train the equivariant potential [4]",
+        "OMat24 and MPtrj open DFT relaxation and trajectory datasets",
+        "Alexandria and GNoME structure databases [5]",
+        "Published experimental datasets of solid-electrolyte ionic conductivity and ferroelectric transition temperatures"
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": ["machine-learning interatomic potentials", "benchmark validity", "uncertainty quantification", "molecular dynamics", "materials discovery"],
+      "bridge": "Brain, Mind & Behaviour: neuroimaging external-validation practice for predictive models",
+      "related": ["MAT-41-51"]
+    },
+    {
+      "id": "MAT-41-47",
+      "refs": ["X12372", "X11153", "X09225", "X08464", "X12267", "T02514", "X17634", "T03708", "X05234"],
+      "title": "Autonomous synthesis labs overstate success unless outcomes are judged by orthogonal methods",
+      "card_short": "Blind orthogonal check of robot chemists",
+      "card_text": "Most autonomous laboratories decide whether a synthesis worked from a single characterisation channel. The reported success rate of such platforms should drop materially when outcomes are re-adjudicated by an independent, orthogonal technique, with single-channel platforms losing the most.",
+      "significance_if_true": "Autonomous laboratories promise to close the gap between computational prediction and experimental realisation, and they report headline rates such as 41 of 58 targets realised in 17 days [1]. Databases of robot-generated recipes and realised compounds will be reused for model training and for materials screening, so their error rate matters. If self-scoring on one characterisation channel is optimistic, progress claims across solid-state chemistry, molecular synthesis and biomolecular automation are not comparable. A blinded orthogonal-adjudication benchmark would give the field one yardstick and would show which platforms truly generalise.",
+      "conjecture": "Across autonomous synthesis platforms, the gap between claimed and independently confirmed success rates scales inversely with the number of orthogonal characterisation modalities used in the decision loop: platforms closing the loop on a single technique lose a material share of claimed successes under blinded orthogonal adjudication, whereas platforms that already fuse orthogonal measurements, such as LC-MS together with NMR, lose little.",
+      "summary": "Most autonomous laboratories couple bespoke automated equipment with a single, hard-wired characterisation technique, so the algorithm that selects the next experiment sees a narrow slice of evidence; one platform that departed from this used mobile robots to operate shared equipment including liquid chromatography-mass spectrometry and benchtop NMR, with a decision-maker that fused these orthogonal measurements [2]. The A-Lab proposed recipes with language models trained on the literature, optimised them by thermodynamics-grounded active learning and reported 41 novel compounds realised from 58 targets in 17 days [1]. A perovskite closed-loop platform combined active learning, quantum modelling, Bayesian optimisation and symbolic regression, and achieved efficiency reproducibility nearly five times that of manual fabrication [3]. AutoDNA orchestrates more than 20 instrument types over 11,000 steps [4], and Coscientist [5], ChemCrow [6] and a robotic organic chemist [7] optimised syntheses autonomously.\n\nWhat is new. Single-channel loop closure makes reported success optimistic because the same measurement guides and grades the search. Quality-control standards agreed for light microscopy [8] and recognised reproducibility gaps in scalable graphene synthesis [9] show the remedy exists. The test is a platform-by-platform gap between self-reported and blinded orthogonal confirmation that shrinks with the number of independent modalities.",
+      "evidence": [
+        {
+          "heading": "Single-channel decisions in autonomous labs",
+          "text": "Most autonomous laboratories couple bespoke automated equipment with a single, hard-wired characterisation technique, so any decision algorithm must operate on a narrow range of data; manual experiments draw on a wider set of instruments and rarely decide on one measurement alone [2]. A platform that broke this pattern used mobile robots to operate shared equipment, an automated synthesis platform, a liquid chromatography-mass spectrometer and a benchtop NMR spectrometer, with a heuristic decision-maker that processed the orthogonal measurements to select successful reactions [2]."
+        },
+        {
+          "heading": "Headline success rates rest on self-scoring",
+          "text": "The A-Lab proposed solid-state synthesis recipes with natural-language models trained on the literature, optimised them by thermodynamics-grounded active learning, and over 17 days of continuous operation reported 41 novel compounds realised from 58 targets, drawing actionable suggestions from failed syntheses [1]. A closed-loop perovskite platform combined active learning and quantum modelling for molecules with Bayesian optimisation and symbolic regression for fabrication, discovered a passivation molecule, reported 0.05-cm2 cells at 27.22% power conversion efficiency, and achieved efficiency reproducibility nearly five times that of the manual approach [3]."
+        },
+        {
+          "heading": "Autonomy is spreading across chemical domains",
+          "text": "AutoDNA orchestrates more than 20 types of instruments across more than 11,000 steps for nucleic acid synthesis, transcription, amplification and sequencing [4]. Coscientist, driven by GPT-4 with internet search, code execution and experimental automation, performed six diverse tasks including reaction optimisation of palladium-catalysed cross-couplings [5]. ChemCrow integrated 18 expert-designed tools and autonomously planned and executed syntheses of an insect repellent and three organocatalysts [6]. A robotic chemist iteratively refined recipes for three organic compounds with conversion rates above references [7]."
+        },
+        {
+          "heading": "Field-level quality and reproducibility precedents",
+          "text": "QUAREP-LiMi is a community initiative to improve reproducibility of light microscopy through a common set of quality-control guidelines for hardware calibration, image acquisition, management and analysis [8]. Research on scalable graphene faces a recognised reproducibility gap, with proposals to improve reliability across synthesis and application reports [9]. Both show that an instrument-level or protocol-level quality standard can be agreed across laboratories, which is what blinded orthogonal adjudication of autonomous laboratories would require."
+        }
+      ],
+      "limitations": [
+        "Orthogonal techniques are not automatically correct; diffraction phase identification, NMR and mass spectrometry each have failure modes, so adjudication needs a prespecified primary method or a consensus panel.",
+        "Number of modalities is confounded with platform budget, maturity and the chemistry class targeted, so platforms must be compared on matched target sets.",
+        "Platforms such as the A-Lab already report analysis of failed syntheses [1], so optimism may lie in the labelling of borderline identifications rather than in unrecorded failures.",
+        "Blinding is hard when the platform's own analysis is the only raw characterisation available; re-measurement of archived samples may be needed and samples may not be retained.",
+        "High reproducibility of one closed loop [3] could reflect narrower objectives rather than better characterisation, inflating its apparent advantage."
+      ],
+      "followups": [
+        "Re-analyse raw characterisation data from published autonomous-lab campaigns through one uniform orthogonal pipeline and report confirmed versus claimed success.",
+        "Do discrepancies concentrate in phase-purity claims and minority phases that a single diffraction or chromatographic channel misses?",
+        "Prospectively send standard samples and known-outcome targets, blinded, to several platforms to estimate each platform's calibration.",
+        "Ask whether adding a second orthogonal measurement inside the decision loop reduces the adjudication gap or merely slows the search."
+      ],
+      "data_sources": [
+        "A-Lab raw diffraction and characterisation data from the autonomous synthesis campaign [1]",
+        "Raw data and device measurements from the closed-loop perovskite platform [3]",
+        "Published experiment logs and instrument records from Coscientist, ChemCrow and the robotic organic chemist [5,6,7]",
+        "AutoDNA operation records across instruments and steps [4]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["autonomous laboratories", "benchmark validity", "reproducibility", "self-driving labs", "materials synthesis"],
+      "bridge": "Molecular & Cellular Life: QUAREP-LiMi light-microscopy quality-control standards",
+      "related": ["MAT-41-52"]
+    },
+    {
+      "id": "MAT-41-48",
+      "refs": ["X09484", "X19084", "X11657", "X20804", "T00884", "H00343", "X09276"],
+      "title": "Citation-grounded literature synthesis collapses contested evidence into a single consensus claim",
+      "card_short": "RAG collapses contested evidence",
+      "card_text": "Retrieval-augmented models now match human citation accuracy on expert-written scientific questions. On questions whose literature contains both supporting and refuting primary results, the same systems should present the majority view as settled and omit the dissenting source.",
+      "significance_if_true": "Citation-grounded retrieval-augmented synthesis is proposed as an answer to the growth of the literature, with systems retrieving from tens of millions of papers and experts preferring their answers to expert-written ones in many cases [1]. Such systems are natural candidates for evidence support in policy, clinical guidelines and grant review, where the consequential question is rarely what the average paper says but whether the evidence conflicts. If systems that look reliable on consensus questions systematically flatten disagreement, current benchmarks will declare them ready while they fail at exactly the frontier where expert judgement is needed.",
+      "conjecture": "For literature queries whose retrieved evidence contains both a positive and a null or opposing primary result, retrieval-augmented synthesis systems, including those whose citation accuracy matches human experts on consensus questions, will report the majority direction as uncontested and omit the dissenting paper in a majority of cases; their accuracy rankings on such conflict queries will correlate weakly (Spearman below 0.5) with rankings on consensus benchmarks.",
+      "summary": "OpenScholar retrieves passages from 45 million open-access papers and is evaluated on ScholarQABench (2,967 expert-written queries, 208 long-form answers across computer science, physics, neuroscience and biomedicine): OpenScholar-8B outperforms GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness, GPT-4o hallucinated citations 78-90% of the time whereas OpenScholar matched human citation accuracy, and experts preferred OpenScholar answers to expert-written ones 51% (8B) and 70% (GPT-4o) of the time against 32% for GPT-4o [1].\n\nEvidence of brittleness is accumulating. In the Biomedical Retrieval-Augmented Generation Benchmark (five tasks, 11 datasets, four testbeds) retrieval-augmented models beat standard LLMs on most tasks but struggled under counterfactual and diverse scenarios [2]. Semantic entropy flags a model's own confabulation [3] but not disagreement in the literature. Adjacent benchmarks score accuracy only: sequential diagnosis at 83.2% [4], drug recommendation [5], prospective result prediction [6]. Reproducibility of published claims is itself imperfect: 53.6% of papers precisely reproducible [7].\n\nWhat is new. We argue the decisive failure of literature synthesis is not hallucination but flattening of disagreement, and predict a dissociation between consensus accuracy and conflict fidelity.",
+      "evidence": [
+        {
+          "heading": "Citation-grounded synthesis matches human citation accuracy",
+          "text": "OpenScholar answers scientific queries by retrieving passages from 45 million open-access papers and synthesising citation-backed responses, and is evaluated on ScholarQABench, which comprises 2,967 expert-written queries and 208 long-form answers across computer science, physics, neuroscience and biomedicine [1]. OpenScholar-8B outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness; GPT-4o hallucinated citations 78-90% of the time while OpenScholar achieved citation accuracy on par with human experts [1]. Experts preferred OpenScholar-8B and OpenScholar-GPT-4o responses over expert-written ones 51% and 70% of the time, against 32% for GPT-4o [1]."
+        },
+        {
+          "heading": "Retrieval augmentation is brittle under counterfactuals",
+          "text": "The Biomedical Retrieval-Augmented Generation Benchmark evaluates retrieval-augmented models across five biomedical NLP tasks and 11 datasets on four testbeds: unlabeled robustness, counterfactual robustness, diverse robustness and self-awareness [2]. Such models generally outperform standard LLMs on most tasks but still struggle with robustness and self-awareness, particularly under counterfactual and diverse scenarios; detect-and-correct and contrastive learning strategies improved robustness and negative awareness [2]. Semantic-entropy estimators detect confabulation by measuring uncertainty at the level of meaning rather than word sequences and generalise across tasks [3]."
+        },
+        {
+          "heading": "Adjacent benchmarks score accuracy, not dissent",
+          "text": "A sequential-diagnosis benchmark with an interactive protocol reports 83.2% accuracy for a simulated panel of physicians on clinicopathological conference cases [4]. DrugGPT, a knowledge-grounded collaborative model over clinical-standard knowledge bases, is evaluated on drug recommendation, dosage recommendation, adverse-reaction identification, drug-drug interaction identification and general pharmacology questions [5]. BrainBench evaluates prospective prediction of neuroscience results by whether the predicted outcome is correct [6]. None of these benchmarks scores whether a system reports conflicting evidence when the literature contains it."
+        },
+        {
+          "heading": "Published ground truth is itself imperfect",
+          "text": "A stratified random sample of 600 papers from 2009 to 2018 in 62 social and behavioural science journals produced 143 re-assessable datasets out of 182 available; after inverse weighting, 53.6% of papers were rated precisely reproducible and 73.5% at least approximately reproducible, with higher reproducibility for journals that require data sharing [7]. A benchmark of contested scientific evidence therefore needs an explicit, prespecified rule for what counts as a conflict, because raw disagreement between papers can be irreproducibility rather than genuine scientific dispute."
+        }
+      ],
+      "limitations": [
+        "Much apparent disagreement in the literature dissolves under scrutiny of dose, tissue, assay or population, so a system that reports the majority view may be scientifically right.",
+        "Omission of the dissenting paper can be a retrieval failure rather than a synthesis failure; the two must be scored separately.",
+        "Counterfactual robustness failures [2] concern resisting incorrect evidence given to the model, which is the opposite direction to under-weighting correct minority evidence.",
+        "Consensus accuracy and conflict fidelity may be positively correlated if the most careful systems do both well, which would falsify the predicted rank dissociation.",
+        "Conflict labels are subjective; the hypothesis requires a prespecified rule such as discordant primary trials or reversal of effect sign."
+      ],
+      "followups": [
+        "Build conflict-pair queries from discordant trials in systematic reviews and measure whether the dissenting source is retrieved, cited and described.",
+        "Test whether adding an explicit dissent-seeking retrieval step closes the gap without hurting consensus accuracy.",
+        "Ask whether semantic entropy [3] is elevated on conflict queries and whether systems could use it as a dissent trigger.",
+        "Compare automated conflict labels with expert adjudication to check how much of the benchmark is itself contested."
+      ],
+      "data_sources": [
+        "ScholarQABench and the OpenScholar data store of 45 million open-access papers [1]",
+        "Biomedical Retrieval-Augmented Generation Benchmark [2]",
+        "PubMed and the PMC Open Access Subset",
+        "Cochrane Database of Systematic Reviews and trial registries for discordant evidence",
+        "BrainBench for prospective scientific questions [6]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["retrieval-augmented generation", "literature synthesis", "benchmark design", "citation faithfulness", "contested evidence"],
+      "bridge": "Biomedicine: evidence-grading practice for discordant findings in systematic reviews",
+      "related": ["MAT-41-49", "MAT-41-50"]
+    },
+    {
+      "id": "MAT-41-49",
+      "refs": ["C09691", "X09173", "X09531", "C10110", "C03594", "C09856", "X11309", "X09273", "C09702"],
+      "title": "LLM accuracy on closed-ended science benchmarks survives ablation of the inputs experts need",
+      "card_short": "Accuracy without the input",
+      "card_text": "Frontier models nearly saturate closed-ended exams such as the USMLE, each scored as one accuracy number. If much of that accuracy comes from format cues rather than the item's data, removing the key input (figure, table, patient values) should barely dent model accuracy while cutting expert accuracy sharply.",
+      "significance_if_true": "Benchmarks such as licensing exams, Humanity's Last Exam and MedHELM decide whether AI systems are described as reaching expert level in science and medicine, yet each closed-ended item is scored as a single accuracy number [3,6]. If a material share of that accuracy is obtained without using the evidence in the item, leaderboards overstate reasoning, the model-over-expert gap becomes partly a property of test format rather than competence, and deployment decisions rest on the wrong measurement. A cheap ablation and cue audit would tell benchmark builders which items measure calculation on the data and which measure test-wiseness, and would help explain why exam scores fail to predict performance on open-ended tasks [4,5].",
+      "conjecture": "On closed-ended science benchmarks, much frontier-LLM accuracy is input-independent: deleting the data an item names cuts model accuracy by less than a third of the expert drop, and the LLM-expert gap concentrates on these items. Surface answer cues should predict model, not expert, correctness, and closed-ended scores should over-predict open-ended answers more for models than experts.",
+      "summary": "Closed-ended benchmarks now define expert-level performance: Humanity's Last Exam poses 2,500 expert-written multiple-choice and short-answer questions with verifiable answers, and models already exceed 90% accuracy on MMLU [3]. Licensing-type examinations dominate health-care evaluation (44.5% of 519 studies), accuracy is the primary dimension in 95.4% and calibration in 1.2% [5]; MedHELM deems near-perfect licensing-exam scores inadequate evidence of practice [6]. Yet stress tests show leading systems can guess the right answer with key inputs removed, while slight prompt alterations cause confusion and convincing but flawed reasoning traces, and health benchmarks vary widely in what they measure [1]. Larger, more instructable models more often give sensible-looking wrong answers that supervisors overlook [7], and accuracy metrics reward guessing over admitting uncertainty [2].\n\nWhat is new. Much closed-ended accuracy should be input-independent, carried by format cues: option structure, answer length, hedging, stem-option overlap and exam priors. The model-over-expert gap would then concentrate on items whose key input is dispensable to models but essential to experts. Models scoring 0.92-0.95 on multiple-choice USMLE fall to 0.55-0.57 on case challenges, consistent with a format effect [4].\n\nThe test. Ablate the key input from each item, keeping question and options, and compare the accuracy drop of frontier LLMs with that of matched experts. Test whether an item-level cue score predicts model correctness after conditioning on rubric demand profiles [8]; blinded clinician adjudication of real queries [9] and same-stem open-ended rewrites are convergent tests.",
+      "evidence": [
+        {
+          "heading": "Systems guess right with key inputs removed",
+          "text": "Stress-testing flagship models (GPT-5 and Gemini) on health benchmarks with simple adversarial transformations, Gu et al. found that leading systems can guess the correct answer even when key inputs are removed, yet can be confused by the slightest prompt alterations while fabricating convincing but flawed reasoning traces [1]. Using clinician-guided rubrics they showed that popular health benchmarks vary widely in what they truly measure [1]. The same pattern appears in difficulty-stratified reliability studies: scaled-up, shaped-up models give apparently sensible yet wrong answers more often, including on difficult questions that human supervisors frequently overlook, while stability to rephrasing improves but leaves pockets of variability across difficulty levels [7]."
+        },
+        {
+          "heading": "Accuracy scoring pays for guessing without grounds",
+          "text": "Kalai et al. show, using learning theory, that next-word pretraining creates statistical pressure towards hallucination because facts lacking repeated support cannot be predicted reliably, and that dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty; they propose open-rubric evaluations that state how errors are penalised [2]. Humanity's Last Exam follows the same closed-ended logic at the expert frontier: its 2,500 multiple-choice and short-answer items were written by subject-matter experts so that each has a known, unambiguous and easily verifiable solution that internet retrieval cannot quickly supply, yet state-of-the-art LLMs show low accuracy and calibration on it [3]. A closed-ended rubric therefore cannot tell whether a chosen option came from reasoning over the item or from cues that make one option attractive."
+        },
+        {
+          "heading": "Exam accuracy and case reasoning dissociate",
+          "text": "In a head-to-head medical benchmark, DeepSeek-R1 (accuracy 0.92) and ChatGPT-o1 (0.95) nearly saturated the multiple-choice USMLE, but on text-based diagnostic and management case challenges the same models scored 0.57 versus 0.55 (New England Journal of Medicine cases) and 0.74 versus 0.76 (Médicilline cases), and on RECIST tumour classification 0.74 versus 0.81 [4]. Across 519 health-care LLM evaluations, 44.5% assessed medical knowledge through licensing-exam-type questions, 84.2% were question answering and only 5% used real patient care data, while 95.4% used accuracy as the primary dimension and 1.2% measured calibration or uncertainty [5]. MedHELM argues that near-perfect licensing-exam scores inadequately reflect practice and organises 121 tasks into 37 evaluations scored against expert-defined criteria [6]."
+        },
+        {
+          "heading": "Rubric demand separates cue from construct",
+          "text": "General scales built from 18 rubrics place task instances from 63 tasks on common demand dimensions, extract ability profiles for 15 LLMs, explain what benchmarks truly measure and predict performance on new task instances, including out of distribution, giving construct validity through benchmark sensitivity and specificity [8]. In that framework, item-level correctness that rubric demand does not explain is candidate construct-irrelevant variance; answer-cue features such as option length, hedging or overlap with the stem are measurable predictors of it. Blinded expert adjudication is practical: 12 US clinicians produced 1,800 randomised, blinded annotations on 100 real clinical queries, where frontier LLMs outperformed two clinical AI tools across MedQA, HealthBench and real queries [9]."
+        }
+      ],
+      "limitations": [
+        "Removing the key input may make an item unanswerable rather than measure cue use; a model that abstains or guesses is not necessarily exploiting cues, so ablated items need matched unablated controls and a well-defined chance baseline.",
+        "Models may answer input-ablated items from memorised published answers, which would look like input-independent accuracy; the test needs newly written or post-cutoff items and open-weight models with documented cutoffs.",
+        "Experts under time pressure may also guess from option cues, shrinking the model-expert difference; the comparison requires experts matched on original-item accuracy and given adequate time.",
+        "Answer-cue features correlate with item quality and distractor plausibility, so an association with model correctness could reflect legitimate inference from partial information rather than a defect; the effect must survive conditioning on rubric demand profiles and on expert cue scores.",
+        "Open-ended and multiple-choice items differ in content and difficulty as well as in format, so the USMLE versus case-challenge contrast [4] may not isolate format; same-stem conversions are needed."
+      ],
+      "followups": [
+        "Convert matched sets of USMLE, MedQA and Humanity's Last Exam items into same-stem open-ended production items and compare the model-expert gap across formats.",
+        "Ablate the key figure, table or patient values from each item and estimate an input-independent accuracy fraction for every frontier model and expert panel.",
+        "Score option-level cues (length, hedging, lexical overlap with the stem, 'all of the above' patterns) and test whether they predict model correctness over and above rubric demand profiles [8].",
+        "Test whether explicit error penalties under an open rubric [2] reduce the cue advantage and reorder frontier models."
+      ],
+      "data_sources": [
+        "Humanity's Last Exam: 2,500 expert-written multiple-choice and short-answer questions [3]",
+        "MedQA/USMLE and the New England Journal of Medicine and Médicilline case challenges used in comparative benchmarking [4]",
+        "MedHELM: 37 evaluations across 121 clinician-defined tasks [6]",
+        "MedQA, HealthBench and RCQ with the 1,800 blinded clinician annotations [9]",
+        "Published health-benchmark stress-test prompts and adversarial transformations [1]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["benchmark design", "construct validity", "language models", "multiple-choice evaluation", "AI for science"],
+      "bridge": "Brain, Mind & Behaviour: test-wiseness research on cue use in multiple-choice exams",
+      "related": ["MAT-41-45", "MAT-41-50"]
+    },
+    {
+      "id": "MAT-41-50",
+      "refs": ["C09856", "C09702", "C03594", "C10110", "X09273", "X11309"],
+      "title": "LLM juries favour models of their own lineage; blinded expert review re-orders the ranking",
+      "card_short": "LLM juries carry a family bias",
+      "card_text": "Many biomedical and scientific benchmarks now grade model answers with a jury of large language models. Jury scores should be inflated when the judged model shares pretraining lineage or output style with the jurors, enough to change the ranking among frontier models relative to blinded expert review.",
+      "significance_if_true": "Automated jury scoring by large language models is the practical answer to evaluating hundreds of clinical, scientific and administrative tasks at scale, and its win rates are read as model rankings [1]. If jurors favour their own family or style, reported gaps among frontier systems are partly an artefact of who grades them, and the same artefact will propagate into any scientific AI system tuned against jury rewards. Establishing whether blinded expert adjudication re-orders the ranking decides whether LLM-jury leaderboards can be used for procurement, regulation or deployment decisions.",
+      "conjecture": "In benchmarks graded by an LLM jury, a candidate model's win rate is higher when at least one juror belongs to the same model family, or shares its instruction-tuning style, than when the jury is lineage-disjoint; the inflation is large enough to reorder top frontier models, and blinded expert scoring of the same outputs removes the gap.",
+      "summary": "MedHELM organises medical AI applications into a clinician-validated taxonomy (five categories, 22 subcategories, 121 tasks) and compares nine frontier models on 37 evaluations using an automated LLM jury against expert-defined criteria; reasoning models had win rates of 66%, while Claude 3.5 Sonnet was comparable at 15% lower computational cost [1]. The premise is sound because licensing-exam scores do not capture practice [1,3]; only 5% of 519 evaluations used real patient care data [3]. Blinded human adjudication is feasible: 12 US clinicians scored 1,800 annotations covering MedQA, HealthBench and real clinical queries, finding frontier LLMs ahead of two specialised clinical tools [2].\n\nWhat is new. Jury scores reward correctness, completeness and style, all sensitive to phrasing: models differ in stability to rephrasing [6], and frontier systems differ finely (USMLE 0.92 for DeepSeek-R1 versus 0.95 for ChatGPT-o1; reasoning-step Likert scores 3.61, 3.22 and 3.13 [4]). Rubric scales explain what benchmarks measure but not who grades [5]. We hypothesise family-level self-preference: juries reward outputs resembling their own distribution.\n\nThe test. Rescore public benchmarks with lineage-disjoint, mixed and blinded-clinician juries. A family-by-juror interaction that disappears under blinded scoring confirms the hypothesis.",
+      "evidence": [
+        {
+          "heading": "LLM juries are now the default grader",
+          "text": "MedHELM organises medical AI applications into a clinician-validated taxonomy of five categories, 22 subcategories and 121 specific tasks, with a benchmark suite of 37 evaluations [1]. Nine frontier LLMs were compared using an automated LLM-jury method in which multiple AI evaluators assess outputs against expert-defined criteria; advanced reasoning models (DeepSeek R1, o3-mini) had win rates of 66%, while Claude 3.5 Sonnet achieved comparable results at 15% lower computational cost [1]. The framework is explicitly motivated by the inadequacy of near-perfect licensing-exam scores as a reflection of clinical practice [1]."
+        },
+        {
+          "heading": "Blinded clinician review gives a different reference",
+          "text": "Two specialised clinical AI tools, OpenEvidence and UpToDate Expert AI, were compared with three frontier LLMs on 500 MedQA questions, 500 HealthBench items and a benchmark of 100 de-identified real clinical queries in a live environment; for the latter, 12 US clinicians performed randomised, blinded review of model outputs, producing 1,800 model-question annotations [2]. Frontier LLMs outperformed the clinical AI tools in all three evaluations, and the clinical tools performed comparably to a search-engine AI overview on real queries [2]. This shows item-level blinded expert adjudication is practical at a moderate scale."
+        },
+        {
+          "heading": "Exam benchmarks are narrow and near ceiling",
+          "text": "In a systematic review of 519 health-care LLM evaluation studies published between January 2022 and February 2024, only 5% used real patient care data, 44.5% assessed medical knowledge such as answering licensing examination questions, and 84.2% focused on question answering, while summarisation (8.9%) and conversational dialogue (3.3%) were infrequent [3]. DeepSeek-R1 reached 0.92 accuracy on USMLE questions against 0.95 for ChatGPT-o1, with similar accuracy on text-based case challenges (0.57 versus 0.55), and reasoning steps were rated more accurate for DeepSeek than for ChatGPT and Llama 3.1-405B [4]."
+        },
+        {
+          "heading": "Phrasing and difficulty shape frontier gaps",
+          "text": "Scaling and shaping improve stability to different natural phrasings of the same question, but pockets of variability persist across difficulty levels, and shaped models more often give apparently sensible yet wrong answers on difficult items that supervisors overlook [5]. General rubric scales provide demand and ability profiles that explain conflicting claims about AI capabilities and predict performance on new tasks [6]. Together these findings imply that small gaps among frontier systems are sensitive to wording and grading, making the identity of the grader a first-order variable rather than a detail."
+        }
+      ],
+      "limitations": [
+        "Same-family advantage could reflect genuinely better alignment with the criteria rather than favouritism, so the ground truth must be blinded expert scores on a fixed sample.",
+        "Jurors may be blinded to model identity in current protocols, so the bias would have to operate through style and phrasing, which may be small relative to prompt and judge variance.",
+        "Model lineage is fuzzy when many models are fine-tuned from a common base, so family labels need a defined taxonomy.",
+        "Clinician adjudication is itself noisy and subject to specialty and seniority effects, so it is an imperfect gold standard.",
+        "Human and machine graders may agree on coarse contrasts such as frontier versus specialised tools [2] yet agree only weakly among frontier models, so aggregate agreement would not settle the question."
+      ],
+      "followups": [
+        "Regrade the 37 MedHELM evaluations with lineage-disjoint juries and with blinded clinicians on a stratified subset.",
+        "Randomise model names, swap answer order and length-match outputs to see whether the family effect persists.",
+        "Release jury-audit scores for every published LLM-jury benchmark and report inter-jury agreement.",
+        "Ask whether fine-tuning a reasoning model against jury rewards amplifies jury-style artefacts in its outputs."
+      ],
+      "data_sources": [
+        "MedHELM evaluation suite outputs and task criteria [1]",
+        "HealthBench items and the RCQ clinician annotations [2]",
+        "MedQA/USMLE items and multi-model outputs used in comparative benchmarking [4]",
+        "Open-weight models from several families that can be regenerated and rescored under controlled juries"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["LLM-as-judge", "benchmark design", "clinical AI", "evaluation bias", "model ranking"],
+      "bridge": "Biomedicine: blinded randomised clinician adjudication as evaluation standard",
+      "related": ["MAT-41-45", "MAT-41-48"]
+    },
+    {
+      "id": "MAT-41-51",
+      "refs": ["T02470", "T02482", "M09874", "T00895", "T02708", "X10925", "T03152"],
+      "title": "Bioactivity foundation models' few-shot edge tracks ligand similarity to pretraining data",
+      "card_short": "Few-shot edge tracks similarity",
+      "card_text": "Bioactivity foundation models are claimed to fine-tune well on small datasets. Their advantage over simpler models should scale with how similar target compounds are to their pretraining data, and fade for dissimilar chemical classes such as antibacterial natural products.",
+      "significance_if_true": "Foundation models are promoted for therapeutic discovery on the promise of accurate fine-tuning from a few dozen measurements, and shared benchmark platforms such as Therapeutics Data Commons exist to determine which methods suit which tasks [3]. If the few-shot advantage is really a similarity effect, reported cross-domain gains will not transfer to genuinely novel chemotypes, such as natural products or first-in-class targets, where data are scarcest and the need is greatest. A simple similarity stratification would tell users when a foundation model is worth fine-tuning and when a similarity baseline is enough.",
+      "conjecture": "For bioactivity foundation models fine-tuned in few-shot mode, the accuracy gap over similarity or descriptor baselines, and over the same architecture trained from scratch, declines monotonically with the distance between target ligands and the pretraining chemistry; at the low-similarity end, for example antibacterial natural products, the gap approaches zero and previously reported cross-domain accuracy is not reproduced.",
+      "summary": "A reusability report tested ActFound, a model combining pairwise learning and meta-learning, on an antibacterial natural products dataset across few-shot settings. ActFound could not reach the accuracy it had shown on other cross-domain tasks; it remained comparable to or better than other state-of-the-art models, especially at low shot, and the authors call it useful particularly for datasets containing bioactivities of similar compounds [1]. In affinity prediction, train-test leakage between PDBbind and CASF benchmarks inflated deep-learning metrics, and retraining on a leakage-free split caused substantial drops, save for one graph model with language-model transfer [2].\n\nWhat is new. Large pretraining corpora are weighted towards well-studied targets and chemotypes, so a few-shot edge over similarity baselines may be mostly nearest-neighbour information. Therapeutics Data Commons was created to determine which methods suit which tasks [3], but averages pool high- and low-similarity targets. Related foundation models transfer unevenly: pathology models excel on some of 72 tasks but not all [4], localisation predictors underperform on fine-grained and multi-localising proteins [5]; prior-fitted networks claim small-data wins [6] and single-cell models claim broad transfer [7].\n\nThe test. Stratify few-shot gains by ligand similarity or scaffold split: a monotone decline of the advantage with similarity, vanishing in the lowest-similarity bin, confirms the hypothesis.",
+      "evidence": [
+        {
+          "heading": "Reusability test of a bioactivity foundation model",
+          "text": "ActFound is a bioactivity foundation model that jointly uses pairwise learning and meta-learning and can be fine-tuned to a specific task with only a small amount of new data [1]. A reusability report fine-tuned it on an antibacterial natural products dataset in a range of few-shot settings and compared it with other state-of-the-art models. ActFound was unable to reach the same level of accuracy on this dataset as on other cross-domain tasks reported in the original publication, yet displayed comparable or better performance than the other models, especially at low shot, and is judged useful particularly for datasets containing bioactivities of similar compounds [1]."
+        },
+        {
+          "heading": "Leakage inflates benchmark metrics",
+          "text": "Train-test data leakage between PDBbind and the Comparative Assessment of Scoring Function benchmark datasets severely inflated performance metrics of deep-learning binding-affinity models and overestimated their generalisation [2]. The authors introduced PDBbind CleanSplit, curated to remove train-test leakage and redundancy; retraining top models on CleanSplit caused substantial performance drops, indicating that existing performance was largely driven by leakage, whereas a graph neural network with sparse interaction modelling and language-model transfer learning retained high performance and generalised to strictly independent test sets [2]."
+        },
+        {
+          "heading": "Transfer is uneven across models and tasks",
+          "text": "Therapeutics Data Commons was built to access and evaluate AI capability across therapeutic modalities and stages of discovery, and to establish which AI methods are most suitable and why [3]. A benchmark across 72 clinical tasks found that off-the-shelf pathology foundation models excel at certain task types but struggle with the full breadth of tasks [4]. A benchmark of 3,814 human proteins found that sequence-based localisation predictors underperform on fine-grained compartments, multi-localising proteins and pathogenic variants [5]. TabPFN, a transformer trained across millions of synthetic datasets, outperforms tuned baselines on datasets of up to 10,000 samples [6], while scFoundation was pretrained on over 50 million single-cell profiles and reports state-of-the-art results across single-cell tasks [7]."
+        }
+      ],
+      "limitations": [
+        "Pretraining corpora of bioactivity foundation models are often undisclosed, so similarity to pretraining chemistry has to be approximated through proxy datasets such as ChEMBL or PubChem.",
+        "The natural products dataset differs from pretraining tasks in assay type, label noise and target family as well as in chemical similarity, so similarity is confounded with task difficulty.",
+        "ActFound still matched or beat competing models at low shot [1], so the deficit is relative to its own earlier results and not necessarily to alternative methods.",
+        "Few-shot estimates from small datasets are noisy and sensitive to the sampled support set, so a monotone trend could arise by chance.",
+        "A foundation model may carry genuine mechanistic priors, for example about binding physics, that would show up as an advantage even on dissimilar compounds."
+      ],
+      "followups": [
+        "Bin few-shot gains by Tanimoto similarity to pretraining ligands and by Bemis-Murcko scaffold novelty, and plot the advantage against similarity.",
+        "Add natural-product scaffolds to the pretraining set and test whether the missing accuracy returns, which separates similarity from label quality.",
+        "Compare against a prior-fitted tabular model of the TabPFN type [6] on the same splits to see whether priors without chemical pretraining do equally well.",
+        "Ask which classes of natural products produce the largest deficit and whether they share targets absent from the pretraining set."
+      ],
+      "data_sources": [
+        "Therapeutics Data Commons benchmark tasks and leaderboards [3]",
+        "Antibacterial natural products dataset used in the ActFound reusability report [1]",
+        "PDBbind and CASF benchmark datasets with the CleanSplit training set [2]",
+        "ChEMBL and PubChem BioAssay for similarity and scaffold computation"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["foundation models", "few-shot learning", "bioactivity prediction", "data leakage", "benchmark design"],
+      "related": ["MAT-41-45"]
+    },
+    {
+      "id": "MAT-41-52",
+      "refs": ["X09592", "X04643", "X12049", "H00375", "C03594", "M09874", "X09276"],
+      "title": "Benchmark-led research homogenises topics most where leaderboards saturate fastest",
+      "card_short": "Leaderboards shrink the research niche",
+      "card_text": "AI tools raise individual output but narrow the topics science covers. Part of that narrowing should be traceable to benchmark-led competition: subfields with fast-saturating shared leaderboards should show greater topic contraction than matched subfields without one.",
+      "significance_if_true": "AI adoption produces a paradox: scientists using AI publish more and are cited more, yet the collective set of topics studied shrinks and researchers engage less with one another [1]. If shared benchmarks are one cause, the remedy is institutional rather than technical, changing how leaderboards are funded, rewarded and reported. The question also decides whether benchmark saturation [2] is merely the healthy retirement of a metric or whether it leaves a lasting imprint on which scientific questions get asked.",
+      "conjecture": "At subfield level, the arrival of a de facto shared benchmark that leaders quickly saturate is followed by a contraction in the topic diversity of later papers relative to matched subfields without such a benchmark; the contraction is larger for faster-saturating benchmarks, and papers written to chase a benchmark have narrower method and topic distributions than non-chasing papers in the same subfield and period.",
+      "summary": "A classifier built with a pretrained language model (F1 0.875 against expert labels) identified AI-augmented research across 41.3 million natural-science papers. Scientists doing AI-augmented work publish 3.02 times more papers, receive 4.84 times more citations and become research project leaders 1.37 years earlier, yet AI adoption shrinks the collective volume of scientific topics studied by 4.63% and reduces scientists' engagement with one another by 22% [1]. The mechanism was not tested. Separately, of 3,765 benchmarks a large fraction trend quickly to near-saturation and benchmark creation is increasingly centralised [2]; analysts warn that AI tools can produce scientific monocultures [3]; benefits are distributed unevenly [4].\n\nWhy benchmarks are a plausible driver. A shared leaderboard defines one scalar objective. Health-care evaluations are narrow: 44.5% of 519 studies tested licensing-type knowledge and 84.2% were question answering [5]. Benchmark platforms are designed to steer method choice [6], and institutional rules change behaviour: reproducibility was higher for journals requiring data sharing [7].\n\nThe test. Difference-in-differences around benchmark release dates, comparing topic diversity in subfields with and without a de facto benchmark, and benchmark-chasing versus matched papers.",
+      "evidence": [
+        {
+          "heading": "AI expands individual impact, contracts focus",
+          "text": "Using a pretrained language model to identify AI-augmented research (F1-score 0.875 against expert-labelled data) across 41.3 million natural-science papers, the study finds accelerated adoption of AI tools and consistent professional advantages: scientists doing AI-augmented research publish 3.02 times more papers, receive 4.84 times more citations and become research project leaders 1.37 years earlier [1]. By contrast, AI adoption shrinks the collective volume of scientific topics studied by 4.63% and decreases scientists' engagement with one another by 22% [1]. The paper documents the pattern but does not test which research practices drive the contraction."
+        },
+        {
+          "heading": "Benchmarks saturate quickly and creation is centralised",
+          "text": "Curating data for 3,765 benchmarks covering computer vision and natural language processing, an analysis found that a large fraction quickly trends towards near-saturation, that many benchmarks fail to find widespread utilisation, and that performance gains are prone to unforeseen bursts; concerns include benchmark overfitting, saturation and increasing centralisation of benchmark dataset creation [2]. The authors conclude that future benchmarks should emphasise versatility, breadth and real-world utility [2]. Saturation is usually read as retirement of a metric, not as a force shaping what scientists choose to study."
+        },
+        {
+          "heading": "Monoculture warnings and unequal benefits",
+          "text": "Analysts argue that AI tools appeal by promising productivity and objectivity, but can exploit cognitive limitations to create illusions of understanding, obscure the formation of scientific monocultures in which some methods, questions and viewpoints dominate, and risk a phase in which science produces more but understands less [3]. A measurement framework estimates that the use and benefits of AI in research grew rapidly since 2015 but are distributed unevenly: disciplines with higher proportions of women or Black scientists reap fewer benefits [4]."
+        },
+        {
+          "heading": "Measurement narrows and institutional rules matter",
+          "text": "Health-care LLM evaluation illustrates measurement narrowing: of 519 studies, 44.5% assessed medical knowledge through licensing-type questions and 84.2% focused on question answering, with administrative tasks such as billing codes or prescriptions studied in 0.2% each [5]. Therapeutics Data Commons was explicitly created to evaluate which AI methods are suitable for which therapeutic tasks, steering method choice through shared benchmarks [6]. In a reproducibility audit of 600 social and behavioural science papers, reproducibility was higher for more recent papers and for papers from journals that require data sharing, showing that institutional rules measurably change research behaviour [7]."
+        }
+      ],
+      "limitations": [
+        "Topic contraction could be driven by AI tool access and compute concentration rather than by benchmarks specifically, and the two arrive together.",
+        "Benchmark adoption is endogenous: fields may converge on a benchmark precisely because they were already narrowing, which creates reverse causation.",
+        "Topic labels in the bibliometric corpus are model-derived, and AI-augmented research is itself identified by a classifier with imperfect accuracy.",
+        "Saturation speed correlates with field size and compute intensity, so matching subfields on these variables is difficult.",
+        "An ecological homogenisation analogy predicts a pattern, not a mechanism, and a null result would not show that benchmarks are harmless."
+      ],
+      "followups": [
+        "Run a difference-in-differences analysis around benchmark release dates, with saturation speed as a continuous moderator.",
+        "Compare the topic and method distributions of papers that optimise a benchmark with matched papers that use the same data or methods for other goals.",
+        "Ask whether fields that retired a saturated leaderboard recovered topic diversity, or whether narrowing persisted.",
+        "Test whether funding calls tied to benchmark performance amplify the contraction."
+      ],
+      "data_sources": [
+        "The 41.3 million natural-science paper corpus and AI-adoption labels [1]",
+        "The curated database of 3,765 AI benchmarks [2]",
+        "OpenAlex and arXiv full texts for topic and method extraction",
+        "Papers with Code leaderboards and benchmark submission histories",
+        "Health-care LLM evaluation studies for measurement-narrowing counts [5]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["benchmark saturation", "sociology of science", "research diversity", "AI for science", "leaderboards"],
+      "bridge": "Ecology: biotic homogenisation as a model of diversity loss under shared drivers",
+      "related": ["MAT-41-50", "MAT-41-47"]
+    }
+  ]
+}

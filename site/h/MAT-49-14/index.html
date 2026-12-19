@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator fidelity in the variance-covariance spectrum, not marginal moments, predicts benchmark transfer · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Benchmarks on simulated single-cell data can rank methods differently from real data. The mismatch should be predicted not by how well a simulator matches means and library sizes, but by how well it reproduces dispersion and the gene-gene covariance spectrum.">
+<meta property="og:title" content="Simulator fidelity in the variance-covariance spectrum, not marginal moments, predicts benchmark transfer · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-14/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-14</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span></div>
+      <h1>Simulator fidelity in the variance-covariance spectrum, not marginal moments, predicts benchmark transfer</h1>
+      <p class="lede">Benchmarks on simulated single-cell data can rank methods differently from real data. The mismatch should be predicted not by how well a simulator matches means and library sizes, but by how well it reproduces dispersion and the gene-gene covariance spectrum.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Simulated data are the main way to know a method&#x27;s ground truth in genomics, neuroscience and ecology, and simulator choice can decide which algorithms are declared best. If a small, measurable set of second-order properties determines whether simulated rankings transfer to real data, benchmark papers can state which simulators are valid for which decision rather than averaging across them. It would also redirect simulator development from realistic marginal distributions toward the structures that actually confuse methods, such as overdispersion and heterogeneity across cells.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-14</span>Across single-cell simulators, agreement between simulated and real-data rankings of downstream methods is predicted by second-order fidelity (mean-variance relationships, gene-gene covariance spectra and cell-to-cell heterogeneity of distributions), not by marginal means or library-size distributions. Simulators that match only marginals systematically favour simpler methods and overstate their own realism.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Single-cell RNA-seq simulators are used to evaluate methods when ground truth is unattainable, but a benchmark of 12 simulators over 35 datasets showed performance differences among methods, varying difficulty in simulating data characteristics, and limitations in maintaining heterogeneity of distributions <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Heuristic clustering that ignores known sources of variability can be overconfident about novel cell types, and a model-based test found over-clustering in the Human Lung Cell Atlas <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Counts reflect true expression plus measurement error, and separating the two is required even to ask whether expression is multimodal <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Causal network inference from transcriptomes suffers false positives because unmeasured confounding violates permutation or Gaussian nulls <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>Benchmarks assume that a simulator realistic on marginal summaries is a valid surrogate. We conjecture that most relevant distortion is carried by second-order structure, because overdispersion, gene-gene covariance and heterogeneity across cells are what make methods fail: a simulator with correct means and wrong dispersion produces data that look right in summary plots yet have the wrong null geometry.</p>
+<p>In kernel regression, generalization error depends on alignment between the kernel&#x27;s inductive bias and task structure, and noisy data can impair performance as n grows <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The claim can be tested by computing moment-fidelity scores for the 12 simulators and 35 datasets of <a class="cite" href="#ref-1" data-ref="ref-1">1</a> and asking whether a second-order index predicts simulated-to-real rank agreement while first-order fidelity does not.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Simulators differ, and heterogeneity is the hard part</span></summary><div class="ev-body"><div class="prose"><p>SimBench evaluated 12 simulation methods on 35 single-cell RNA-seq experimental datasets using a kernel density estimation measure plus criteria for biological signal, scalability and applicability. Simulators differed in performance, tasks differed in difficulty, and several methods had limitations including maintaining heterogeneity of distributions; the framework, datasets and measures were released openly to guide simulator selection and future development <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Fragile variability makes real-data inference overconfident</span></summary><div class="ev-body"><div class="prose"><p>Clustering workflows that ignore known sources of variability produce overconfident discoveries of novel cell types; a model-based significance test identified several cases of over-clustering in the Human Lung Cell Atlas and the mouse cerebellar cortex <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Single-cell counts reflect both expression and measurement error, and a Poisson measurement model is a useful default for distinguishing them <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In regulatory-network inference, benchmarking against ChIP and other gold standards revealed higher observed than reported false-discovery rates, pointing to unmeasured confounding as a driver <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Task-model alignment governs how simulated difficulty transfers</span></summary><div class="ev-body"><div class="prose"><p>In kernel regression, an analytical expression for generalization error shows an inductive bias toward simple functions and depends on whether a kernel is compatible with the learning task; noisier or non-expressible data can yield non-monotonic learning curves and multiple peaks <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The IBIS challenge, evaluating binding-specificity models against a rich held-out dataset, found a consistent but modest deep-learning advantage over positional weight matrices <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Method scores therefore reflect alignment between method and data structure, not realism of the marginals alone.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Second-order properties are themselves estimated with error from real data, so disagreement between simulator and real-data moments may reflect sampling noise in the reference datasets rather than simulator misspecification.</li><li>Rank agreement also depends on the analysis task and metric; a simulator that is good for differential expression may be poor for trajectory inference, limiting any single fidelity index.</li><li>Simulators are often tuned to real datasets; tuning on the same moments used in the audit would create circularity, so moments must be evaluated out of sample.</li><li>SimBench compared simulators on data properties rather than on downstream method rankings, so the proposed predictor must be built through new comparisons.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>For each of the 12 SimBench simulators, compute dispersion, gene-gene covariance spectrum and heterogeneity mismatches against each of the 35 datasets, then regress method-rank agreement on mismatch components.</li><li>Repeat the analysis for variance-sensitive tasks such as differential expression with conformal prediction intervals, and test whether second-order mismatch predicts the false-discovery rate on simulated data.</li><li>Does adding an explicit heterogeneity layer to a marginal-matching simulator move its benchmark ranking toward the real-data ranking?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>The 35 single-cell RNA-seq datasets and SimBench framework released with the simulator benchmark study.</span></li><li><span>Human Lung Cell Atlas and the mouse cerebellar cortex atlas used for clustering significance analyses.</span></li><li><span>Public simulator implementations and benchmark settings (distributed as R packages) for reproducible re-simulation.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">A benchmark study of simulation methods for single-cell RNA sequencing data</span> <span class="rm">Cao Y, Yang P, Yang JYH · <em>Nature communications</em> · 2021.</span> <a href="https://doi.org/10.1038/s41467-021-27130-w" rel="noopener">doi:10.1038/s41467-021-27130-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34824223/" rel="noopener">PMID 34824223</a></li><li id="ref-2"><span class="rt">Significance analysis for clustering with single-cell RNA-sequencing data</span> <span class="rm">Grabski IN, Street K, Irizarry RA · <em>Nature methods</em> · 2023.</span> <a href="https://doi.org/10.1038/s41592-023-01933-9" rel="noopener">doi:10.1038/s41592-023-01933-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37429993/" rel="noopener">PMID 37429993</a></li><li id="ref-3"><span class="rt">Separating measurement and expression models clarifies confusion in single-cell RNA sequencing analysis</span> <span class="rm">Sarkar A, Stephens M · <em>Nature genetics</em> · 2021.</span> <a href="https://doi.org/10.1038/s41588-021-00873-4" rel="noopener">doi:10.1038/s41588-021-00873-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34031584/" rel="noopener">PMID 34031584</a></li><li id="ref-4"><span class="rt">Transcriptome data are insufficient to control false discoveries in regulatory network inference</span> <span class="rm">Kernfeld E, Keener R, Cahan P et al. · <em>Cell systems</em> · 2024.</span> <a href="https://doi.org/10.1016/j.cels.2024.07.006" rel="noopener">doi:10.1016/j.cels.2024.07.006</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39173585/" rel="noopener">PMID 39173585</a></li><li id="ref-5"><span class="rt">Inferring binding specificities of human transcription factors with the wisdom of crowds</span> <span class="rm">Gryzunov N, Penzar D, Kamenets V et al. · <em>Cell reports</em> · 2026.</span> <a href="https://doi.org/10.1016/j.celrep.2026.118025" rel="noopener">doi:10.1016/j.celrep.2026.118025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42853676/" rel="noopener">PMID 42853676</a></li><li id="ref-6"><span class="rt">Spectral bias and task-model alignment explain generalization in kernel regression and infinitely wide neural networks</span> <span class="rm">Canatar A, Bordelon B, Pehlevan C · <em>Nature communications</em> · 2021.</span> <a href="https://doi.org/10.1038/s41467-021-23103-1" rel="noopener">doi:10.1038/s41467-021-23103-1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34006842/" rel="noopener">PMID 34006842</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>simulation</span><span>benchmarking</span><span>single-cell genomics</span><span>statistical methodology</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-13/index.html"><span class="no">MAT-49-13</span><span class="rt">Leakage inflation tracks train-test similarity overlap; clean splits shrink deep-learning gains</span></a><a class="f-mat" href="../MAT-49-15/index.html"><span class="no">MAT-49-15</span><span class="rt">Negative-control pairs calibrate false discovery in causal-network and Mendelian-randomisation inference</span></a><a class="f-mat" href="../MAT-49-16/index.html"><span class="no">MAT-49-16</span><span class="rt">Synthetic-data confidence intervals are overconfident; a small gold-standard sample restores coverage</span></a><a class="f-mat" href="../MAT-49-12/index.html"><span class="no">MAT-49-12</span><span class="rt">Participation weighting and self-report error compound in volunteer biobanks; joint modelling is needed</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-13/index.html"><span class="dir">← Previous</span><span class="ttl">Leakage inflation tracks train-test similarity overlap; clean splits shrink deep-learning gains</span></a>
+      <a class="next" href="../MAT-49-15/index.html"><span class="dir">Next →</span><span class="ttl">Negative-control pairs calibrate false discovery in causal-network and Mendelian-randomisation inference</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

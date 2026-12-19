@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efference-copy mismatch between commanded and seen motion is the earliest cue to yielding ground · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Legged controllers that predict camera-seen body motion from their own commands should treat the unexplained residual as the main sign that ground is yielding or slipping, detecting deformable terrain earlier than proprioception alone can.">
+<meta property="og:title" content="Efference-copy mismatch between commanded and seen motion is the earliest cue to yielding ground · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-37/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-37</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Efference-copy mismatch between commanded and seen motion is the earliest cue to yielding ground</h1>
+      <p class="lede">Legged controllers that predict camera-seen body motion from their own commands should treat the unexplained residual as the main sign that ground is yielding or slipping, detecting deformable terrain earlier than proprioception alone can.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Legged robots in the field must cross snow, sand, mud and vegetated ground whose appearance misleads cameras and whose yielding is felt only after a foot has already sunk. If the cheapest early signal is not a better terrain sensor but an internal comparison between what the controller commanded and what its own camera shows, perception and proprioception stop being separate pipelines and become one prediction-error channel. That would change how locomotion controllers are trained and evaluated, and would give field robots anticipation that survives dust, fog and poor light, where depth sensing degrades.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-37</span>A legged controller that predicts camera-derived body motion from its own action history will detect yielding terrain such as sand, snow or moss before foot burial: the residual between commanded and observed motion rises at first loading of a compliant surface, precedes the proprioceptive compliance signal within a stance, and scales with surface compliance.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Legged robots now cross natural terrain by fusing exteroception with proprioception: an attention-based recurrent encoder lets a quadruped hike Alpine trails <a class="cite" href="#ref-1" data-ref="ref-1">1</a>, a granular-media model lets a quadruped run on beach sand at 3.03 m/s even with feet buried during stance <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and proprioception-conditioned attention maps focus on steppable footholds <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Yet vision is fragile exactly where ground yields: snow, vegetation and water look like obstacles or are missing from depth maps, and dust, fog and lighting degrade depth <a class="cite" href="#ref-1" data-ref="ref-1">1</a>, so terrain mechanics are learned by feeling the ground <a class="cite" href="#ref-1" data-ref="ref-1">1,2</a>. Purely mechanical designs such as BirdBot remove sensing and feedback altogether <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. What no controller exploits explicitly is a comparator identified in mouse visual cortex: motor and vestibular signals let primary visual cortex represent the same visual flow differently during active versus passive translation, running suppresses running-congruent translation input, and translation signals dominate when running and translation speed become incongruent <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The new claim is that this logic transfers to legged robots as a terrain sensor. When a foot loads yielding ground, the body fails to advance as far as commanded kinematics predict, so the residual between predicted and camera-observed motion should rise before proprioceptive compliance is interpretable. Bayesian state estimation that learns missing governing terms together with the state <a class="cite" href="#ref-5" data-ref="ref-5">5</a> suggests how to learn the prediction model and anomaly term jointly. Confirmation: residual spikes timed to first loading on sand or moss, preceding proprioceptive compliance estimates by a sub-stance interval, and absent on rigid ground at matched slip.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Vision fails where ground yields</span></summary><div class="ev-body"><div class="prose"><p>A quadruped controller that fuses exteroception and proprioception through an attention-based recurrent encoder completed an hour-long hike in the Alps within the time recommended for human hikers, yet the same study notes that snow, vegetation and water appear as obstacles on which the robot cannot step, or are missing from depth maps because of high reflectance, and that depth degrades with dust, fog, reflective surfaces and lighting <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Proprioception-only solutions are robust precisely because the robot physically feels the terrain, but this limits speed <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Terrain mechanics are felt, not seen</span></summary><div class="ev-body"><div class="prose"><p>A granular-media model parameterized from soft beach sand to hard asphalt, combined with an adaptive controller that implicitly identifies terrain properties as the robot feels the terrain, let the Raibo quadruped run on soft beach sand at 3.03 m/s with feet completely buried during stance, and generalize to vinyl tile, athletic track, grass and a soft air mattress <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Proprioception-conditioned attention over terrain maps learns to focus on steppable areas for future footholds on sparse terrain <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Both results place mechanical identification during or after contact, not before it.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>The visual-cortex comparator for self-motion</span></summary><div class="ev-body"><div class="prose"><p>In mouse primary visual cortex, motor, vestibular and visual motion signals represent identical visual flow differently for a stationary head and for passive versus active translation; during locomotion, running suppresses running-congruent translation input and translation signals dominate when running and translation speed become incongruent <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. This is a prediction-error channel comparing an internal command with observed sensory flow. Bayesian state estimation that learns missing governing terms and states simultaneously from noisy observations <a class="cite" href="#ref-5" data-ref="ref-5">5</a> offers a way to build the analogous residual for a robot whose contact dynamics are unknown.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Mechanical gaits give up anticipation</span></summary><div class="ev-body"><div class="prose"><p>BirdBot replaces active joint coordination with a spring-tendon network and bistable clutching triggered by foot contact, cutting knee-flexing torque to one tenth of a non-clutching parallel-elastic leg with the same kinematics and walking bipedally on four actuators under feedforward control without sensory feedback <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Such designs show that sensing can be engineered away on predictable ground, but a clutch engages at touchdown: it reacts to contact rather than predicting what contact will do. An efference-copy residual is the cheapest signal that could restore anticipation without a terrain-specific sensor.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>The residual is confounded by camera egomotion error: camera mounting compliance, rolling shutter and visual odometry drift produce the same predicted-versus-observed mismatch on rigid ground, so the signal could reflect calibration rather than terrain yielding.</li><li>On compliant terrain the body trajectory also changes because the controller adapts its gain to the proprioceptive signal; the residual may lag rather than lead the compliance signal in closed loop, which would make the mechanism reactive in practice.</li><li>The mouse result concerns suppression of running-congruent flow in primary visual cortex; the analogy to an artificial controller is functional, not anatomical, and learned recurrent policies may already encode an implicit efference copy, leaving no separate channel to add.</li><li>Snow, moss and vegetation mix yielding with geometrically indistinguishable obstacles, so residual magnitude may be dominated by changed leg kinematics (a sinking foot alters geometry) rather than by the self-motion term.</li><li>Predictive lead must be compared at matched speed and gait; faster gaits leave less time between loading and burial, which could erase any lead.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>On a sand-versus-asphalt switch at matched approach speed, measure the interval between the self-motion residual crossing threshold and the proprioceptive compliance estimate; a consistent lead of a fixed fraction of stance confirms the hypothesis.</li><li>Ablate the residual channel in a proprioception-conditioned attention controller [3] and ask whether deformable-terrain classification degrades before or after foot burial.</li><li>Test whether the residual generalizes to slip on rigid ground (ice, wet steel), where the mechanism predicts the opposite sign: body over-travel rather than under-travel.</li><li>Perturb the command stream without changing the camera stream and check whether a trained recurrent policy responds like a controller that encodes an efference copy.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Raibo deformable-terrain running trials on beach sand, vinyl tile, athletic track, grass and air mattress as reported in [2], with synchronized joint, IMU and camera streams for residual analysis.</span></li><li><span>Natural-terrain logs behind the seasonal outdoor hikes of [1] (snow, vegetation, water, dust, fog) as negative controls on rigid versus yielding ground.</span></li><li><span>Plate-loading or bevameter bearing-capacity measurements for sand, snow and soil as ground-truth surface-stiffness labels.</span></li><li><span>Deposits of quadruped proprioceptive and depth-camera locomotion datasets with terrain labels (for example on Zenodo or IEEE DataPort) for cross-robot replication.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Learning robust perceptive locomotion for quadrupedal robots in the wild</span> <span class="rm">Miki T, Lee J, Hwangbo J et al. · <em>Science robotics</em> · 2022.</span> <a href="https://doi.org/10.1126/scirobotics.abk2822" rel="noopener">doi:10.1126/scirobotics.abk2822</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35044798/" rel="noopener">PMID 35044798</a></li><li id="ref-2"><span class="rt">Learning quadrupedal locomotion on deformable terrain</span> <span class="rm">Choi S, Ji G, Park J et al. · <em>Science robotics</em> · 2023.</span> <a href="https://doi.org/10.1126/scirobotics.ade2256" rel="noopener">doi:10.1126/scirobotics.ade2256</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36696473/" rel="noopener">PMID 36696473</a></li><li id="ref-3"><span class="rt">Attention-based map encoding for learning generalized legged locomotion</span> <span class="rm">He J, Zhang C, Jenelten F et al. · <em>Science robotics</em> · 2025.</span> <a href="https://doi.org/10.1126/scirobotics.adv3604" rel="noopener">doi:10.1126/scirobotics.adv3604</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40864729/" rel="noopener">PMID 40864729</a></li><li id="ref-4"><span class="rt">BirdBot achieves energy-efficient gait with minimal control using avian-inspired leg clutching</span> <span class="rm">Badri-Spröwitz A, Aghamaleki Sarvestani A, Sitti M et al. · <em>Science robotics</em> · 2022.</span> <a href="https://doi.org/10.1126/scirobotics.abg4055" rel="noopener">doi:10.1126/scirobotics.abg4055</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35294220/" rel="noopener">PMID 35294220</a></li><li id="ref-5"><span class="rt">State estimation of a physical system with unknown governing equations</span> <span class="rm">Course K, Nair PB · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06574-8" rel="noopener">doi:10.1038/s41586-023-06574-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37821594/" rel="noopener">PMID 37821594</a></li><li id="ref-6"><span class="rt">Motor and vestibular signals in the visual cortex permit the separation of self versus externally generated visual motion</span> <span class="rm">Vélez-Fort M, Cossell L, Porta L et al. · <em>Cell</em> · 2025.</span> <a href="https://doi.org/10.1016/j.cell.2025.01.032" rel="noopener">doi:10.1016/j.cell.2025.01.032</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39978344/" rel="noopener">PMID 39978344</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>legged locomotion</span><span>exteroception</span><span>proprioception</span><span>efference copy</span><span>terrain sensing</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-38/index.html"><span class="no">MAT-48-38</span><span class="rt">Sensing-free resonant gaits lose their cost advantage once terrain roughness falls below stride scale</span></a><a class="f-mat" href="../MAT-48-36/index.html"><span class="no">MAT-48-36</span><span class="rt">Surgical-robot deaths hide in malfunction codes and are inherited along 510(k) predicate chains</span></a><a class="f-mat" href="../MAT-48-39/index.html"><span class="no">MAT-48-39</span><span class="rt">Weaver-ant-style force ratchets would give tethered legged teams superlinear payload gains on loose sand</span></a><a class="f-mat" href="../MAT-48-35/index.html"><span class="no">MAT-48-35</span><span class="rt">Eddy-current magnetic fields can steer conductive surgical objects without embedded magnets</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-36/index.html"><span class="dir">← Previous</span><span class="ttl">Surgical-robot deaths hide in malfunction codes and are inherited along 510(k) predicate chains</span></a>
+      <a class="next" href="../MAT-48-38/index.html"><span class="dir">Next →</span><span class="ttl">Sensing-free resonant gaits lose their cost advantage once terrain roughness falls below stride scale</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

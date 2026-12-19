@@ -1,0 +1,582 @@
+{
+ "chapter": "robotics-autonomous-systems",
+ "batch": 1,
+ "hypotheses": [
+  {
+   "id": "MAT-48-01",
+   "refs": [
+    "X07226",
+    "X04865",
+    "X12323",
+    "X20286",
+    "X04659",
+    "K00182",
+    "X12779",
+    "X28409"
+   ],
+   "title": "Healed zones in self-healing soft actuators recover strength before fatigue threshold, setting lifetime",
+   "card_short": "Healing restores strength, not fatigue life",
+   "card_text": "Self-healing elastomers restore tensile strength within minutes, but a healed zone may carry a lower fatigue threshold than virgin material, so soft actuators would fail by cyclic crack growth at repaired sites long before quasi-static tests predict.",
+   "significance_if_true": "Soft robots are promoted as resilient because their materials heal, yet demonstrations of self-healing actuation stress an actuator for hours, not for millions of cycles. If healed zones recover strength quickly but fatigue threshold slowly, the lifetime of a self-healing robot is set by crack growth at repaired sites and cannot be read from tensile tests. This would change how healable actuators are qualified, favouring architectures in which a high-energy percolating network carries cyclic load while only an interstitial phase heals, and would make fatigue threshold, not toughness, the headline material metric for soft machines.",
+   "conjecture": "In self-healing elastomer actuators, a healed zone regains tensile strength within one healing protocol but its fatigue threshold stays below 50% of the virgin value until the healed interface has been annealed or cycled well beyond that protocol; consequently actuator lifetime under cyclic load is predicted by the healed-zone fatigue threshold and hysteresis, not by healed tensile strength.",
+   "summary": "Soft actuators are increasingly built from elastomers that self-heal after puncture or tearing, and demonstrations report rapid recovery of toughness and actuation [5]. A parallel literature shows that cyclic crack growth, not one-off fracture, limits rubber and hydrogel machines: particle-reinforced rubbers have sat at a fatigue threshold near 100 J m-2 for decades [3], dense entanglements with sparse cross-links give high fatigue resistance [8], and fatigue accounts for most in-service failure of structural materials [7]. Self-healing chemistry, by contrast, often relies on network reconfiguration and low-energy amorphous chains, which the healable ionic-skin study identifies as a source of low fatigue thresholds [2]. The new claim is that these literatures measure different quantities: healing restores the energy needed to tear a sample once, whereas fatigue threshold is governed by how a crack tip is shielded by a percolating high-energy network [3,8]. A healed zone should therefore pass a tensile test while remaining a fatigue weak link. Confirmatory observation: cyclic crack-growth tests on a self-healed sample showing threshold recovery lagging tensile recovery, and actuator lifetime scaling with the healed threshold across healing protocols. Refutation: healed threshold tracking tensile recovery one-to-one.",
+   "evidence": [
+    {
+     "heading": "What healing restores in soft actuators",
+     "text": "Liquid-metal-loaded polyurethane dielectric elastomers heal under near-infrared light and retain a toughness of 55 MJ m-3, and photothermal heating also lowers the field needed for actuation [5]. A self-healable MXene-polyurethane composite reports a fatigue threshold of 8226.3 J m-2 at a modulus of 51.1 MPa, with healing in 1 min under near-infrared irradiation; its authors note that conventional viscoelastic self-healing materials face an inherent compromise between fatigue resistance and stiffness [1]. A healable ionic skin reports a fatigue threshold of 2950 J m-2 and a strain gauge factor of 66.8 [2]. Each abstract reports the threshold of the intact healable material; none reports the fatigue threshold of the healed interface itself."
+    },
+    {
+     "heading": "Fatigue is a threshold phenomenon, not toughness",
+     "text": "In rubber, adding carbon particles raises modulus by one to two orders of magnitude without raising the fatigue threshold, which stayed near 100 J m-2 until multiscale stress deconcentration lifted it to about 1000 J m-2 [3]. Polymers whose entanglements greatly outnumber cross-links combine toughness, strength and fatigue resistance and, as hydrogels, low hysteresis, low friction and high wear resistance [8]. In metals, fatigue causes up to 90% of in-service failures and has traditionally been countered with large safety factors rather than repair, although cracks can heal autonomously by cold welding [7]. Fatigue threshold is thus a property of the shielding network ahead of the crack, not of the energy needed to tear the bulk."
+    },
+    {
+     "heading": "Repair and damage tolerance in soft transducers",
+     "text": "Dielectric elastomer actuators tolerate more than 100 punctures while keeping bandwidth above 400 Hz and power density above 700 W kg-1, and electroluminescent electrodes reveal which regions remain electrically connected after damage; laser isolation recovers devices after breakdown [4]. Conventional hydrogels, by contrast, remain limited in mechanical strength and prone to permanent breakage [6]. These observations locate failure at small damaged regions rather than in the bulk, which is precisely where a healed zone sits; if the healed zone is the weakest link under cyclic load, lifetime should be governed by a measurable local property rather than by whole-device toughness."
+    }
+   ],
+   "limitations": [
+    "Healing in these systems may be complete enough that the healed interface is chemically indistinguishable from bulk; if bond exchange anneals the interface fully, the predicted lag vanishes.",
+    "The cited abstracts report toughness and intact fatigue thresholds, not cyclic data on healed specimens, so the claim that healed zones are fatigue-weaker is an extrapolation from the mobile-chain design of the chemistry.",
+    "Accelerated cyclic tests at high frequency may heat the elastomer, confounding fatigue threshold with photothermal or viscoelastic softening.",
+    "Most data come from millimetre-scale coupons; thin actuator membranes and fibre actuators have different crack-tip constraints and defect populations, so effect sizes may not transfer.",
+    "A null result could reflect test protocol (notched versus unnotched specimens, load ratio) rather than the absence of a healed-zone fatigue deficit."
+   ],
+   "followups": [
+    "Measure the cyclic fatigue threshold of a healed zone as a function of annealing time for the MXene-polyurethane composite [1] and the healable ionic skin [2].",
+    "Does the lifetime of a healable dielectric elastomer crawler scale with healed-zone threshold rather than with healed toughness after repeated puncture-repair cycles?",
+    "Can a percolating entanglement network [8] carry cyclic load while an interstitial healing phase recovers, and does that decouple the two recovery rates?",
+    "In segmented actuators that tolerate over 100 punctures [4], does first failure come from percolation of isolated regions or from a locally healed zone?"
+   ],
+   "data_sources": [
+    "Zenodo and figshare records accompanying the cited studies [1,2,5] where mechanical, healing and cyclic test data were deposited",
+    "Cyclic and electroluminescent damage records from the dielectric elastomer actuator damage study [4] (weathered electrode connectivity, punctures)",
+    "In-house standardised cyclic crack-growth dataset (healed versus virgin, fixed energy release rate); no public repository yet holds healed-interface fatigue thresholds for soft actuators"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "soft robotics",
+    "self-healing elastomers",
+    "fatigue",
+    "dielectric elastomer actuators",
+    "materials reliability"
+   ],
+   "bridge": "Metals fatigue-of-materials framework: crack-growth threshold and safety factors",
+   "related": [
+    "MAT-48-04",
+    "MAT-48-09"
+   ]
+  },
+  {
+   "id": "MAT-48-02",
+   "refs": [
+    "X20409",
+    "X15435",
+    "X17335",
+    "X20009",
+    "X19415",
+    "X04659",
+    "P01590"
+   ],
+   "title": "Hydrostatic pressure shifts the nematic–isotropic set point of LCE actuators with depth",
+   "card_short": "Depth shifts LCE actuation set point",
+   "card_text": "Thermally driven liquid-crystal-elastomer actuators should lose stroke at fixed temperature as depth rises, because hydrostatic pressure pushes their nematic–isotropic transition to a higher temperature; shifting the heating set point with depth should restore the stroke.",
+   "significance_if_true": "Deep-sea soft robots now work at hadal depths, and their designers treat hydrostatic pressure mainly as a mechanical load to be survived [1,2]. If pressure also moves the phase-transition set point of liquid-crystal elastomers, then every thermally driven soft actuator is miscalibrated at depth: stroke, curvature and gait timing drift with depth even when nothing is damaged. Depth would become a calibration variable that can be measured, predicted from thermodynamics and compensated in software, and actuator materials could be screened for a small pressure coefficient of their transition temperature. This would turn an uncontrolled environmental perturbation into a design parameter for high-pressure robotic systems.",
+   "conjecture": "In thermally driven liquid-crystal-elastomer actuators, hydrostatic pressure raises the nematic–isotropic transition temperature (dT/dP > 0), so at fixed heating power stroke and curvature fall monotonically with depth; the drop follows dT/dP and is removed by shifting the heating set point. A zero or negative dT/dP, or depth-invariant stroke at fixed temperature, refutes it.",
+   "summary": "Deep-sea soft robots are among the most visible applications of soft robotics: an untethered dielectric-elastomer robot flapped at 10,900 m [2], and a 16 g bistable actuator exploited the pressure-induced increase in modulus to snap faster, performing comparably at 1,380 m and in an aquarium at atmospheric pressure [1]. Thermally driven liquid-crystal elastomers (LCEs) are now common robot muscles, with patterned Joule heaters giving programmable curvature [3], electrothermal LCE legs in an integrated robot [4], and light-fuelled LCE bodies moving in the Stokes regime [7]. What has not been considered is that pressure acts on the order–disorder transition these actuators rely on. For an incompressible rubber, hydrostatic pressure barely changes the shear modulus, but for an LCE it shifts the nematic–isotropic transition temperature because the two phases differ in density and enthalpy. The prediction is a depth-dependent offset of the operating temperature: the same command yields different curvature at depth. The parallel is instructive: cells exposed to elevated hydrostatic pressure shift their migration optimum toward stiffer substrates and retain a memory of pressure for days [5], showing that pressure recalibrates living mechanosensors rather than merely loading them. Confirm by measuring stroke at fixed temperature and heat flux in a pressure chamber across 0.1–100 MPa and checking that the midpoint of the stroke–temperature curve shifts by dT/dP.",
+   "evidence": [
+    {
+     "heading": "Deep-sea soft actuators and pressure",
+     "text": "A centimeter-scale, 16 g actuator combining bistable chiral metamaterials with tube-sealed shape-memory alloys used the modulus increase caused by hydrostatic pressure to reach a higher snapping velocity; the robot swam, glided, morphed and crawled at the Haima Cold Seep (1,380 m) and in the Mariana Trench (10,600 m) and performed comparably in laboratory aquarium conditions [1]. An untethered snailfish-inspired robot with dielectric elastomer fins and electronics embedded in silicone was actuated down to 10,900 m in the Mariana Trench [2]. Both designs treat pressure as a mechanical load on structure, stiffness or electronics, not as a change of the actuation set point."
+    },
+    {
+     "heading": "LCE actuators as thermal machines",
+     "text": "A caterpillar-inspired crawler used Joule heating of silver-nanowire networks patterned on a liquid-crystal-elastomer thermal bimorph; programmable temperature and curvature distributions gave bidirectional locomotion from friction competition between the front and rear ends [3]. BeetleBot embeds electrothermally actuated LCE muscles in modular legs with a soft gripper [4]. Light-fuelled LCE tori convert constant illumination into self-sustained motion through zero-elastic-energy modes and swim in the Stokes regime [7]. In all of these, stroke is a function of temperature relative to the nematic–isotropic transition. If pressure shifts that transition, the same heating command maps to a different strain at every depth."
+    },
+    {
+     "heading": "Pressure as a set-point variable in biology",
+     "text": "Prolonged, pathophysiologically relevant hydrostatic pressure reduced the sensitivity of migrating cells to substrate stiffness, fluid viscosity and fluid forces, and the change persisted for days after pressure was removed: cells retained a memory of pressure. Mechanistically, high pressure down-regulated Rho/MRTF/SRF signalling and activated a myosin-II-independent mode, shifting the speed optimum toward stiffer substrates [5]. Photothermal heating already shows that changing an elastomer's moduli on demand changes actuator output at a fixed electric field [6]. Cells illustrate that pressure acts on the parameters of a mechanoresponse, a principle not yet carried to LCE phase transitions."
+    }
+   ],
+   "limitations": [
+    "The transition-temperature shift may be small for loosely cross-linked side-chain LCEs; if dT/dP is below the temperature drift of a typical on-board heater, the effect is practically negligible.",
+    "Pressure also changes heat transfer to surrounding water and may alter electrode resistance, so apparent loss of stroke at depth may be thermal rather than thermodynamic; tests need a temperature-controlled pressure vessel.",
+    "Shape-memory alloys and bistable snapping elements respond mechanically to pressure in the opposite direction [1], so in hybrid actuators the two effects may cancel.",
+    "Extrapolating from a 0.1–100 MPa laboratory vessel to hadal conditions assumes no pressure-induced change in cross-link density or phase structure.",
+    "A depth-invariant stroke could be masked by controller feedback that already raises heating power to hold curvature; fixed-power tests are needed."
+   ],
+   "followups": [
+    "Determine dT/dP by calorimetry and isometric stroke measurements on a main-chain and a side-chain LCE between 0.1 and 100 MPa.",
+    "Does the pressure-induced modulus rise [1] trade off against the transition shift in the same bistable element, and which dominates snapping velocity?",
+    "Can a thermobaric controller that shifts the heating set point with measured depth restore stroke in a deep-sea LCE swimmer?",
+    "Do hydrogels and other solvent-swollen soft actuators show a pressure-dependent volume-phase transition in the same direction?"
+   ],
+   "data_sources": [
+    "Pressure–volume–temperature and calorimetry data for LCE samples (to be deposited; no public pressure-calorimetry dataset for LCEs yet)",
+    "Field logs from the deep-sea deployments of the 16 g actuator [1] and the snailfish robot [2] (depth, pressure, actuation frequency)",
+    "Zenodo and figshare archives of the cited LCE actuator studies [3,4,7] for temperature–stroke curves"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "soft robotics",
+    "liquid crystal elastomers",
+    "deep-sea robotics",
+    "thermodynamics",
+    "actuators"
+   ],
+   "bridge": "Biomedicine: hydrostatic-pressure reprogramming of cell mechanosensing",
+   "related": [
+    "MAT-48-03",
+    "MAT-48-09"
+   ]
+  },
+  {
+   "id": "MAT-48-03",
+   "refs": [
+    "X18941",
+    "P01762",
+    "T00059",
+    "X20403",
+    "X17851",
+    "E01037"
+   ],
+   "title": "Soft-body computing peaks when viscoelastic relaxation time matches the task timescale",
+   "card_short": "Match body relaxation to task timescale",
+   "card_text": "A soft body computes through its own deformation, and its memory comes from viscoelasticity. Its usable computational capacity should peak when the body's relaxation time is close to the task timescale and fall when the body is too elastic or too sluggish; heating or pre-stressing could then retune it for a new task.",
+   "significance_if_true": "Soft robots are often said to compute with their bodies, but the claim is rarely given a capacity that can be measured. If the computational capacity of a soft body follows the same memory–nonlinearity trade-off as physical reservoirs, then morphology is not enough: the same body will be good or bad at a task depending on its temperature, pre-stress and age. This would give soft-robot designers a measurable target, tell them when to add electronics rather than rely on body dynamics, and suggest that one soft machine can be reprogrammed for different sensing tasks without changing its shape.",
+   "conjecture": "For a soft body with linear readout, information-processing capacity for a task is non-monotonic in the ratio of its dominant viscoelastic relaxation time to the task timescale: it peaks near a ratio of one and falls on both sides. Bodies that are too elastic or too sluggish can be retuned to peak capacity by changing temperature or pre-stress, without changing morphology.",
+   "summary": "Soft robots are argued to exploit embodied computation: the octopus distributes control across its arms and suckers [6], suction cups with local fluidic circuitry perform low-level grasping and report contact, medium, roughness and pulling force through their pressure response [4], and electronics-free LCE modules implement logic without a microcontroller [5]. A whisker-like electronic brush shows the principle in an engineered sensor: four pressure sensors plus reservoir computing extract direction, speed, force and slip from whisker dynamics [1]. Physical reservoir computing shows that capacity is not fixed: in chiral magnets, moving through a thermodynamic phase space reconfigures the reservoir for different tasks [2], and living bacterial reservoirs link phenotypic diversity to computational capacity [3]. What is new here is to treat the soft body itself as a reservoir whose memory time is a controllable parameter. Viscoelasticity gives a spectrum of relaxation times; linear readout can use history only within the fading-memory window. Too little memory and the body cannot integrate past contacts; too much and responses overlap, washing out the nonlinear mixing that separates inputs. Hence an optimum where body relaxation and task timescale coincide. Confirm by driving a soft actuator or whisker array with input streams of varying temporal structure at several temperatures and measuring total information processing capacity; an inverted-U across temperature that shifts with task timescale would support the claim.",
+   "evidence": [
+    {
+     "heading": "Bodies that already compute",
+     "text": "Octopus motor control is distributed over a body with effectively infinite degrees of freedom, with higher centres coordinating limbs without body-part maps [6]. In a soft robotic implementation, coupling suction flow to local fluidic circuitry produced gentle grasping, adaptive curling and encapsulation of unknown geometries, and decoding one suction cup's pressure response classified contact, medium and surface roughness and predicted pulling force [4]. Electronics-free modules regulated by liquid-crystal elastomers sensed light, heat and solvents and executed multi-event logical responses [5]. These systems show computation in the body but do not specify how much of it there is or when it is maximal."
+    },
+    {
+     "heading": "Reservoirs whose capacity can be re-tuned",
+     "text": "An electronic brush of whiskers with four embedded pressure sensors, read out by reservoir computing, recovered direction, speed, force and slip of whisker motion, a task in which the body's own dynamics supply the memory [1]. In chiral magnets such as Cu2OSeO3, changing the thermodynamic phase (skyrmion, conical, helical) reconfigures the spin-wave reservoir for different tasks, an explicit demonstration that physical reservoir capacity is tunable [2]. Living E. coli acting as a reservoir classified plasma samples by later disease severity, and changing nutrient media encoded nonlinear transformations that outperformed linear regression, support vector machines and multilayer perceptrons [3]."
+    },
+    {
+     "heading": "Why the optimum should be an inverted-U",
+     "text": "Linear readout can exploit only fading memory: inputs older than the body's relaxation time are no longer recoverable, so a body that relaxes much faster than the task samples the input too briefly to integrate it. A body that relaxes much more slowly filters the input, so successive events overlap and the transient nonlinear mixing that separates classes is lost. Reservoir capacity is therefore shared between memory and nonlinearity rather than maximised by adding either, and reconfiguring the phase space is exactly what the magnet study exploits [2]. Because viscoelastic relaxation times shift strongly with temperature and pre-stress, the same morphology should span both failure modes, making the predicted peak directly observable."
+    }
+   ],
+   "limitations": [
+    "The dominant relaxation time of an LCE or hydrogel is itself temperature-dependent and non-Arrhenius near a phase transition, so a capacity peak in temperature could reflect loss of actuation stroke rather than reservoir quality.",
+    "Linear readout capacity metrics assume the body is stationary; drift, hysteresis and fatigue change the reservoir on the timescale of testing.",
+    "A body can appear to have capacity because the readout taps temperature-dependent sensor gain rather than body dynamics; use fixed readout electronics and randomised input order.",
+    "Whisker and suction experiments embed their own sensors and readouts [1,4], so the body-only contribution may be small relative to transducer nonlinearity.",
+    "Bacterial and magnetic reservoirs [2,3] obey different memory mechanisms, which limits the analogy to viscoelastic bodies."
+   ],
+   "followups": [
+    "Measure total information processing capacity of a soft actuator driven by input streams of varying timescale at 20–80 C; does the peak track the viscoelastic relaxation frequency?",
+    "Does fatigue-induced softening shift the peak, so that an aged body needs a different operating temperature?",
+    "Can a soft robot switch between contact classification and slip detection on the fly by changing its pre-stress [2] rather than retraining?",
+    "What is the minimum number of pressure channels needed to reach the capacity predicted for the body itself [1,4]?"
+   ],
+   "data_sources": [
+    "Open dataset to be deposited: input–output time series of soft actuators under band-limited noise and pulse streams for capacity calculation",
+    "Repositories accompanying the electronic brush [1] and suction intelligence [4] studies for sensor time series",
+    "Bacterial growth response datasets from [3] as an out-of-domain comparison of capacity metrics"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "soft robotics",
+    "physical reservoir computing",
+    "embodied intelligence",
+    "viscoelasticity",
+    "morphological computation"
+   ],
+   "bridge": "Neuromorphic computing: physical reservoir computing and fading-memory capacity",
+   "related": [
+    "MAT-48-02",
+    "MAT-48-07"
+   ]
+  },
+  {
+   "id": "MAT-48-04",
+   "refs": [
+    "X10261",
+    "X20393",
+    "X06046",
+    "X12323",
+    "X20293",
+    "X04659",
+    "X20286"
+   ],
+   "title": "Visuomotor Jacobian fields of soft robots drift with material wear; a slow state variable restores control",
+   "card_short": "Soft-robot Jacobian fields drift with wear",
+   "card_text": "Controllers learned by watching a soft robot assume its body responds the same way each time, but cycling, healing and fatigue change that response. If the drift is low-dimensional, tracking a slow material-state variable should preserve control accuracy after wear.",
+   "significance_if_true": "Vision-based self-models let a camera and a neural network control soft, multi-material robots without knowing their physics. Their hidden assumption is stationarity: a body that softens, heals or creeps under load no longer matches the learned model, and the failure appears as a sudden loss of accuracy rather than as a diagnosable fault. If material drift is a low-dimensional, observable process, it can be treated as a hidden state, so soft robots keep calibrated controllers for many more cycles and use control residuals as a health signal. That would join soft-robot control with structural fatigue management, which today are separate fields.",
+   "conjecture": "In soft robots under cyclic actuation, the visuomotor Jacobian field drifts over cycles along a low-dimensional manifold (one or two slow material-state variables shared across poses) readable from prediction residuals; a controller augmented with this latent keeps its pre-drift accuracy after wear, while a stationary Jacobian model degrades progressively and its residual predicts remaining life.",
+   "summary": "Deep networks can map a single camera's video of a robot to its visuomotor Jacobian field, the sensitivity of every visible point to every actuator, and thereby control manipulators with different materials and actuation from only random commands [1]. The same idea, applied at the contact, estimates force from the elastic deformation of a compliant hand seen by a wrist camera [2]. These methods make soft hardware controllable without a physics model, but they assume the body–actuator map is fixed; the original authors note that biologically inspired robots may change their material properties with use [1]. There are three known sources of such change: viscoelastic creep and hysteresis during actuation, cyclic fatigue with threshold-governed crack growth [4], and repair events that restore strength locally in healable elastomers [6] or isolate damage in dielectric elastomer actuators [7]. Meanwhile, legged robots already adapt control online by inferring latent terrain properties from interaction [5], and strain sensors can survive 100,000 cycles [3]. The new step is to treat the body as one of those unknown environments: to co-estimate a slow material state alongside pose. Confirm by measuring the Jacobian field of a soft actuator at intervals through thousands of cycles, asking whether its drift lies on a low-dimensional manifold, and whether the residual predicts the remaining cycles to failure.",
+   "evidence": [
+    {
+     "heading": "Model-free control of soft bodies from video",
+     "text": "The visuomotor Jacobian field is learned by deep networks from a single camera by observing the execution of random commands, without expert intervention, and recovers the causal dynamic structure of each robot; it allowed accurate closed-loop control of manipulators differing in actuation, materials, fabrication and cost [1]. The authors list the absence of sensing and the possibility that material properties change with use as open challenges [1]. A related vision-based estimator predicts contact force from the elastic deformation of a compliant hand using a wrist camera [2], and likewise reads the body's instantaneous state as a proxy for force."
+    },
+    {
+     "heading": "Three mechanisms that move the body's map",
+     "text": "Viscoelastic polymers such as the carboxyl polyurethane dielectric elastomer of [6] are dissipative and healable: near-infrared heating heals it while retaining high toughness, and photothermal effects modulate its modulus, lowering the driving field. Cyclic crack growth in rubbers is governed by a fatigue threshold, raised from about 100 J m-2 in particle-reinforced rubber to about 1000 J m-2 by multiscale stress deconcentration [4]. Damage can also reset locally: dielectric elastomer actuators tolerate more than 100 punctures while keeping bandwidth above 400 Hz, and laser isolation recovers devices after breakdown [7]. Each is expected to change the sensitivity of deformation to actuator input."
+    },
+    {
+     "heading": "Latent inference already exists in adjacent systems",
+     "text": "A reinforcement-learning controller for a quadruped on deformable terrain implicitly identified terrain properties while feeling the terrain and used the identified parameters to boost locomotion, running at 3.03 m s-1 on soft beach sand [5]. Crack-array strain sensors remained responsive after 100,000 intermittent loading cycles and at 0–23 Hz, supporting trajectory prediction with under 4% error on an origami robot [3]. Together these show that online latent identification and long-lived sensing are each feasible; combining them to track the robot's own material state is what has not been done."
+    }
+   ],
+   "limitations": [
+    "A camera sees only visible surface points; internal creep of an actuator hidden inside the body may not project onto the Jacobian field, so drift could be underestimated.",
+    "Apparent drift may come from camera pose or lighting changes rather than the material; use fixed cameras and randomised commanded sequences.",
+    "Training data collected by random commands at the start may not excite the poses where drift matters most, so the latent may fail to extrapolate.",
+    "If wear is dominated by rare discrete events (puncture, tear, repair [6,7]) rather than continuous creep, a slow continuous latent will mispredict abrupt changes.",
+    "Low-dimensional drift in a single actuator may not generalise across actuators or materials, since fatigue thresholds depend on network architecture [4]."
+   ],
+   "followups": [
+    "Does the residual of a learned Jacobian field predict remaining cycles to failure better than actuator current or temperature?",
+    "How many latent dimensions are needed to span drift across creep, healing and puncture-repair events?",
+    "Can a controller trained on an aged robot be transferred to a new one by inverting the inferred material-state map?",
+    "Would an explicit fatigue-threshold model [4] combined with the learned field outperform a purely data-driven latent?"
+   ],
+   "data_sources": [
+    "Video and command logs accompanying the Jacobian-field study [1] and the compliant-hand force estimator [2] where released",
+    "Cycling data of crack-array strain sensors [3] (100,000-cycle recordings) if released",
+    "New dataset to be shared: multi-hour video, command and force logs of soft actuators from pristine state to failure"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "soft robotics",
+    "robot learning",
+    "visuomotor control",
+    "fatigue",
+    "self-model"
+   ],
+   "bridge": "Structural health monitoring: model-residual drift as a damage indicator",
+   "related": [
+    "MAT-48-01",
+    "MAT-48-03"
+   ]
+  },
+  {
+   "id": "MAT-48-05",
+   "refs": [
+    "P01359",
+    "P01590",
+    "X15667",
+    "X17335",
+    "X16194",
+    "X20409",
+    "K00207"
+   ],
+   "title": "Non-reciprocal shear-jammed soft solids turn a single reciprocal actuator into directed locomotion",
+   "card_short": "Non-reciprocal soft solids give net motion",
+   "card_text": "Soft swimmers need two actuators or friction asymmetry to convert back-and-forth motion into net travel. Shear-jammed elastomer composites are mechanically non-reciprocal; if this asymmetry survives cyclic loading, one reciprocating actuator could give net locomotion in fluids and on frictional or granular ground.",
+   "significance_if_true": "Almost every small soft swimmer and crawler earns its directed motion from either a second, out-of-phase control channel or from asymmetric friction. Both add complexity at exactly the scale where it is hardest to build. Continuum soft solids whose response differs between forward and reverse deformation would move the asymmetry into the material itself, so that a single reciprocating input produces net displacement, including where the scallop theorem forbids it for reciprocal swimmers. If this holds, actuator count and control bandwidth become design choices rather than necessities, and non-reciprocal composites join anisotropy and bistability as a route to autonomous soft motion.",
+   "conjecture": "A soft composite with a shear-jammed filler network retains direction-dependent stiffness and friction under repeated large-strain cycling; driven by a single reciprocal actuator, a body made of or coated with it shows nonzero net displacement per cycle whose sign reverses when the jammed axis is inverted, scaling with the measured asymmetry ratio and vanishing when the network is de-jammed by heat or pre-shear.",
+   "summary": "Soft robots achieve directed locomotion in fluids and on substrates through symmetry breaking: sheet-shaped millirobots switch among rolling, undulatory crawling, undulatory swimming and helical surface crawling depending on the confined fluid-filled environment [3]; a caterpillar-like LCE bimorph crawls bidirectionally because friction differs at its two ends [4]; and a light-fuelled LCE torus moves by zero-elastic-energy modes whose direction is set by friction or drag and can swim in the Stokes regime [2]. Micro-scale magnetic robots add remote actuation [5] and bistable snapping stores elastic energy for fast motion [6]. All of these break symmetry through geometry, friction contrast, an external field gradient or a second actuator. Separately, materials physics has produced continuum soft solids with intrinsic non-reciprocal mechanics: shear jamming of an inclusion network inside an elastic matrix gives tunable, direction-dependent asymmetry in shear and normal responses and asymmetric spatiotemporal control over motion transmission, programmable further by magnetic profiles [1]. The untested link is that such a solid inside a robot converts a reciprocal actuator cycle into net work against a viscous or frictional environment. Confirm by embedding a shear-jammed composite in a one-actuator swimmer or crawler and measuring displacement per cycle as a function of the asymmetry ratio and cycling history.",
+   "evidence": [
+    {
+     "heading": "Symmetry breaking in soft locomotion today",
+     "text": "Sheet-shaped soft millirobots achieved rolling, undulatory crawling, undulatory swimming and helical surface crawling in fluid-filled confined spaces by switching control strategies with the environment [3]. A caterpillar-inspired crawler based on a liquid-crystal-elastomer bimorph with patterned silver-nanowire heaters moved bidirectionally through friction competition between its front and rear ends [4]. A light-fuelled LCE torus sustains locomotion through zero-elastic-energy modes, with direction controlled optically through friction or drag, and swims in the Stokes regime [2]. In each case symmetry is broken by geometry, friction contrast or external control fields."
+    },
+    {
+     "heading": "Intrinsic non-reciprocity in soft composite solids",
+     "text": "Non-reciprocal mechanics, meaning asymmetric responses to opposing mechanical stimuli, had required intricate structural nonlinearities in metamaterials. In soft composite solids it was engineered from the shear jamming transition of granular inclusions: by controlling the interplay between inclusion contact networks and matrix elasticity, the authors obtained tunable, direction-dependent asymmetry in both shear and normal responses and, with responsive magnetic profiles, programmable asymmetric spatiotemporal control over motion transmission [1]. The asymmetry was demonstrated for transmission of motion within the material, not yet for self-propulsion of a robot."
+    },
+    {
+     "heading": "Where a single actuator should suffice",
+     "text": "Magnetic millirobots and bistable soft actuators show how many soft machines are driven: a cylindrical magnetic millirobot is pulled by field gradients of about 7 T m-1 inside soft tissue [5], a 16 g deep-sea actuator uses bistable chiral metamaterials and shape-memory alloys to snap between states [6], and printed ferromagnetic domains in an elastomer composite, aligned at the nozzle during direct ink writing, gave fast magnetic transformations between complex 3D shapes [7]. These drivers are reciprocal or one-dimensional at the robot scale, so net travel currently comes from external field steering or structural asymmetry rather than from the material."
+    }
+   ],
+   "limitations": [
+    "Shear jamming depends on inclusion contact networks that may slip, age or de-jam under the cyclic strains a locomotor must apply, so the asymmetry may decay within a few cycles.",
+    "In Stokes flow a purely reciprocal cycle yields zero net displacement by kinematic reversibility regardless of material asymmetry, unless the same input produces different shapes in the two directions or the deformation couples nonlinearly to the fluid (free surface, confinement, non-Newtonian rheology); the claim is most at risk for small-amplitude swimmers.",
+    "The measured asymmetry could be a viscoelastic transient of the first cycle rather than a steady-state property, giving no sustained locomotion.",
+    "Direction-dependent friction against a substrate could come from surface patterning rather than bulk non-reciprocity, making the material claim untestable without swapping contact surfaces.",
+    "The inclusions that produce shear jamming may be too large or too stiff to embed in milli-scale fluidic robots such as those in [3]."
+   ],
+   "followups": [
+    "Can a one-actuator crawler made of or coated with a shear-jammed composite move under a single sinusoidal input, and does displacement per cycle scale with the measured shear asymmetry?",
+    "How many cycles does the non-reciprocal response survive, and does de-jamming by heating and re-jamming restore it?",
+    "Does the effect hold in a confined, fluid-filled channel where symmetry breaking is already known to change locomotion mode [3]?",
+    "Can magnetic programming [1,7] write different jammed axes into one body, creating a soft robot whose direction is set by material pattern from one input?"
+   ],
+   "data_sources": [
+    "Mechanical test data for shear-jammed soft composites (stress–strain in forward and reverse shear and normal loading) to be deposited with the study",
+    "Locomotion kinematics from the cited soft swimmers and crawlers [2,3,4] (supplementary datasets and videos) for comparison of displacement per cycle",
+    "Open granular-rheology datasets on jamming and contact networks (for example Zenodo deposits) for inclusion network parameters"
+   ],
+   "approach": "both",
+   "difficulty": "high",
+   "topics": [
+    "soft robotics",
+    "non-reciprocal mechanics",
+    "shear jamming",
+    "locomotion",
+    "metamaterials"
+   ],
+   "bridge": "Granular physics: shear-jamming transition and contact networks in soft composites",
+   "related": [
+    "MAT-48-03",
+    "MAT-48-08"
+   ]
+  },
+  {
+   "id": "MAT-48-06",
+   "refs": [
+    "T00701",
+    "X18970",
+    "X19415",
+    "X15667",
+    "X16194",
+    "X16999"
+   ],
+   "title": "Endovascular cilia robots that restore wall shear stress should reprogram endothelium, not only clear clot",
+   "card_short": "Restored wall shear reprograms endothelium",
+   "card_text": "Cilia-driven endovascular soft robots restore flow in occluded vessels. Because endothelial cells decode wall shear stress into distinct artery-remodelling states, restored flow should also switch the vessel wall from a low-shear, disease-prone programme toward a physiological one.",
+   "significance_if_true": "Endovascular soft robots are judged by how well they restore flow, dissolve clot and deliver drug. The vessel wall itself is a shear-sensing organ: different shear regimes push endothelial cells into programmes that thicken, stabilise or destabilise arteries. If locally restored flow also re-sets that programme, a mechanical device becomes a mechanotherapeutic one, and the durability of benefit (restenosis, remodelling) should depend on the shear waveform the robot imposes, not only on the lumen it reopens. This changes how such robots would be evaluated: endothelial state would become an endpoint alongside flow and clot burden, and the cilia waveform could be tuned for the biology it induces.",
+   "conjecture": "Restoring physiological laminar wall shear with a cilia-based endovascular soft robot shifts endothelial state away from the low-shear remodelling programme toward the physiological-shear state, and the shift persists after device withdrawal, giving less inward remodelling or restenosis than recanalisation that restores bulk flow with turbulent or low shear; effect size scales with delivered wall shear stress.",
+   "summary": "Endovascular soft robots now do more than navigate: a miniature magnetic robot carrying a cilia carpet that produces metachronal waves decouples positioning from flow regulation, restores flow in occluded branches, improves drug transport, accelerates clot dissolution with less residual obstruction and shortens recanalisation time in phantoms and large-animal studies [1]. Its design target is haemodynamic: local flow. Yet the cells lining the vessel interpret the same flow signal. Using cell-state transition analysis on endothelial transcriptomes, researchers mapped low, physiological, high and oscillatory shear stress to inward remodelling, stabilisation, outward remodelling and disease susceptibility, and identified endothelial CDK2 as a causal regulator: physiological shear activated CDK2 and late G1 arrest, and endothelial deletion of CDK2 caused inward artery remodelling, pulmonary and systemic hypertension and accelerated atherosclerosis in mice [2]. Mechanosensing is also state-dependent: sustained hydrostatic pressure resets how cells read stiffness and fluid forces, with effects that persist for days [3]. The untested synthesis is that a flow-restoring soft robot acts on this shear-decoding machinery whenever it is deployed, so its cilia waveform is a biological parameter. Confirm by measuring endothelial state markers and vessel remodelling after robot-assisted flow restoration versus matched recanalisation in large animals, and after device removal.",
+   "evidence": [
+    {
+     "heading": "A soft robot that prescribes local flow",
+     "text": "Cilia carpets driven by a magnetic body generate metachronal waves that drive fluid flow. Navigation and flow regulation were decoupled so the robot can be positioned at a target site and then locally enhance flow. In vessel phantoms under biologically relevant conditions and in large-animal studies, the system restored flow in occluded branches, improved delivery of therapeutic agents, accelerated clot dissolution with reduced residual obstruction and shortened recanalisation time [1]. Flow amplitude, frequency and waveform are set by the cilia carpet structure, which makes the local shear environment an adjustable output of the device."
+    },
+    {
+     "heading": "Endothelium decodes shear stress into artery fate",
+     "text": "cSTAR analysis of endothelial transcriptomic states under low, physiological, high and oscillatory shear stress linked these regimes to inward remodelling, stabilisation, outward remodelling and disease susceptibility respectively. Physiological shear activated CDK2 and induced late G1 cell-cycle arrest; in mice, endothelial deletion of CDK2 triggered inward artery remodelling, pulmonary and systemic hypertension and accelerated atherosclerosis, identifying cell-cycle regulation as a key determinant of flow-dependent artery remodelling [2]. The identity of the shear stimulus, not only the presence of flow, therefore determines the biological response of the wall."
+    },
+    {
+     "heading": "Why the benefit could outlast the device",
+     "text": "Prolonged elevated hydrostatic pressure reduced the sensitivity of migrating cells to substrate stiffness, viscosity and fluid forces through down-regulation of Rho/MRTF/SRF, and the change persisted for days after the pressure was removed: cells retained a memory of the mechanical cue [3]. Soft millirobots of comparable scale already negotiate fluid-filled confined spaces and tortuous channels [4], magnetic navigation inside tissue uses field gradients of about 7 T m-1 [5], and ferrofluid robots reconfigure their scale to pass sharply variable spaces [6]. Mechanical cues can thus leave lasting cell-state memories, the route by which a transient robot intervention could produce durable vascular change."
+    }
+   ],
+   "limitations": [
+    "Any benefit beyond clot removal could come simply from reperfusion, not from the specific shear waveform; the comparison must match flow rate and oxygen delivery between arms.",
+    "Cilia-driven flow is likely pulsatile and locally disturbed, and oscillatory or disturbed shear is itself a disease-susceptibility regime in [2], so the robot could push the wall the wrong way.",
+    "Thrombus, drug and device materials expose endothelium to inflammatory and chemical signals that may dominate over the shear programme.",
+    "The cSTAR-derived CDK2 mechanism was established in cell culture and in mice with endothelial deletion; the magnitude of a shear-driven shift in large-animal or human arteries is unknown.",
+    "Persistence after withdrawal was shown for hydrostatic pressure in migrating cells [3], not for shear in endothelium; endothelial memory of shear may be short-lived."
+   ],
+   "followups": [
+    "Does the cilia waveform (frequency, wavelength, symmetry) change the endothelial state programme independently of the mean flow rate?",
+    "Can a robot tuned to physiological laminar shear reduce restenosis compared with a robot tuned only for maximum flow restoration in a large-animal model?",
+    "Which shear regime does the cilia robot actually produce near the wall, and does it avoid the oscillatory regime associated with disease susceptibility [2]?",
+    "Are there circulating or transcriptional endothelial markers of shear state that could serve as an early readout in first-in-human studies?"
+   ],
+   "data_sources": [
+    "Endothelial transcriptome datasets of shear-stress states used in the cSTAR analysis [2] and the public drug-treatment endothelial database it combined with",
+    "Large-animal haemodynamic and histological data from the endovascular soft robot study [1] (flow rates, residual obstruction, recanalisation times)",
+    "Public GEO and ArrayExpress series on laminar versus oscillatory shear in endothelial cells for comparison",
+    "Cilia-carpet design parameters and flow fields from [1] to map device settings onto wall shear stress"
+   ],
+   "approach": "wet",
+   "difficulty": "high",
+   "topics": [
+    "soft robotics",
+    "endovascular robots",
+    "endothelial mechanobiology",
+    "wall shear stress",
+    "vascular remodelling"
+   ],
+   "bridge": "Vascular mechanobiology: endothelial decoding of wall shear into artery states",
+   "related": [
+    "MAT-48-02",
+    "MAT-48-07"
+   ]
+  },
+  {
+   "id": "MAT-48-07",
+   "refs": [
+    "T02499",
+    "T02600",
+    "X10261",
+    "X20403",
+    "X20009",
+    "X20509"
+   ],
+   "title": "LLM-driven robots on soft bodies fail from missing body-state tokens, not from weak reasoning",
+   "card_short": "Body state, not scale, limits soft-robot agents",
+   "card_text": "Large language models can plan for robots when given retrieval memory and sensor feedback. On soft robots, success should depend less on the model's size than on whether the planner receives a compact, faithful readout of the body's own state and deformation; without it, bigger models should not help.",
+   "significance_if_true": "Embodied large language models and general-purpose agents are now being put in charge of robots and scientific instruments, promising long-horizon autonomy in unpredictable settings. Soft robots are the hardest embodiment for them: the body has no joint encoders, deforms continuously and changes with use. If their failure is an information problem rather than a reasoning problem, it has a measurable fix: decode body state from dynamics the body already has and hand the planner a compact token stream. This would redirect effort from ever-larger models toward body-state observability and would set a quantitative criterion for when an embodied agent can be trusted on a deformable body.",
+   "conjecture": "For LLM agents controlling soft robots on multi-step deformable-object tasks, success tracks the mutual information between the planner's input tokens and the robot's true body state (pose, contact, strain) more than language-model scale: scaling the model without body-state tokens gives no reliable gain, whereas adding a low-dimensional body-state readout decoded from soft-body dynamics yields a step change.",
+   "summary": "Embodied large language models now plan long-horizon robot tasks in unpredictable settings: ELLMER couples GPT-4 with a retrieval-augmented generation infrastructure, extracting contextually relevant examples from a knowledge base to produce action plans that incorporate force and visual feedback [1]. The same idea has been extended to scientific instruments, where an embodied-intelligence microscope is modelled as a semi-autonomous robot and general-purpose AI models are translated into hardware control and data-acquisition workflows [2]. For rigid robots this works because state is explicit: joint angles, gripper status, force readings. Soft robots lack joint encoders, and presenting a soft robot to a planner is hard because its state is high-dimensional and distributed. Three recent results show this state is nonetheless recoverable in compact form: deep networks infer visuomotor Jacobian fields from a single camera and random commands [3]; fluidic circuitry inside octopus-inspired suction cups computes locally and sends minimal information upward, while a single pressure trace is decoded into contact, medium, roughness and pulling force [4]; integrated soft robots carry embedded vision and tactile sensing [5]. Developmental work with a playing robot in a crib extends the infant mobile paradigm of sensorimotor contingency learning, the link between an action and its sensory effect [6]. The hypothesis is that this link is the bottleneck for embodied agents on soft bodies. Confirm by crossing model scale with presence or absence of decoded body-state tokens on a fixed soft-robot benchmark and relating success to estimated mutual information.",
+   "evidence": [
+    {
+     "heading": "What embodied AI planners receive today",
+     "text": "ELLMER employs GPT-4 with retrieval-augmented generation to draw contextually relevant examples from a knowledge base and produce action plans that incorporate force and visual feedback, enabling an embodied robot to complete long-horizon tasks in unpredictable settings [1]. An embodied-intelligence microscope system models the microscope as a semi-autonomous robot and translates the reasoning of general-purpose AI models into hardware control and data-acquisition workflows [2]. In both cases the interface between planner and body is a small set of discrete commands and feedback signals; the planner reasons over that interface, not over the body itself."
+    },
+    {
+     "heading": "Soft bodies hide their state but leak it to dynamics",
+     "text": "A deep network mapping a single camera video stream to a visuomotor Jacobian field controls diverse soft and multi-material manipulators without assumptions about materials or sensing, trained only by observing random commands [3]. Octopus-inspired suction intelligence keeps most computation in local fluidic circuitry and sends minimal information upward, yet decoding a suction cup's pressure response classifies contact, medium and roughness and predicts pulling force [4]. BeetleBot integrates electrothermal LCE muscles, embedded vision and tactile sensors and a wearable strain-sensing patch for gesture-based interaction [5]. Soft bodies thus emit signals from which a compact state vector can be computed."
+    },
+    {
+     "heading": "The missing action–effect link",
+     "text": "Sensorimotor contingency learning, the link between an action and its sensory effect, is classically studied in developmental psychology with the mobile paradigm, in which infants learn that a limb's movement moves a connected mobile; a playing robot in a crib has been used to extend this paradigm [6]. An LLM planner given only language and intermittent visual feedback has no such learned contingency for a deforming body: it cannot know which of its commands produced which deformation. If success is governed by the information the planner holds about body state, experiments that vary only model scale should leave success on soft-body tasks flat, while experiments that add decoded body state should improve it."
+    }
+   ],
+   "limitations": [
+    "Mutual information between tokens and body state is not sufficient for success if the planner cannot use the information; the prediction could fail through credit assignment rather than observability.",
+    "Benchmarks for soft-robot manipulation are immature, so a null result with larger models may reflect task design or prompt format rather than true scale insensitivity.",
+    "ELLMER-style systems already include force and visual feedback [1]; the test is informative only if the baseline planner receives the same raw signals and only the body-state tokenisation varies.",
+    "Body-state decoding from pressure or video is itself error-prone and may be the real bottleneck, in which case a low-dimensional readout would not suffice.",
+    "Generalisation from one platform, such as a suction gripper [4] or an integrated crawler [5], to other soft embodiments is untested."
+   ],
+   "followups": [
+    "On a fixed soft manipulator benchmark, does success scale with model size, with body-state tokens, or only with their interaction?",
+    "What is the minimal body-state vector (dimension and variables) that recovers most of the achievable success?",
+    "Can the planner learn the action–effect contingency itself, in a mobile-paradigm-like way [6], from decoded body state and so need fewer retrieval examples?",
+    "Does the same information argument hold for rigid robots with occluded state, such as legged robots on compliant terrain?"
+   ],
+   "data_sources": [
+    "Benchmark trajectories and prompts from the ELLMER study [1] where archived",
+    "Video and random-command logs from the Jacobian-field study [3] for computing visuomotor state estimates",
+    "Suction pressure time series from the suction intelligence study [4]",
+    "Simulated soft-body manipulation benchmarks (for example SoftGym or DaXBench) as a controlled test bed; no single public standard exists yet"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "soft robotics",
+    "embodied AI",
+    "large language models",
+    "robot learning",
+    "sensorimotor contingency"
+   ],
+   "bridge": "Brain, Mind & Behaviour: sensorimotor contingency learning and body schema",
+   "related": [
+    "MAT-48-03",
+    "MAT-48-06"
+   ]
+  },
+  {
+   "id": "MAT-48-08",
+   "refs": [
+    "X20293",
+    "X20231",
+    "T02453",
+    "X26114",
+    "X20391",
+    "X20393"
+   ],
+   "title": "Proprioceptive terrain identification peaks when leg stiffness matches ground stiffness",
+   "card_short": "Match leg stiffness to terrain for sensing",
+   "card_text": "Legged robots can identify soft terrain by feeling it during stance, but not if their legs are much stiffer than the ground: every surface then feels rigid. Identification should be best when leg stiffness is close to ground stiffness, making compliance matching a design rule for sand, snow and mud.",
+   "significance_if_true": "Robots are increasingly expected to run on sand, snow, mud and leaf litter, where cameras mislead and the ground gives way. Learning-based controllers already identify terrain properties from foot contact, yet why that works on some grounds and not others is unclear. If identifiability is bounded by the ratio of leg to ground stiffness, then locomotion performance on deformable terrain is set by a mechanical design choice, not only by training data or perception. This gives a predictive rule for matching leg compliance to the terrain a robot will meet, explains the boundary between proprioceptive and exteroceptive terrain sensing, and links the compliance that generates natural gaits to the compliance that makes the ground readable.",
+   "conjecture": "For a legged robot estimating terrain stiffness from proprioception, accuracy is non-monotonic in the ratio of leg series stiffness to ground stiffness, peaking when the two are comparable; legs much stiffer than the ground cannot discriminate among soft terrains (sand, snow, mud) proprioceptively, and accuracy is restored by softening the distal leg to match the terrain.",
+   "summary": "Legged robots must adapt to ground that deforms underfoot. Simulation-based reinforcement learning with a granular-media model spanning beach sand to hard asphalt, plus a controller that implicitly identifies terrain properties while feeling the terrain, let a quadruped run at 3.03 m s-1 on soft sand with its feet buried and generalise to vinyl tile, athletic track, grass and an air mattress [1]. Vision-first locomotion is complementary and fragile in other ways: snow, vegetation and water can appear as obstacles or disappear because of high reflectance, and depth perception degrades in poor lighting [2]. Compliant bodies blur the line between structure and control: a highly compliant quadruped's six nonlinear normal modes each develop into a distinct gait [3], and variable-stiffness structures can change bending modulus by up to 53 times at up to 5 Hz [5]. Meanwhile, information theory shows that redundant legs alone can give reliable transport over noisy rugose terrain without any sensing [4]. The gap is that proprioceptive terrain identification is treated as a property of the controller. We argue it is bounded by mechanics: the foot's contact signal carries information about ground stiffness only if the leg's own series compliance is comparable to it. A stiff leg on sand behaves like a stiff leg on foam. Confirm by measuring stiffness-estimation error across terrains that bracket the leg stiffness, with legs of several compliances.",
+   "evidence": [
+    {
+     "heading": "Terrain identified by feeling the ground",
+     "text": "A reinforcement-learning controller trained with a versatile granular media model, parameterisable from very soft beach sand to hard asphalt, was paired with an adaptive control architecture that implicitly identified terrain properties as the robot felt the terrain and used them to boost locomotion. The quadruped ran at 3.03 m s-1 on soft beach sand with feet completely buried during stance and generalised to vinyl tile flooring, athletic track, grass and a soft air mattress [1]. Inference succeeds on these substrates, but the study does not establish which mechanical or sensory conditions make a terrain identifiable."
+    },
+    {
+     "heading": "Where exteroception and proprioception each fail",
+     "text": "Exteroceptive perception lets a robot see terrain before contact and adapt its gait ahead of time, yet snow, vegetation and water can visually appear as obstacles on which the robot cannot step, or be missing altogether because of high reflectance, and depth perception can degrade under difficult lighting [2]. These failure cases are exactly deformable or semi-transparent substrates. A proprioceptive channel whose gain is high on those substrates would therefore be complementary to vision rather than redundant with it, provided the body's mechanics allow the contact to be felt."
+    },
+    {
+     "heading": "Compliance as a tunable mechanical filter",
+     "text": "Compliant quadrupeds show that body elasticity organises behaviour: the highly compliant robot eBert displays six nonlinear normal modes, identified in theory, simulation and hardware, and black-box optimisation of step length turns each mode into a distinct gait whose speeds largely transfer to hardware [3]. Scale-inspired structures can vary apparent bending modulus up to 53 times and switch at up to 5 Hz [5]. Compliance also makes contact observable elsewhere, as when vision estimates contact force from the elastic deformation of a compliant hand [6]. At the same time, serial redundancy of legs can carry matter over noisy terrain without sensing at all [4], so sensing and body mechanics are partly substitutable."
+    }
+   ],
+   "limitations": [
+    "Terrain identification in [1] is implicit inside a neural policy, so error may reflect training distribution coverage rather than a mechanical information limit; a controlled estimator with fixed inputs is needed.",
+    "Foot impact and slip dynamics, not static stiffness, may dominate the contact signal; terrain damping and friction could confound the stiffness-ratio prediction.",
+    "Very soft legs may bottom out or buckle on hard ground, trading identifiability against locomotion speed and stability, so the predicted peak might be inaccessible in practice.",
+    "The comparison may be confounded by contact area and foot geometry, which change with leg stiffness and alter the stress transmitted to the ground.",
+    "Very soft terrain may be unidentifiable for any leg if the foot reaches an underlying hard layer; the depth of the deformable layer is an uncontrolled variable."
+   ],
+   "followups": [
+    "Measure estimation error for ground stiffness across a grid of leg compliances and terrains (foam, sand, snow simulants, rubber) at fixed foot shape and gait.",
+    "Does online adaptation of leg stiffness improve terrain identification and locomotion speed on the softest grounds relative to fixed-stiffness legs?",
+    "Can the nonlinear normal modes of a compliant quadruped [3] serve simultaneously as sensing channels for terrain?",
+    "When vision is unreliable [2], how much proprioceptive terrain resolution can redundant feet supply, and how does it trade against the redundancy benefit in [4]?"
+   ],
+   "data_sources": [
+    "Locomotion logs and terrain parameters from the deformable-terrain study [1] (Raibo experiments on sand, track, grass, air mattress)",
+    "Outdoor field datasets from the perceptive locomotion study [2] (quadruped runs in snow, vegetation and water)",
+    "Simulation environments and granular-media model parameters released with [1] for controlled leg-stiffness sweeps"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "legged locomotion",
+    "robot learning",
+    "terrain estimation",
+    "compliance",
+    "embodied intelligence"
+   ],
+   "bridge": "Comparative biomechanics: spring–mass running and terrain-matched leg stiffness",
+   "related": [
+    "MAT-48-04",
+    "MAT-48-05"
+   ]
+  },
+  {
+   "id": "MAT-48-09",
+   "refs": [
+    "X20286",
+    "X04659",
+    "X27277",
+    "X19238",
+    "K00182",
+    "X12323",
+    "X28409"
+   ],
+   "title": "Puncture-tolerant dielectric elastomer actuators fail at a percolation threshold of isolated electrode area",
+   "card_short": "Percolation sets puncture tolerance of DEAs",
+   "card_text": "Dielectric elastomer actuators survive many punctures because each breakdown locally isolates a small patch of electrode. Whether the device still works should depend on how much dead area accumulates and whether it disconnects a region, not on the number of punctures.",
+   "significance_if_true": "Dielectric elastomer actuators are muscle-like, fast and efficient, and their failure is dominated by local electrical breakdown that can spread to kill the whole device. If tolerance to breakdown is governed by the geometry of isolated dead area rather than by the number of defects, reliability becomes a percolation problem that can be designed: electrode segmentation, mesh topology and defect placement would set lifetime. That would let soft actuators be qualified statistically instead of evaluated anecdotally, and would give a principled trade-off between the active area an actuator devotes to force and the redundancy it devotes to survival.",
+   "conjecture": "A puncture-tolerant dielectric elastomer actuator loses performance at a percolation threshold in the fraction of self-cleared, isolated electrode area, not at a fixed defect count: failure occurs when isolated patches disconnect a load-bearing region, and partitioning the same area into more isolated segments raises tolerable puncture density as percolation theory predicts.",
+   "summary": "Dielectric elastomer actuators are muscle-like transducers used in aerial, terrestrial and aquatic soft robots, but they fail by local dielectric breakdown: a single weak point can cascade into global failure. One response is to design for graceful damage. Electroluminescent dielectric elastomer actuators were shown to endure more than 100 punctures while keeping bandwidth above 400 Hz and power density above 700 W kg-1; the electroluminescent layer visualised which electrode areas remained connected after damage, and laser-assisted repair isolated critical defects to recover performance, enough for an aerial robot to hover after critical actuator and wing damage [1]. A second response is material repair: liquid-metal nanoparticles in a carboxyl polyurethane sensitise a dielectric elastomer to light, allow healing to a toughness of 55 MJ m-3 and let photothermal heating modulate modulus and lower the driving field [2]. Meanwhile new processable dielectric elastomers and multilayering target the strain and processing limits of acrylic and silicone systems [3], and deformation-resilient flexible batteries in magnetically actuated robots show that power supplies face the same cyclic-damage concern [4]. The missing framework is statistical: punctures are random, and the question is when their accumulated isolation disconnects the electrode. Percolation theory says this happens at a critical area fraction set by geometry, not at a fixed count. Confirm by imaging connected electrode area with electroluminescent actuators [1] as a function of puncture density for electrodes of different segmentation, and comparing failure against the predicted threshold.",
+   "evidence": [
+    {
+     "heading": "Damage-tolerant dielectric elastomer actuators",
+     "text": "Dielectric elastomer actuators suffer local dielectric breakdowns that often cause global device failure, limiting performance, lifetime and size scalability. Electroluminescent versions were developed that endure more than 100 punctures while maintaining bandwidth above 400 Hz and power density above 700 W kg-1, and the light emission revealed electrode connectivity under damage. When severe breakdowns caused device failure, laser-assisted repair isolated the critical defects and recovered performance; an aerial robot with critical actuator and wing damage kept similar hovering accuracy [1]."
+    },
+    {
+     "heading": "Material routes to resilience",
+     "text": "Adding liquid metal nanoparticles to a carboxyl polyurethane elastomer gives a dielectric elastomer responsive to electric fields and near-infrared light; it can be healed under illumination while retaining a toughness of 55 MJ m-3, recycled, and photothermally softened to lower the field needed for actuation [2]. A processable high-performance dielectric elastomer and multilayering process targets the limits of acrylics, which require prestretching and lack processing flexibility, and of silicones, which produce lower strains [3]. Flexible batteries that keep capacity under deformation, with retention after 200 cycles improved under a magnetic field, extend the same resilience concern to power supplies of untethered soft robots [4]."
+    },
+    {
+     "heading": "Why geometry, not defect count, should govern failure",
+     "text": "Once a breakdown locally isolates a patch of electrode, the rest of the actuator remains active; the device fails when isolated patches coalesce into a barrier that disconnects a region carrying load. This is a percolation transition: failure is predicted at a critical fraction of isolated area that depends on lattice geometry and on whether defects are random or clustered, not on the number of punctures. The same shift from defect counting to network shielding raised rubber's fatigue threshold from about 100 J m-2 to about 1000 J m-2 [6], and polymers whose entanglements greatly outnumber cross-links gain toughness and fatigue resistance together [7]. Soft transducer materials have long been limited by weakness and permanent breakage [5]."
+    }
+   ],
+   "limitations": [
+    "Isolation may not be clean: a breakdown site can remain partly conductive and concentrate the field at its rim, so failure is driven by field enhancement rather than by area loss.",
+    "Punctures in [1] may have been benign and located in non-critical regions, so performance retention may not reflect a percolation threshold at all.",
+    "Laser-assisted repair [1] changes the geometry after the fact, mixing an active intervention with passive damage tolerance; the two protocols must be separated.",
+    "In thin membranes the load-bearing electrode region may be much smaller than the total active area, so percolation thresholds measured on coupon-scale films will not translate directly.",
+    "Self-healing dielectric elastomers [2] can recover from damage chemically, so a percolation limit is relevant only where healing is incomplete or too slow for the cycling rate."
+   ],
+   "followups": [
+    "Does endurance of electroluminescent dielectric elastomer actuators [1] scale with the connected-area fraction at failure across different electrode patterns?",
+    "Can electrode meshes or segmentations be designed so that the percolation threshold lies above the largest isolated area an actuator can tolerate electrically?",
+    "How does percolation-limited puncture tolerance trade against actuation force per unit area for a fixed footprint?",
+    "In healable dielectric elastomers [2], does healing reset the isolated-area fraction, and how many heal cycles occur before the percolation limit dominates?"
+   ],
+   "data_sources": [
+    "Electroluminescent images of electrode connectivity after punctures from the dielectric elastomer damage study [1]",
+    "Mechanical, healing and electrical cycling data of liquid-metal polyurethane dielectric elastomers from [2]",
+    "Battery cycling data for deformation-resilient cells from [4]",
+    "No standard public database of soft-actuator breakdown statistics exists; a minimal shared dataset would record puncture positions, connected area and failure for each test"
+   ],
+   "approach": "both",
+   "difficulty": "medium",
+   "topics": [
+    "soft robotics",
+    "dielectric elastomer actuators",
+    "reliability",
+    "percolation",
+    "damage tolerance"
+   ],
+   "bridge": "Statistical physics: percolation of randomly placed defects on a lattice",
+   "related": [
+    "MAT-48-01",
+    "MAT-48-04"
+   ]
+  }
+ ]
+}

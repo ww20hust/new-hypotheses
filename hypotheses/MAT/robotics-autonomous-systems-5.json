@@ -1,0 +1,546 @@
+{
+  "chapter": "robotics-autonomous-systems",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MAT-48-37",
+      "refs": [
+        "X20231",
+        "X20293",
+        "X20445",
+        "X20224",
+        "X12521",
+        "M03801"
+      ],
+      "title": "Efference-copy mismatch between commanded and seen motion is the earliest cue to yielding ground",
+      "card_short": "Efference copy for yielding terrain",
+      "card_text": "Legged controllers that predict camera-seen body motion from their own commands should treat the unexplained residual as the main sign that ground is yielding or slipping, detecting deformable terrain earlier than proprioception alone can.",
+      "significance_if_true": "Legged robots in the field must cross snow, sand, mud and vegetated ground whose appearance misleads cameras and whose yielding is felt only after a foot has already sunk. If the cheapest early signal is not a better terrain sensor but an internal comparison between what the controller commanded and what its own camera shows, perception and proprioception stop being separate pipelines and become one prediction-error channel. That would change how locomotion controllers are trained and evaluated, and would give field robots anticipation that survives dust, fog and poor light, where depth sensing degrades.",
+      "conjecture": "A legged controller that predicts camera-derived body motion from its own action history will detect yielding terrain such as sand, snow or moss before foot burial: the residual between commanded and observed motion rises at first loading of a compliant surface, precedes the proprioceptive compliance signal within a stance, and scales with surface compliance.",
+      "summary": "Legged robots now cross natural terrain by fusing exteroception with proprioception: an attention-based recurrent encoder lets a quadruped hike Alpine trails [1], a granular-media model lets a quadruped run on beach sand at 3.03 m/s even with feet buried during stance [2], and proprioception-conditioned attention maps focus on steppable footholds [3]. Yet vision is fragile exactly where ground yields: snow, vegetation and water look like obstacles or are missing from depth maps, and dust, fog and lighting degrade depth [1], so terrain mechanics are learned by feeling the ground [1,2]. Purely mechanical designs such as BirdBot remove sensing and feedback altogether [4]. What no controller exploits explicitly is a comparator identified in mouse visual cortex: motor and vestibular signals let primary visual cortex represent the same visual flow differently during active versus passive translation, running suppresses running-congruent translation input, and translation signals dominate when running and translation speed become incongruent [6]. The new claim is that this logic transfers to legged robots as a terrain sensor. When a foot loads yielding ground, the body fails to advance as far as commanded kinematics predict, so the residual between predicted and camera-observed motion should rise before proprioceptive compliance is interpretable. Bayesian state estimation that learns missing governing terms together with the state [5] suggests how to learn the prediction model and anomaly term jointly. Confirmation: residual spikes timed to first loading on sand or moss, preceding proprioceptive compliance estimates by a sub-stance interval, and absent on rigid ground at matched slip.",
+      "evidence": [
+        {
+          "heading": "Vision fails where ground yields",
+          "text": "A quadruped controller that fuses exteroception and proprioception through an attention-based recurrent encoder completed an hour-long hike in the Alps within the time recommended for human hikers, yet the same study notes that snow, vegetation and water appear as obstacles on which the robot cannot step, or are missing from depth maps because of high reflectance, and that depth degrades with dust, fog, reflective surfaces and lighting [1]. Proprioception-only solutions are robust precisely because the robot physically feels the terrain, but this limits speed [1]."
+        },
+        {
+          "heading": "Terrain mechanics are felt, not seen",
+          "text": "A granular-media model parameterized from soft beach sand to hard asphalt, combined with an adaptive controller that implicitly identifies terrain properties as the robot feels the terrain, let the Raibo quadruped run on soft beach sand at 3.03 m/s with feet completely buried during stance, and generalize to vinyl tile, athletic track, grass and a soft air mattress [2]. Proprioception-conditioned attention over terrain maps learns to focus on steppable areas for future footholds on sparse terrain [3]. Both results place mechanical identification during or after contact, not before it."
+        },
+        {
+          "heading": "The visual-cortex comparator for self-motion",
+          "text": "In mouse primary visual cortex, motor, vestibular and visual motion signals represent identical visual flow differently for a stationary head and for passive versus active translation; during locomotion, running suppresses running-congruent translation input and translation signals dominate when running and translation speed become incongruent [6]. This is a prediction-error channel comparing an internal command with observed sensory flow. Bayesian state estimation that learns missing governing terms and states simultaneously from noisy observations [5] offers a way to build the analogous residual for a robot whose contact dynamics are unknown."
+        },
+        {
+          "heading": "Mechanical gaits give up anticipation",
+          "text": "BirdBot replaces active joint coordination with a spring-tendon network and bistable clutching triggered by foot contact, cutting knee-flexing torque to one tenth of a non-clutching parallel-elastic leg with the same kinematics and walking bipedally on four actuators under feedforward control without sensory feedback [4]. Such designs show that sensing can be engineered away on predictable ground, but a clutch engages at touchdown: it reacts to contact rather than predicting what contact will do. An efference-copy residual is the cheapest signal that could restore anticipation without a terrain-specific sensor."
+        }
+      ],
+      "limitations": [
+        "The residual is confounded by camera egomotion error: camera mounting compliance, rolling shutter and visual odometry drift produce the same predicted-versus-observed mismatch on rigid ground, so the signal could reflect calibration rather than terrain yielding.",
+        "On compliant terrain the body trajectory also changes because the controller adapts its gain to the proprioceptive signal; the residual may lag rather than lead the compliance signal in closed loop, which would make the mechanism reactive in practice.",
+        "The mouse result concerns suppression of running-congruent flow in primary visual cortex; the analogy to an artificial controller is functional, not anatomical, and learned recurrent policies may already encode an implicit efference copy, leaving no separate channel to add.",
+        "Snow, moss and vegetation mix yielding with geometrically indistinguishable obstacles, so residual magnitude may be dominated by changed leg kinematics (a sinking foot alters geometry) rather than by the self-motion term.",
+        "Predictive lead must be compared at matched speed and gait; faster gaits leave less time between loading and burial, which could erase any lead."
+      ],
+      "followups": [
+        "On a sand-versus-asphalt switch at matched approach speed, measure the interval between the self-motion residual crossing threshold and the proprioceptive compliance estimate; a consistent lead of a fixed fraction of stance confirms the hypothesis.",
+        "Ablate the residual channel in a proprioception-conditioned attention controller [3] and ask whether deformable-terrain classification degrades before or after foot burial.",
+        "Test whether the residual generalizes to slip on rigid ground (ice, wet steel), where the mechanism predicts the opposite sign: body over-travel rather than under-travel.",
+        "Perturb the command stream without changing the camera stream and check whether a trained recurrent policy responds like a controller that encodes an efference copy."
+      ],
+      "data_sources": [
+        "Raibo deformable-terrain running trials on beach sand, vinyl tile, athletic track, grass and air mattress as reported in [2], with synchronized joint, IMU and camera streams for residual analysis.",
+        "Natural-terrain logs behind the seasonal outdoor hikes of [1] (snow, vegetation, water, dust, fog) as negative controls on rigid versus yielding ground.",
+        "Plate-loading or bevameter bearing-capacity measurements for sand, snow and soil as ground-truth surface-stiffness labels.",
+        "Deposits of quadruped proprioceptive and depth-camera locomotion datasets with terrain labels (for example on Zenodo or IEEE DataPort) for cross-robot replication."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "legged locomotion",
+        "exteroception",
+        "proprioception",
+        "efference copy",
+        "terrain sensing"
+      ],
+      "bridge": "Brain, Mind & Behaviour: efference-copy cancellation of self-generated visual flow",
+      "related": [
+        "MAT-48-38"
+      ]
+    },
+    {
+      "id": "MAT-48-38",
+      "refs": [
+        "T02453",
+        "X20231",
+        "X20224",
+        "X08628",
+        "X26114",
+        "X20293",
+        "X20832"
+      ],
+      "title": "Sensing-free resonant gaits lose their cost advantage once terrain roughness falls below stride scale",
+      "card_short": "When rough ground ends the mechanical edge",
+      "card_text": "Mechanical, feedback-free gaits save energy until terrain bumps become smaller than a stride; below that scale their own contact noise cancels the gain, and exteroceptive learned controllers overtake them.",
+      "significance_if_true": "Legged robots are pulled in two directions: mechanical designs that exploit resonance or avian-style clutching claim energy-efficient locomotion with minimal control and no sensing, while learning-based controllers that fuse cameras with proprioception claim robustness in the wild. Field deployment needs to know which approach to choose, and when. If the boundary is set by a measurable terrain property relative to stride length rather than by design fashion, a team could pick its controller from a terrain spectrum measured once by a scout. It would also give field ecologists and robot designers a shared way to read cost-of-transport numbers, which are usually measured in laboratories that treat the environment as constant.",
+      "conjecture": "For a compliant legged robot, a resonant or clutching gait without exteroception keeps a lower cost of transport than an exteroceptive learned controller only while terrain height variation at sub-stride wavelengths stays below a threshold amplitude; above it the ranking reverses, and the crossover roughness scales with stride length rather than body mass or mean slope.",
+      "summary": "Two lines of work claim energy-efficient legged locomotion on different grounds. Mechanical approaches exploit the body: a highly compliant quadruped can be designed so that nonlinear normal modes shaped by gravity, inertia and elasticity each develop into a distinct gait with its own speed [1]; BirdBot replaces joint coordination with a spring-tendon clutch that cuts knee-flexing torque to one tenth of a parallel-elastic leg without sensory feedback [3]; and RAIBO2 reached a total cost of transport of 0.25 over a marathon on one battery charge, below the human benchmark of 0.37, by co-designing transparent hardware and a low-dissipation policy [4]. Perceptive approaches buy robustness with sensing: proprioception-conditioned attention over terrain maps [2] and granular-media models that identify terrain as the robot feels it [6] let quadrupeds cross sand, grass and sparse footholds a fixed mechanism cannot anticipate. A communication-theoretic view of locomotion supplies the missing variable: over rugose landscapes whose heterogeneities match the locomotor's own dimensions, reliable transport by serially connected legged robots needs spatial redundancy in place of sensing and control [5], implying that disturbance at stride scale is what defeats a sensing-free gait. The hypothesis predicts a crossover: as sub-stride roughness grows, the mechanical gait's cost advantage shrinks until an exteroceptive policy wins. Wild flight energetics adds a caution: laboratory cost-of-transport estimates that treat the medium as constant misstate free-ranging budgets, because free-flying animals extract energy from atmospheric flows [7].",
+      "evidence": [
+        {
+          "heading": "Mechanical gaits ride the body's own modes",
+          "text": "On the compliant quadruped eBert, six nonlinear normal modes shaped by gravity, inertia and elasticity were identified with new theoretical tools and validated in simulation and hardware; with step length set by black-box optimization, each mode developed into a distinct gait with its own speed, largely transferring to the robot [1]. BirdBot replaces active joint coordination with a spring-tendon network and a bistable clutch triggered at touchdown, reducing knee-flexing torque to one tenth of that of a non-clutching parallel-elastic leg and walking bipedally on four actuators under feedforward control without sensory feedback [3]."
+        },
+        {
+          "heading": "Perceptive controllers pay for robustness",
+          "text": "Exteroception before contact lets a robot plan and adapt its gait ahead of time for speed and stability, yet proprioception-only control remains the robust fallback because it must physically feel terrain, which limits speed; depth vision degrades under dust, fog and lighting, and snow, vegetation and water are misread as obstacles or missed [2]. A granular-media model spanning soft beach sand to hard asphalt, with adaptive identification of terrain properties during stance, allowed running on soft beach sand at 3.03 m/s with feet completely buried during stance [6]. Such controllers anticipate the sub-stride irregularities that mechanical modes cannot."
+        },
+        {
+          "heading": "Roughness at stride scale defeats sensing-free transport",
+          "text": "Inspired by reliable transmission over noisy channels, a matter-transport framework showed that noninertial locomotion over rugose landscapes, with heterogeneities on the scale of locomotor dimensions, can be generated reliably by sufficient spatial redundancy in serially connected legged robots without sensing and control [5]. The result is constructive: noise below the locomotor's scale is averaged out by redundant legs, whereas noise at that scale must be encoded or sensed. It supplies the length scale, stride or body dimension, at which the sensing-free advantage should break."
+        },
+        {
+          "heading": "Laboratory cost of transport is the wrong arbiter",
+          "text": "RAIBO2 completed a marathon in 4 hours 19 minutes 52 seconds on a single battery charge with a total cost of transport of 0.25, below the human benchmark of 0.37 and with more than three times the travel range per charge of existing quadrupeds, by minimizing joint support losses and losses during intermittent foot-ground contact through hardware and policy together [4]. Those runs used engineered surfaces. Free-flying animals show that cost-of-transport estimates from laboratories that treat the atmosphere as constant misstate performance in the wild, because free-flying animals routinely extract energy from atmospheric flows [7]; for legs, ground elasticity and sub-stride roughness are the analogous flow."
+        }
+      ],
+      "limitations": [
+        "Cost of transport also depends on speed and on touchdown losses that RAIBO2-style hardware minimizes independently of gait class, so a crossover attributed to roughness could be an artifact of comparing robots of different mass, leg length or actuator transparency.",
+        "Terrains are rarely stationary signals: sand and snow yield and compact within a single stance, so sub-stride spectral power changes with each footfall and may not be a well-defined terrain property.",
+        "Resonant modes can be phase-locked to bumps, so a mechanical gait might exploit sub-stride terrain rather than be defeated by it, reversing the predicted direction.",
+        "The noise-channel framework [5] concerns noninertial, sensorless transport with redundant legs, not a resonant dynamic gait, so the analogy may not carry across propulsion regimes.",
+        "Published cost-of-transport numbers for learned perceptive controllers are scarce, so an apparent crossover in one laboratory could reflect policy tuning rather than a physical boundary."
+      ],
+      "followups": [
+        "Measure cost of transport of a compliant resonant quadruped, a clutching biped and a perceptive learned controller on a programmable surface with a controlled sub-stride roughness spectrum at matched mean slope.",
+        "Test whether the crossover roughness amplitude scales with stride length when the same controller runs at two speeds, or with body size across two robot scales.",
+        "Phase-lock the mechanical gait to the roughness spectrum and ask whether its advantage is extended, which would decide between averaging and exploitation.",
+        "Instrument the foot-ground interface to measure energy returned by yielding ground per cycle and check whether it accounts for the predicted crossover."
+      ],
+      "data_sources": [
+        "eBert nonlinear normal mode simulation and hardware data [1] (six modes, gait speeds) as the mechanical-gait baseline.",
+        "RAIBO2 marathon run logs and energy-loss model [4] for cost-of-transport reference values on hard surfaces.",
+        "Raibo granular-terrain trials on sand, track, grass and air mattress [6] for the perceptive-controller side.",
+        "Outdoor hike logs [2] and public terrain-height maps for estimating sub-stride roughness spectra of real ground."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "legged locomotion",
+        "cost of transport",
+        "passive dynamics",
+        "terrain roughness",
+        "reinforcement learning"
+      ],
+      "bridge": "Ecology: wild cost of transport and energy extracted from environmental flows (X20832)",
+      "related": [
+        "MAT-48-37",
+        "MAT-48-41"
+      ]
+    },
+    {
+      "id": "MAT-48-39",
+      "refs": [
+        "X20326",
+        "X08628",
+        "X26114",
+        "E01896",
+        "E01766",
+        "X20224"
+      ],
+      "title": "Weaver-ant-style force ratchets would give tethered legged teams superlinear payload gains on loose sand",
+      "card_short": "Weaver-ant ratchet for legged teams",
+      "card_text": "Weaver ant pulling teams avoid the Ringelmann effect by pairing active pullers with passive resisters that act as a force ratchet. Tethered legged robots on slip-prone sand could copy this: unpowered anchor units hold progress while pullers re-grip.",
+      "significance_if_true": "Teams of legged robots are now proposed for planetary-analog exploration and disaster sites where terrain is loose and slopes exceed 25 degrees [1]. Yet adding robots to a pulling team usually lowers output per robot, the Ringelmann effect familiar from human teams; weaver ants defy it, and their mechanism is mechanical rather than motivational [4]. If the same ratchet works for legs on yielding ground, team size becomes an energetic asset rather than a cost, changing how field teams are sized, how tethered payloads are allocated, and how robots without actuators can be used. It would also connect two literatures that rarely meet: social-insect biomechanics and legged robot energetics.",
+      "conjecture": "A tethered team of legged robots in which some units act as unpowered anchors with rough or buried feet, holding each gained increment of progress as a force ratchet while powered pullers re-grip, will carry more payload per unit of motor energy per robot as team size grows on loose granular slopes; on rigid ground the same teams will show conventional diminishing returns.",
+      "summary": "A team of legged robots with complementary skills has been deployed in planetary-analog campaigns, crossing granular slopes beyond 25 degrees, loose soil and unstructured terrain [1], and the cost of transport of an individual quadruped can now fall below the human benchmark, 0.25 versus 0.37, when hardware and policy are co-designed [2]. Weaver ant pulling teams avoid the Ringelmann effect: the average force contribution per individual almost doubled as team size increased, which the authors attribute to a division of labour in which active pullers work together while passive resisters store the pulling force in chains of bodies exploiting the strong friction of ant attachment organs, so the team acts as a force ratchet [4]. Nest building shows the same self-assemblages governed by local rules and geometric constraints [5]. Separately, reliable transport by serially connected legged robots over rugose terrain can be generated without sensing, given sufficient spatial redundancy [3], and mechanical engagement, as in BirdBot's contact-triggered clutch that switches slack spring-tendon segments into a loadable state at touchdown, can replace feedback [6]. The new synthesis is that granular slip during transport is a ratchet problem, not only a traction problem: where feet sink and slip, progress is lost during re-gripping, and a passive anchor holding what has been gained converts slip into stored tension. The prediction is a scaling law: payload per unit energy per robot rises with team size on loose granular slopes and fails to do so on rigid ground, where pullers never need to re-grip.",
+      "evidence": [
+        {
+          "heading": "Weaver ants pull with a force ratchet",
+          "text": "Weaver ant pulling teams that fold leaves into nesting chambers show the opposite of the Ringelmann effect: the average force contributed by each individual almost doubled as team size increased. The proposed mechanism is a division of labour in which active pullers generate a pulling force that is stored in chains of passive resisters exploiting the high frictional strength of weaver ant attachment organs, so that the team behaves as a force ratchet [4]. Reconstructed nest building shows the same self-assemblages follow local ant-scale rules under geometric constraints [5]."
+        },
+        {
+          "heading": "Legged teams meet slip on field terrain",
+          "text": "Legged robots have crossed granular slopes beyond 25 degrees, loose soil and unstructured terrain in Beyond Gravity ExoMars rover test-bed, Swiss quarry and Space Resources Challenge deployments, using a team of complementary robots with an online mapping pipeline [1]. Energy losses on such ground are structural: quadrupeds continuously expend energy at their joints to support body weight and incur kinetic energy losses during intermittent foot-ground contact, and minimizing them requires co-design of hardware and policy [2]."
+        },
+        {
+          "heading": "Redundancy and passive engagement are already leg mechanisms",
+          "text": "A matter-transport framework inspired by noisy-channel coding shows that serially connected legged robots with sufficient spatial redundancy achieve reliable transport on rugose terrain without sensing or control [3], which is essentially the passive-resister half of a ratchet. BirdBot's spring-tendon network and bistable joint switch slack leg segments into a loadable state at touchdown and disengage at toe-off through stored elastic energy, cutting knee-flexing torque to a tenth of a non-clutching design [6]. Both show that legged chains can hold and release force without motors; neither has used that capacity as a shared anchor for a pulling team."
+        },
+        {
+          "heading": "Why the gain should depend on ground",
+          "text": "On rigid ground a tethered team's traction is set by weight and friction, and adding robots adds drag and coordination cost, the classic Ringelmann effect. On loose granular media, feet settle and slip during each pull stroke, so progress is lost when a puller re-grips. An unpowered unit whose feet are pre-loaded or buried can hold the achieved displacement as a ratchet pawl while pullers reset, converting intermittent slip into stored tension in the tether [4,3]. The same design should therefore scale positively with team size on sand and negatively on asphalt."
+        }
+      ],
+      "limitations": [
+        "The friction of ant attachment organs is a biological specialisation; robot feet on sand may anchor poorly unless shaped to bury or interlock, so the effect could reduce to a foot-design result rather than a team-size law.",
+        "Any superlinear gain on granular slopes could come from distributing load so that each foot sinks less, a plain weight-sharing effect rather than ratcheting; a non-ratcheting control with the same load sharing is the required control.",
+        "Tethers add mass and drag, and on steep slopes a slipping anchor can trigger a cascade failure of the whole chain, the opposite of superefficiency.",
+        "The ant study measures force, not energy, and per-individual force rose with team size; payload per unit energy is a different quantity and may peak at modest team sizes.",
+        "Field teams [1] were heterogeneous robots with complementary skills, not identical load-sharers, so scaling laws from homogeneous teams may not describe them."
+      ],
+      "followups": [
+        "Build a tethered line of identical small legged robots and swap units between powered pullers and unpowered rough-footed anchors; measure payload per unit energy as a function of team size on beach sand versus rigid ground.",
+        "Test the prediction that the gain vanishes when puller feet do not slip, by fitting an artificial high-friction sole that removes the ratchet's opportunity.",
+        "Measure tether tension: ratcheting predicts sawtooth tension that stays positive during puller swing, plain load-sharing predicts tension dropping at each reset.",
+        "Ask whether hip-only or fully passive anchor units suffice, which bounds how much actuation can be removed from a team."
+      ],
+      "data_sources": [
+        "ExoMars test-bed, Swiss quarry and Space Resources Challenge deployment records of the legged team [1] for terrain slope and soil conditions.",
+        "RAIBO2 energy-loss model and marathon logs [2] for robotic cost-of-transport baselines on hard versus yielding ground.",
+        "Weaver ant team force measurements reported in [4] (force versus team size) as the biological scaling reference.",
+        "Terramechanics plate-loading or bevameter measurements on sand and loose soil for anchor holding capacity."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "legged locomotion",
+        "swarm robotics",
+        "collective transport",
+        "field robotics",
+        "bioinspiration"
+      ],
+      "bridge": "Ecology & the Living Planet: weaver-ant force-ratchet division of labour (E01896)",
+      "related": [
+        "MAT-48-43"
+      ]
+    },
+    {
+      "id": "MAT-48-40",
+      "refs": [
+        "X20182",
+        "X13670",
+        "X11679",
+        "X18296",
+        "X20313",
+        "X28749",
+        "X11306"
+      ],
+      "title": "One-hour exoskeleton optimization under-assists: optimal torque magnitude keeps growing as wearers learn",
+      "card_short": "HILO optima drift as wearers learn",
+      "card_text": "Wearers given time to learn an exoskeleton take less mechanical power from it as they gain expertise, while their optimal peak torque creeps upward. Short optimization sessions therefore measure a naive-user optimum that trained users will outgrow.",
+      "significance_if_true": "Exoskeletons are now optimized in an hour of naturalistic outdoor walking, or learned entirely in simulation, promising rapid and scalable personalization. But the human is not a fixed plant: wearers learn, and their learning changes what the device should do. If the optimum is a moving target over roughly two hours of assisted walking, fast protocols measure a transient, and deployment based on them would under-assist trained users. Knowing which parameters converge quickly and which track the learner would tell designers which can be optimized in an hour and which need staged or adaptive protocols.",
+      "conjecture": "Exoskeleton parameters optimized in short human-in-the-loop sessions capture a naive-user transient: the peak torque magnitude that minimizes metabolic cost after about 109 minutes of assisted walking will exceed the value identified in a one-hour session, whereas timing and phase parameters will have converged, so short-session and simulation-only protocols systematically under-assist trained wearers.",
+      "summary": "Human-in-the-loop optimization has moved exoskeleton personalization out of the laboratory: a portable ankle exoskeleton optimized with wearable sensors during one hour of naturalistic outdoor walking identified parameters four times faster than laboratory methods and increased self-selected speed by 9 ± 4% and lowered energy cost of travel by 17 ± 5% compared with normal shoes [2]; a hip-exoskeleton policy learned entirely in simulation reduced metabolic rate by 24.3% for walking, 13.1% for running and 15.4% for stair climbing [3]; an AI-driven universal controller cut metabolic cost by 6.5% versus 3.5% for conventional assistance [4]; a preference-based tuner converged on wearer-preferred parameters with 88% accuracy on average [5]; and an exoskeleton that removes swing energy lowered metabolic cost by 2.5 ± 0.8% [6]. Yet the most careful training study of ankle exoskeletons reports that the human is a moving target: customized assistance reduced metabolic rate by 39% after moderate-variation training; training contributed about half of the benefit, about 109 minutes of assisted walking were needed for expertise, and all users adapted to draw less mechanical power as they gained expertise, while optimal peak torque magnitude grew slowly [1]. The new claim is that these two literatures work on different timescales and that short protocols conflate them. If peak-torque optima keep rising as wearers learn while timing optima converge early, one-hour and simulation-only protocols measure a naive-user optimum that trained wearers outgrow. The confirming observation is a within-subject shift of the optimum after a training plateau; the decision it forces is whether the learner's state must become an optimization variable [7].",
+      "evidence": [
+        {
+          "heading": "The user learns and offloads",
+          "text": "Naive users learned to walk with ankle exoskeletons under three training regimens. After moderate-variation training, customized assistance reduced metabolic rate by 39% versus the exoskeleton switched off; training contributed about half of the benefit and customization about one quarter, and a generic controller reduced energy cost by 10% before training and 31% afterward. About 109 minutes of assisted walking were needed to reach expertise; the low-variation group took twice as long and the high-variation group never acquired expertise. All users adapted so that they took less mechanical power from the exoskeleton as they gained expertise, while optimal peak torque magnitude grew slowly over the study [1]."
+        },
+        {
+          "heading": "Fast optimization treats the wearer as fixed",
+          "text": "A portable ankle exoskeleton optimized during one hour of naturalistic outdoor walking, using wearable sensors and data from many short bouts at varying speeds, matched laboratory optimization but identified optimal parameters four times faster; self-selected speed rose by 9 ± 4% and energy cost of travel fell by 17 ± 5% versus normal shoes [2]. A policy learned in simulation from musculoskeletal and exoskeleton models reduced metabolic rates by 24.3%, 13.1% and 15.4% for walking, running and stair climbing without human experiments [3], and a preference-based tuner converged on wearer-preferred controller parameters with 88% accuracy on average [5]. Each protocol implicitly assumes a fixed wearer."
+        },
+        {
+          "heading": "Steady-state gains show the stakes",
+          "text": "An AI-driven universal lower-limb exoskeleton switched assistance types between walking modes, modulated assistance with ground slope and delivered it by gait phase, reducing metabolic cost by 6.5% versus 3.5% for conventional assistance on a treadmill and earning higher user preference in real-world walking [4]. An exoskeleton that removes kinetic energy during swing lowered metabolic cost by 2.5 ± 0.8% for healthy male users and generated 0.25 ± 0.02 W, with both timing and magnitude of energy removal critical [6]. The review of human-in-the-loop methods notes that human responses to devices often cannot be modelled or predicted well enough [7]; the wearer's adaptation state is one such response."
+        },
+        {
+          "heading": "Why the optimum should drift upward",
+          "text": "If a wearer learns to generate less torque while a device is present, then in early sessions the device assists a stiffer, more co-contracted leg, whereas a trained wearer produces more of the motion and can absorb larger assistance. This predicts that the peak torque optimum from a short session sits below the trained-user optimum and creeps upward, as the slow growth of optimal peak torque magnitude already hints [1], while phase and timing optima, which depend on mechanics rather than effort allocation, converge within the first session and stay put. The same logic predicts that simulation-learned policies [3], evaluated on naive wearers, shift their metabolic gains after training."
+        }
+      ],
+      "limitations": [
+        "Reported training effects come from a small number of laboratory participants under three regimen schedules; the 109-minute figure is an average and may differ for other devices and user groups.",
+        "The slow growth of optimal peak torque magnitude in [1] was observed during customization within one study and may reflect slow muscle or tendon adaptation, not a general upward drift of the optimum.",
+        "One-hour outdoor optimization [2] already used many short bouts at varying speeds and produced large benefits; if it lands near the trained optimum, the predicted gap may be small or absent.",
+        "Metabolic cost varies from day to day; a shift measured after training could reflect improving economy with walking practice itself rather than device-specific learning.",
+        "Preference-optimal and metabolism-optimal parameters need not coincide [5], so a drift in one may not generalize to the other."
+      ],
+      "followups": [
+        "Within-subject test: run the same human-in-the-loop protocol at session start and after about 109 minutes of assisted walking, with a fixed-controller retention test in between, and compare identified peak torque and timing parameters.",
+        "Separate motor learning from device learning by adding a no-device walking training arm of equal duration.",
+        "Check whether a controller updated online as the wearer offloads outperforms both one-hour and simulation-only optima at matched total wear time.",
+        "Measure co-contraction by electromyography across sessions as the mediating variable for the predicted upward drift of peak torque."
+      ],
+      "data_sources": [
+        "Wearable-sensor and exoskeleton control logs from the outdoor personalization study [2] (many short walking bouts at varying speeds).",
+        "Training-regimen metabolic, torque and power data from [1] (three variation schedules, customization parameters).",
+        "Forced-choice preference rankings of controller parameters from [5] and metabolic data from [4,6].",
+        "Open-source modular exoskeleton hardware and controller data (OpenExo platform) for independent replication."
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "exoskeleton",
+        "human-in-the-loop optimization",
+        "motor learning",
+        "human-robot interaction",
+        "gait"
+      ],
+      "bridge": "Brain, Mind & Behaviour: variability-of-practice principle from motor learning",
+      "related": [
+        "MAT-48-44"
+      ]
+    },
+    {
+      "id": "MAT-48-41",
+      "refs": [
+        "T02453",
+        "X20344",
+        "T00831",
+        "X20224",
+        "X19512",
+        "N00297",
+        "E02713"
+      ],
+      "title": "Compliant legged robots switch gaits after a critical slowing down that proprioception can read in advance",
+      "card_short": "Critical slowing before a gait switch",
+      "card_text": "As a compliant legged robot is pushed toward a new gait, its stride dynamics recover from small perturbations ever more slowly before the switch. That warning signal could let controllers anticipate gait changes instead of reacting to them.",
+      "significance_if_true": "Legged robots switch gaits constantly, between walk, trot and bound or between walking, turning and kicking, and today these switches are commanded or learned as reactive policies. If gait changes in compliant bodies are bifurcations preceded by critical slowing down, as the wake-to-sleep transition in the brain is, then robots possess an internal early-warning signal that needs no extra sensor and could be used to pre-empt rather than follow a transition. The same test would show whether the gait repertoire of a compliant robot is organized like a dynamical system near tipping points, and would let field robots change gait before a slope or a load forces them into an unstable one.",
+      "conjecture": "When a compliant legged robot is driven slowly toward a change of gait, recovery from stride-to-stride perturbations slows, with the dominant Floquet multiplier approaching unity, before the switch; this critical slowing down is measurable from ordinary proprioception and predicts the impending transition earlier than changes in mean gait observables such as speed, duty factor or joint amplitude.",
+      "summary": "Compliant bodies can carry their own gait repertoire: on the highly compliant quadruped eBert, six nonlinear normal modes shaped by gravity, inertia and elasticity were identified, and with step length set by black-box optimization each mode developed into a distinct gait with its own speed, largely transferring to hardware [1]. Mechanical legs such as BirdBot walk bipedally with a spring-tendon clutch and no sensory feedback [4], and a learned humanoid walks, turns, kicks and recovers rapidly from falls, transitioning smoothly among them [2]. If the gaits of such systems are coexisting attractors of a nonlinear dynamical system, a slowly ramped parameter such as speed, load, slope or step length carries the state toward another attractor; critical transition theory says that as a stable state loses stability its recovery from small perturbations slows, a precursor called critical slowing down. In neuroscience this is now measurable in people: the wake-to-sleep transition in the brain follows bifurcation dynamics with a distinct tipping point preceded by critical slowing down, validated in two datasets including more than 1,000 participants and predicting sleep progression in real time with over 0.95 average accuracy [6]. Tipping points can also evolve: in a microbial community propagated for over 4,000 generations, tipping points and other geometric properties of the community shifted [7]. Artificial collectives can sit at criticality: an aquatic robot swarm shows avalanche sizes and durations with power-law distributions and maintains criticality under external stimuli [5]. The hypothesis transfers the early-warning lens to legged robots: whether gait transitions are preceded by critical slowing down has not been tested on hardware. Public human gait data behind the GaitDynamics foundation model [3] allow the same test in people.",
+      "evidence": [
+        {
+          "heading": "Gaits as coexisting modes of a compliant body",
+          "text": "Among the six nonlinear normal modes identified on eBert, each developed under optimized step length into a distinct gait with a different speed, largely reproduced on hardware, which the authors frame as gait emerging from nonlinear resonances shaped by gravity, inertia and elasticity [1]. BirdBot's spring-tendon network and bistable joint switch leg segments into a loadable state at touchdown and disengage at toe-off using stored elastic energy, giving feedforward bipedal walking on four actuators without sensory feedback [4]. Such gaits have the structure of attractors with basins, and transitions between orbits of this kind are the setting in which critical slowing down is defined."
+        },
+        {
+          "heading": "Tipping points have measurable precursors",
+          "text": "Brain activity during the transition into sleep follows bifurcation dynamics, with a distinct tipping point preceded by critical slowing down; the framework predicted a person's progression into sleep in real time with seconds resolution and over 0.95 average accuracy across two independent datasets including more than 1,000 participants [6]. In a two-species microbial community propagated for over 4,000 generations, tipping points and the geometry of the community could evolve, with adaptation of key species shifting thresholds so as to promote stability or accelerate collapse [7]."
+        },
+        {
+          "heading": "Robots already show criticality and smooth switching",
+          "text": "An aquatic robot swarm interacting through optical attraction and hydrodynamic repulsion showed self-organized criticality: avalanche sizes and durations followed power laws, scaling exponents were stable under system upscaling, and the system evolved to a steady state independent of its parameters while maintaining criticality under external stimuli [5]. Learned legged controllers are also moving toward smooth transition control: a deep-reinforcement-learned humanoid plays one-versus-one soccer, switching among walking, turning, kicking and rapid fall recovery and transferring to real robots zero-shot [2]. Neither result uses stride fluctuations as an anticipatory signal."
+        },
+        {
+          "heading": "An open human dataset for the same test",
+          "text": "GaitDynamics, a generative foundation model trained on a large dataset of diverse human walking and running patterns, estimates ground reaction forces from kinematics, predicts effects of gait modifications on knee loading and predicts changes with increasing running speed; its data, code and trained models are publicly shared [3]. This offers an open reference for whether human gait transitions between walking and running show the same precursor, and for calibrating what magnitude of slowing is large enough to be useful in a controller."
+        }
+      ],
+      "limitations": [
+        "Not every transition shows critical slowing down: subcritical or abrupt jumps can occur without a slowing precursor, in which case the hypothesis holds only for continuous transitions and its scope shrinks.",
+        "A learned neural controller may switch gaits externally at a threshold rather than through loss of stability of an attractor, so the robot's stride dynamics would show no precursor even if the body has one.",
+        "Autocorrelation and variance can rise for trivial reasons such as changing speed, slipping feet or wear, so a precursor must be shown at matched speed against a shuffle control.",
+        "The sleep and ecological analogues concern variables of very different dimension and noise; an accuracy above 0.95 for sleep EEG does not imply a comparable predictive window in a legged robot.",
+        "A predictive lead must beat simple detection of a mean gait observable crossing a threshold; if it does not, the mechanism is descriptive rather than useful."
+      ],
+      "followups": [
+        "Ramp speed or step length on a compliant quadruped and record return maps of stride period and joint amplitude; test whether lag-one autocorrelation rises before the mode switch and leads threshold-based detection.",
+        "Perturb the robot with brief force pulses at increasing ramp positions and measure the decay time of the perturbation; a diverging recovery time is the dynamical signature.",
+        "Run the same analysis on public human walking-to-running transition data [3] and compare lead time with the robot.",
+        "Feed the measured recovery rate to a controller as a precursor and test whether pre-emptive gait switching reduces cost or failure on slopes."
+      ],
+      "data_sources": [
+        "eBert hardware and simulation data on the six nonlinear normal modes [1] for regime-approach tests.",
+        "GaitDynamics public gait dataset, code and trained models [3] for human walking-to-running transitions.",
+        "Aquatic robot swarm avalanche statistics [5] as a reference for power-law signatures in robot collectives.",
+        "Sleep-transition EEG datasets from [6] as the methodological template for precursor statistics and prediction accuracy."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "legged locomotion",
+        "dynamical systems",
+        "gait transitions",
+        "critical slowing down",
+        "proprioception"
+      ],
+      "bridge": "Brain, Mind & Behaviour: critical slowing down before a sleep-onset bifurcation (N00297)",
+      "related": [
+        "MAT-48-38"
+      ]
+    },
+    {
+      "id": "MAT-48-42",
+      "refs": [
+        "X20199",
+        "X20267",
+        "X20198",
+        "X20500",
+        "X20326",
+        "K00130"
+      ],
+      "title": "Neighbour-only integrity checks preserve Byzantine resistance at the adaptation speed of constrained swarms",
+      "card_short": "Local integrity checks for swarms",
+      "card_text": "Swarm adaptation improves with fewer links, yet blockchain defenses need global gossip. If each robot endorses peers only within a short range, a swarm could filter faulty members while keeping that adaptive benefit, until the faulty fraction crosses a threshold.",
+      "significance_if_true": "Robot swarms are moving toward field deployments where some units may malfunction or be compromised and where the environment changes locally and quickly. Two solid results pull in opposite directions: adaptation to change is faster when robots have fewer communication links, yet the known defenses against Byzantine robots rely on global ledgers and smart contracts that need links almost everywhere. If the defense can be localized without losing its power, field swarms could be both secure and adaptive, and the threshold at which localization fails would become a design parameter for team size and communication range. If it cannot, the result would bound how much security an adaptive swarm can carry.",
+      "conjecture": "In a robot swarm that must both reject faulty or malicious members and track a changing environment, restricting integrity checks to each robot's k nearest neighbours preserves neutralization of Byzantine robots up to a critical faulty fraction while retaining the adaptation speed of constrained communication; above that fraction, consensus requires global connectivity and adaptation slows sharply.",
+      "summary": "Swarm robotics faces a tension between adaptability and security. With 50 Kilobot robots, Talamali and colleagues showed that a swarm reaches agreement on the best currently available option faster when robots have a shorter communication range and fewer links, contrary to the belief that more links always improve information exchange; limiting communication to a local neighbourhood lets the swarm track information only a minority has observed [1]. Defense against Byzantine robots, a malfunctioning or malicious unit that can disrupt coordination, has been demonstrated with a blockchain token economy: a smart contract distributed tokens by contribution so that Byzantine robots ran out of tokens, tested with up to 24 physical robots in collective sensing [2]. Merkle trees offer a second route, letting robots prove integrity to peers without disclosing mission data [3]. Both assume that proofs propagate widely, which means many links. Meanwhile, letting robots arbitrate among predefined behaviour modules rather than learn low-level motor commands reduces variance and mitigates overfitting to simulation artifacts, transferring on 20 physical e-puck robots over 250 real-robot runs [4]. The new claim is that integrity checking can be a similarly constrained, local behaviour: each robot validates peers only within the short range that is good for adaptation. Network neuroscience offers the frame: which nodes and links are recruited determines how networked systems are controlled [6]. Field teams add urgency, as legged robots have explored planetary-analog sites where a faulty unit is a realistic risk [5]. The prediction is a critical faulty fraction below which local endorsement matches global ledgers and above which it fails.",
+      "evidence": [
+        {
+          "heading": "Fewer links adapt faster",
+          "text": "In a swarm of robots relying on local sensing and voter-model-like reactive rules, adaptation to change was better with shorter rather than longer communication range; all tested behaviours confirmed that fewer communication links improved adaptation, and the average number of links per robot falls when range or density decreases. Mean-field analysis suggested generality, and experiments with 50 Kilobot robots confirmed it. Limiting communication to a local neighbourhood is a cheap decentralized way to track new information observed by a minority [1]."
+        },
+        {
+          "heading": "Byzantine defense has relied on wide propagation",
+          "text": "A single Byzantine robot, malfunctioning or malicious, can disrupt a swarm's coordination strategy. A blockchain-based token economy regulated by a smart contract neutralized such robots in experiments with up to 24 physical robots in collective sensing: Byzantine robots soon ran out of tokens and lost influence [2]. An alternative encapsulates cooperative missions in Merkle trees, with robots proving integrity to peers by cryptographic proofs and cooperating in foraging and maze formation without explicit knowledge of high-level objectives [3]. Both mechanisms assume proofs can reach many peers."
+        },
+        {
+          "heading": "Structural constraints make local rules transferable",
+          "text": "SwarmACB embeds structural constraints in multiagent reinforcement learning by having robots arbitrate among predefined behaviour modules such as phototaxis or aggregation rather than learn low-level motor commands; the authors argue this reduces variance and mitigates overfitting to simulation artifacts, and demonstrate sim-to-real transfer across five collective missions with 20 physical e-puck robots and 250 real-robot runs, substantially outperforming continuous-action baselines [4]."
+        },
+        {
+          "heading": "Field teams and network control",
+          "text": "A team of legged robots with complementary skills explored challenging planetary-analog environments, including granular slopes beyond 25 degrees, loose soil and unstructured terrain, in Beyond Gravity ExoMars rover test-bed, Swiss quarry and Space Resources Challenge deployments, with online mapping and task-level autonomy [5]. Such missions make a faulty unit a realistic risk. Network neuroscience offers formal tools: it treats the brain as a multiscale networked system and targets network dynamics and the manipulation and control of networks [6], which is the right frame for asking which links an integrity check must use."
+        }
+      ],
+      "limitations": [
+        "Short-range endorsement may let a coalition of nearby Byzantine robots validate one another; the threshold could be very low, or zero, if faults cluster spatially.",
+        "The adaptation advantage of constrained communication was shown for a voter-model protocol on locally observed information; it may not hold for mobile legged teams in which robots physically carry information between neighbourhoods.",
+        "Blockchain and Merkle-tree demonstrations used up to 24 robots; thresholds measured at that scale may not extrapolate to larger swarms or to asynchronous messaging.",
+        "Adaptation speed and security were never measured in the same experiment, so differences in task, robot platform (Kilobot, e-puck, legged) or radio hardware could confound any comparison.",
+        "A Byzantine robot in these studies typically follows a faulty behaviour rule rather than acting as an adversary that specifically targets the local endorsement scheme."
+      ],
+      "followups": [
+        "Measure time to agree on a newly changed option as a function of faulty fraction, comparing k-nearest-neighbour Merkle-proof endorsement with global token-economy endorsement in one simulator and on one robot platform.",
+        "Test whether the critical faulty fraction depends on spatial clustering of faulty robots and on density, as the local-endorsement mechanism predicts.",
+        "Derive the threshold with a mean-field or percolation model and check whether it matches the empirically observed k*.",
+        "Ask whether robots can adapt k online when change is detected, resolving the tension dynamically rather than by fixed design."
+      ],
+      "data_sources": [
+        "Kilobot swarm experiment logs from [1] (50 robots) for adaptation-under-constrained-communication baselines.",
+        "Blockchain token-economy experiment logs from [2] (up to 24 physical robots, collective sensing).",
+        "SwarmACB sim-to-real runs on 20 e-puck robots (250 real-robot runs, five missions) from [4].",
+        "Planetary-analog deployment records of the legged robot team [5] for communication-range and terrain-change statistics."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "swarm robotics",
+        "Byzantine fault tolerance",
+        "communication networks",
+        "sim-to-real",
+        "field robotics"
+      ],
+      "bridge": "Brain, Mind & Behaviour: network control and dynamics of networked systems (K00130)",
+      "related": [
+        "MAT-48-43"
+      ]
+    },
+    {
+      "id": "MAT-48-43",
+      "refs": [
+        "X20326",
+        "X20231",
+        "X20293",
+        "X20445",
+        "X08628",
+        "X20199"
+      ],
+      "title": "Sharing felt terrain mechanics, not just geometry, lets legged robot teams cross deceptive ground faster",
+      "card_short": "Felt terrain maps for legged teams",
+      "card_text": "Cameras misread snow, moss and water that feet reveal as yielding. A legged team should share a map of felt terrain mechanics, stiffness, friction and slip, tied to footholds, so later robots anticipate what the first robot had to feel.",
+      "significance_if_true": "Field teams of legged robots are now deployed on planetary analogs and disaster sites where terrain is visually deceptive: snow, vegetation and water look like obstacles or vanish in depth images, while sand and moss yield only under load. If terrain mechanics are learned by feeling, then the first robot to cross ground pays a cost that later robots need not pay, provided what it felt is stored spatially and shared. This would turn individual proprioceptive adaptation into collective terrain knowledge, change what robot teams communicate, mechanics rather than pixels, and let a team of modest robots outperform a single expensive one on unknown ground. It also predicts where shared maps are worthless: on rigid, visually distinctive terrain.",
+      "conjecture": "A team of legged robots exploring an unseen site will cross it with fewer foot-sink and slip events, and lower energy per metre, when robots share a map of proprioceptively estimated terrain mechanics (bearing stiffness, friction, slip) tied to footfall locations than when they share geometric maps alone; the gain will scale with the divergence between visual terrain class and mechanical terrain class.",
+      "summary": "Legged robot teams are already used for exploration: a team of complementary legged robots crossed granular slopes beyond 25 degrees, loose soil and unstructured terrain in planetary-analog deployments, carrying an online mapping pipeline for visualisation and target segmentation [1]. Yet visual terrain knowledge has limits: an attention-based encoder fusing exteroception and proprioception lets a quadruped hike Alpine trails, but snow, vegetation and water appear as obstacles or are missing from depth maps, and depth degrades with dust, fog and lighting [2]. What defines yielding ground is learned by feel: a granular-media model plus adaptive identification of terrain properties as the robot feels them let Raibo run on soft beach sand at 3.03 m/s with feet completely buried, and generalize to grass and an air mattress [3]. Proprioception-conditioned attention over terrain maps learns where to step next [4], and quadruped cost of transport can now fall to 0.25, below the human benchmark of 0.37 [5]. In parallel, swarms adapt better to local change when communication is constrained to neighbours [6]. The new claim is a terradynamic map: felt mechanics tagged to footholds, shared so that each robot's stance becomes a terrain measurement for the next. The prediction is that the benefit of sharing mechanics is proportional to how poorly appearance predicts mechanics, large for snow, moss and sand and near zero for rock, and absent when maps are shared only as geometry. Confirmation: on a mixed course, a team with terradynamic maps shows fewer sink and slip events for second and later visitors than a team with geometric maps of equal resolution.",
+      "evidence": [
+        {
+          "heading": "Teams already map, but visually",
+          "text": "A team of legged robots with complementary skills, one carrying a robotic arm for high-precision measurements, traversed granular slopes beyond 25 degrees, loose soil and unstructured terrain, with a locomotion controller, an online and post-mission mapping pipeline and instance segmentation to highlight scientific targets. The approach was verified at the Beyond Gravity ExoMars rover test bed, in a Swiss quarry and at the Space Resources Challenge in Luxembourg [1]. The map is geometric; nothing in it records how firm the ground was."
+        },
+        {
+          "heading": "Appearance does not predict mechanics",
+          "text": "Exteroceptive perception lets a quadruped plan and adapt its gait before contact, but snow, vegetation and water appear as obstacles on which the robot cannot step, or are missing from depth maps, because of high reflectance; depth also degrades with lighting, dust, fog and reflective or transparent surfaces. Proprioception-only solutions are robust but must feel terrain before adapting, which limits speed [2]. Meanwhile, a granular-media model that spans soft sand to hard asphalt, with adaptive identification of terrain properties during stance, supported running at 3.03 m/s on sand with feet fully buried and generalization to vinyl tile, track, grass and an air mattress [3]."
+        },
+        {
+          "heading": "Proprioception already shapes where to step",
+          "text": "An attention-based map encoding conditioned on robot proprioception is trained as part of the locomotion controller and learns to focus on steppable areas for future footholds when the robot moves across sparse or difficult terrain; it was trained for a 12-degree-of-freedom quadruped and a 23-degree-of-freedom humanoid and tested in the real world, including scenarios unseen during training [4]. Conditioning on proprioception means the network already couples what the feet feel to where the map says to go, but it does so within one robot, not across a team."
+        },
+        {
+          "heading": "Energy and communication make sharing cheap and local",
+          "text": "RAIBO2 completed a marathon in 4 hours 19 minutes 52 seconds on one battery charge with a total cost of transport of 0.25 against a human benchmark of 0.37, and more than three times the travel range per charge of existing quadrupeds, by co-designing transparent hardware and a low-dissipation policy [5]. With energy margins this thin, even occasional sinking feet matter. And because swarms adapt better to changes with shorter communication range and fewer links, as shown with 50 Kilobot robots [6], a terradynamic map should be exchanged between neighbours rather than broadcast globally."
+        }
+      ],
+      "limitations": [
+        "Terrain mechanics are not fixed in place: sand compacts and footprints persist after the first visitor, so the second robot's gain could come from ground already compacted rather than from the map.",
+        "A proprioceptively estimated map may be too noisy to be useful: stance-phase identifications are implicit and depend on the visitor's speed and mass, so a map made by a heavy robot may mislead a light one.",
+        "The predicted gain may already be achieved by a high-resolution geometric map plus a conservative controller that slows on visually ambiguous classes, leaving no residual for mechanics.",
+        "Communication costs may outweigh gains: sharing stance measurements increases bandwidth, which conflicts with the adaptation benefit of constrained communication [6].",
+        "Visual-mechanical divergence is itself estimated from a small sample; the scaling claim could be circular if divergence is computed from the same slip events used as outcomes."
+      ],
+      "followups": [
+        "Run a mixed course of moss, sand, gravel and rock with repeated visits, comparing second-visitor sink and slip counts under geometric-only versus terradynamic map sharing, erasing footprints between passes.",
+        "Test the predicted modulation: the map-sharing gain should vanish on visually distinctive rigid rock and peak on sand and snow.",
+        "Ask whether a single stored class per foothold (bearing stiffness) captures most of the gain, which would make the message small enough for neighbour-only sharing.",
+        "Check cross-robot transfer: whether mechanics identified by a heavy robot predict the sink depth of a light one after normalising by foot pressure."
+      ],
+      "data_sources": [
+        "Deployment records and maps from the ExoMars test-bed, Swiss quarry and Space Resources Challenge campaigns of [1].",
+        "Raibo deformable-terrain runs on sand, track, grass and air mattress [3] as terrain-mechanics labels.",
+        "Outdoor hike logs of the perceptive quadruped [2] covering snow, vegetation and water as appearance-deceptive classes.",
+        "Terramechanics bearing and cone-penetration measurements on sand and soil for ground-truth stiffness classes."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "legged locomotion",
+        "field robotics",
+        "terrain perception",
+        "multi-robot mapping",
+        "proprioception"
+      ],
+      "related": [
+        "MAT-48-39",
+        "MAT-48-42"
+      ]
+    },
+    {
+      "id": "MAT-48-44",
+      "refs": [
+        "X20289",
+        "X20185",
+        "X20313",
+        "X28749",
+        "X20182",
+        "M03801"
+      ],
+      "title": "Pre-emptive exoskeleton torque is accepted only under postural threat, not on predictable ground",
+      "card_short": "When wearers accept pre-emptive torque",
+      "card_text": "Exoskeleton torque delivered before the wearer's own response helps balance but disrupts local ankle feedback. On predictable ground users should prefer and accept torque timed to their own response; only under unpredictable threat should pre-emptive timing win.",
+      "significance_if_true": "Exoskeleton designers increasingly tune devices to what users prefer rather than to a single physiological metric, because preference is thought to integrate comfort, fatigue and stability. For balance, however, the torque that helps most arrives before the wearer's own response, and that same torque disrupts the ankle mechanics that generate local sensory feedback. Understanding how timing maps onto felt agency and preference would settle whether fast balance assistance should be delivered always, only when risk is detected, or in a form the wearer's nervous system reads as self-generated. It matters for fall-prevention exoskeletons, for prosthetic and orthotic control, and for any robot that physically assists a person's movement.",
+      "conjecture": "In steady walking on predictable ground, healthy wearers will prefer, and adapt faster to, ankle-exoskeleton torque timed to or after their own reactive onset, while rating pre-emptive torque as externally imposed; under unpredictable postural perturbation this preference will reverse, so the preference-optimal onset latency is a function of perturbation rate.",
+      "summary": "Exoskeletons face a design conflict between metabolic economy and balance. Removing kinetic energy during swing lowered metabolic cost by 2.5 ± 0.8% and generated 0.25 ± 0.02 W, with timing and magnitude of energy removal both critical [4]. For balance, Beck and colleagues showed that an ankle exoskeleton must deliver torque before the onset of physiological reactive joint moments to help: early torque improved standing balance by 9%, whereas torque timed to coincide with physiological ankle moments did not. Yet early torque disrupted the ankle mechanics that generate initial local sensory feedback, although initial reactive soleus activity fell only 18% versus baseline, and center-of-mass velocity accounted for more variance in that activity than local ankle mechanics [1]. The neuroscience of self-motion offers a mechanism: in mouse visual cortex, motor and vestibular signals let the same visual flow be represented differently for passive and active translation, running suppresses running-congruent translation input, and translation signals dominate when running and translation speeds are incongruent [6], so the brain flags motion its own command does not explain. People do not simply optimize energy: with transparent body-weight support, healthy participants chose a small backward force as optimal, suggesting a search for felt stability and safety [2]. Preference is measurable by forced-choice comparisons, converging on preferred controller parameters with 88% accuracy on average [3], and wearers adapt over roughly two hours of use to take less mechanical power from a device [5]. The hypothesis is that pre-emptive assistance is experienced as external exactly when the wearer's own motor command does not predict it. Confirmation: preference curves for torque onset latency that flatten on predictable ground and shift toward pre-emptive timing under perturbation.",
+      "evidence": [
+        {
+          "heading": "Faster than physiology helps balance, but shifts local feedback",
+          "text": "Ankle exoskeleton torque delivered before the onset of physiological reactive joint moments improved standing balance by 9%, whereas delaying torque onset to coincide with physiological reactive ankle moments did not. Artificially fast torque disrupted the ankle mechanics that generate initial local sensory feedback, yet initial reactive soleus activity fell only 18% versus baseline; delayed and scaled whole-body mechanics, specifically center-of-mass velocity, accounted for more variance in that activity than local ankle or soleus fascicle mechanics. The authors argue device torque should be informed by mechanical estimates of global feedback such as center-of-mass kinematics [1]."
+        },
+        {
+          "heading": "People value felt stability over energy",
+          "text": "With a highly transparent body-weight-support device and a conventional harness, healthy participants asked for optimal support conditions selected a small backward force. The authors note this challenges the view that during human-robot interaction humans predominantly optimize energy efficiency and suggest they may instead seek an increased feeling of stability and safety; the location of harness attachment points also strongly affected gait patterns [2]. Preference-based exoskeleton tuning, in which wearers rank controller parameters in forced-choice comparisons, converged on preferred parameters with 88% accuracy on average and treats user experience as balancing comfort, fatigue and stability [3]."
+        },
+        {
+          "heading": "Self-generated motion is a distinct cortical category",
+          "text": "In mouse primary visual cortex, motor, vestibular and visual motion signals represent the same visual flow differently for a stationary head and for passive versus active translation. During locomotion, running suppresses running-congruent translation input, and translation signals dominate cortical activity when running and translation speed become incongruent; the interaction was found throughout cortex and provides a brain-wide egocentric reference for separating internally generated from actual self-motion [6]. This suggests that assistive torque not predicted by the wearer's motor command would be signalled as external."
+        },
+        {
+          "heading": "Timing is shared across metabolic and balance goals",
+          "text": "An exoskeleton that removes kinetic energy during the swing period of gait reduced metabolic cost by 2.5 ± 0.8% for healthy male users while converting removed energy into 0.25 ± 0.02 W of electrical power; comparing two loading profiles showed that both the timing and the magnitude of energy removal were vital for the reduction [4]. Separately, naive wearers of ankle exoskeletons adapted to take less mechanical power from the device as they gained expertise, and peak torque magnitude was the controller parameter that customized most slowly over the study [5]. Timing is therefore the shared variable across metabolic and balance objectives."
+        }
+      ],
+      "limitations": [
+        "Pre-emptive torque may feel external simply because it is fast and large, not because it precedes the motor command; torque magnitude must be matched across timing conditions to separate timing from predictability.",
+        "Healthy young adults in standing-balance experiments may not represent older adults or people with neurological gait disorders, who rely more on external support and may prefer pre-emptive torque throughout.",
+        "Preference measured over short forced-choice trials may reflect immediate comfort rather than long-term benefit, and wearers adapt to take less power from devices over about two hours [5], which could shift preference curves over time.",
+        "A motor-vestibular comparator in mouse visual cortex does not establish that human ankle-exoskeleton wearers generate an analogous efference copy for ankle torque; the analogy could fail at the joint level.",
+        "The backward-force choice in body-weight support [2] may reflect harness biomechanics rather than a preference for stability, so the link from felt stability to torque timing is inferential."
+      ],
+      "followups": [
+        "Measure forced-choice preference and soleus reflex modulation for ankle torque onsets spanning before, at and after the wearer's own electromyographic onset, at matched torque magnitude.",
+        "Repeat on a treadmill delivering unpredictable versus predictable slips and test whether the preference curve shifts toward pre-emptive timing as perturbation rate rises.",
+        "Ask whether pairing pre-emptive torque with augmented foot-sole feedback, or closed-loop sensory restoration in people with amputation, converts it from external to self-generated in preference ratings.",
+        "Track preference and soleus activity over several sessions to see whether adaptation shifts the preferred onset."
+      ],
+      "data_sources": [
+        "Standing-balance perturbation trials of [1] (torque onset timing, center-of-mass velocity, soleus electromyography) as the template and baseline.",
+        "Forced-choice preference datasets from ankle-exoskeleton controller tuning [3].",
+        "Metabolic and timing data from the swing-phase energy-removal loading profiles of [4].",
+        "Body-weight-support gait data from [2] (backward-force selection, harness attachment configurations) and ankle-exoskeleton training data from [5]."
+      ],
+      "approach": "wet",
+      "difficulty": "medium",
+      "topics": [
+        "exoskeleton",
+        "human-robot interaction",
+        "balance",
+        "sensory feedback",
+        "preference"
+      ],
+      "bridge": "Brain, Mind & Behaviour: motor-vestibular comparator for self-generated motion (M03801)",
+      "related": [
+        "MAT-48-40"
+      ]
+    }
+  ]
+}

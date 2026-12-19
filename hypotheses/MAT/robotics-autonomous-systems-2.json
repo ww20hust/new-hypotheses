@@ -1,0 +1,619 @@
+{
+  "chapter": "robotics-autonomous-systems",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MAT-48-10",
+      "refs": [
+        "X20231",
+        "T02557",
+        "T02453",
+        "T02529",
+        "X10261",
+        "T03052",
+        "K00054"
+      ],
+      "title": "Learned legged policies should switch from vision to touch on prediction error, not on terrain appearance",
+      "card_short": "Vision-to-touch switch = prediction error",
+      "card_text": "Quadruped locomotion policies that fuse camera depth with proprioception go blind in snow, fog or glare because nothing tells them when vision is untrustworthy. Making the encoder predict the next proprioceptive state from vision, and vice versa, should provide that signal and restore speed on deceptive ground.",
+      "significance_if_true": "Learned locomotion is the showcase of embodied robot learning, yet the most robust controllers still fall back on proprioception alone, feeling their way because camera-based terrain perception fails in snow, vegetation, glare, dust and fog [1]. If a policy could tell from its own predictions when exteroception has stopped being informative, field robots would keep vision-guided speed in exactly the conditions where they now slow down or fail. The principle generalises to any multimodal robot learner, including manipulation, driving and surgical robotics, replacing hand-set sensor-fusion heuristics and terrain-specific data collection with one self-supervised reliability signal that can be trained in simulation and audited at run time.",
+      "conjecture": "In learned legged locomotion, the switch from exteroceptive to proprioceptive control is triggered by visuo-proprioceptive prediction error rather than by appearance: adding an explicit cross-modal next-state prediction loss to an end-to-end encoder should at least halve the speed penalty on deceptive terrain (snow-, glare- or water-like) while costing no more than 5% speed on solid ground.",
+      "summary": "Exteroceptive perception lets a legged robot move fast: seeing terrain before contact allows gait planning, whereas proprioception-only controllers must feel the ground first and are slower [1]. Yet exteroception is the fragile channel. Miki et al. combined proprioception and depth in an attention-based recurrent encoder trained end to end [1], yet snow, vegetation and water appear as obstacles or vanish, and depth degrades with fog, dust, glare and occlusion. A task-rewarded network is never required to represent whether its depth estimate can be trusted.\nThe new proposal is that reliability can be learned as predictability. Predictive coding has been derived as a single-neuron rule that minimises surprise, the mismatch between expected and actual future activity [2]. A neuromechanical fly model uses ascending feedback for path integration and head stabilisation and learns multimodal navigation [6]; compliant quadrupeds show the value of vision depends on how close the body sits to a nonlinear normal mode [3]; recurrent plume-tracking agents encode which sensory variable matters for the task [4].\nIf exteroception is worth using only while it predicts the robot's own future proprioception, a cross-prediction loss should act as a learned trust gate. Video of random commands already recovers a robot's Jacobian field from one camera [5], on the substrate of layered end-to-end learning [7]. Confirmation: on deceptive terrain the encoder recovers at least half the speed penalty and attention to exteroception falls before failures; lesioning the prediction head restores the proprioception-only gait. Falsified if an uncertainty head or modality dropout matches it.",
+      "evidence": [
+        {
+          "heading": "Exteroception is the fragile channel",
+          "text": "Miki et al. combined proprioception and depth in an attention-based recurrent encoder trained end to end, without heuristics, and tested the controller in natural and urban environments over multiple seasons, including an hour-long Alpine hike at the pace recommended for human hikers [1]. The paper's catalogue of failure modes is the starting point: snow, vegetation and water look like obstacles or disappear through high reflectance, and depth degrades under difficult lighting, dust, fog, reflective or transparent surfaces and occlusion. Because of this, the most robust general locomotion solutions have relied on proprioception alone, which limits speed because the robot must physically feel the terrain before adapting its gait [1]."
+        },
+        {
+          "heading": "Prediction error as an internal learning signal",
+          "text": "A predictive learning rule derived from a metabolic principle, in which neurons minimise their own synaptic activity while maximising their impact on local blood supply, lets a single neuron predict its future activity by minimising surprise, the difference between actual and expected activity; the rule was tested in network simulations and in awake-animal recordings [2]. A neuromechanical model of the adult fly, NeuroMechFly v2, adds vision, olfaction, ascending motor feedback and complex terrain: controllers using ascending feedback perform path integration and head stabilisation, and a reinforcement-learned controller performs multimodal navigation [6]. Recurrent agents trained with deep reinforcement learning to track simulated odour plumes also developed insect-like behaviour and distinct population dynamics suited to shifting wind [4]. Each shows that a learner can carry an internal estimate of its expected next state."
+        },
+        {
+          "heading": "Body mechanics shift the value of exteroception",
+          "text": "The compliant quadruped eBert has six nonlinear normal modes, shaped by gravity, inertia and elasticity, each of which develops into a distinct gait with its own preferred speed under only step-length optimisation, and these gaits largely transfer to the hardware [3]. How much the body's own dynamics contribute to a gait therefore varies with design, and so should the speed advantage that exteroceptive control delivers. Self-supervised body models point to a complementary route: deep networks trained on video of a robot executing random commands recover its visuomotor Jacobian field and causal dynamic structure from one camera, without assumptions about materials, actuation or sensing [5]. A policy that has learned how its actions change its own appearance already holds the ingredients to notice when visual input stops matching."
+        },
+        {
+          "heading": "No explicit trust signal in end-to-end encoders",
+          "text": "Deep networks learn layered, abstract representations end to end from raw inputs by backpropagation [7], and the attention-based encoder of [1] is an instance of this recipe. Its only training signal is task success, so wherever depth is uninformative the network is never penalised for ignoring it as long as proprioceptive feedback keeps the robot upright. This is the gap the hypothesis targets: rather than adding more terrain appearances to the simulator, add a loss that makes exteroception answer for the robot's own future state, and test whether reliability behaviour follows without being specified. The falsifying pattern is equally clear: if an auxiliary prediction loss changes nothing once compute, architecture and training steps are matched, predictability is not the variable that governs modality switching."
+        }
+      ],
+      "limitations": [
+        "Deceptive terrain is scripted in simulation (corrupted depth, glare-like reflectance); real snow, dust or water may carry cues a simulator does not reproduce, so the size of the gain must be confirmed on hardware.",
+        "A cross-modal prediction loss can act as a generic regulariser; the decisive controls are an ensemble or dropout uncertainty head and matched training steps, not merely the unaugmented baseline.",
+        "The predicted halving of the speed penalty is benchmark-specific and should be reported against both a tuned proprioception-only policy and an oracle-clean-depth policy.",
+        "If the best predictor of the next proprioceptive state is simply the previous proprioceptive state, the cross-modal error collapses toward zero and the gate becomes uninformative.",
+        "The encoder of [1] may already learn implicit reliability weighting through attention, in which case the hypothesis is partly pre-empted and only its explicit-loss prediction remains testable."
+      ],
+      "followups": [
+        "Train four matched encoders (baseline, cross-prediction, uncertainty head, random modality dropout) on the same terrain set and measure attention to exteroception across deceptive and solid ground.",
+        "Lesion the cross-prediction head at test time: if the gate is causal, the policy should revert to slow proprioceptive behaviour on deceptive terrain but not on solid terrain.",
+        "Test whether the same reliability signal transfers to tactile and torque channels in manipulation, where slip plays the role of deceptive depth.",
+        "Run a hardware trial across seasons on the trail terrain of [1] to see whether the simulation-trained gate survives real snow and glare."
+      ],
+      "data_sources": [
+        "ETH Zurich RSL ANYmal datasets (GrandTour, Parkour; Zenodo): quadruped proprioceptive, lidar and camera logs on natural and urban terrain.",
+        "legged_gym and Isaac Gym terrain generators (GitHub): open simulation environments whose terrain scripts can be extended with deceptive-depth corruptions.",
+        "NeuroMechFly v2 (GitHub): open Drosophila neuromechanical simulation for testing multimodal reliability gating in a second embodiment."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "robot learning",
+        "legged locomotion",
+        "sensor fusion",
+        "predictive coding",
+        "sim-to-real"
+      ],
+      "bridge": "Brain, Mind & Behaviour: neuronal predictive-coding surprise as a sensor-reliability gate",
+      "related": [
+        "MAT-48-16",
+        "MAT-48-17"
+      ]
+    },
+    {
+      "id": "MAT-48-11",
+      "refs": [
+        "T02495",
+        "X18941",
+        "P01311",
+        "P01468",
+        "K00182",
+        "P02826"
+      ],
+      "title": "Trajectory-modulated slip control should win only when slip develops slower than the arm can react",
+      "card_short": "Slip timescale sets control choice",
+      "card_text": "Trajectory modulation can beat grip-force control at preventing slip, but only in some grasps. The deciding variable should be the object's slip timescale divided by the arm's update latency: compliant or heavy objects give a predictive controller time to act, stiff light ones do not.",
+      "significance_if_true": "Grasping remains one of the least reliable capabilities of autonomous manipulators, and slip is its most common failure. Two strategies compete: squeeze harder when slip is detected, or move the hand differently to make slip recoverable [1]. If the boundary between them is set by a single measurable timescale ratio, grasp controllers gain a design rule instead of a benchmark contest: engineers would know when to invest in faster trajectory updates and when in grip force, and tactile skins could be specified by the latency they deliver rather than by sensitivity alone. The same reasoning would explain why human-like predictive control appears in some manipulation tasks and not others.",
+      "conjecture": "A single dimensionless ratio, the object's inertial-elastic slip timescale divided by the arm's trajectory-update latency, sets the winner: above a crossover near one, trajectory modulation should prevent slip with less grip force; below it, for stiff light objects, grip-force control should match or beat it.",
+      "summary": "Grasp stability is usually protected by modulating grip force when slip is sensed. Nazari et al. show that modulating the trajectory of the hand can significantly outperform grip-force control in specific manipulation tasks, and that a data-driven action-conditioned forward model inside model predictive control is key to using it [1]. 'In specific scenarios' is the open question: what makes a grasp a trajectory-modulation grasp?\nThe sensing side is maturing: a whisker-bundle electronic brush with four pressure sensors and reservoir computing extracts motion, speed, force and slip, with detection down to about 50 pascals [2]; a triaxial force microsensor array decouples normal and tangential force [3]; synaptic mechanoreceptors emulate slowly and fast-adapting tactile afferents [4]. The new claim is that sensitivity is not what decides the winning strategy. Once friction is lost an object accelerates on a timescale set by its mass and compliance. If that timescale is shorter than the controller's latency to reshape the trajectory, prediction arrives too late. Trajectory modulation should therefore win for compliant objects such as engineered hydrogels [5] and for heavy ones, and lose for stiff, light ones.\nConfirmation would be a crossover: plotting slip prevention against the timescale ratio should show the two strategies trading places near one, with the crossover moving when detection latency is cut. At the microscale, onboard magnetic springs sensitive to 0.5 pN give acute force resolution, while negligible inertia leaves adhesion and viscoelasticity to set the timescale [6]. Falsified if trajectory modulation keeps its advantage for stiff light objects.",
+      "evidence": [
+        {
+          "heading": "Trajectory modulation works, but only in some grasps",
+          "text": "Nazari et al. compared a slip-control policy based on trajectory modulation with a conventional grip-force-based approach and found that trajectory modulation can significantly outperform grip force control in specific scenarios [1]. They further showed that, similar to humans, embedding a data-driven action-conditioned forward model in a model predictive control loop is key to optimising trajectory modulation for slip prevention [1]. The abstract reports no object set, no effect sizes and no boundary condition separating the scenarios, leaving open whether the advantage reflects the objects used, the controller, or a physical regime that can be predicted in advance."
+        },
+        {
+          "heading": "High-sensitivity tactile channels are arriving",
+          "text": "Three recent sensing systems reduce the ambiguity and delay of contact signals. A multitasking electronic brush built from a bundle of whiskers, four pressure sensors and reservoir computing monitors brush motion, speed, force, slip and target surface, with low-pressure detection down to 50 pascals and enough fidelity to recover handwriting trajectories [2]. A graphene-liquid-metal triaxial force microsensor array uses anisotropic particle networks in microporous, pyramid-patterned composites to decouple normal and tangential forces [3]. Arrays of artificial synaptic mechanoreceptors emulate the adaptation and sensory memory of slowly adapting and fast-adapting tactile afferents [4]. Each could shorten the delay between slip onset and corrective action, which is the lever the hypothesis says matters."
+        },
+        {
+          "heading": "Slip is a fast instability with a material timescale",
+          "text": "Once the friction limit is crossed, relative motion grows on a timescale fixed by the object's mass, compliance and the frictional dynamics of the contact; a soft compliant body stores and releases elastic energy slowly, while a stiff light body reaches a new slip velocity almost immediately. Engineered hydrogels illustrate the compliant extreme: hydrogels are widely used in soft electronics, sensors and actuators, yet conventional formulations have limited mechanical strength and are prone to permanent breakage, so such objects bring strong viscoelastic dynamics into a grasp [5]. A forward model can only buy time if the object takes longer to slip than the arm takes to turn a prediction into a new trajectory [1]. At the other end, soft microrobots with picoforce springs [6] show how far force sensing has moved."
+        },
+        {
+          "heading": "Why sensitivity alone cannot settle the question",
+          "text": "The sensing papers optimise detection threshold, decoupling and adaptation, and none measures the time from slip onset to a usable force estimate [2-4]. If the winning strategy were simply the more sensitive channel, grip-force control would gain most from better sensing, because it reacts directly to slip. The timescale account predicts the opposite: faster, richer sensing helps trajectory modulation disproportionately by extending prediction earlier. The microscale sharpens the distinction: 3D-nanofabricated soft microrobots integrate magnetic springs with quantifiable compliance sensitive to 0.5 pN as onboard sensors and actuators [6], yet with negligible inertia the slip timescale is set by adhesion and viscoelasticity rather than mass, so force resolution and timing are separable levers."
+        }
+      ],
+      "limitations": [
+        "Trajectory modulation may act through quasi-static tangential compliance at the fingertips rather than a timescale crossover, in which case a compliance ratio would predict better than a time ratio.",
+        "Forward-model accuracy, not latency, could dominate: a poor model for stiff objects may make trajectory modulation look worse for reasons unrelated to timing.",
+        "The crossover ratio near one is a conjecture; published controllers differ in horizon and friction modelling, so the constant may shift by an order of magnitude.",
+        "Compliant fingertips used for grip-force control also reshape the trajectory implicitly, blurring the boundary between the two strategies.",
+        "Most evidence comes from one laboratory's comparison on a small object set; cross-hardware replication is needed to test whether the pattern holds."
+      ],
+      "followups": [
+        "Build a bench of objects spanning two decades of stiffness and mass, fix the controller, and map slip prevention against object slip timescale divided by arm update latency.",
+        "Repeat with a low-latency event-driven tactile sensor and check whether the crossover shifts toward stiffer objects as the timescale account predicts.",
+        "Test microscale grasping, where inertia is negligible and adhesion sets the timescale, to see whether the same ratio still organises the outcomes.",
+        "Expose the forward model to objects outside its training range to separate prediction error from latency as the limiting factor."
+      ],
+      "data_sources": [
+        "Author-released slip-control recordings and simulated grasp environments from [1] for re-analysis by object stiffness and mass.",
+        "Raw contact time-series from the whisker-brush, triaxial force-skin and synaptic mechanoreceptor studies [2-4] for benchmarking slip-onset latency.",
+        "YCB object set: standard objects with measured mass and geometry for constructing grasps across inertia classes.",
+        "ObjectFolder dataset: multisensory object models including tactile and contact interactions for simulated slip experiments."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "robot learning",
+        "manipulation",
+        "tactile sensing",
+        "grasping",
+        "control"
+      ],
+      "bridge": "Brain, Mind & Behaviour: tactile afferent adaptation as a latency lever for slip control",
+      "related": [
+        "MAT-48-10",
+        "MAT-48-16"
+      ]
+    },
+    {
+      "id": "MAT-48-12",
+      "refs": [
+        "T02493",
+        "T02471",
+        "P02458",
+        "K00207",
+        "P01600",
+        "T00701"
+      ],
+      "title": "The sim-to-real gap for medical microrobot policies is actuation dynamics, not image appearance",
+      "card_short": "Microrobot reality gap is dynamics",
+      "card_text": "Learned microrobot control is trained in simulation or on synthetic X-ray images as if the gap were visual. In vivo, actuation gain and lag depend on flow, confinement and chemistry, so identifying a few actuation parameters online, not image realism, should decide transfer.",
+      "significance_if_true": "Microrobots driven by ultrasound or magnetic fields promise targeted drug delivery and minimally invasive interventions, and learning-based control is the natural way to master their high-dimensional, nonlinear actuation [1]. Current transfer strategies invest heavily in making perception look real, through domain-randomised synthetic X-ray images [2]. If the residual gap is dynamics rather than appearance, the field could shift effort to identifying a handful of actuation parameters online from a few real transitions, which is cheap and interpretable, and could turn an in-vitro success rate into in-vivo reliability across magnetic, soft and enzymatic designs [3-6].",
+      "conjecture": "For learned control of medical microrobots, after perception is matched the residual sim-to-real gap is dominated by low-dimensional actuation dynamics (gain, lag, hysteresis) set by flow, confinement and local chemistry, not by image appearance: online-identifying these parameters from a handful of real transitions should transfer simulated policies better than equivalent effort spent on synthetic image realism.",
+      "summary": "Medical microrobots are controlled in two increasingly learned ways. Model-based reinforcement learning learns from recurrent imagined environments to steer an ultrasound-driven microrobot, and a policy pretrained in simulation transferred to real channel navigation with a 90% target-navigation success rate across channels [1]. Computer-vision models trained only on synthesised, auto-labelled, domain-randomised X-ray images enabled real-time localisation and teleoperation of magnetic soft and liquid devices ex vivo and in vivo under low contrast and high noise [2]. Both treat transfer as mainly an observation problem.\nThe dynamics are at least as problematic. Actuation gains in vivo depend on fluid flow near an occlusion, confinement in a vessel and, for chemically powered robots, local fuel concentration. Enzymatic microbubble robots are propelled by urease on protein shells decomposing bioavailable urea [3], so thrust scales with a biochemical variable the controller cannot see. Magnetic soft robots add hysteresis and rich mode structure [4], while metasheet and cilia-driven endovascular robots add actuator dynamics of their own [5,6]. The conjecture is that once localisation is adequate, these dynamics cap closed-loop performance.\nTest: compare appearance randomisation only, randomisation of gain and lag, and an online two-parameter estimator from a few real transitions. The hypothesis predicts the online estimator to be best and is falsified if appearance randomisation matches or beats it, or if a gain-and-lag model cannot explain most residual error.",
+      "evidence": [
+        {
+          "heading": "Learned control already transfers, with stated limits",
+          "text": "Model-based reinforcement learning from recurrent imagined environments gave an ultrasound-driven microrobot precise propulsion and sample-efficient collision avoidance and channel navigation after transitioning from a pretrained simulation environment, reaching a 90% success rate in target navigation across various channels while learning from images in data-scarce conditions [1]. The authors motivate the approach by naming the field's core obstacles: large training datasets, slow convergence in physical systems and poor generalisability across environments, amplified by the high-dimensional action space of ultrasound actuation [1]. None of these obstacles is visual; they are dynamic and environmental."
+        },
+        {
+          "heading": "Synthetic X-ray realism solves the perception half",
+          "text": "MicroSyn-X trains computer-vision models for robotic teleoperation of miniature medical devices using synthesised, high-fidelity, pixel-accurate, auto-labelled and domain-randomised X-ray images, removing manual annotation, which is costly and privacy-constrained [2]. Integrated into a teleoperated system it gave real-time localisation and navigation of magnetic soft and magnetic liquid devices ex vivo and in dynamic in vivo environments, and stayed robust under low contrast and high noise [2]. The demonstration is teleoperation: perception closes a human loop. It does not show that a simulated control policy transfers, and it leaves open why closed-loop error remains when perception is good."
+        },
+        {
+          "heading": "Propulsion gain is set by unseen physiological state",
+          "text": "Enzymatic microbubble robots use natural protein shells modified with urease to decompose bioavailable urea for autonomous propulsion, with an internal microbubble serving as an ultrasound imaging contrast agent; the platform offers steerable motion, enhanced biodegradability, high in vivo imaging contrast, and targeting and penetration of disease sites [3]. Here thrust is a function of local fuel concentration, which varies between tissues, tumours and vessels. A controller trained with a fixed propulsion gain would be systematically wrong wherever that concentration differs, and no amount of X-ray image realism would reveal it."
+        },
+        {
+          "heading": "Diverse actuation adds lag and hysteresis",
+          "text": "Soft and small robots amplify actuation nonlinearity. Printing programmed ferromagnetic domains into elastomer composites let a single material perform fast shape transformations and auxetic modes with actuation speed and power density orders of magnitude greater than earlier 3D-printed active materials [4]. Millimetre-scale metasheet robots built from kirigami unit cells that expand and contract by 40% within 100 ms, tiled into sheets with over 200 hinges, show how many driven elements a small body can have [5]. An endovascular soft robot that decouples magnetic navigation from cilia-driven flow regulation adds a fluid-mechanical load that changes with vessel occlusion [6]. Each mechanism introduces gain, lag or hysteresis that must be identified rather than assumed."
+        }
+      ],
+      "limitations": [
+        "Localisation error may still dominate in low-contrast X-ray fluoroscopy, so the claimed dominance of dynamics could hold only above a perception-quality threshold.",
+        "In vivo ground truth for microrobot position is scarce, so attributing residual error to gain or lag may require phantom experiments with optical tracking.",
+        "Gain and lag may be strongly non-Markovian through clogging, bubble growth or fatigue, making a two-parameter model an oversimplification over long procedures.",
+        "Synthetic-image domain randomisation may already implicitly cover imaging physics downstream of motion, which would shrink the predicted advantage of dynamics identification.",
+        "Different microrobot classes (ultrasound-driven, magnetic, enzymatic) may sit at different points, so evidence from one platform should not be generalised without replication."
+      ],
+      "followups": [
+        "Compare appearance randomisation, actuation-parameter randomisation and online gain-lag estimation on the same simulated policy and channel set as [1].",
+        "Fit a gain-lag model to real trajectories across several urea concentrations for enzymatic robots [3] and test whether it predicts navigation error.",
+        "Ask whether flow or perfusion sensors can supply the missing variable directly, making the estimator unnecessary.",
+        "Sweep each randomisation channel separately to see which single parameter removes most of the residual gap."
+      ],
+      "data_sources": [
+        "Author-released simulation environments and policy checkpoints for ultrasound-driven microrobots from [1].",
+        "Synthetic X-ray and ex-vivo/in-vivo navigation recordings from MicroSyn-X [2] for re-analysis of residual closed-loop error.",
+        "Tracked microrobot trajectory datasets from magnetic and enzymatic microrobot studies [3,4] covering varied flow and fuel conditions.",
+        "Fluoroscopy phantoms and vessel-channel flow rigs from endovascular soft-robot studies [6] for controlled dynamics identification."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "robot learning",
+        "microrobots",
+        "sim-to-real",
+        "model-based RL",
+        "medical robotics"
+      ],
+      "bridge": "Biomedicine: in-vivo X-ray microrobot navigation reframed as an actuation-dynamics gap",
+      "related": [
+        "MAT-48-16",
+        "MAT-48-17"
+      ]
+    },
+    {
+      "id": "MAT-48-13",
+      "refs": [
+        "C01898",
+        "T00810",
+        "T01217",
+        "T00793",
+        "C10581",
+        "K00143"
+      ],
+      "title": "Surgical skill is encoded as relative tissue change and should transfer from animal wet-lab to humans",
+      "card_short": "Surgical skill as relative change",
+      "card_text": "Spectral signatures differ across species, but the relative change caused by a surgical manoeuvre is conserved. If skill lives in that relative change, a surgical skill model trained on animal wet-lab video should rank human surgeons as well as a within-species model, while appearance-based models fail.",
+      "significance_if_true": "Surgical robots and surgical AI are accumulating video but almost no outcome-labelled data: technical skill has been examined in relation to long-term survival after cancer surgery [1], yet expert ratings are expensive and animal wet-lab data cannot be used directly in humans. Xeno-learning showed that relative spectral change transfers across species [2]. If the same holds for skill-relevant video features, the large supply of animal wet-lab recordings, where procedures, complications and trainee skill can be controlled, becomes a pretraining ground for human surgical skill models and for robot policies that imitate expert technique. It would also give a principled criterion for what a surgical foundation model should encode.",
+      "conjecture": "Skill-relevant information in surgical video is carried mainly by action-relative tissue change, the tissue's response to a manoeuvre, not absolute appearance. A skill decoder pretrained on animal wet-lab video with relative-change features should keep most of its ranking accuracy on human operating-room video (Spearman correlation at least 0.6), whereas frame-appearance models should lose most of theirs.",
+      "summary": "Two lines of work set up the hypothesis. Xeno-learning used 14,013 hyperspectral images from humans, pigs and rats: although organ spectral signatures differ substantially across species, relative changes caused by pathology or surgical manipulation, such as malperfusion or contrast injection, are comparable, and changes learned in one species transferred to another via physiology-based data augmentation [2]. A vision transformer with supervised contrastive learning decoded surgical steps, actions, action quality and frame-level contributions from robotic-surgery video, generalising across videos, surgeons, three hospitals and two continents [3]; an ophthalmic foundation model improved performance and reduced skill gaps among surgeons on porcine-eye cataract surgery [4]. Technical skill at colectomy has been examined in relation to overall survival [1], and the IDEAL Robotics framework stresses learning curves and long-term monitoring [5].\nWhat has not been proposed is that relative change is the right representation for skill. Absolute appearance encodes who, where and with which optics an operation was recorded. The tissue's response to an action, deformation, blanching, bleeding or wound closure, is what a surgeon controls. If decoders latch onto that response, skill models should transfer animal to human as xeno-learning features do.\nTest: build paired relative-change and absolute-frame skill models, train on wet-lab animal video with expert ratings, and evaluate ranking on expert-rated human videos. The prediction is rank correlation at least 0.6 for relative models against at most 0.3 for absolute ones. Falsified if appearance models transfer as well.",
+      "evidence": [
+        {
+          "heading": "Relative change transfers across species",
+          "text": "Xeno-learning assembled 14,013 hyperspectral images from humans and from porcine and rat models. Although the spectral signatures of organs differed substantially across species, the relative changes resulting from pathologies or surgical manipulation, such as malperfusion or the injection of a contrast agent, were comparable across species. Changes learned in one species could be transferred to a new species through a physiology-based data augmentation method, enabling secondary use of preclinical animal data for human application [2]. The result establishes that a relative, insult-conditioned representation can survive a species boundary that absolute representations do not."
+        },
+        {
+          "heading": "Skill is decodable from video and relevant to outcomes",
+          "text": "A vision transformer trained with supervised contrastive learning identified surgical steps, actions, action quality and the relative contribution of individual frames from robotic-surgery videos, and generalised across videos, surgeons, hospitals and procedures using data from three hospitals on two continents, including gestures and skills from unannotated videos [3]. In parallel, a cohort study examined the association between surgical technical skill and overall survival after colectomy for colon cancer [1], and the IDEAL Robotics framework emphasises that comparative evaluation must account for learning curves, intervention context and standardised outcomes [5]. Skill is therefore both measurable in video and worth optimising for."
+        },
+        {
+          "heading": "An ophthalmic foundation model crosses the animal-human line",
+          "text": "The ophthalmic video foundation model was trained by self-supervision on 1.1 million clips spanning 144 surgical types and evaluated on seven downstream tasks; knowledge distillation made it small enough to run on surgical microscope units [4]. In cataract surgery performed by ten surgeons on wet-lab porcine eyes, the model-powered system improved surgical performance and reduced skill gaps [4]. This is direct evidence that video-learned surgical representations carry over from human training data to animal tissue in the wet lab. The conjecture is the reverse direction, and its stronger form: that what carries over is specifically relative tissue change, which would let wet-lab skill labels flow back to human practice."
+        },
+        {
+          "heading": "What a visual-expertise benchmark implies",
+          "text": "The classic demonstration that a convolutional network trained end to end on 129,450 clinical images covering 2,032 skin diseases could match 21 board-certified dermatologists on biopsy-proven cases established that expert visual judgement is learnable when large labelled datasets exist [6]. Surgical skill labels are far scarcer than dermatology labels and cannot be collected at that scale from humans, because technical quality per operation is rated rarely and outcome wait times are long. Injecting outcome-relevant domain knowledge through relative-change features is one route to recover the missing supervision without more labels [2]."
+        }
+      ],
+      "limitations": [
+        "Wet-lab video may be dominated by expert operators, leaving too little skill variance for a model trained on it to learn what skill looks like.",
+        "Relative-change features assume the same manoeuvre produces a comparable tissue response on animal and human tissue, which may fail for cautery or tissue of different vascularity.",
+        "Decoded action quality may encode surgeon style or speed rather than outcome-linked skill, so ranking agreement with expert ratings would not prove clinical relevance.",
+        "The target correlation of 0.6 is a conjecture; transfer may be task-specific, holding for cutting and suturing but not for tasks with assistant or trocar interference.",
+        "Cross-species transfer could reflect shared camera and instrument appearance rather than relative change, which matched-appearance controls must exclude."
+      ],
+      "followups": [
+        "Build paired relative-change and absolute-frame skill decoders and compare their zero-shot ranking on human videos from public surgical datasets.",
+        "Test whether restricting relative pairs to the window around automatically detected actions improves transfer over fixed-interval frame differencing.",
+        "Evaluate whether relative-change skill models predict postoperative outcomes better than human-rated or fluency-based scores where outcome data exist.",
+        "Check whether transferred features generalise across surgical specialties, for example from ophthalmology to laparoscopy, as well as across species."
+      ],
+      "data_sources": [
+        "JIGSAWS (Johns Hopkins): da Vinci suturing, knot-tying and needle-passing recordings with kinematic data, video and expert skill ratings.",
+        "HeiChole benchmark: laparoscopic cholecystectomy videos from multiple hospitals with surgical quality and skill annotations.",
+        "MultiBypass140: Roux-en-Y gastric bypass videos from two centres, a natural domain-shift test for centre and operator shifts.",
+        "CATARACTS and Cataract-101: cataract surgery video sets for ophthalmic transfer matching the wet-lab setting of [4].",
+        "Xeno-learning hyperspectral datasets from [2] (human, porcine and rat) for re-analysis of relative-change features."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "robot learning",
+        "skill assessment",
+        "transfer learning",
+        "medical AI"
+      ],
+      "bridge": "Biomedicine: xeno-learning relative-change augmentation applied to surgical skill decoding",
+      "related": [
+        "MAT-48-18",
+        "MAT-48-10"
+      ]
+    },
+    {
+      "id": "MAT-48-14",
+      "refs": [
+        "X20267",
+        "E01896",
+        "X26114",
+        "X20198",
+        "H00366",
+        "K00130"
+      ],
+      "title": "Contribution-priced robot swarms must pay load-bearing and redundant robots, not only actors",
+      "card_short": "Price the resisters and the redundant",
+      "card_text": "Token economies that reward observable contributions can punish robots whose value is holding load or providing redundancy. Weaver-ant pulling teams store force in passive resisters, so swarms should price robots by leave-one-out counterfactual team output, including reliability.",
+      "significance_if_true": "Robot swarms are proposed for construction, transport and collective sensing, but a swarm's advantage evaporates if effort per robot falls as teams grow. Token economies can police Byzantine robots by withholding tokens from non-contributors [1]. If, as the pulling teams of weaver ants suggest, joint physical work needs roles that never appear as overt actions [2], and if reliability in noisy terrain is carried by redundant units that contribute nothing marginally [3], then contribution-based pricing can exclude exactly the robots the team needs. A principled credit rule would make token economies compatible with both security and efficient teamwork.",
+      "conjecture": "In token-economy robot swarms, paying for directly observable actions should mis-price load-bearing resisters and reliability-providing redundant units, reproducing a Ringelmann-like decline in per-robot effort as teams grow. Paying each robot its leave-one-out counterfactual effect on team output, with a reliability term, should remove that decline while keeping transport reliability high.",
+      "summary": "Strobel et al. built a token economy between robots on a blockchain, with a smart contract distributing crypto tokens according to contributions; Byzantine robots, malfunctioning or malicious, soon ran out of tokens and could no longer influence the swarm, in experiments with up to 24 physical robots and more than 100 simulated robots in collective sensing [1]. The design assumes contribution is observable and attributable per robot. Merkle-tree proofs let robots show integrity to peers without disclosing mission data [4].\nCollective physical action complicates that assumption. Weaver ants assemble into pulling teams that fold leaves, and contrary to the Ringelmann effect, in which individual effort falls as teams grow, the average force contribution per ant almost doubled with team size. The proposed explanation is a division of labour: active pullers generate force that is stored in chains of passive resisters holding on by friction [2]. A resister does no visible work and would be credited little, yet without it the stored force is lost. Redundancy is the second blind spot: serially connected legged robots transport matter reliably over noisy rugose terrain without sensing or control, because spatial redundancy acts like coding redundancy in a communication channel [3].\nThe new claim is that token rules will mis-price these contributions, and that the fix is counterfactual credit. Prediction: under action-based credit honest resisters drain like Byzantine robots and per-robot effort falls; under leave-one-out credit with a reliability term both disappear. Falsified if action-based tokens sustain effort or counterfactual credit cannot be estimated locally [5,6].",
+      "evidence": [
+        {
+          "heading": "Token economies police contribution and can over-police",
+          "text": "Strobel et al. gave robots crypto tokens that permitted participation in the swarm's security-critical activities, with a smart contract deciding how tokens were distributed among robots according to their contributions. Byzantine robots soon ran out of tokens and could no longer influence the rest of the swarm; experiments with up to 24 physical robots confirmed the approach in collective sensing, and more than 100 simulated robots probed scalability and long-term behaviour [1]. The enforcement mechanism is economic exclusion from participation. Any robot whose contribution is real but not visible at the level of the accounting will be treated like a defector."
+        },
+        {
+          "heading": "Pulling teams reverse the Ringelmann effect",
+          "text": "Weaver ants (Oecophylla smaragdina) self-assemble into pulling teams that fold leaves into nesting chambers. Measuring the force that teams of varying size produce, the authors found that the average force contribution per individual almost doubled as team size increased, so the ants avoid the Ringelmann effect and are, in the authors' term, superefficient. They propose this is enabled by division of labour within teams: active pullers work together to generate a pulling force that is stored in chains of passive resisters, which exploit the frictional strength of weaver ant attachment [2]. A passive resister's observable action is close to nothing; its contribution is the maintenance of stored force."
+        },
+        {
+          "heading": "Redundant units are paid nothing marginally",
+          "text": "A matter-transport framework borrowed from information theory showed that noninertial locomotion over noisy rugose landscapes can be provably generated, and that spatial redundancy in the form of serially connected legged robots gives reliable transport on such terrain without requiring sensing and control [3]. The authors draw analogies to channel coding, gaits as coding and sensor feedback as error detection and correction. A leave-one-out marginal-output credit rule would assign such a redundant robot near-zero tokens although its removal lowers the team's reliability, so a purely counterfactual rule is not enough: the reliability term is the necessary addition."
+        },
+        {
+          "heading": "Integrity, credit and collective outcomes",
+          "text": "Cryptographic cooperation in swarms has so far addressed mission integrity: Merkle-tree proofs let robots prove their integrity to peers and execute foraging and maze-formation tasks without explicit knowledge of mission objectives [4]. Sociology-of-machines work argues that outcomes of interacting humans and machines are not deducible from either alone, and calls for study with complex-systems methods [5]. Network neuroscience provides a language for this: control and dynamics of a system of interacting agents are properties of the interaction network, not of nodes alone [6]. Credit in a robot team is similarly a network quantity, which is why node-level action counts mis-price distributed roles."
+        }
+      ],
+      "limitations": [
+        "Robot teams are usually homogeneous and centrally engineered, so load-bearing resisters may not emerge unless tasks and attachment mechanics are designed to produce them.",
+        "Token drain of honest but low-visibility robots may be small next to the gain from excluding Byzantine robots; the net cost needs to be shown empirically.",
+        "Leave-one-out credit is expensive and may leak information; approximating it locally could collapse back to the action counts it replaces.",
+        "The ant evidence is correlational regarding the puller-resister mechanism, so the analogy may overstate how much of ant team efficiency depends on resisters.",
+        "Ringelmann effects in robots often come from poor coordination rather than low motivation, so a predicted decline might have other causes."
+      ],
+      "followups": [
+        "Run transport or pulling tasks in simulation and on a physical testbed with 4 to 24 robots comparing action credit, marginal-output credit and reliability-weighted counterfactual credit.",
+        "Measure whether an honest, low-action robot is drained under the smart contract of [1] and whether that drain harms collective output.",
+        "Check whether biological teams provide positive evidence by measuring forces in chains engineered to hold passive resisters.",
+        "Ask whether peers can estimate leave-one-out effects from local messages alone, preserving the Byzantine security properties of [1]."
+      ],
+      "data_sources": [
+        "ARGoS open-source swarm simulator: large simulated teams matching the 100-robot scale of [1] for testing alternative credit rules.",
+        "Robotarium (Georgia Tech) open-access multi-robot testbed and public experiment repository for physical collective tasks.",
+        "Token-economy simulation code and logs from [1], for re-analysis of contribution accounting under alternative rules.",
+        "Weaver-ant team force measurements and behavioural annotations from [2], as a biological benchmark for role-based credit."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "robot learning",
+        "credit assignment",
+        "multi-agent systems",
+        "blockchain"
+      ],
+      "bridge": "Ecology & the Living Planet: weaver-ant puller/resister roles for swarm credit",
+      "related": [
+        "MAT-48-15"
+      ]
+    },
+    {
+      "id": "MAT-48-15",
+      "refs": [
+        "T02499",
+        "T02501",
+        "T02600",
+        "U02061",
+        "T02462",
+        "H00365",
+        "K00054"
+      ],
+      "title": "Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory",
+      "card_short": "Retrieval as sub-task curriculum",
+      "card_text": "Embodied language-model planners retrieve past examples to plan long-horizon robot tasks. If retrieved examples act as a curriculum of sub-computations, indexing the knowledge base by which sub-tasks each example covers should beat similarity search, and coverage should matter more than example count.",
+      "significance_if_true": "Embodied language models are now proposed as the planning layer for robots [1] and for scientific instruments [3]. Their knowledge bases are built by similarity search, and scaling them means adding whole-task demonstrations. If the benefit of retrieval is compositional, each example supplying a reusable sub-computation, as in curricula that teach simple sub-tasks before complex decisions [2], then knowledge bases can be built deliberately and small distilled controllers can inherit the plan, reducing the latency, cost and opacity of calling a large model at every step. The result would also tell us what such planners actually learn.",
+      "conjecture": "In retrieval-augmented language-model planners for embodied tasks, retrieved examples help by supplying reusable sub-computations. Indexing the knowledge base by covered sub-computations and retrieving for compositional coverage should at least double success on held-out task compositions relative to similarity-based retrieval from the same pool, and success should track coverage more than example count.",
+      "summary": "ELLMER combines GPT-4 with retrieval-augmented generation: it extracts contextually relevant examples from a knowledge base and produces action plans that incorporate force and visual feedback, letting a robot complete long-horizon tasks such as coffee making and plate decoration [1]. Each task is a sequence of sub-tasks, from opening a drawer to pouring, each needing different feedback [1]. The recipe is spreading to instruments: an embodied-intelligence microscope translates AI reasoning into hardware control and workflow decisions [3], and BacterAI drives laboratory robots through active-learning games [4].\nNothing in this literature specifies why retrieved examples help. In cognitive modelling, a compositional pretraining curriculum of simpler tasks reflecting relevant sub-computations, called kindergarten curriculum learning, improved learning efficacy and was critical for recurrent networks to adopt rat-like strategies [2]. Brains are proposed to plan with cognitive maps, stochastic sampling and compositional coding, solving problems with never-encountered states [5]. If retrieved plans act as a curriculum in the same sense, coverage of sub-computations, not surface similarity or raw example count, should predict planner success.\nTest: hold the number of retrieved examples constant and vary only the retrieval key, then vary pool size versus coverage. Confirmation would be a large gain on held-out compositions from coverage-based retrieval, and a matching small recurrent policy trained on retrieved sub-trajectories. Falsified if similarity retrieval is as good or example count dominates. Educational research warns that generative assistants can become a crutch [6].",
+      "evidence": [
+        {
+          "heading": "Retrieval-augmented LLM planning in robots",
+          "text": "The ELLMER framework uses GPT-4 and a retrieval-augmented generation infrastructure to extract contextually relevant examples from a knowledge base and turn them into action plans that incorporate force and visual feedback, enabling a robot to adapt to changing conditions. It was tested on coffee making and plate decoration, sequences of sub-tasks from drawer opening to pouring, each benefiting from distinct feedback types and methods, and enabled completion of long-horizon tasks in unpredictable settings [1]. The knowledge base is the component that carries task knowledge, yet the study does not vary how examples are indexed or which sub-skills they cover."
+        },
+        {
+          "heading": "Kindergarten curricula build reusable internal dynamics",
+          "text": "A recent cognitive-modelling study designed a pretraining curriculum of simpler tasks reflecting the sub-computations of a complex temporal wagering task previously studied in rats, calling it kindergarten curriculum learning. This compositional pretraining substantially improved learning efficacy and was critical for recurrent networks to adopt rat-like strategies, including long-timescale inference of latent states that conventional pretraining approaches failed to capture. Mechanistically, the curriculum supported slow dynamical features needed for both inference and value-based decision-making, giving the network inductive biases for layered cognition [2]. If retrieved examples act the same way, their value should come from which sub-computations they instantiate."
+        },
+        {
+          "heading": "Agents for instruments and for games",
+          "text": "The embodied-intelligence microscope treats the instrument as a semi-autonomous robot and translates general-purpose AI reasoning into hardware control and data-acquisition workflows, generating generalised action sequences for multi-step missions, exploring new spatiotemporal contexts and optimising imaging parameters [3]. BacterAI converts scientific questions into simple games played with laboratory robots and distils its findings into logical rules; it learned the amino acid requirements of Streptococcus gordonii and Streptococcus sanguinis without prior knowledge [4]. Both systems succeed with modest data, which suggests that structured decomposition rather than scale is doing the work, and both would be natural testbeds for compositional retrieval."
+        },
+        {
+          "heading": "Cognitive maps and the crutch problem",
+          "text": "A neural model built on cognitive maps, stochastic computing and compositional coding plans and solves problems involving states never encountered before, using only self-supervised local synaptic plasticity and suitable for neuromorphic hardware [5]. In education, a review of generative AI for human learning notes promises of personalised support and timely feedback alongside the danger of a crutch that undermines learners' own abilities [6]. The parallel for embodied planners is that a retrieved answer can substitute for the computation rather than teach it. Deep layered representation learning [7] made such pretraining possible, and the compositional pretraining result [2] suggests which pretraining will transfer."
+        }
+      ],
+      "limitations": [
+        "Retrieved examples may help purely through in-context imitation of trajectories, in which case retrieval by perceptual similarity is the rational key and coverage adds little.",
+        "Coverage is hard to annotate; imperfect sub-task labelling could erase the predicted advantage.",
+        "The effect may hold only for tasks with clear compositional structure such as coffee making, and not for contact-rich steps that depend on continuous feedback.",
+        "Large planners may already encode sub-task knowledge in their weights, leaving retrieval a minor contributor that no indexing change can improve.",
+        "Distillation success could come from the planner's action labels rather than from sub-computations, confounding the mechanism."
+      ],
+      "followups": [
+        "Compare compositional-coverage retrieval, nearest-neighbour retrieval and random retrieval from the same example pool on held-out task compositions.",
+        "Distil retrieved sub-trajectories into a small recurrent policy pretrained on simple sub-tasks [2] and compare latency and success with the LLM planner.",
+        "Test whether adding examples that cover already-covered sub-computations has no effect while adding a new sub-computation helps.",
+        "Check whether force-feedback sub-tasks benefit more from coverage than vision-only sub-tasks do."
+      ],
+      "data_sources": [
+        "Open X-Embodiment (RT-X) demonstration corpus: cross-robot manipulation trajectories for building a knowledge base and held-out composition splits.",
+        "LIBERO and ALFRED long-horizon benchmarks: standardised task compositions for testing coverage-based retrieval.",
+        "robomimic public demonstration datasets: long-horizon manipulation tasks with structured sub-stages.",
+        "Knowledge base, prompt logs and task definitions of the ELLMER coffee and plate-decoration study [1] for re-analysis."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "embodied AI",
+        "robot learning",
+        "language models",
+        "retrieval",
+        "curriculum learning"
+      ],
+      "bridge": "Brain, Mind & Behaviour: kindergarten curriculum learning for LLM planner retrieval",
+      "related": [
+        "MAT-48-14",
+        "MAT-48-16"
+      ]
+    },
+    {
+      "id": "MAT-48-16",
+      "refs": [
+        "X10261",
+        "T02453",
+        "P01600",
+        "X13667",
+        "X17851",
+        "T02495",
+        "K00207"
+      ],
+      "title": "Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact",
+      "card_short": "Jacobian fields as cross-robot interface",
+      "card_text": "A visuomotor Jacobian field maps a single camera view of any robot to how its actuators move points in space. A policy written as desired point motions rather than joint commands should therefore transfer zero-shot across robots in free space, but break down once contact makes compliance matter.",
+      "significance_if_true": "Robot learning is fragmented by embodiment: a policy trained on one arm, body or soft hand rarely runs on another, and every new body needs its own data. Jacobian-field learning has shown that one camera and random commands suffice to control robots that differ in actuation, materials, fabrication and cost, without assumptions about any of them [1]. If the Jacobian field can also serve as the coordinate system in which policies are written, robot learning would gain an embodiment-independent interface, and low-cost soft or sensorless bodies could inherit policies learned on sophisticated hardware. Knowing where it breaks, at contact, would be as valuable as the transfer itself.",
+      "conjecture": "A manipulation policy written as desired 3D-point motions in visuomotor-Jacobian coordinates, resolved on each robot by its own learned Jacobian field, should transfer zero-shot across robots differing in actuation, materials and compliance for free-space tasks (at least 70% of in-robot success). Under sustained contact the gap should open sharply, because kinematic Jacobians omit compliance-limited deformation.",
+      "summary": "Li et al. trained deep networks to map a video stream of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the actuators. The method uses one camera, makes no assumptions about materials, actuation or sensing, trains without expert intervention by watching random commands, and achieved accurate closed-loop control on manipulators varying in actuation, materials, fabrication and cost [1]. Because the field is defined in task space, it is a natural candidate for a shared policy interface.\nThe bodies it would span are diversifying. A highly compliant quadruped generates distinct gaits from its nonlinear normal modes [2]. Millimetre metasheet robots with over 200 hinges, a robot that changes morphology to move between land and water, and electronics-free soft robots whose liquid-crystal-elastomer units perform logic without sensors all deviate from the rigid-link model [3-5], as do printed ferromagnetic soft materials with programmed actuation modes [7]. A single interface that abstracts away actuation and materials is valuable because such bodies are cheap to build and hard to model.\nThe new claim is that a Jacobian-field policy is portable, and that its failure is predictable. Free-space reaching is governed by kinematics, which the field captures; contact is governed by compliance, which it does not. Slip control depends on a forward model of object motion under force [6]. Predictions: free-space zero-shot success at least 70%, with the gap scaling with kinematic rank deficiency; contact tasks at chance without a compliance model. Falsified if free-space transfer fails or contact tasks transfer as well.",
+      "evidence": [
+        {
+          "heading": "One camera yields a robot's Jacobian field",
+          "text": "The method of Li et al. maps a video stream of a robot to its visuomotor Jacobian field, defined as the sensitivity of all 3D points to the robot's actuators, using deep neural networks. It requires only a single camera, assumes nothing about the robot's materials, actuation or sensing, and is trained without expert intervention by observing the execution of random commands. Across manipulators varying in actuation, materials, fabrication and cost it achieved accurate closed-loop control and recovered each robot's causal dynamic structure [1]. The field is therefore a per-robot object expressed in a common task-space currency."
+        },
+        {
+          "heading": "Embodiments are diversifying faster than models",
+          "text": "Compliant quadrupeds whose nonlinear normal modes, shaped by gravity, inertia and elasticity, each generate a distinct gait under only step-length optimisation show how passive mechanics can replace control; the gaits largely transfer to hardware [2]. The roughly 1 mm metasheet robots tile kirigami unit cells that expand and contract by 40% within 100 ms into sheets with more than 200 hinges [3]. A robot that changes its morphology moves across land, water and transition zones with one structural and actuation system [4]. Electronics-free soft robots use modular liquid-crystal-elastomer units that respond to light, heat and solvents to perform multi-event logic [5]. Each is a body that a joint-space policy cannot reuse."
+        },
+        {
+          "heading": "Printed soft actuation broadens the target set",
+          "text": "The classic printed ferromagnetic domains work showed that direct ink writing of elastomer composites with ferromagnetic microparticles, reoriented by a magnetic field at the nozzle, imprints patterned magnetic polarity and enables fast transformations of soft materials, including auxetic metamaterials, with actuation speed and power density orders of magnitude greater than existing 3D-printed active materials [7]. Such soft active materials make the space of feasible bodies large and cheap to extend. A policy interface that needs only a camera and a short session of random commands [1] is the natural counterweight to this proliferation of embodiments."
+        },
+        {
+          "heading": "Contact is where kinematics stops being enough",
+          "text": "Slip control illustrates the boundary. Nazari et al. found that modulating the trajectory of the hand can significantly outperform grip-force modulation for slip prevention in specific grasping scenarios, and that an action-conditioned forward model inside model predictive control is key; their account is explicitly of object motion under force [6]. A kinematic Jacobian field predicts how the robot's points move when actuated, not how a grasped or touched object deforms and slides. Under sustained contact, softness, friction and object dynamics enter, so a policy written only in Jacobian coordinates should lose its advantage precisely there. This makes contact a sharp test of the embodiment-invariance claim."
+        }
+      ],
+      "limitations": [
+        "Jacobian images of different robots live in different visual and geometric spaces, so transfer may require a task-space alignment that is itself robot-specific.",
+        "Random-command Jacobians may be accurate only near the configurations explored, so zero-shot failure could reflect extrapolation rather than contact physics.",
+        "Rank deficiency may make zero-shot transfer harder for robots with many actuators than for low-degree-of-freedom arms, confounding the predicted scaling.",
+        "Compliance can be partly absorbed by a learned low-level controller, so the sharp contact boundary might shift and soften.",
+        "Free-space success rates depend heavily on tolerance for pose error, so the 70% target is not comparable across task definitions."
+      ],
+      "followups": [
+        "Train a single reaching and pick-place policy on Robot A in Jacobian coordinates and evaluate zero-shot on robots B through F with actuators, materials and costs described in [1].",
+        "Measure the zero-shot gap as a function of kinematic rank deficiency and null-space dimension on arms with redundant and non-redundant kinematics.",
+        "Add a learned compliance correction through an action-conditioned forward model [6] and test whether contact transfer is restored.",
+        "Test whether compliance can be estimated from video deformation under random commands, closing the gap for soft bodies [2,3]."
+      ],
+      "data_sources": [
+        "Robot videos and Jacobian-field training code from [1] covering manipulators of differing actuation, materials and cost.",
+        "EvoGym (Evolution Gym) simulator: voxel-based soft robots with varied morphology and material stiffness for controlled transfer experiments.",
+        "Recorded trajectories and hardware descriptions of the robots in [2-5] for cross-embodiment evaluation.",
+        "Open X-Embodiment (RT-X) corpus: multi-robot demonstrations for a rigid-body comparison of policy transfer."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "robot learning",
+        "cross-embodiment transfer",
+        "soft robotics",
+        "manipulation",
+        "self-supervised learning"
+      ],
+      "related": [
+        "MAT-48-10",
+        "MAT-48-17"
+      ]
+    },
+    {
+      "id": "MAT-48-17",
+      "refs": [
+        "X10261",
+        "T02546",
+        "X06046",
+        "P01600",
+        "X17851",
+        "X20009",
+        "K00182"
+      ],
+      "title": "Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh",
+      "card_short": "Soft-body drift as continual learning",
+      "card_text": "Soft and compliant robots creep, fatigue and plasticise, so the body a policy was trained on slowly becomes a different body. Re-estimating the visuomotor Jacobian from a camera and random commands at intervals, without rewards, should recover most performance lost to ageing.",
+      "significance_if_true": "Learned robot policies are evaluated as if bodies were fixed. Soft robots are not: their actuators, links and sensors change with use, and compliant strain sensors must be designed for long-term robustness under large strain [3]. Continual learning has a formal taxonomy in which domain-incremental learning, the same task under a shifting input distribution, is a distinct and differently difficult scenario [2]. If a robot's own ageing is the dominant domain shift it faces, then the right adaptation is self-supervised recalibration of the body model, which needs no reward, no labels and little data. That would make long-lived soft robots practical and give robot learning a measurable, physically grounded benchmark for continual adaptation.",
+      "conjecture": "In soft and compliant robots, the dominant domain shift over a service life is the robot's own body: creep, fatigue and plasticisation change its visuomotor Jacobian. Modelled as domain-incremental continual learning, periodic self-supervised re-estimation of the Jacobian field from the robot's camera and random commands should recover most success lost to ageing and outperform wider initial domain randomisation.",
+      "summary": "Continual learning distinguishes task-incremental, domain-incremental and class-incremental scenarios, and empirical comparison shows substantial differences in difficulty and in which strategies work [2]. Deployed robots mostly face the domain-incremental case: the same task, a changed world. One source of change is usually ignored, the robot itself. Li et al. note that biologically inspired robots are often soft, made of several materials, may lack sensing and may change their material properties with use; their response is to learn a visuomotor Jacobian field from video and random commands [1].\nThe materials literature makes drift expected. Compliant strain sensors for soft robots must maintain robustness under large strain and long-term use [3]. Electrochemically actuated hinges, elastomer muscles and flexible circuits that drive modular soft control units are cycled on every motion [4-6], and engineered hydrogels have suffered limited strength and permanent breakage [7]. As materials creep and fatigue, the mapping from actuator command to 3D point motion changes, and a policy trained on the pristine body sees the aged body as out of distribution.\nThe conjecture is that this shift can be tracked without rewards. Predictions: success decays with cumulative actuator cycles; Jacobian drift explains most of it; periodic refresh restores success to near the pristine level and beats wider initial randomisation. Falsified if decay is uncorrelated with drift, refresh fails, or environment drift explains the decay.",
+      "evidence": [
+        {
+          "heading": "Bodies change with use",
+          "text": "The Jacobian-field study frames its problem around biologically inspired robots that are often soft or made of multiple materials, may lack sensing capabilities, and may change their material properties with use [1]. Its remedy, a network that maps a single camera video stream to the visuomotor Jacobian field without assumptions about materials or actuation, is trained by watching random commands and recovers each robot's causal dynamic structure [1]. The same property that makes the method suitable for soft bodies, its independence from a fixed material model, also makes it suitable for tracking a body whose material model drifts."
+        },
+        {
+          "heading": "Domain-incremental learning is the deployment scenario",
+          "text": "Van de Ven et al. distinguish task-incremental, domain-incremental and class-incremental learning and compare current strategies under Split MNIST and Split CIFAR-100 protocols. The three scenarios differ substantially in difficulty and in the effectiveness of the same strategies, showing that results from one scenario do not transfer to another [2]. A robot whose body softens, hardens or creeps over time keeps the same task and output classes while the input distribution from its own sensors and actuators shifts. That is domain-incremental learning, yet it is not among the changes usually considered in robot continual-learning benchmarks."
+        },
+        {
+          "heading": "Soft hardware accumulates strain and fatigue",
+          "text": "Several robot technologies whose function depends on repeated deformation are already deployed. Metasheet robots tile kirigami unit cells that expand and contract by 40% within 100 ms into sheets with more than 200 hinges [4]; modular electronics-free soft robots are regulated by responsive liquid-crystal elastomers that react to light, heat and solvents [5]; and electrochemical hinges, electrothermal elastomer muscles and flexible control circuits are likewise cycled on every motion [4-6]. Compliant strain sensors for soft-robot perception are explicitly designed for long-term robustness under demanding conditions such as noise interruptions at 50% strain [3]. Cyclic strain on this scale makes creep, fatigue and plasticisation expected, not exotic."
+        },
+        {
+          "heading": "The hydrogel precedent and the cost of drift",
+          "text": "Hydrogels, widely used in soft electronics, sensors and actuators, have conventionally suffered limited mechanical strength and a tendency to permanent breakage, problems that hydrogel engineering has sought to address through new chemistries and architectures [7]. Permanent deformation under load is exactly the kind of change that shifts a body's visuomotor Jacobian. A policy that silently relies on its original body model will degrade without a task-level signal to say why. Refresh by random commands [1] is cheap precisely because it needs no reward and no labels, so it can be scheduled like ordinary maintenance, and its necessity can be tested by correlating policy decay with the Jacobian drift that the refresh measures."
+        }
+      ],
+      "limitations": [
+        "Performance decay over a service life could be dominated by sensor calibration drift or electronics ageing rather than by mechanical change in the body.",
+        "The environment also changes, for example surface wear or different objects, so correlating decay with Jacobian drift requires separating body from world.",
+        "Random-command recalibration may be unsafe or impractical for robots handling loads or working near people, limiting where refresh can run.",
+        "Some drift is elastic and reversible while some is permanent; a Jacobian refresh assumes the new map remains valid long enough to use.",
+        "Wider initial domain randomisation over stiffness and damping could already cover most realistic ageing, weakening the predicted advantage of refresh."
+      ],
+      "followups": [
+        "Cycle soft actuators for thousands of cycles and record policy success and Jacobian fields at intervals to test whether decay tracks drift.",
+        "Compare three policies on the same ageing hardware: fixed policy, periodic Jacobian refresh and policy retrained with wide stiffness randomisation.",
+        "Test whether drift is predicted by an actuator-level stiffness estimate, so that refresh is triggered only when needed.",
+        "Ask whether a learned policy can compensate for slow drift online without a camera, using only proprioceptive error signals."
+      ],
+      "data_sources": [
+        "Soft Robotics Toolkit (Harvard): open actuator and material characterisation data for flexing pneumatic and elastomer actuators.",
+        "EvoGym soft-robot simulator: configurable material stiffness and damping for simulated drift and refresh experiments.",
+        "Robot video and Jacobian training code from [1], reused for periodic self-supervised recalibration on aged hardware.",
+        "Longevity and cycling-test datasets underlying the soft actuator, metasheet and electronic-skin studies [4-6]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "robot learning",
+        "soft robotics",
+        "continual learning",
+        "self-supervised learning",
+        "material fatigue"
+      ],
+      "related": [
+        "MAT-48-16",
+        "MAT-48-12"
+      ]
+    },
+    {
+      "id": "MAT-48-18",
+      "refs": [
+        "T00793",
+        "T01217",
+        "C01898",
+        "C10581",
+        "C10481",
+        "K00143"
+      ],
+      "title": "Skill-weighted imitation from surgical video should lift robot tissue handling toward the top quartile",
+      "card_short": "Weight surgical demos by decoded skill",
+      "card_text": "Surgical video corpora contain a wide range of technical skill, and imitation policies trained on them learn the average surgeon. Weighting each demonstration by skill decoded from video, or by human ratings on a subset, should shift the learned policy toward top-quartile tissue handling without any new recording.",
+      "significance_if_true": "Surgical robot policies and assistive surgical AI are usually learned from video produced by heterogeneous surgeons, as in the 1.1 million clips behind a recent ophthalmic foundation model [1] or the cross-hospital surgical activity decoder [2]. If technical skill affects patient survival after cancer surgery [3], then the quality of an imitation policy is bounded by how its training data weight that skill. Skill-weighted imitation would turn skill assessment from an evaluation tool into a training signal, improving autonomous tissue handling without new hardware or data collection, and making the skill profile of a surgical corpus an explicit design choice under evaluation frameworks such as IDEAL [4].",
+      "conjecture": "Imitation policies trained on an unweighted surgical video corpus should reproduce the average technical skill of the contributing surgeons. Weighting demonstrations by skill decoded from video should move the learned policy's tissue-handling quality, in proportion to between-surgeon skill variance, from the corpus mean toward the top quartile while leaving task completion unchanged.",
+      "summary": "Surgical video is the largest source of data for surgical robot learning. A vision transformer with supervised contrastive learning decodes steps, actions, action quality and the contribution of individual frames from unannotated robotic-surgery video, generalising across surgeons, hospitals and procedures [2]. An ophthalmic video foundation model trained on 1.1 million clips across 144 surgical types improved performance and reduced skill gaps among ten surgeons on porcine cataract surgery [1]. A cohort study examined the association between surgical technical skill and overall survival after colectomy for colon cancer [3], and IDEAL stresses learning curves, standardised outcomes and long-term monitoring [4].\nAlmost all imitation learning treats demonstrations as exchangeable: every clip contributes equally. In a mixed-skill corpus, the loss minimiser is the average demonstrator. If skill is decodable from video [2], and if skill is associated with survival [3], then uniform weighting should yield a mediocre tissue handler. The new claim is that a decoded skill label can serve as a per-demonstration weight, tilting the policy toward the top of the distribution without discarding data.\nTest: train identical policies on public surgical corpora with uniform, clipped and skill weights and compare held-out expert ratings. The prediction is a shift of mean decoded action quality toward the top quartile at equal task completion. Falsified if weighting does not move held-out quality or the gain comes only from overfitting to a few prolific surgeons. Expert-level visual judgement is learnable given enough labels [6], and AI is entering all phases of surgical care [5].",
+      "evidence": [
+        {
+          "heading": "Skill is decodable from surgical video",
+          "text": "Kiyasseh et al. developed a machine learning system using a vision transformer and supervised contrastive learning to decode elements of intraoperative surgical activity from videos routinely collected during robotic surgery. It accurately identified surgical steps, the actions performed by the surgeon, the quality of those actions and the relative contribution of individual video frames, and, tested on data from three hospitals on two continents, generalised across videos, surgeons, hospitals and procedures, providing information on surgical gestures and skills from unannotated videos [2]. The authors suggest such decoding could give surgeons feedback on operating skills and help identify optimal surgical behaviour."
+        },
+        {
+          "heading": "Skill matters for patients",
+          "text": "A cohort study examined the association between surgical technical skill and overall survival following colectomy for colon cancer [3]. The abstract reports neither the size of the association nor the skill instrument, so the relevance here is its direction and framing: the technical quality of an operation is not merely a craft ideal but a candidate determinant of long-term outcome. If so, a robot policy trained to imitate surgical video inherits whatever technical skill the demonstrators had. The IDEAL Robotics framework, concerned with development, comparative evaluation and long-term monitoring, stresses that evaluation must attend to intervention context, learning curves and standardised outcomes [4]."
+        },
+        {
+          "heading": "Foundation models and the evaluation of AI in surgery",
+          "text": "The ophthalmic video foundation model was trained self-supervised on 1.1 million clips from 144 surgical types, performed well on seven downstream tasks and, after knowledge distillation for real-time microscope deployment, improved surgical performance and reduced skill gaps among ten surgeons on porcine-eye cataract surgery [1]. A broader review of AI in surgery traces how foundation architectures, wearables and improving data infrastructures are entering the preoperative, intraoperative and postoperative space [5]. These systems show that video carries quality information that can be used in real time, and using it as a training weight for autonomous policies is the next step."
+        },
+        {
+          "heading": "Expert-level visual judgement is learnable from labels",
+          "text": "The classic demonstration that a convolutional network trained end to end on 129,450 clinical images covering 2,032 skin diseases matched 21 board-certified dermatologists on biopsy-proven cases established that expert visual judgement can be learned when expert labels are abundant [6]. Surgical-skill labels are not abundant, which is why decoding skill from video [2] matters: it provides a dense, automatically computed surrogate for the missing expert ratings. Skill-weighted imitation then uses that surrogate not to judge surgeons but to change which parts of the demonstrated distribution the robot policy fits, at the cost of an extra pass per demonstration."
+        }
+      ],
+      "limitations": [
+        "Decoded action quality may capture confidence, speed or style and correlate only weakly with outcome-linked skill, in which case weighting amplifies the wrong signal.",
+        "Public surgical corpora contain many clips from a few prolific surgeons, so skill weighting could concentrate the policy on a handful of individuals and reduce robustness.",
+        "The survival association in [3] concerns colectomy rather than the robotic and ophthalmic procedures that dominate video, so the outcome premise may not transfer to the tasks weighted or evaluated.",
+        "Skill-weighted imitation could lower task completion or slow the policy if top-quartile technique involves cautious motion that mismatches the learned speed prior.",
+        "A shift toward the corpus top quartile in decoded quality is not proof of better tissue outcomes; blinded expert ratings and injury proxies are needed."
+      ],
+      "followups": [
+        "Train matched policies on JIGSAWS and HeiChole with uniform, clipped and skill-decoded weights and compare held-out expert ratings and completion time.",
+        "Test whether weighting by outcome-linked labels on the subset of cases with complications changes the policy differently from weighting by decoded action quality.",
+        "Check whether skill weighting improves robustness to distribution shift or trades robustness for peak quality.",
+        "Explore quantile or top-k sampling of demonstrations as softer ways to skew toward high skill."
+      ],
+      "data_sources": [
+        "JIGSAWS (Johns Hopkins): da Vinci suturing, knot-tying and needle-passing recordings with kinematics, video and expert skill ratings.",
+        "HeiChole: laparoscopic cholecystectomy videos from multiple hospitals with quality and skill annotations.",
+        "Cholec80: laparoscopic cholecystectomy videos with phase and tool annotations for large-scale pretraining.",
+        "MultiBypass140: multi-centre gastric bypass videos for testing whether skill weighting generalises across centres.",
+        "CATARACTS and Cataract-101: cataract surgery video sets for the ophthalmic setting of [1]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "surgical robotics",
+        "imitation learning",
+        "robot learning",
+        "skill assessment",
+        "medical AI"
+      ],
+      "related": [
+        "MAT-48-13",
+        "MAT-48-11"
+      ]
+    }
+  ]
+}

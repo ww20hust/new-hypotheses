@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="A visuomotor Jacobian field maps a single camera view of any robot to how its actuators move points in space. A policy written as desired point motions rather than joint commands should therefore transfer zero-shot across robots in free space, but break down once contact makes compliance matter.">
+<meta property="og:title" content="Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-16/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-16</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Hard to test</span></div>
+      <h1>Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact</h1>
+      <p class="lede">A visuomotor Jacobian field maps a single camera view of any robot to how its actuators move points in space. A policy written as desired point motions rather than joint commands should therefore transfer zero-shot across robots in free space, but break down once contact makes compliance matter.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Robot learning is fragmented by embodiment: a policy trained on one arm, body or soft hand rarely runs on another, and every new body needs its own data. Jacobian-field learning has shown that one camera and random commands suffice to control robots that differ in actuation, materials, fabrication and cost, without assumptions about any of them <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. If the Jacobian field can also serve as the coordinate system in which policies are written, robot learning would gain an embodiment-independent interface, and low-cost soft or sensorless bodies could inherit policies learned on sophisticated hardware. Knowing where it breaks, at contact, would be as valuable as the transfer itself.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-16</span>A manipulation policy written as desired 3D-point motions in visuomotor-Jacobian coordinates, resolved on each robot by its own learned Jacobian field, should transfer zero-shot across robots differing in actuation, materials and compliance for free-space tasks (at least 70% of in-robot success). Under sustained contact the gap should open sharply, because kinematic Jacobians omit compliance-limited deformation.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Li et al. trained deep networks to map a video stream of a robot to its visuomotor Jacobian field, the sensitivity of all 3D points to the actuators. The method uses one camera, makes no assumptions about materials, actuation or sensing, trains without expert intervention by watching random commands, and achieved accurate closed-loop control on manipulators varying in actuation, materials, fabrication and cost <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Because the field is defined in task space, it is a natural candidate for a shared policy interface. The bodies it would span are diversifying. A highly compliant quadruped generates distinct gaits from its nonlinear normal modes <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Millimetre metasheet robots with over 200 hinges, a robot that changes morphology to move between land and water, and electronics-free soft robots whose liquid-crystal-elastomer units perform logic without sensors all deviate from the rigid-link model <a class="cite" href="#ref-3" data-ref="ref-3">3-5</a>, as do printed ferromagnetic soft materials with programmed actuation modes <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. A single interface that abstracts away actuation and materials is valuable because such bodies are cheap to build and hard to model. The new claim is that a Jacobian-field policy is portable, and that its failure is predictable. Free-space reaching is governed by kinematics, which the field captures; contact is governed by compliance, which it does not. Slip control depends on a forward model of object motion under force <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Predictions: free-space zero-shot success at least 70%, with the gap scaling with kinematic rank deficiency; contact tasks at chance without a compliance model. Falsified if free-space transfer fails or contact tasks transfer as well.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>One camera yields a robot&#x27;s Jacobian field</span></summary><div class="ev-body"><div class="prose"><p>The method of Li et al. maps a video stream of a robot to its visuomotor Jacobian field, defined as the sensitivity of all 3D points to the robot&#x27;s actuators, using deep neural networks. It requires only a single camera, assumes nothing about the robot&#x27;s materials, actuation or sensing, and is trained without expert intervention by observing the execution of random commands. Across manipulators varying in actuation, materials, fabrication and cost it achieved accurate closed-loop control and recovered each robot&#x27;s causal dynamic structure <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The field is therefore a per-robot object expressed in a common task-space currency.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Embodiments are diversifying faster than models</span></summary><div class="ev-body"><div class="prose"><p>Compliant quadrupeds whose nonlinear normal modes, shaped by gravity, inertia and elasticity, each generate a distinct gait under only step-length optimisation show how passive mechanics can replace control; the gaits largely transfer to hardware <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The roughly 1 mm metasheet robots tile kirigami unit cells that expand and contract by 40% within 100 ms into sheets with more than 200 hinges <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. A robot that changes its morphology moves across land, water and transition zones with one structural and actuation system <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Electronics-free soft robots use modular liquid-crystal-elastomer units that respond to light, heat and solvents to perform multi-event logic <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Each is a body that a joint-space policy cannot reuse.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Printed soft actuation broadens the target set</span></summary><div class="ev-body"><div class="prose"><p>The classic printed ferromagnetic domains work showed that direct ink writing of elastomer composites with ferromagnetic microparticles, reoriented by a magnetic field at the nozzle, imprints patterned magnetic polarity and enables fast transformations of soft materials, including auxetic metamaterials, with actuation speed and power density orders of magnitude greater than existing 3D-printed active materials <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Such soft active materials make the space of feasible bodies large and cheap to extend. A policy interface that needs only a camera and a short session of random commands <a class="cite" href="#ref-1" data-ref="ref-1">1</a> is the natural counterweight to this proliferation of embodiments.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Contact is where kinematics stops being enough</span></summary><div class="ev-body"><div class="prose"><p>Slip control illustrates the boundary. Nazari et al. found that modulating the trajectory of the hand can significantly outperform grip-force modulation for slip prevention in specific grasping scenarios, and that an action-conditioned forward model inside model predictive control is key; their account is explicitly of object motion under force <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. A kinematic Jacobian field predicts how the robot&#x27;s points move when actuated, not how a grasped or touched object deforms and slides. Under sustained contact, softness, friction and object dynamics enter, so a policy written only in Jacobian coordinates should lose its advantage precisely there. This makes contact a sharp test of the embodiment-invariance claim.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Jacobian images of different robots live in different visual and geometric spaces, so transfer may require a task-space alignment that is itself robot-specific.</li><li>Random-command Jacobians may be accurate only near the configurations explored, so zero-shot failure could reflect extrapolation rather than contact physics.</li><li>Rank deficiency may make zero-shot transfer harder for robots with many actuators than for low-degree-of-freedom arms, confounding the predicted scaling.</li><li>Compliance can be partly absorbed by a learned low-level controller, so the sharp contact boundary might shift and soften.</li><li>Free-space success rates depend heavily on tolerance for pose error, so the 70% target is not comparable across task definitions.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Train a single reaching and pick-place policy on Robot A in Jacobian coordinates and evaluate zero-shot on robots B through F with actuators, materials and costs described in [1].</li><li>Measure the zero-shot gap as a function of kinematic rank deficiency and null-space dimension on arms with redundant and non-redundant kinematics.</li><li>Add a learned compliance correction through an action-conditioned forward model [6] and test whether contact transfer is restored.</li><li>Test whether compliance can be estimated from video deformation under random commands, closing the gap for soft bodies [2,3].</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Robot videos and Jacobian-field training code from [1] covering manipulators of differing actuation, materials and cost.</span></li><li><span>EvoGym (Evolution Gym) simulator: voxel-based soft robots with varied morphology and material stiffness for controlled transfer experiments.</span></li><li><span>Recorded trajectories and hardware descriptions of the robots in [2-5] for cross-embodiment evaluation.</span></li><li><span>Open X-Embodiment (RT-X) corpus: multi-robot demonstrations for a rigid-body comparison of policy transfer.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-2"><span class="rt">Exploring nonlinear body oscillations for natural quadruped gaits</span> <span class="rm">Schmidt A, Calzolari D, Sachtler A et al. · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01320-x" rel="noopener">doi:10.1038/s42256-026-01320-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43106837/" rel="noopener">PMID 43106837</a></li><li id="ref-3"><span class="rt">Electronically configurable microscopic metasheet robots</span> <span class="rm">Liu Q, Wang W, Sinhmar H et al. · <em>Nature materials</em> · 2025.</span> <a href="https://doi.org/10.1038/s41563-024-02007-7" rel="noopener">doi:10.1038/s41563-024-02007-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39261721/" rel="noopener">PMID 39261721</a></li><li id="ref-4"><span class="rt">Multi-environment robotic transitions through adaptive morphogenesis</span> <span class="rm">Baines R, Patiballa SK, Booth J et al. · <em>Nature</em> · 2022.</span> <a href="https://doi.org/10.1038/s41586-022-05188-w" rel="noopener">doi:10.1038/s41586-022-05188-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36224418/" rel="noopener">PMID 36224418</a></li><li id="ref-5"><span class="rt">A modular strategy for distributed, embodied control of electronics-free soft robots</span> <span class="rm">He Q, Yin R, Hua Y et al. · <em>Science advances</em> · 2023.</span> <a href="https://doi.org/10.1126/sciadv.ade9247" rel="noopener">doi:10.1126/sciadv.ade9247</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37418520/" rel="noopener">PMID 37418520</a></li><li id="ref-6"><span class="rt">Bioinspired trajectory modulation for effective slip control in robot manipulation</span> <span class="rm">Nazari K, Mandil W, Santello M et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01062-2" rel="noopener">doi:10.1038/s42256-025-01062-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40709097/" rel="noopener">PMID 40709097</a></li><li id="ref-7" class="classic"><span class="rt">Printing ferromagnetic domains for untethered fast-transforming soft materials.</span> <span class="rm">Kim Y, Yuk H, Zhao R et al. · <em>Nature</em> · 2018.</span> <a href="https://doi.org/10.1038/s41586-018-0185-0" rel="noopener">doi:10.1038/s41586-018-0185-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29899476/" rel="noopener">PMID 29899476</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>robot learning</span><span>cross-embodiment transfer</span><span>soft robotics</span><span>manipulation</span><span>self-supervised learning</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-10/index.html"><span class="no">MAT-48-10</span><span class="rt">Learned legged policies should switch from vision to touch on prediction error, not on terrain appearance</span></a><a class="f-mat" href="../MAT-48-17/index.html"><span class="no">MAT-48-17</span><span class="rt">Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh</span></a><a class="f-mat" href="../MAT-48-15/index.html"><span class="no">MAT-48-15</span><span class="rt">Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory</span></a><a class="f-mat" href="../MAT-48-18/index.html"><span class="no">MAT-48-18</span><span class="rt">Skill-weighted imitation from surgical video should lift robot tissue handling toward the top quartile</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-15/index.html"><span class="dir">← Previous</span><span class="ttl">Retrieval helps embodied LLM planners only as a curriculum of sub-computations, not as task memory</span></a>
+      <a class="next" href="../MAT-48-17/index.html"><span class="dir">Next →</span><span class="ttl">Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

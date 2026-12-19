@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupled-loop gain, not offline accuracy, predicts multi-year drift of hybrids with online ML parameterizations · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Hybrid climate models with online-learned components are validated by offline error or short hindcasts. The conjecture is that multi-year stability is predicted not by that error but by the gain of the closed emulator-host feedback loop, which can be measured before deployment.">
+<meta property="og:title" content="Coupled-loop gain, not offline accuracy, predicts multi-year drift of hybrids with online ML parameterizations · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-37/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-37</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Coupled-loop gain, not offline accuracy, predicts multi-year drift of hybrids with online ML parameterizations</h1>
+      <p class="lede">Hybrid climate models with online-learned components are validated by offline error or short hindcasts. The conjecture is that multi-year stability is predicted not by that error but by the gain of the closed emulator-host feedback loop, which can be measured before deployment.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Hybrid models that embed learned components in physics-based simulators promise orders-of-magnitude savings for weather and climate prediction, but the field has no a priori way to know whether a given hybrid will remain physically stable for decades. A cheap linear-response criterion that separates stable from drifting hybrids before deployment would let modellers screen candidate machine-learning parameterizations and regularize training toward stability, shortening the path from prototype to trusted climate projection.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-37</span>In coupled models with online-learned parameterizations, multi-year stability is governed by the closed-loop gain G of the emulator-host feedback: schemes with G below 1 stay stable over decade-long runs, schemes with G above 1 drift to unphysical states within a few simulated years whatever their offline error, and G can be measured by a short perturbation-growth probe over one feedback cycle.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Data-driven weather models now rival physics-based forecasts at a fraction of the cost; GraphCast predicts 10 days at 0.25 degrees in under one minute and beats operational systems on 90% of 1,380 targets <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Embedded in differentiable general circulation models, learned components also reach climate timescales: NeuralGCM matches the ECMWF ensemble at 1-15 days and tracks climate metrics for decades at orders-of-magnitude lower cost, but does not extrapolate to substantially different climates <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The clearest warning is a coupled sea-ice hybrid: trained without ice-atmosphere-ocean feedbacks (HybridIO), its emulator triggered a chain of Southern Ocean feedbacks and ice-free Antarctic summers, whereas the feedback-trained HybridCPL cut Antarctic errors more than twofold at 4-6 month leads <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Other hybrids improve accuracy with distribution-matching or error-accumulation fixes <a class="cite" href="#ref-3" data-ref="ref-3">3,4</a> but offer no pre-deployment criterion for drift. The new proposal is to treat the hybrid as a feedback amplifier: whatever the emulator&#x27;s offline accuracy, stability depends on how an anomaly propagates around the loop from emulator to host and back. Biomolecular simulation has long faced the same logic, because an approximate force field is usable only if its integration stays stable over hundreds of nanoseconds <a class="cite" href="#ref-6" data-ref="ref-6">6,7</a>. A short perturbation probe can measure loop gain, which can also be penalized during training. The decisive observation would be a monotone relation, across independently built hybrids and perturbation protocols, between measured loop gain and time to drift in decade-long runs, together with stable hybrids produced by a gain penalty without loss of offline skill.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Uncoupled training triggered runaway feedbacks</span></summary><div class="ev-body"><div class="prose"><p>In coupled retrospective forecasts with the GFDL SPEAR climate model, two hybrids with embedded ML sea-ice correction were compared: HybridCPL, trained with coupled ice-atmosphere-ocean feedbacks, and HybridIO, trained on ice-ocean data only. Relative to SPEAR, HybridCPL systematically reduced Arctic seasonal forecast errors and considerably reduced Antarctic errors for May to December, with more than twofold error reduction in 4- to 6-month lead forecasts of Antarctic winter sea-ice extent. HybridIO instead showed out-of-sample behaviour that could trigger a chain of Southern Ocean feedbacks, leading to ice-free Antarctic summers <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The failure therefore arose from how the emulator behaved inside the coupled loop, not from its offline fit.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Cheap hybrids do not extrapolate to new climates</span></summary><div class="ev-body"><div class="prose"><p>NeuralGCM couples a differentiable solver for atmospheric dynamics with machine-learning components; it is competitive with machine-learning models at 1-10 days and with the ECMWF ensemble at 1-15 days, tracks climate metrics for decades with prescribed sea surface temperature, and shows realistic tropical cyclone frequency at 140-km resolution, all at orders-of-magnitude lower cost, yet it does not extrapolate to substantially different future climates <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. ArchesWeatherGen projects deterministic predictions onto the distribution of ERA5 states by flow matching and surpasses IFS ENS and NeuralGCM on all WeatherBench headline variables except NeuralGCM&#x27;s geopotential <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, while Pangu-Weather&#x27;s hierarchical temporal aggregation reduces accumulation errors over medium-range forecasts <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Each addresses a different failure mode; none measures closed-loop stability.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Approximate dynamics have a stability budget</span></summary><div class="ev-body"><div class="prose"><p>Biomolecular simulation offers the precedent. AI2BMD uses protein fragmentation and a machine-learning force field to reach ab initio accuracy for proteins above 10,000 atoms, cutting computational time versus density functional theory by several orders of magnitude; several hundred nanoseconds of dynamics reproduce 3J couplings matching NMR and follow folding and unfolding <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Molecular dynamics generally trades accuracy against accessible time and relies on long integrations with atomistic detail <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. In both settings an approximate force term is only useful if the integrator stays on a physical attractor for the whole trajectory, which is a property of the closed loop between force evaluation and dynamics rather than of any single-step error.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>A linear gain measured around the mean state may miss finite-amplitude instabilities: a hybrid can have gain below 1 to small perturbations yet still cross a threshold when a large anomaly occurs.</li><li>HybridIO&#x27;s failure may reflect the sea-ice training data rather than loop gain per se, so a poor emulator could also be a poor hybrid without any feedback-based explanation.</li><li>Gain depends on how variables are scaled and on which norm is used; different weightings could reorder schemes, so the criterion must be defined in an energy-like norm fixed in advance.</li><li>Only a handful of online hybrids have been published, so a criterion fitted to them risks overfitting; seasonal and regional variation of gain also complicates a single-number summary.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Compute the loop gain for existing hybrids (HybridCPL, HybridIO, NeuralGCM components) with one standardized perturbation protocol and test whether it ranks them by observed drift.</li><li>Add a differentiable penalty on loop gain during emulator training and test whether stable hybrids retain offline skill and ensemble spread.</li><li>Test whether the local, seasonally varying gain predicts where and in which season drift begins, for example the Southern Ocean in austral spring.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>ERA5 reanalysis and WeatherBench headline variables used by ML weather models [3]</span></li><li><span>GFDL SPEAR coupled-model output and the HybridCPL/HybridIO configurations [1]</span></li><li><span>NeuralGCM open-source model code and checkpoints [2]</span></li><li><span>Zenodo archives of hybrid emulator weights and perturbation-probe scripts</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Advancing global sea ice prediction capabilities using a fully coupled climate model with integrated machine learning</span> <span class="rm">Gregory W, Bushuk M, Zhang YF et al. · <em>Science advances</em> · 2026.</span> <a href="https://doi.org/10.1126/sciadv.ady8957" rel="noopener">doi:10.1126/sciadv.ady8957</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41477855/" rel="noopener">PMID 41477855</a></li><li id="ref-2"><span class="rt">Neural general circulation models for weather and climate</span> <span class="rm">Kochkov D, Yuval J, Langmore I et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-07744-y" rel="noopener">doi:10.1038/s41586-024-07744-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39039241/" rel="noopener">PMID 39039241</a></li><li id="ref-3"><span class="rt">ArchesWeatherGen: Skillful and compute-efficient probabilistic weather forecasting with machine learning</span> <span class="rm">Couairon G, Singh R, Charantonis A et al. · <em>Science advances</em> · 2026.</span> <a href="https://doi.org/10.1126/sciadv.adx2372" rel="noopener">doi:10.1126/sciadv.adx2372</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42018632/" rel="noopener">PMID 42018632</a></li><li id="ref-4"><span class="rt">Accurate medium-range global weather forecasting with 3D neural networks</span> <span class="rm">Bi K, Xie L, Zhang H et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06185-3" rel="noopener">doi:10.1038/s41586-023-06185-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37407823/" rel="noopener">PMID 37407823</a></li><li id="ref-5"><span class="rt">Learning skillful medium-range global weather forecasting</span> <span class="rm">Lam R, Sanchez-Gonzalez A, Willson M et al. · <em>Science</em> · 2023.</span> <a href="https://doi.org/10.1126/science.adi2336" rel="noopener">doi:10.1126/science.adi2336</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37962497/" rel="noopener">PMID 37962497</a></li><li id="ref-6"><span class="rt">Ab initio characterization of protein molecular dynamics with AI2BMD</span> <span class="rm">Wang T, He X, Li M et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-08127-z" rel="noopener">doi:10.1038/s41586-024-08127-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39506110/" rel="noopener">PMID 39506110</a></li><li id="ref-7" class="classic"><span class="rt">Molecular Dynamics Simulation for All.</span> <span class="rm">Hollingsworth SA, Dror RO · <em>Neuron</em> · 2018.</span> <a href="https://doi.org/10.1016/j.neuron.2018.08.011" rel="noopener">doi:10.1016/j.neuron.2018.08.011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30236283/" rel="noopener">PMID 30236283</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>hybrid modelling</span><span>climate emulation</span><span>feedback stability</span><span>machine-learning parameterization</span><span>coupled GCM</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-38/index.html"><span class="no">MAT-49-38</span><span class="rt">Emulator protein ensembles are limited by retraining variance, not by the number of structures generated</span></a><a class="f-mat" href="../MAT-49-42/index.html"><span class="no">MAT-49-42</span><span class="rt">Reanalysis-trained weather emulators will lose much of their target win rate against independent observations</span></a><a class="f-mat" href="../MAT-49-36/index.html"><span class="no">MAT-49-36</span><span class="rt">Machine-learning weather emulators lose their skill advantage outside the training climate</span></a><a class="f-mat" href="../MAT-49-39/index.html"><span class="no">MAT-49-39</span><span class="rt">Secure genomic pipelines bias rare-variant and admixed-ancestry associations despite common-variant parity</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-36/index.html"><span class="dir">← Previous</span><span class="ttl">Machine-learning weather emulators lose their skill advantage outside the training climate</span></a>
+      <a class="next" href="../MAT-49-38/index.html"><span class="dir">Next →</span><span class="ttl">Emulator protein ensembles are limited by retraining variance, not by the number of structures generated</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

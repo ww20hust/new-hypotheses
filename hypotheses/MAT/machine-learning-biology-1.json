@@ -1,0 +1,459 @@
+{
+  "chapter": "machine-learning-biology",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MAT-42-01",
+      "refs": ["X12420", "T00445", "M03567", "T03438", "M05994", "M11807", "T02737", "K00127"],
+      "title": "MSA-clustered AlphaFold substates predict distal allosteric sites in GTPase switches",
+      "card_short": "Substates predict allosteric sites",
+      "card_text": "Partitioning an alignment into subfamilies lets AlphaFold2 emit alternate conformations. In GTPases, the residues that move between these predicted substates should be the distal positions where mutations boost signalling, turning a sequence alone into an allosteric map.",
+      "significance_if_true": "Allosteric sites are prized drug targets yet are usually found one protein at a time, after structures of two states exist. If a single sequence, through subfamily-partitioned structure prediction, could nominate the distal residues that control a molecular switch, allosteric maps would become a proteome-wide computation rather than a matter of serendipity. It would also give the many GTPases and receptors with no known regulator a starting list of positions to mutate and to drug.",
+      "conjecture": "In GTPase switches such as Gsp1/Ran, AlphaFold2 models built from sequence-clustered sub-alignments expose at least one high-confidence alternative state whose inter-state contact changes are enriched at the 20 distal positions where deep mutagenesis yields gain-of-function, predicting them better than static pLDDT, PAE or conservation alone.",
+      "summary": "Structure predictors now return a single confident model for most proteins, but function depends on distributions of states: catalysis, allostery and recognition all require interconverting conformations [4,7]. AlphaFold2 can nonetheless be coaxed into sampling alternative states when its input alignment is clustered by subfamily, recovering both folds of metamorphic proteins and three mutations that flip KaiB between states [1]. Independently, a residue-level deep mutational scan of the GTPase Gsp1/Ran in its native network found that 28% of 4,315 mutations produce pronounced gain-of-function responses, with 20 of the 60 enriched positions outside the canonical switch regions and allosterically coupled to the active site [2]; a conserved switch II cryptic pocket exists across many Ras, Rho and Rab GTPases [3]. The new claim is that these two results are two views of one object: subfamily-partitioned predictions should render the alternative conformational substates that distal gain-of-function mutations select, so a purely sequence-based procedure would nominate allosteric positions at residue resolution. The prediction is testable by scoring, for every Gsp1 position, whether it changes inter-residue contacts between clustered-alignment states, and asking whether that score ranks the distal gain-of-function positions above matched controls. Confirmation would turn the single-structure frontier into a practical allosteric-site finder for any family with sufficient sequence depth.",
+      "evidence": [
+        {
+          "heading": "Subfamily clustering exposes hidden states",
+          "text": "Clustering a multiple-sequence alignment by sequence similarity enabled AlphaFold2 to sample alternative states of known metamorphic proteins with high confidence. Applied to the KaiB family, the method, AF-Cluster, found predictions of both conformations distributed across clusters; NMR confirmed that a cyanobacterial KaiB variant is stabilised in the opposite state to the canonical variant, and three mutations predicted by the method flipped KaiB from Rhodobacter sphaeroides into the fold-switched state [1]. The same screen nominated a putative alternative state for the M. tuberculosis oxidoreductase Mpt53. Because the procedure needs only sequence and subfamily labels, a proteome-wide application is conceivable."
+        },
+        {
+          "heading": "A complete allosteric map of a GTPase switch",
+          "text": "Deep mutagenesis of the yeast GTPase Gsp1/Ran in its native cellular network assayed 4,315 mutations: 28% showed pronounced gain-of-function responses, and 20 of the 60 positions enriched for gain-of-function mutations lay outside the canonical switch regions [2]. Kinetic analysis showed that these distal sites are allosterically coupled to the active site. Because gain-of-function here means altered cycling between nucleotide-bound states rather than loss of fold, the set is a residue-resolution ground truth of positions that tune a conformational equilibrium."
+        },
+        {
+          "heading": "Switch II pockets across Ras-like GTPases",
+          "text": "A systematic survey of Ras, Rho and Rab family members found that many GTPases exhibit targetable cryptic pockets in the switch II region, with notable differences in the composition and conservation of key residues [3]. A cryptic pocket is by definition absent from the static nucleotide-bound structure and must be opened by a conformational fluctuation. Allosteric coupling uncovered by mutagenesis and ligand accessibility of the pocket are therefore both properties of substate dynamics, which is why one ensemble-based score could speak to both."
+        },
+        {
+          "heading": "Why static predictors cannot supply this score",
+          "text": "Protein-protein interaction prediction performance drops when dynamics matter and when co-evolutionary history is weak [5], and a 2026 assessment of ensemble prediction notes that AlphaFold-class tools cannot yet capture conformational ensembles, partly because no single experiment provides atomistic ground truth at scale [7]. A language-model-based motion predictor recovers at least one ground-truth motion for 40% of about 1,000 experimental conformation collections and captures motions inaccessible to normal-mode analysis [6]. Cryo-EM faced the same problem first: unsupervised 3D classification of single particles separates conformational states without a reference map [8]. State-discriminating features, not static confidence, should therefore carry the allosteric signal."
+        }
+      ],
+      "limitations": [
+        "Clustered-alignment sampling can produce different states for different subfamilies simply because those subfamilies are genuinely different proteins; the signature must be scored as conformational difference within one sequence, not between homologues.",
+        "Gsp1 deep mutagenesis reads fitness in a native cellular network, so a distal gain-of-function residue may act by changing binding to regulators rather than by shifting the conformational equilibrium; inter-state contacts could correlate with gain-of-function for that reason.",
+        "Switch regions are flexible by construction; any matched control must exclude residues in the canonical switch I and switch II segments and match on burial and conservation.",
+        "The method needs enough sequences to partition into subfamilies; shallow-alignment families such as orphans or pathogen-specific proteins, where the predictor would matter most, cannot be tested this way.",
+        "A negative result on Gsp1 could reflect insensitivity of AlphaFold2 to the relevant substate rather than absence of an allosteric substate, because the network often defaults to the evolutionarily dominant fold."
+      ],
+      "followups": [
+        "Score all 4,315 Gsp1 substitutions for predicted inter-state contact change and test whether the score separates the 20 distal gain-of-function positions from matched buried controls; failure to separate them falsifies the conjecture.",
+        "Ask whether clustered-alignment states that open the switch II pocket are preferentially populated in the GTPase subfamilies where a cryptic-pocket inhibitor has been reported.",
+        "Repeat the analysis in a second allosteric family with a published deep mutational scan, such as a two-component response regulator or a protein kinase, to test generality.",
+        "Compare the inter-state contact score with sequence conservation, protein-language-model attention and frustration scores to measure what it adds."
+      ],
+      "data_sources": [
+        "Gsp1/Ran deep mutational scan and native-network fitness data from Mathy et al. (Cell Systems 2023): per-residue gain-of-function ground truth.",
+        "UniRef and UniProt sequence databases: input for subfamily clustering across GTPase families.",
+        "AlphaFold Protein Structure Database and ColabFold: predicted structures and searchable alignments for Ras, Rho and Rab family members.",
+        "PDB: experimental active and inactive structures of GTPases for comparison.",
+        "MaveDB: deep mutational scanning score sets for additional allosterically regulated proteins."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["protein structure prediction", "allostery", "GTPases", "conformational ensembles", "deep mutational scanning"],
+      "bridge": "From cryo-EM heterogeneous reconstruction: classing substates to locate allosteric sites",
+      "related": ["MAT-42-06", "MAT-42-09"]
+    },
+    {
+      "id": "MAT-42-02",
+      "refs": ["X12599", "T02143", "T02142", "M11260", "X26289", "T03246", "T02767", "X03987"],
+      "title": "Species-specific fold clusters in the AlphaFold database are mostly alignment-starvation artefacts",
+      "card_short": "Are orphan folds real or artefacts?",
+      "card_text": "About 4% of structural clusters in the AlphaFold database contain proteins from a single species, some proposed to be newly born folds. Most should be low-homology predictions that change once an independent, alignment-free predictor or a deeper metagenomic alignment is applied, not genuine species-specific folds.",
+      "significance_if_true": "Foldseek clustering of the AlphaFold database identified 2.30 million structural clusters, 31% without annotation, and flagged 4% as species-specific, possibly reflecting de novo gene birth. Claims that evolution invents new folds bear on evolutionary biology and on how the unannotated dark proteome is interpreted. If most of these clusters are alignment-starvation artefacts, a widely used public resource is labelling prediction failures as biology, and a simple cross-predictor audit should precede any claim of fold novelty.",
+      "conjecture": "At least half of the species-specific structural clusters reported in the AlphaFold database are alignment-starvation artefacts: their predicted fold will change when it is recomputed with an alignment-free protein language model and with models built on deeper metagenomic alignments, and the rate of cross-method agreement will rise with alignment depth and fall as clusters move from ancient to species-specific.",
+      "summary": "Foldseek cluster grouped 214 million AlphaFold database models into 2.30 million non-singleton clusters, one third without annotation, and found that 4% appear species-specific, which the authors interpreted as low-quality predictions or de novo gene birth [1]. Sequence-only predictors have since shown that protein language models carry structural information without any alignment, improving accuracy for orphan and designed proteins [2,4,5], and a 15-billion-parameter language model produced atomic-level structures for over 617 million metagenomic proteins [3]. MSA construction from metagenomic data [6] and clustering of 19 billion biosphere sequences [7] keep expanding the homology that can be recovered. Even weak contact maps can rescue models when homologues are few [8]. The unresolved question is whether a cluster drawn from one species is a new fold or a case of divergence beyond detection. The hypothesis is that most are the second and can be recognised by instability: their predicted fold should change when the alignment is deepened or replaced by an alignment-free model. The discriminating observation is a robustness metric, cross-predictor structural agreement, that is high for ancient clusters and low for species-specific ones. That would give a principled filter before this part of fold space is mined for function.",
+      "evidence": [
+        {
+          "heading": "Cluster statistics of the AlphaFold database",
+          "text": "Foldseek cluster grouped hundreds of millions of predicted structures and identified 2.30 million non-singleton clusters; 31% lacked annotations representing probable previously undescribed structures [1]. Unannotated clusters tend to have few representatives, covering only 4% of all proteins in the database, and most clusters are ancient in origin while 4% seem species-specific, which the authors attributed to lower-quality predictions or to de novo gene birth. That 4% is the group at issue."
+        },
+        {
+          "heading": "Alignment-free predictors are independent witnesses",
+          "text": "A language model improved protein structure prediction for orphan and designed proteins [2]. A recurrent geometric network built on the AminoBERT language model was motivated by orphan and rapidly evolving proteins for which an MSA cannot be built [4], and ProtT5 embeddings alone gave competitive inter-residue distance predictions without any MSA [5]. ESMFold scaled direct structure inference from a protein language model to 15 billion parameters, with an order-of-magnitude acceleration, and produced the ESM Metagenomic Atlas of more than 617 million predicted structures [3]."
+        },
+        {
+          "heading": "Deeper alignments still recover homology",
+          "text": "DeepMSA2 builds single- and multi-chain MSAs by iterative search of genomic and metagenome databases and increased tertiary and quaternary accuracy, outperforming AlphaFold2-Multimer on CASP15 complexes [6]. DIAMOND DeepClust aggregated 19 billion biosphere proteins into 544 million non-singleton clusters and showed that the resulting database enhances AlphaFold2 structure prediction [7]. In fragment assembly, even low-accuracy contact maps rescued models with few homologues: C-QUARK folded 75% of 247 non-redundant proteins to TM-score at least 0.5 and was six times more successful than other contact-based methods on the 59 cases with low contact accuracy or few homologues [8]. Sparse homology therefore degrades prediction rather than signalling a new fold."
+        }
+      ],
+      "limitations": [
+        "Disagreement between predictors does not prove artefact: two models can differ on a truly new fold because both were trained mainly on ancient data; agreement is the informative direction, and a split result is not decisive.",
+        "Species-specific clusters are rare (4%) and have few representatives, so any test may be underpowered; the 'at least half' threshold should be pre-registered with its confidence interval.",
+        "Deepening alignments with metagenomic data can recover true homologues from unsampled taxa; that would favour the de novo birth reading at the level of the pathogen or lineage rather than falsify it.",
+        "A cluster may look species-specific because the species is heavily over-sequenced, such as human or E. coli, so controls should be drawn from matched random fragments of the same proteome.",
+        "Short proteins and low-complexity segments are over-represented among orphans and are the hardest to model; length and disorder must be controlled before any claim about fold novelty."
+      ],
+      "followups": [
+        "Compute a per-cluster agreement score between MSA-based AlphaFold2 models and alignment-free ESMFold, EMBER2 and RGN models, stratified by alignment depth and annotated versus unannotated status.",
+        "Deepen alignments for a sample of species-specific clusters with DIAMOND DeepClust or MMseqs2-GPU against metagenomic databases and re-predict; measure how many converge to the original fold.",
+        "Take the clusters where independent predictors agree and attempt structure determination or a stability assay to establish whether any is a genuine lineage-specific fold."
+      ],
+      "data_sources": [
+        "AlphaFold Protein Structure Database and the Foldseek cluster (AFDB-Cluster) assignments, including the species-specific clusters.",
+        "UniProtKB/UniRef and metagenomic protein catalogues: sequence sets for deeper homology searches and MSA depth estimation.",
+        "ESM Metagenomic Atlas: alignment-free predicted structures for the same sequences.",
+        "PDB and EMDB: experimental structures of remote relatives for comparison."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["protein structure prediction", "orphan proteins", "protein language models", "de novo gene birth", "AlphaFold database", "benchmark"],
+      "bridge": "From evolutionary genomics (orphan genes): a cross-predictor test for de novo folds",
+      "related": ["MAT-42-08"]
+    },
+    {
+      "id": "MAT-42-03",
+      "refs": ["X13305", "M09257", "P00510", "X26958", "T03075", "R00391", "X12821", "T01897", "M11208", "M11807"],
+      "title": "Catalytic efficiency of de novo enzymes is limited by designed rigidity, not active-site geometry",
+      "card_short": "Design loops, not just active sites",
+      "card_text": "De novo enzymes built from rigid, statically designed scaffolds reach high but bounded catalytic efficiency, while natural and selected catalysts gain function with more motion. The next gains in designed enzyme efficiency should come from engineering loop dynamics around the site rather than further optimising static pocket complementarity.",
+      "significance_if_true": "De novo enzyme design now delivers catalysts with efficiencies approaching those of natural enzymes, yet the gap in success rates and activities is the main barrier to replacing chemical synthesis with designed biocatalysts. If dynamic rather than static matching is the limiter, current pipelines are optimising the wrong objective, and a focused effort on conformational flexibility could unlock the next order of magnitude in kcat/Km. It would also tie protein-design engineering directly to the physical chemistry of catalysis.",
+      "conjecture": "Across independently designed de novo enzymes, variance in catalytic efficiency (kcat/Km) is predicted better by quantitative measures of loop flexibility around the active site than by static metrics such as design-model confidence, pocket shape complementarity or substrate contacts; designs built or redesigned for multiple active-site loop conformations should exceed their statically designed counterparts by more than tenfold.",
+      "summary": "Deep-learning design now produces stable enzymes de novo: hallucinated scaffolds yielded luciferases with kcat/Km of 10^6 M-1 s-1 and a melting temperature above 95 degrees C [1], and tailored lids on minimal TIM barrels gave Kemp elimination activities up to 21,000 M-1 s-1, raised more than 1,600-fold to 32,000 M-1 s-1 by ensemble-based design [2]. In both cases the target was a single, rigid structure. Enzyme evolution suggests a different limiter: the 'New View' holds that conformational plasticity, particularly of flexible loops, lets a limited repertoire of sequences acquire new reactions and higher turnover [6], and a screen of more than one million sequences built on a de novo four-helix bundle for phosphoesterase activity returned hits dominated by truncations that removed more than 40% of the chain, with the active truncated protein dimerising and gaining structural dynamics along with function [3]. Meanwhile the design stack rewards rigidity: inverse folding assigns high probability to sequences that fold tightly into one given backbone, with ProteinMPNN recovering 52.4% of native sequences against 32.9% for Rosetta [4], and diffusion or hallucination generators target a single lowest-energy scaffold [7], with success judged by crystal or cryo-EM structures of that state [5]. A review of de novo design lists conformational control that accounts for flexibility as an unresolved challenge [8]. The new claim is that this saturates: beyond good static complementarity, efficiency is set by how easily catalytic loops reach the reactive geometry. Confirmation would come from a matched panel of de novo enzymes whose measured local dynamics, by HDX-MS or NMR [9] or predicted from sequence [10], predict kcat/Km better than static scores.",
+      "evidence": [
+        {
+          "heading": "De novo enzymes succeed on static targets",
+          "text": "Family-wide hallucination produced luciferases that selectively catalyse chemiluminescence of diphenylterazine and 2-deoxycoelenterazine; the most active is a 13.9 kDa, thermostable enzyme with a melting temperature above 95 degrees C and kcat/Km of 10^6 M-1 s-1, comparable to native luciferases but with higher substrate specificity [1]. CANVAS introduced a structural lid into minimal de novo TIM barrels; of nine variants designed for Kemp elimination, four showed measurable activity, the best at 21,000 M-1 s-1, and ensemble-based design starting from the structure of a lower-activity variant raised catalytic efficiency more than 1,600-fold to 32,000 M-1 s-1 [2]."
+        },
+        {
+          "heading": "Evolution and selection say plasticity pays",
+          "text": "A review of loop dynamics concludes that conformational plasticity, not only active-site chemistry, underlies the evolution of enzyme activity and selectivity, and that manipulating loop dynamics can tailor activity without touching active-site residues [6]. An unbiased selection experiment agrees: screening more than one million sequences based on a de novo four-helix bundle for phosphoesterase activity enriched truncations removing more than 40% of the chain, and the catalytically active truncated protein dimerised with increased structural dynamics accompanying its gain of function [3]."
+        },
+        {
+          "heading": "The static design stack rewards rigidity",
+          "text": "ProteinMPNN recovers 52.4% of native sequences on native backbones versus 32.9% for Rosetta [4]; RFdiffusion was validated on hundreds of designed assemblies, metal-binding proteins and binders [7]; SCUBA-diffusion generated experimentally realisable structures, confirmed by 16 X-ray structures and a complex [5]. All optimise a sequence and backbone for a single fixed state. A review of de novo design lists conformational control that accounts for flexibility as an unresolved challenge [8]. A sequence optimised to fold into one conformation is, by construction, optimised against populating others."
+        },
+        {
+          "heading": "The missing variable is measurable now",
+          "text": "Hydrogen-deuterium exchange measured by NMR reports solvent accessibility and flexibility, and residue-resolved protection factors have been used directly in structure prediction [9]. A language-model-based predictor recovers at least one ground-truth motion for 40% of about 1,000 experimental conformation collections [10]. Both offer quantitative measures of active-site loop mobility for a panel of designed enzymes, so the conjecture can be tested retrospectively on published catalysts and prospectively on new designs."
+        }
+      ],
+      "limitations": [
+        "Variance in kcat/Km across published de novo enzymes is confounded with substrate, mechanism and assay conditions; dynamics must be compared within matched reaction classes such as Kemp elimination before any attribution.",
+        "Dynamics measured by HDX or NMR reports regional flexibility, not the specific loop barrier that gates turnover, and an enzyme can move in regions irrelevant to catalysis.",
+        "Rigidity may be a consequence rather than a cause of high activity: better-packed sites that bind the transition state tightly may incidentally stiffen the scaffold.",
+        "For many designed enzymes kcat/Km is limited by substrate binding rather than chemistry, so a dynamics effect may shrink once Km is matched.",
+        "The 1,600-fold ensemble-based gain came from one scaffold and one reaction; whether it generalises to beta-sheet or beta-barrel folds is unknown."
+      ],
+      "followups": [
+        "Assemble de novo enzymes with reported kcat/Km and matched structures (TIM-barrel Kemp eliminases, luciferases) and test in a held-out regression whether local dynamics metrics, measured by HDX-MS or predicted from sequence, beat static design scores.",
+        "Take a static-design enzyme with good predicted binding but low activity, model whether its rate-limiting loop can reach the catalytic conformation, design mutations that lower that barrier and measure kcat.",
+        "Test whether inverse-folding models penalise catalytically active loop conformations by scoring known loops in open and closed conformations.",
+        "Compare designs generated with a multi-state objective against static designs on the same scaffold and substrate."
+      ],
+      "data_sources": [
+        "PDB: coordinates and linked kinetics of de novo designed enzymes, including the luciferases and TIM-barrel Kemp eliminases cited.",
+        "BRENDA: kinetic constants (kcat, Km) of natural enzymes for comparison.",
+        "ProteinGym: deep mutational scans of enzymes for testing whether predicted dynamics predict substitution tolerance.",
+        "CATH and SCOP: fold classifications to stratify designs by scaffold type."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["protein design", "enzyme catalysis", "conformational dynamics", "protein structure prediction", "kcat/Km"],
+      "bridge": "From enzyme evolution's 'New View': conformational plasticity as a design target",
+      "related": ["MAT-42-07", "MAT-42-09"]
+    },
+    {
+      "id": "MAT-42-04",
+      "refs": ["M10217", "X25544", "G01597", "X13340", "X11851", "M11321"],
+      "title": "Most pathogenic missense variants in disordered regions act by disrupting short-motif binding",
+      "card_short": "IDR variants break linear motifs",
+      "card_text": "About a third of missense variants fall in intrinsically disordered regions, where conservation and structure-based scores are blind. Most of those that cause disease may do so by weakening the binding of a short linear motif to a folded partner domain, a class that complex structure prediction can now score systematically.",
+      "significance_if_true": "Disordered regions make up a quarter of the proteome and carry more than a third of annotated missense variants, yet their clinical interpretation lags far behind that of folded domains because the standard signals, structure and positional conservation, are absent. If most pathogenic substitutions in disordered regions act by weakening short linear motif binding to structured domains, they can be predicted with the same structural logic used for folded domains, bringing a large neglected class of variants into reach of computational triage. The claim also sharpens the debate over whether phase separation or discrete motif binding is the dominant disease mechanism in disordered regions.",
+      "conjecture": "Among missense variants in intrinsically disordered regions with experimentally confirmed functional or clinical effects, a majority act by reducing the binding affinity of a short linear motif for a folded partner domain; predicted changes in motif-domain interface stability will discriminate pathogenic from benign disordered-region variants about as well as such scores do for folded domains, and better than disorder propensity or phase-separation scores.",
+      "summary": "Variant effect predictors that exploit structure and conservation have become accurate for folded proteins: AlphaMissense classifies 89% of possible human missense variants as likely benign or likely pathogenic [2], and ESM1b scored roughly 450 million possible missense variants and outperformed existing methods on about 150,000 ClinVar/HGMD variants and 28 deep mutational scans [3]. These tools are weakest exactly where 37% of annotated missense variants sit: the 25% of the proteome that is intrinsically disordered, which lacks positional sequence conservation and stable structure [1]. Disorder is not amorphous in function. Its regions can mediate phase separation [4], and short linear motifs within them bind folded partner domains in complexes that structure predictors can now model [5], with AlphaFold2 already accurate on short peptides of 10 to 40 residues [6]. Hubrich et al. combined sequence-pattern searches with AlphaFold to annotate 1,300 motif-domain interactions and predicted deleterious effects for 1,187 overlapping uncertain missense variants, experimentally validating variants that AlphaMissense had called benign [1]. That work established the class; the new claim concerns the partition of mechanisms. If motif-interface disruption, not altered phase separation nor gain or loss of disorder, is the dominant route, a single interface-stability score should carry most of the predictive signal. The decisive test is a head-to-head calibration on a held-out set of disordered-region variants with functional readouts.",
+      "evidence": [
+        {
+          "heading": "Structure-based predictors are blind to disordered regions",
+          "text": "AlphaMissense adapts AlphaFold to missense pathogenicity using structural context and conservation and classifies 89% of human missense variants without explicit training on clinical benchmarks [2]. ESM1b covered about 450 million possible missense variants, classified about 150,000 ClinVar/HGMD variants and described about two million variants as damaging only in specific isoforms [3]. Both depend on conservation or on folded context. Yet 37% of annotated missense variants lie in intrinsically disordered regions, in the 25% of the proteome lacking positional conservation and stable structure [1]."
+        },
+        {
+          "heading": "Motif-domain interfaces are annotatable at scale",
+          "text": "Combining sequence pattern searches with AlphaFold, Hubrich et al. structurally annotated 1,300 protein-protein interactions mediated by short disordered motifs bound to folded domains, selected for overlap with uncertain missense variants, and predicted deleterious effects for 1,187 of these variants [1]. Experimental validation confirmed predicted interfaces and deleterious variant effects that AlphaMissense had predicted as benign, showing that a motif-in-complex model can detect signal that fold-centric scores miss [1]."
+        },
+        {
+          "heading": "Phase separation is the competing mechanism",
+          "text": "Thousands of disease-linked variants fall in intrinsically disordered regions with poorly defined function, regions that can mediate phase separation, and a variant-linked disordered region has been shown to cause aberrant phase separation and nucleolar dysfunction in rare genetic disease [4]. Condensation-based explanations are thus plausible, but they require that a variant alter the collective phase behaviour of a region rather than a defined binary interaction."
+        },
+        {
+          "heading": "Why motif complexes are now tractable",
+          "text": "AlphaFold 3 predicts the joint structure of protein, nucleic acid, ion and small-molecule complexes within one framework [5], and AlphaFold2 already predicted alpha-helical, beta-hairpin and disulfide-rich peptides of 10 to 40 residues with high accuracy against NMR references, performing at least as well as peptide-specific methods [6]. A short motif bound to its partner domain is therefore within reach of current structural modelling, which makes an interface-stability score for disordered-region variants feasible."
+        }
+      ],
+      "limitations": [
+        "Ascertainment: validated disordered-region variants were partly chosen because they sit in annotated motifs, so the majority estimate would be inflated; an unbiased test set, such as saturation editing of a single domain, is needed.",
+        "Predicted interface stability for motif-domain pairs inherits the weaknesses of complex predictors on weak, transient interactions with low co-evolutionary signal.",
+        "A variant could disrupt a motif by changing its accessibility, phosphorylation or degradation rather than binding affinity, giving the right prediction for the wrong reason.",
+        "Phase separation and motif binding are not exclusive, since multivalent motifs drive condensation; the two mechanisms must be separated with monomeric binding assays.",
+        "Many ClinVar disordered-region variants are classified on clinical assertion rather than functional assay, and circular labels can masquerade as predictive accuracy."
+      ],
+      "followups": [
+        "Freeze a held-out set of disordered-region variants with functional readouts, including the 1,187 variants of [1] and deep mutational scans of transactivation domains, and compare motif-interface scores against AlphaMissense, ESM1b and disorder-propensity baselines.",
+        "For ten validated variants, measure binding of wild-type and mutant motif peptides to their partner domains and test whether full-length phase separation changes in parallel.",
+        "Test whether predicted phase-separation scores change for the validated variants; if they do not track effect size, the proposed partition is directly supported.",
+        "Ask whether adding motif-interface features to AlphaMissense improves classification of the disordered-region third of variants without loss on folded domains."
+      ],
+      "data_sources": [
+        "ClinVar and gnomAD: missense variant classifications and population frequencies.",
+        "ELM (Eukaryotic Linear Motif) resource: annotated short linear motifs.",
+        "AlphaMissense and ESM1b precomputed genome-wide variant effect scores.",
+        "MaveDB and ProteinGym: deep mutational scans including disordered regions and transactivation domains.",
+        "PDB and AlphaFold Protein Structure Database: motif-domain complex models."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["variant effect prediction", "intrinsically disordered proteins", "short linear motifs", "protein structure prediction", "protein-protein interactions"]
+    },
+    {
+      "id": "MAT-42-05",
+      "refs": ["M03660", "M04409", "T02809", "T02723", "X08682", "M03458", "X11851", "M11925", "M05994", "X12599"],
+      "title": "Zero-shot perturbation prediction fails where complex stoichiometry sets the response",
+      "card_short": "Virtual cells need complex stoichiometry",
+      "card_text": "Virtual-cell models predict how unseen cells respond to perturbations from transcriptomes alone and generalise poorly to new cell lines. Much of that failure may be concentrated in genes that encode subunits of multi-protein complexes, whose response depends on partner abundance and on which complexes are intact.",
+      "significance_if_true": "Virtual-cell models promise to predict the effect of any perturbation in any cell before an experiment is done, and benchmarks are moving to unseen cellular contexts. If a large share of zero-shot error is not a modelling deficiency but a missing variable, the stoichiometry and integrity of protein complexes, then more or larger transcriptome datasets will not close it. The claim would direct virtual-cell models to use protein-level context that perturbed proteomics and complex prediction can now supply, and would help explain why single-cell foundation models plateau.",
+      "conjecture": "In zero-shot gene-knockdown prediction on unseen cell lines, residuals of the best transcriptome-only models are concentrated in genes encoding subunits of multi-protein complexes; adding context features derived from predicted complexes and partner abundance will reduce error in these genes at least twofold relative to genes whose products act alone.",
+      "summary": "Virtual-cell models aim to simulate cellular responses to perturbation, and the Virtual Cell Challenge was created to test them on purpose-built datasets, with the 2026 round demanding zero-shot prediction of gene-knockdown responses in unseen cell lines [1,2]. Current performance is sobering. A benchmark of 27 methods across 29 datasets reported limited generalisation to unseen contexts and called for cellular context embeddings [3], and pretraining 400 single-cell foundation models on 22.2 million cells showed performance plateauing with a fraction of current corpus sizes and no clear scaling laws [4]. One line of evidence points to what is missing: a virtual-cell model trained on more than 38 million temporal protein-abundance measurements from perturbed breast cancer cell lines predicted drug efficacy and synergy and transferred to patient-derived organoids and clinical biopsies [5]. Transcriptomes are an indirect readout; a knockdown of one subunit of a heteromer changes the assembly, stability and dose of its partners. An AI virtual cell is explicitly envisaged as a multi-scale, multi-modal model [6], and structure prediction now supplies the missing interaction map at proteome scale, through joint complex models [7] and confidence-based interface clustering [8], although interactions shaped by competition, paralogy or stoichiometry remain hard [9]. The new hypothesis is that complex stoichiometry is a major source of context dependence: the same knockdown has different effects in cell lines that express its partners at different levels. Confirmation requires that error concentrates in complex genes and that partner abundance predicts the direction of the zero-shot error across cell lines.",
+      "evidence": [
+        {
+          "heading": "Zero-shot generalisation is the stated bottleneck",
+          "text": "The Virtual Cell Challenge provides an open benchmark with purpose-built perturbation datasets [1]; its 2026 round asks for zero-shot prediction of gene-knockdown responses in a new Arc-generated dataset of unseen cell lines [2]. A benchmark of 27 methods on 29 datasets with 6 metrics found limited generalisability across unseen cellular contexts, including for foundation models, and underlined the need for cellular context embedding [3]. Pretraining 400 single-cell foundation models on 22.2 million cells and running 6,400 experiments showed performance plateauing on a fraction of current corpus sizes, with no clear data scaling laws [4]."
+        },
+        {
+          "heading": "Protein-level models carry information transcripts lack",
+          "text": "From systematically perturbed breast cancer cell lines, ProteinTalks was trained on more than 38 million temporal protein-abundance measurements from dynamic proteomes. The resulting virtual-cell model predicted drug efficacy and synergy, prioritised combinations and resistance proteins, stratified patient responses, and transferred beyond cell lines to patient-derived organoids and clinical biopsies, generally outperforming selected benchmark implementations [5]. A vision of an AI virtual cell explicitly calls for multi-scale, multi-modal models [6]; protein state is part of the scale that transcriptome-only models cannot see."
+        },
+        {
+          "heading": "Stoichiometry is computed in the cell and is now predictable",
+          "text": "When one subunit of a complex is knocked down, the abundance of its partners determines whether the complex survives and what compensatory response follows, so the effect of the knockdown is conditional on the cellular context. Structure prediction supplies complex and interface maps: AlphaFold 3 predicts the joint structure of protein, nucleic acid, ion and small-molecule complexes [7], and AlphaBridge clusters sequence motifs and three-dimensional interfaces within AlphaFold 3 confidence limits [8]. A 2026 assessment nevertheless places interactions governed by competition, paralogy or stoichiometry and those dependent on cellular context among the categories current methods handle poorly [9], and Foldseek clustering of 214 million predicted structures shows that even structural family assignment at this scale is feasible [10]. These resources can be turned into a fixed partner-abundance context vector for a virtual cell."
+        }
+      ],
+      "limitations": [
+        "Knockdown of a complex subunit may trigger a generic stress or unfolded-protein response; concentration of error in complex genes could then reflect a shared transcriptional programme rather than protein stoichiometry.",
+        "Complex annotations are incomplete and biased toward well-studied complexes, so an apparent excess of model errors in complex genes could be a study-bias artefact.",
+        "Zero-shot errors on unseen cell lines may be dominated by baseline expression of the knocked-down gene or by batch effects in the new dataset, factors that could incidentally correlate with complex membership.",
+        "Predicting the direction of a response and its magnitude are different tasks; complex context may improve one and leave the other unchanged.",
+        "ProteinTalks was trained mainly in breast cancer lines and organoids, so transfer of protein-level context to immune or neural cell lines is untested."
+      ],
+      "followups": [
+        "In the Virtual Cell Challenge 2026 dataset, regress per-gene error of leading transcriptome-only models on complex membership, partner expression and predicted interface confidence, and test whether a twofold error ratio survives controls for expression level and essentiality.",
+        "Add a fixed partner-abundance embedding built from structure-predicted complexes to a virtual-cell model and test zero-shot error on held-out cell lines and on a different tissue lineage.",
+        "Compare knockdown responses of a complex subunit with those of an isolated enzyme matched for baseline expression to isolate stoichiometric from transcriptional effects.",
+        "Test whether co-essentiality profiles across cell lines predict which knockdowns generalise worst."
+      ],
+      "data_sources": [
+        "Virtual Cell Challenge datasets (Arc Institute, Arc Virtual Cell Atlas), including the 2026 unseen-cell-line knockdown dataset.",
+        "Genome-scale Perturb-seq datasets (Replogle et al.) and the Arc scPerturb collection: perturbation transcriptomes across cell lines.",
+        "CORUM and IntAct/HuRI: protein complex membership and interaction confidence.",
+        "DepMap/CCLE: cell-line expression and CRISPR co-essentiality.",
+        "The ProteinTalks perturbation-proteomics resource: more than 38 million temporal protein-abundance measurements."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": ["virtual cell", "single-cell perturbation", "protein complexes", "machine learning", "stoichiometry"],
+      "bridge": "From complex prediction: stoichiometry and partner abundance as virtual-cell context"
+    },
+    {
+      "id": "MAT-42-06",
+      "refs": ["X15061", "X15043", "T03266", "T03489", "M03395", "X12841", "M09596", "K00118"],
+      "title": "Energy-guaranteed optimisation will expose high-confidence AlphaFold regions that are not minima",
+      "card_short": "Is a confident model an energy minimum?",
+      "card_text": "AlphaFold models carry local confidence scores but no guarantee that they sit at an energy minimum of their own sequence. Combinatorial optimisers that give crystal structure prediction an energetic guarantee could be turned on predicted proteins to separate genuinely optimal high-confidence regions from those that only look confident.",
+      "significance_if_true": "The field is close to treating predicted structures as ground truth, yet even very-high-confidence AlphaFold predictions sometimes disagree with experimental maps in domain orientation and side-chain placement. If an energy-guaranteed search could tell which predicted regions are true free-energy minima and which are merely confident, it would give an absolute reference frame against which heuristic predictors can be scored, analogous to optimised crystal structures in materials science. Drug discovery, variant interpretation and protein design all consume these models and need to know when a confident answer should not be trusted.",
+      "conjecture": "A combinatorial packing optimiser that guarantees the global minimum of a physical energy within the AlphaFold basin will find, for a substantial fraction of very-high-confidence predicted segments, lower-energy backbone or side-chain states that match experimental density at least as well as the AlphaFold model; energetic suboptimality, rather than local confidence, will predict which predicted segments disagree with experimental maps.",
+      "summary": "AlphaFold2 predicts protein structure from sequence with high accuracy [1], and the AlphaFold database covers almost the whole human proteome, with 58% of residues confidently predicted and 36% at very high confidence [2]. Confidence is not correctness. Direct comparison with crystallographic maps showed that even very-high-confidence predictions can differ from experiment on a global scale, through distortion and domain orientation, and locally in backbone and side-chain conformation; the authors concluded that predictions are valuable hypotheses rather than replacements for experiment [3]. Implicitly including experimental density in AlphaFold rebuilding improved models beyond simple rebuilding [4], and the choice of predicted model matters for downstream free-energy perturbation calculations [5]. In materials science the same gap was closed differently: crystal structure prediction has been formulated as integer programming, guaranteeing identification of the global energy optimum and providing absolute energetic status and ground truth for data-driven methods [6]. The transfer proposed here is to treat an AlphaFold model as an initial allocation in a packing problem and ask an exact optimiser, not a second neural network, whether it is a minimum. Physical force fields and sampling make such a calculation feasible on small systems [8], and the limitations of local confidence scores for non-globular proteins [7] make an independent criterion worth having. If the conjecture holds, a per-segment energy gap would become a second confidence channel orthogonal to pLDDT.",
+      "evidence": [
+        {
+          "heading": "Confidence without energetic meaning",
+          "text": "AlphaFold2 predicts three-dimensional structure from sequence with accuracy described as highly accurate [1]. Its human proteome database covers 98.5% of human proteins; 58% of residues are covered by a confident prediction and 36% of all residues have very high confidence [2]. Terwilliger et al. compared predictions directly with experimental crystallographic maps. Many matched remarkably closely, but in other cases even very high-confidence predictions differed from the maps through global distortion and domain orientation and through local backbone and side-chain conformation [3]. The confidence score is local and relative, not a statement about any energy function."
+        },
+        {
+          "heading": "Prediction and physical refinement are already coupled",
+          "text": "An iterative procedure that rebuilt AlphaFold models against experimental density maps and used the rebuilt models as templates improved predictions beyond what experimental rebuilding alone achieved, showing that the network does not return the optimum of the experimental data on its own [4]. Miller et al. proposed that high-quality predicted structures can be used for structure-based drug design when coupled to free energy perturbation, illustrating with modelling of hERG inhibition [5]. Molecular dynamics captures such behaviour in full atomic detail and at fine temporal resolution and is used routinely to assess structures and design molecules [8]."
+        },
+        {
+          "heading": "The materials-science precedent: guarantees instead of heuristics",
+          "text": "Gusev et al. encoded the search for the lowest-energy periodic allocation of atoms as integer programming, allowing guaranteed identification of the global optimum and a single local minimisation to reach the correct structure, thereby giving the absolute energetic status of predicted and observed crystals and providing ground truth for heuristic or data-driven methods [6]. Protein predictors have an analogous weakness: for non-globular proteins the evaluation of quality and reliability through pLDDT and PAE is subtle, and the field needs to move beyond rigid static snapshots toward ensembles [7]. Treating a predicted model as a candidate global optimum, and trying to refute that with a solver, imports the materials-science guarantee into structural biology."
+        }
+      ],
+      "limitations": [
+        "The claim depends on a physical force field; current force fields have their own errors and may prefer states that density maps contradict, so an energy guarantee could certify a wrong answer.",
+        "AlphaFold models are often already close to experimental structures, and any lower-energy solution may be a force-field artefact such as an over-packed hydrophobic core rather than a real correction.",
+        "Global optimality is computationally feasible only for small systems or fixed-backbone rotamer problems; restricting the search to side chains would decide a much narrower claim than stated.",
+        "Disagreement with density may reflect crystal packing, ligands or post-translational modifications that neither predictor nor optimiser models, so density is an imperfect arbiter.",
+        "The gap may simply reflect AlphaFold's training objective, which maximises likelihood over PDB structures; a predictor trained with an energy term could erase it."
+      ],
+      "followups": [
+        "Apply an exact rotamer and packing solver to very-high-confidence AlphaFold models with the largest predicted aligned error, and compare the optimised states with matched experimental structures or with AlphaFold 3 models.",
+        "Correlate per-residue energy gaps with the local disagreements between AlphaFold models and experimental density reported in [3].",
+        "Ask whether predicted models built with physically informed losses or energy-based refinement close the gap without losing accuracy on CASP targets.",
+        "Extend the integer-programming formulation from crystal lattices to protein side chains and measure how often the AlphaFold solution is already optimal."
+      ],
+      "data_sources": [
+        "AlphaFold Protein Structure Database: predicted proteomes with pLDDT and PAE.",
+        "PDB and EMDB: experimental coordinates and density maps for direct comparison.",
+        "Crystallography Open Database and Materials Project: crystals and instances of the structure-prediction problem from [6].",
+        "CASP15 and CASP16 targets with experimental structures: blind test set."
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": ["protein structure prediction", "energy landscapes", "crystal structure prediction", "uncertainty quantification", "protein packing"],
+      "bridge": "From materials science (crystal structure prediction): energy-guaranteed global optimisation",
+      "related": ["MAT-42-01", "MAT-42-08"]
+    },
+    {
+      "id": "MAT-42-07",
+      "refs": ["X10046", "X12821", "X23851", "M05994", "M11309", "M03567", "X10706", "M11255", "K00118", "X12420"],
+      "title": "One-shot binder design succeeds only against epitopes already open in the static structure",
+      "card_short": "Binders need open epitopes",
+      "card_text": "De novo binder design now produces nanomolar binders in one shot against many targets. Its boundary may be conformational: targets whose binding site is a cryptic pocket that opens only rarely, such as Ras-family switch II pockets, should resist design that uses a single predicted structure as the template.",
+      "significance_if_true": "Binder design is increasingly presented as solved for structured targets, and the next wave of programmes targets receptors and GTPases long called undruggable. If one-shot design works only for epitopes already populated in the static predicted structure, the remaining failures are not a matter of affinity maturation but of template choice: the designed entity must be an excited state. Knowing where the method must fail would give a rule for triaging targets and would make rare-event sampling and structure prediction co-equal inputs to design.",
+      "conjecture": "In de novo binder design that uses one static predicted structure as the template, success rates will be high for epitopes accessible in that model but will fall sharply for targets whose binding site is a cryptic pocket absent from the static model, including Ras and Rho switch II pockets and the CB1 extended pocket; supplying an explicitly sampled open conformation as template will restore success.",
+      "summary": "One-shot binder design using AlphaFold2 weights generated binders with experimental success rates of 10-100% and nanomolar affinity without high-throughput screening, including against cell-surface receptors, allergens and CRISPR-Cas9 [1], while RFdiffusion and relaxed-sequence hallucination validated hundreds of designed assemblies, binders and single-chain proteins up to 1,000 amino acids [2,3]. The template in these pipelines is a single predicted structure. Yet interaction prediction performance drops when dynamics matter or co-evolutionary history is weak [4], and for antibodies MD-derived paratope states in solution improved docking where one static X-ray structure was not sufficient [5]. The therapeutically valuable targets are often those with cryptic sites: many Ras, Rho and Rab GTPases show a conserved cryptic switch II pocket [6]; CB1 agonists designed to occupy an extended pocket that opens rarely achieved a 100-fold dose separation between analgesia and centrally mediated side effects in mice [7]; and MD mapping of the SARS-CoV-2 spike found a cryptic pocket beneath a mobile loop [8]. The new hypothesis is that binder design inherits this conformational gate. A confirmation would be a matched experiment in which the same campaign fails on a closed-state model and succeeds when seeded with an explicitly open state, obtained from molecular dynamics [9] or from subfamily-clustered AlphaFold predictions [10].",
+      "evidence": [
+        {
+          "heading": "One-shot design is real and uses a static template",
+          "text": "BindCraft generated de novo binders with experimental success rates of 10-100% and nanomolar affinities without high-throughput screening or experimental optimisation, even without known binding sites, against cell-surface receptors, allergens, de novo designed proteins and multi-domain nucleases such as CRISPR-Cas9 [1]. RFdiffusion was validated on hundreds of designed symmetric assemblies, metal-binding proteins and binders [2], and relaxed-sequence hallucination yielded more than 100 characterised proteins, with structures up to 1,000 amino acids [3]. In these pipelines the target is represented by a single conformation."
+        },
+        {
+          "heading": "The predictions they rely on fail when dynamics matter",
+          "text": "A 2026 assessment groups protein-protein interaction prediction into classes and reports that performance drops when dynamics are important and when interactions lack a strong co-evolutionary history, both of which apply to a heteromer that must open a pocket to bind [4]. For antibody-antigen recognition, MD simulations showed that a single static X-ray structure is not sufficient to identify the determinants of recognition, and paratope states in solution improved structure prediction and docking [5]."
+        },
+        {
+          "heading": "Cryptic pockets are frequent drug targets",
+          "text": "Many Ras, Rho and Rab family GTPases exhibit targetable switch II cryptic pockets [6]. In CB1, a cryptic pocket identified through MD opens rarely and leads to the conserved signalling residue D2.50; positively charged agonist derivatives designed to occupy it gave the lead VIP36, with efficacy in three mouse pain models and a 100-fold dose separation between analgesic efficacy and centrally mediated side effects [7]. In the membrane-embedded SARS-CoV-2 spike, MD with benzene probes uncovered a cryptic pocket beneath the 617-628 loop, with loop opening and closing supported by hydrogen-deuterium exchange mass spectrometry [8]."
+        },
+        {
+          "heading": "Two routes to an open-state template",
+          "text": "All-atom molecular dynamics samples such excited states [9], but it is slow and system-specific. Subfamily clustering of multiple-sequence alignments enables AlphaFold2 to sample alternative states of metamorphic proteins with high confidence and predicted three mutations that flip KaiB [10]. If designed binders must see an open pocket, these two methods turn from optional refinements into design inputs, and the comparison of templates from each gives a direct test of the conjecture."
+        }
+      ],
+      "limitations": [
+        "The reported 10-100% success rates already include cell-surface receptors and other dynamic targets [1]; a blanket claim fails if any of those epitopes is cryptic, so the test must be restricted to targets with verified closed ground states.",
+        "A failed campaign is ambiguous: the surface responsible for opening may simply be a poor epitope, flat, polar or glycan-shielded, rather than conformationally gated.",
+        "Binding energy can pay for pocket opening, so a binder designed against the closed template could still select the open state at lower affinity; the predicted fall to near-zero success may be too strong.",
+        "Confidence scores such as interface predicted TM-score used to filter designs are themselves computed on the closed state and may discard binders that would stabilise the open state.",
+        "Cryptic pockets are defined differently by MD, NMR and crystallography; absence from an AlphaFold model does not imply absence from an experimental structure."
+      ],
+      "followups": [
+        "Run identical campaigns against matched GTPase pairs: the AlphaFold closed state and an explicitly opened switch II state taken from MD or from a subfamily-clustered AlphaFold prediction, and compare experimental hit rates.",
+        "For CB1, ask whether one-shot binder design on the static predicted receptor yields any binders and whether designs seeded on MD-open states do.",
+        "Test state dependence of designed binders with hydrogen-deuterium exchange or cryo-EM of the complex.",
+        "Ask whether sequence-only substate prediction supplies templates as effective as molecular-dynamics-opened conformations."
+      ],
+      "data_sources": [
+        "PDB and EMDB: experimental structures of receptors and GTPases in open and closed states.",
+        "AlphaFold Protein Structure Database: static predicted target models.",
+        "GPCRdb: receptor structures and conformation annotations.",
+        "ChEMBL and BindingDB: known ligands of cryptic pockets, such as switch II inhibitors, as positive controls.",
+        "PDB and Zenodo depositions of designed binders and targets from the cited design studies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": ["protein design", "binder design", "cryptic pockets", "conformational dynamics", "GTPases"],
+      "bridge": "From molecular dynamics: rare-event cryptic-pocket sampling as a binder-design template",
+      "related": ["MAT-42-03", "MAT-42-01"]
+    },
+    {
+      "id": "MAT-42-08",
+      "refs": ["T03075", "X23851", "X12821", "X15061", "T02143", "T02142", "X26289", "M11260", "T00300", "X12599", "K00054"],
+      "title": "Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter",
+      "card_short": "Predictors degrade on novel folds",
+      "card_text": "Design pipelines discard candidates that a structure predictor does not confidently recover. Because predictors learned evolution's fold set, they should become less accurate as designs depart from natural folds, while alignment-free language models, which do not rely on homologous evolution, should hold up better on the most novel designs.",
+      "significance_if_true": "Generative protein design now proposes backbones that no natural evolution produced, and how such designs are filtered before synthesis decides which topologies ever reach the bench. If the standard filter, a confidence score from a predictor trained on natural proteins, is biased against the very designs that are most novel, the field is silently selecting against new folds and confining itself to variants of what already exists. A predictor-calibrated novelty filter would change which designs get made and would give a direct measure of how far generative models have escaped evolution's repertoire.",
+      "conjecture": "At matched confidence thresholds, the accuracy of alignment-based predictors such as AlphaFold2 on experimentally validated designed proteins declines more steeply with structural distance from the PDB than that of alignment-free language-model predictors such as ESMFold, EMBER2 and RGN, so that confidence-based AlphaFold filtering makes successful designs systematically less novel than unfiltered or language-model-filtered selection.",
+      "summary": "Generative models now propose folds outside evolution's repertoire: SCUBA-diffusion, trained without a pretrained structure-prediction backbone, matched RFdiffusion on experimentally realisable structures yet readily generated folds different from those predictable with RoseTTAFold, confirmed by X-ray structures of 16 designed proteins and a complex [1]. Relaxed-sequence design produced more than 100 characterised proteins [2], RFdiffusion was validated on hundreds of assemblies and binders [3], and a variational autoencoder explored dark-matter folds with encouraging success in protease-resistance assays [9]. Practical pipelines use structure predictors as guides and final filters. Alignment-based predictors are accurate because they read co-evolutionary information from multiple sequence alignments [4], a picture of how evolution populated fold space: clustering 214 million predicted structures gave 2.30 million clusters, most ancient and 31% unannotated [10]. Language-model predictors were motivated by orphans and designed proteins for which no alignment exists [5,6,8], and a 15-billion-parameter model produced atomic-level structures for over 617 million metagenomic proteins [7]. The new hypothesis is that predictor accuracy is a function of distance from evolutionary fold space and that the two predictor families degrade at different rates. The test is a novelty-stratified benchmark of designed proteins with solved structures. Confirmation would imply that pipelines should filter with alignment-free models, or with both classes, exactly where novelty matters. The logic mirrors the founding premise of deep learning, that multi-layer models learn the statistical structure of their training data and discover intricate structure in large datasets [11]; a predictor is only as general as the distribution it learned.",
+      "evidence": [
+        {
+          "heading": "Design has moved beyond evolution's folds",
+          "text": "SCUBA-diffusion generated protein structures with not-yet-observed folds different from those predictable with RoseTTAFold, and its accuracy was confirmed by X-ray structures of 16 designed proteins and a protein complex [1]. Relaxed-sequence hallucination produced more than 100 characterised proteins, with crystal and cryo-EM structures validating single-chain designs up to 1,000 amino acids [2]. RFdiffusion was confirmed by a cryo-EM structure of a designed binder with influenza haemagglutinin [3]. A generative model of dark-matter folds gave encouraging stability success rates in a high-throughput protease-resistance assay [9]."
+        },
+        {
+          "heading": "Two predictor families draw on different information",
+          "text": "AlphaFold2 achieves accuracy by exploiting co-evolutionary relationships encoded in multiple sequence alignments [4]. A language-model predictor improved accuracy over AlphaFold2 on orphan and designed proteins [5]. An end-to-end network using the AminoBERT language model was built for orphan and rapidly evolving proteins, rapid exploration of designed structures and the rules of folding [6]. ProtT5 embeddings gave competitive alignment-free distance predictions [8], and ESMFold produced atomic-level structures directly from sequence for over 617 million metagenomic proteins [7]."
+        },
+        {
+          "heading": "A novelty gradient is expected but unmeasured",
+          "text": "Clustering 214 million AlphaFold database structures found 2.30 million non-singleton clusters, 31% without annotation, with most clusters ancient in origin and only 4% species-specific [10]. That distribution reflects the folds evolution explored. Alignment-based predictors infer contacts from the covariation of homologue columns; a designed sequence with no homologue family can supply no such columns, whereas a language model predicts from local and non-local sequence statistics learned across all proteins. The prediction is therefore a crossover: small on natural folds, growing with distance from the PDB. No current benchmark reports predictor accuracy as a function of design novelty, so the claim is open and directly testable."
+        }
+      ],
+      "limitations": [
+        "Most designed proteins with solved structures are short, helical and chosen to be designable; the novelty range covered by validated designs may be too narrow to show a gradient.",
+        "Alignment-free models are also trained on the PDB, so any advantage may reflect lower sensitivity to alignment noise rather than escape from evolutionary bias.",
+        "A low AlphaFold score for a novel design may be a correct warning that the design is unfolded, so the benchmark needs experimentally confirmed successes across the novelty range.",
+        "Structural distance from the PDB is not distance from a predictor's training data, and leakage through shared folds can blur the gradient.",
+        "Predictors are updated continuously, and a crossover seen for alignment-based AlphaFold2 may shrink or vanish in newer unified models."
+      ],
+      "followups": [
+        "Collect all designed proteins with experimentally determined structures and deposited coordinates, compute alignment-based and alignment-free prediction accuracy, and regress it on structural distance from the training PDB with controls for length and secondary structure.",
+        "Score a large generated library with both predictor classes, select the designs where they disagree most (low AlphaFold confidence, high language-model confidence), and test experimentally whether the language-model-trusted set succeeds more often.",
+        "Test whether the crossover is stronger for designed proteins than for natural orphans with equally shallow alignments.",
+        "Ask whether AlphaFold-based filters reduce the topological novelty of accepted designs relative to unfiltered generative output."
+      ],
+      "data_sources": [
+        "PDB: coordinates of experimentally validated de novo designs with deposition dates.",
+        "AlphaFold Protein Structure Database and AlphaFold Server: alignment-based predictions for design sequences.",
+        "ESM Metagenomic Atlas and EMBER2: alignment-free predictions.",
+        "Foldseek: structural similarity searches of designs against the PDB to quantify novelty.",
+        "Zenodo and supplementary files of the cited design studies: design sequences and success labels."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": ["protein design", "protein structure prediction", "protein language models", "generative biology", "benchmark"],
+      "related": ["MAT-42-02", "MAT-42-03"]
+    },
+    {
+      "id": "MAT-42-09",
+      "refs": ["X26958", "M04043", "T00445", "M03567", "X29087", "X12420", "T02476", "G01597", "X25544"],
+      "title": "Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants",
+      "card_short": "Inverse folding selects against switches",
+      "card_text": "Inverse-folding models such as ProteinMPNN now guide protein engineering because sequences they favour fold reliably. A sequence that maximises folding into one target state, however, should suppress the alternative states that allosteric proteins need, so inverse-folding likelihood should anti-correlate with gain-of-function allosteric mutations.",
+      "significance_if_true": "Inverse folding has become a general-purpose oracle for protein engineering: given a structure it proposes sequences that fold into it, and variants chosen by it succeed at high rates across many tasks. Allosteric proteins such as GTPases, kinases and receptors are among the most important drug targets and work by toggling between states. If the same oracle systematically penalises the mutations that enhance switching, a widely adopted engineering strategy would be blind to, and actively remove, allosteric function. The claim matters for how inverse folding is scored and for how allosteric proteins are engineered.",
+      "conjecture": "In residue-level deep mutational scans of allosteric proteins, gain-of-function mutations that act by shifting a conformational equilibrium, such as the distal, allosterically coupled positions of Gsp1/Ran, will be enriched among substitutions given low likelihood by inverse-folding models evaluated on the wild-type backbone, so inverse-folding-based selection recovers stabilising mutations but depletes allosteric gain-of-function ones.",
+      "summary": "Inverse-folding models take a backbone and return a probability distribution over sequences. ProteinMPNN recovers 52.4% of native sequences on native backbones, against 32.9% for Rosetta, and has rescued designs of monomers, oligomers and binders [1]. The same idea now guides engineering directly: AiCE sampled inverse-folding models and integrated structural and evolutionary constraints to identify high-fitness single and multiple mutations across eight protein engineering tasks with success rates of 11-88% [2]. Separately, GTPases have proved pervasively allosteric: in the yeast GTPase Gsp1/Ran, 28% of 4,315 assayed mutations showed pronounced gain-of-function responses, and 20 of 60 enriched positions lie outside the canonical switch regions and are allosterically coupled to the active site [3]; many Ras, Rho and Rab GTPases also have a conserved switch II cryptic pocket [4]. A single sequence can encode two folds, as ancestral reconstruction and NMR of XCL1 showed, with fold switching arising from altered intramolecular contacts and molecular strain [5], and clusters of AlphaFold2 predictions can recover such alternative states and mutations that flip KaiB [6]. Multi-state folding is even becoming a design target [7]. A sequence optimised to fold into one conformation must in effect raise the free-energy cost of another. The new hypothesis is that inverse-folding likelihood is therefore an anti-fitness score for allosteric gain-of-function. The test is a reanalysis: score all 4,315 Gsp1 substitutions with ProteinMPNN on the wild-type structure and ask whether gain-of-function mutations are depleted among top-ranked substitutions; if they are enriched there, the hypothesis is false.",
+      "evidence": [
+        {
+          "heading": "Inverse folding as an engineering oracle",
+          "text": "ProteinMPNN achieved 52.4% sequence recovery on native protein backbones compared with 32.9% for Rosetta, and rescued previously failed Rosetta and AlphaFold designs of monomers, cyclic homo-oligomers, tetrahedral nanoparticles and target-binding proteins [1]. AiCE sampled sequences from generic inverse-folding models together with structural and evolutionary constraints and identified high-fitness single and multiple mutations in eight engineering tasks with success rates of 11-88%, yielding base editors with improved properties, including up to 14.3-fold enhanced mitochondrial activity for enDdd1-DdCBE [2]."
+        },
+        {
+          "heading": "GTPases are broadly allosteric",
+          "text": "Deep mutagenesis of Gsp1/Ran in its native cellular network assayed 4,315 mutations: 28% showed pronounced gain-of-function responses, and 20 of the 60 positions enriched for gain-of-function mutations were outside the canonical switch regions, with kinetics showing allosteric coupling to the active site [3]. Many Ras, Rho and Rab GTPases exhibit a conserved cryptic switch II pocket [4]. These are precisely the proteins whose value lies in switching between states rather than in rigid stability."
+        },
+        {
+          "heading": "Folding to one state excludes another",
+          "text": "Ancestral reconstruction and NMR showed that the metamorphic chemokine XCL1 evolved from an ancestor with the canonical chemokine fold; a dimer interface, altered structural constraints and molecular strain, and changed intramolecular contacts drove fold switching, and the modern protein populates two folds at near-equal levels [5]. Subfamily-clustered AlphaFold2 predictions recovered both states of metamorphic proteins and three mutations that flip KaiB [6], and a denoising model has been applied to designing proteins that adopt multiple distinct folds under different conditions [7]. Alternative states are thus encoded by shifts in marginal stability, the quantity inverse folding maximises for one chosen state."
+        },
+        {
+          "heading": "The test is computable today",
+          "text": "Genome-wide likelihood-style scores already exist: ESM1b scored about 450 million possible missense variants [8], and AlphaMissense classified 89% of human missense variants [9]. Deep mutational scans used as benchmarks, however, usually score loss of function and seldom separate gain-of-function variants [8]. Re-scoring existing gain-of-function scans with inverse-folding models requires only deposited structures and public model weights, so the conjecture can be decided without new experiments."
+        }
+      ],
+      "limitations": [
+        "Gain-of-function in Gsp1 is measured in cells and may reflect altered binding to regulators rather than pure conformational energetics; inverse folding sees only the backbone, so any correlation could be indirect.",
+        "Inverse folding is evaluated on the wild-type backbone for every variant and cannot represent the conformational change through which an allosteric mutation acts; high likelihood for the wild-type fold may be irrelevant to the alternative state.",
+        "Any mutation that destabilises the wild-type structure looks unfavourable to inverse folding, including many loss-of-function ones, so the test must separate gain-of-function from loss-of-function rather than merely comparing low scores.",
+        "ProteinMPNN likelihood is a conditional model score, not a thermodynamic free energy; anti-correlation, if present, may be weak and confined to core positions or particular systems.",
+        "Inverse-folding models differ (ProteinMPNN, LigandMPNN, ESM-IF), and an effect found with one need not hold for others."
+      ],
+      "followups": [
+        "Score all 4,315 Gsp1 substitutions with ProteinMPNN on the wild-type structure and test whether gain-of-function mutations are depleted among top-ranked substitutions relative to neutral and loss-of-function ones.",
+        "Repeat in other allosterically regulated proteins with deep mutational scans to ask whether folding likelihood tracks stability rather than activity.",
+        "If the effect holds, test whether an ensemble objective, such as likelihood averaged over two predicted states, recovers gain-of-function positions that single-state inverse folding misses.",
+        "Test whether protein-language-model variant scores are systematically anti-correlated with gain-of-function labels in deep mutational scans that report them."
+      ],
+      "data_sources": [
+        "Gsp1/Ran deep mutational scan data from Mathy et al. (Cell Systems 2023): per-mutation gain-of-function scores.",
+        "MaveDB and ProteinGym: deep mutational scans, including assays annotated for gain of function.",
+        "PDB: wild-type Gsp1 and other allosteric protein structures to use as inverse-folding backbones.",
+        "ProteinMPNN, ESM-IF and LigandMPNN model weights and code: inverse-folding likelihoods.",
+        "gnomAD and ClinVar: population frequencies and clinical classifications as orthogonal constraints."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": ["protein design", "inverse folding", "allostery", "deep mutational scanning", "variant effect prediction"],
+      "bridge": "From protein engineering: inverse-folding likelihood as fitness oracle on allosteric sites",
+      "related": ["MAT-42-01", "MAT-42-03"]
+    }
+  ]
+}

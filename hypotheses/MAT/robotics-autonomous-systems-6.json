@@ -1,0 +1,545 @@
+{
+  "chapter": "robotics-autonomous-systems",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "MAT-48-45",
+      "refs": [
+        "X19512",
+        "X20199",
+        "N00656",
+        "N01739",
+        "X07690",
+        "X20356",
+        "K00130"
+      ],
+      "title": "Robot swarms adapt fastest near criticality, and quiescent rest restores it after perturbation",
+      "card_short": "Criticality as a swarm setpoint",
+      "card_text": "Like cortex, a robot swarm may compute best at a critical point between order and disorder. The conjecture: collective adaptation peaks when cascades of state changes have a branching ratio near one, and a decoupled rest phase restores criticality after hard use.",
+      "significance_if_true": "Robot swarms are proposed for monitoring, search and construction in environments that change faster than controllers can be redesigned. If criticality is the operating point that maximises adaptation, then a single measurable order parameter could replace heuristics such as keeping the network connected, and a rest protocol could recover performance after disturbance. More broadly, it would show that a homeostatic principle discovered in cortex generalises to engineered collectives, giving neuroscience a controllable testbed and robotics a design target beyond static optimisation.",
+      "conjecture": "In robot swarms whose local rules permit cascades, the speed of collective adaptation to an environmental change is maximal when the branching ratio of state-change cascades is near one; sustained activity or added long-range links shift the swarm off criticality, and a decoupled quiescent period restores it.",
+      "summary": "Robot swarms are built from simple units that exchange information locally, yet how to tune them for fast response to change is unresolved. An aquatic swarm whose robots interact through optical attraction and hydrodynamic repulsion self-organises to a critical state with power-law avalanches whose exponents are stable under upscaling [1]. In Kilobot experiments and voter-model analysis, adaptation to change improves when robots have fewer communication links, not more [2]. In cortex, waking experience pushes networks away from criticality and sleep restores it, with the deviation predicting later sleep/wake behaviour better than slow-wave activity [3,4].\n\nWhat is new is to treat criticality as a controlled variable rather than a signature: an operational set point that can be driven off and restored, borrowing the cortical homeostat [3,4] for swarms. The logic is that critical dynamics maximise the range over which a local change propagates; fish-school models show responsiveness collapses when correlation length falls before fragmentation [5], and physical collectives that switch between solid- and liquid-like states without electronics [6] show coupling can be changed by morphology alone. The view of collectives as multiscale interaction networks comes from network neuroscience [7]. Confirmation would be that branching ratio predicts adaptation latency better than link density, and that a rest protocol speeds the next response.",
+      "evidence": [
+        {
+          "heading": "Critical avalanches in an aquatic robot swarm",
+          "text": "An aquatic swarm in which robots interact through optical attraction and hydrodynamic repulsion displayed the hallmarks of self-organised criticality: avalanche sizes and durations followed power-law distributions, scaling exponents remained stable under system upscaling, and the self-organised steady state was independent of system parameters. With external stimuli the swarm kept its critical statistics while spontaneously forming directed structures and showing adaptive collective pushing. The authors present this as a platform for studying criticality in dynamic physical environments and for adaptive swarms that need minimal programming; they do not test whether criticality is optimal for any task or can be restored after perturbation [1]."
+        },
+        {
+          "heading": "Fewer communication links improve adaptation",
+          "text": "In a swarm tasked with agreeing on the best option currently available in a changing environment, robots using reactive rules derived from the voter model adapted better when their communication range was shorter or robot density lower, that is, when the average number of links per robot fell. Mean-field analysis suggested the result generalises to other voter-model systems, and multiagent simulations confirmed experiments with 50 Kilobot robots. The authors propose limiting communication to a local neighbourhood as a cheap decentralised solution to the need to process the latest information and discard outdated beliefs [2]."
+        },
+        {
+          "heading": "Cortex is pushed off criticality and sleep restores it",
+          "text": "Continuous recordings of cortical neuron activity for 10-14 days in freely behaving rats showed that normal waking experience progressively disrupted criticality and that sleep restored critical dynamics. The degree of deviation from criticality predicted future sleep/wake behaviour more accurately than slow-wave activity, behavioural history or other neural measures [3]. A later synthesis of 140 datasets published between 2003 and 2024 found that a long-standing controversy about criticality was the product of a methodological choice, and advances criticality as a unifying principle of brain function [4]. Together these establish criticality as a state that biological networks are pushed off and recover, not a passive by-product."
+        },
+        {
+          "heading": "Correlation length and coupling in physical collectives",
+          "text": "Computational models of fish schools of up to 50,000 individuals showed that flow interactions destabilise the group as numbers grow, producing clusters that fragment and regroup; fragmentation events were preceded by a decrease in correlation length, weakening collective responsiveness. Merging events sped up information transfer and fragmentation slowed it [5]. At the engineering scale, Granulobot aggregates of gear-like units, each with a single actuator, self-assemble by magnetic coupling into solid- or liquid-like collective states with widely differing compliance; they reconfigure, split and recombine, and adapt their locomotion without external sensors or electronic communication among units [6]. This is a platform in which inter-unit coupling can be changed by collective state rather than by code."
+        }
+      ],
+      "limitations": [
+        "Small swarms have natural cutoffs: with 50-200 robots, avalanche sizes may not span enough decades to estimate a power law, so criticality could be indistinguishable from finite-size noise.",
+        "The branching ratio depends on how an avalanche is defined (parallel update versus subsampled time bins), the same kind of methodological choice that [4] showed drives apparent disagreement in neuroscience.",
+        "Distance to criticality and link density may be collinear: if adaptation is set directly by the average number of links [2], the order parameter adds no predictive power beyond degree.",
+        "Rest in robots is confounded with battery recovery, cooling and position reset; the prediction needs a rest manipulation that holds energy and geometry constant while removing only coupling.",
+        "The aquatic swarm's criticality arises from physical optical and hydrodynamic interactions [1], not from message passing; it is untested whether communication-based swarms admit the same dynamics."
+      ],
+      "followups": [
+        "Does a decoupled quiescent period after sustained monitoring restore the branching ratio to one and shorten subsequent adaptation latency compared with continuous operation?",
+        "Can a local controller that estimates the branching ratio online and adjusts communication probability hold a swarm at criticality under changing demand?",
+        "Does branching ratio predict task failure better than link density or mean speed in existing swarm datasets?",
+        "Do mechanically coupled aggregates without electronics show morphological criticality that can be rested by switching from a solid- to a liquid-like state?"
+      ],
+      "data_sources": [
+        "Zenodo and Dryad: swarm trajectory, video and avalanche time-series datasets deposited with aquatic and Kilobot swarm papers",
+        "GitHub: open-source swarm simulators (ARGoS, Webots) with Kilobot and e-puck models for branching-ratio reanalysis",
+        "Published robot-state time series and camera tracks from 50-200 robot experiments for estimating correlation length and branching ratio",
+        "Released simulation code and trajectory data for large fish-school models of up to 50,000 agents, for testing correlation-length estimators"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "self-organized criticality",
+        "collective adaptation",
+        "homeostasis",
+        "neuroscience-inspired control"
+      ],
+      "bridge": "Neuroscience: criticality-as-homeostatic-setpoint and avalanche statistics",
+      "related": [
+        "MAT-48-47",
+        "MAT-48-50"
+      ]
+    },
+    {
+      "id": "MAT-48-46",
+      "refs": [
+        "E01896",
+        "X20361",
+        "X20464",
+        "X18674",
+        "X20356"
+      ],
+      "title": "Robot pulling teams become superefficient only when passive friction-anchored resisters exceed a threshold",
+      "card_short": "Force ratchet for robot teams",
+      "card_text": "Weaver ant pulling teams get stronger per ant as teams grow because some ants pull while others anchor. The conjecture: robot teams show the same superefficiency, and the opposite of the Ringelmann effect, only when a sufficient fraction of members act as passive, friction-anchored resisters.",
+      "significance_if_true": "Collective transport underlies warehouse logistics, construction, debris clearing and cargo-carrying microrobots, yet teams of agents usually show diminishing returns per member as they grow. If a purely mechanical division into active pullers and passive resisters reverses this scaling, the design target for teams changes from better coordination of identical pullers to engineering anchoring friction and role switching. It would also give myrmecology a quantitative, controllable model of the ant force ratchet and clarify when division of labour beats cooperation in both ants and robots.",
+      "conjecture": "In robot pulling teams, force delivered per robot increases with team size only when the fraction of passive, friction-anchored resisters exceeds a threshold that rises with the external load; below it teams show the usual Ringelmann decline, and reducing contact friction abolishes the superefficiency.",
+      "summary": "Weaver ants (Oecophylla smaragdina) form self-assembled pulling teams that fold leaves into nests. Measuring the force of teams of different sizes, Stewardson and colleagues found that the average force per individual almost doubled as team size increased, the opposite of the Ringelmann effect seen in many human and animal teams. They attribute this to a division of labour: active pullers generate force that is stored in chains of passive resisters, whose attachment organs provide high friction, making the team a force ratchet [1]. In robotics, the closest systems are individually controlled microrobot collectives that learn to transport a large cargo by multiagent reinforcement learning and tolerate variation in group size and malfunctioning units [2], mechanically entangled cross-link collectives that favour chains and transient, reversible connections [3], and gradient-field magnetic collectives whose inter-robot connections give a 700-fold force enhancement [4]. None has been organised into puller and resister roles.\n\nThe new step is to treat the ratchet as a design law with a threshold and a failure mode. The conjecture predicts superlinear force scaling once enough robots are anchored; it also predicts where the effect disappears: on low-friction surfaces, under low loads, or when every robot pulls. Granulobot aggregates show that purely physical, electronics-free coupling can produce adaptive collective behaviour [5], which makes the anchoring mechanism plausible in simple hardware. The decisive observation is the scaling exponent of force with team size for heterogeneous versus homogeneous teams, and its dependence on contact friction.",
+      "evidence": [
+        {
+          "heading": "Ant pulling teams are superefficient, not Ringelmann",
+          "text": "Measuring the force that weaver ant (Oecophylla smaragdina) teams of varying sizes produced while folding leaves into nest chambers, Stewardson and colleagues found that the average force contribution per individual almost doubled as team size increased. The ants thus escape the Ringelmann effect, in which effort per member falls as teams grow, and achieve the opposite. The proposed mechanism is a division of labour: active pullers generate a pulling force stored in chains of passive resisters, which exploit the frictional strength of the ants' attachment organs, so that the team acts as a force ratchet. The authors suggest the principle may inspire algorithms for superefficient teams in distributed artificial systems [1]."
+        },
+        {
+          "heading": "Microrobot collectives already transport cargo",
+          "text": "Using multiagent reinforcement learning with counterfactual rewards that assign credit to individual robots, Heuthe and colleagues generated a control strategy for up to 200 microrobots whose motions were individually controlled by laser spots. The microrobots learned to collectively transport a large cargo object to an arbitrary position and orientation, and the system was robust to variation in group size, malfunctioning units and environmental noise; multiple objects could be manipulated at once. The authors emphasise the strong thermal noise relative to propulsion speed and the complex physical coupling between neighbouring microrobots. Their objective was cargo success, so division of labour into anchoring and pulling roles was neither imposed nor examined [2]."
+        },
+        {
+          "heading": "Passive mechanical coupling forms chain-like collectives",
+          "text": "The cross-link collective is a physically entangled robotic system inspired by cross-linking in active gels: individually immobile modules achieve sustained collective motion through shape morphing and transient entanglement. It favours chains and phase relationships that reduce joint torques, reconfigures in response to perturbation and relies on weak, reversible connections, which the authors describe as adaptable, scalable and fault tolerant [3]. In a different regime, gradient-field connections among magnetic microrobots yielded a 700-fold output force enhancement, with 0.2-gram collectives generating Newton-level output forces for droplet, fluid and solid manipulation [4]. Both show that passive, load-bearing chains can greatly amplify collective force without added actuation."
+        },
+        {
+          "heading": "Morphological control without electronics",
+          "text": "Granulobot aggregates are built from gear-like units that each contain a single actuator and self-assemble through magnetic coupling. The aggregates switch between solid- and liquid-like collective states with widely differing compliance, split into subsystems that may later recombine, and move over obstacles without external sensors or coordinates and without electronic communication among units. The authors describe this as a physical, morphological form of control [5]. It is a clear demonstration that collective function can be carried by passive mechanical coupling alone, which is the ingredient a robot force ratchet would need."
+        }
+      ],
+      "limitations": [
+        "The ant effect is measured during nest construction, where leaf geometry and attachment opportunities change with team size; robot tasks may show that the ants' superefficiency is partly a task-geometry effect.",
+        "Microrobot collectives are dominated by viscous drag and thermal noise, where friction anchoring has no analogue; the prediction should be restricted to dry-contact robot teams or robots with magnetic or dry-adhesive anchoring.",
+        "A passive resister also resists being moved forward by the pullers, so the net gain depends on asymmetric friction; if robot contacts are symmetric, adding resisters will slow the team rather than help it.",
+        "Learned multiagent policies [2] may discover implicit anchoring without explicit roles, so failure to observe role-based superefficiency would not refute the mechanism unless anchoring is prevented.",
+        "Team-size effects in ants were measured on living animals with active recruitment; in robots group size is assigned, so motivation and coordination confounds differ between the two systems."
+      ],
+      "followups": [
+        "Does the force-versus-team-size exponent exceed one for heterogeneous puller-resister robots and stay at or below one for homogeneous pullers?",
+        "How does the critical resister fraction shift with load and with the friction coefficient of the anchoring contact?",
+        "Can multiagent reinforcement learning discover a role-switching ratchet when reward depends only on total transport without role labels?",
+        "Can passive ratchet feet be encoded as anisotropic friction or programmed magnetic anisotropy so that simple robots alternate between pulling and resisting?"
+      ],
+      "data_sources": [
+        "Zenodo and Dryad: microrobot tracking videos and laser-control logs from individually controlled swarm experiments",
+        "GitHub: open-source multiagent reinforcement learning code for microrobots and robot pulling platforms",
+        "Published weaver ant pulling-force measurements and nest-building video, where deposited in Dryad or Zenodo, for scaling reanalysis",
+        "Open-source physics simulators and robotic platforms for collective transport for dry tests of friction-anchored teams"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "collective transport",
+        "division of labour",
+        "force ratchet",
+        "bioinspired manipulation"
+      ],
+      "bridge": "Myrmecology: weaver-ant force ratchet with active pullers and passive resisters",
+      "related": [
+        "MAT-48-52",
+        "MAT-48-47"
+      ]
+    },
+    {
+      "id": "MAT-48-47",
+      "refs": [
+        "X22337",
+        "X20267",
+        "X20198",
+        "X16375",
+        "X20356",
+        "X20485",
+        "K00130"
+      ],
+      "title": "Robot swarms contain faults by remodelling interaction topology, as ants remodel nests to slow epidemics",
+      "card_short": "Architectural immunity for swarms",
+      "card_text": "Ants exposed to pathogens dig nests whose network topology slows transmission. The conjecture: robot swarms can similarly fight faulty or adversarial members by changing their interaction topology (spacing, splitting, neighbour graph) rather than by tokens, and at lower communication cost.",
+      "significance_if_true": "Security for robot swarms is currently framed as a cryptographic problem: authenticate identities, run a blockchain, price participation. If the interaction topology itself is an immune system, then the cheapest defence may be spatial and organisational, available to swarms with no global network and no tokens. The idea would matter for field swarms, modular robots and reconfigurable buildings, and it would connect the natural history of ant nest architecture to engineering design of resilient collectives, with a clear boundary above which topology can no longer contain a spreading fault.",
+      "conjecture": "Robot swarms can defend against faulty or adversarial members by remodelling their interaction topology, increasing spacing, splitting into modules or altering the neighbour graph, which raises the epidemic threshold and keeps cascades local; this architectural immunity costs fewer messages than token-based exclusion while the faulty fraction lies below the percolation threshold of the interaction graph.",
+      "summary": "One malfunctioning or malicious robot can disrupt the coordination of an entire swarm, and current defences are economic and cryptographic. Robots may maintain a blockchain-based token economy in which a smart contract withdraws tokens from Byzantine robots until they can no longer influence the collective [2], or carry mission blueprints in Merkle trees so that peers verify integrity through cryptographic proofs before cooperating [3]. Both approaches assume authenticated identities and sustained inter-robot communication. In biology, a different defence exists: Lasius niger ants exposed to pathogens altered their nest architecture, and simulations confirmed the new topologies reduced transmission [1]. In synchronous fireflies, too, the effective interaction network is set by the physical environment, through visual occlusion from terrain and vegetation, and shows a density threshold for synchrony [4].\n\nThe new hypothesis merges these lines: the interaction graph of a robot swarm is itself an immune organ. Modern hardware can reconfigure that graph physically. Granulobot aggregates split and recombine and switch between solid- and liquid-like states without electronic communication [5], and networked SGbots form reconfigurable spatial systems that stayed robust to sensor failures in a 16-unit window deployment [6]. Network neuroscience provides the general lesson that dynamics, and their control, follow from multiscale network topology [7]. The decisive test compares fault containment by topological remodelling with token exclusion across faulty fractions, measuring both residual cascade size and messages sent.",
+      "evidence": [
+        {
+          "heading": "Ants change nest topology to reduce transmission",
+          "text": "Leckie and colleagues introduced control- or pathogen-treated Lasius niger individuals into nest-digging groups and monitored three-dimensional nest morphogenesis. Pathogen exposure led to faster nest growth, increased distance between entrances, transmission-inhibitory changes in nest network topology and reduced chamber centrality. Simulations confirmed that these architectural changes reduced transmission and revealed a synergy between architectural and behavioural responses to disease. The authors call this architectural immunity and suggest that spatial organisation can be leveraged to lower epidemic susceptibility in social groups [1]."
+        },
+        {
+          "heading": "Cryptographic and economic swarm defences",
+          "text": "Strobel and colleagues showed that a single Byzantine robot can disrupt a swarm's coordination strategy and proposed a token economy maintained by a blockchain and a smart contract that distributes crypto tokens according to contributions, so that Byzantine robots soon run out of tokens and lose influence; they demonstrated this in a collective-sensing scenario with up to 24 physical robots and more than 100 simulated robots [2]. Ferrer and colleagues instead encapsulate a mission in a Merkle tree so that robots prove integrity to peers through cryptographic proofs; swarm robots completed foraging and maze-formation tasks without explicit knowledge of the mission's high-level objectives [3]. Both defences depend on identity, sustained communication and a shared ledger or blueprint."
+        },
+        {
+          "heading": "The environment sets the interaction network",
+          "text": "In natural swarms of Photinus carolinus fireflies, flashes are uncorrelated at low density and become synchronous bursts at high density. Three-dimensional reconstruction showed that bursts nucleate and propagate in a relay-like process across a dynamic network of visual connections defined by visual occlusion from terrain and vegetation. The authors conclude that the environment is central in shaping self-organisation [4]. If the same holds for robots, then moving robots apart, occluding lines of sight or splitting the swarm into modules is not merely a performance choice but a change in the effective interaction graph, and hence in the epidemic threshold."
+        },
+        {
+          "heading": "Hardware that can remodel its interaction topology",
+          "text": "Granulobot units are gear-like modules with one actuator each that self-assemble by magnetic coupling; aggregates reconfigure dynamically, split into subsystems that may later recombine, and shift between solid- and liquid-like states without electronic communication between units [5]. Swarm Garden modules are networked into reconfigurable spatial systems: in a 16-SGbot office-window deployment, an opinion-dynamics controller adapted shading to sunlight and was robust to sensor failures and different climates, and simulations suggested scalability to larger spaces [6]. Network neuroscience frames such topology-level control in general terms: the elements and interactions of a multiscale network determine its dynamics and are open to manipulation [7]."
+        }
+      ],
+      "limitations": [
+        "A single Byzantine robot is a very small faulty fraction; at such prevalence the main cost of a topological response may be lost task performance (coverage, sensing), which the token approach does not incur.",
+        "Spacing robots apart lowers interaction of all kinds, so containment may come from reduced coupling rather than from a specific immune topology; the hypothesis needs metrics that separate the two.",
+        "Ant nests are built over days by thousands of workers, whereas robot topology changes happen within seconds; whether the protective centrality signatures transfer across these timescales is untested.",
+        "Pathogen-exposed ants changed behaviour as well as architecture, so the ant result confounds physiological response with nest geometry; fault-injected robots may similarly alter local control rules.",
+        "The percolation boundary depends on the assumed graph (short-range lattice versus long-range links); a smart adversary could deliberately close distance to defeat spacing, so the boundary must be defined for adversarial rather than random faults."
+      ],
+      "followups": [
+        "At what faulty fraction does topological containment stop outperforming token exclusion, and does this coincide with the percolation threshold of the realised interaction graph?",
+        "What minimal local rule lets robots detect anomalous neighbours and trigger spacing or splitting without a central planner?",
+        "What is the trade-off curve between containment and task performance for coverage and collective-sensing missions?",
+        "Do ant nest metrics such as chamber centrality map onto graph metrics (betweenness, modularity) that predict containment in robot swarms?"
+      ],
+      "data_sources": [
+        "Dryad and Zenodo: three-dimensional nest reconstructions and network data from ant architectural immunity experiments, for topology metric extraction",
+        "GitHub: open-source blockchain swarm frameworks and smart contracts used in token-economy swarm experiments, for message-cost comparison",
+        "Open-source epidemic-on-network simulators (NetworkX, EoN) and spatial swarm simulators (ARGoS, Webots) for percolation boundary tests",
+        "Published robot-trajectory datasets from reconfigurable swarm and modular-robot deployments deposited on Zenodo"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "Byzantine robots",
+        "network topology",
+        "epidemic containment",
+        "architectural immunity"
+      ],
+      "bridge": "Social-insect epidemiology: ant architectural immunity by nest-network remodelling",
+      "related": [
+        "MAT-48-45",
+        "MAT-48-46"
+      ]
+    },
+    {
+      "id": "MAT-48-48",
+      "refs": [
+        "X20519",
+        "X20485",
+        "X11306",
+        "X20469",
+        "H00366",
+        "H00367"
+      ],
+      "title": "Human supervision of robot swarms scales with the number of controllable units, not the number of robots",
+      "card_short": "Units, not robots, bound supervisors",
+      "card_text": "One operator can attend to only a few things at once. The conjecture: an operator's performance scales with the number of independently controllable units, so allocentric field control keeps workload flat as robot numbers grow, while robot-by-robot control collapses.",
+      "significance_if_true": "Swarms are promoted as a way to let one person oversee many robots, and foundation models are now proposed as swarm operators for human-swarm interaction. If supervision is bounded by the number of controllable units rather than by robot count, then interfaces and autonomy should be designed to partition the swarm into a few operator-sized chunks, and evaluations should report units as well as robots. Getting this wrong means building swarms whose nominal size cannot be used, because the human bottleneck silently caps them.",
+      "conjecture": "An operator's performance in multi-robot tasks depends on the number k of independently controllable units, not on the number N of robots: with allocentric field-level control, task time and error stay flat as N grows from 4 to 64 at fixed k, whereas egocentric robot-by-robot control degrades steeply with N and its precision advantage disappears beyond a small number of robots.",
+      "summary": "Human-swarm interaction currently offers two extremes. In egocentric teleoperation a person controls one robot from an inside-out perspective with limited overview; a proposed allocentric paradigm fuses the perceptual information of all robots into a shared top-down view, and 15 simulated participants reached speed increases of 84% in a parallelizable locomotion task and 50% in a situational overview task compared with egocentric control, although egocentric control gave a stronger sense of embodiment and more precise manipulation after training; a six-participant study with two physical robots validated the approach [1]. At the other extreme, Swarm Garden modules of 16 and 36 SGbots responded to sunlight and to human interaction through aggregate-level opinion dynamics rather than robot-by-robot commands [2]. Human-in-the-loop optimization treats the human as a system that cannot be accurately modelled and tunes device parameters empirically [3], and foundation models are now proposed as swarm operators mediating human-swarm interaction [4].\n\nWhat is new is the claim that the scaling variable for human supervision is the number of controllable units. Work on the sociology of humans and machines notes that collective outcomes of mixed networks cannot be deduced from either human or machine behaviour alone [5], and the science of collaborative cognition argues for machines designed to complement human limitations [6]; the conjecture turns this into a measurable bound. Confirmation would be a within-subject experiment crossing robot number N with control paradigm and with the number k of groups, measuring time, errors and intervention rate.",
+      "evidence": [
+        {
+          "heading": "Allocentric control speeds multi-robot tasks",
+          "text": "Uhde and colleagues proposed allocentric teleoperation in which the perceptual information of all robots is fused into a joint virtual environment viewed from above, letting an operator control robots like puppets. Among 15 participants in simulation, allocentric control produced speed increases of 84% in a parallelizable locomotion task and 50% in a situational overview task compared with egocentric control, with improved usability and overview and no significant difference in sense of agency; egocentric control yielded a higher sense of embodiment and more precise manipulation after initial training. A real-world study with two physical robots (n = 6) validated the results [1]."
+        },
+        {
+          "heading": "Humans steer modules at the aggregate level",
+          "text": "Swarm Garden modules, called SGbots, combine buckling-sheet actuation, sensing, computation and wireless communication, and can be networked into reconfigurable spatial systems. In a 16-SGbot deployment on an office window, a swarm controller based on opinion dynamics adapted shading to sunlight and was robust to sensor failures and different climates, while simulations showed scalability and tunability in larger spaces. In a second study, 36 SGbots responded to human interaction in interior design [2]. These deployments show that people can interact with a swarm as an aggregate state rather than through robot-by-robot commands."
+        },
+        {
+          "heading": "Humans as unmodellable black boxes in the loop",
+          "text": "Slade and colleagues review human-in-the-loop optimization for robots that interact closely with people, from exoskeletons to implantable devices. They argue that humans are extremely complex and respond to robotic devices in ways that often cannot be modelled or predicted with sufficient accuracy; human-in-the-loop optimization instead systematically and empirically identifies the device characteristics that give the best objective performance for a specific user and application, and has enabled substantial improvements in human-robot performance in research settings. The framework assumes one user interacting with one device and does not address many-robot supervision [3]."
+        },
+        {
+          "heading": "Swarm operators, mixed societies and cognitive limits",
+          "text": "Strobel, Dorigo and Fritz propose onboard foundation models as swarm designers that synthesise controllers and high-level plans and as swarm operators that facilitate robot-robot collaboration and human-swarm interaction [4]. Tsvetkova and colleagues argue that networks of interdependent humans and intelligent machines are complex social systems whose collective outcomes cannot be deduced from either human or machine behaviour alone, and identify patterns in coordination, cooperation, contagion and collective decision-making [5]. In parallel, the science of collaborative cognition has been proposed as a basis for machines that meet human expectations and complement human limitations [6]."
+        }
+      ],
+      "limitations": [
+        "Allocentric teleoperation in [1] still assigned one control channel per robot, as with puppets; the hypothesis concerns aggregate field control, a further step not yet tested against robot-level allocentric control.",
+        "The allocentric advantages in [1] came from locomotion and overview tasks, not from monitoring for rare anomalies, which may scale differently with robot number.",
+        "The number of controllable units is not directly observable and must be operationalised (groups, tasks, degrees of freedom); different operationalisations could fit the same data.",
+        "Operator expertise and training shift the apparent bound; novices in [1] improved with training, so a span measured in one session may reflect learning rather than a fixed limit.",
+        "In field swarms with communication delay and partial observability, the quality of the fused allocentric view degrades with N, which could reintroduce scaling costs even under field-level control."
+      ],
+      "followups": [
+        "Does performance track k (number of groups) rather than N when 64 robots are partitioned into 2, 4, 8 or 16 groups?",
+        "Does replacing the fused display with model-generated natural-language summaries of swarm state change the measured bound?",
+        "Is the bound the same for monitoring tasks (detect a failing robot) as for locomotion tasks?",
+        "Can human-in-the-loop optimization be used to find the grouping that minimises workload for each operator?"
+      ],
+      "data_sources": [
+        "OSF: pre-registered protocols and anonymised trial logs for human-in-the-loop teleoperation and swarm-interface experiments",
+        "GitHub and Zenodo: open-source multi-robot teleoperation interfaces and simulated swarm environments (ARGoS, Webots) for scaling experiments",
+        "Published SGbot deployment data and opinion-dynamics controller code, where archived on GitHub or Zenodo, for reanalysis of unit-level interaction logs",
+        "Open motion-capture and intervention logs from multi-robot teleoperation studies deposited on Zenodo or Dryad"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "human-robot interaction",
+        "human-swarm interaction",
+        "teleoperation",
+        "attention",
+        "scalability"
+      ],
+      "bridge": "Cognitive science: collaborative cognition (machines as thought partners)",
+      "related": [
+        "MAT-48-49"
+      ]
+    },
+    {
+      "id": "MAT-48-49",
+      "refs": [
+        "X20500",
+        "X20469",
+        "X20490",
+        "X20446",
+        "X09168",
+        "T02493",
+        "K00143"
+      ],
+      "title": "Swarm sim-to-real gap tracks reliance on simulator-specific interaction artefacts, not policy capacity",
+      "card_short": "What breaks swarm sim-to-real",
+      "card_text": "Small structured swarm policies transfer to real robots better than large flexible ones. The conjecture: what matters is whether a policy leans on simulator-specific interaction details; policies that only choose among behaviours cannot, so they transfer at any size.",
+      "significance_if_true": "Sim-to-real transfer is the bottleneck for deploying learned swarm controllers, and the field is split between scaling up learned policies, including foundation models, and hand-engineering structure. If transfer depends on whether a policy can exploit simulator-specific interaction artefacts rather than on its size, then prediction and auditing of swarm policies become possible: one can score a policy for exploitability before deploying it, and simulator effort can be directed at interaction physics rather than at more training runs.",
+      "conjecture": "In multi-robot policy learning, the sim-to-real gap is predicted by how strongly a policy's actions depend on simulator-specific interaction features (contact, collision, occlusion) rather than by parameter count: behaviour-arbitrating policies are structurally blocked from such dependence and transfer at any capacity, whereas unconstrained policies become less transferable as capacity grows.",
+      "summary": "Learned controllers for robot swarms rarely leave simulation. Gharbi and colleagues evaluated five collective missions with 20 physical e-puck robots and 250 real-robot runs. Their SwarmACB method uses attention-based counterfactual policy gradients so that robots arbitrate among predefined behaviour modules such as phototaxis instead of learning low-level motor commands. It outperformed continuous-action baselines, and progressively constraining architecture, perception and model capacity showed that smaller, structured policies transfer more reliably than large, unconstrained ones [1]. Meanwhile, onboard foundation models have been proposed as swarm designers and operators [2], robot learning is being reframed as a decade of interaction in which policies must be inspectable, correctable and reusable [3], and a public debate asks whether large model-free methods will solve robotics [4].\n\nThe hypothesis names the missing variable: exploitability of simulator-specific interactions. Model-free reinforcement learning with dedicated high-speed perception has produced a physical robot competitive with elite table-tennis players [5], and in image perception a network trained on 129,450 clinical images matched 21 dermatologists [7]; scale wins where the environment is stationary and data are abundant. In swarms the environment is other robots, whose contact and sensing are mis-modelled, so capacity is spent on artefacts. At the microscale, model-based learning in imagined environments targets scarce real data [6]. Confirmation: an exploitability measure predicts the transfer gap, and interaction-fidelity randomisation lifts large policies to structured-policy performance.",
+      "evidence": [
+        {
+          "heading": "Constrained arbitration transfers, unconstrained scale does not",
+          "text": "Gharbi and colleagues introduced SwarmACB, a multiagent actor-critic method in which robots arbitrate among predefined reactive behaviour modules such as phototaxis or aggregation rather than learning low-level motor commands, using attention-based counterfactual policy gradients for behaviour selection. Evaluated on five collective missions with 20 physical e-puck robots and 250 real-robot runs, it transferred from simulation to reality and substantially outperformed continuous-action baselines. Progressively constraining policy architecture, perception and model capacity showed that smaller, structured policies transferred more reliably than large, unconstrained ones, which the authors argue mitigates overfitting to simulation artefacts [1]."
+        },
+        {
+          "heading": "The push toward large models for swarms",
+          "text": "Strobel, Dorigo and Fritz discuss how onboard foundation models could change swarm robotics in two ways: as swarm designers that synthesise robot controllers and do high-level planning, and as swarm operators that facilitate robot-robot collaboration and human-swarm interaction [2]. Xu and colleagues argue that robot learning has spent a decade learning to act, that what today's policies learn remains hard to inspect, correct or reuse, and that the next decade should be spent learning to interact by exchanging knowledge and capabilities with people and other robots through shared abstractions without retraining for every change [3]. A published debate asks whether model-free methods trained on large demonstration datasets will dominate robotics and automation [4]."
+        },
+        {
+          "heading": "Where scale did win: stationary single-agent tasks",
+          "text": "In table tennis, an autonomous robot called Ace was reported as the first real-world system competitive with elite human players, combining high-speed perception with event-based vision sensors and a model-free reinforcement learning controller [5]. In image perception, a single convolutional network trained end-to-end on 129,450 clinical images spanning 2,032 diseases, two orders of magnitude more data than earlier datasets, matched 21 board-certified dermatologists across two binary classification tasks [7]. These cases share a property that swarms lack: a stationary environment and a training distribution that covers the sources of variation. For ultrasound-driven microrobots, where real data are slow to collect, model-based reinforcement learning from recurrent imagined environments has been proposed to improve sample efficiency [6]."
+        }
+      ],
+      "limitations": [
+        "SwarmACB chooses among a fixed library of behaviour modules designed in advance; its transfer advantage may come from the smaller action space rather than from blocking interaction artefacts, and capacity-matched comparisons are needed to separate the two.",
+        "The experiment used 20 e-puck robots in a laboratory arena with motion capture; conclusions may not hold for larger, heterogeneous swarms in unstructured fields where perception noise dominates.",
+        "The proposed exploitability score needs a simulator-identity probe built from the same simulator that generated training; if built carelessly it is circular and will merely reproduce training rewards.",
+        "Foundation models used only as offline designers or high-level planners do not act on low-level interaction dynamics, so the tension between [1] and [2] may be weaker than stated if they are not used onboard.",
+        "The transfer gap may be driven mostly by sensing (lighting, reflections, occlusion) rather than by contact dynamics, which would make interaction-fidelity randomised simulation less helpful than predicted."
+      ],
+      "followups": [
+        "Does a behaviour-arbitrating policy built on a foundation-model operator transfer as well as the hand-specified module set used in [1]?",
+        "Does randomising interaction physics (contact timing, collision response, occlusion) during training raise unconstrained continuous-action policies to the transfer level of behaviour arbitration?",
+        "Does an exploitability score measured in simulation correlate with the measured sim-to-real gap across published swarm reinforcement learning studies?",
+        "What happens to transfer when the behaviour modules themselves are learned rather than predefined?"
+      ],
+      "data_sources": [
+        "GitHub: open-source multi-agent reinforcement learning swarm environments and SwarmACB-style policy code for re-training across interaction fidelities",
+        "Open-source swarm simulators (ARGoS, Webots) with e-puck models and configurable physics for generating matched simulation variants",
+        "Zenodo and Dryad: published e-puck swarm experiment logs and real-robot evaluation traces for measuring the transfer gap",
+        "Checkpoints and trajectory datasets released with published swarm reinforcement learning papers, where available"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "sim-to-real transfer",
+        "reinforcement learning",
+        "foundation models",
+        "multi-robot control"
+      ],
+      "bridge": "Machine-learning theory: shortcut learning and invariance to spurious features",
+      "related": [
+        "MAT-48-48",
+        "MAT-48-45"
+      ]
+    },
+    {
+      "id": "MAT-48-50",
+      "refs": [
+        "X07690",
+        "X19512",
+        "X20199",
+        "X23356",
+        "X16375",
+        "E00210"
+      ],
+      "title": "A falling correlation length warns of fragmentation in robot swarms, as it does in fish schools",
+      "card_short": "Correlation length as swarm warning",
+      "card_text": "In large fish-school models fragmentation starts with a collapse in correlation length. The conjecture: robot swarms show the same precursor, so a real-time drop in heading correlation length predicts transport stalls or splitting before density or speed do.",
+      "significance_if_true": "Swarms fail collectively, for example when a transport line breaks or a covering group splits, and recovery is slow because failure is noticed late. If the same early-warning signal found in fish-school models holds for robots, swarms could monitor a single internal quantity and intervene before fragmentation. It would also test whether the instability that limits natural schools arises from general features of local attraction and repulsion that are shared by robots, making robot swarms a model organism for collective behaviour.",
+      "conjecture": "In robot swarms that maintain cohesion through local attraction and avoidance, a decline in the spatial correlation length of robot headings precedes fragmentation or transport failure, and predicts such events earlier and more accurately than density, mean speed or communication load; the lead time grows with swarm size, and non-reciprocal forward-biased sensing delays the collapse.",
+      "summary": "Models of fish schools up to 50,000 strong show that as numbers rise, flow interactions destabilise the school into clusters that fragment and regroup. Fragmentation events were preceded by a decrease in correlation length, which weakened collective responsiveness, while merges sped up information transfer, which is linear in time because visual interactions are non-reciprocal [1]. Robot swarms built on physical attraction and repulsion show related collective physics: an aquatic robot swarm interacting through optical attraction and hydrodynamic repulsion reached a self-organised critical state with power-law avalanches stable under upscaling, and formed directed structures under external stimuli [2]. In communication-based swarms, a shorter range, that is fewer links per robot, improved adaptation to change [3].\n\nWhat is new is to treat correlation length as an early-warning signal for engineered swarms and to link it to the sensing geometry. Animal collectives do not necessarily follow flocking models: marching locusts do not align with neighbours and are explained by a minimal cognitive framework of bearing representations and internal consensus [4]; fireflies synchronise in a relay-like process on a visual network shaped by terrain and vegetation [5]; and collective fish waves double the time before a bird's next attack [6]. For robots, the conjecture predicts lead time proportional to swarm size and a wider stable range under forward-biased, non-reciprocal sensing. Confirmation is reanalysis of existing swarm trajectories for correlation-length dips before failure events.",
+      "evidence": [
+        {
+          "heading": "Fish-school models: fragmentation follows lost correlation",
+          "text": "Hang and colleagues modelled schools of up to 50,000 fish. As the number of swimmers increased, flow interactions destabilised the school, creating clusters that constantly fragmented, dispersed and regrouped. In cohesive, polarised clusters, spatial correlations were indeed scale free, but fragmentation events were preceded by a decrease in correlation length, which weakened collective responsiveness and left the group more vulnerable to predation. Information about directional changes propagated linearly in time among group members because visual interactions were non-reciprocal; merging events sped up this transfer and fragmentation slowed it down [1]."
+        },
+        {
+          "heading": "Robot swarms that interact through physical forces",
+          "text": "An aquatic robot swarm in which individuals interact through optical attraction and hydrodynamic repulsion displayed features of self-organised criticality: avalanche sizes and durations followed power laws, scaling exponents were stable under upscaling, and the swarm evolved to a steady state independent of system parameters. Under external stimuli it kept critical statistics while forming directed structures and showing adaptive collective pushing, described as emergent capabilities from local interactions with minimal programming [2]. In swarms that rely on local communication, experiments with 50 Kilobot robots and mean-field analysis showed that adaptation to a changing environment improves when robots have fewer links, for example under shorter communication range or lower density [3]."
+        },
+        {
+          "heading": "Animal collective states not captured by alignment rules",
+          "text": "Field, laboratory and virtual-reality experiments showed that classical self-propelled particle models cannot account for collective motion in marching desert locusts: locusts do not explicitly align with neighbours, and their marching can be explained by a minimal cognitive framework incorporating neural representations of bearings to neighbours and internal consensus dynamics for directional choices [4]. In natural swarms of Photinus carolinus fireflies, flashes are uncorrelated at low density and synchronise into periodic bursts at high density, with bursts nucleating and propagating in a relay-like process across a dynamic network of visual connections shaped by occlusion from terrain and vegetation [5]. Fish surface waves lasting up to 2 minutes doubled the time before avian predators attacked again [6]."
+        }
+      ],
+      "limitations": [
+        "The precursor was found in models of up to 50,000 fish where flow coupling is long-ranged; robot swarms of tens to hundreds of units with collision avoidance may lack the destabilising mechanism.",
+        "Correlation length is strongly tied to density and group compactness, so an observed drop may simply reflect dilution; a normalised measure is needed to show independent predictive value.",
+        "A correlation-length drop may be a consequence of fragmentation already beginning rather than a cause; predictive value would then be a statistical artefact of smoothed estimators that lag the state.",
+        "Most laboratory swarms rely on centralised motion-capture or overhead cameras for localisation, so an onboard, decentralised estimate of correlation length has yet to be shown feasible.",
+        "The claimed lead time scaling with swarm size is based on analogy with fish models and has not been derived for robots, so the predicted scaling law may not hold."
+      ],
+      "followups": [
+        "Do published trajectory datasets from aquatic and Kilobot swarms show correlation-length dips before fragmentation or task failure?",
+        "Does a closed-loop controller that triggers local re-aggregation when correlation length falls prevent fragmentation?",
+        "Does forward-biased, non-reciprocal sensing extend the stable swarm size compared with symmetric broadcast at equal link number?",
+        "Is the precursor present in mechanically entangled collectives whose interactions are exclusively physical?"
+      ],
+      "data_sources": [
+        "Zenodo and Dryad: trajectory, video and environment datasets from aquatic and Kilobot robot swarm experiments, for correlation-length reanalysis",
+        "GitHub and Zenodo: released simulation code and trajectory data for large fish-school models, for re-estimating correlation-length precursors",
+        "Open-source simulators (ARGoS, Webots) and multi-agent models for synthetic swarms with controllable sensing reciprocity",
+        "Published time-lapse and 3D reconstruction datasets of firefly and locust collectives for cross-system precursor comparison"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "swarm robotics",
+        "collective motion",
+        "early warning",
+        "correlation length",
+        "fish schools"
+      ],
+      "bridge": "Ethology: scale-free correlation and fragmentation precursors in fish schools",
+      "related": [
+        "MAT-48-45",
+        "MAT-48-47"
+      ]
+    },
+    {
+      "id": "MAT-48-51",
+      "refs": [
+        "X19497",
+        "E01102",
+        "P03399",
+        "P03308",
+        "X19490",
+        "K00182"
+      ],
+      "title": "Density-gated microrobot swarms: quorum-sensing circuits turn local crowding into a therapeutic switch",
+      "card_short": "Quorum-gated microrobot swarms",
+      "card_text": "Engineered microrobots currently switch on a drug only after an external trigger. The conjecture: giving them a quorum-sensing circuit that waits for a self-produced signal to cross a density threshold makes activation happen only where robots have actually concentrated.",
+      "significance_if_true": "Therapeutic microrobots are triggered once from outside, for instance by a burst of magnetic heating, and then act wherever they happen to be. If a synthetic quorum circuit lets the collective itself decide when local density is high enough, then dose is delivered where robots reliably accumulate, such as dense tumour regions, and not in dilute transit organs. The same logic would transfer microbial sociobiology into synthetic swarms and give microrobot design a programmable, threshold-based decision rule that does not depend on external imaging.",
+      "conjecture": "Microrobot collectives that carry a quorum-sensing circuit responding to a self-produced diffusible signal will show a sharp density threshold for effector activation: at equal total dose they will produce steeper, more localised effector release than always-on or externally triggered robots, and this advantage will vanish when the signal is degraded or the swarm is dispersed.",
+      "summary": "Microrobots have little onboard memory. Chen and colleagues gave magnetic probiotic microrobots a memory-capable genetic circuit: a one-time magnetic hyperthermia trigger activates a memory module (Bxb1-ssrA-attB-P7-attP) that switches them into a state that degrades fibrin and softens the tumour microenvironment. The memory stayed active for at least 12 days, and with wave-like locomotion the microrobots gave a 6.70-fold tumour matrix stiffness reduction versus memory-absent robots and raised in vivo anticancer efficacy from 21.86 to 87.52% [1]. Activation, however, is external and one-time: it does not depend on how many robots reached the target.\n\nMicrobial symbionts offer an alternative logic. In Vibrio fischeri colonising the squid light organ, the quorum signal C8-HSL suppresses type VI secretion through LitR, repressing VasH and lowering Hcp expression, so interference competition is inhibited as bacteria assemble densely in crypt spaces [2]. Capillary forces alone organise bacteria into dense nematic groups [3], and synthetic chemical communication between nanorods and microbeads produces swarms with macroscopic phase segregation [4]. Magnetic hydrogel microswarms bridge two surfaces to eradicate biofilms, with an eightfold gain when enzymatic and mechanical action are combined [5]; engineered hydrogels provide responsive matrices for such designs [6].\n\nThe hypothesis turns this into a control rule: the collective senses its own concentration. Confirmation would be a sigmoidal dose-activation curve with a threshold, higher target-site effector concentration at fixed total dose than external triggering, and loss of the effect on signal degradation or dilution.",
+      "evidence": [
+        {
+          "heading": "A memory circuit switches microrobots into a therapeutic state",
+          "text": "Chen and colleagues integrated a memory-capable genetic circuit into magnetic probiotic microrobots. A one-time magnetic hyperthermia trigger made a biological thermal sensor activate the memory module Bxb1-ssrA-attB-P7-attP, transferring the microrobots into a therapeutic state that continuously degrades fibrin and softens the tumour microenvironment; the memory remained active for at least 12 days. Combined with magnetically controlled wave-like locomotion, this produced a 6.70-fold tumour matrix stiffness reduction versus memory-absent microrobots and raised in vivo anticancer efficacy from 21.86 to 87.52% [1]. The switch is externally timed, not density-dependent."
+        },
+        {
+          "heading": "Quorum sensing suppresses interference during symbiont assembly",
+          "text": "In Vibrio fischeri establishing its symbiosis with the Hawaiian bobtail squid, strains compete for colonisation sites through the type VI secretion system, which causes strain incompatibility within a crypt space. Guckes and colleagues showed that T6SS activity is suppressed by the quorum-sensing signal N-octanoyl-L-homoserine lactone (C8-HSL) and depends on the regulator LitR, which lowers expression of the needle subunit Hcp by repressing transcription of the T6SS regulator VasH. Quorum-sensing inhibition of interference competition as symbionts assemble within the host is therefore a density-dependent social switch [2]."
+        },
+        {
+          "heading": "Density and chemistry organise synthetic and bacterial swarms",
+          "text": "Black and colleagues showed that capillary attraction between rod-shaped bacteria in thin water films organises them into densely packed nematic groups and influences collective dynamics and morphology, with the strength and range of the forces controlled experimentally and analysed by 3D imaging, cell tracking and agent-based modelling [3]. Wu and colleagues coupled self-propelled ZnO nanorods and sulfonated polystyrene microbeads through a simple ion-exchange reaction; the chemical communication enhanced the reactivity and motion of both partners and produced an active swarm capable of macroscopic phase segregation [4]. Both findings show that local density and chemical coupling can be engineered as control variables at the microscale."
+        },
+        {
+          "heading": "Density-dependent function and host-material design",
+          "text": "Microswarms self-assembled from magnetic hydrogel particles exploit a bridging effect across dual surfaces in submillimetre infection pockets, delivering force across concave, plane and convex surfaces; the synergy of enzymatic degradation and mechanical disruption enhanced biofilm eradication eightfold compared with mechanical disruption alone and, with a hydrogel filler, achieved more than 99% biofilm elimination ex vivo and in vivo [5]. Hydrogels are a mature design space in which composition, dynamic modulation and architecture can be engineered to tune mechanical and responsive properties across scales [6], the material basis on which a density-sensing microrobot matrix would be built."
+        }
+      ],
+      "limitations": [
+        "Quorum sensing in bacteria relies on accumulated autoinducer in a confined space; in flowing blood or interstitial fluid a diffusible signal is washed out, so a synthetic quorum circuit may never reach threshold where flow is fast.",
+        "Microrobots are externally actuated and often concentrated by the field itself; density at the target may simply mirror the applied field, so the added value of autonomous gating must be shown at matched field protocols.",
+        "A genetic memory circuit triggered by heat [1] already exists in probiotic bacteria; adding quorum sensing to the same cells could be toxic or plasmid-unstable in vivo, and the threshold could drift between batches.",
+        "The bacterial evidence concerns interference competition among strains, not therapeutic effector release; the analogy to a payload switch is conceptual, not demonstrated.",
+        "Dense microrobot populations may be cleared or trapped before reaching threshold, so a quorum-gated design could fail to activate in exactly the small early lesions where treatment matters."
+      ],
+      "followups": [
+        "Is the dose-activation curve sigmoidal in local microrobot density, and does the threshold shift when the autoinducer is degraded?",
+        "At fixed total dose, does quorum gating raise effector concentration in dense tumour regions and lower it in sparse transit organs compared with external triggering?",
+        "Can a quorum-gated circuit reduce interference between payload-bearing and payload-free microrobot strains, as it does among V. fischeri?",
+        "Can field-induced self-concentration (magnetic, capillary or ion-exchange) be used to reach threshold without an external trigger?"
+      ],
+      "data_sources": [
+        "Addgene: plasmid repositories for quorum-sensing and recombinase memory circuits that can be combined into probiotic microrobot strains",
+        "Zenodo and Dryad: microrobot tracking, biodistribution and magnetic-field logs from magnetic microswarm and probiotic microrobot studies",
+        "Published gut-microbiota quorum-sensing signal and autoinducer datasets for choosing candidate signal molecules",
+        "NCBI microbial sequence repositories for LitR and LuxR-family regulators usable in a synthetic circuit"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "micro-robot",
+        "swarm robotics",
+        "quorum sensing",
+        "synthetic biology",
+        "targeted drug delivery"
+      ],
+      "bridge": "Microbial sociobiology: quorum sensing (C8-HSL/LitR) as density-gated activation",
+      "related": [
+        "MAT-48-52"
+      ]
+    },
+    {
+      "id": "MAT-48-52",
+      "refs": [
+        "X18674",
+        "X19656",
+        "X22222",
+        "X20352",
+        "X16194",
+        "X16999",
+        "X19497",
+        "K00125",
+        "K00207"
+      ],
+      "title": "Tumor interstitial pressure opens a size window that selects state-switching microrobot collectives",
+      "card_short": "A size window for microrobot swarms",
+      "card_text": "Solid tumours push fluid outward and leave only narrow pores. The conjecture: this gives microrobot collectives a size window; too small and they are pushed back, too large and they cannot enter, so only collectives that switch between a solid-like pushing state and a torque-driven state get through.",
+      "significance_if_true": "Delivering drugs with magnetic microrobots has reached large-animal navigation and clinical-grade hardware, but solid tumours erect physical barriers that are absent from vessel phantoms. If tumour pressure and pore size jointly define a collective-size window and favour state-switching collectives, then microrobot design and dosing should be matched to the mechanical traits of the target tumour, and pre-treatment that lowers pressure or softens matrix would open the window. It links cancer physics to microrobotics and gives a concrete, falsifiable reason why the largest force-producing collectives may not be the best delivery vehicles.",
+      "conjecture": "Solid tumors impose a size window on field-bound microrobot collectives: below a critical size the field-induced hold force, scaling with collective volume, cannot balance a pressure load that scales with area, while above a pore-limited size collectives cannot enter. Delivering therapy therefore requires collectives that switch between a gradient-bound force-bearing state and a spin-driven torque-exerting state.",
+      "summary": "Solid tumour tissue raises solid stress, interstitial fluid pressure and stiffness, and alters microarchitecture [8]. Microrobots are being built to navigate such spaces. A clinical-grade magnetic platform combines electromagnetic navigation, a release catheter and a dissolvable capsule, with navigation shown in human vasculature models and large animals under fluoroscopy [3]. Microswarms have been tracked and navigated in stagnant and flowing blood by laser speckle contrast imaging [4], and a permanent-magnet array producing gradients of the order of 7 T/m steered a millirobot through an ex vivo porcine brain at sub-millimetre precision [5]. Ferrofluidic robots can shrink from centimetres to a few micrometres to squeeze through gaps [6], and 3D-printed ferromagnetic domains allow fast magnetically actuated shape change in soft materials [9].\n\nCollective mechanisms pull in different directions. Gradient-field connections among microrobots gave a 700-fold output force enhancement, with 0.2-gram collectives generating Newton-level forces [1]: good for holding and pushing. Spin-driven fluidic torque from a microrobot collective rotated ring structures and gear trains, with morphology and locomotion changing with spin rate and object shape [2]: good for non-contact manipulation but not for resisting pressure. The conjecture adds tumour physics: hold force scaling with collective volume and load with area makes small collectives fail, while pore size caps large ones, so state-switching collectives should be optimal. Enzymatic softening reduced tumour matrix stiffness 6.70-fold and raised in vivo efficacy from 21.86 to 87.52% [7], the intervention predicted to widen the window.",
+      "evidence": [
+        {
+          "heading": "Collective force amplification under gradient fields",
+          "text": "Xu and colleagues programmed microrobots into reconfigurable collectives using gradient magnetic fields. Strong gradient-field-induced connections among individual microrobots produced a 700-fold output force enhancement and 0.2-gram microrobot collectives generated Newton-level output forces, enabling droplet, fluid and solid manipulation; the authors suggest implications for self-assembly, smart dust and microscopic multiagent behaviour. The force comes from binding the robots to one another, so the collective acts as one load-bearing body whose output scales with its mass, not with the number of independent swimmers [1]."
+        },
+        {
+          "heading": "Spin-driven torque and shape-dependent locomotion",
+          "text": "Ceron and colleagues showed that the fluidic torque generated by a magnetic microrobot collective, governed by individual spin rate, robot number and position relative to objects, can apply bidirectional torque to concentric ring structures, actuate gear trains, rotate large three-dimensional objects, self-assemble internally driven rings and absorb or expel many circular objects. In emergent behaviour, the collective's morphology and method of locomotion changed with the robots' spin rate and with the size and shape of surrounding objects. These are non-contact manipulation capabilities at low Reynolds number, distinct from direct force delivery [2]."
+        },
+        {
+          "heading": "Navigation in vessels, blood flow and soft tissue",
+          "text": "Landers and colleagues presented a magnetically guided microrobotic drug delivery platform that integrates a clinical electromagnetic navigation system, a custom release catheter and a dissolvable capsule; it navigated human vasculature models in vitro and was tracked under fluoroscopy and navigated in large animal models in vivo [3]. Wang and colleagues tracked and navigated a microswarm in stagnant and flowing blood using laser speckle contrast imaging, analysing perfusion-unit distributions to monitor swarm and blood environment in real time and achieving in vivo tracking and delivery [4]. A permanent-magnet array of about 100 magnets produced gradients of the order of 7 T/m and steered a cylindrical millirobot through ex vivo porcine brain with extreme curvatures at sub-millimetre precision [5]."
+        },
+        {
+          "heading": "Physical barriers of tumours and softenable microrobots",
+          "text": "Nia and colleagues describe four physical traits of tumours that impede treatment: elevated solid stresses (compression and tension), elevated interstitial fluid pressure, altered material properties such as increased tissue stiffness, and altered physical microarchitecture [8]. Addressing the matrix component, Chen and colleagues' memory-circuit microrobots degraded fibrin and softened the tumour microenvironment, achieving a 6.70-fold tumour matrix stiffness reduction relative to memory-absent microrobots and raising in vivo anticancer efficacy from 21.86 to 87.52% [7]. At the material level, printed ferromagnetic domains program magnetisation patterns so soft materials transform between complex 3D shapes under magnetic actuation [9], and ferrofluidic robots reconfigure their scale to squeeze through gaps [6]."
+        }
+      ],
+      "limitations": [
+        "Magnetic hold force in a fluid also depends on the field gradient available at depth; with gradients of the order of 7 T/m [5] or less, the critical size may exceed the pore-limited size, so no window exists for a given field and tumour.",
+        "Interstitial fluid pressure is elevated throughout a tumour but drops steeply at the margin; a size window derived for the core may not apply to the invasive edge where delivery matters.",
+        "The volume-versus-area scaling argument assumes uniform magnetisation and a rigid collective; if collective binding is through chains of dipolar contacts [1], force may scale differently with size.",
+        "Pore size in tumour matrix is not fixed: it changes with enzymatic degradation and pre-treatment, so the upper bound is treatment-dependent and confounds the window.",
+        "Most demonstrations are in vessel phantoms or ex vivo tissue [4,5]; whether field-bound collectives stay cohesive in flowing blood and in stiff matrix has not been measured directly."
+      ],
+      "followups": [
+        "In a tumour-mimic microfluidic device with controlled interstitial pressure and pore size, how do retention and penetration of field-bound collectives depend on collective size at fixed field?",
+        "Does the optimal collective size shift upward as interstitial pressure rises, and does matrix-softening pre-treatment widen the window as predicted?",
+        "Can spin-driven torque [2] substitute for size for translocation through narrow pores while gradient binding is used only for holding?",
+        "Can solid-like and liquid-like states be switched fast enough in vivo, and by which single control parameter (field gradient, spin rate or both)?"
+      ],
+      "data_sources": [
+        "Zenodo and Dryad: microrobot tracking, magnetic-field and navigation datasets from microswarm and clinical microrobot studies",
+        "Published microfluidic vasculature and tumour-mimic phantom designs and flow datasets for reproducing pressure and pore-size conditions",
+        "Open biomechanics datasets of tumour interstitial fluid pressure, stiffness and matrix pore measurements for parameterising the size window",
+        "Publicly available microrobot hydrodynamics simulations and code for magnetic collective and fluidic torque modelling"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "micro-robot",
+        "swarm robotics",
+        "magnetic actuation",
+        "cancer physics",
+        "targeted drug delivery"
+      ],
+      "bridge": "Cancer physics: interstitial fluid pressure and solid stress as transport barriers",
+      "related": [
+        "MAT-48-46",
+        "MAT-48-51"
+      ]
+    }
+  ]
+}

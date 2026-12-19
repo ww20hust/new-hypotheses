@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned legged policies should switch from vision to touch on prediction error, not on terrain appearance · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Quadruped locomotion policies that fuse camera depth with proprioception go blind in snow, fog or glare because nothing tells them when vision is untrustworthy. Making the encoder predict the next proprioceptive state from vision, and vice versa, should provide that signal and restore speed on decep">
+<meta property="og:title" content="Learned legged policies should switch from vision to touch on prediction error, not on terrain appearance · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-10/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-10</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Hard to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Learned legged policies should switch from vision to touch on prediction error, not on terrain appearance</h1>
+      <p class="lede">Quadruped locomotion policies that fuse camera depth with proprioception go blind in snow, fog or glare because nothing tells them when vision is untrustworthy. Making the encoder predict the next proprioceptive state from vision, and vice versa, should provide that signal and restore speed on deceptive ground.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Learned locomotion is the showcase of embodied robot learning, yet the most robust controllers still fall back on proprioception alone, feeling their way because camera-based terrain perception fails in snow, vegetation, glare, dust and fog <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. If a policy could tell from its own predictions when exteroception has stopped being informative, field robots would keep vision-guided speed in exactly the conditions where they now slow down or fail. The principle generalises to any multimodal robot learner, including manipulation, driving and surgical robotics, replacing hand-set sensor-fusion heuristics and terrain-specific data collection with one self-supervised reliability signal that can be trained in simulation and audited at run time.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-10</span>In learned legged locomotion, the switch from exteroceptive to proprioceptive control is triggered by visuo-proprioceptive prediction error rather than by appearance: adding an explicit cross-modal next-state prediction loss to an end-to-end encoder should at least halve the speed penalty on deceptive terrain (snow-, glare- or water-like) while costing no more than 5% speed on solid ground.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Exteroceptive perception lets a legged robot move fast: seeing terrain before contact allows gait planning, whereas proprioception-only controllers must feel the ground first and are slower <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Yet exteroception is the fragile channel. Miki et al. combined proprioception and depth in an attention-based recurrent encoder trained end to end <a class="cite" href="#ref-1" data-ref="ref-1">1</a>, yet snow, vegetation and water appear as obstacles or vanish, and depth degrades with fog, dust, glare and occlusion. A task-rewarded network is never required to represent whether its depth estimate can be trusted. The new proposal is that reliability can be learned as predictability. Predictive coding has been derived as a single-neuron rule that minimises surprise, the mismatch between expected and actual future activity <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. A neuromechanical fly model uses ascending feedback for path integration and head stabilisation and learns multimodal navigation <a class="cite" href="#ref-6" data-ref="ref-6">6</a>; compliant quadrupeds show the value of vision depends on how close the body sits to a nonlinear normal mode <a class="cite" href="#ref-3" data-ref="ref-3">3</a>; recurrent plume-tracking agents encode which sensory variable matters for the task <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. If exteroception is worth using only while it predicts the robot&#x27;s own future proprioception, a cross-prediction loss should act as a learned trust gate. Video of random commands already recovers a robot&#x27;s Jacobian field from one camera <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, on the substrate of layered end-to-end learning <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Confirmation: on deceptive terrain the encoder recovers at least half the speed penalty and attention to exteroception falls before failures; lesioning the prediction head restores the proprioception-only gait. Falsified if an uncertainty head or modality dropout matches it.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Exteroception is the fragile channel</span></summary><div class="ev-body"><div class="prose"><p>Miki et al. combined proprioception and depth in an attention-based recurrent encoder trained end to end, without heuristics, and tested the controller in natural and urban environments over multiple seasons, including an hour-long Alpine hike at the pace recommended for human hikers <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The paper&#x27;s catalogue of failure modes is the starting point: snow, vegetation and water look like obstacles or disappear through high reflectance, and depth degrades under difficult lighting, dust, fog, reflective or transparent surfaces and occlusion. Because of this, the most robust general locomotion solutions have relied on proprioception alone, which limits speed because the robot must physically feel the terrain before adapting its gait <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Prediction error as an internal learning signal</span></summary><div class="ev-body"><div class="prose"><p>A predictive learning rule derived from a metabolic principle, in which neurons minimise their own synaptic activity while maximising their impact on local blood supply, lets a single neuron predict its future activity by minimising surprise, the difference between actual and expected activity; the rule was tested in network simulations and in awake-animal recordings <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. A neuromechanical model of the adult fly, NeuroMechFly v2, adds vision, olfaction, ascending motor feedback and complex terrain: controllers using ascending feedback perform path integration and head stabilisation, and a reinforcement-learned controller performs multimodal navigation <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Recurrent agents trained with deep reinforcement learning to track simulated odour plumes also developed insect-like behaviour and distinct population dynamics suited to shifting wind <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Each shows that a learner can carry an internal estimate of its expected next state.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Body mechanics shift the value of exteroception</span></summary><div class="ev-body"><div class="prose"><p>The compliant quadruped eBert has six nonlinear normal modes, shaped by gravity, inertia and elasticity, each of which develops into a distinct gait with its own preferred speed under only step-length optimisation, and these gaits largely transfer to the hardware <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. How much the body&#x27;s own dynamics contribute to a gait therefore varies with design, and so should the speed advantage that exteroceptive control delivers. Self-supervised body models point to a complementary route: deep networks trained on video of a robot executing random commands recover its visuomotor Jacobian field and causal dynamic structure from one camera, without assumptions about materials, actuation or sensing <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. A policy that has learned how its actions change its own appearance already holds the ingredients to notice when visual input stops matching.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>No explicit trust signal in end-to-end encoders</span></summary><div class="ev-body"><div class="prose"><p>Deep networks learn layered, abstract representations end to end from raw inputs by backpropagation <a class="cite" href="#ref-7" data-ref="ref-7">7</a>, and the attention-based encoder of <a class="cite" href="#ref-1" data-ref="ref-1">1</a> is an instance of this recipe. Its only training signal is task success, so wherever depth is uninformative the network is never penalised for ignoring it as long as proprioceptive feedback keeps the robot upright. This is the gap the hypothesis targets: rather than adding more terrain appearances to the simulator, add a loss that makes exteroception answer for the robot&#x27;s own future state, and test whether reliability behaviour follows without being specified. The falsifying pattern is equally clear: if an auxiliary prediction loss changes nothing once compute, architecture and training steps are matched, predictability is not the variable that governs modality switching.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Deceptive terrain is scripted in simulation (corrupted depth, glare-like reflectance); real snow, dust or water may carry cues a simulator does not reproduce, so the size of the gain must be confirmed on hardware.</li><li>A cross-modal prediction loss can act as a generic regulariser; the decisive controls are an ensemble or dropout uncertainty head and matched training steps, not merely the unaugmented baseline.</li><li>The predicted halving of the speed penalty is benchmark-specific and should be reported against both a tuned proprioception-only policy and an oracle-clean-depth policy.</li><li>If the best predictor of the next proprioceptive state is simply the previous proprioceptive state, the cross-modal error collapses toward zero and the gate becomes uninformative.</li><li>The encoder of [1] may already learn implicit reliability weighting through attention, in which case the hypothesis is partly pre-empted and only its explicit-loss prediction remains testable.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Train four matched encoders (baseline, cross-prediction, uncertainty head, random modality dropout) on the same terrain set and measure attention to exteroception across deceptive and solid ground.</li><li>Lesion the cross-prediction head at test time: if the gate is causal, the policy should revert to slow proprioceptive behaviour on deceptive terrain but not on solid terrain.</li><li>Test whether the same reliability signal transfers to tactile and torque channels in manipulation, where slip plays the role of deceptive depth.</li><li>Run a hardware trial across seasons on the trail terrain of [1] to see whether the simulation-trained gate survives real snow and glare.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>ETH Zurich RSL ANYmal datasets (GrandTour, Parkour; Zenodo): quadruped proprioceptive, lidar and camera logs on natural and urban terrain.</span></li><li><span>legged_gym and Isaac Gym terrain generators (GitHub): open simulation environments whose terrain scripts can be extended with deceptive-depth corruptions.</span></li><li><span>NeuroMechFly v2 (GitHub): open Drosophila neuromechanical simulation for testing multimodal reliability gating in a second embodiment.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Learning robust perceptive locomotion for quadrupedal robots in the wild</span> <span class="rm">Miki T, Lee J, Hwangbo J et al. · <em>Science robotics</em> · 2022.</span> <a href="https://doi.org/10.1126/scirobotics.abk2822" rel="noopener">doi:10.1126/scirobotics.abk2822</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35044798/" rel="noopener">PMID 35044798</a></li><li id="ref-2"><span class="rt">Neurons learn by predicting future activity</span> <span class="rm">Luczak A, McNaughton BL, Kubo Y · <em>Nature machine intelligence</em> · 2022.</span> <a href="https://doi.org/10.1038/s42256-021-00430-y" rel="noopener">doi:10.1038/s42256-021-00430-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35814496/" rel="noopener">PMID 35814496</a></li><li id="ref-3"><span class="rt">Exploring nonlinear body oscillations for natural quadruped gaits</span> <span class="rm">Schmidt A, Calzolari D, Sachtler A et al. · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01320-x" rel="noopener">doi:10.1038/s42256-026-01320-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43106837/" rel="noopener">PMID 43106837</a></li><li id="ref-4"><span class="rt">Emergent behaviour and neural dynamics in artificial agents tracking odour plumes</span> <span class="rm">Singh SH, van Breugel F, Rao RPN et al. · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-022-00599-w" rel="noopener">doi:10.1038/s42256-022-00599-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37886259/" rel="noopener">PMID 37886259</a></li><li id="ref-5"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-6"><span class="rt">NeuroMechFly v2: simulating embodied sensorimotor control in adult Drosophila</span> <span class="rm">Wang-Chen S, Stimpfling VA, Lam TKC et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02497-y" rel="noopener">doi:10.1038/s41592-024-02497-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39533006/" rel="noopener">PMID 39533006</a></li><li id="ref-7" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>robot learning</span><span>legged locomotion</span><span>sensor fusion</span><span>predictive coding</span><span>sim-to-real</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-16/index.html"><span class="no">MAT-48-16</span><span class="rt">Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact</span></a><a class="f-mat" href="../MAT-48-17/index.html"><span class="no">MAT-48-17</span><span class="rt">Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh</span></a><a class="f-mat" href="../MAT-48-11/index.html"><span class="no">MAT-48-11</span><span class="rt">Trajectory-modulated slip control should win only when slip develops slower than the arm can react</span></a><a class="f-mat" href="../MAT-48-09/index.html"><span class="no">MAT-48-09</span><span class="rt">Puncture-tolerant dielectric elastomer actuators fail at a percolation threshold of isolated electrode area</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-09/index.html"><span class="dir">← Previous</span><span class="ttl">Puncture-tolerant dielectric elastomer actuators fail at a percolation threshold of isolated electrode area</span></a>
+      <a class="next" href="../MAT-48-11/index.html"><span class="dir">Next →</span><span class="ttl">Trajectory-modulated slip control should win only when slip develops slower than the arm can react</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

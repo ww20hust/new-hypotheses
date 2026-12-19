@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Much of the cross-cell-line error of perturbation predictors is cell-state composition shift · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="When a virtual cell predicts a knockdown in an unseen cell line, much of its error may come from shifts in the proportions of basal cell states, not from wrong responses inside those states. Decomposing the response into composition and within-state parts should make zero-shot predictions portable.">
+<meta property="og:title" content="Much of the cross-cell-line error of perturbation predictors is cell-state composition shift · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-38/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-38</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Much of the cross-cell-line error of perturbation predictors is cell-state composition shift</h1>
+      <p class="lede">When a virtual cell predicts a knockdown in an unseen cell line, much of its error may come from shifts in the proportions of basal cell states, not from wrong responses inside those states. Decomposing the response into composition and within-state parts should make zero-shot predictions portable.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Zero-shot prediction of perturbation responses in unseen cell lines is the current test of whether virtual cells can replace preclinical experiments and eventually bridge to human biology. If most of the error is compositional, the field has been modelling the wrong object: it needs explicit cell-state proportions and how perturbations reweight them, not only mean expression shifts. Clinically, this reframes a drug&#x27;s transcriptional effect as a mixture of state-specific effects and selection, which matters when cultured lines, organoids and patient tumours differ in the states they contain.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-38</span>In knockdown screens of unseen human cell lines, most of the zero-shot squared error of pseudobulk perturbation predictors lies in shifts in the proportions of basal cell states (cycling, stressed, lineage-primed), not in within-state mean shifts. A model that predicts state proportions separately from state-specific responses will cut held-out-line error by at least a third versus a mean-shift foundation model.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Virtual cell benchmarks now ask for zero-shot prediction of gene knockdowns in cell lines the model has never seen <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. A 27-method benchmark across 29 datasets concluded that generalisation hinges on how cellular context is embedded <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and systematic variation shared by all perturbed cells inflates the apparent accuracy of current methods <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Cell-state structure is a strong candidate for the missing context. CellCap decomposes perturbation responses into cell-state-specific transcriptional programmes and relates them to basal state through attention <a class="cite" href="#ref-3" data-ref="ref-3">3</a>; CINEMA-OT pairs cells by optimal transport to separate confounding variation from perturbation effects and computes individual treatment effects <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Perturb-seq across more than 1,500 perturbations in six cell lines and five signalling contexts recovered conserved molecular signatures <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, and genome-scale Perturb-seq showed that aneuploidy and stress states are themselves perturbation-responsive <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. What is new is the claim that the cross-line generalisation gap is mostly a composition problem: the same within-state plasticities may be shared, while lines differ in the fraction of cells sitting in each state, and a perturbation changes that fraction over days. This borrows from community ecology, which separates composition change from within-species performance. Milo provides cluster-free differential abundance testing on k-nearest-neighbour graphs to measure such shifts <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Key observation: after state reweighting, the single-cell residual should be much smaller than the raw pseudobulk error, and a composition-plus-shift model should then outperform mean-shift models on harmonised benchmarks <a class="cite" href="#ref-9" data-ref="ref-9">9</a>.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Zero-shot benchmarks define the gap</span></summary><div class="ev-body"><div class="prose"><p>The Virtual Cell Challenge 2026 asks participants to predict gene knockdown responses in unseen cell lines zero-shot, to determine whether models can meaningfully close the gap between preclinical experimental predictions and human biology <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. A benchmark of 27 methods on 29 datasets with six complementary metrics evaluated generalisability, including that of foundation models, and concluded that cellular context embedding is needed <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. In ten datasets spanning three technologies and five cell lines, systematic variation between perturbed and control cells, caused by selection biases or confounders, accounted for much of the apparent accuracy of current methods <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Responses are heterogeneous across basal states</span></summary><div class="ev-body"><div class="prose"><p>CellCap uses sparse dictionary learning in a latent space to deconstruct cell-state-specific perturbation responses into transcriptional response programmes and uses attention to capture the correspondence between cell state and response, explicitly criticising prevailing methods for predicting only average cellular responses and disregarding response heterogeneity linked to cell-state diversity <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. CINEMA-OT separates confounding sources of variation from perturbation effects through optimal-transport counterfactual cell pairs and supports individual treatment-effect and synergy analyses, for example revealing how cigarette-smoke exposure dulls the antiviral response of airway organoids <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Conserved signatures and measurable composition</span></summary><div class="ev-body"><div class="prose"><p>Perturb-seq of more than 1,500 perturbations across six cell lines and five biological signalling contexts yielded conserved molecular signatures and a framework (Mixscale) that addresses variation in perturbation efficiency between cells <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Genome-scale CRISPRi Perturb-seq across more than 2.5 million human cells systematically identified genetic drivers and consequences of aneuploidy <a class="cite" href="#ref-8" data-ref="ref-8">8</a>, a basal karyotype difference between cancer lines that can alter the states a line contains. Milo tests differential abundance on k-nearest-neighbour graphs rather than discrete clusters, capturing continuous shifts in cell-state abundance between conditions <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Test on harmonised data</span></summary><div class="ev-body"><div class="prose"><p>scPerturb harmonises 44 public single-cell perturbation datasets, many capturing single-cell responses alongside controls <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. The decisive analysis fits, for each perturbation and cell line, a mixture with two terms: weights over basal states and state-specific mean shifts. If state weights alone reproduce most of the predicted pseudobulk change, and reweighting held-out lines to the training line&#x27;s state composition removes most error, the compositional account holds; if within-state shifts dominate the error, it fails.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Composition changes seen days after CRISPRi can be a technical artefact of differential capture or viability rather than a biological reweighting; they must be confirmed by orthogonal staining or lineage barcoding.</li><li>States defined by clustering on the same genes that make up the pseudobulk response create circularity; state markers should be fixed on external atlases or held-out genes.</li><li>Selection changes the population over days while primary transcriptional responses occur within hours; at short time points the within-state term may dominate and the claim could be timescale-specific.</li><li>The effect may be specific to aneuploid cancer lines with unstable karyotypes; diploid or primary lines could show tightly shared within-state responses.</li><li>Variation in guide efficiency between lines and experiments can masquerade as cell-line-specific response heterogeneity.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does decomposing a time course into acute (hours, within-state) and chronic (days, composition) components reproduce the predicted division of error?</li><li>Can state proportions measured by cluster-free differential abundance predict per-gene zero-shot error better than model confidence or ensemble variance?</li><li>Does the same decomposition explain why ex vivo organoid drug responses diverge from the cell lines they were derived from?</li><li>Do in vivo Perturb-seq screens show larger composition terms than in vitro screens because tissue context adds competition among cell states?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Arc Virtual Cell Challenge 2025/2026 datasets (CRISPRi knockdowns in cell lines with non-targeting controls)</span></li><li><span>scPerturb (44 harmonised single-cell perturbation datasets across transcriptomic, proteomic and epigenomic modalities)</span></li><li><span>GEO: genome-scale Perturb-seq (CRISPRi in K562; more than 2.5 million cells)</span></li><li><span>GEO/ArrayExpress: Perturb-seq signalling screens across six cell lines (more than 1,500 perturbations)</span></li><li><span>Human Cell Atlas cell-type references for fixed state markers</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Virtual Cell Challenge 2026: Benchmarking zero-shot generalization across cellular contexts</span> <span class="rm">Goodarzi H · <em>Cell</em> · 2026.</span> <a href="https://doi.org/10.1016/j.cell.2026.08.004" rel="noopener">doi:10.1016/j.cell.2026.08.004</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42648290/" rel="noopener">PMID 42648290</a></li><li id="ref-2"><span class="rt">Benchmarking algorithms for generalizable single-cell perturbation response prediction</span> <span class="rm">Wei Z, Wang Y, Gao Y et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-025-02980-0" rel="noopener">doi:10.1038/s41592-025-02980-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41381899/" rel="noopener">PMID 41381899</a></li><li id="ref-3"><span class="rt">Explainable modeling of single-cell perturbation data using attention and sparse dictionary learning</span> <span class="rm">Xu Y, Fleming S, Tegtmeyer M et al. · <em>Cell systems</em> · 2025.</span> <a href="https://doi.org/10.1016/j.cels.2025.101245" rel="noopener">doi:10.1016/j.cels.2025.101245</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40187352/" rel="noopener">PMID 40187352</a></li><li id="ref-4"><span class="rt">Systematic reconstruction of molecular pathway signatures using scalable single-cell perturbation screens</span> <span class="rm">Jiang L, Dalgarno C, Papalexi E et al. · <em>Nature cell biology</em> · 2025.</span> <a href="https://doi.org/10.1038/s41556-025-01622-z" rel="noopener">doi:10.1038/s41556-025-01622-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40011560/" rel="noopener">PMID 40011560</a></li><li id="ref-5"><span class="rt">Causal identification of single-cell experimental perturbation effects with CINEMA-OT</span> <span class="rm">Dong M, Wang B, Wei J et al. · <em>Nature methods</em> · 2023.</span> <a href="https://doi.org/10.1038/s41592-023-02040-5" rel="noopener">doi:10.1038/s41592-023-02040-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37919419/" rel="noopener">PMID 37919419</a></li><li id="ref-6"><span class="rt">Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation</span> <span class="rm">Viñas Torné R, Wiatrak M, Piran Z et al. · <em>Nature biotechnology</em> · 2026.</span> <a href="https://doi.org/10.1038/s41587-025-02777-8" rel="noopener">doi:10.1038/s41587-025-02777-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40854979/" rel="noopener">PMID 40854979</a></li><li id="ref-7"><span class="rt">Differential abundance testing on single-cell data using k-nearest neighbor graphs</span> <span class="rm">Dann E, Henderson NC, Teichmann SA et al. · <em>Nature biotechnology</em> · 2022.</span> <a href="https://doi.org/10.1038/s41587-021-01033-z" rel="noopener">doi:10.1038/s41587-021-01033-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34594043/" rel="noopener">PMID 34594043</a></li><li id="ref-8"><span class="rt">Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq</span> <span class="rm">Replogle JM, Saunders RA, Pogson AN et al. · <em>Cell</em> · 2022.</span> <a href="https://doi.org/10.1016/j.cell.2022.05.013" rel="noopener">doi:10.1016/j.cell.2022.05.013</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35688146/" rel="noopener">PMID 35688146</a></li><li id="ref-9"><span class="rt">scPerturb: harmonized single-cell perturbation data</span> <span class="rm">Peidli S, Green TD, Shen C et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-023-02144-y" rel="noopener">doi:10.1038/s41592-023-02144-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38279009/" rel="noopener">PMID 38279009</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>virtual cell</span><span>zero-shot generalisation</span><span>cell-state heterogeneity</span><span>compositional shift</span><span>single-cell perturbation</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-43/index.html"><span class="no">MAT-42-43</span><span class="rt">Paralogue buffering makes some knockdown responses intrinsically cell-line specific</span></a><a class="f-mat" href="../MAT-42-39/index.html"><span class="no">MAT-42-39</span><span class="rt">Protein half-life sets a predictable limit on transcriptome-only virtual cells</span></a><a class="f-mat" href="../MAT-42-37/index.html"><span class="no">MAT-42-37</span><span class="rt">Basal transcriptional covariance predicts the direction of unseen genetic perturbation responses</span></a><a class="f-mat" href="../MAT-42-40/index.html"><span class="no">MAT-42-40</span><span class="rt">Transcriptional epistasis between human gene pairs is confined to genetic-interaction modules</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-37/index.html"><span class="dir">← Previous</span><span class="ttl">Basal transcriptional covariance predicts the direction of unseen genetic perturbation responses</span></a>
+      <a class="next" href="../MAT-42-39/index.html"><span class="dir">Next →</span><span class="ttl">Protein half-life sets a predictable limit on transcriptome-only virtual cells</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

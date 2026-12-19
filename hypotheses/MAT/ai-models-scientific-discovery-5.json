@@ -1,0 +1,556 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "MAT-41-37",
+      "refs": [
+        "X09086",
+        "X09084",
+        "X10144",
+        "M03964",
+        "X11309",
+        "X09173",
+        "X11657",
+        "H00343",
+        "T00782"
+      ],
+      "title": "Ungrounded self-critique raises judged plausibility, not experimental hit rate, of agent hypotheses",
+      "card_short": "Grounding beats self-critique in agent teams",
+      "card_text": "Multi-agent systems such as Co-Scientist and Robin spend much compute on LLM critique and tournaments judged by LLM or experts. The conjecture: these rounds raise judged plausibility but not the share of hypotheses confirmed by experiment; only critique grounded in retrieval, simulation or assays does.",
+      "significance_if_true": "Automated hypothesis generation is promoted as a route to faster discovery, and leading systems spend much of their compute on self-critique, debate and tournaments. If these steps mostly sharpen style and plausibility, the field is optimising the wrong quantity, and current evaluations by LLM judges or expert panels will keep reporting gains that do not translate into validated findings. Knowing which part of an agent's reasoning budget buys truth would tell builders where to spend compute and funders what to expect.",
+      "conjecture": "In multi-agent hypothesis systems, the share of proposed hypotheses confirmed by an independent wet-lab or simulation test is invariant to the number of ungrounded critique, debate or tournament rounds, even though expert and LLM-judged quality scores rise with them; the confirmation share rises only when each critique step is conditioned on an external tool result (retrieval, simulation or assay).",
+      "summary": "Multi-agent LLM systems now produce scientific hypotheses at scale. Co-Scientist couples agents that generate, critique and refine hypotheses with a tournament evolution process and reports that scaling test-time compute improves hypothesis quality, with in vitro validation of drug-repurposing candidates for acute myeloid leukaemia [1]. Robin automates hypothesis generation and data analysis for experimental biology and confirmed in vitro activity of ripasudil and KL001 for dry age-related macular degeneration [2]; the Virtual Lab of LLM scientist agents designed 92 nanobodies, two with improved binding to JN.1 or KP.3 [3]; and AI co-scientist's top-ranked hypothesis for cf-PICI spread matched an experimentally confirmed mechanism [4]. In each case the internal selection signal is an LLM or expert judgement, and the authors of the cf-PICI study report only that some of the five top-ranked hypotheses opened new avenues [4]. Separately, scaled and shaped-up models more often give an apparently sensible but wrong answer, including errors on difficult questions that human supervisors overlook [5], and accuracy-based evaluation rewards such guesses over abstention [6]. The new claim is that ungrounded critique optimises plausibility rather than truth. It predicts a divergence between judged quality and experimental confirmation as critique rounds grow, and a slope change in confirmation share once critique is conditioned on tool outputs. Semantic-entropy confidence [7], forward-looking prediction items [8] and executable benchmark tasks [9] give the read-outs to test it.",
+      "evidence": [
+        {
+          "heading": "Multi-agent hypothesis systems scale on self-critique",
+          "text": "Co-Scientist is a Gemini-based multi-agent system whose agents generate, critique and refine hypotheses, with an asynchronous architecture for compute scaling and a tournament evolution process; automated evaluations showed continued benefits of test-time compute, and it proposed drug-repurposing candidates for acute myeloid leukaemia that were validated in vitro [1]. Robin chains literature-search and data-analysis agents through hypothesis, experiment and interpretation steps and confirmed in vitro efficacy of ripasudil and KL001 for dry age-related macular degeneration [2]. In the Virtual Lab an LLM principal investigator directed scientist agents to design 92 nanobodies, two of which showed improved binding to JN.1 or KP.3 [3]."
+        },
+        {
+          "heading": "Selection signals are judged, not measured",
+          "text": "The quality signal in these systems is an evaluation by LLM agents, expert panels or downstream in vitro tests on a small number of selected candidates. For the AI co-scientist, the top-ranked of five hypotheses matched the experimentally confirmed mechanism of cf-PICI spread, and the authors report that some of the remaining top-ranked hypotheses opened new avenues [4]. A high rank therefore mixes truth with plausibility and research interest, and the top-k selection step is untested against an external outcome for the hypotheses it discards."
+        },
+        {
+          "heading": "Scaled models prefer plausible answers to abstention",
+          "text": "Across several model families, scaled-up and shaped-up language models did not secure areas of low difficulty in which they either do not err or human supervisors can spot the errors; they tended to give apparently sensible yet wrong answers more often, including errors on difficult questions that human supervisors frequently overlook [5]. Metrics dominated by accuracy systematically reward guessing over admitting uncertainty, which is why the authors propose open-rubric evaluations with explicit error penalties [6]. Confidence signals can be partly recovered from meaning-level uncertainty such as semantic entropy [7], implying that a model's own plausibility sense is a weak truth marker."
+        },
+        {
+          "heading": "Read-outs that separate plausibility from truth",
+          "text": "Outcome-prediction items with known answers and expert forecasts, as in BrainBench, can score whether a hypothesis stated in advance is correct [8]; executable biomedical benchmark tasks, such as the 327-task BioMed-AQA suite on which one agent reached a 77% success rate, give checkable outcomes [9]; and wet-lab or simulation assays give the final test. A matched-compute comparison of critique rounds with and without a tool-conditioned step would show whether the judged-quality and confirmation curves separate."
+        }
+      ],
+      "limitations": [
+        "Tool-conditioned critique may gain simply from extra retrieval tokens or wall-clock time; arms must be matched for total tokens, compute and number of LLM calls.",
+        "Experimental confirmation is sparse and biased toward candidates that are easy to assay, such as in vitro repurposing screens, so confirmation share may understate real quality differences.",
+        "The critique rounds may filter out non-viable hypotheses before testing, so a flat confirmation share among survivors would not refute the hypothesis; the denominator must be all generated hypotheses.",
+        "If confirmation share is low for all arms, differences may be below detectability; the design needs a pre-registered minimum detectable effect."
+      ],
+      "followups": [
+        "Does the gap between judged quality and confirmation widen with the number of critique rounds used in Co-Scientist-style systems?",
+        "If the tournament judge is replaced by an executable checker at the same token budget, does the confirmation share follow the judge?",
+        "Does rank at generation predict experimental outcome once tool use is accounted for, across all hypotheses ever generated by a public agent run?"
+      ],
+      "data_sources": [
+        "Published Co-Scientist, Robin and Virtual Lab case records listing candidate hypotheses and in vitro validation outcomes",
+        "BrainBench items and expert forecasts for forward-looking outcome prediction [8]",
+        "BioMed-AQA (327 tasks) and BixBench suites with checkable outcomes [9]",
+        "ScholarQABench literature queries and answers for retrieval-grounded validation"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "scientific agents",
+        "multi-agent systems",
+        "hypothesis generation",
+        "evaluation",
+        "test-time compute"
+      ],
+      "bridge": "Forecasting calibration (metacognition) as a scoring rule for agent critique",
+      "related": [
+        "MAT-41-38",
+        "MAT-41-39"
+      ]
+    },
+    {
+      "id": "MAT-41-38",
+      "refs": [
+        "C10525",
+        "X11309",
+        "X09173",
+        "X11657",
+        "C10372",
+        "T00782",
+        "X09084",
+        "H00343"
+      ],
+      "title": "Calibrated abstention, not accuracy, decides whether scientific agents help domain experts",
+      "card_short": "Abstention calibration governs AI-expert gains",
+      "card_text": "When a scientific agent is paired with a domain expert, joint accuracy on hard tasks depends less on the agent's benchmark score than on whether its errors are flagged. Accuracy-trained agents that never abstain displace the expert's check; equally accurate uncertainty-gated agents raise joint accuracy.",
+      "significance_if_true": "Scientific agents are entering expert workflows such as data analysis, hypothesis triage and experimental planning on the argument that benchmark accuracy translates into better decisions. If expert-agent teams inherit the agent's uncalibrated errors, high scores on static benchmarks can mislead both the builders of these tools and the experts who rely on them. Identifying abstention calibration as the governing variable would change how agents are trained and evaluated, and would give a concrete target for laboratory and clinical deployment.",
+      "conjecture": "In expert-agent workflows on difficult scientific tasks, joint accuracy is predicted by the agent's abstention calibration (whether errors are flagged or deferred) and not by its accuracy at matched benchmark score; agents tuned for accuracy alone lower expert accuracy on items where the agent errs, whereas uncertainty-gated agents of equal raw accuracy raise it.",
+      "summary": "Agentic systems for science are usually judged by standalone task accuracy. BioMedAgent reports a 77% success rate on a 327-task biomedical benchmark and generalises to BixBench [6], and Robin's hypotheses were confirmed for two compounds in vitro [7]. In clinical radiology, however, a study of 140 radiologists across 15 chest X-ray tasks found that inaccurate AI predictions adversely affected radiologist performance on the aggregate of all pathologies and on half of the individual pathologies, and that experience, subspecialty and familiarity with AI did not reliably predict who benefited [1]. Scaled, shaped-up language models give plausible wrong answers more often, including errors on difficult questions that human supervisors frequently overlook [2], and accuracy-based evaluation rewards guessing over abstention [3]. Semantic entropy offers a task-agnostic way to flag confabulation [4], and people discount advice they believe came from AI [5]. The conjecture connects these strands: the binding constraint for expert-agent teams is whether the agent's errors are flagged, not the agent's mean accuracy. To confirm it, run domain experts on executable tasks with two agents of equal accuracy that differ only in abstention and uncertainty gating; joint accuracy should track calibration.",
+      "evidence": [
+        {
+          "heading": "AI errors propagate into expert decisions",
+          "text": "Across 140 radiologists and 15 chest X-ray diagnostic tasks, inaccurate AI predictions adversely affected radiologist performance on the aggregate of all pathologies and on half of the individual pathologies studied; years of experience, subspecialty and familiarity with AI tools failed to reliably predict the effect of assistance, and lower-performing radiologists did not consistently benefit more [1]. Two preregistered studies (n = 2,280) found that identical advice labelled as AI or human + AI was rated less reliable and less empathetic and was less likely to be followed [5]. Both results imply that the benefit of assistance turns on how people respond to specific machine outputs rather than on the tool's mean accuracy."
+        },
+        {
+          "heading": "Plausible errors are the ones experts miss",
+          "text": "Scaled-up and shaped-up models do not secure areas of low difficulty where they either do not err or human supervision can spot the errors; they tend to give apparently sensible yet wrong answers more often, including errors on difficult questions that human supervisors frequently overlook [2]. Dominant accuracy metrics systematically reward guessing over admitting uncertainty, motivating open-rubric evaluations that state how errors are penalised [3]. Meaning-level uncertainty estimators such as semantic entropy can detect confabulations across tasks without task-specific data [4], and on forward-looking neuroscience items, high model confidence was more often followed by correct responses [8]. A confidence signal that separates the two cases therefore exists."
+        },
+        {
+          "heading": "Scientific agents are scored on accuracy alone",
+          "text": "BioMedAgent, a self-evolving multi-agent framework for biomedical data analysis, reports a 77% success rate on the 327-task BioMed-AQA benchmark and generalises to the external BixBench dataset; the remaining fifth of tasks were not solved [6]. End-to-end experimental agents such as Robin report confirmed in vitro activity for two candidates but do not report a calibrated abstention rate or a systematic failure taxonomy [7]. Accuracy on a benchmark of mixed difficulty and a willingness to say 'unknown' are not distinguished by such scores, so the quantity that matters most to expert users is not measured."
+        }
+      ],
+      "limitations": [
+        "Experts may ignore agent output entirely, making calibration irrelevant; the hypothesis applies where the agent's recommendation is a default that experts must actively override.",
+        "Matched overall accuracy can hide different error profiles, so the two agents must be equated on accuracy within each difficulty stratum before comparing joint accuracy.",
+        "Radiologists reading chest X-rays are not a proxy for researchers running agents; transfer to laboratory and data-analysis settings must be tested separately.",
+        "Flagging uncertainty may lower trust in correct outputs, as anti-AI labelling does [5]; net benefit depends on whether experts use flags selectively."
+      ],
+      "followups": [
+        "Do expert users override an agent's flagged errors more often than unflagged ones when accuracy is held fixed?",
+        "Can the same calibration be reached by open-rubric training or semantic-entropy gating without loss of accuracy?",
+        "Does the calibration effect grow with task difficulty and with the seniority of the expert?",
+        "What share of expert-agent errors in autonomous labs comes from unflagged agent errors rather than from the wet-lab step?"
+      ],
+      "data_sources": [
+        "BioMed-AQA (327 biomedical data tasks) and BixBench with executable solutions [6]",
+        "BrainBench items with model confidence and expert forecasts [8]",
+        "Published reader-study data from the 140-radiologist, 15-task evaluation [1]",
+        "Public logs of agent-assisted experimental runs with recommendations and assay outcomes [7]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agents",
+        "human-AI teams",
+        "calibration",
+        "abstention",
+        "evaluation"
+      ],
+      "bridge": "Biomedicine: automation-bias and human-factor evidence from radiologist-AI reporting",
+      "related": [
+        "MAT-41-37",
+        "MAT-41-39"
+      ]
+    },
+    {
+      "id": "MAT-41-39",
+      "refs": [
+        "T00782",
+        "T02772",
+        "C09533",
+        "T00813",
+        "X05841",
+        "G00073",
+        "T03655",
+        "X11309",
+        "X09173",
+        "X11657"
+      ],
+      "title": "Most bioinformatics-agent failures are silent: analyses complete but return plausible wrong results",
+      "card_short": "Agent failures run silently to completion",
+      "card_text": "LLM agents now run multi-step bioinformatics analyses, learning from tool error messages. The conjecture: most residual errors are silent, the pipeline runs cleanly but returns a well-formed wrong result, so error-driven self-repair fixes crashes but not these failures, and clean re-execution certifies little.",
+      "significance_if_true": "Scientific agents are promoted as a way to make complex data analysis routine for non-specialists, and benchmarks report that they solve most bioinformatics tasks they attempt. If most remaining failures leave no error trace, the field is measuring and fixing the wrong class of fault: tool-error-driven self-repair and reproducible re-execution would produce agents that look dependable while quietly returning wrong biology. Showing this would move agent evaluation from successful execution to outcome-anchored checks, and would tell laboratories and journals what to audit before trusting an agent-run analysis.",
+      "conjecture": "Most failures of LLM agents running multi-step bioinformatics analyses are silent: every tool call returns a well-formed output, yet the result is wrong. Self-repair driven by tool error messages cuts hard failures but leaves silent-failure rates unchanged, and reproducible re-execution predicts correctness poorly; only outcome-anchored checks like positive controls or permuted-label nulls expose the silent class.",
+      "summary": "LLM agents now write and run multi-step analyses on real data. BioMedAgent chains bioinformatics tools into workflows and reports a 77% success rate on the 327-task BioMed-AQA benchmark, generalising to BixBench [1]; CellVoyager runs scRNA-seq analyses in a Jupyter notebook and beats GPT-4o and o3-mini by up to 23% on CellBench [2]; OpenScientist completed five biomedical case studies, including one validated in a hidden cohort [3]. On 293 biomedical coding tasks, sixteen LLMs scored below 40% accuracy, rising to 74% for an agent that iteratively refines its plan [4]. Scores are end-to-end aggregates; self-repair is driven by tool errors or the model's own review. Residual errors may differ in kind. Tool calls can succeed while the analysis is wrong: among 768 fMRI pipelines the majority failed at least one validity criterion, and bad choices misled systematically, not randomly [5]. Agentic genomics therefore locates the bottleneck in validation [6], and workflow managers target reproducible, portable execution [7]. Models also answer plausibly rather than fail visibly: scaled models give sensible yet wrong answers more often, including errors human supervisors overlook [8], and accuracy scoring rewards guessing over abstention [9]. The new claim: computational agents inherit this property, the pipeline completes, the output is well formed, yet the biology is wrong. Error-message-driven repair should shrink hard failures but not silent ones, and deterministic re-execution should weakly predict correctness; re-running agent pipelines with spiked positive controls, permuted labels or swapped samples should unmask errors that exit codes and confidence signals [10] miss.",
+      "evidence": [
+        {
+          "heading": "Computational agents now run multi-step analyses",
+          "text": "BioMedAgent learns to use diverse bioinformatics tools and chain them into executable workflows through interactive exploration and memory retrieval; it reports a 77% success rate on BioMed-AQA, a new benchmark of 327 biomedical data tasks, surpasses other LLM agents and generalises robustly to the external BixBench dataset [1]. CellVoyager autonomously generates and implements scRNA-seq analyses in a Jupyter notebook, outperforms GPT-4o and o3-mini by up to 23% on CellBench (76 published scRNA-seq studies), and its case-study findings in COVID-19, cell-cell communication and aging were rated creative and scientifically sound by experts [2]. OpenScientist completed five biomedical case studies with verifiable, data-grounded analyses, one concordant with a blinded, prespecified human analysis [3]."
+        },
+        {
+          "heading": "Wrong analysis choices produce systematic unflagged errors",
+          "text": "A systematic evaluation of 768 resting-state fMRI data-processing pipelines found vast and systematic variability in their suitability for functional connectomics: the majority failed at least one validity criterion, and an inappropriate choice could produce results that were not only misleading but systematically so, although a set of optimal pipelines satisfied all criteria across datasets [5]. In computational genomics the same logic is now applied to agents: agentic genomics is argued to shift the bottleneck in computational biology from pipeline construction to validation, with a proposed tiered framework spanning research-grade, benchmarked and clinical-grade analyses [6]. Bioinformatics workflow managers target the execution layer, handling software installation and versions and enabling portability and sharing across compute platforms [7]."
+        },
+        {
+          "heading": "Models prefer plausible answers to visible failure",
+          "text": "Across several language-model families, scaled-up and shaped-up models did not secure areas of low difficulty where they either do not err or human supervision can spot the errors; they gave apparently sensible yet wrong answers more often, including errors on difficult questions that human supervisors frequently overlook [8]. Dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty, which is why open-rubric evaluations that state how errors are penalised were proposed [9]. Meaning-level uncertainty estimators such as semantic entropy can detect confabulations across tasks without task-specific data [10], but a confident, well-formed analysis output need not be flagged; neither stderr nor a fluent result distinguishes a sound pipeline from a mis-specified one."
+        },
+        {
+          "heading": "What the silent-failure prediction would look like",
+          "text": "If most residual agent failures are silent, then tasks the agent reports as solved should fail under outcome-anchored perturbation even though no tool message signalled an error. Concretely, take the 293-task benchmark on which sixteen LLMs scored below 40% and a plan-refining agent 74% [4], and tasks from BioMed-AQA and BixBench [1]: rerun each agent-written pipeline in a pinned workflow environment [7] and record (i) whether it executes cleanly and deterministically, (ii) whether it passes a positive-control spike-in and a permuted-label null, and (iii) whether the agent, shown only its own trace, detects the fault. The hypothesis predicts that hard failures fall sharply under error-message-driven self-repair while silent failures persist, that rerun reproducibility is only weakly associated with correctness, and that perturbed-input checks recover most residual errors."
+        }
+      ],
+      "limitations": [
+        "A well-formed output can still be caught by the agent's own consistency checks or by a second reviewing model; the baseline arm must therefore be a self-review loop matched to error-message-driven repair in tokens and calls.",
+        "Benchmark tasks are curated and may contain cleaner data than laboratory datasets, where silent failures could be more or less frequent; the silent share must be estimated on real analyses with independently known answers.",
+        "Perturbation checks such as permuted labels detect leakage and mislabelling, but a pipeline can be statistically valid and still biologically irrelevant; the hypothesis covers only the wrong results such checks can reveal.",
+        "Hard and silent failures form a continuum, from a warning the agent ignores to a partial crash followed by a fallback tool, so the coding rule matters and misclassification would bias the estimated silent share.",
+        "Success rates on these benchmarks were obtained with specific harnesses and models; a newer agent with stronger internal verification may already convert many silent failures into detected ones."
+      ],
+      "followups": [
+        "What share of failures on BioMed-AQA, BixBench and CellBench leaves no error message when agent traces are re-executed step by step?",
+        "Does a checker agent given positive-control spike-ins and permuted-label nulls raise end-to-end accuracy more than a larger base model or more self-repair rounds?",
+        "Are silent failures concentrated in steps that map identifiers, choose statistical contrasts or set thresholds, rather than in tool invocation and file handling?",
+        "Can agent harnesses be required to emit an outcome-anchored check at every analysis step, and what does that cost in task coverage?"
+      ],
+      "data_sources": [
+        "BioMed-AQA (327 biomedical data tasks) and BixBench, as released with BioMedAgent [1]",
+        "CellBench, the 76-study scRNA-seq benchmark from CellVoyager [2]",
+        "The 293-task biomedical data-science coding benchmark derived from 39 studies [4]",
+        "OpenScientist case-study analyses and the hidden evaluation cohort [3]",
+        "Workflow-manager pipeline definitions for pinned re-execution of agent-written code [7]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agents",
+        "bioinformatics",
+        "reproducibility",
+        "evaluation",
+        "silent errors"
+      ],
+      "bridge": "Software reliability: fail-stop versus fail-silent faults, applied to analysis agents",
+      "related": [
+        "MAT-41-38",
+        "MAT-41-44"
+      ]
+    },
+    {
+      "id": "MAT-41-40",
+      "refs": [
+        "X09298",
+        "T00782",
+        "T03108",
+        "T02482",
+        "C14552",
+        "H00644",
+        "H00842",
+        "T03661"
+      ],
+      "title": "Autonomous research agents inflate effect sizes with search budget; preregistration removes it",
+      "card_short": "Preregistration curbs agent result inflation",
+      "card_text": "Autonomous research systems such as The AI Scientist search over many code and analysis choices and report the best result. The conjecture: reported effect sizes grow with the agent's search budget, and null datasets show inflated false-positive rates, unless the analysis plan is preregistered before data access.",
+      "significance_if_true": "Machine-learning papers already show reproducibility shortfalls and leakage-inflated performance, and autonomous agents are now being proposed as authors of whole studies. If agentic search multiplies the degrees of freedom that produce this inflation, the first generation of autonomously written papers could populate the literature with effects that shrink on replication. A cheap procedural fix, preregistering the analysis before the agent runs, would matter for journals, funders and the design of agent harnesses.",
+      "conjecture": "When an autonomous research agent searches over candidate pipelines and reports its best result, published effect sizes and significance rates rise with the number of analyses evaluated, and on null datasets the false-positive rate exceeds nominal level and grows with search budget; preregistering the analysis plan before data access removes this inflation without lowering expert-rated novelty.",
+      "summary": "The AI Scientist creates research ideas, writes and runs code, analyses data, drafts a manuscript and performs its own peer review; the manuscript it generated passed the first round of peer review for a workshop of a top-tier machine-learning conference with an acceptance rate of 70% [1]. BioMedAgent chains bioinformatics tools into executable workflows and reaches a 77% success rate on the 327-task BioMed-AQA benchmark [2]. Both systems gain power by searching over many executable options, yet the same freedom is the classic source of inflated findings in machine learning for biology: data leakage and flexibility in preprocessing give performance estimates far better than those seen in application [3], and retraining top binding-affinity models after removing train-test leakage between PDBbind and the CASF benchmark caused benchmark performance to drop substantially [4]. Reproducibility in machine learning for health research already compares poorly with other subfields on dataset and code accessibility, across 511 papers [5]. Preregistration fixes analysis choices before outcomes are known [6], and registered reports improved rigour of methodology and analysis over comparison papers without detectable loss of novelty [7]. The new claim joins these: autonomous search is a degrees-of-freedom multiplier whose inflation is predictable from the search budget and removable by preregistration. The confirming observation is a rising false-positive rate on permuted-label datasets with budget that a preregistered harness abolishes.",
+      "evidence": [
+        {
+          "heading": "Autonomous agents search and report their best result",
+          "text": "The AI Scientist automates the research life cycle from idea to manuscript and performs its own peer review; in focused and template-free modes it creates diverse ideas and automatically tests, reports on and evaluates them, and one generated manuscript passed the first round of peer review for a workshop with a 70% acceptance rate [1]. BioMedAgent learns to chain bioinformatics tools into workflows through interactive exploration and memory retrieval, achieving a 77% success rate on 327 biomedical data tasks and generalising to BixBench [2]. Neither report constrains the number of analysis paths tried before reporting an outcome."
+        },
+        {
+          "heading": "Leakage and flexibility inflate ML results",
+          "text": "Data leakage, the sharing of information between training and test data, gives performance estimates far better than those observed in the intended application, and the authors give seven questions to detect it in biological machine learning [3]. Train-test leakage between PDBbind and the CASF scoring benchmark severely inflated binding-affinity metrics; retraining top models on a curated leak-free split caused benchmark performance to drop substantially [4]. A survey of 511 papers found machine learning for health research compared poorly with other subfields on reproducibility metrics such as dataset and code accessibility [5]."
+        },
+        {
+          "heading": "Preregistration and registered reports as the remedy",
+          "text": "Preregistration declares hypotheses, design and analyses in a registry before outcomes are known; it reduces bias from outcome-dependent choices and lets readers calibrate confidence [6]. In a peer review of 29 registered reports against 57 comparison papers, registered reports outperformed on all 19 criteria, with sizeable improvements in rigour of methodology and analysis and overall quality, and novelty and creativity statistically indistinguishable from comparison papers [7]. Computational reproducibility standards for life-science machine learning rest on publishing data, model and code with workflow automation [8], not on restricting the space of analyses."
+        }
+      ],
+      "limitations": [
+        "An agent constrained by a fixed template can still make unrecognised choices inside code; preregistration helps only if the full pipeline is fixed, which weakens agent autonomy.",
+        "Real effect sizes may also grow with search budget simply because larger budgets find better true effects on real data; tests on null and permuted datasets are needed to separate inflation from discovery.",
+        "BixBench and BioMed-AQA measure task success, not effect-size reporting, so a synthetic-agent run on real datasets with known ground truth is needed.",
+        "LLM reviewers may accept inflated results at a different rate from human reviewers, so the workshop acceptance result of The AI Scientist may not indicate how such work would fare in a journal."
+      ],
+      "followups": [
+        "On permuted-label datasets, how does the false-positive rate of The AI Scientist-style pipelines scale with the number of candidate analyses per idea?",
+        "Does a preregistered harness reduce the gap between agent-reported and held-out performance?",
+        "Do human reviewers detect leakage in agent-written manuscripts as often as in human-written ones?",
+        "Can the search budget be estimated from the manuscript's code history and used as a reporting requirement?"
+      ],
+      "data_sources": [
+        "The AI Scientist open code and generated manuscripts from the cited evaluation [1]",
+        "BioMed-AQA and BixBench task suites with executable solutions [2]",
+        "PDBbind and CASF benchmark sets with the CleanSplit and standard splits [4]",
+        "Datasets from reproducibility audits of machine learning in health research [5]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agents",
+        "reproducibility",
+        "data leakage",
+        "preregistration",
+        "effect size"
+      ],
+      "bridge": "Clinical-trial preregistration and psychology's registered reports applied to agent runs",
+      "related": [
+        "MAT-41-38",
+        "MAT-41-44"
+      ]
+    },
+    {
+      "id": "MAT-41-41",
+      "refs": [
+        "T02464",
+        "T02506",
+        "X07165",
+        "P00544",
+        "X12372",
+        "X09225",
+        "P01764",
+        "K00054"
+      ],
+      "title": "Cross-potential disagreement in the Platonic latent space should gate agent use of MLIPs",
+      "card_short": "MLIP disagreement as an agent's error bar",
+      "card_text": "Foundation machine-learning potentials share a latent geometry, and deviations from it flag atypical structures. The conjecture: combining several potentials turns this into an error bar an agent can act on, routing candidates where models disagree to DFT or experiment and raising lab hit rates.",
+      "significance_if_true": "Foundation machine-learning potentials are becoming the simulation engine of closed-loop materials and catalysis laboratories, but they fail off the training distribution and offer no label-free confidence to an agent deciding what to simulate next. A cross-model, ground-truth-free measure of likely failure would let an agent spend scarce DFT and experimental measurements where they matter and would make separately built potentials interoperable. It would also give benchmark makers a rationale for multi-potential tests.",
+      "conjecture": "For candidates screened with foundation machine-learning interatomic potentials, those with high cross-model deviation in the shared latent space are enriched for cases where the potentials err against DFT or experiment; an active-learning loop that routes such candidates to DFT or synthesis reaches a given hit rate with fewer experiments than single-model uncertainty sampling.",
+      "summary": "A foundation machine-learning interatomic potential (MLIP) with explicit polarizable long-range physics, trained across the periodic table up to plutonium, was applied to mechanical, transport, ferroelectric and reactive interfacial properties [3]; a general reactive potential now covers condensed-phase C, H, N, O chemistry without refitting [4]. Such models are instances of deep networks that learn layered representations of data rather than hand-designed descriptors [8], yet they fail where they extrapolate: an ablation across the design space of E(3)-equivariant atom-centred potentials showed that particular architecture choices are critical for in-domain and out-of-domain accuracy and for smooth extrapolation very far from training data [2], and message passing captures long-range electrostatics poorly enough that explicit polarizable physics had to be added [3]. Independently developed MLIPs nevertheless share a consistent geometric organisation of atomic environments, and projecting embeddings onto atomic anchors unifies seven architectures into a common space where deviation from the manifold signals prediction failures without ground truth [1]. Closed-loop laboratories pair such potentials with active learning grounded in thermodynamics [5], Bayesian optimisation with symbolic regression [6] and small-data closed-loop synthesis [7]. The new step is to use cross-potential disagreement as an acquisition signal for the agent itself. Confirm it by testing whether candidates the agent routes to DFT or experiment on high disagreement are more enriched for errors and yield a better hit rate per measurement than single-ensemble uncertainty.",
+      "evidence": [
+        {
+          "heading": "Foundation MLIPs fail off-domain without a warning",
+          "text": "A unified framework recasts atomic cluster expansion and linearised NequIP as cases of one design space and tests a simplified body-ordered network (BOTnet) on in-domain and out-of-domain accuracy and smooth extrapolation very far from training data, showing that particular design choices are critical for extrapolation [2]. A foundation potential that adds explicit polarizable long-range physics, trained across the periodic table up to plutonium, captures long-range interactions that traditional message passing handles poorly and reproduces polarisation under external fields [3]. A general reactive potential for condensed-phase C, H, N, O chemistry, ANI-1xnr, closely matched experiment or traditional model chemistry across five reactive systems without refitting [4]."
+        },
+        {
+          "heading": "A shared latent geometry across independently built MLIPs",
+          "text": "Seven independently developed MLIPs, spanning equivariant and non-equivariant, conservative and non-conservative architectures, showed statistically consistent geometric organisation of atomic environments; projecting embeddings relative to atomic anchors gave a common latent space that preserves chemical periodicity and structural invariants [1]. Within this space, deviation of a structure from the manifold provides a ground-truth-free measure for atypical structures and signals physical prediction failures, and the space supports cross-model optimal transport and detection of representational biases [1]."
+        },
+        {
+          "heading": "Autonomous labs close the loop but lack an error gate",
+          "text": "A-Lab ran for 17 days of continuous operation and realised 41 of 58 targets, with recipes proposed by language models trained on the literature and optimised by active learning grounded in thermodynamics; analysis of failed syntheses was used to suggest improvements to screening and synthesis design [5]. An autonomous closed-loop platform combined active learning and quantum modelling with Bayesian optimisation and symbolic regression in fabrication, discovering a passivation molecule (5ANI), with 0.05-cm2 cells reaching 27.22% power conversion efficiency and efficiency reproducibility nearly five times that of manual fabrication [6]. Active learning on small datasets coupled with closed-loop experimentation identified a four-metal perovskite oxide with an intrinsic overpotential of 391 mV at 10 mA cm-2 oxide [7]."
+        },
+        {
+          "heading": "What the disagreement gate would predict",
+          "text": "If latent-space deviation tracks error, then among MLIP-screened candidates the highest-disagreement decile should be enriched several-fold for DFT disagreement or synthesis failure relative to the rest, and a disagreement-gated loop should need fewer experiments to reach the same number of verified materials than a loop using a single ensemble's variance. Agreement between potentials should not be read as correctness: shared biases from common training data would produce low spread on a wrong answer, which a DFT spot-check arm can bound."
+        }
+      ],
+      "limitations": [
+        "Potentials trained on similar DFT functionals share systematic errors, so low cross-potential disagreement could be a common bias rather than a sign of correctness.",
+        "Deviation in the shared space flags atypical structures, not wrong predictions of otherwise typical ones; the enrichment may be limited to out-of-distribution candidates.",
+        "The targets A-Lab did not realise had synthesis causes such as volatility or slow kinetics that a structural error signal cannot detect; the gate may fail where the bottleneck is synthesis rather than simulation.",
+        "Enrichment of errors per experiment is not the same as higher hit rate: routing to DFT also costs time, so total cost must be counted.",
+        "The comparison is unfair if the single-model uncertainty baseline is poorly tuned; ensembles of the same architecture are a stronger control."
+      ],
+      "followups": [
+        "Does cross-potential embedding deviation correlate with DFT energy error better than within-model ensemble variance?",
+        "Which pairs of MLIPs give the most informative disagreement for reactive versus long-range systems?",
+        "Can the gate be learned online from failed experiments returned to the loop?",
+        "Does the strategy transfer from inorganic solids to molecular catalysts and electrolytes?"
+      ],
+      "data_sources": [
+        "Materials Project ab initio entries that defined the A-Lab targets [5]",
+        "A-Lab 17-day synthesis logs, target list and failed-synthesis analyses [5]",
+        "Published MLIP embedding checkpoints and atomic-environment data for the seven-potential comparison [1]",
+        "ANI-1xnr data and model release for condensed-phase C, H, N, O reactive chemistry [4]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "machine learning interatomic potentials",
+        "active learning",
+        "uncertainty quantification",
+        "autonomous laboratory",
+        "materials discovery"
+      ],
+      "bridge": "Brain/Mind: Platonic representational convergence as a ground-truth-free error bar",
+      "related": [
+        "MAT-41-42",
+        "MAT-41-44"
+      ]
+    },
+    {
+      "id": "MAT-41-42",
+      "refs": [
+        "X11153",
+        "X12372",
+        "X09225",
+        "X12267",
+        "T00605",
+        "T00668",
+        "T02531",
+        "P01764",
+        "T00911"
+      ],
+      "title": "Autonomous-lab hit rate is limited by measurement latency, not by the planner's intelligence",
+      "card_short": "Loop latency caps autonomous labs",
+      "card_text": "Autonomous labs pair LLM planners or active learning with robots and characterisation instruments. The conjecture: when the time between experiments exceeds the drift time of the system being optimised, feedback arrives too late to steer it, and faster measurement shortens time-to-hit more than a better planner does.",
+      "significance_if_true": "Self-driving laboratories are justified by round-the-clock autonomous optimisation and are increasingly wrapped around language-model planners. If the rate-limiting step is loop latency relative to the dynamics of the experimental system, then investment in bigger planning models has low return compared with faster, orthogonal characterisation. The claim recasts autonomous experimentation as a control problem with a measurable bandwidth and gives a design rule for chemistry, catalysis and photovoltaic laboratories.",
+      "conjecture": "In closed-loop autonomous laboratories, hit rate is governed by the ratio of measurement-to-decision latency to the experimental system's drift or relaxation time: when latency exceeds that timescale, active learning converges no better than a randomised design, and shortening measurement latency raises the hit rate more than upgrading the planner at fixed latency.",
+      "summary": "Autonomous laboratories now integrate planning and execution. Coscientist, driven by GPT-4 with search, code execution and experimental automation, optimised palladium-catalysed cross-couplings among six tasks [4]. A-Lab combined literature-trained language models, active learning grounded in thermodynamics and robotics in 17 days of continuous operation [2], and an autonomous closed-loop platform integrated active learning and quantum modelling with Bayesian optimisation and symbolic regression for perovskite devices [3]. Mobile robots that share standard instruments with humans, with a liquid chromatography-mass spectrometer and a benchtop NMR spectrometer and a heuristic decision-maker that re-checks the reproducibility of screening hits, showed the value of broad characterisation in exploratory chemistry [1]. In biology, feedback control is understood as a set of loops whose properties and constraints shape what a controller can hold steady [5], and a closed-loop controller that adjusts vasopressor infusion from real-time ultrasound flow reduced flow deviations and variability compared with constant dosing [6]. Causal active learning shows that the choice of which intervention to try next can be made more sample-efficient [7]. The new claim is that the lab's loop latency relative to the system's own drift sets the ceiling on what any planner can achieve. It is confirmed by comparing fast and slow characterisation arms with the same planner on a drifting system.",
+      "evidence": [
+        {
+          "heading": "Planners and robots are already in the loop",
+          "text": "Coscientist, a GPT-4 system with internet and documentation search, code execution and experimental automation, autonomously designed, planned and performed tasks including reaction optimisation of palladium-catalysed cross-couplings [4]. A-Lab realised 41 novel compounds from 58 targets over 17 days of continuous operation, with natural-language models proposing recipes and an active-learning approach grounded in thermodynamics optimising them; analysis of failed syntheses gave suggestions for screening and synthesis design [2]. An autonomous closed-loop framework coupled machine-learning-driven discovery to manufacturing with Bayesian optimisation and symbolic regression, producing a 27.22% power conversion efficiency cell and efficiency reproducibility nearly five times manual fabrication [3]."
+        },
+        {
+          "heading": "Orthogonal, timely measurement is the slow step",
+          "text": "Most autonomous laboratories use bespoke equipment and a single hard-wired characterisation technique, so decision algorithms act on a narrow range of data, whereas manual chemists draw on wider instrumentation. Mobile robots that operate a synthesis platform, a liquid chromatography-mass spectrometer and a benchtop NMR spectrometer, with a heuristic decision-maker processing orthogonal measurements and automatically re-checking screening hits, were exemplified in structural diversification, host-guest and photochemical chemistry [1]. Instrument time and sample transfer sit between an experiment and the data a planner can use."
+        },
+        {
+          "heading": "Control theory frames latency and drift together",
+          "text": "Biological systems are described as multiscale feedback loops whose properties and constraints determine what can be held in homeostasis [5]. A closed-loop controller that adjusted vasopressor infusion from real-time ultrasound measurement of spinal cord blood flow, rather than from indirect arterial pressure, reduced blood flow deviations and variability compared with constant dosing and supported functional recovery in a rodent model [6]. In experimental design, causally informed acquisition functions identified optimal interventions with fewer, more carefully selected samples on Perturb-CITE-seq data [7], and active learning with closed-loop experimentation identified a low-overpotential four-metal perovskite oxide [8]."
+        },
+        {
+          "heading": "The prediction and its test",
+          "text": "If latency relative to drift is the binding constraint, then plots of hits per experiment against the ratio of loop latency to the system's drift time should fall steeply once that ratio exceeds one, independent of planner strength. Deliberately slowing characterisation, for example with batch queues, while keeping the same planner should reproduce the collapse; adding a fast proxy measurement for the decision while retaining slow orthogonal characterisation for confirmation should restore it. A vision-capable anomaly agent inside the loop [9] is one way to cut decision latency without changing the planner."
+        }
+      ],
+      "limitations": [
+        "Drift may be negligible for many systems such as stable inorganic solids, where the hypothesis predicts no effect; tests must choose systems with known deactivation or degradation timescales.",
+        "Slowing characterisation also reduces throughput directly, so hit rate per day falls for a trivial reason; the test must use hits per experiment, not per unit time.",
+        "Active-learning baselines differ in prior knowledge, so a null difference between planners could reflect ceiling effects in the size of the search space rather than latency.",
+        "Most published autonomous campaigns report successes rather than latency distributions, so the test may need access to raw timestamps that are rarely published."
+      ],
+      "followups": [
+        "Can loop latency be estimated from published A-Lab or perovskite campaign logs, and does it correlate with unrealised targets?",
+        "Which experiment classes have drift timescales shorter than current characterisation latency?",
+        "Does a fast proxy sensor in the decision loop improve hits per experiment without degrading final reproducibility?",
+        "Does optimal scheduling of a slow instrument change the ranking of acquisition functions?"
+      ],
+      "data_sources": [
+        "A-Lab 17-day campaign logs with timestamps and target outcomes [2]",
+        "Closed-loop optimisation traces from automated perovskite fabrication [3]",
+        "Perturb-CITE-seq single-cell dataset used for causal active learning [7]",
+        "Public code and logs of mobile-robot exploratory chemistry campaigns [1]"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "autonomous laboratory",
+        "active learning",
+        "feedback control",
+        "self-driving lab",
+        "experimental design"
+      ],
+      "bridge": "Feedback control (biology): loop gain and delay as constraints on closed-loop design",
+      "related": [
+        "MAT-41-41",
+        "MAT-41-44"
+      ]
+    },
+    {
+      "id": "MAT-41-43",
+      "refs": [
+        "X11541",
+        "H00209",
+        "X09592",
+        "X09484",
+        "T02771",
+        "X11309",
+        "E02992"
+      ],
+      "title": "LLM-written papers will erode the tails of scientific knowledge in models trained on them",
+      "card_short": "Model collapse reaches the scientific record",
+      "card_text": "Large language models now modify a measurable share of scientific papers, and later models will train on that output. The conjecture: as LLM text fills more of the literature, rare findings, negative results and niche methods fade from models' knowledge, while retrieval over a fixed corpus protects them.",
+      "significance_if_true": "Scientific knowledge is cumulative, and its value depends on rare and negative results as much as on popular ones. Model collapse has been shown for synthetic data in general; whether the published literature, now partly written by LLMs, becomes a recursive training set for scientific language models has not been tested. If the tails erode, fine-tuned scientific models would become less reliable on unusual phenomena precisely where expert judgement is scarcest, and retrieval-augmented agents would need governance to avoid the same drift.",
+      "conjecture": "As LLM-modified text, up to 22% of computer-science papers, enters the training corpora of later scientific language models, those models lose accuracy on rare findings, negative results and low-frequency methods relative to models trained on pre-LLM text, with losses concentrated in distribution tails; retrieval over a frozen corpus protects agents, parametric fine-tuning does not.",
+      "summary": "Generative models trained repeatedly on their own output undergo model collapse: indiscriminate use of model-generated content in training causes irreversible defects in which the tails of the original distribution disappear, demonstrated for LLMs, variational autoencoders and Gaussian mixture models [1]. The scientific literature is now an input to that loop: an analysis of 1,121,912 preprints and papers estimates steady growth in LLM-modified content, up to 22% in computer-science papers and up to 9% in mathematics and the Nature portfolio, higher in shorter papers and more crowded fields [2]. AI-augmented research already shifts towards data-rich areas and shrinks the collective volume of topics studied by 4.63% while lowering cross-scientist engagement by 22% [3]. Citation dynamics show how tails erode: unsupported claims in mycorrhizal-network research doubled in 25 years under a positive citation bias [7]. Retrieval-augmented synthesis from 45 million open-access papers is the current defence [4], but training corpora for the next generation of models will include the LLM-modified text [2], leading models give more plausible wrong answers rather than abstaining [6], and open, reusable model development remains an unmet goal [5]. The new claim is a scientific instance of model collapse. Confirm it by comparing coverage of rare and negative findings in models fine-tuned on post-LLM versus pre-LLM literature.",
+      "evidence": [
+        {
+          "heading": "Model collapse erases distribution tails",
+          "text": "When LLMs contribute much of the text found online, indiscriminate use of model-generated content in training causes irreversible defects in which the tails of the original content distribution disappear; the effect, called model collapse, appears in LLMs as well as in variational autoencoders and Gaussian mixture models, and the authors argue that the value of genuinely human-generated interaction data rises as LLM content spreads [1]."
+        },
+        {
+          "heading": "The scientific record is now partly LLM-generated",
+          "text": "Across 1,121,912 preprints and published papers from January 2020 to September 2024 on arXiv, bioRxiv and the Nature portfolio, estimated LLM usage rose steadily, with the largest and fastest growth in computer science (up to 22%) and lower estimates in mathematics and the Nature portfolio (up to 9%); estimates were higher for papers from frequent preprint posters, in crowded research areas and for shorter papers [2]. AI-augmented research expanded individual output but narrowed the collective topic space by 4.63% and reduced engagement between scientists by 22% [3]."
+        },
+        {
+          "heading": "How tails shrink: citation bias and retrieval coverage",
+          "text": "Positive citation bias can harden unsupported claims: in common-mycorrhizal-network research, unsupported claims doubled over 25 years while field results varied too widely or were too limited to support generalisations [7]. Current literature agents depend on what is retrievable: OpenScholar answers from passages in 45 million open-access papers and reports citation accuracy on par with human experts, where GPT-4o hallucinates citations 78-90% of the time [4]. Open-access availability therefore defines what agents see, and agent production feeds back into the literature they retrieve [2]."
+        },
+        {
+          "heading": "What would confirm or refute it",
+          "text": "Train matched models on pre-2023 and post-2024 scientific corpora and compare them on rare-disease associations, negative results and low-frequency methods held out by frequency quantile; the hypothesis predicts the post-LLM-trained model performs worse in the lowest-frequency quantiles while matching on common facts, as scaled and shaped-up models tend to give plausible but wrong answers [6]. Retrieval-augmented systems over a frozen corpus should be spared the loss [4]. Open and reusable model development remains a goal rather than a norm [5]."
+        }
+      ],
+      "limitations": [
+        "LLM-modified text is edited by authors and may lose the repetitive statistical signatures that drive collapse in fully synthetic data; edits could reduce the effect size substantially.",
+        "Models are currently trained on data snapshots taken before LLM use became common; the effect may appear only in future generations and be invisible in current evaluations.",
+        "Performance loss on rare findings could reflect capacity limits or corpus size rather than collapse; frequency-matched control corpora are needed.",
+        "The share of LLM-modified text is inferred from word-frequency shifts, which could over- or under-state true synthetic content."
+      ],
+      "followups": [
+        "Does the tail loss persist when LLM-generated text is filtered by provenance labels?",
+        "Which scientific content types are most vulnerable: negative results, small-n studies, non-English literature?",
+        "Can data attribution or deduplication recover the lost tail?",
+        "Does the effect appear first in fine-tuned hypothesis-generation models rather than in text models?"
+      ],
+      "data_sources": [
+        "arXiv, bioRxiv and Nature portfolio corpora used for LLM-usage estimation [2]",
+        "OpenScholar data store (45 million open-access papers) and ScholarQABench [4]",
+        "The 41.3 million-paper AI-adoption corpus [3]",
+        "Common-mycorrhizal-network citation corpus [7]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "model collapse",
+        "scientific literature",
+        "large language models",
+        "retrieval-augmented generation",
+        "reproducibility"
+      ],
+      "bridge": "Evolutionary genetics: Muller's ratchet as a model of tail loss under recursive training",
+      "related": [
+        "MAT-41-39",
+        "MAT-41-40"
+      ]
+    },
+    {
+      "id": "MAT-41-44",
+      "refs": [
+        "X09225",
+        "X11153",
+        "X12372",
+        "X05234",
+        "T03661",
+        "C14552",
+        "T02771",
+        "P01764",
+        "T00911"
+      ],
+      "title": "Self-driving labs' reproducibility gains are within-platform and do not transfer between laboratories",
+      "card_short": "Reproducibility gains that do not travel",
+      "card_text": "Closed-loop labs report far more reproducible results than manual work, and mobile robots re-check screening hits. The conjecture: this gain is within-platform repeatability; optimised recipes hide platform-specific conditions, so transfer to another lab loses most of it unless orthogonal measurements travel with them.",
+      "significance_if_true": "Autonomous laboratories promise reliable, transferable experimental knowledge. If their reproducibility advantage is confined to the platform that produced it, published self-driving-lab recipes may be less portable than they appear, which matters for manufacturing scale-up, multi-site replication and the claims of machine-written protocols. It would also show that orthogonal measurement, not automation as such, is the active ingredient.",
+      "conjecture": "Autonomously optimised recipes show high within-platform reproducibility but lose most of their advantage over manual protocols when transferred to another laboratory, with inter-laboratory variance near manual levels, because optimisation exploits unrecorded platform conditions; platforms recording orthogonal characterisation (LC-MS, NMR) for each decision show smaller transfer loss.",
+      "summary": "Automation is promoted as a cure for irreproducible synthesis. In an autonomous closed-loop platform for perovskite solar cells, active learning and quantum modelling were coupled with Bayesian optimisation and symbolic regression in fabrication; the platform reported efficiency reproducibility nearly five times that of manual fabrication, with devices retaining 98.7% of initial efficiency after 1,200 h [1]. Mobile robots sharing human instruments, a synthesis platform, an LC-MS and a benchtop NMR spectrometer, let a heuristic decision-maker use orthogonal measurements and automatically re-check the reproducibility of screening hits [2], and A-Lab analysed its failed syntheses among the 58 targets it pursued [3]. Yet scalable graphene research already shows a reproducibility gap that slows commercialisation [4], machine-learning analyses in the life sciences need explicit reproducibility standards for data, model and code [5], and a survey of 511 papers found health machine-learning research lagging on dataset and code accessibility [6]. Open and sustainable AI initiatives likewise flag poor reusability as a source of eroded trust [7]. Agent systems that write robot scripts via retrieval-augmented generation make protocol portability a live question [9]. The new claim separates repeatability on one platform from reproducibility across platforms: the reported gain is a within-platform quantity and should not be expected to transfer unless orthogonal measurements travel with the recipe. Confirm it by a blinded multi-site exchange of autonomously optimised recipes.",
+      "evidence": [
+        {
+          "heading": "Automated platforms report large reproducibility gains",
+          "text": "An autonomous closed-loop framework integrated machine-learning-driven materials discovery with automated manufacturing: active learning and quantum modelling selected a passivation molecule (5ANI), Bayesian optimisation and symbolic regression refined fabrication, the best 0.05-cm2 cells reached 27.22% power conversion efficiency (certified 27.18%), 21.4-cm2 mini-modules reached 23.49%, and the automated platform achieved efficiency reproducibility nearly five times that of manual fabrication [1]. These statistics are computed across devices made on one platform, with one set of instruments."
+        },
+        {
+          "heading": "Orthogonal measurement and automatic re-checking",
+          "text": "Mobile robots that share existing laboratory equipment with humans coupled an automated synthesis platform, a liquid chromatography-mass spectrometer and a benchtop NMR spectrometer; a heuristic decision-maker processed the orthogonal data, selected successful reactions and automatically checked the reproducibility of screening hits across structural diversification, host-guest and photochemical chemistry [2]. A-Lab realised 41 of 58 targets over 17 days and used its failed syntheses to suggest improvements to screening and synthesis design, implying that failure causes mattered for recipe quality [3]."
+        },
+        {
+          "heading": "Reproducibility gaps persist where protocols do not travel",
+          "text": "In large-scale graphene synthesis and applications, reproducibility issues are the focus of a community analysis proposing solutions to improve reliability and speed commercialisation [4]. To make life-science machine-learning analyses computationally reproducible, standards are proposed for publishing data, models and code, programming practice and workflow automation [5]. Across 511 papers, machine learning for health research compared poorly with other subfields on reproducibility metrics such as dataset and code accessibility [6]; open and sustainable AI initiatives highlight poor reusability and reproducibility as sources of eroded trust [7]."
+        },
+        {
+          "heading": "The transfer test",
+          "text": "If the reproducibility gain is platform-bound, exchanging autonomously optimised recipes, with and without their full sensor records and orthogonal characterisation, between two or more independent laboratories should show inter-laboratory variance close to manual protocols for single-sensor recipes and substantially smaller variance for recipes accompanied by orthogonal measurements [2]. Agent systems that translate protocols into executable robot scripts [9] and closed-loop campaigns that keep successful conditions narrow around a platform-specific optimum [8] are natural test sets; a recipe's performance on its home platform should be a weak predictor of its performance elsewhere."
+        }
+      ],
+      "limitations": [
+        "Autonomously optimised recipes may genuinely travel better because they are more precisely specified; a null transfer gap would refute the hypothesis but is a plausible outcome.",
+        "Within-platform reproducibility of efficiency may be inflated by tight targeting of a single device architecture; inter-laboratory differences may arise from materials supply rather than hidden conditions.",
+        "A ring trial is expensive and may have low power with few laboratories; a first test could exchange only materials and standard operating procedures, not entire platforms.",
+        "Platform-specific conditions may be documented in logs even when not in the publication; the hypothesis concerns what is recorded and transported, not what exists."
+      ],
+      "followups": [
+        "Which hidden variables such as humidity, annealing profile or precursor batch explain most of the transfer gap?",
+        "Does including raw NMR and LC-MS records with a recipe shrink inter-laboratory variance?",
+        "Can an agent be trained to produce a transfer-complete protocol listing the orthogonal measurements needed for each decision?",
+        "Do autonomously optimised recipes from different platforms converge on the same conditions when the target is an intrinsic property rather than device efficiency?"
+      ],
+      "data_sources": [
+        "Closed-loop perovskite campaign data on device efficiencies and reproducibility [1]",
+        "Mobile-robot exploratory chemistry campaign records including orthogonal LC-MS and NMR measurements [2]",
+        "A-Lab 17-day campaign log and failed-synthesis analyses [3]",
+        "Published reproducibility audits of health machine learning and life-science ML standards [5,6]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "autonomous laboratory",
+        "reproducibility",
+        "self-driving lab",
+        "protocol transfer",
+        "materials synthesis"
+      ],
+      "bridge": "Metrology inter-laboratory ring trials, applied to self-driving laboratory recipes",
+      "related": [
+        "MAT-41-42",
+        "MAT-41-41"
+      ]
+    }
+  ]
+}

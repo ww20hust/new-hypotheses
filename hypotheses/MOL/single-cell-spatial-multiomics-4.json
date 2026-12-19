@@ -139,68 +139,73 @@
     {
       "id": "MOL-19-30",
       "refs": [
-        "G00989",
-        "T01621",
-        "T02651",
-        "T02939",
-        "T02298",
-        "X11672",
-        "K00089"
+        "X14838",
+        "T02199",
+        "N00602",
+        "T02228",
+        "B00350",
+        "T02584",
+        "T02679",
+        "G01193",
+        "K00174",
+        "E02704"
       ],
-      "title": "Many 'hybrid' cell states in imaging-based spatial atlases are segmentation admixtures",
-      "card_short": "Hybrid states or segmentation ghosts?",
-      "card_text": "Spatial transcriptomics assigns molecules to cells by segmentation. Where cells overlap or lie in dense tissue, one segmented 'cell' can carry transcripts from two cell types. Some claimed intermediate or hybrid states may therefore be artefacts, testable by re-segmentation.",
-      "significance_if_true": "Hybrid cell states, such as epithelial-mesenchymal intermediates or macrophage-tumour double-positive cells, are often headline findings of spatial atlases and are used to argue for plasticity and drug resistance. If a material share of them are molecular admixtures from segmentation, then claims about differential expression, neighbourhood influence and ligand-receptor signalling in dense tissue are partly channel artefacts. Correcting them would sharpen cell-state biology and set a reporting standard for spatial atlases, much as doublet filtering did for dissociated single-cell data.",
-      "conjecture": "In imaging-based spatial transcriptomics of dense tissues, many cells annotated as transitional, hybrid or cross-lineage states are segmentation admixtures: their state signature is predictable from local cell crowding and neighbouring cell types, scales with the over-merge rate of the segmentation method, and disappears after three-dimensional-aware segmentation or neighbourhood admixture correction.",
-      "summary": "Imaging-based spatial transcriptomics resolves molecules but must decide which cell each molecule belongs to, and recent work shows how much rests on that decision. Re-analysis across tissues and platforms found that segmentation errors confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions, frequently dominating results, and proposed matrix factorization of local molecular neighbourhoods to isolate the admixtures, as in doublet filtering [1]. Two-dimensional segmentation of three-dimensional tissue produces vertical spatial doublets in which one segmented cell contains transcripts of several cell types [2]. A benchmark of 11 methods on 15 datasets across five technologies and 12 tissue types found large variation and showed that segmentation choice shapes cell-type specificity, transcript contamination and ligand-receptor inference [3].\n\nStates first found in dissociated single cells, such as the MITF-high and AXL-high malignant states present in every melanoma analysed by Tirosh et al. [7], cannot be segmentation artefacts; states seen only in imaging-based spatial data have not passed that filter. We conjecture that a measurable share of reported hybrid states falls in the second class and is predictable from geometry. Misassigned transcripts are a mixture drawn from specific neighbours, so an admixture state should carry two coherent programmes in proportions matching the local neighbourhood. Tools to test this exist: probabilistic segmentation from cell simulation [4], transcript-aware segmentation [5], and segmentation-free classification from subcellular transcript topology [6].",
+      "title": "Cell atlases built on 3'-end counts miss cell types defined by promoter or polyadenylation choice",
+      "card_short": "Cryptic cell types hidden by 3'-end counting",
+      "card_text": "Cell atlases rely on 3'-end droplet counts, which sum isoforms into one value per gene. Some cell types differ from their nearest gene-level type only in promoter or polyadenylation site use, so atlases merge them into one label. Full-length long-read data should resolve them as discrete, conserved types.",
+      "significance_if_true": "Human Cell Atlas maps aim to list the cell types of the body, yet atlases rest on 3'-end droplet data that record one value per gene and cannot see how transcripts are assembled. If an appreciable share of cell types are defined not by how much a gene is expressed but by which promoter or polyadenylation site is used, current atlases undercount them and mislabel them as their parent type. That would change how types are named and matched across tissues and species, which ones need spatial validation, and which disease variants acting on isoform choice are assigned to the wrong cell. It would also sharpen the boundary between a cell type and a cell state.",
+      "conjecture": "In human and mouse tissue atlases, a reproducible minority of gene-level cell types are cryptic pairs that share a gene-expression programme but differ in promoter or polyadenylation choice. 3'-end droplet references merge each pair into one label; the split survives regression of gene-level expression, is enriched for TSS-exon and exon-polyadenylation-site pairs, and is conserved between mouse and human.",
+      "summary": "Atlases rest mostly on 3'-end droplet single-cell or single-nucleus RNA sequencing, which counts one value per gene and discards exon connectivity. Yet full-length mouse motor cortex data show isoform shifts between cell types masked in gene-level analysis [1], Smart-seq3xpress reveals cell-type-associated isoform variation invisible to droplet end sequencing [2], and brain long-read data show isoforms varying along cell type, development, region or species for 72% of genes [3].\n\nWhat is new is the atlas-level claim that these differences hide a defined class of cell types. Isoform-usage events in metabolic organs are largely independent of gene-expression regulation and conserved across species [5]. Exon combinations separating neural cell types are enriched in TSS-exon, exon-polyadenylation-site and non-adjacent pairs, while adjacent-exon pairs vary within a type [4]. As geographic variation inflated cryptic primate species counts [10], gene-level clustering may merge such pairs; spatial isoform signals are not explained by cell-type composition alone [7].\n\nThe test is to cluster cells by isoform usage after regressing out gene-level expression, and ask whether a split recurs across donors, passes permutation-based significance testing [8] and maps onto orthologous promoters in mouse and human cortex [3,9]. Because long-read isoform calls are less consistent than gene-level and single-nucleus data detect fewer features [6], discovery should use full-length single-cell data.",
       "evidence": [
         {
-          "heading": "Segmentation error shapes downstream biology",
-          "text": "Mitchel et al. re-analysed spatial transcriptomics data from multiple tissues and platforms and found that segmentation errors currently confound most downstream analyses of cellular state, including differential expression, neighbour influence and ligand-receptor interactions; the impact of misassigned molecules can be striking and frequently dominates results. They showed that matrix factorization of local molecular neighbourhoods can identify and isolate these molecular admixtures, drawing an explicit analogy to doublet filtering in single-cell RNA sequencing [1]."
+          "heading": "Isoform shifts hidden inside gene-level cell types",
+          "text": "In 6,160 mouse primary motor cortex cells assayed with SMART-seq, together with 280,327 MERFISH and 94,162 10x cells, Booeshaghi et al. found isoform specificity in cell types, including isoform shifts between cell types that are masked in gene-level analysis, and showed that isoform specificity helps to refine cell types [1]. Hagemann-Jensen et al. compared Smart-seq3xpress with droplet-based sequencing, which reads only RNA ends, and found that the additional full-transcript coverage revealed cell-type-associated isoform variation, alongside a granular atlas of common and rare peripheral blood mononuclear cell types [2]. These are individual examples; the conjecture asserts that they are the visible tip of a systematic class of gene-level clusters."
         },
         {
-          "heading": "Vertical doublets from 2D segmentation",
-          "text": "Tiesmeyer et al. noted that although imaging-based spatial transcriptomics localises transcripts in three dimensions, cell segmentation is usually performed in two dimensions. Spatial doublets stacked in the vertical dimension therefore yield segmented cells containing transcripts originating from more than one cell type. Their tool ovrlpy detects such overlapping cells, tissue folds and inaccurate segmentation by analysing the three-dimensional localisation of transcripts [2]."
+          "heading": "Isoform regulation is a separate layer across types and species",
+          "text": "Single-cell long-read sequencing across mouse and human brain regions, developmental stages and cell subtypes found that full-length isoform expression varies along one or more of these axes for 72% of genes, with splicing, transcription start and polyadenylation sites varying strongly between cell types and associating with disease-linked variation; cell-type-specific isoform regulation in mouse was mostly maintained in the human hippocampus, while the human brain showed additional cell-type specificity [3]. In major metabolic organs of mice and monkeys across metabolic states, isoform-usage events were largely independent of gene-expression regulation, and hundreds were conserved between species and correlated with human metabolic traits [5]. Such independence is what allows a type to differ from its gene-level neighbour only in promoter or polyadenylation choice."
         },
         {
-          "heading": "Method choice changes cell identities",
-          "text": "Martinez-de-Morentin et al. benchmarked 11 image-based, transcriptomics-based and multimodal segmentation methods on 15 datasets from five technologies and 12 tissue types; performance varied substantially across datasets and criteria, and segmentation choice shaped cell-type specificity, transcript contamination and ligand-receptor inference [3]. Proseg, which adapts methods from ab initio cell simulation, improved detection of difficult-to-segment tumour-infiltrating neutrophils and T cells and resolved CXCL13-positive CD8+ T cells as closer to tumour cells than their CXCL13-negative counterparts in renal cell carcinoma [4]. Baysor, which uses transcriptional composition jointly with morphology, could nearly double the number of cells relative to existing tools while reducing segmentation artefacts [5]."
+          "heading": "Promoter and poly(A) switches mark types, exon ratios states",
+          "text": "Using single-nuclei isoform sequencing that increased barcoded, exon-spanning long reads 7.5-fold over naive long-read single-nuclei sequencing, Hardwick et al. found that autism-associated exons are coordinately and highly cell-type-specifically included in adult human frontal cortex [4]. They distinguished two patterns: combinations that separate neural cell types, enriched in TSS-exon, exon-polyadenylation-site and non-adjacent exon pairs, and combinations with multiple configurations within one cell type, enriched in adjacent exon pairs [4]. This gives the conjecture its directional prediction: splits at promoter and poly(A)-site switches should behave as types, whereas adjacent-exon ratios within a type should not."
         },
         {
-          "heading": "Segmentation-free alternatives and validated states",
-          "text": "Independent of image segmentation, Benjamin et al. classify cells at the subcellular level from transcriptomic and spatial context and use multiparameter persistent homology to find spatial relationships in a mouse model of lupus nephritis, validated by immunofluorescence [6]. By contrast, the MITF-high and AXL-high malignant cell states were found in dissociated single cells from 19 melanoma patients by Tirosh et al., where segmentation admixture cannot arise [7]. The contrast suggests a practical rule: hybrid states should be judged by whether they survive segmentation-free definition."
+          "heading": "Position-dependent isoform signals and measurement limits",
+          "text": "Spl-ISO-Seq2, a 500-nm spatial long-read method applied to adult mouse brain, detected cell-type-linked spatial isoform patterns such as Rps24 in oligodendrocytes and showed that the known Snap25 spatial isoform variation occurs in excitatory neurons, yet many spatial isoform signals were not driven by cell-type composition alone [7]. Isoform variation therefore includes position-dependent regulation within a type as well as discrete differences between types. Measurement is also uneven: the LongBench benchmark across bulk, single-cell and single-nucleus long-read protocols found high concordance in gene-level differential analyses but reduced consistency for transcript-level and isoform analyses because of length- and platform-dependent biases, with reduced feature detection in single-nucleus data [6]. Cluster calls need equal scrutiny: most clustering tools lack significance testing and risk over- or underclustering [8]."
         }
       ],
       "limitations": [
-        "Some hybrid states are real: macrophage-tumour cell fusion or phagocytosis of tumour material can produce genuine double-positive transcriptomes, so the hypothesis concerns the share attributable to admixture, not all such states.",
-        "Over-segmentation tends to split cells and dilute states rather than create hybrids, so the predicted effect is specific to merged-cell errors and may not generalise to all pipelines.",
-        "Crowding is correlated with real biology such as tumour nests and lymphoid aggregates, so a crowding signature could coincide with genuine niche-driven state transitions.",
-        "Matrix-factorization correction may remove genuine transitional cells that are transcriptionally intermediate; protein-level validation is needed.",
-        "The frequency of admixture varies with platform and tissue geometry, so effect sizes from one technology may not transfer to another."
+        "Many isoform differences may be graded states rather than discrete types: spatial long-read data show isoform signals not explained by cell-type composition alone [7], so a cluster split could discretise a continuum.",
+        "Long-read isoform quantification is itself biased by transcript length and platform, and single-nucleus data detect fewer features [6]; a cryptic type found by one protocol may be a library or amplification artefact.",
+        "Regressing out gene-level expression can remove real signal, because a promoter switch may change total gene output; some cryptic types would then be missed or misfiled as gene-level differences.",
+        "The effect may be small outside the tissues sampled so far: long-read single-cell atlases are concentrated in brain and immune cells, and the share of gene-level clusters with an isoform-cryptic partner in other solid tissues is unknown.",
+        "Overclustering is a live alternative: clustering without significance testing can split populations arbitrarily [8], and donor or batch differences in polyadenylation could masquerade as a type."
       ],
       "followups": [
-        "Re-annotate a public tumour Xenium or CosMx dataset before and after three-dimensional-aware segmentation or admixture correction and measure the change in hybrid-state frequency.",
-        "Test whether cells of a claimed hybrid state are enriched for spatial overlap, high local transcript density and paired markers of adjacent cell types.",
-        "Compare states discovered only in imaging-based data with those defined by dissociated single-cell RNA-seq of the same tumour, before and after correction.",
-        "Build a hybrid-state audit that reports, for each claimed state, its predicted admixture fraction from local neighbourhood composition."
+        "For each gene-level cluster in matched full-length single-cell (Smart-seq3xpress or long-read isoform sequencing) and 3'-end droplet data from the same tissue and donors, test whether isoform-usage clustering splits it after regressing out gene-level expression and whether the split passes permutation-based significance testing [8].",
+        "Classify candidate splits by exon-combination pattern [4]: types should be enriched for TSS-exon and exon-polyadenylation-site pairs and depleted for adjacent-exon ratios, which should instead vary within one type.",
+        "Test conservation by mapping isoform-cryptic splits between orthologous promoters in mouse and human brain, and ask whether splits shared with mouse are the ones recovered in human hippocampus [3,9].",
+        "Validate a candidate cryptic type with targeted spatial isoform sequencing in tissue to show that the two partners occupy distinct positions or niches rather than forming a gradient [7]."
       ],
       "data_sources": [
-        "Imaging-based spatial transcriptomics datasets from the benchmark of 11 segmentation methods (15 datasets, 5 technologies, 12 tissue types)",
-        "Renal cell carcinoma imaging-based spatial transcriptomics data analysed with Proseg",
-        "MERFISH datasets with immunostained cell boundaries used to evaluate Baysor",
-        "Public Xenium and CosMx tumour and lymphoid tissue datasets"
+        "Mouse primary motor cortex single-cell datasets analysed by Booeshaghi et al.: 6,160 SMART-seq cells, 280,327 MERFISH cells and 94,162 10x cells [1]",
+        "Single-cell long-read isoform datasets of developing and adult mouse and human brain regions, cell subtypes and species [3]",
+        "SnISOr-Seq long-read single-nucleus RNA data from adult human frontal cortex [4]",
+        "LongBench: matched bulk, single-cell and single-nucleus long-read datasets across eight human lung cancer cell lines with synthetic spike-in controls [6]",
+        "Public 3'-end droplet single-cell and single-nucleus tissue atlas data (Human Cell Atlas resources) to define matched gene-level clusters"
       ],
       "approach": "dry",
       "difficulty": "medium",
       "topics": [
-        "cell segmentation",
-        "spatial transcriptomics",
-        "cell state",
-        "artefact",
-        "tumour microenvironment"
+        "cell atlas",
+        "isoform usage",
+        "long-read sequencing",
+        "cell type",
+        "alternative polyadenylation"
       ],
+      "bridge": "Ecology & Evolution: cryptic-species delimitation criteria applied to cell-type atlases",
       "related": [
-        "MOL-19-33"
+        "MOL-19-07"
       ]
     },
     {

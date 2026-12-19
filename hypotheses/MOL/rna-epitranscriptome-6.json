@@ -324,61 +324,76 @@
     {
       "id": "MOL-12-50",
       "refs": [
-        "M02021",
-        "X18783",
-        "R01057",
+        "M07446",
+        "X26465",
+        "X19513",
+        "M10234",
+        "K00092",
+        "M02299",
+        "M03865",
+        "T00719",
+        "M06711",
         "M03712",
-        "M10161",
-        "M06853",
-        "K00168"
+        "X02796",
+        "M07267"
       ],
-      "title": "Positional m6A code: splice-site marks block, nuclear YTHDF1-SRSF2 promotes DNA-damage exon inclusion",
-      "card_short": "m6A position sets exon fate",
-      "card_text": "m6A can stop or promote splicing depending on where it sits. A mark on the 3' splice site blocks U2AF35 binding, whereas nuclear YTHDF1 recruits SRSF2 to m6A-modified exons after radiation. The two opposing switches may partition which DNA-repair exons a cell can include.",
-      "significance_if_true": "RNA methylation is often described as promoting or inhibiting splicing without spatial rules. If the sign depends on whether m6A occupies the 3' splice-site AG or an exonic position, contradictory effects on exon choice collapse to one positional rule, and DNA-damage-induced inclusion of repair genes becomes predictable from methyl maps relative to splice sites. Clinically, tumours or patients whose METTL16-YTHDF1 balance is altered might differ in repair-exon choice and radiosensitivity, which could be measured in existing radiation-response datasets.",
-      "conjecture": "m6A is a positional switch on exon choice: methylation within a 3' splice-site AG blocks U2AF35 recognition and makes that intron refractory to nuclear YTHDF1-SRSF2-driven inclusion after DNA damage, whereas m6A in the adjacent exon promotes inclusion, so radiation increases inclusion of repair exons such as BRCA1 only where the mark lies outside the AG and METTL16 activity is low.",
-      "summary": "Two lines of work attribute opposite splicing outcomes to m6A. In C. elegans, the writer METT-10, ortholog of mouse METTL16, deposits m6A on the 3' splice-site AG of the S-adenosylmethionine synthetase pre-mRNA, inhibiting its splicing in response to a rich diet by physically preventing U2AF35 from recognising the 3' splice site; although the mammalian SAM synthetase gene is not regulated this way, the mechanism is conserved in mammals [1]. In human cells, genotoxic stress works through a reader: after radiation, ATR-dependent phosphorylation of YTHDF1 at Ser182 blocks its exportin 1-mediated nuclear export, and nuclear YTHDF1 enhances binding of SRSF2 to a group of m6A-modified exons, increasing their inclusion in DNA repair genes including BRCA1 and TP53BP1; YTHDF1 depletion sensitises cells to radiation [2]. Whether m6A promotes or inhibits splicing depends on context, which has remained poorly resolved [7]. I propose that position resolves the apparent contradiction: m6A in the AG excludes U2AF35 and enforces intron retention, whereas m6A in an exon enhances SRSF2 recruitment, so an exon's response to DNA damage depends on which of its methyl marks lies at the splice site. Post-transcriptional intron removal is common, with up to 40% of mammalian introns retained after transcription termination and subsequently removed [3]. Retained or m6A-marked transcripts are not inert: m6A induces ribosome stalling and collisions that precede degradation [4], and intron-retained transcripts are enriched in monosomes with longer poly(A) tails [5]. How competing RNA-binding protein assemblies partition pre-mRNA is an open question [6].",
+      "title": "METTL3-installed m6A inside 3' UTR seed-match windows makes miRNA sites blind to AGO2",
+      "card_short": "Seed-window m6A masks miRNA sites",
+      "card_text": "In 3' UTRs m6A is deposited by default at DRACH motifs, and miRNA seed pairing reads the same adenosines. Where methylation falls inside the seed-match window, AGO2 may fail to bind that site until ALKBH5 or FTO removes the mark, so a miRNA's effective targetome would track the cell's methylation state.",
+      "significance_if_true": "Predicting miRNA targets from seed-match sequence assumes that a match is a functional site whenever miRNA and AGO2 are present. If methylation of the target adenosine directly prevents AGO2 from engaging a match, then the epitranscriptome toggles individual miRNA sites on and off without any change in sequence, and m6A, usually treated as a reader-decoded fate mark, also acts as a direct steric block. Target prediction, sponge and ceRNA arguments, and the interpretation of 3' UTR variants would then need to weight whether a site can be methylated, and METTL3 inhibition or ALKBH5/FTO activity would become ways to hide or unmask defined miRNA sites.",
+      "conjecture": "At 3' UTR miRNA sites, a target adenosine in the seed-match window (positions 2-8) that lies in a DRACH motif is methylated by METTL3, and m6A at that position prevents stable AGO2 engagement until ALKBH5 or FTO removes it; blocking m6A or breaking the DRACH therefore increases AGO2 occupancy and miRNA repression at such sites specifically, while DRACH-free seed matches are unchanged.",
+      "summary": "Metazoan miRNAs are ~22-nt guides that repress most mRNAs through pairing of guide positions 2-8 to a complementary site, so seed matches are the currency of target prediction [1]. m6A is written on a different code at the same nucleotides: mainly at DRACH motifs, installed by default unless a motif lies within about 100 nt of a splice junction, where the exon junction complex occludes it [2]. Massively parallel m6A mapping likewise identifies the exon junction complex as a suppressor in coding sequences but not in long internal or terminal exons [3], and m6A is enriched in last exons and 3' UTRs [4], where most miRNA sites lie.\n\nm6A is usually thought to act through readers that recruit decay or translation machinery. I propose a direct conflict at a single site: an N6-methyl group on an adenosine paired inside the seed-match window distorts the guide-target helix, which human AGO2 must deform to act on its targets [5], so a methylated seed match should be a poor AGO2 substrate until demethylated. The same sequence would behave as a strong site at low methylation and a weak site at high methylation.\n\nThe claim is testable: reporters can compare matched sites that carry or lack an overlapping DRACH, as in massively parallel 3' UTR assays that resolve single miRNA sites [6], and individual motifs can be toggled with dCas13b-FTO screening [7] or locked-nucleic-acid antisense oligonucleotides [8]. Removing m6A should raise AGO2 occupancy and repression only at DRACH-bearing seed matches. Because methylated sites also decay through YTHDF-dependent routes [9,10] or CCR4-NOT [11], and AGO2 competes for limiting TNRC6 [12], binding and output must be measured separately.",
       "evidence": [
         {
-          "heading": "3' splice-site m6A physically blocks U2AF35",
-          "text": "Mendel and colleagues showed that the C. elegans m6A writer METT-10, ortholog of mouse METTL16, deposits m6A on the 3' splice-site AG of the S-adenosylmethionine synthetase pre-mRNA and thereby inhibits its proper splicing and protein production. The response is triggered by a rich diet and acts as a switch to stop SAM production and regulate its homeostasis. Although the mammalian SAM synthetase pre-mRNA is not regulated by this mechanism, splicing inhibition by 3' splice-site m6A is conserved in mammals, and the modification functions by physically preventing U2AF35 from recognising the 3' splice site [1]. Methylation directly on the AG is thus incompatible with a factor that reads that dinucleotide."
+          "heading": "m6A is deposited by default in 3' UTRs",
+          "text": "m6A is not distributed at random but follows a default rule. Uzonyi and colleagues propose that m6A deposition is exclusion based: consensus motifs are methylated unless they fall within a window of about 100 nt from a splice junction, where the exon junction complex excludes the writer, and a model using only motif presence and exon-intron architecture recapitulated measured m6A profiles [2]. Using a massively parallel assay for m6A, He and colleagues identified exon junction complexes as m6A suppressors that protect exon-junction-proximal RNA within coding sequences, and found the protection range sufficient to suppress m6A deposition in average-length internal exons but not in long internal exons or terminal exons [3]. Consistently, m6A is primarily enriched in the last exons and 3' UTRs of mRNAs [4]. Most miRNA target sites also lie in 3' UTRs, so the two systems share the least-protected, most-methylated part of the transcript."
         },
         {
-          "heading": "Nuclear YTHDF1-SRSF2 promotes inclusion after radiation",
-          "text": "Upon radiation, YTHDF1 is phosphorylated at Ser182 in an ATR-dependent manner, which inhibits exportin 1-mediated nuclear export and causes it to accumulate in the nucleus. Nuclear YTHDF1 enhances the binding capacity of SRSF2, a serine- and arginine-rich splicing factor, to a group of m6A-modified exons and leads to increased exon inclusion. It promotes splicing and expression of DNA repair genes such as BRCA1 and TP53BP1 and mitigates excessive DNA damage, and YTHDF1 depletion sensitises cancer cells to radiation [2]. This is a reader- and exon-proximal mechanism for promoting inclusion, with no role for the 3' splice-site AG, which leaves open how it interacts with the blocking mechanism on the same transcript."
+          "heading": "AGO2 reads seed-duplex geometry, not only base pairs",
+          "text": "MicroRNAs are about 22 nt long and direct post-transcriptional repression of most mRNAs, with target recognition nucleated by pairing between guide positions 2-8 and the target site [1]. Argonaute does not act as a simple sequence reader. Cryo-electron microscopy structures of human AGO2 bound to guide-target duplexes in catalytic and noncatalytic conformations showed that guide-target pairing alone is insufficient for slicing: catalysis requires deformation of the duplex, with expansion of the central major groove and a kink after guide nucleotide g6 that disrupts the seed-only pairing conformation, while a pyrimidine at target position t10 optimally aligns R710 in the active site [5]. The guide-target helix is thus held in a precise geometry, the structural premise for proposing that an N6-methyl substituent on a paired target adenosine inside the seed-match window is not accommodated."
         },
         {
-          "heading": "Retained introns, collision decay and RBP assemblies",
-          "text": "Mammalian transcripts often retain introns after transcription termination; up to 40% of mammalian introns are retained and subsequently removed [3], so splice-site decisions remain open over a time window. If a 3' splice-site m6A prevents U2AF35 binding, the intron may persist into the cytoplasm, where m6A induces ribosome stalling and a distinctive collision conformation that recruits YTHDF readers and promotes degradation [4]; intron-retained transcripts potentially subject to translational repression are enriched in monosomes with longer poly(A) tails [5]. The outcome of retaining an intron is therefore not simply absence of protein. How competing RNA-binding protein assemblies partition pre-mRNA is itself being resolved: core and accessory splicing factors form two distinct nuclear meshworks with mutual exclusion, and forced assembly causes aberrant splicing, particularly of neurodegeneration genes [6]."
+          "heading": "Single-site m6A tools can toggle a candidate site",
+          "text": "Existing tools make a site-level test practical. FOCAS, a CRISPR-dCas13b-FTO platform for high-throughput, site-specific screening of m6A function, was applied to four human cancer cell lines and identified 4,475 m6A-regulated genes influencing cell fitness through mRNAs and noncoding RNAs, with context-dependent and reader-specific effects of m6A within the same gene [7]. RModBlock locked-nucleic-acid antisense oligonucleotides inhibit RNA modifications at targeted sites; they blocked m6A in human cells despite its writer not requiring a strict structural context and performed comparably or better than dCas13-eraser systems where those apply [8]. Massively parallel reporter assays of 12,173 3' UTR variants resolved regulatory activity at base-pair resolution and characterised a variant that disrupts a miRNA site regulating TRIM14 [6], showing that single-site repression effects are measurable."
+        },
+        {
+          "heading": "Same 3' UTR, competing silencing machineries",
+          "text": "m6A is not silent once installed. In human cells, m6A in the coding sequence triggers translation-dependent decay via ribosome pausing, P-body localisation and YTHDF2 recruitment, and acts considerably faster than m6A in the 3' UTR [9]. m6A also alters ribosome dynamics: it is a potent inducer of ribosome stalling and collisions, followed by YTHDF reader recruitment that promotes degradation, and suppressing translation during stress stabilises m6A-mRNAs [10]. At the effector end, TRACER mapping found thousands of CCR4-NOT-associated RNA elements in human epithelial cells, many mapping to known or predicted RBP and miRNA target sites, and disrupting them relieved repression [11]. Silencing pathways compete: AGO2, TRIM71 and UPF1 each recruit TNRC6, whose levels are limiting, so loss of AGO binding enhances the others [12]. A methylated seed site could thus lose AGO2 yet remain repressed."
         }
       ],
       "limitations": [
-        "The 3' splice-site m6A block was dissected in C. elegans for one gene; although the mechanism is conserved in mammals, the endogenous mammalian transcripts that receive an AG m6A have not been identified, so the target set for the proposed conflict is unknown.",
-        "YTHDF1 promotes inclusion by enhancing SRSF2 binding to exonic m6A, which may act through exonic splicing enhancers without engaging U2AF35; the two mechanisms might therefore operate on different transcripts rather than competing.",
-        "YTHDF1 has been reported to affect mRNA stability and translation as well as splicing, and radiation-induced changes in exon inclusion could be secondary to changes in transcription or elongation rather than direct splice-site choice.",
-        "m6A mapping at single-nucleotide resolution is still error-prone, especially within the short 3' splice AG, so assigning marks to the AG versus the last exonic bases requires orthogonal methods.",
-        "DNA-repair exons such as those in BRCA1 are few and may lack the motif; a negative result in them would not refute a general positional rule."
+        "DRACH is a five-nucleotide motif, so only seed matches whose methylated adenosine lies inside the paired window with the required flanking bases can be toggled; the fraction of annotated miRNA sites that are DRACH-compatible is unknown and may be small, confining the effect to a subset of targets.",
+        "m6A is substoichiometric on most sites, so at any DRACH-bearing seed match only a fraction of transcripts may be methylated at a given time; bulk reporter assays could show only a modest average effect unless methylation is raised by manipulating METTL3/14, ALKBH5 or FTO.",
+        "Apparent loss of repression at a DRACH-bearing site could come from reader-mediated decay (YTHDF2, IGF2BP3) or P-body partitioning rather than a direct block to AGO2 loading, so AGO2 crosslinking in reader-deficient cells is required to separate the two.",
+        "Non-canonical miRNA sites (bulged, offset or seed-only sites with central mismatches) contact AGO2 differently, and m6A may not block these looser binding modes; the hypothesis may hold only for canonical, tightly paired seed matches.",
+        "The structural argument is inference: AGO2 structures define the duplex geometry needed for catalysis and activation [5], not how the complex behaves on an N6-methylated target strand, and m6A could act indirectly by changing local RNA structure or by recruiting readers that displace AGO2."
       ],
       "followups": [
-        "Construct minigene reporters carrying one methylatable AGA motif placed either inside the 3' splice-site AG or a few bases into the exon, and measure inclusion after radiation with and without METTL16.",
-        "Map U2AF35 and SRSF2 crosslinking to BRCA1 and TP53BP1 exons after radiation in wild-type and YTHDF1 Ser182 mutant cells, and compare with m6A sites.",
-        "Ask by direct RNA nanopore sequencing after radiation whether exons with AG-proximal m6A show increased intron retention while exons with exonic m6A show increased inclusion.",
-        "Test whether METTL16 activity varies between tumours and correlates with repair-exon choice and radiation sensitivity."
+        "Assay matched 3' UTR reporters that differ only by a DRACH motif overlapping the seed-match window, in wild-type, METTL3-inhibited, METTL3/14-depleted and ALKBH5- or FTO-depleted cells, and in a YTHDF2-knockout background that removes reader-mediated decay.",
+        "Use FOCAS dCas13b-FTO or RModBlock antisense oligonucleotides to demethylate single DRACH sites within endogenous miRNA target sites, and measure AGO2 occupancy by CLIP or agoTRIBE alongside reporter and mRNA output.",
+        "Intersect single-nucleotide m6A stoichiometry (GLORI or nanopore maps) with AGO2 eCLIP footprints within seed-match windows across cell types and tumours, asking whether DRACH-bearing and DRACH-free seed matches differ in occupancy.",
+        "Ask whether 3' UTR variants that create or destroy a DRACH inside a miRNA site alter repression in MPRAu and carry trait associations in GWAS."
       ],
       "data_sources": [
-        "GEO: radiation-response RNA-seq and long-read datasets with and without YTHDF1, covering BRCA1 and TP53BP1 exon inclusion.",
-        "ENCODE eCLIP tracks for SRSF2 and U2AF35 on BRCA1 and TP53BP1.",
-        "TCGA: tumour RNA-seq and METTL16 and YTHDF1 expression for splicing analysis of DNA-repair genes.",
-        "GEO: m6A mapping (MeRIP-seq and miCLIP) datasets in irradiated cells."
+        "ENCODE AGO2 eCLIP datasets across human cell lines, with matched size-matched input, for single-nucleotide AGO2 footprints in 3' UTR seed-match windows.",
+        "GEO: GLORI, miCLIP and m6A-LAIC-seq datasets giving single-nucleotide or isoform-level m6A stoichiometry in human cell lines.",
+        "MPRAu 3' UTR variant reporter data (Griesemer et al. 2021) for base-pair-resolution repression measurements.",
+        "GTEx and TCGA: 3' UTR variants that create or destroy DRACH motifs inside miRNA seed-match sites, with matched expression and small RNA-seq data.",
+        "GEO: METTL3 inhibitor, METTL3/14 knockdown and ALKBH5 or FTO perturbation RNA-seq and m6A profiling datasets."
       ],
       "approach": "both",
       "difficulty": "medium",
       "topics": [
         "m6A",
-        "RNA splicing",
-        "YTHDF1",
-        "METTL16",
-        "DNA damage response"
+        "microRNA",
+        "Argonaute",
+        "3' UTR",
+        "RNA modification",
+        "translation control"
+      ],
+      "bridge": "Epitranscriptomics meets miRNA targeting: site-level m6A as a direct block on AGO2",
+      "related": [
+        "MOL-12-46"
       ]
     },
     {

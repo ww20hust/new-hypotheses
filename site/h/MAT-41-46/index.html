@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-model latent disagreement, not force error, predicts MLIP failures in dynamics · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Leaderboards rank machine-learning interatomic potentials by held-out force error, but derived observables such as ionic conductivity need long dynamics. Cross-model disagreement in a shared latent space should predict observable-level failures better than force error does.">
+<meta property="og:title" content="Cross-model latent disagreement, not force error, predicts MLIP failures in dynamics · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-41-46/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/ai-models-scientific-discovery/index.html">Chapter: AI models for scientific discovery</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-41-46</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>AI models for scientific discovery</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Hard to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Cross-model latent disagreement, not force error, predicts MLIP failures in dynamics</h1>
+      <p class="lede">Leaderboards rank machine-learning interatomic potentials by held-out force error, but derived observables such as ionic conductivity need long dynamics. Cross-model disagreement in a shared latent space should predict observable-level failures better than force error does.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Machine-learning interatomic potentials are becoming the simulation engine for screening batteries, catalysts and ferroelectrics, and screening campaigns now generate millions of candidate structures <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Which potential is adopted is decided mostly by held-out force or energy error. If that error does not rank potentials reliably for slow, collective, out-of-distribution processes, the errors pass silently into downstream screening. A ground-truth-free failure signal built from how models represent a structure, rather than from how accurately they fit forces, would let practitioners certify simulations before trusting their predictions.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-41-46</span>Across foundation machine-learning interatomic potentials run on the same out-of-domain systems, such as superionic solid electrolytes and ferroelectric perovskites, error in derived observables such as ionic diffusivity or transition temperature is predicted better by the mean latent-space deviation of visited environments from the models&#x27; shared representation [1] than by held-out force RMSE, and cross-model spread of the observable tracks that deviation.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Machine-learned interatomic potentials (MLIPs) now sit in one unified design space of E(3)-equivariant, atom-centred models, and ablations examine in-domain, out-of-domain and far-extrapolation accuracy <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Foundation potentials add explicit physics because local message passing misses what matters for dynamics: a polarizable long-range model trained across the periodic table up to Pu reproduced polarisation in external fields and was applied to ionic diffusivity in solid electrolytes and ferroelectric transitions <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and an equivariant potential reproduced bond-dissociation energies without bond supervision <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A review predicts that scaled potentials will be more robust out of distribution <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>What is new. Independently developed MLIPs converge on a common geometric organisation of atomic environments, and projecting seven models into one latent space gives a ground-truth-free deviation score that flags atypical structures and signals prediction failures <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. That work targeted single structures; we extend it to observables, since dynamical failures arise from rare environments visited along a trajectory.</p>
+<p>The test. Run a panel of foundation MLIPs on identical out-of-domain trajectories and compare held-out force RMSE with latent deviation as predictors of error in derived observables. If force RMSE ranks observable error equally well the hypothesis is false. The gap between 2.2 million predicted stable structures and 736 independently realised ones <a class="cite" href="#ref-5" data-ref="ref-5">5</a> shows why observable-level reliability matters.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>One design space, but extrapolation differs by design</span></summary><div class="ev-body"><div class="prose"><p>A unified mathematical framework shows that the atomic cluster expansion is a single layer of a multi-layer architecture and that linearised NequIP is a particular sparsification of a larger polynomial model, giving a practical tool for probing choices in this unified design space <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. An ablation of NequIP examined in-domain and out-of-domain accuracy and smooth extrapolation very far from the training data <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. A review of foundation models for atomistic simulation argues that scaling datasets and architectures should make potentials more robust out of distribution and sets out criteria and evaluation strategies for such models <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Dynamics need physics that local forces do not score</span></summary><div class="ev-body"><div class="prose"><p>A foundation potential that integrates explicit polarizable long-range interactions with an equivariant graph neural network, trained across the periodic table up to Pu, captures long-range interactions that are hard for message-passing models, reproduces polarisation under external electric fields, and was applied to ionic diffusivity in solid-state electrolytes and to ferroelectric phase transitions <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Separately, an equivariant potential trained on SPICE2 without supervision of bond properties produced bond-dissociation energy estimates for archetypal bond types that agree quantitatively with literature values, and mixing organic and inorganic data improved transition-state energies <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Models share a representation; deviation flags failures</span></summary><div class="ev-body"><div class="prose"><p>Seven independently developed MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, show statistically consistent geometric organisation of atomic environments; projecting embeddings relative to a set of atomic anchors unifies their latent spaces while preserving chemical periodicity and structural invariants <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The unified space enables cross-model optimal transport, interpretable embedding arithmetic and detection of representational biases, and deviation in this space provides a ground-truth-free measure for atypical structures and signals physical prediction failures <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Prediction at scale outruns experimental validation</span></summary><div class="ev-body"><div class="prose"><p>Graph networks trained at scale on first-principles data identified 2.2 million structures below the convex hull, an order-of-magnitude expansion of known stable crystals, of which 736 had been independently realised experimentally at the time of publication <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Reliability of downstream observables, not only of formation energies, decides whether such candidates survive contact with experiment. External-validation practice in neuroimaging makes the same point for predictive models generally: apparent generalisability often reflects dataset shift and leakage, and independent external validation is the stricter test <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Derived observables depend on simulation protocol (system size, timestep, thermostat, nuclear quantum effects) as much as on the potential, so model disagreement can reflect protocol sensitivity.</li><li>The latent deviation score was demonstrated for atypical single structures [1]; trajectory-visited configurations may be typical by construction, so the signal may not transfer to dynamics.</li><li>Reference values for ionic conductivity and transition temperatures from experiment are noisy and processing-dependent, giving a weak ground truth for ranking models.</li><li>Only a handful of foundation MLIPs exist, and many share training data, so cross-model disagreement underestimates error where models share the same bias.</li><li>Latent deviation and force RMSE may be strongly correlated; the hypothesis is only interesting if they rank observable error differently.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Assemble an observable-level leaderboard scoring every public foundation MLIP on ionic conductivity, thermal conductivity and transition temperatures across out-of-domain material classes.</li><li>Test whether latent deviation computed only on configurations visited during molecular dynamics predicts divergence of the trajectory from a first-principles reference.</li><li>Fit a deliberate long-range error term into one model and check whether latent deviation flags it before observable errors are measured.</li><li>Ask whether disagreement among models with different training corpora predicts experimental error better than disagreement among models trained on the same data.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Materials Project: DFT energies, structures and phonon data</span></li><li><span>SPICE2 molecular dataset used to train the equivariant potential [4]</span></li><li><span>OMat24 and MPtrj open DFT relaxation and trajectory datasets</span></li><li><span>Alexandria and GNoME structure databases [5]</span></li><li><span>Published experimental datasets of solid-electrolyte ionic conductivity and ferroelectric transition temperatures</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Platonic representation of foundation machine learning interatomic potentials</span> <span class="rm">Li Z, Walsh A · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01235-7" rel="noopener">doi:10.1038/s42256-026-01235-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42206146/" rel="noopener">PMID 42206146</a></li><li id="ref-2"><span class="rt">The design space of E(3)-equivariant atom-centred interatomic potentials</span> <span class="rm">Batatia I, Batzner S, Kovács DP et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-024-00956-x" rel="noopener">doi:10.1038/s42256-024-00956-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39877429/" rel="noopener">PMID 39877429</a></li><li id="ref-3"><span class="rt">A foundation machine learning potential with polarizable long-range interactions for materials modelling</span> <span class="rm">Gao R, Yam C, Mao J et al. · <em>Nature communications</em> · 2025.</span> <a href="https://doi.org/10.1038/s41467-025-65496-3" rel="noopener">doi:10.1038/s41467-025-65496-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41290660/" rel="noopener">PMID 41290660</a></li><li id="ref-4"><span class="rt">Chemical intuition on bond-dissociation energies as an emergent ability of universal machine-learning interatomic potentials</span> <span class="rm">Hattori S, Shimamura K, Nomura KI et al. · <em>Nature communications</em> · 2026.</span> <a href="https://doi.org/10.1038/s41467-026-74919-8" rel="noopener">doi:10.1038/s41467-026-74919-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42393032/" rel="noopener">PMID 42393032</a></li><li id="ref-5"><span class="rt">Scaling deep learning for materials discovery</span> <span class="rm">Merchant A, Batzner S, Schoenholz SS et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06735-9" rel="noopener">doi:10.1038/s41586-023-06735-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38030720/" rel="noopener">PMID 38030720</a></li><li id="ref-6"><span class="rt">Foundation models for atomistic simulation of chemistry and materials</span> <span class="rm">Yuan EC, Liu Y, Chen J et al. · <em>Nature reviews. Chemistry</em> · 2026.</span> <a href="https://doi.org/10.1038/s41570-025-00793-5" rel="noopener">doi:10.1038/s41570-025-00793-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41673335/" rel="noopener">PMID 41673335</a></li><li id="ref-7"><span class="rt">External validation improves generalizability, replicability and reproducibility in predictive models for neuroimaging</span> <span class="rm">Rosenblatt M, Foster ML, Adkinson BD et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03115-9" rel="noopener">doi:10.1038/s41592-026-03115-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42203860/" rel="noopener">PMID 42203860</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>machine-learning interatomic potentials</span><span>benchmark validity</span><span>uncertainty quantification</span><span>molecular dynamics</span><span>materials discovery</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-41-51/index.html"><span class="no">MAT-41-51</span><span class="rt">Bioactivity foundation models&#x27; few-shot edge tracks ligand similarity to pretraining data</span></a><a class="f-mat" href="../MAT-41-47/index.html"><span class="no">MAT-41-47</span><span class="rt">Autonomous synthesis labs overstate success unless outcomes are judged by orthogonal methods</span></a><a class="f-mat" href="../MAT-41-45/index.html"><span class="no">MAT-41-45</span><span class="rt">Frontier LLM scores on scientific QA benchmarks decay with benchmark age, beyond item difficulty</span></a><a class="f-mat" href="../MAT-41-48/index.html"><span class="no">MAT-41-48</span><span class="rt">Citation-grounded literature synthesis collapses contested evidence into a single consensus claim</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-41-45/index.html"><span class="dir">← Previous</span><span class="ttl">Frontier LLM scores on scientific QA benchmarks decay with benchmark age, beyond item difficulty</span></a>
+      <a class="next" href="../MAT-41-47/index.html"><span class="dir">Next →</span><span class="ttl">Autonomous synthesis labs overstate success unless outcomes are judged by orthogonal methods</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

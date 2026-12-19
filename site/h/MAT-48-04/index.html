@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visuomotor Jacobian fields of soft robots drift with material wear; a slow state variable restores control · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Controllers learned by watching a soft robot assume its body responds the same way each time, but cycling, healing and fatigue change that response. If the drift is low-dimensional, tracking a slow material-state variable should preserve control accuracy after wear.">
+<meta property="og:title" content="Visuomotor Jacobian fields of soft robots drift with material wear; a slow state variable restores control · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-04/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-04</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Visuomotor Jacobian fields of soft robots drift with material wear; a slow state variable restores control</h1>
+      <p class="lede">Controllers learned by watching a soft robot assume its body responds the same way each time, but cycling, healing and fatigue change that response. If the drift is low-dimensional, tracking a slow material-state variable should preserve control accuracy after wear.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Vision-based self-models let a camera and a neural network control soft, multi-material robots without knowing their physics. Their hidden assumption is stationarity: a body that softens, heals or creeps under load no longer matches the learned model, and the failure appears as a sudden loss of accuracy rather than as a diagnosable fault. If material drift is a low-dimensional, observable process, it can be treated as a hidden state, so soft robots keep calibrated controllers for many more cycles and use control residuals as a health signal. That would join soft-robot control with structural fatigue management, which today are separate fields.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-04</span>In soft robots under cyclic actuation, the visuomotor Jacobian field drifts over cycles along a low-dimensional manifold (one or two slow material-state variables shared across poses) readable from prediction residuals; a controller augmented with this latent keeps its pre-drift accuracy after wear, while a stationary Jacobian model degrades progressively and its residual predicts remaining life.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Deep networks can map a single camera&#x27;s video of a robot to its visuomotor Jacobian field, the sensitivity of every visible point to every actuator, and thereby control manipulators with different materials and actuation from only random commands <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The same idea, applied at the contact, estimates force from the elastic deformation of a compliant hand seen by a wrist camera <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. These methods make soft hardware controllable without a physics model, but they assume the body–actuator map is fixed; the original authors note that biologically inspired robots may change their material properties with use <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. There are three known sources of such change: viscoelastic creep and hysteresis during actuation, cyclic fatigue with threshold-governed crack growth <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, and repair events that restore strength locally in healable elastomers <a class="cite" href="#ref-6" data-ref="ref-6">6</a> or isolate damage in dielectric elastomer actuators <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Meanwhile, legged robots already adapt control online by inferring latent terrain properties from interaction <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, and strain sensors can survive 100,000 cycles <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. The new step is to treat the body as one of those unknown environments: to co-estimate a slow material state alongside pose. Confirm by measuring the Jacobian field of a soft actuator at intervals through thousands of cycles, asking whether its drift lies on a low-dimensional manifold, and whether the residual predicts the remaining cycles to failure.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Model-free control of soft bodies from video</span></summary><div class="ev-body"><div class="prose"><p>The visuomotor Jacobian field is learned by deep networks from a single camera by observing the execution of random commands, without expert intervention, and recovers the causal dynamic structure of each robot; it allowed accurate closed-loop control of manipulators differing in actuation, materials, fabrication and cost <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The authors list the absence of sensing and the possibility that material properties change with use as open challenges <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. A related vision-based estimator predicts contact force from the elastic deformation of a compliant hand using a wrist camera <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and likewise reads the body&#x27;s instantaneous state as a proxy for force.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Three mechanisms that move the body&#x27;s map</span></summary><div class="ev-body"><div class="prose"><p>Viscoelastic polymers such as the carboxyl polyurethane dielectric elastomer of <a class="cite" href="#ref-6" data-ref="ref-6">6</a> are dissipative and healable: near-infrared heating heals it while retaining high toughness, and photothermal effects modulate its modulus, lowering the driving field. Cyclic crack growth in rubbers is governed by a fatigue threshold, raised from about 100 J m-2 in particle-reinforced rubber to about 1000 J m-2 by multiscale stress deconcentration <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Damage can also reset locally: dielectric elastomer actuators tolerate more than 100 punctures while keeping bandwidth above 400 Hz, and laser isolation recovers devices after breakdown <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Each is expected to change the sensitivity of deformation to actuator input.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Latent inference already exists in adjacent systems</span></summary><div class="ev-body"><div class="prose"><p>A reinforcement-learning controller for a quadruped on deformable terrain implicitly identified terrain properties while feeling the terrain and used the identified parameters to boost locomotion, running at 3.03 m s-1 on soft beach sand <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Crack-array strain sensors remained responsive after 100,000 intermittent loading cycles and at 0–23 Hz, supporting trajectory prediction with under 4% error on an origami robot <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Together these show that online latent identification and long-lived sensing are each feasible; combining them to track the robot&#x27;s own material state is what has not been done.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>A camera sees only visible surface points; internal creep of an actuator hidden inside the body may not project onto the Jacobian field, so drift could be underestimated.</li><li>Apparent drift may come from camera pose or lighting changes rather than the material; use fixed cameras and randomised commanded sequences.</li><li>Training data collected by random commands at the start may not excite the poses where drift matters most, so the latent may fail to extrapolate.</li><li>If wear is dominated by rare discrete events (puncture, tear, repair [6,7]) rather than continuous creep, a slow continuous latent will mispredict abrupt changes.</li><li>Low-dimensional drift in a single actuator may not generalise across actuators or materials, since fatigue thresholds depend on network architecture [4].</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does the residual of a learned Jacobian field predict remaining cycles to failure better than actuator current or temperature?</li><li>How many latent dimensions are needed to span drift across creep, healing and puncture-repair events?</li><li>Can a controller trained on an aged robot be transferred to a new one by inverting the inferred material-state map?</li><li>Would an explicit fatigue-threshold model [4] combined with the learned field outperform a purely data-driven latent?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Video and command logs accompanying the Jacobian-field study [1] and the compliant-hand force estimator [2] where released</span></li><li><span>Cycling data of crack-array strain sensors [3] (100,000-cycle recordings) if released</span></li><li><span>New dataset to be shared: multi-hour video, command and force logs of soft actuators from pristine state to failure</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-2"><span class="rt">Forces for free: Vision-based contact force estimation with a compliant hand</span> <span class="rm">Zhu Y, Hao M, Zhu X et al. · <em>Science robotics</em> · 2025.</span> <a href="https://doi.org/10.1126/scirobotics.adq5046" rel="noopener">doi:10.1126/scirobotics.adq5046</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40561044/" rel="noopener">PMID 40561044</a></li><li id="ref-3"><span class="rt">Computational design of ultra-robust strain sensors for soft robot perception and autonomy</span> <span class="rm">Yang H, Ding S, Wang J et al. · <em>Nature communications</em> · 2024.</span> <a href="https://doi.org/10.1038/s41467-024-45786-y" rel="noopener">doi:10.1038/s41467-024-45786-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38388467/" rel="noopener">PMID 38388467</a></li><li id="ref-4"><span class="rt">Multiscale stress deconcentration amplifies fatigue resistance of rubber</span> <span class="rm">Steck J, Kim J, Kutsovsky Y et al. · <em>Nature</em> · 2023.</span> <a href="https://doi.org/10.1038/s41586-023-06782-2" rel="noopener">doi:10.1038/s41586-023-06782-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38092910/" rel="noopener">PMID 38092910</a></li><li id="ref-5"><span class="rt">Learning quadrupedal locomotion on deformable terrain</span> <span class="rm">Choi S, Ji G, Park J et al. · <em>Science robotics</em> · 2023.</span> <a href="https://doi.org/10.1126/scirobotics.ade2256" rel="noopener">doi:10.1126/scirobotics.ade2256</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36696473/" rel="noopener">PMID 36696473</a></li><li id="ref-6"><span class="rt">Photothermal modulated dielectric elastomer actuator for resilient soft robots</span> <span class="rm">Tan MWM, Bark H, Thangavel G et al. · <em>Nature communications</em> · 2022.</span> <a href="https://doi.org/10.1038/s41467-022-34301-w" rel="noopener">doi:10.1038/s41467-022-34301-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36351948/" rel="noopener">PMID 36351948</a></li><li id="ref-7"><span class="rt">Laser-assisted failure recovery for dielectric elastomer actuators in aerial robots</span> <span class="rm">Kim S, Hsiao YH, Lee Y et al. · <em>Science robotics</em> · 2023.</span> <a href="https://doi.org/10.1126/scirobotics.adf4278" rel="noopener">doi:10.1126/scirobotics.adf4278</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36921017/" rel="noopener">PMID 36921017</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>soft robotics</span><span>robot learning</span><span>visuomotor control</span><span>fatigue</span><span>self-model</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-01/index.html"><span class="no">MAT-48-01</span><span class="rt">Healed zones in self-healing soft actuators recover strength before fatigue threshold, setting lifetime</span></a><a class="f-mat" href="../MAT-48-03/index.html"><span class="no">MAT-48-03</span><span class="rt">Soft-body computing peaks when viscoelastic relaxation time matches the task timescale</span></a><a class="f-mat" href="../MAT-48-05/index.html"><span class="no">MAT-48-05</span><span class="rt">Non-reciprocal shear-jammed soft solids turn a single reciprocal actuator into directed locomotion</span></a><a class="f-mat" href="../MAT-48-06/index.html"><span class="no">MAT-48-06</span><span class="rt">Endovascular cilia robots that restore wall shear stress should reprogram endothelium, not only clear clot</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-03/index.html"><span class="dir">← Previous</span><span class="ttl">Soft-body computing peaks when viscoelastic relaxation time matches the task timescale</span></a>
+      <a class="next" href="../MAT-48-05/index.html"><span class="dir">Next →</span><span class="ttl">Non-reciprocal shear-jammed soft solids turn a single reciprocal actuator into directed locomotion</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

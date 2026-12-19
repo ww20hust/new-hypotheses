@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="A model-free robot has beaten elite table-tennis players, while model-based learning let ultrasound microrobots adapt from little data. What decides should be whether physics drifts: reactive policies work while contact dynamics stay stationary and fail once friction or viscosity drifts slowly and u">
+<meta property="og:title" content="Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-26/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-26</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Hard to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Model-free policies hold only while contact dynamics are stationary; slow hidden drift breaks them</h1>
+      <p class="lede">A model-free robot has beaten elite table-tennis players, while model-based learning let ultrasound microrobots adapt from little data. What decides should be whether physics drifts: reactive policies work while contact dynamics stay stationary and fail once friction or viscosity drifts slowly and unobservably.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Embodied AI needs to know when scaling reactive policies is enough and when a robot must model its own physics. If the boundary is set by the rate of hidden drift rather than by task difficulty, it predicts which deployments (factory manipulators, table tennis, microrobots in flowing blood, surgical tools in perfused tissue) can rely on simulation-trained model-free control and which require online system identification. It also turns a broad neuroscience distinction, model-free versus model-based control, into an engineering design rule.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-26</span>Model-based control should beat model-free as hidden drift in task dynamics accelerates, not as tasks get harder: a model-free policy fits steady physics, so its performance falls steeply once slow, unobservable drift in friction, restitution or viscosity exceeds a task-specific rate, whereas a recurrent model-based policy updating its imagined dynamics online will degrade much less.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Two recent systems pull in opposite directions. Ace, an autonomous table-tennis robot, uses event-based vision, high-speed hardware and model-free reinforcement learning, and won several matches against elite and professional players, returning high-speed, high-spin shots <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. For ultrasound-driven microrobots, by contrast, model-based reinforcement learning in recurrent imagined environments reached 90% target-navigation success across channels within an hour of fine-tuning after simulated pretraining, generalised initially to 50% of new-environment tasks (over 90% after 30 more minutes) and worked in complex vasculatures under static and flow conditions <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p>
+<p>Neuroscience frames the distinction as model-free versus model-based control, with adaptive intelligence resting on continually updated world models <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In robotics the contrast is reactive policies versus learned predictive models: a visuomotor Jacobian field fitted from random commands recovers a robot&#x27;s causal dynamic structure and gives accurate closed-loop control <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, whereas a decade of robot learning has produced policies hard to inspect, correct or reuse <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. End-to-end model-free learning has dominated since deep networks showed representations can be learned directly from raw data <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>The decisive variable, we propose, is non-stationarity. A model-free policy compiles stationary dynamics into its weights and cannot infer a slowly drifting parameter; a model-based one can absorb the drift by online update. The decisive experiment injects slow hidden drift into a table-tennis robot, or the fluid around a microrobot, and times degradation with and without online system identification.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Model-free control at elite table tennis</span></summary><div class="ev-body"><div class="prose"><p>Ace is, to the authors&#x27; knowledge, the first real-world autonomous system competitive with elite human table-tennis players <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. It combines a high-speed perception system using event-based vision sensors with a control system based on model-free reinforcement learning and high-speed robot hardware. Evaluated in matches against elite and professional players under official competition rules, it achieved several victories and consistently returned high-speed, high-spin shots. The system demonstrates that a reactive, model-free policy can act at the edge of human reaction time in a task rich in contact dynamics, provided its training distribution covers the dynamics it meets <a class="cite" href="#ref-1" data-ref="ref-1">1</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Model-based learning from imagined environments at small scale</span></summary><div class="ev-body"><div class="prose"><p>For a non-invasive ultrasound-driven microrobot, model-based reinforcement learning with recurrent imagined environments was used to learn propulsion and navigation from images in data-scarce settings <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. After training in simulation, it reached a 90% success rate in target navigation across channels within an hour of fine-tuning, and in new environments it initially generalised in 50% of tasks, improving to over 90% with 30 minutes of further training. Real-time manipulation was shown in complex vasculatures under static and flow conditions <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The rapid within-hour and within-30-minute adaptation shows the value of an explicit, updatable internal model.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Adaptive biological intelligence and explicit learned models</span></summary><div class="ev-body"><div class="prose"><p>Animals continually adjust their actions in response to environmental feedback, and a neuroscience perspective defines adaptive intelligence as agents that learn online, generalise and rapidly adapt to changes in their environment <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. It reviews behavioural and neural foundations of adaptive biological intelligence and parallel progress in AI, and argues for brain-inspired algorithms that go beyond traditional AI <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In robots, an explicit local model of this kind is the visuomotor Jacobian field, which maps camera video to the sensitivity of 3D points to actuators, is trained from random commands and recovers causal dynamic structure <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. The boundary between model-free and model-based regimes is a biological question as much as an engineering one.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Policies that cannot be inspected or updated</span></summary><div class="ev-body"><div class="prose"><p>A review of robot learning observes that the field has spent a decade learning to act, yet what today&#x27;s policies learn is hard to inspect, correct or reuse, and it proposes that the next decade be spent learning to interact by exchanging knowledge through shared abstractions without retraining for every change <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. The paradigm traces to deep learning, in which multi-layer networks learn representations directly from raw data by backpropagation <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Reactive policies embody exactly the limitation the review identifies: the dynamics they have compiled cannot be queried or corrected when the world drifts, unlike a model that can be updated on the fly.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Table tennis varies from shot to shot, including spin; a critic may argue that Ace already tolerates non-stationarity, so the relevant distinction must be slow drift in a hidden parameter that cannot be inferred from the instantaneous observation, not mere variability.</li><li>A drift that degrades a model-free policy could often be repaired simply by periodic fine-tuning or domain randomisation over a wider range, which would blur the claimed boundary between model-free and model-based approaches.</li><li>Fluid flow around an ultrasound microrobot may be partly observable from images and ultrasound contrast, and steady flow conditions are stationary; the hypothesis concerns drift and needs a truly hidden, slowly changing parameter.</li><li>The threshold is task-specific and depends on loop rate, tolerance and observation noise, so showing a crossover for one robot and one parameter does not establish a general law.</li><li>Model-based policies also fail: if the drift is outside the family of dynamics their model can represent, online updating will not help, so the contrast could reflect model capacity rather than the presence of a model.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Inject a slow hidden drift in ball restitution or surface friction into a robot table-tennis platform, and viscosity or contrast changes into the microrobot flow system, and measure time-to-degradation for model-free and model-based controllers.</li><li>Compare a model-free policy with periodic fine-tuning against a recurrent model-based policy with within-episode update at equal data and intervention cost.</li><li>Test whether a model-free policy augmented with an online latent context estimator recovers most of the model-based advantage without an explicit predictive model.</li><li>Does the crossover drift rate scale with the ratio of control-loop rate to the slowest task-relevant dynamical time constant across table tennis, vasculature and manipulation?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Match and rally logs of the Ace table-tennis robot against elite and professional players [X09168]</span></li><li><span>Ultrasound-microrobot navigation data under static and flow conditions [T02493]</span></li><li><span>Random-command video and Jacobian field datasets for diverse robots [X10261]</span></li><li><span>Open X-Embodiment trajectories for testing online adaptation under injected dynamics drift</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Outplaying elite table tennis players with an autonomous robot</span> <span class="rm">Dürr P, El Gheche M, Maeda GJ et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10338-5" rel="noopener">doi:10.1038/s41586-026-10338-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42020866/" rel="noopener">PMID 42020866</a></li><li id="ref-2"><span class="rt">Model-based reinforcement learning for ultrasound-driven autonomous microrobots</span> <span class="rm">Medany M, Piglia L, Achenbach L et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01054-2" rel="noopener">doi:10.1038/s42256-025-01054-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40709099/" rel="noopener">PMID 40709099</a></li><li id="ref-3"><span class="rt">Leveraging insights from neuroscience to build adaptive artificial intelligence</span> <span class="rm">Mathis MW · <em>Nature neuroscience</em> · 2026.</span> <a href="https://doi.org/10.1038/s41593-025-02169-w" rel="noopener">doi:10.1038/s41593-025-02169-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41469445/" rel="noopener">PMID 41469445</a></li><li id="ref-4"><span class="rt">Controlling diverse robots by inferring Jacobian fields with deep networks</span> <span class="rm">Li SL, Zhang A, Chen B et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09170-0" rel="noopener">doi:10.1038/s41586-025-09170-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40562933/" rel="noopener">PMID 40562933</a></li><li id="ref-5"><span class="rt">Robot learning: From the decade of action to the decade of interaction</span> <span class="rm">Xu D, Zhu Y, Song S et al. · <em>Science robotics</em> · 2026.</span> <a href="https://doi.org/10.1126/scirobotics.aej9312" rel="noopener">doi:10.1126/scirobotics.aej9312</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43159454/" rel="noopener">PMID 43159454</a></li><li id="ref-6" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>embodied AI</span><span>reinforcement learning</span><span>model-based control</span><span>robot learning</span><span>non-stationarity</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-19/index.html"><span class="no">MAT-48-19</span><span class="rt">Embodied LLM planners need a learned body schema, not more parameters, to recover from physical surprises</span></a><a class="f-mat" href="../MAT-48-25/index.html"><span class="no">MAT-48-25</span><span class="rt">Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer</span></a><a class="f-mat" href="../MAT-48-27/index.html"><span class="no">MAT-48-27</span><span class="rt">Human-in-the-loop optima are path-dependent adaptation states, not stable user traits</span></a><a class="f-mat" href="../MAT-48-28/index.html"><span class="no">MAT-48-28</span><span class="rt">Tissue-modulus contrast, not visual appearance, bounds autonomous surgical policies</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-25/index.html"><span class="dir">← Previous</span><span class="ttl">Dimensionless gait numbers, not joint commands, are the shared abstraction for legged transfer</span></a>
+      <a class="next" href="../MAT-48-27/index.html"><span class="dir">Next →</span><span class="ttl">Human-in-the-loop optima are path-dependent adaptation states, not stable user traits</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-differenced perturbation trajectories transfer across cell lines better than static states · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Perturbation models are trained and scored on static expression levels, where cell-line-specific offsets dominate. Training and scoring on the time derivative of the response may strip away those static confounds, so that a model learned in one set of cell lines predicts unseen lines far better.">
+<meta property="og:title" content="Time-differenced perturbation trajectories transfer across cell lines better than static states · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-23/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-23</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Time-differenced perturbation trajectories transfer across cell lines better than static states</h1>
+      <p class="lede">Perturbation models are trained and scored on static expression levels, where cell-line-specific offsets dominate. Training and scoring on the time derivative of the response may strip away those static confounds, so that a model learned in one set of cell lines predicts unseen lines far better.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Virtual-cell models promise to predict how any cell will respond to a drug or genetic perturbation before experiment. Their main failure is moving to a new cellular context. If the transferable part of a perturbation response is its dynamics, then benchmarks that score static levels are measuring the wrong quantity, and the design of virtual-cell pretraining, data collection and challenges such as the Virtual Cell Challenge should shift toward time-resolved assays.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-23</span>A large part of the cross-cell-line error of perturbation-response models is a static, time-invariant offset of the kind captured by systematic variation. Models trained on the time derivative of time-resolved responses will generalise zero-shot to unseen cell lines better than models trained on abundance levels, especially for small-effect perturbations.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Perturbation-response models are usually trained on a single time point and evaluated by how close predicted profiles are to observed ones. Recent benchmarks show why this overstates progress. Across ten datasets spanning three technologies and five cell lines, Vinas Torne and colleagues found that methods struggle to generalise beyond systematic variation, the consistent transcriptional differences between perturbed and control cells arising from selection biases or confounders, and that common metrics reward it; predicting responses to unseen perturbations is substantially harder than standard metrics suggest <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. In a comparison of 13 methods and baselines on 25 datasets with 24 metrics, performance depended strongly on effect size, expression-level agreement was highest for small-effect perturbations that resemble controls, fine-tuned foundation models compressed variance and underestimated synergy, and no method consistently generalised across cell types <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Yet a model pretrained on more than 38 million temporal protein-abundance measurements from perturbed breast cancer cell lines learned transferable dynamical latent representations, predicted drug efficacy and synergy, and transferred to patient-derived organoids and clinical biopsies <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Benchmarks now test zero-shot prediction across independent cellular contexts and unseen cell lines <a class="cite" href="#ref-4" data-ref="ref-4">4,5</a>, and the field roadmap calls for multi-scale virtual cells <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. The new idea is that differencing over time acts as a common-mode filter: a static offset cancels, leaving the perturbation-specific trajectory. Re-scoring existing time-course data with derivative-based metrics is the decisive test.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Static confounds inflate perturbation benchmarks</span></summary><div class="ev-body"><div class="prose"><p>The Systema framework quantified systematic variation in ten datasets spanning three technologies and five cell lines: consistent transcriptional differences between perturbed and control cells that arise from selection biases or confounders. Common metrics are susceptible to these biases, which overestimates performance, and the framework shows that predicting responses to unseen perturbations is substantially harder than standard metrics suggest <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. A benchmark of 13 representative methods and baselines across 25 datasets and 24 metrics found that expression-level agreement was highest for small-effect perturbations resembling controls, and that fine-tuned foundation models compressed variance and underestimated synergistic effects in combinations <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Biological variation is context-bound</span></summary><div class="ev-body"><div class="prose"><p>Benchmarking 27 methods for single-cell perturbation response prediction across 29 datasets and six complementary metrics, including emerging foundation models, Wei and colleagues assessed generalisability across diverse and previously unseen cellular contexts and concluded that cellular context embedding is needed to improve it <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. The Virtual Cell Challenge 2026 will test zero-shot prediction across multiple independent cellular contexts using gene knockdown responses in a new dataset of unseen cell lines <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. The AI virtual cell roadmap likewise envisages multi-scale, multi-modal models of molecules, cells and tissues across diverse states <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Temporal trajectories carry transferable information</span></summary><div class="ev-body"><div class="prose"><p>ProteinTalks was pretrained on more than 38 million temporal protein-abundance measurements generated from systematically perturbed breast cancer cell lines. It learns transferable dynamical latent representations from temporal proteome trajectories and models how proteins respond conditionally to different perturbations. The model predicted drug efficacy and synergy, discovered new drug combinations, probed proteins associated with drug resistance, stratified patient responses and prioritised drug candidates for patient organoids, with robust transfer beyond cell lines to patient-derived organoids and clinical biopsies <a class="cite" href="#ref-3" data-ref="ref-3">3</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Temporal proteomics and static transcriptomics differ in molecule and timescale, so derivative transfer between them may not hold; matched time-resolved transcriptomic perturbation data are scarce.</li><li>Differencing amplifies measurement noise and can create apparent generalisation simply because derivative features are smaller and less variable; noise-matched controls are needed.</li><li>Systematic variation may itself be time-dependent, for example through growth-rate drift or stress kinetics, in which case differencing will not cancel it.</li><li>Response kinetics may differ between cell lines, so derivative profiles could misalign in time even when the underlying biology is conserved.</li><li>ProteinTalks was trained on breast cancer lines and its transfer to organoids or biopsies could reflect a shared oncogenic programme rather than generic temporal invariances.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Re-analyse public time-course Perturb-seq and drug-response datasets with matched level and derivative metrics and compare leave-one-cell-line-out transfer.</li><li>Subtract time-averaged control trajectories before fitting and test whether the systematic-variation component of predictions shrinks.</li><li>Ask which derivative features, early slope, peak time or sign of change, carry the cross-line signal.</li><li>Simulate a Virtual Cell Challenge submission that predicts only derivative profiles and reconstructs levels by integration, testing zero-shot accuracy on unseen lines.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Arc Institute Virtual Cell Challenge datasets: perturbation screens designed for zero-shot prediction.</span></li><li><span>scPerturb: harmonised single-cell perturbation datasets across cell types and modalities.</span></li><li><span>GEO: time-course Perturb-seq and drug-response studies for derivative-based reanalysis.</span></li><li><span>ProteomeXchange/PRIDE: temporal perturbation proteomics underlying the ProteinTalks resource.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation</span> <span class="rm">Viñas Torné R, Wiatrak M, Piran Z et al. · <em>Nature biotechnology</em> · 2026.</span> <a href="https://doi.org/10.1038/s41587-025-02777-8" rel="noopener">doi:10.1038/s41587-025-02777-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40854979/" rel="noopener">PMID 40854979</a></li><li id="ref-2"><span class="rt">A systematic comparison of single-cell perturbation response prediction models</span> <span class="rm">Li L, You Y, Fu Y et al. · <em>Science advances</em> · 2026.</span> <a href="https://doi.org/10.1126/sciadv.aed3414" rel="noopener">doi:10.1126/sciadv.aed3414</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42715312/" rel="noopener">PMID 42715312</a></li><li id="ref-3"><span class="rt">An operational perturbation proteomics-based virtual cell model</span> <span class="rm">Sun R, Qian L, Li Y et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-11001-9" rel="noopener">doi:10.1038/s41586-026-11001-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42717098/" rel="noopener">PMID 42717098</a></li><li id="ref-4"><span class="rt">Benchmarking algorithms for generalizable single-cell perturbation response prediction</span> <span class="rm">Wei Z, Wang Y, Gao Y et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-025-02980-0" rel="noopener">doi:10.1038/s41592-025-02980-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41381899/" rel="noopener">PMID 41381899</a></li><li id="ref-5"><span class="rt">Virtual Cell Challenge 2026: Benchmarking zero-shot generalization across cellular contexts</span> <span class="rm">Goodarzi H · <em>Cell</em> · 2026.</span> <a href="https://doi.org/10.1016/j.cell.2026.08.004" rel="noopener">doi:10.1016/j.cell.2026.08.004</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42648290/" rel="noopener">PMID 42648290</a></li><li id="ref-6"><span class="rt">How to build the virtual cell with artificial intelligence: Priorities and opportunities</span> <span class="rm">Bunne C, Roohani Y, Rosen Y et al. · <em>Cell</em> · 2024.</span> <a href="https://doi.org/10.1016/j.cell.2024.11.015" rel="noopener">doi:10.1016/j.cell.2024.11.015</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39672099/" rel="noopener">PMID 39672099</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>virtual cell</span><span>perturbation prediction</span><span>single-cell genomics</span><span>time-resolved proteomics</span><span>generalisation</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-24/index.html"><span class="no">MAT-42-24</span><span class="rt">Cross-cell-type transfer of perturbation effects is predictable from gene-regulatory module conservation</span></a><a class="f-mat" href="../MAT-42-22/index.html"><span class="no">MAT-42-22</span><span class="rt">Generative design must target two conformational states, not one, to yield ligand-responsive proteins</span></a><a class="f-mat" href="../MAT-42-25/index.html"><span class="no">MAT-42-25</span><span class="rt">Generative enhancer design needs cooperative element pairs, not single 200-bp elements</span></a><a class="f-mat" href="../MAT-42-21/index.html"><span class="no">MAT-42-21</span><span class="rt">Score-landscape margin, not sequence novelty, predicts experimental success of generative protein designs</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-22/index.html"><span class="dir">← Previous</span><span class="ttl">Generative design must target two conformational states, not one, to yield ligand-responsive proteins</span></a>
+      <a class="next" href="../MAT-42-24/index.html"><span class="dir">Next →</span><span class="ttl">Cross-cell-type transfer of perturbation effects is predictable from gene-regulatory module conservation</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clonal heritability bounds single-cell foundation-model perturbation prediction · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Single-cell foundation models predict how a cell will respond to a perturbation from its transcriptome alone. When a response depends on a heritable clone-level state, that prediction should fail in proportion to how heritable the state is; lineage-tree pretraining should repair it.">
+<meta property="og:title" content="Clonal heritability bounds single-cell foundation-model perturbation prediction · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MOL-19-38/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mol">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/molecular/single-cell-spatial-multiomics/index.html">Chapter: Single-cell, spatial and multi-omic atlases</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MOL-19-38</span><span class="pill field f-mol"><i class="d"></i>Molecular &amp; Cellular Life</span><span class="pill chapter f-mol"><i class="d"></i>Single-cell, spatial and multi-omic atlases</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Clonal heritability bounds single-cell foundation-model perturbation prediction</h1>
+      <p class="lede">Single-cell foundation models predict how a cell will respond to a perturbation from its transcriptome alone. When a response depends on a heritable clone-level state, that prediction should fail in proportion to how heritable the state is; lineage-tree pretraining should repair it.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Perturbation prediction is one of the flagship claims of single-cell foundation models and a proposed route to virtual CRISPR screens and patient-specific drug response. If prediction error tracks a measurable biological quantity, clonal heritability, the field gains a principled boundary for what expression-only models can do, a diagnostic for when to use lineage-barcoded data, and a specific training objective that could close the gap. It also clarifies when a static transcriptome can replace an experiment at all.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MOL-19-38</span>For perturbations whose outcome depends on a heritable clone-level state, zero-shot single-cell foundation-model predictions will be systematically wrong, with error rising with the measured clonal heritability of the responding state; adding a lineage-tree contrastive objective during pretraining will remove most of this error without enlarging the training corpus.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Single-cell foundation models such as scFoundation <a class="cite" href="#ref-1" data-ref="ref-1">1</a> are pretrained on tens of millions of dissociated transcriptomes and marketed for tasks that include single-cell perturbation prediction, with the Human Cell Atlas programme proposing such models as the end point of atlas construction <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. Scaling is not the bottleneck: 400 models pretrained on subsets of a 22.2 million-cell corpus and evaluated in 6,400 experiments plateau well below corpus size and show no clear data scaling laws <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and tokenizer design alone shifts cross-tissue, cross-species and reverse-perturbation generalisation <a class="cite" href="#ref-3" data-ref="ref-3">3</a>.</p>
+<p>All these models learn a state manifold: response is modelled as a function of the present transcriptome, the same premise as RNA velocity, which predicts future state over hours from spliced and unspliced mRNA <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. That premise ignores clonal heritability. Glioma cell states are measurably heritable along lineage trees, with hierarchical architecture in IDH-mutant glioma and plastic architecture in IDH-wild-type glioblastoma <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, and phylogenetic trait analysis shows strong heritability at the ends of the epithelial-to-mesenchymal spectrum but plasticity in intermediate states <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Deep Lineage reports that matched lineage-tracing data improve prediction of early fate bias <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. The new claim is that the residual error of expression-only models is not random but predictably structured by this heritability. The decisive observation is that transcriptionally matched cells from different clones respond differently to the same guide, in proportion to the heritable component of the response.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>What single-cell foundation models learn and predict</span></summary><div class="ev-body"><div class="prose"><p>scFoundation has 100 million parameters covering about 20,000 genes and was pretrained on over 50 million human single-cell transcriptomic profiles, reporting state-of-the-art performance in tasks including single-cell perturbation prediction and tissue drug-response prediction <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Yet performance plateaus once pretraining datasets are a fraction of current corpora, with no clear scaling law <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, and tokenizer design changes cross-tissue, cross-species, cross-gene-panel generalisation and reverse perturbation prediction <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Atlas-scale foundation models are promoted as maps connecting genotype causes to phenotype effects <a class="cite" href="#ref-9" data-ref="ref-9">9</a>, which makes the accuracy of perturbation prediction consequential.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Perturbation effects are noisy and context-dependent</span></summary><div class="ev-body"><div class="prose"><p>Using a model of the distribution of true differential-expression effects that accounts for estimation error, TRADE found that many effects missed by standard analyses emerge in aggregate: a typical gene perturbation affects an estimated 45 genes and a typical essential gene over 500, effects show only moderate consistency across cell types, and some perturbations change transcriptional responses qualitatively across dosage levels <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Tokenizer choices also shift reverse perturbation prediction <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Deep Lineage, a deep-learning method for time-series single-cell RNA sequencing with matched lineage tracing, predicts early cell-fate biases and expression profiles within a clone better than existing methods, indicating that lineage labels carry information the transcriptome alone does not <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Heritability of cell states is measurable along lineage trees</span></summary><div class="ev-body"><div class="prose"><p>In diffuse gliomas, single-cell multi-omics integrating DNA methylation, transcriptome and genotype in the same cells measured cell-state heritability and transition dynamics on high-resolution lineage trees, revealing heritable malignant states with hierarchical state architecture in IDH-mutant glioma versus plastic architecture in IDH-wild-type glioblastoma <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. PATH quantified heritability versus plasticity from single-cell lineage-tracing data and found heritability at the ends of the epithelial-to-mesenchymal spectrum with higher plasticity at intermediate states, bidirectional stem-like to mesenchymal-like transitions through an astrocyte-like intermediary in glioblastoma, and heritable B-cell differentiation states linked to genetic drivers in B-cell acute lymphoblastic leukaemia <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>The state-as-fate premise</span></summary><div class="ev-body"><div class="prose"><p>RNA velocity estimates the time derivative of gene expression from unspliced and spliced mRNA and predicts the future state of individual cells on a timescale of hours, validated in the neural-crest lineage <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Foundation-model perturbation prediction inherits this premise: that a cell&#x27;s next state is a function of its current expression vector. The hypothesis is that the premise fails exactly where the state is clonally heritable, because clone identity is not recoverable from a snapshot transcriptome, and that lineage trees provide the missing conditioning variable.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Zero-shot perturbation prediction is already weak, so error may be near ceiling for reasons unrelated to heritability and correlations with heritability could be confounded by perturbation class or baseline expression.</li><li>Heritability estimates [6,7] come from tumours and mouse models; healthy-tissue Perturb-seq datasets with matched lineage labels are scarce and may not span the same range of heritability.</li><li>Foundation models may recover clone identity indirectly from correlated expression programmes such as cell-cycle or stress signatures, so the predicted error may not appear unless cells are matched on those programmes.</li><li>A lineage-contrastive objective needs paired lineage trees at pretraining scale; gains on small lineage-annotated screens may not survive scaling.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does zero-shot prediction error of scFoundation and comparable models correlate with PATH-style heritability estimates across perturbations in the same screen?</li><li>Can lineage labels recorded in the same cells (for example by CRISPR recording or epimutation barcodes) be added as an auxiliary contrastive task to a small pretrained model, and does this close the heritability-dependent error gap?</li><li>Do transcriptionally matched cells from different clones show different responses to the same guide, and is the between-clone variance predicted by lineage distance?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Perturb-seq datasets re-analysed with TRADE (G01181), with sgRNA assignments per cell.</span></li><li><span>Single-cell perturbation benchmarks used for scFoundation perturbation prediction (T03152).</span></li><li><span>Public datasets pairing lineage recording with single-cell transcriptomes, as used by Deep Lineage and CRISPR lineage-tracing benchmarks (T00020, T00374).</span></li><li><span>Human Cell Atlas pretraining corpora used to train scaled single-cell foundation models (T02723, X11109).</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Large-scale foundation model on single-cell transcriptomics</span> <span class="rm">Hao M, Gong J, Zeng X et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-024-02305-7" rel="noopener">doi:10.1038/s41592-024-02305-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38844628/" rel="noopener">PMID 38844628</a></li><li id="ref-2"><span class="rt">Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance</span> <span class="rm">DenAdel A, Hughes M, Thoutam A et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03120-y" rel="noopener">doi:10.1038/s41592-026-03120-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42265208/" rel="noopener">PMID 42265208</a></li><li id="ref-3"><span class="rt">Heimdall: Disentangling tokenizer design in single-cell foundation models</span> <span class="rm">Haber E, Alam S, Ho N et al. · <em>Cell genomics</em> · 2026.</span> <a href="https://doi.org/10.1016/j.xgen.2026.101458" rel="noopener">doi:10.1016/j.xgen.2026.101458</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43172223/" rel="noopener">PMID 43172223</a></li><li id="ref-4"><span class="rt">Transcriptome-wide analysis of differential expression in perturbation atlases</span> <span class="rm">Nadig A, Replogle JM, Pogson AN et al. · <em>Nature genetics</em> · 2025.</span> <a href="https://doi.org/10.1038/s41588-025-02169-3" rel="noopener">doi:10.1038/s41588-025-02169-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40259084/" rel="noopener">PMID 40259084</a></li><li id="ref-5"><span class="rt">Deep Lineage: Single-cell lineage tracing and fate inference using deep learning</span> <span class="rm">Sadria M, Zhang A, Lai HG et al. · <em>Cell systems</em> · 2026.</span> <a href="https://doi.org/10.1016/j.cels.2026.101759" rel="noopener">doi:10.1016/j.cels.2026.101759</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42950828/" rel="noopener">PMID 42950828</a></li><li id="ref-6"><span class="rt">Epigenetic encoding, heritability and plasticity of glioma transcriptional cell states</span> <span class="rm">Chaligne R, Gaiti F, Silverbush D et al. · <em>Nature genetics</em> · 2021.</span> <a href="https://doi.org/10.1038/s41588-021-00927-7" rel="noopener">doi:10.1038/s41588-021-00927-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34594037/" rel="noopener">PMID 34594037</a></li><li id="ref-7"><span class="rt">Defining heritability, plasticity, and transition dynamics of cellular phenotypes in somatic evolution</span> <span class="rm">Schiffman JS, D&#x27;Avino AR, Prieto T et al. · <em>Nature genetics</em> · 2024.</span> <a href="https://doi.org/10.1038/s41588-024-01920-6" rel="noopener">doi:10.1038/s41588-024-01920-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39317739/" rel="noopener">PMID 39317739</a></li><li id="ref-8" class="classic"><span class="rt">RNA velocity of single cells.</span> <span class="rm">La Manno G, Soldatov R, Zeisel A et al. · <em>Nature</em> · 2018.</span> <a href="https://doi.org/10.1038/s41586-018-0414-6" rel="noopener">doi:10.1038/s41586-018-0414-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30089906/" rel="noopener">PMID 30089906</a></li><li id="ref-9"><span class="rt">The Human Cell Atlas from a cell census to a unified foundation model</span> <span class="rm">Rood JE, Wynne S, Robson L et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-024-08338-4" rel="noopener">doi:10.1038/s41586-024-08338-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39566552/" rel="noopener">PMID 39566552</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>foundation models</span><span>perturbation prediction</span><span>lineage tracing</span><span>heritability</span><span>transfer learning</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mol" href="../MOL-19-39/index.html"><span class="no">MOL-19-39</span><span class="rt">Pre-existing clonal bias, not the perturbation, drives single-cell CRISPR lineage output</span></a><a class="f-mol" href="../MOL-19-41/index.html"><span class="no">MOL-19-41</span><span class="rt">Malignant cell-state heritability is a property of the spatial niche, not of the clone</span></a><a class="f-mol" href="../MOL-19-37/index.html"><span class="no">MOL-19-37</span><span class="rt">Human HSC lineage bias is inherited through PRC2-target epimutations that DNMT3A erodes</span></a><a class="f-mol" href="../MOL-19-40/index.html"><span class="no">MOL-19-40</span><span class="rt">Spatial division coupling, not intrinsic fitness, explains many dominant clones in epithelia</span></a></div></div>
+    <div class="pn">
+      <a href="../MOL-19-37/index.html"><span class="dir">← Previous</span><span class="ttl">Human HSC lineage bias is inherited through PRC2-target epimutations that DNMT3A erodes</span></a>
+      <a class="next" href="../MOL-19-39/index.html"><span class="dir">Next →</span><span class="ttl">Pre-existing clonal bias, not the perturbation, drives single-cell CRISPR lineage output</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

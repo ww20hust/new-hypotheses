@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error-mitigation sample costs track learnable noise parameters, not the worst-case bound · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Worst-case analysis says undoing noise needs superpolynomially many samples even at shallow depth, assuming the channel is largely unknown. For physically structured noise whose few parameters are fixed by characterisation, sample cost should grow only polynomially with system size until noise scram">
+<meta property="og:title" content="Error-mitigation sample costs track learnable noise parameters, not the worst-case bound · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-45-14/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/quantum-photonics-computing/index.html">Chapter: Quantum, photonics and condensed matter</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-45-14</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Quantum, photonics and condensed matter</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Error-mitigation sample costs track learnable noise parameters, not the worst-case bound</h1>
+      <p class="lede">Worst-case analysis says undoing noise needs superpolynomially many samples even at shallow depth, assuming the channel is largely unknown. For physically structured noise whose few parameters are fixed by characterisation, sample cost should grow only polynomially with system size until noise scrambles the circuit.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Early fault-tolerant devices will mix error mitigation, error detection and full correction, and resource estimates that rely on worst-case bounds may dismiss mitigation too early or trust it too long. A criterion separating the structured, learnable noise that experimenters have from the adversarial channels of the lower bound would turn that bound into a design rule and mark the point where upgrading to a code becomes unavoidable.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-45-14</span>For noise generated by a sparse set of local Lindblad generators whose parameters are measured by characterisation, the sample overhead of error mitigation grows polynomially in qubit number and depth up to a scrambling depth set by the channel&#x27;s operator spreading. The superpolynomial worst-case cost of the general bound is approached only when the number of independent unknown noise parameters grows with circuit volume, so the gap between bound and practice is set by noise parameter count rather than by qubit count.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Error mitigation promises to reduce noise on near-term devices without the overhead of fault tolerance, but a bound relates it to statistical inference: even at shallow depths comparable to current experiments a superpolynomial number of samples is needed in the worst case to estimate expectation values of noiseless observables, noise-induced scrambling can kick in at exponentially smaller depths than previously thought, and the same noise constrains kernel estimation in quantum machine learning <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. In parallel, full error correction has crossed threshold: a distance-7 surface-code memory reaches 0.143% ± 0.003% per cycle with Λ = 2.14 ± 0.02 per two units of distance <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, error detection with post-selection on trapped ions gives 11× to 800× logical error reduction relative to physical circuit baselines <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and exponential suppression of bit or phase errors was demonstrated with repetition codes from 5 to 21 qubits <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Low-density parity-check memories were shown to tolerate a 0.7% circuit-level error threshold at far lower qubit overhead than the surface code <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p>
+<p>What is new: the bound is worst case over channels. Real device noise is close to a sparse Markovian Pauli channel whose rates can be measured by repeated characterisation; learned decoders, for instance, adapt to an unknown error distribution with a limited budget of experimental samples <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. If the sample cost of mitigation is governed by the number of independent learnable noise parameters instead of by Hilbert-space dimension, sample-efficient mitigation holds for hardware with few parameters per qubit and few layers of generator, while the worst-case bound is recovered for high-entropy circuits. The hypothesis is testable by constructing channel families with controlled parameter counts, running one fixed mitigation protocol, and measuring how sample cost scales with system size and depth. Confirmation would be polynomial scaling up to a depth where operator spreading delocalises the noise parameters, and a superpolynomial crossover beyond it.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>A superpolynomial worst-case bound on mitigation</span></summary><div class="ev-body"><div class="prose"><p>A framework that captures large classes of current error-mitigation schemes relates error mitigation to a statistical inference problem and shows that, even at shallow circuit depths comparable to present experiments, a superpolynomial number of samples is needed in the worst case to estimate expectation values of noiseless observables. The construction implies that scrambling due to noise can kick in at exponentially smaller depths than previously thought, and that noise also constrains kernel estimation in quantum machine learning <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The quantifier is the worst case over noise channels.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Full correction has crossed threshold, raising the stakes</span></summary><div class="ev-body"><div class="prose"><p>A distance-7 surface-code memory on 101 qubits reaches 0.143% ± 0.003% error per cycle, with logical error suppressed by Λ = 2.14 ± 0.02 per two units of distance and a lifetime 2.4 ± 0.3 times that of its best physical qubit, decoded in real time over a million cycles <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. On trapped ions, error detection with post-selection on a 12-qubit Knill-type code and a 16-qubit tesseract colour code gave logical error improvements of 11× to 800× over physical circuit baselines <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Earlier repetition codes on 5 to 21 qubits reduced logical error per round more than 100-fold <a class="cite" href="#ref-5" data-ref="ref-5">5</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Noise parameters are learnable from limited data</span></summary><div class="ev-body"><div class="prose"><p>A recurrent transformer decoder outperforms established decoders on real-world surface-code data and on simulated noise with crosstalk and leakage up to distance 11; after training on approximate synthetic data, it adapts to the more complex, unknown experimental error distribution with a limited budget of experimental samples <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. If a learned model can capture the noise distribution from limited data to decoding accuracy, then the number of noise parameters is small and measurable, which is the premise of the structured-noise hypothesis.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Overhead gap between codes shows noise models matter</span></summary><div class="ev-body"><div class="prose"><p>Low-density parity-check codes were shown to achieve a 0.7% error threshold for the standard circuit-based noise model, on par with the surface code, and 12 logical qubits could be preserved for nearly one million syndrome cycles using 288 physical qubits at a physical error rate of 0.1%, where the surface code would need nearly 3,000 <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. That analysis assumes a specified circuit-level noise model whose parameters are known; how far real devices conform to such a model, and how learnable its parameters are, is exactly what an inference-based theory of mitigation must quantify.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>The worst-case bound may already be realised by physically plausible noise, for example local depolarising noise at a fixed rate, so structure does not soften it; the conjecture would then be false.</li><li>Learnability of noise parameters from characterisation data is an assumption: at high qubit numbers, parameter drift between calibration and computation could reintroduce the unknown-channel regime.</li><li>Error mitigation is a broad class; a structured-noise result for probabilistic error cancellation or zero-noise extrapolation may not transfer to subspace-expansion or learning-based schemes.</li><li>Polynomial scaling can still be infeasible: a quadratic or cubic overhead in system size becomes prohibitive for hundred-qubit circuits, so the practical crossover to codes may arrive long before the asymptotic one.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>For a fixed mitigation protocol on a chain of qubits with a parameterised local Pauli channel, how does sample cost scale with qubit number when the channel is learned versus treated as unknown?</li><li>Does the crossover depth to superpolynomial cost move with the correlation length or the number of generator layers of the noise?</li><li>Can a decoder-style learned model provide the noise parameters accurately enough to achieve the structured-noise scaling on real hardware?</li><li>Where do detection-plus-post-selection schemes [3] sit on the same sample-cost axis as mitigation?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Benchmark datasets for the surface-code transformer decoder [4]</span></li><li><span>Detection-event records from the below-threshold surface-code memory [2]</span></li><li><span>Channel families and simulation code underlying the mitigation bound [1] (published supplementary materials)</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Exponentially tighter bounds on limitations of quantum error mitigation</span> <span class="rm">Quek Y, Stilck França D, Khatri S et al. · <em>Nature physics</em> · 2024.</span> <a href="https://doi.org/10.1038/s41567-024-02536-7" rel="noopener">doi:10.1038/s41567-024-02536-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39416853/" rel="noopener">PMID 39416853</a></li><li id="ref-2"><span class="rt">Quantum error correction below the surface code threshold</span> <span class="rm"> · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-024-08449-y" rel="noopener">doi:10.1038/s41586-024-08449-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39653125/" rel="noopener">PMID 39653125</a></li><li id="ref-3"><span class="rt">Improved quantum processor logical error rates via correction and detection</span> <span class="rm">Paetznick A, Reichardt BW, Silva MPD et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10628-y" rel="noopener">doi:10.1038/s41586-026-10628-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42271021/" rel="noopener">PMID 42271021</a></li><li id="ref-4"><span class="rt">Learning high-accuracy error decoding for quantum processors</span> <span class="rm">Bausch J, Senior AW, Heras FJH et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-08148-8" rel="noopener">doi:10.1038/s41586-024-08148-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39567694/" rel="noopener">PMID 39567694</a></li><li id="ref-5"><span class="rt">Exponential suppression of bit or phase errors with cyclic error correction</span> <span class="rm"> · <em>Nature</em> · 2021.</span> <a href="https://doi.org/10.1038/s41586-021-03588-y" rel="noopener">doi:10.1038/s41586-021-03588-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34262210/" rel="noopener">PMID 34262210</a></li><li id="ref-6"><span class="rt">High-threshold and low-overhead fault-tolerant quantum memory</span> <span class="rm">Bravyi S, Cross AW, Gambetta JM et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-07107-7" rel="noopener">doi:10.1038/s41586-024-07107-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38538939/" rel="noopener">PMID 38538939</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>quantum error mitigation</span><span>quantum error correction</span><span>statistical inference</span><span>noise learning</span><span>resource estimation</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-45-11/index.html"><span class="no">MAT-45-11</span><span class="rt">The colour-code suppression deficit is a decoding artefact that learned decoders remove</span></a><a class="f-mat" href="../MAT-45-15/index.html"><span class="no">MAT-45-15</span><span class="rt">A second, late decoding pass can rescue errors that real-time surface-code decoders mis-correct</span></a><a class="f-mat" href="../MAT-45-13/index.html"><span class="no">MAT-45-13</span><span class="rt">Phononic bandgaps that protect T1 turn two-level systems into long-lived dephasing fluctuators</span></a><a class="f-mat" href="../MAT-45-16/index.html"><span class="no">MAT-45-16</span><span class="rt">Shared optical control links turn independent qubit errors into module-wide common mode</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-45-13/index.html"><span class="dir">← Previous</span><span class="ttl">Phononic bandgaps that protect T1 turn two-level systems into long-lived dephasing fluctuators</span></a>
+      <a class="next" href="../MAT-45-15/index.html"><span class="dir">Next →</span><span class="ttl">A second, late decoding pass can rescue errors that real-time surface-code decoders mis-correct</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

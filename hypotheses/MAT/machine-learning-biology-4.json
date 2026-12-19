@@ -1,0 +1,631 @@
+{
+  "chapter": "machine-learning-biology",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MAT-42-28",
+      "refs": [
+        "T02482",
+        "X10902",
+        "T02512",
+        "X28550",
+        "X05282",
+        "T02506",
+        "X12599",
+        "P00612",
+        "K00054"
+      ],
+      "title": "Affinity models learn surface geometry, so shape-cluster splits, not sequence splits, expose leakage",
+      "card_short": "Shape-based leakage splits",
+      "card_text": "Structure-based affinity models may pass sequence-split benchmarks because they recognise recurring local surface geometries shared across folds. Partitioning data by 3D shape similarity, and restricting models to strictly local equivariant features, should predict true generalisation to new chemistry.",
+      "significance_if_true": "Structure-based scoring functions are central to virtual screening, and reports that their accuracy collapses once known leakage is removed leave it unclear whether the shortfall is an artefact or the ceiling of today's geometric architectures. If a large part of benchmark inflation is geometric rather than compositional, then sequence-based splits overstate progress in a way no sequence-based audit can reveal. The practical consequence is a different definition of honest test sets for geometric deep learning in drug discovery, and a testable architectural prediction: locality-preserving equivariant models are the ones that survive the honest split.",
+      "conjecture": "Because protein-surface fingerprints transfer across chemically unrelated ligands, much of the inflation of structure-based affinity benchmarks is geometric. Splitting PDBbind and CASF by local 3D surface-similarity clusters will lower top-model accuracy at least as much as PDBbind CleanSplit, and strictly local E(3)-equivariant models will lose least.",
+      "summary": "Structure-based affinity models are scored on CASF, and an audit showed that train-test leakage between PDBbind and CASF inflated their metrics: retraining top models on the structure-filtered PDBbind CleanSplit caused benchmark performance to drop substantially, whereas a sparse graph neural network with language-model transfer retained high accuracy [1]. At the same time geometric models are promoted for what they learn about surfaces: surface fingerprints trained only on proteins applied to drug-induced neosurfaces [2], 3D pocket graph networks outperformed sequence and 2D-graph kinase affinity models [3], and a rotation-equivariant atomic scorer learned from only 18 RNA structures won blind assessment challenges [4].\n\nThe proposal is that leakage in these benchmarks has a geometric component that sequence-identity filtering cannot remove: test pockets sharing local surface geometry with training pockets are recognised even at low sequence identity. Materials science supplies the template: strictly local equivariant potentials such as Allegro generalise out of distribution [5], and ablations of E(3)-equivariant potential designs probe out-of-domain accuracy [6]. Foldseek cluster groups hundreds of millions of AlphaFold database structures by shape, making shape-defined splits practical [7]. The hypothesis predicts that a shape-cluster split lowers accuracy of leading models at least as far as CleanSplit; that the per-complex drop tracks nearest-neighbour surface-fingerprint similarity to training data rather than sequence identity; and that strictly local equivariant models shrink the drop. If both splits produce the same model ranking, leakage is compositional rather than geometric.",
+      "evidence": [
+        {
+          "heading": "Leakage removal lowers reported accuracy",
+          "text": "An audit of binding-affinity benchmarks found that train-test data leakage between PDBbind and the CASF assessment sets had severely inflated reported metrics of deep-learning scoring functions. Retraining current top-performing models on PDBbind CleanSplit, a training set built with a structure-based filtering algorithm that removes leakage and internal redundancy, caused their benchmark performance to drop substantially. A graph neural network that uses sparse modelling of protein-ligand interactions and transfer learning from protein language models maintained high accuracy when trained on CleanSplit and generalised to strictly independent test sets [1]. The residual performance after leakage control is therefore architecture-dependent, which is the opening for a geometric explanation."
+        },
+        {
+          "heading": "Surface geometry is the unit of transfer",
+          "text": "Learned surface representations expose what geometric models key on. Protein surface fingerprints trained only on proteins could be applied to neosurfaces induced by small molecules, and designed binders against three drug-bound complexes (Bcl2-venetoclax, DB3-progesterone and PDF1-actinonin) showed high affinity and specificity [2]. For kinases, a graph neural network using 3D pocket and ligand structure representations outperformed sequence-based and 2D-graph models, with calibrated uncertainties [3]. Atomic Rotationally Equivariant Scorer (ARES) learned from only 18 known RNA structures without RNA-specific inputs and produced the best results in blind RNA structure-prediction challenges [4]. Recognition appears to live in reusable local 3D surface patterns."
+        },
+        {
+          "heading": "Materials science template: locality and equivariance",
+          "text": "Strictly local equivariant neural potentials transfer across chemical space. Allegro, which iterates tensor products of local equivariant representations without atom-centred message passing, improved on state-of-the-art architectures on QM9 and revMD17, generalised to out-of-distribution data and simulated 100 million atoms [5]. A unifying analysis of E(3)-equivariant atom-centred potentials probed in-domain and out-of-domain accuracy and smooth extrapolation far from training data, and a simplified body-ordered model retained benchmark accuracy [6]. At scale, Foldseek cluster groups the 214 million predicted structures of the AlphaFold database by structural alignment [7], so a split defined by local shape clusters rather than sequence families is now computable. Multi-layer representation learning from raw inputs [9] is what allows geometric models to key on such shapes."
+        },
+        {
+          "heading": "Extrapolation to new substrates is the weak point",
+          "text": "The regime where geometric models are weakest is chemical novelty. In a late-stage borylation platform built on geometric deep learning and high-throughput experimentation, yield prediction reached a mean absolute error of 4 to 5 percent and reactivity classification reached a balanced accuracy of 92 percent for novel reactions with known substrates, but only 67 percent for reactions with unknown substrates; regioselectivity reached an F-score of 67 percent. The model was applied to 23 commercial drug molecules [8]. A 28- to 33-point accuracy fall on unseen substrates illustrates how much of a geometric model's apparent skill depends on familiarity with the chemical space around the training set."
+        }
+      ],
+      "limitations": [
+        "A drop under shape-based splits could simply reflect harder test proteins, larger, more flexible or with fewer homologues, rather than geometric memorisation; splits must be matched for protein size, structure resolution and ligand properties.",
+        "For most PDB entries surface-fingerprint similarity may track sequence-family membership almost perfectly; the claim only matters if geometric near-duplicates survive standard sequence-identity clustering and remain detectable after CleanSplit.",
+        "Local equivariant potentials were developed for small molecules and materials; their apparent robustness may come from physics-based training data and energy conservation rather than from locality of the representation.",
+        "Affinity labels carry experimental noise from resolution, protonation and assay conditions, which caps achievable accuracy and can mask differences between splits."
+      ],
+      "followups": [
+        "Cluster all PDB protein-ligand complexes and AlphaFold database structures at the pocket and interface level, and check whether geometric near-duplicates cross the PDBbind CleanSplit boundary.",
+        "Train matched strictly local and message-passing equivariant architectures on shape-cluster splits and measure error as a function of nearest-neighbour geometric similarity to the training set.",
+        "Test whether per-complex error is predicted better by maximum surface-fingerprint similarity to any training complex than by sequence identity or ligand similarity."
+      ],
+      "data_sources": [
+        "PDBbind and the CASF assessment sets, with the PDBbind CleanSplit definition [1]: co-structures and affinity labels for re-splitting.",
+        "RCSB PDB: all protein-ligand co-structures for pocket-level surface clustering.",
+        "AlphaFold database: about 214 million predicted structures grouped by shape with Foldseek cluster [7].",
+        "QM9 and revMD17: molecular datasets used to compare local equivariant potentials [5]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "geometric deep learning",
+        "binding affinity",
+        "benchmark leakage",
+        "protein-ligand",
+        "equivariance"
+      ],
+      "bridge": "Materials science: Allegro local equivariant potentials → leakage-free affinity models",
+      "related": [
+        "MAT-42-29",
+        "MAT-42-30"
+      ]
+    },
+    {
+      "id": "MAT-42-29",
+      "refs": [
+        "X05212",
+        "T02482",
+        "T00141",
+        "T03438",
+        "T03266",
+        "M09596",
+        "X12420",
+        "T03375",
+        "K00127"
+      ],
+      "title": "Cryptic pockets account for the residual static-structure error of binding-site and affinity models",
+      "card_short": "Cryptic pockets break static scoring",
+      "card_text": "Most structure-based predictors read one static conformation. For the many proteins whose pockets open only transiently, part of the generalisation gap left after leakage control should be predictable a priori from pocket-opening propensity, and removable by scoring the predicted open state.",
+      "significance_if_true": "Structure-based prediction of binding sites and affinities is a pillar of drug discovery, and after leakage-free training its accuracy is known to be modest. If a large part of the remaining error is concentrated in proteins whose binding site exists only transiently, then the shortfall is not a generic model failure but a missing physical coordinate, conformational state. That would tell the field where effort pays: not uniformly better scoring functions, but ensembles for a predictable subset of targets, extending druggability to the many proteins whose ground-state structures show no pocket.",
+      "conjecture": "A large share of the residual error of leakage-free static-structure binding models comes from proteins with high cryptic-pocket propensity. For such proteins, conditioning site and affinity prediction on dynamically opened states will substantially reduce error relative to static inputs, whereas proteins predicted to lack cryptic pockets are already near the static ceiling.",
+      "summary": "Decades of scoring functions read a single structure. PocketMiner, a graph neural network trained to predict where pockets open in molecular dynamics simulations, identified cryptic pockets from single structures with a ROC-AUC of 0.87 on 39 experimentally confirmed cryptic-pocket proteins, more than 1,000-fold faster than existing methods, and predicted that over half of proteins thought to lack pockets by available structures probably contain cryptic pockets [1]. Independently, an audit showed that leakage between PDBbind and CASF had inflated affinity-model benchmarks, and that retraining on a structure-filtered split lowered performance substantially [2].\n\nStatic accuracy and conformational flexibility are also in tension elsewhere: models for binding interfaces lose accuracy when dynamics matter, and the dynamic transformer DynamicGT, trained on a 1-millisecond simulation dataset with generated conformations, improved prediction in flexible and disordered regions with substantially less data than leading static methods [3]. AlphaFold-type predictors return one structure rather than a distribution [4], and even high-confidence predictions differ from crystallographic maps in backbone, side chain and domain orientation [5]; nonglobular and dynamic proteins require ensembles [6]. Tools to deliver them exist: AlphaFold2 guided by sequence sub-clustering samples alternative states of metamorphic proteins [7], and neural motion models recover continuous conformational fields from cryo-EM images [8].\n\nThe synthesis is that the residual gap after leakage control is heterogeneous and predictable: targets with high cryptic-pocket propensity should carry a disproportionate share of static-model error. The test is a stratification rather than a new model: score each clean-benchmark target with a pocket-opening predictor, measure static-model error per target, and then re-score with opened coordinates from simulation or generative models. A positive interaction between propensity and static error, and its selective removal in the high-propensity stratum, confirms the hypothesis; no interaction falsifies it.",
+      "evidence": [
+        {
+          "heading": "Pocket-opening propensity is predictable from one structure",
+          "text": "A graph neural network trained on molecular dynamics simulations, PocketMiner, predicts where pockets are likely to open from a single protein structure. On a curated set of 39 experimentally confirmed cryptic pockets it reached a ROC-AUC of 0.87 while being more than 1,000-fold faster than existing methods, and applied across the human proteome it suggested that over half of proteins thought to lack pockets based on available structures likely contain cryptic pockets [1]. Cryptic-pocket propensity is therefore a per-protein score available at proteome scale before any affinity experiment is run."
+        },
+        {
+          "heading": "Leakage-free benchmarks still leave unexplained error",
+          "text": "Train-test data leakage between PDBbind and CASF had severely inflated the reported performance of deep-learning affinity models, and retraining top models on PDBbind CleanSplit lowered their benchmark performance substantially [2]. In parallel, static deep learning for binding interfaces is limited for disordered or flexible regions; a dynamics-aware cooperative graph transformer trained on a 1-millisecond MD dataset with AlphaFlow-generated conformations improved accuracy where flexibility matters while needing substantially less data than leading static approaches [3]. AlphaFold2 and its peers predict a single structure, not a structural distribution, which the authors identify as a central limitation for the next generation of methods [4]."
+        },
+        {
+          "heading": "Opened states are now computable and differ from ground states",
+          "text": "Even very high-confidence AlphaFold predictions can differ from experimental crystallographic maps globally in domain orientation and locally in backbone and side-chain conformation, and predictions omit ligands, modifications and environment [5]. For nonglobular and dynamic proteins, static snapshots are insufficient and conformational ensembles are required [6]. Sequence-sub-clustered AlphaFold2 (AF-Cluster) predicted alternative states of metamorphic proteins such as KaiB, with a cyanobacterial variant's alternative state confirmed by NMR and three designed mutations experimentally verified to flip KaiB [7]. 3DFlex recovered high-resolution density and explicit nonrigid motions from cryo-EM images of TRPV1, integrin and the SARS-CoV-2 spike [8], and cryoSPARC showed that unsupervised ab initio 3D classification can reveal unexpected structures without reference-map bias [9]. Opened coordinates are within reach."
+        }
+      ],
+      "limitations": [
+        "PocketMiner's propensity score is learned from MD simulations with a specific force field and may not reflect in-cell behaviour; it can also be confounded with protein size, disorder and generic flexibility.",
+        "Re-scoring with generated open conformers risks conformer shopping: picking whichever of several states scores best will inflate apparent affinity for every target, low-propensity ones included, unless the state choice is pre-registered per protein.",
+        "The residual gap after CleanSplit may be dominated by ligand-side novelty, assay and label noise, or crystallographic resolution rather than by pocket dynamics.",
+        "Ground-truth cryptic pockets are known for a biased subset of well-studied proteins such as kinases, GPCRs and channels, so the stratification may not hold genome-wide.",
+        "Cryptic pockets may be so abundant that nearly all proteins score high, leaving little variance in propensity to stratify on."
+      ],
+      "followups": [
+        "Stratify CASF and PDBbind CleanSplit targets by PocketMiner score and test whether static-model error rises monotonically with predicted pocket-opening propensity.",
+        "Re-score high-propensity targets with AF-Cluster, MD-derived or 3DFlex-informed opened states and check that gains appear only in that stratum.",
+        "Prospectively test predicted cryptic-pocket residues by fragment soaking in matched protein pairs chosen to differ in predicted propensity."
+      ],
+      "data_sources": [
+        "PDBbind CleanSplit and CASF-2016: leakage-free affinity and pose benchmarks [2].",
+        "Proteome-wide PocketMiner cryptic-pocket predictions [1].",
+        "RCSB PDB apo and holo pairs, including the 39 experimentally confirmed cryptic-pocket proteins [1].",
+        "EMDB and EMPIAR entries with continuous heterogeneity (TRPV1, integrin, SARS-CoV-2 spike, spliceosome) [8].",
+        "AlphaFold database: starting structures for open-state prediction."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "geometric deep learning",
+        "cryptic pockets",
+        "protein dynamics",
+        "binding affinity",
+        "conformational ensembles"
+      ],
+      "related": [
+        "MAT-42-28",
+        "MAT-42-35"
+      ]
+    },
+    {
+      "id": "MAT-42-30",
+      "refs": [
+        "X28550",
+        "P01694",
+        "T02921",
+        "X19647",
+        "T02506",
+        "X05282",
+        "P00612",
+        "X10902"
+      ],
+      "title": "Exact equivariance replaces training data only below a size threshold in molecular scoring",
+      "card_short": "Equivariance helps only when data are scarce",
+      "card_text": "Atomic scoring networks that build in exact rotation and translation symmetry learn from very few structures. Their advantage over rotation-augmented networks should shrink as training sets grow, so equivariance should matter for RNA, DNA origami and glycans but not for large protein-ligand affinity datasets.",
+      "significance_if_true": "Inductive bias is the main lever in low-data structural biology, yet exact symmetry is usually adopted as an article of faith rather than measured as a prior. If the equivariance premium can be expressed as an equivalent number of training examples and a threshold, practitioners would know when to pay the engineering cost of equivariant architectures and when the gain is modest. The law would predict which emergent biomolecular modalities, such as RNA tertiary structure, glycans, DNA origami or peptide-MHC complexes, gain most from symmetry-constrained models, and thus where to direct data generation.",
+      "conjecture": "The accuracy gain of exactly E(3)- or SO(3)-equivariant atomic scoring networks over rotation-augmented networks is a data-substitution effect: the premium decays predictably with training-set size, large for modalities with tens to hundreds of structures (RNA, DNA origami, subcellular shapes) and near zero once thousands of structures per class exist and distribution shift dominates.",
+      "summary": "The clearest success of geometric deep learning in a data-poor domain is ARES, an Atomic Rotationally Equivariant Scorer trained with only 18 known RNA structures; using atomic coordinates only and no RNA-specific information, it outperformed previous methods and consistently produced the best results in blind RNA structure-prediction challenges [1].\n\nOther small-structure domains face the same shortage: a DNA-origami graph neural network predicting three-dimensional shape added a physics-informed loss and an ensemble strategy for limited validated structures [2], and rotation-invariant point-cloud autoencoders learned compact representations of nucleoli and replication foci and profiled drug-induced changes [3]. Yet for RNA secondary structure, eFold, trained on new probing data plus more than 300,000 secondary structures, found that expanding database size alone is insufficient for cross-family generalisation, whereas greater structural diversity and complexity improved it [4].\n\nMaterials science offers the design: a unifying framework probed choices in E(3)-equivariant atom-centred potentials for in-domain, out-of-domain and far-extrapolation accuracy [5], and local equivariant potentials such as Allegro generalised out of distribution [6]. The hypothesis is that the equivariance premium, the accuracy gap between exactly equivariant and rotation-augmented networks at matched capacity, decreases with training-set size and vanishes above a modality-specific threshold. The prediction is a hierarchy: a large premium for RNA, DNA origami and subcellular shapes; a negligible premium for protein-ligand affinity datasets, where novelty of substrates dominates rather than sample efficiency [7,8].",
+      "evidence": [
+        {
+          "heading": "Exact equivariance can succeed on 18 structures",
+          "text": "ARES, the Atomic Rotationally Equivariant Scorer, was introduced as a machine learning approach to RNA 3D structure that makes no assumptions about RNA-defining characteristics and was trained with only 18 known RNA structures. Using atomic coordinates as its only input and no RNA-specific information, it substantially outperformed previous scoring methods and consistently produced the best results in community-wide blind RNA structure-prediction challenges [1]. Because non-equivariant deep networks typically need far more labels, this result suggests that exact rotational symmetry is acting as a strong data-substituting prior, although no matched augmented baseline was reported."
+        },
+        {
+          "heading": "Other small-data structure domains lean on priors",
+          "text": "A graph neural network predicted three-dimensional conformations of DNA origami assemblies, where experimentally validated data are scarce, by jointly minimising a data-driven and a physics-informed loss and using an ensemble to infer monomer shapes almost in real time [2]. Three-dimensional rotation-invariant autoencoders on point clouds produced orientation-independent, compact and interpretable representations of punctate structures such as DNA replication foci and polymorphic structures such as nucleoli, and profiled nucleolar changes after drug perturbations [3]. In RNA secondary structure, eFold trained on new probing-derived structures plus more than 300,000 others found that expanding database size alone is insufficient for cross-family generalisation, while adding structural diversity and complexity improved it [4]."
+        },
+        {
+          "heading": "Materials science gives the ablation design",
+          "text": "The design space of E(3)-equivariant atom-centred potentials was unified in a mathematical framework that casts atomic cluster expansion as one layer and a linearised NequIP as a sparse polynomial model, and an ablation probed in-domain accuracy, out-of-domain accuracy and smooth extrapolation far from training data [5]. Strictly local equivariant potentials (Allegro) improved on earlier architectures and generalised to out-of-distribution data [6]. These studies show that equivariance, locality and body order can be varied independently and measured as functions of training-set size, the experiment that molecular scoring has not run."
+        },
+        {
+          "heading": "At scale, distribution shift dominates",
+          "text": "In a platform combining geometric deep learning with high-throughput experimentation for late-stage borylation, yield prediction reached a mean absolute error of 4 to 5 percent [7]. Reactivity was classified with a balanced accuracy of 92 percent for novel reactions with known substrates but 67 percent for unknown substrates, and regioselectivity with an F-score of 67 percent [7]. Meanwhile, surface fingerprints trained only on protein surfaces applied to small-molecule-induced neosurfaces [8]. When large training sets are available, the binding constraint looks like transfer to new chemistry rather than sample efficiency."
+        }
+      ],
+      "limitations": [
+        "Equivariant and non-equivariant baselines typically differ in parameter count, depth and augmentation budget; unmatched capacity could masquerade as an equivariance premium.",
+        "Large ligand datasets contain mostly drug-like chemistry, so saturation may reflect chemical narrowness rather than abundance of data.",
+        "RNA and DNA origami datasets may remain permanently in the small-data regime, so the predicted threshold might be untestable for them without synthetic or simulated labels.",
+        "The eFold result concerns secondary-structure prediction from sequence, not 3D atomic scoring, and its lesson about diversity may not transfer to scoring functions."
+      ],
+      "followups": [
+        "Train pairs of equivariant and rotation-augmented networks with matched capacity on subsampled datasets (10 to 10,000 structures) for RNA, DNA origami, point-cloud shapes and protein-ligand affinity, and fit the decay of the accuracy gap.",
+        "Estimate an equivalence factor: how many extra training examples an augmented model needs to match an equivariant one at each data size.",
+        "Test whether the premium persists longest in tasks where the label is a geometric quantity, such as scoring or pose ranking, relative to property labels."
+      ],
+      "data_sources": [
+        "The 18-structure training set and blind RNA-prediction challenges used for ARES [1].",
+        "PDB RNA 3D structures and the secondary-structure database of eFold [4].",
+        "DNA origami conformation datasets used for the graph neural network [2].",
+        "3D point-cloud datasets of nucleoli and DNA replication foci [3].",
+        "PDBbind and CASF complexes for the large-data protein-ligand contrast."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "geometric deep learning",
+        "equivariance",
+        "low-data learning",
+        "RNA structure",
+        "molecular scoring"
+      ],
+      "bridge": "Materials science: E(3)-equivariant interatomic potentials → small-data molecular scoring",
+      "related": [
+        "MAT-42-28",
+        "MAT-42-29"
+      ]
+    },
+    {
+      "id": "MAT-42-31",
+      "refs": [
+        "X19995",
+        "T02809",
+        "M04409",
+        "M04406",
+        "T02723",
+        "X23078",
+        "N00891",
+        "T02921",
+        "X04359",
+        "T02455",
+        "T03229"
+      ],
+      "title": "3D cell geometry is the missing context variable for cross-cell-line perturbation prediction",
+      "card_short": "Cell shape as missing virtual-cell context",
+      "card_text": "Perturbation models trained on transcriptomes generalise poorly to unseen cell lines. The missing context may be structural: three-dimensional organelle and cell geometry, which cells themselves use as instructive information and which rotation-invariant geometric models can encode.",
+      "significance_if_true": "Virtual-cell models aim to predict drug and genetic responses in any human cell type before testing, and the gap between that promise and benchmark reality is the field's central obstacle. If cell identity is carried partly by geometry, imaging-based context descriptors, from label-free microscopy, Cell Painting or 3D organelle imaging, could complement or replace costly expression-based context embeddings. Morphology would then be promoted from a downstream readout to an upstream context variable, with direct consequences for preclinical-to-clinical extrapolation.",
+      "conjecture": "A substantial share of the failure of transcriptome-based perturbation models to generalise to unseen cell lines reflects context that transcriptomes do not encode: geometric cell and organelle morphology. Adding a rotation-invariant 3D shape embedding of unperturbed cells will raise zero-shot accuracy on unseen cell lines, with lowest baseline error where test-cell morphology is closest to training lines.",
+      "summary": "Deep models predicting single-cell perturbation responses have not delivered the cross-context generalisation virtual-cell programmes promise. A benchmark of 13 methods on 25 datasets found expression-level agreement highest for small-effect perturbations resembling controls, deep models compressing variance and underestimating synergy, and no method consistently generalising across cell types [1]. A benchmark of 27 methods on 29 datasets concluded that cellular context embeddings are needed [2], and the 2026 Virtual Cell Challenge tests zero-shot prediction in unseen cell lines [3]. State improved discrimination of perturbation effects by more than 30 percent and built cell embeddings from observational data on 167 million cells [4]. More cells alone do not close the gap: across 400 models trained on a 22.2 million-cell corpus, performance plateaued, with no clear scaling law [5].\n\nThe context variable may be structural. Interphase morphology of endothelial and other mesenchymal-like cells provides a geometric code that sets mitotic symmetry, fate-determinant partitioning and daughter state, recognised by Rab4-positive endosomes [6]. Topological analysis of microglia revealed brain-region- and sex-dependent morphological phenotypes [7], rotation-invariant point-cloud autoencoders learn compact representations of nucleoli and other organelles [8], Cell Painting of fibroblasts from 91 Parkinson's disease patients and matched controls separated LRRK2 and sporadic lines from controls (ROC-AUC 0.79) [9], and single-cell transcriptomic representations remain noise-limited at current signal-to-noise levels [10].\n\nThe hypothesis is that cross-line failure has a geometric component: baseline error on a held-out line should correlate with geometric distance between its unperturbed morphology and training lines, and a rotation-invariant shape embedding should remove part of that error in a model otherwise matched to State. Harmonised data in scPerturb, 44 datasets [11], make the test feasible.",
+      "evidence": [
+        {
+          "heading": "Benchmarks show weak cross-cell-line transfer",
+          "text": "A benchmark of 13 representative methods and baselines across 25 datasets and 24 metrics evaluated generalisation to unseen single-gene perturbations, combinatorial interactions and transfer across cell types. Expression-level agreement was highest for small-effect perturbations resembling controls, delta and differential-expression metrics improved with larger effects, fine-tuned foundation models compressed variance and underestimated synergy, and no method consistently generalised across cell types, where biological consistency dominated outcomes [1]. A separate benchmark of 27 methods across 29 datasets with six metrics concluded that cellular context embedding approaches are needed to improve generalisability [2]. The 2026 Virtual Cell Challenge makes zero-shot prediction in unseen cell lines its test [3]."
+        },
+        {
+          "heading": "Observational context embeddings already capture some signal",
+          "text": "State predicts perturbation effects across heterogeneous cell sets and improved discrimination of effects on large datasets by more than 30 percent. Its cell embeddings, trained on observational data from 167 million cells, enabled identification of strong perturbations in cellular contexts where no perturbations had been observed during training [4]. Brute-force scaling is not the answer: pretraining 400 models on a 22.2 million-cell corpus and running 6,400 evaluations showed performance plateaus at pretraining sizes that are a fraction of current corpora, unlike large language models [5]. Context must therefore be represented better, not merely observed more."
+        },
+        {
+          "heading": "Cells decode geometry as instruction",
+          "text": "In endothelial and other mesenchymal-like cells, single-cell morphometry showed that distinct morphological changes switch cells to an isomorphic mode of division that preserves pre-mitotic morphology; interphase morphology then acts as a geometric code defining mitotic symmetry, partitioning of fate determinants and daughter state, which Rab4-positive endosomes recognise [6]. In mouse brain, topological data analysis of microglia morphology mapped cue-dependent phenotypes across seven regions, with sexually dimorphic phenotypes that shift over disease trajectories in two neurodegeneration models [7]."
+        },
+        {
+          "heading": "Geometry is encodable and phenotypes are measurable at scale",
+          "text": "Three-dimensional rotation-invariant autoencoders on point clouds learned orientation-independent, compact representations of punctate structures such as replication foci and polymorphic structures such as nucleoli, and resolved nucleolar phenotypes after drug perturbations [8]. In primary fibroblasts from 91 Parkinson's disease patients and matched controls, a Cell Painting and deep-learning platform separated LRRK2 and sporadic Parkinson's lines from controls with an ROC-AUC of 0.79 (SD 0.08) [9]. At the same time, single-cell transcriptomic representation models remain noise-limited at current measurement signal-to-noise levels, whereas protein-sequence models tolerate sequencing error [10], favouring lower-noise context signals."
+        }
+      ],
+      "limitations": [
+        "Morphology in culture is sensitive to confluency, batch, staining and passage; it may simply be a proxy for lineage identity that good expression-based context embeddings already capture.",
+        "Morphology is downstream of cell state, and drugs themselves reshape cells, so an embedding must come from unperturbed baseline cells or the argument becomes circular.",
+        "Cell-line morphology can reflect aneuploidy or culture artefact rather than the causal context controlling a perturbation response.",
+        "Rich 3D organelle-shape data exist for few lines; most available profiling is 2D Cell Painting, which may lack the geometric information that matters.",
+        "The hypothesis could be trivially true because any extra feature improves prediction; it must be tested against a matched-capacity non-geometric context feature, such as baseline marker-gene expression."
+      ],
+      "followups": [
+        "Correlate the baseline error of State-like models on held-out lines with morphological distance from training lines measured by a rotation-invariant shape encoder.",
+        "Add a 3D point-cloud or Cell Painting shape embedding to a transcriptome-only perturbation model and measure zero-shot gain on unseen lines.",
+        "Compare isogenic lines matched in transcriptomic state but differing in morphology to separate morphological context from lineage."
+      ],
+      "data_sources": [
+        "scPerturb: 44 harmonised single-cell perturbation datasets [11].",
+        "The Parkinson's disease fibroblast Cell Painting image set (91 patients and controls) [9].",
+        "3D point-cloud datasets of nucleoli and DNA replication foci [8].",
+        "Observational single-cell atlases, such as the 167 million-cell corpus used to train State [4], for baseline embeddings.",
+        "Virtual Cell Challenge datasets of unseen cell lines (Arc Institute) [3]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "geometric deep learning",
+        "virtual cell",
+        "single-cell perturbation",
+        "cell morphology",
+        "context generalisation"
+      ],
+      "bridge": "Brain, Mind & Behaviour: morphOMICs topological morphology → cell-context embedding",
+      "related": [
+        "MAT-42-36"
+      ]
+    },
+    {
+      "id": "MAT-42-32",
+      "refs": [
+        "X10902",
+        "X09899",
+        "M00851",
+        "C10312",
+        "G00191",
+        "T02580",
+        "X08682",
+        "X07565",
+        "K00042"
+      ],
+      "title": "Drug-induced neosurfaces are a general geometric axis for drug repurposing",
+      "card_short": "Geometric neosurface repurposing",
+      "card_text": "A bound drug reshapes its pocket into a composite surface that can be designed to bind other proteins. If protein-only surface fingerprints score such neosurfaces genome-wide, every drug-protein co-structure becomes a candidate match for endogenous partners and a geometric route to molecular-glue-like repurposing.",
+      "significance_if_true": "Repurposing is still driven by serendipity and by statistical association in knowledge graphs or patient records, which neither explains mechanism nor proposes combinations. If drugs systematically create surfaces that other proteins can recognise, a purely geometric screen could reveal new mechanisms of action, including drug-induced proximity, allosteric modulation and interface masking, directly from structures. It would turn structural genomics and geometric deep learning into a repurposing engine in which every candidate comes with a structural hypothesis that can be tested.",
+      "conjecture": "Learned surface fingerprints trained only on protein surfaces apply to the neosurfaces of bound drugs. Screening drug-protein co-structures against the human surface proteome will identify, above chance and beyond knowledge-graph baselines, endogenous proteins that recognise a specific drug-bound surface, recovering known molecular-glue neo-substrates and predicting new ternary assemblies from geometry alone.",
+      "summary": "Molecular surface representations have become transferable. A geometric deep learning strategy built on learned molecular surface representations designed binders against neosurfaces of protein-drug complexes (Bcl2-venetoclax, DB3-progesterone, PDF1-actinonin), all with high affinity and accurate specificity; surface fingerprints previously trained only on proteins applied to neosurfaces induced by small molecules [1]. Geometric recognition also handles promiscuity: EZSpecificity, a cross-attention SE(3)-equivariant graph neural network, identified the single reactive substrate across eight halogenases and 78 substrates with 91.7 percent accuracy, against 58.3 percent for the previous state of the art [2].\n\nThe biological precedent is the molecular glue: a drug-like compound that induces an interaction between an E3 ubiquitin ligase and a target, causing ubiquitination and degradation, with several examples found serendipitously among preclinical and clinical compounds [3].\n\nCurrent computational repurposing ignores this geometry. TxGNN, a graph foundation model on a medical knowledge graph, improved zero-shot accuracy for indications by 49.2 percent and contraindications by 35.1 percent over eight methods across 17,080 diseases [4]; single-cell regulatory network analysis of psychiatric disorders proposed 220 drugs, 37 with evidence of transcriptional reversal [5]; claims-based trial emulation screened a coronary artery disease cohort of millions [6]; and a perturbation-proteomics virtual cell model predicts drug efficacy and synergy [7]. Yet omics-based drug-response models barely outperform a naive mean-effect baseline [8].\n\nThe hypothesis is that drug-induced neosurfaces are a screenable, geometry-defined property. Confirmation is recovery of documented drug-induced ternary complexes from geometry alone and a higher hit rate than ligand-similarity or knowledge-graph baselines on held-out drug-protein pairs.",
+      "evidence": [
+        {
+          "heading": "Surface fingerprints generalise to drug-made surfaces",
+          "text": "A computational strategy for designing proteins against neosurfaces, the surfaces arising from protein-ligand complexes, used geometric deep learning based on learned molecular surface representations. Designed binders against three drug-bound complexes, Bcl2-venetoclax, DB3-progesterone and PDF1-actinonin, all showed high affinities and accurate specificities assessed by mutagenesis and structural characterisation. Surface fingerprints previously trained only on proteins could be applied to neosurfaces induced by small molecules, a generalisability the authors describe as uncommon in deep learning [1]."
+        },
+        {
+          "heading": "Geometric recognition extends to promiscuous partners",
+          "text": "Substrate specificity of enzymes originates from the three-dimensional active-site structure, and many enzymes promiscuously act on substrates beyond those for which they evolved. EZSpecificity, a cross-attention SE(3)-equivariant graph neural network trained on a comprehensive enzyme-substrate interaction database, outperformed existing models on an unknown-substrate and unknown-enzyme database and on seven protein families. Experimentally, across eight halogenases and 78 substrates it identified the single reactive substrate with 91.7 percent accuracy versus 58.3 percent for the prior state-of-the-art model [2]. Geometry captures non-cognate recognition, not only evolved pairs."
+        },
+        {
+          "heading": "Molecular glues show drug-made surfaces are actionable",
+          "text": "Molecular glue degraders are small, drug-like compounds that induce interactions between an E3 ubiquitin ligase and a target, leading to ubiquitination and degradation; in recent years serendipitous discoveries revealed that some preclinical and clinical compounds already act in this way [3]. In a host-factor map, 26 of 29 SARS-CoV-2 proteins were expressed in human cells, yielding 332 high-confidence virus-human protein interactions and 66 druggable human proteins targeted by 69 compounds (29 FDA-approved, 12 in clinical trials and 28 preclinical), with antiviral activity for inhibitors of mRNA translation and regulators of sigma-1 and sigma-2 receptors [9]. Many drug effects are mediated through surfaces that are not the drug's nominal target."
+        },
+        {
+          "heading": "Association-based repurposing cannot see a new surface",
+          "text": "TxGNN ranks drugs for 17,080 diseases from a medical knowledge graph, improving zero-shot indication accuracy by 49.2 percent and contraindication accuracy by 35.1 percent over eight methods and explaining predictions by multi-hop paths [4]. On single-cell gene regulatory networks across psychiatric disorders, graph neural networks and network repurposing nominated 220 drugs, 37 supported by transcriptional reversal [5]; claims-based emulation screened a coronary artery disease cohort of millions [6]; and a temporal protein-abundance virtual cell model predicts efficacy and synergy [7]. However, unbiased evaluation shows deep drug-response models barely outperform a mean-effect baseline [8]. Association models exploit what is already connected; they cannot propose an interaction that exists only because a drug has reshaped a surface."
+        }
+      ],
+      "limitations": [
+        "Designing a binder proves a neosurface can be recognised, not that natural proteins do recognise it; the true prevalence of endogenous neosurface partners could be very low.",
+        "Crystal or predicted drug-bound conformations may not represent the drug-bound state in cells, and for low-molecular-weight drugs the drug atoms form only a small patch of the composite surface, so pose errors could dominate the fingerprint.",
+        "Genome-wide surface matches will be enriched for the protein's own homologues and binding partners, and for generic complementarity of charged patches; baselines must control for these.",
+        "The known number of molecular-glue cases is small, limiting reliable precision estimates; inactive analogues of the same drug are needed as matched negative controls.",
+        "Fingerprints were trained on protein surfaces only and validated on three drug-bound complexes [1]; transfer to arbitrary drug chemistries, including covalent and metal-containing drugs, is untested."
+      ],
+      "followups": [
+        "Build composite surface fingerprints for all PDB drug-protein complexes and screen them against human structures from the AlphaFold database, assessing recovery of documented drug-induced ternary complexes.",
+        "Test matched pairs of a drug and an inactive close analogue for distinct neosurface fingerprints and distinct predicted partners.",
+        "Prospectively test top neosurface candidates with cell-based proximity assays or ternary-complex structure prediction."
+      ],
+      "data_sources": [
+        "RCSB PDB: drug-protein co-structures for composite surface fingerprints.",
+        "AlphaFold database: human surface proteome for partner matching.",
+        "PDBbind: protein-ligand complexes with affinity labels for calibrating fingerprints.",
+        "The ProteinTalks temporal perturbation proteomics resource (more than 38 million measurements) [7].",
+        "L1000 gene-expression perturbation data for testing predicted drugs' transcriptional signatures."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "geometric deep learning",
+        "drug repurposing",
+        "molecular glues",
+        "protein surfaces",
+        "ternary complexes"
+      ],
+      "bridge": "Immunity & Clinical Translation: molecular glues → geometric neosurface repurposing",
+      "related": [
+        "MAT-42-28",
+        "MAT-42-34"
+      ]
+    },
+    {
+      "id": "MAT-42-33",
+      "refs": [
+        "C10407",
+        "T01111",
+        "T00755",
+        "T02477",
+        "K00143",
+        "K00054",
+        "T02515"
+      ],
+      "title": "Medical-imaging shortcuts are acquisition geometry: background invariance beats post hoc debiasing",
+      "card_short": "Shortcuts live in background geometry",
+      "card_text": "Medical-image models encode demographic attributes and fail at new sites partly by reading background texture, colour balance and illumination. Removing that nuisance geometry through invariance or generative substitution should improve external fairness more than post hoc corrections.",
+      "significance_if_true": "Fairness and generalisation in medical imaging are usually studied separately: one line of work corrects demographic disparities on the training distribution, another measures degradation at new hospitals or scanners. If both arise from the same nuisance geometry, a single upstream intervention, making a model insensitive to how an image was acquired rather than to who was imaged, could achieve what neither achieves alone. That would matter for deploying imaging AI across populations and sites, and would give developers and regulators a measurable target before deployment.",
+      "conjecture": "The demographic shortcuts and site-shift failures of medical-image classifiers are largely one phenomenon: reliance on low-level acquisition geometry such as background texture, colour balance and illumination. Classifiers whose demographic encoding sits in background statistics will lose most of their shortcut on external data when trained for invariance to that nuisance, outperforming post hoc fairness corrections.",
+      "summary": "Medical imaging AI is known to infer demographic attributes and use them as shortcuts. Across radiology, dermatology and ophthalmology, including six global chest X-ray datasets, models leveraged demographic shortcuts in disease classification; algorithmic shortcut correction produced locally optimal models whose optimality did not hold in new test settings, and models with less encoding of demographic attributes were often most globally optimal [1]. Counterfactual auditing with dermatologists showed melanoma classifiers rely on clinically meaningful lesional pigmentation patterns but also on background skin texture and colour balance [2]. Class-association manifold learning can decouple decision-related patterns from individual backgrounds [3], and a diffusion-based generative classifier of blood-cell morphology resisted domain shift better than discriminative models (0.854 versus 0.738 accuracy) with better anomaly detection (AUC 0.990 versus 0.916) [4].\n\nThe hypothesis joins these observations: demographic encoding and site sensitivity share a source in acquisition geometry. It predicts that (i) demographic information measurable in lesion-masked background patches predicts the magnitude of a model's shortcut; (ii) replacing or normalising backgrounds, for example with synthetic backgrounds matched to other scanners or sites, reduces demographic encoding and external error where post hoc corrections fail; (iii) a shortcut that survives background standardisation is anatomical or prevalence-driven and outside this fix. End-to-end pixel learning made dermatologist-level classification on 129,450 images possible [5] and is what exposes the model to nuisance cues [6]. Federated platforms such as MedPerf [7] allow the needed external comparison across sites.",
+      "evidence": [
+        {
+          "heading": "Demographic shortcuts pervade imaging and correction is local",
+          "text": "An investigation across radiology, dermatology and ophthalmology, including six global chest X-ray datasets, confirmed that medical imaging AI leverages demographic shortcuts in disease classification. Although algorithmic correction of shortcuts addressed fairness gaps and created locally optimal models within the training distribution, this optimality did not hold in new test settings. Models with less encoding of demographic attributes were often most globally optimal, showing better fairness in new environments [1]."
+        },
+        {
+          "heading": "Counterfactual auditing points to background cues",
+          "text": "Auditing five medical-image classifiers with generative counterfactual images and dermatologist expertise showed that the classifiers rely partly on features used by clinicians, such as lesional pigmentation patterns, but also on undesirable features such as background skin texture and colour balance. Counterfactual images that altered such attributes changed model predictions and let physicians identify medically meaningful versus spurious features [2]. The offending signal is therefore low-level and acquisition-related, not a semantic demographic feature."
+        },
+        {
+          "heading": "Backgrounds can be separated from the object",
+          "text": "Class-association manifold learning is a generative approach that decouples common decision-related patterns from individual backgrounds, representing class-associated knowledge in a low-dimensional mapping while preserving near-perfect diagnostic accuracy and generating virtual contrastive examples [3]. In haematology imaging, a diffusion-based generative classifier that models the full distribution of blood-cell morphology was more resistant to distribution shifts than discriminative models (accuracy 0.854 versus 0.738), showed better anomaly detection (AUC 0.990 versus 0.916), performed better in low-data regimes (0.962 versus 0.924 balanced accuracy), and generated synthetic images that expert haematologists could not distinguish from real ones (accuracy 0.523) [4]."
+        },
+        {
+          "heading": "The pixel paradigm that makes shortcuts available",
+          "text": "A single convolutional network trained end-to-end from pixels and labels on 129,450 clinical images covering 2,032 diseases matched 21 board-certified dermatologists on biopsy-proven keratinocyte carcinomas versus seborrheic keratoses and melanomas versus nevi [5]. The end-to-end representation learning that made this possible [6] also gives the model access to any pixel-level correlate, including acquisition and background statistics. Because deployment now spans hospitals with different scanners and populations, platforms for federated, site-by-site evaluation such as MedPerf [7] are where the proposed invariance would have to prove itself."
+        }
+      ],
+      "limitations": [
+        "Not all demographic encoding sits in the background: bone density, breast tissue, skeletal anatomy and disease prevalence differences can be biological and would survive background standardisation.",
+        "Background substitution can generate unrealistic pairings, such as portable intensive-care radiographs with clean backgrounds, and the model may latch onto the synthetic artefacts instead.",
+        "Shortcut learning can lean on text burn-ins, laterality tags or radiology markers as much as on texture; these must be removed first or background manipulation will be confounded.",
+        "Fairness gains may trade off against accuracy or calibration; subgroup calibration must be reported alongside fairness metrics.",
+        "Most evidence comes from convolutional models and small lesion-classification cohorts; foundation-model backbones may already down-weight texture, or may amplify it."
+      ],
+      "followups": [
+        "Measure mutual information between demographic labels and lesion-masked background patches across the six chest X-ray datasets and dermoscopy cohorts, and test whether it correlates with shortcut magnitude.",
+        "Train with generative background substitution or explicit colour and texture invariance, and compare external fairness and accuracy against post hoc equalized-odds correction on held-out sites.",
+        "Test whether lesion-only cropping or segmentation preserves external fairness without loss of accuracy; if so, the nuisance is confirmed as background geometry."
+      ],
+      "data_sources": [
+        "The six global chest X-ray datasets analysed in [1] (for example public collections such as NIH ChestX-ray14, CheXpert, MIMIC-CXR and PadChest).",
+        "Dermoscopy collections such as the ISIC archive and PAD-UFES-20.",
+        "Ophthalmology fundus datasets such as EyePACS and ODIR.",
+        "OpenPath: 208,414 pathology images paired with text descriptions.",
+        "Blood-cell morphology image datasets used for generative classification [4]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "medical AI",
+        "shortcut learning",
+        "fairness",
+        "domain generalisation",
+        "invariance"
+      ],
+      "bridge": "Biomedicine: multi-site trial harmonisation → acquisition-invariant imaging",
+      "related": [
+        "MAT-42-31"
+      ]
+    },
+    {
+      "id": "MAT-42-34",
+      "refs": [
+        "X14317",
+        "X04922",
+        "X12420",
+        "X22989",
+        "T03375",
+        "T00141",
+        "X05212",
+        "P00291"
+      ],
+      "title": "Allosteric mutations act by shifting conformational-selection equilibria, not by changing interface contacts",
+      "card_short": "Allostery as conformational-selection switching",
+      "card_text": "Allosteric mutations are abundant in peptide-recognition domains. Rather than weakening the interface directly, they may work by changing which pre-existing conformations are populated, so allostery maps should track shifts in substate populations and be predictable from an ensemble rather than from static contacts.",
+      "significance_if_true": "Allostery is the main route by which distant sites communicate in proteins and a central target for allosteric drugs. If most allosteric mutations act by changing conformational equilibria rather than by changing interfaces, predicting them requires the structural ensemble that geometric deep learning on single structures does not model. The hypothesis would explain why allosteric density differs between domains and give a concrete, testable criterion for separating conformational selection from induced fit at the scale of deep mutational scanning.",
+      "conjecture": "In hub peptide-recognition domains such as SH3 and PDZ, allosteric mutations act chiefly by reweighting pre-existing conformational substates that partners select, not by altering ground-state interface energetics. Deep mutational scanning allosteric effects will correlate with predicted substate populations and will be underestimated by any model scoring only the static bound geometry.",
+      "summary": "Deep mutational scanning now maps allostery globally. Quantifying binding and abundance for mutations in multiple genetic backgrounds and fitting thermodynamic models with neural networks produced allosteric atlases for two common human interaction domains, SH3 and PDZ. Allosteric mutations were abundant, forming a large mutational target space of edgetic variants, and concentrated closer to binding interfaces, at glycine residues and at residues connecting to an opposite surface in PDZ [1].\n\nTwo lines of evidence suggest these effects flow through populations rather than contacts. An NMR relaxation-dispersion framework reaching sub-millisecond timescales showed that conformational selection prevails in ubiquitin binding to an SH3 domain, while the SH3 domain recognises ubiquitin in a two-state process; simulations and Markov state modelling identified the selected ubiquitin conformation, and the authors proposed conformational selection as a design principle of interaction hubs [2]. Alternative substates are now predictable and designable: sequence-sub-clustered AlphaFold2 found alternative folds of metamorphic proteins and designed mutations that flip KaiB [3]; de novo design produced dynamic proteins whose landscape is modulated by orthosteric ligands and allosteric mutations [4]; and 3DFlex recovers explicit continuous motions from cryo-EM [5].\n\nFor geometric deep learning, scoring a single bound structure should therefore miss allosteric residues that act on the ensemble. Dynamic-aware graph models already improve interface prediction where flexibility matters [6], graph neural networks predict where cryptic pockets open in simulation [7], and transferable coarse-grained models predict metastable states and relative folding free energies of mutants [8]. The test is direct on the published atlases: compare static interface energies, folding-stability changes and ensemble-substate reweighting as predictors of measured allosteric effects.",
+      "evidence": [
+        {
+          "heading": "Allosteric maps of SH3 and PDZ domains",
+          "text": "Faure and colleagues used deep mutational scanning with an efficient experimental design to infer causal biophysical effects of mutations, quantifying binding and protein abundance in multiple genetic backgrounds and fitting thermodynamic models with neural networks. Applied to an SH3 domain and a PDZ domain, the approach produced comprehensive atlases of allosteric communication. Allosteric mutations were abundant, with a large mutational target space of network-altering edgetic variants; they were more likely closer to binding interfaces, at glycine residues, and at specific residues connecting to an opposite surface within the PDZ domain [1]."
+        },
+        {
+          "heading": "SH3 binding can proceed by conformational selection",
+          "text": "Using NMR relaxation dispersion to probe sub-millisecond binding, a theoretical and experimental framework predicted that conformational selection prevails in ubiquitin's paradigmatic interaction with an SH3 domain, whereas the SH3 domain recognises ubiquitin through a two-state binding process. Molecular dynamics and Markov state modelling showed that the ubiquitin conformation selected for binding has a characteristically extended C-terminus. The authors proposed that conformational selection might be a design principle of hubs in protein interaction networks [2]."
+        },
+        {
+          "heading": "Substates are predictable and engineerable",
+          "text": "Clustering a multiple-sequence alignment by sequence similarity let AlphaFold2 sample alternative states of metamorphic proteins; for KaiB the predictions distributed both conformations across the family, an alternative state was confirmed by NMR for a cyanobacterial variant, and three designed mutations experimentally verified a flip of KaiB from Rhodobacter sphaeroides into the fold-switched state [3]. De novo design of dynamic conformational changes produced four validated structures whose landscape was modulated by orthosteric ligands and allosteric mutations [4]. 3DFlex inferred continuous nonrigid motion fields from cryo-EM images of machines and small flexible proteins, resolving moving secondary-structure elements [5]."
+        },
+        {
+          "heading": "Geometric models of dynamics are arriving",
+          "text": "A dynamic-aware geometric transformer that encodes bound and unbound states and conformational dynamics in a cooperative graph neural network improved binding-interface prediction in flexible and disordered regions while needing substantially less data than leading static approaches [6]. PocketMiner, a graph neural network trained on simulations, predicts where cryptic pockets open from a single structure [7]. A bottom-up coarse-grained model with chemical transferability extrapolated to unseen sequences and predicted metastable folded, unfolded and intermediate states and relative folding free energies of mutants [8]. These tools make substate reweighting computable for every residue in both allosteric atlases."
+        }
+      ],
+      "limitations": [
+        "Allosteric atlases exist for only two domains and come from in vitro deep mutational scanning; positional rules such as proximity to the interface could differ in other folds.",
+        "The conformational-selection evidence concerns ubiquitin binding to an SH3 domain, not the SH3 domain binding its partners, so applying that mechanism to SH3 allostery is an extrapolation.",
+        "A correlation between allosteric effect and predicted substate population could be a trivial consequence of destabilising mutations changing everything; folding stability must be modelled jointly, as the abundance measurements allow.",
+        "Conformational selection versus induced fit depends on timescale, concentration and partner, and both can coexist for one complex.",
+        "Predicted substate populations from force fields or coarse-grained models may carry errors as large as the mutational effects being predicted."
+      ],
+      "followups": [
+        "On the published SH3 and PDZ mutational data, compare predictive power for allosteric effect among static interface energies, folding-stability changes, and substate-population reweighting from MD, coarse-grained or AF-Cluster ensembles.",
+        "Test whether SH3 variants that change conformational-selection signatures in relaxation-dispersion NMR carry a disproportionate share of allosteric mutations.",
+        "Test whether designed dynamic proteins with engineered substates show the predicted shift in mutational allostery."
+      ],
+      "data_sources": [
+        "The SH3 and PDZ deep mutational scanning allostery atlases [1].",
+        "RCSB PDB structures of SH3 and PDZ domains in bound and unbound states.",
+        "NMR relaxation-dispersion measurements of ubiquitin-SH3 binding [2].",
+        "KaiB family sequences and NMR structures for alternative states [3].",
+        "Proteome-wide cryptic-pocket predictions and MD trajectories [7]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "allostery",
+        "protein dynamics",
+        "conformational selection",
+        "deep mutational scanning",
+        "geometric deep learning"
+      ],
+      "bridge": "Evolution: metamorphic fold-switching → allostery as substate reweighting",
+      "related": [
+        "MAT-42-35"
+      ]
+    },
+    {
+      "id": "MAT-42-35",
+      "refs": [
+        "T03438",
+        "M09596",
+        "T03266",
+        "T03375",
+        "T03749",
+        "T03125",
+        "K00127",
+        "T02997",
+        "X05212",
+        "P00291"
+      ],
+      "title": "Learned deformation fields from cryo-EM are fold-intrinsic and predict alternate states of unseen proteins",
+      "card_short": "Fold-family deformation fields",
+      "card_text": "Cryo-EM now resolves continuous motions of single proteins, and neural motion models reconstruct them explicitly. The dominant deformation modes of a fold may be a family-level property that can be predicted for an unseen member from one static structure, giving alternate states and cryptic pockets without molecule-specific simulation.",
+      "significance_if_true": "Structure prediction has reached the single-structure frontier; the next step is to predict the distribution of conformations a protein visits, which determines cryptic pockets, allosteric coupling and ligand selectivity. Cryo-EM now supplies native continuous motion fields, but each is measured for one molecule. If motion fields are reusable fold-level priors, one experimental or simulated ensemble could inform every homologue and every designed protein from a single static model, making conformational ensembles a predictable output of structure prediction rather than a separate experiment.",
+      "conjecture": "The slow deformation fields of a globular protein are a fold-family property. A geometric model trained on cryo-EM heterogeneity and molecular dynamics will predict the dominant motion field, and from it an alternate conformation, of an unseen protein from a single static structure, transferring across homologues with low sequence similarity and outperforming isotropic or elastic-network baselines.",
+      "summary": "AlphaFold2 and its peers predict one structure rather than a structural distribution, and this single-structure frontier is now widely identified as the central limit of the field [1]. Even very high-confidence predictions can differ from crystallographic maps in side-chain and backbone conformation and in domain orientation, and they ignore ligands, modifications and environment [3]; static snapshots are insufficient for dynamic proteins, which require conformational ensembles [2].\n\nCryo-EM can now supply those states as continuous fields. 3DFlex infers explicit nonrigid motion over a conformational landscape from single-particle images, resolving moving secondary-structure elements in the spliceosome, ribosome, TRPV1, integrin and SARS-CoV-2 spike [4]. cryoDRGN reconstructs continuous distributions of 3D density maps [5], cryoDRGN-ET extends this to subtomograms, capturing ribosome states and continuous movements of fatty acid synthase inside yeast cells [6], and cryoSPARC showed that unsupervised classification can reveal unexpected structures without reference bias [7].\n\nThe transfer is from computational neuroscience. MARBLE, an unsupervised geometric deep learning method, decomposes dynamics on low-dimensional neural manifolds into local flow fields mapped into a common latent space, finding representations consistent across networks and animals [8]. If the same holds for protein folds, a basis of deformation fields from one member of a fold family should predict the first non-trivial mode of another member from its static structure. Predictors of substate landscapes already exist in weak form: PocketMiner learns where cryptic pockets open [9], and a transferable coarse-grained model predicts metastable states and folding free energies of mutants [10]. The test is whether a fold-family field model beats an elastic network model on held-out family members.",
+      "evidence": [
+        {
+          "heading": "One structure instead of a distribution",
+          "text": "AlphaFold2 and its peers are limited by predicting a single structure instead of a structural distribution, which the author argues is crucial for the next generation of algorithms [1]. Even very high-confidence AlphaFold predictions differed from experimental crystallographic maps on a global scale through distortion and domain orientation and locally in backbone and side-chain conformation, and predictions omit ligands, covalent modifications and environmental factors [3]. For nonglobular proteins, evaluation with pLDDT and PAE carries subtleties, and the field needs to move beyond rigid static snapshots toward conformational ensembles and alternate states [2]."
+        },
+        {
+          "heading": "Continuous motion fields can be extracted from images",
+          "text": "3DFlex, a motion-based neural network model for continuous heterogeneity, exploits the fact that conformational variability often transports density through space while preserving local geometry, and infers an explicit model of a flexible protein's motion over its landscape; it resolved moving secondary-structure elements in the tri-snRNP spliceosome, translocating ribosome, TRPV1 channel, alpha-V beta-8 integrin and SARS-CoV-2 spike [4]. cryoDRGN reconstructs continuous distributions of 3D density maps and per-particle heterogeneity, uncovering new states of assembling ribosomes and spliceosome motions [5]. cryoDRGN-ET captured ribosome translational states and continuous motions of fatty acid synthase inside yeast cells [6]. cryoSPARC established unsupervised ab initio 3D classification without reference-map bias [7]."
+        },
+        {
+          "heading": "Flow fields as shared representations: a neuroscience precedent",
+          "text": "MARBLE is an unsupervised geometric deep learning method that decomposes on-manifold dynamics into local flow fields and maps them into a common latent space. In simulated dynamical systems, recurrent networks and single-neuron recordings from primates and rodents, it found low-dimensional latent representations of gain modulation, decision-making and internal-state changes that were consistent across networks and animals, with state-of-the-art within- and across-animal decoding [8]. A manifold structure used as an inductive bias yielded representations that generalise across individuals, exactly the property claimed here for proteins at the level of fold families."
+        },
+        {
+          "heading": "Substate landscapes are already partly predictable",
+          "text": "PocketMiner, a graph neural network trained to predict where pockets open in molecular dynamics, identified cryptic pockets from single structures with a ROC-AUC of 0.87 on 39 experimentally confirmed cases, more than 1,000-fold faster than existing methods [9]. A machine-learned bottom-up coarse-grained force field with chemical transferability extrapolated to sequences not used in parameterisation, predicting metastable folded, unfolded and intermediate states, disordered-protein fluctuations and relative folding free energies of mutants [10]. Both exploit residue-level mobility patterns that vary far less between sequences than between unrelated folds, which is the premise of a fold-family deformation basis."
+        }
+      ],
+      "limitations": [
+        "Cryo-EM heterogeneity is available for a small, biased set of large or well-behaved proteins, often solubilised in detergent; learned motion fields may reflect sample conditions rather than fold-intrinsic dynamics.",
+        "Image-derived motion fields from 3DFlex can be smooth deformation models that do not correspond to physical atomic displacements, so predicted alternate states may violate stereochemistry.",
+        "An elastic network model or a simple local flexibility predictor may already capture most of the first mode, leaving little for a learned model to add.",
+        "Fold families are defined by structural clustering, so high similarity of deformation fields within a family may partly be circular.",
+        "A fold can have several alternative states with different switching mechanisms, as in KaiB; one dominant field may capture only the most common motion."
+      ],
+      "followups": [
+        "Train on 3DFlex or cryoDRGN-ET fields from one member of each fold family and predict the dominant mode and an alternate state of held-out family members from a single static structure.",
+        "Benchmark predicted alternate states against experimentally observed holo states of apo structures and against AF-Cluster alternative folds.",
+        "Ask whether predicted mode amplitude at a site coincides with PocketMiner cryptic-pocket propensity, which would unify the two predictors.",
+        "Use the field model to specify target motion fields in de novo dynamic protein design."
+      ],
+      "data_sources": [
+        "EMDB and EMPIAR: cryo-EM and cryo-ET densities and raw tilt series for TRPV1, integrin, SARS-CoV-2 spike, spliceosome and yeast fatty acid synthase [4,6].",
+        "RCSB PDB: apo and holo pairs of proteins within the same fold family.",
+        "AlphaFold database: structures grouped into shape clusters for fold-family definitions.",
+        "PocketMiner proteome-wide cryptic-pocket predictions [9].",
+        "Trajectory datasets used for coarse-grained and pocket-opening models [9,10]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "geometric deep learning",
+        "cryo-EM heterogeneity",
+        "protein dynamics",
+        "conformational ensembles",
+        "structure prediction"
+      ],
+      "bridge": "Brain, Mind & Behaviour: MARBLE on-manifold flow fields → protein motion fields",
+      "related": [
+        "MAT-42-29",
+        "MAT-42-34"
+      ]
+    },
+    {
+      "id": "MAT-42-36",
+      "refs": [
+        "X19995",
+        "T02809",
+        "T01507",
+        "M04406",
+        "T02723",
+        "T02455",
+        "X08682",
+        "T03229"
+      ],
+      "title": "Disagreement over perturbation-model benchmarks is resolved by co-expression module structure",
+      "card_short": "Co-expression modules explain benchmark splits",
+      "card_text": "Benchmarks disagree on whether deep models predict single-cell perturbation responses better than baselines. The disagreement may trace to the perturbed gene itself: responses are recoverable when the gene sits inside a coherent co-expression module observable without perturbation, and not when it is isolated.",
+      "significance_if_true": "Perturbation-response prediction underlies virtual cells, in silico drug screening and functional genomics. Recent benchmarks reached opposite verdicts about whether deep models work, and the field risks either abandoning useful models or over-trusting them. If predictivity is an a priori measurable property of each perturbed gene, then benchmarks become interpretable, datasets can be stratified, and the scope of virtual-cell models is bounded by network structure, which is a sharper and more actionable limit than a general claim about artificial intelligence.",
+      "conjecture": "Whether a single-cell perturbation response is predictable from unperturbed atlases depends on the position of the perturbed gene in the observational co-expression network. Across screens, models will outperform baseline predictors for targets in coherent co-expression modules and fail for isolated or weakly coupled targets, and the fraction of each per dataset will explain disagreements between benchmarks.",
+      "summary": "Two benchmark communities have reached opposing conclusions. One comparison of 13 methods across 25 datasets and 24 metrics found expression-level agreement highest for small-effect perturbations resembling controls, fine-tuned foundation models compressing variance and underestimating synergy, and no method consistently generalising across cell types [1]. A benchmark of 27 methods across 29 datasets stressed the need for cellular context embeddings [2]. In contrast, a calibration study across 14 datasets and 18 metrics argued that common metrics such as mean squared error and Pearson delta are frequently miscalibrated and that under well-calibrated metrics deep genetic perturbation models can outperform uninformative baselines [3].\n\nA hidden variable could reconcile the discrepancy: how strongly the perturbed gene is coupled to other genes in unperturbed cells. State's embeddings, learned from observational data on 167 million cells, allowed identification of strong perturbations in contexts where none were observed in training [4]. Pretraining on more cells does not by itself help: 400 models trained on 22.2 million cells showed performance plateaus and no clear scaling law [5]. Single-cell transcriptomic representation models also remain noise-limited at current signal-to-noise levels, with transformers more noise-robust but less performant than variational autoencoders [6]. If a response is recoverable from observational data, it should be the response of a gene embedded in a coherent module whose neighbours already covary with it; an isolated gene offers no observational handle.\n\nThe design is a per-target meta-analysis on harmonised data from scPerturb's 44 datasets [8]: compute a module-coherence score for every perturbed gene from an unperturbed atlas, then regress the calibrated gain of deep models over baselines on that score. A positive interaction beyond effect size confirms the hypothesis; if coherence adds nothing, the disagreement is a metric artefact only.",
+      "evidence": [
+        {
+          "heading": "Opposite verdicts from perturbation benchmarks",
+          "text": "A benchmark of 13 representative methods across 25 datasets and 24 metrics evaluated generalisation to unseen single-gene perturbations, combinatorial interactions and transfer across cell types. Performance depended strongly on perturbation effect size and evaluation perspective, models shared a conservative bias with fine-tuned foundation models compressing variance and underestimating synergy, and no method consistently generalised across cell types [1]. A second benchmark of 27 methods on 29 datasets with six metrics emphasised generalisation to unseen cellular contexts [2]. A calibration study across 14 datasets and 18 metrics, however, found common metrics such as mean squared error and Pearson delta frequently miscalibrated, with reduced sensitivity to positive model performance, and deep genetic perturbation models could outperform uninformative baselines under well-calibrated metrics [3]."
+        },
+        {
+          "heading": "Observational models transfer only where signal is strong",
+          "text": "State predicted perturbation effects across heterogeneous cell sets and improved discrimination of effects by more than 30 percent; its cell embeddings, learned from observational data on 167 million cells, let it identify strong perturbations in cellular contexts where no perturbations had been observed during training [4]. Scaling observational pretraining has limits: 400 models pretrained on a 22.2 million-cell corpus in 6,400 experiments plateaued with datasets that were only a fraction of current corpora, showing no clear data scaling law [5]. The capacity to transfer seems tied to strong, observable structure rather than to corpus size alone."
+        },
+        {
+          "heading": "Noise bounds what observational models can extract",
+          "text": "Across more than 2,000 representation learning models in three modalities, performance improved logarithmically as measurement noise fell; protein-sequence representations tolerated error rates present in modern sequencing data, whereas single-cell transcriptomic models remained noise-limited at current measurement signal-to-noise ratios. Within transcriptomic models, transformers were more noise-robust but less performant than variational autoencoders [6]. A gene whose effect propagates through a coherent co-expression module should provide many moderately noisy, concordant signals; an isolated gene provides few, so its response should be the first to fall below the noise floor."
+        },
+        {
+          "heading": "Harmonised data and temporal readouts make the test possible",
+          "text": "scPerturb harmonises 44 publicly available single-cell perturbation-response datasets covering transcriptomics, proteomics and epigenomics with uniform quality control and supplies energy-distance statistics to quantify effect size [8]. From more than 38 million temporal protein-abundance measurements in perturbed breast cancer cell lines, a perturbation-proteomics virtual cell model predicted drug efficacy and synergy, discovered combinations, probed resistance-associated proteins and transferred to patient-derived organoids and clinical biopsies [7]. These resources allow the same target gene to be compared across screens and readouts, which is what a per-target coherence analysis needs."
+        }
+      ],
+      "limitations": [
+        "Co-expression estimated from unperturbed cells is noisy and can be driven by cell-type composition or dissociation stress; module coherence may simply index the target gene's expression level.",
+        "Module coherence will correlate with effect size, which is already known to matter [1]; the hypothesis only survives if coherence explains model-versus-baseline gain after effect size is controlled.",
+        "Datasets differ in assay, guide efficiency, multiplicity of infection and read depth, and these technical factors may dominate between-benchmark disagreement.",
+        "Screens target mostly well-expressed, well-annotated genes, so the isolated-gene regime is under-sampled.",
+        "Datasets with calibrated positives may be easier for reasons unrelated to network structure, such as cleaner controls or larger cell numbers."
+      ],
+      "followups": [
+        "Compute module coherence for all perturbed genes in scPerturb from unperturbed atlases and test its interaction with calibrated model-over-baseline gain, controlling for effect size.",
+        "Compare the same perturbation across screens that differ in noise and depth to separate target-intrinsic coherence from technical design.",
+        "In simulated gene-regulatory networks, tune module coupling of the target and test whether predictability of its perturbation response tracks coherence as predicted."
+      ],
+      "data_sources": [
+        "scPerturb: 44 harmonised single-cell perturbation datasets [8].",
+        "The observational single-cell atlas of 167 million cells used to train State [4].",
+        "Human Cell Atlas / CELLxGENE unperturbed references for co-expression modules.",
+        "The ProteinTalks temporal perturbation proteomics resource [7].",
+        "Virtual Cell Challenge datasets from the Arc Institute for held-out cell-context evaluation."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "virtual cell",
+        "perturbation prediction",
+        "single-cell genomics",
+        "benchmarking",
+        "gene regulatory networks"
+      ],
+      "related": [
+        "MAT-42-31"
+      ]
+    }
+  ]
+}

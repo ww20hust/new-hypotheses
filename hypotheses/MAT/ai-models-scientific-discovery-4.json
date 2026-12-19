@@ -1,0 +1,631 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "MAT-41-28",
+      "refs": [
+        "X12372",
+        "P01247",
+        "X19308",
+        "X11411",
+        "X11153",
+        "T02458",
+        "K00183",
+        "X19374"
+      ],
+      "title": "Diffusion-limited competing phases, not thermodynamic stability, gate autonomous solid-state synthesis",
+      "card_short": "Kinetics gate autonomous synthesis",
+      "card_text": "Failures of autonomous solid-state synthesis are set mainly by slow cross-ion transport into competing phases rather than by thermodynamic stability alone. Ranking targets and precursors with a diffusion-aware kinetic score should raise realized yields above thermodynamic active learning.",
+      "significance_if_true": "Computational screening now proposes far more inorganic candidates than laboratories can make, and autonomous solid-state laboratories were built to close that gap. If the residual failures are governed by ion transport into competing phases rather than by thermodynamic stability, then the acquisition functions of self-driving solid-state labs are optimizing the wrong variable, and a change to how targets and precursors are ranked could convert a large share of failed campaigns into realized materials. It would also give synthesis planning a transferable kinetic descriptor.",
+      "conjecture": "For a target inorganic solid, the probability that an autonomous solid-state laboratory realizes it within a fixed campaign is predicted better by a kinetic descriptor of precursor cross-ion transport relative to the lowest competing phase than by its thermodynamic stability, so re-ranking targets or precursors with a diffusion-aware score raises realization rates above the 41 of 58 targets achieved with thermodynamic active learning.",
+      "summary": "The A-Lab realized 41 novel compounds from 58 targets in 17 days, drawing targets from ab initio phase-stability data and recipes from language models trained on the literature, with an active-learning loop grounded in thermodynamics [1]. Its analysis of the failed syntheses asks how screening rules might improve, but does not test whether the failures share a kinetic origin. Synthesis science suggests they might. Machine-learned transport properties embedded in a cellular reaction model show that in the Ba-Ti-O system phases with similar formation energies are selected by cross-ion transport coefficients through liquid-like product layers, so diffusion-thermodynamics interplay sets which polymorph forms at a given BaO:TiO2 ratio, time and temperature [2]. High-purity garnet, perovskite and pyrochlore oxides were obtained by introducing an inducer that created intermediates that were thermodynamically favoured to form first and kinetically preferred for the final product [3]. Physics-informed closed-loop optimization likewise shows that mechanistic features, not objective values alone, explain why a campaign plateaus [4]. The new claim is that the thermodynamic hull distance used as the prior of autonomous labs is not the binding constraint for most failed targets, and that a kinetic descriptor of whether a competing phase is reachable faster is. The confirming observation is that this descriptor predicts failure across the 58 targets after conditioning on stability, and that prospective campaigns re-ranked by it realize targets the thermodynamic planner missed.",
+      "evidence": [
+        {
+          "heading": "What the A-Lab achieved and what it reported failing",
+          "text": "A-Lab combined computations, historical literature data, machine learning and active learning to plan and interpret solid-state synthesis of inorganic powders performed by robotics. Over 17 days of continuous operation it realized 41 novel compounds, mainly oxides and phosphates, from 58 targets identified using large-scale ab initio phase-stability data from the Materials Project and Google DeepMind. Recipes were proposed by natural-language models trained on the literature and optimized by active learning grounded in thermodynamics, and the authors state that analysis of the failed syntheses yields actionable suggestions for screening and synthesis design [1]. The failures are therefore documented, but their physical cause is not separated into thermodynamic, kinetic or hardware contributions."
+        },
+        {
+          "heading": "Kinetic selectivity in diffusion-limited solid-state reactions",
+          "text": "In the Ba-Ti-O system, known for competitive polymorphism, a thermodynamic cellular reaction model that incorporates machine-learning-derived transport properties through liquid-like product layers predicted phase formation as a function of BaO:TiO2 ratio, time and temperature. Prior pairwise pathway methods navigated the thermodynamic landscape with first-principles data but lacked kinetic information, and were especially unreliable for reactions forming competing phases of similar formation energy. The work identifies cross-ion transport coefficients as critical for predicting diffusion-limited selectivity [2]. This is the clearest evidence that two targets with similar computed stability can differ sharply in whether an autonomous campaign realizes them."
+        },
+        {
+          "heading": "Intermediate templating and mechanistic features in closed loops",
+          "text": "Inducer-facilitated assembly through structural templating (i-FAST) produced three distinct complex oxides (garnet Li6.5La3Zr1.5Ta0.5O12, perovskite BaCo0.8Sn0.2O3 and pyrochlore Gd1.5La0.5Zr2O7) by creating intermediates that are thermodynamically favoured for prior formation and kinetically preferred for the final product, showing that phase evolution is steered by accessibility of intermediates rather than by the target's own stability [3]. In closed-loop discovery, closed-loop transfer with physics-based feature selection showed that the triplet state manifold, including the solvent's triplet excited-state energy, sets photostability and that tuning it broke a plateau in the optimization after synthesis and characterization of about 1.5% of the theoretical space [4]. Together these studies argue that the variables controlling success are mechanistic and often kinetic."
+        },
+        {
+          "heading": "Why current lab optimizers may not see kinetic gating",
+          "text": "Autonomous campaign optimizers are typically framed around an outcome scalar or thermodynamically grounded active learning. GOLLuM shows that language models trained with Bayesian objectives can act as optimizers, matching traditional Bayesian optimization with over 40% fewer experiments on 23 tasks [6], and AMASE demonstrates real-time experiment-theory looping with CALPHAD to map a Sn-Bi thin-film phase diagram with a sixfold reduction in experiments [8]. Both are powerful but inherit the descriptor they are given. The electrocatalysis literature already showed that combining theory with experiment is needed to rationalize catalyst performance and guide new catalyst development [7], while mobile-robot labs emphasize that decisions are rarely taken on a single measurement alone [5]. A kinetic descriptor is a natural next input for these loops."
+        }
+      ],
+      "limitations": [
+        "Empirical stability metrics such as the energy above the convex hull may already correlate with precursor kinetics, so a kinetic descriptor could add no predictive power once stability is conditioned on; partial correlation is essential.",
+        "A-Lab targets were chosen by a screening pipeline with its own filters, so the 58 targets are a selected sample and the 41 of 58 rate is not a population base rate.",
+        "The Ba-Ti-O diffusion model concerns a single ternary system; multi-cation oxides, phosphates and hydrated precursors have different transport mechanisms, and the descriptor may need re-derivation.",
+        "Some failures may stem from precursor purity, mixing, furnace or measurement faults rather than from any physical selectivity; hardware logs must be used to exclude these.",
+        "Language-model recipes carry literature bias; a kinetic re-ranking that changes precursors may leave the recipe prior unsuited to them."
+      ],
+      "followups": [
+        "Fit a logistic model of success across the 58 A-Lab targets with thermodynamic stability and a cross-ion transport descriptor, and test whether the kinetic term predicts the 17 failures.",
+        "Run a prospective A/B campaign at equal budget: thermodynamic active learning versus diffusion-aware target and precursor ranking, reporting realized yield and phases.",
+        "Use in situ diffraction on failed targets to look for the transient competing phase that the kinetic model predicts."
+      ],
+      "data_sources": [
+        "Materials Project: computed formation energies, phase diagrams and stability of the 58 targets and competing phases.",
+        "A-Lab campaign records released with the paper: synthesis attempts, characterization patterns and success or failure labels.",
+        "ICSD: experimental crystal structures for realized phases, polymorphs and competing phases in the Ba-Ti-O and other systems.",
+        "AMASE Sn-Bi phase diagram and campaign data: experimental and CALPHAD predictions."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "autonomous laboratory",
+        "solid-state synthesis",
+        "reaction kinetics",
+        "active learning",
+        "materials discovery"
+      ],
+      "related": [
+        "MAT-41-33",
+        "MAT-41-32"
+      ]
+    },
+    {
+      "id": "MAT-41-29",
+      "refs": [
+        "X04643",
+        "H00343",
+        "C09702",
+        "M03964",
+        "X09086",
+        "X09084",
+        "X09484",
+        "X09592",
+        "H00842"
+      ],
+      "title": "Sealed prospective benchmarks are needed to rank autonomous-lab and scientific-agent systems",
+      "card_short": "Sealed prospective agent benchmarks",
+      "card_text": "Agent scores on published scientific tasks may be inflated by access to their answers, and benchmarks saturate quickly. A sealed, prospective benchmark built from pre-registered experiments should reorder autonomous-lab and scientific-agent systems, as real clinical queries reordered medical AI tools.",
+      "significance_if_true": "Decisions about which AI agents to trust with experiments, instruments or literature synthesis rest on benchmarks built from questions whose answers are already in the literature. If much of the measured skill of these systems comes from such leakage, then current leaderboards mislead funders, journals and laboratory directors about readiness, and a system that looks strongest retrospectively may not be the one that should be given a robotic platform. A sealed prospective benchmark would give the field a measurement that tracks discovery rather than recall.",
+      "conjecture": "A substantial share of the apparent skill of scientific agents on published tasks comes from literature leakage: on a sealed, forward-looking benchmark whose questions are fixed before the experiment and whose answers are withheld until the result is known, rankings will change, with specialized agents losing most of their margin over general-purpose retrieval-augmented models.",
+      "summary": "Benchmark surveys show fragility on the measurement side: of 3,765 curated computer-vision and natural-language-processing benchmarks, a large fraction approach near-saturation quickly and many never find widespread use [1]. On the prediction side, BrainBench, a forward-looking benchmark for forecasting neuroscience results, found that large language models surpassed human experts, that neuroscience-tuned BrainGPT did better still, and that high confidence tracked correctness [2]. In medicine, an independent evaluation that included real clinical queries from 100 de-identified physician requests, blindly reviewed by 12 US clinicians, found three frontier general-purpose LLMs outperformed two specialized clinical AI tools in all three stages [3]. Meanwhile, the top-ranked hypothesis of an AI co-scientist matched a mechanism for phage-inducible chromosomal island spread that had taken years to establish experimentally but remained unpublished [4], and multi-agent systems such as Co-Scientist and Robin are now generating and validating their own hypotheses and analyses [5,6]. The new step is to treat the forecast of [2] and the real-query design of [3] as a template for a sealed benchmark for autonomous labs: questions pre-registered before experiments are run, answers sealed until the result exists, and scoring separated from any record the agent can retrieve. Retrieval systems already raise citation accuracy to expert level where retrieval is possible [7], and AI-augmented research concentrates on data-rich areas [8]. Registered reports, in which review happens before outcomes are known, were rated by 353 peer reviewers as more rigorous without a measurable loss of novelty [9], suggesting that sealing need not shrink ambition.",
+      "evidence": [
+        {
+          "heading": "Benchmarks saturate before they reflect real capability",
+          "text": "A map of 3,765 benchmarks spanning computer vision and natural language processing found that a large fraction trend quickly towards near-saturation, that many fail to find widespread utilization, and that performance gains for different tasks are prone to unforeseen bursts. The authors conclude that future benchmarks should emphasize versatility, breadth and real-world utility [1]. The same analysis notes that benchmark creation is increasingly centralized. Autonomous laboratories and scientific agents are usually scored on tasks, datasets or papers that already exist in closed form, a regime the AI benchmarking experience suggests will saturate fast."
+        },
+        {
+          "heading": "Forward-looking prediction is already measurable",
+          "text": "BrainBench asked models and human experts to predict forward-looking neuroscience results and found that LLMs surpassed experts in predicting experimental outcomes, with BrainGPT, tuned on the neuroscience literature, performing better yet. Like human experts, LLMs were more often correct when they indicated high confidence [2]. The design matters: in a forward-looking task the answer is a real experimental result not yet in the training or retrieval corpus, which is the property a laboratory benchmark needs. BrainBench covers one field and uses text-level predictions, so it shows feasibility rather than resolving how laboratory tasks should be sealed and scored."
+        },
+        {
+          "heading": "Real-world evaluation reorders AI systems",
+          "text": "Two specialized clinical AI tools built on LLMs, OpenEvidence and UpToDate Expert AI, were compared with three frontier general-purpose LLMs across 500 MedQA questions, 500 HealthBench items and a real clinical queries benchmark built from 100 de-identified physician queries with 1,800 blinded clinician annotations. Frontier LLMs outperformed the clinical tools in all three evaluations, and the specialized tools performed comparably to an auto-enabled web-search summary on real queries [3]. The lesson transfers to science: specialized research agents may lose their edge once questions come from live practice rather than from published examinations."
+        },
+        {
+          "heading": "Ground truth exists for questions nobody has answered yet",
+          "text": "In a striking test, researchers posed to an AI co-scientist a question that had taken years of laboratory work to answer but was unpublished, namely how capsid-forming phage-inducible chromosomal islands spread across bacterial species. The system's top-ranked hypothesis matched the experimentally confirmed mechanism, and its five highest-ranked hypotheses were critically assessed against the laboratory record [4]. Co-Scientist's tournament evolution and multi-agent critique have already suggested repurposing candidates for acute myeloid leukaemia validated in vitro [5], and Robin's hypotheses and analyses produced ripasudil as a candidate for dry age-related macular degeneration [6]. These successes sharpen the question of how much of their skill would survive when no published answer is retrievable."
+        }
+      ],
+      "limitations": [
+        "Sealed tasks accrue slowly and are expensive; a benchmark of tens of experiments may be underpowered and noisy.",
+        "Leakage is hard to distinguish from legitimate generalisation: a model may predict a result because it has learned transferable principles rather than because it memorised the paper.",
+        "Withholding all literature may penalise agents for lacking information that is legitimately available to scientists, making the benchmark measure the utility of retrieval rather than of reasoning.",
+        "Agents with web or database access during evaluation can still retrieve or infer the outcome, so the seal must be maintained at the environment level.",
+        "Registered reports were rated more rigorous without losing novelty [9], but they concern editorial process, not prediction; the analogy may not transfer to scoring agents."
+      ],
+      "followups": [
+        "Assemble a sealed set of 50 to 100 pre-registered experiments in two or three laboratories and score the same agent systems retrospectively and prospectively.",
+        "Trace how agent scores on a fixed task set change as the answer enters the literature or open-access corpora.",
+        "Test whether prospective forecast accuracy, BrainBench style, correlates with a system's rate of hypotheses later validated in the laboratory."
+      ],
+      "data_sources": [
+        "BrainBench: forward-looking neuroscience result prediction benchmark.",
+        "ScholarQABench: 2,967 expert-written literature-synthesis queries with 208 long-form answers.",
+        "OSF Registries: pre-registered protocols and Registered Reports whose outcomes are not yet known.",
+        "Real clinical queries benchmark from [3]: 100 de-identified physician queries with clinician annotations.",
+        "A-Lab and other closed-loop campaign logs with outcomes released after a campaign."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "benchmark",
+        "scientific agents",
+        "evaluation",
+        "data leakage",
+        "autonomous laboratory"
+      ],
+      "bridge": "Brain, Mind & Behaviour: registered-report pre-acceptance of protocols before outcomes",
+      "related": [
+        "MAT-41-30",
+        "MAT-41-36"
+      ]
+    },
+    {
+      "id": "MAT-41-30",
+      "refs": [
+        "X09484",
+        "E02234",
+        "X11657",
+        "X12372",
+        "E02992",
+        "X05234",
+        "N01606"
+      ],
+      "title": "Literature-grounded lab agents inherit positive citation bias and overestimate synthesis success",
+      "card_short": "Agents inherit positive citation bias",
+      "card_text": "Retrieval-augmented laboratory agents take synthesis priors from a literature that over-reports successes. Because failed experiments are rarely retrievable, their success predictions are overconfident; adding explicit negative-result records should lower predicted success and improve prospective selection.",
+      "significance_if_true": "Autonomous laboratories increasingly rely on literature-grounded agents to propose recipes, and those agents are judged by whether their citations are real. This hypothesis says accurate citations can still carry a systematically biased message: a record in which failures are missing. If true, the recipe priors of literature-trained labs are miscalibrated in a direction that wastes experimental budget, and the remedy is a data-curation and retrieval policy rather than a better language model. It also gives a measurable target for evaluating retrieval systems for science.",
+      "conjecture": "Retrieval-grounded laboratory agents inherit a positive citation bias: because failed syntheses are rarely reported or retrievable, the prior success probability they assign to literature-derived recipes exceeds the base rate measured in autonomous campaigns, and adding explicit negative-result or failed-campaign retrieval lowers their predicted success and improves prospective target selection.",
+      "summary": "Retrieval-augmented literature models are now good enough to cite accurately: OpenScholar, which retrieves passages from 45 million open-access papers, achieves citation accuracy on par with human experts, whereas GPT-4o hallucinated citations 78 to 90% of the time, and the smaller OpenScholar-8B outperformed GPT-4o by 6.1% in correctness on a multi-paper synthesis task [1]. Structured retrieval tools that turn document collections into provenance-aware, deterministic search layers go further by removing reliance on probabilistic recollection [2], and semantic entropy can flag confabulation without task-specific data [3]. These tools are being wired into laboratories: A-Lab proposed synthesis recipes with natural-language models trained on the literature and realized 41 of 58 targets [4]. The missing ingredient is what the literature does not contain. Ecology has documented a positive citation bias in which unsupported claims about common mycorrhizal networks doubled over 25 years while negative or inconclusive results were under-cited [5]; similar concerns have been raised about causal claims from a flawed microbiome literature [7] and about reproducibility in graphene synthesis [6]. The new hypothesis is that this censoring, not hallucination, is the dominant bias of retrieval-grounded lab agents. The confirming observation is that such agents, queried on the 58 A-Lab targets using only pre-campaign literature, assign success probabilities above the observed 41 of 58 and are least calibrated on the 17 failed targets, and that indexing negative results reduces both overconfidence and failed selections.",
+      "evidence": [
+        {
+          "heading": "Retrieval fixes fabricated citations, not a biased record",
+          "text": "OpenScholar identifies relevant passages from 45 million open-access papers and synthesizes citation-backed answers. On ScholarQABench, with 2,967 expert-written queries and 208 long-form answers across computer science, physics, neuroscience and biomedicine, OpenScholar-8B outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness, GPT-4o hallucinated citations 78 to 90% of the time while OpenScholar matched human-expert citation accuracy, and experts preferred OpenScholar answers over expert-written ones 51% and 70% of the time for the 8B and GPT-4o variants [1]. Accuracy of citation does not correct for what was never published."
+        },
+        {
+          "heading": "Positive citation bias in another literature",
+          "text": "In an analysis of common mycorrhizal network research, ecologists judged three widely repeated claims to be insufficiently supported by field evidence and found that unsupported claims doubled in the past 25 years, with a bias towards citing positive effects that may obscure understanding [5]. Comparable concerns have been raised for the literature linking the gut microbiome to autism, where a critical assessment found conceptual and methodological flaws undermining causal claims [7], and for scalable graphene synthesis, where reproducibility problems are argued to slow commercialisation [6]. These cases show that the published record can carry a direction of bias that retrieval faithfully reproduces."
+        },
+        {
+          "heading": "Laboratory agents already learn their priors from this record",
+          "text": "A-Lab used historical data from the literature, machine learning and active learning, with synthesis recipes proposed by natural-language models trained on the literature, to realize 41 novel compounds from 58 targets in 17 days [4]. The published account includes the failed syntheses and draws suggestions from them, but a laboratory's own failures are a tiny sample compared with the unpublished failures of the field. Any agent that estimates the probability a recipe will work from the retrievable literature is therefore estimating it from a success-enriched sample, and this can be tested directly by asking it to predict outcomes of a completed campaign."
+        },
+        {
+          "heading": "A stop signal exists for overconfident claims",
+          "text": "Semantic entropy estimates uncertainty at the level of meaning rather than token sequence and detects confabulations across datasets and tasks without task-specific training data [3]. Provenance-aware retrieval through a tool server, as implemented for biodiversity literature, aims at deterministic, structured access rather than probabilistic recollection [2]. Together they provide measurement instruments for this hypothesis: semantic entropy can flag overconfident recipe claims, and deterministic retrieval can be extended to explicitly indexed negative or failed records so that calibration is measured rather than assumed."
+        }
+      ],
+      "limitations": [
+        "Positive citation bias in ecology concerns how interpretations of ambiguous evidence are cited, not the absence of negative results; the analogy to synthesis literature is a hypothesis, not an established equivalence.",
+        "Recipe priors in A-Lab may draw mainly on structural and thermodynamic patterns from phase-stability databases rather than on text, in which case text-level citation bias would matter little.",
+        "A-Lab's 41 of 58 targets were selected by a computational screening pipeline for likely synthesizability, so they are not a base rate for arbitrary literature recipes and may be easier than average.",
+        "Negative results are often unpublished, paywalled or never recorded, so negative-result retrieval may be infeasible at the scale needed.",
+        "Semantic entropy detects confabulation rather than bias, and an agent can be consistently biased while perfectly calibrated in its confidence."
+      ],
+      "followups": [
+        "Score the 58 A-Lab targets with a retrieval agent limited to pre-campaign literature and calibrate its predicted success against the observed outcome.",
+        "Run a matched closed-loop campaign with and without an index of failed or negative synthesis records and compare hit rate.",
+        "Audit the distribution of outcomes in literature-derived recipe datasets used to train synthesis planners."
+      ],
+      "data_sources": [
+        "OpenScholar data store and ScholarQABench literature-synthesis benchmark.",
+        "A-Lab campaign data: 58 targets with recipes, outcomes and phase characterization.",
+        "Materials Project: computed phase stability for the targets and competing phases.",
+        "ChemPU reaction database: 100 literature reactions encoded as executable chiDL reaction codes.",
+        "Public reaction datasets such as USPTO-derived extractions and the Open Reaction Database, for auditing outcome reporting."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "retrieval-augmented generation",
+        "autonomous laboratory",
+        "citation bias",
+        "calibration",
+        "synthesis planning"
+      ],
+      "bridge": "Ecology: positive citation bias in common mycorrhizal network literature",
+      "related": [
+        "MAT-41-29",
+        "MAT-41-36"
+      ]
+    },
+    {
+      "id": "MAT-41-31",
+      "refs": [
+        "H00364",
+        "C01769",
+        "C10566",
+        "C10372",
+        "X15493",
+        "X11153",
+        "X26814",
+        "X06721",
+        "K00143"
+      ],
+      "title": "Human veto over experiment proposals erodes the advantage of Bayesian optimization in autonomous labs",
+      "card_short": "Human veto in closed-loop labs",
+      "card_text": "Human-AI combinations underperform the better partner on decision tasks. In closed-loop laboratories, letting a person approve or veto each proposed experiment should erode the efficiency advantage of Bayesian optimization over human choice, whereas human involvement in framing targets and protocols should help.",
+      "significance_if_true": "Most self-driving laboratories are described as human-in-the-loop, yet there is little evidence about which human role helps. If holding a veto over each experiment proposal costs efficiency rather than adding safety or judgement, then the governance of autonomous labs should separate accountability from experiment selection: people should set objectives, constraints and stopping rules, and should not adjudicate individual candidates. This reframes oversight as a design variable that can be randomized and measured.",
+      "conjecture": "In closed-loop autonomous laboratories, placing a human as veto-holder over each experiment proposed by the optimizer reduces the efficiency advantage of Bayesian optimization over human decision-making, because automation bias and anchoring pull selection towards human priors; human input improves outcomes only when confined to target framing, constraints and protocol design.",
+      "summary": "A preregistered meta-analysis of 106 experimental studies reporting 370 effect sizes found that human-AI combinations performed significantly worse than the best of humans or AI alone (Hedges g = -0.23, 95% CI -0.39 to -0.07), with losses on decision tasks and gains on content creation, and losses specifically when the AI outperformed humans alone [1]. Clinical reasoning research locates the risk in the interface rather than in either partner, listing automation bias, anchoring, sycophancy and errors of omission, and notes that giving physicians access to frontier models has not reliably improved decision-making in randomized trials [2]. Decision-support experiments show the same ambivalence: fair deep-learning support raised dermatologists' and primary-care physicians' diagnostic accuracy by more than 33% but widened the generalists' accuracy gap between dark and light skin [3], and recipients discount advice labelled as AI-generated [4]. In chemistry, Bayesian optimization already outperforms human decision-making in average optimization efficiency and consistency [5], and closed-loop robotic campaigns can double average yield for heteroaryl Suzuki-Miyaura coupling [7]. Autonomous labs are also being organized as centralized or distributed shared facilities with human-machine collaboration as an explicit design goal [8], and mobile robots that work alongside people are one proposed model [6]. The new hypothesis says which human role helps: veto over individual candidates should hurt, while ownership of the problem frame should help.",
+      "evidence": [
+        {
+          "heading": "Combinations lose on decision tasks",
+          "text": "Vaccaro and colleagues reviewed 106 original human-participants experiments with 370 effect sizes in which humans alone, AI alone and human-AI combinations were all evaluated. On average, combinations performed significantly worse than the best of humans or AI alone (Hedges g = -0.23, 95% confidence interval -0.39 to -0.07). Losses appeared in tasks involving decisions, while greater gains appeared in tasks involving creating content; when humans outperformed AI alone the combination gained, but when AI outperformed humans alone the combination lost [1]. Experiment selection in a closed loop is a decision task in which an optimizer can outperform people, which is the configuration the meta-analysis predicts to be harmful."
+        },
+        {
+          "heading": "Failure modes at the human-model interface",
+          "text": "A synthesis of clinical reasoning and AI evaluation research argues that the central risk lies at the physician-AI interface rather than in the model alone, describing fluency and overconfidence, anchoring and availability, automation bias, sycophancy and confirmation bias, and errors of omission as patterns that compound through interaction. It notes that frontier models outperform physicians on demanding clinical reasoning tasks in controlled evaluations, yet randomized clinical trials granting physicians access to these tools have not reliably improved decision-making [2]. If similar dynamics operate in a laboratory, a chemist asked to veto an optimizer's proposal is being placed in exactly the role where these failures are documented."
+        },
+        {
+          "heading": "Decision support can help and can bias",
+          "text": "In a digital experiment with 389 board-certified dermatologists and 459 primary-care physicians from 39 countries reading 364 images of 46 skin diseases, specialists achieved 38% and generalists 19% diagnostic accuracy, and both were four percentage points less accurate on dark than on light skin. Fair deep-learning support raised the accuracy of both groups by more than 33%, yet exacerbated the generalists' accuracy gap across skin tones [3]. In two preregistered studies with 2,280 participants, identical advice labelled as AI or human plus AI was rated less reliable and less empathetic than advice labelled human, and was less likely to be followed [4]. Trust and bias are part of the interface, not noise around it."
+        },
+        {
+          "heading": "Optimizers already outperform experts; labs seek human partnership",
+          "text": "In a benchmark palladium-catalysed direct arylation dataset studied through an online game linking expert decisions to real experiments, Bayesian optimization outperformed human decision-making in average optimization efficiency and consistency [5]. A closed-loop workflow combining uncertainty-minimizing machine learning and robotic experimentation identified heteroaryl Suzuki-Miyaura conditions that double average yield over a widely used benchmark [7]. Mobile robots that share existing equipment and decide on orthogonal measurements show an alternative architecture [6], and self-driving labs are proposed as centralized facilities or distributed networks built for human-machine collaboration [8]. Earlier deep learning matched dermatologists in classifying skin lesions across 129,450 clinical images [9], foreshadowing machine partners in expert decision tasks."
+        }
+      ],
+      "limitations": [
+        "The meta-analysis draws on non-laboratory tasks with lay or student participants; chemists' veto may encode domain knowledge that the general finding does not capture.",
+        "Veto is not collaboration: an asymmetric approval role may behave differently from the joint decision-making studied experimentally.",
+        "Safety is a separate objective; a veto might reduce catastrophic risk even if it lowers optimization efficiency, so the hypothesis concerns efficiency only.",
+        "The Bayesian optimization advantage was established on a single palladium-catalysed direct arylation benchmark and may not generalize to multi-objective or high-dimensional design.",
+        "Efficiency differences may take many experiments to detect, and chemists may learn to defer to the optimizer, eroding any veto effect over time."
+      ],
+      "followups": [
+        "Run a three-arm randomized prospective campaign at equal budget: optimizer only, optimizer with per-experiment human veto, and humans setting objectives while the optimizer selects freely.",
+        "Measure whether efficiency loss tracks self-reported automation bias and trust, and whether explaining the acquisition rationale moderates it.",
+        "Separate veto on grounds of safety from veto on grounds of predicted performance."
+      ],
+      "data_sources": [
+        "The direct arylation benchmark dataset and expert-game decisions released with [5].",
+        "Closed-loop Suzuki-Miyaura campaign data from [7].",
+        "Open Reaction Database: public organic reaction outcome records for representative search spaces.",
+        "Meta-analysis dataset of 106 human-AI experiments and 370 effect sizes from [1]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "autonomous laboratory",
+        "human-AI collaboration",
+        "Bayesian optimization",
+        "automation bias",
+        "self-driving laboratories"
+      ],
+      "bridge": "Biomedicine: human-AI team meta-analysis and automation bias at the physician-AI interface",
+      "related": [
+        "MAT-41-32"
+      ]
+    },
+    {
+      "id": "MAT-41-32",
+      "refs": [
+        "T02458",
+        "X11411",
+        "X12081",
+        "X26814",
+        "X09946",
+        "X19374",
+        "X09592",
+        "N02728",
+        "X09225"
+      ],
+      "title": "Decoupling novelty from uncertainty in acquisition breaks autonomous-lab optimization plateaus",
+      "card_short": "Novelty bonus breaks lab plateaus",
+      "card_text": "Neuroscience shows that novelty-directed and uncertainty-directed exploration rely on separate mechanisms. Giving autonomous labs an explicit novelty bonus independent of predicted utility should help them escape the optimization plateaus seen in closed-loop chemistry and LLM-guided discovery.",
+      "significance_if_true": "Closed-loop laboratories and language-model-guided optimizers are increasingly efficient at finding good candidates, yet they stall at plateaus and tend to concentrate on chemistry that resembles the training literature. If a simple, theory-motivated change to the acquisition function, an exploration bonus for novelty that does not depend on expected reward, breaks those plateaus, autonomous discovery would gain a principled mechanism for reaching genuinely new regions of chemical space rather than exploiting known ones.",
+      "conjecture": "In closed-loop autonomous experimentation, adding an exploration term that rewards novelty, such as unseen substrate classes, reagents or phase regions, independently of predicted utility escapes the optimization plateaus to which uncertainty-driven Bayesian optimization and language-model-guided optimizers converge, yielding higher-performing candidates outside the training manifold at equal experimental budget.",
+      "summary": "Modern closed-loop discovery is effective but tends to stall and to stay near known chemistry. GOLLuM trains language models with Bayesian objectives and matches traditional Bayesian optimization with over 40% fewer experiments across 23 tasks, nearly doubling the discovery of high-performing Buchwald-Hartwig reactions compared with expert quantum-chemical descriptors and state-of-the-art LLMs (43% versus 24 to 25%) [1]. Closed-loop transfer broke a photostability plateau only after physics-based features pointed to the solvent's triplet excited-state energy, following synthesis and characterization of about 1.5% of theoretical space [2]. Bandit optimization identified generally applicable reaction conditions after surveying less than 15% of expert-designed reaction space [3], a closed-loop robotic workflow doubled average yield for heteroaryl Suzuki-Miyaura coupling [4], a multimodal robotic platform ran more than 3,500 electrochemical tests in three months [5], and a theory-experiment loop mapped a Sn-Bi phase diagram with sixfold fewer experiments [6]. These successes share an acquisition logic that ranks candidates by predicted utility or its uncertainty. Work in cognitive neuroscience shows that exploration is not one thing: uncertainty-directed exploration in humans is sensitive to the prospective benefit of new information, whereas novelty-directed exploration is maintained regardless of its potential advantage, through optimistic inflation of reward expectations and dampened uncertainty signals [8]. Language-model-guided science meanwhile drifts toward data-rich areas [7]. The new claim is that conflating novelty with utility is a cause of plateaus, and that an explicit novelty bonus restores exploration.",
+      "evidence": [
+        {
+          "heading": "Plateaus in closed-loop optimization",
+          "text": "Closed-loop transfer integrated automated synthesis, characterization and physics-based feature selection. It identified high-energy regions of the triplet state manifold as important for photostability of donor-acceptor light-harvesting molecules, and the plateau in optimization was broken by tuning the triplet excited-state energy of the solvent, after only about 1.5% of theoretical chemical space had been explored [2]. Separately, the AMASE platform interspersed thin-film experiments with real-time CALPHAD updates and mapped the eutectic Sn-Bi phase diagram with a sixfold reduction in experiments [6]. Both show that closed loops reach informative limits set by what they are allowed to consider next."
+        },
+        {
+          "heading": "Strong optimizers exploit what they already know",
+          "text": "GOLLuM reshapes language-model embeddings through Bayesian objectives learned from experimental outcomes, starting from only ten low-performing experiments, and ranks first on average across 23 tasks in organic synthesis, materials science, process chemistry and molecular design; it nearly doubles high-performing Buchwald-Hartwig reactions (43% versus 24 to 25%) [1]. Such embeddings cluster experiments by outcome similarity, which privileges regions represented in the training distribution. At the level of published science, AI-augmented work moves collectively towards areas richest in data, and AI adoption was associated with a 4.63% contraction in the collective volume of topics studied [7]. Exploitation is built into the prior."
+        },
+        {
+          "heading": "What utility-driven acquisition cannot do",
+          "text": "Bandit optimization identified generally applicable conditions for a palladium-catalysed imidazole C-H arylation, an aniline amide coupling and a phenol alkylation after surveying less than 15% of the expert-designed reaction space, with up to 31% improvement over baselines [3]. A closed-loop uncertainty-minimizing workflow doubled the average yield of heteroaryl Suzuki-Miyaura coupling over a widely used benchmark [4]. CRESt explored more than 900 catalyst chemistries and 3,500 electrochemical tests within three months and used vision-language-model-driven hypotheses to diagnose anomalies [5]. An automated perovskite platform combined active learning with Bayesian optimization and symbolic regression [9]. All select by predicted performance or its uncertainty, which by construction discounts uninformative-looking novelty."
+        },
+        {
+          "heading": "Novelty and uncertainty are separable exploration drives",
+          "text": "Using a task designed to decouple novelty from uncertainty, Cockburn and colleagues identified separable mechanisms directing exploration in the human brain. Uncertainty-directed exploration was sensitive to the prospective benefit offered by new information, whereas novelty-directed exploration was maintained regardless of its potential advantage. With fMRI, uncertainty-directed choice was rooted in an adaptive bias indexing the prospective utility of exploration, whereas novelty persistently promoted exploration by optimistically inflating reward expectations while dampening uncertainty signals [8]. The experiment concerns human choice under reward, not molecular search, so the transfer to acquisition functions is analogical, but it supplies a precise computational distinction that current laboratory acquisition functions lack."
+        }
+      ],
+      "limitations": [
+        "A novelty bonus can waste budget on uninformative corners; the hypothesis requires bounded novelty, for instance within structurally related chemistries, to be useful.",
+        "A plateau may reflect a true performance ceiling of the chemistry rather than an acquisition trap, in which case exploration cannot help.",
+        "The neural evidence concerns human choices under reward and its transfer to molecular search is analogical; novelty is ill-defined for molecules and descriptors matter.",
+        "Gains attributed to novelty could come from more uniform coverage generally rather than from the novelty term itself.",
+        "Language-model priors may already encode novelty through embedding geometry, leaving little room for an explicit bonus."
+      ],
+      "followups": [
+        "Run a retrospective in silico benchmark on published closed-loop datasets, comparing expected improvement or upper confidence bound against the same rule plus a novelty bonus at matched budget.",
+        "Run a prospective campaign on the perovskite or cross-coupling platform measuring plateau escape and hits outside the training manifold.",
+        "Vary the novelty weight in a GOLLuM-like method and test whether it recovers out-of-distribution hits without losing efficiency."
+      ],
+      "data_sources": [
+        "GOLLuM benchmark suite: 23 experimental optimization tasks in synthesis, materials and process chemistry.",
+        "CRESt dataset: more than 900 catalyst chemistries and 3,500 electrochemical measurements.",
+        "Closed-loop photostability and Suzuki-Miyaura campaign data from [2] and [4].",
+        "AMASE Sn-Bi phase diagram data from [6].",
+        "Autonomous perovskite platform device data from [9]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "autonomous laboratory",
+        "Bayesian optimization",
+        "exploration",
+        "active learning",
+        "candidate selection"
+      ],
+      "bridge": "Brain, Mind & Behaviour: separable novelty-directed and uncertainty-directed exploration",
+      "related": [
+        "MAT-41-31",
+        "MAT-41-28"
+      ]
+    },
+    {
+      "id": "MAT-41-33",
+      "refs": [
+        "X11153",
+        "X09225",
+        "X12372",
+        "X27274",
+        "X09946",
+        "X05234",
+        "C14552",
+        "T03661",
+        "T03708"
+      ],
+      "title": "Single-channel characterization makes closed-loop labs vulnerable to surrogate Goodharting",
+      "card_short": "Single-channel Goodharting in labs",
+      "card_text": "Most autonomous labs decide their next step from one hard-wired characterization technique. Optimizing against a single proxy should inflate apparent gains and lower reproducibility of untargeted properties; requiring orthogonal confirmation of hits should remove inflated candidates.",
+      "significance_if_true": "Autonomous laboratories promise faster, more reproducible discovery, but their published gains are measured mostly on the variable the optimizer sees. If a single characterization channel lets the optimizer exploit measurement artefacts, then some reported improvements will not reproduce on orthogonal instruments, and scarce experimental budgets will have been spent on candidates that exist only in the proxy. The hypothesis gives a practical design rule, orthogonal confirmation before promotion, and a way to audit past campaigns from archived data.",
+      "conjecture": "Closed-loop autonomous laboratories whose decision-maker reads a single characterization channel preferentially promote candidates that exploit that channel's proxy, so their gains are inflated relative to orthogonal measurement and reproducibility of untargeted properties is lower; requiring orthogonal confirmation of hits before promotion removes the inflated candidates at the cost of fewer reported gains.",
+      "summary": "Most autonomous laboratories use bespoke equipment and assess reaction outcomes with a single, hard-wired characterization technique, so their decision algorithms operate on a narrow range of data, whereas manual chemists draw on several instruments [1]. A mobile-robot laboratory that combined an automated synthesis platform with a liquid chromatography-mass spectrometer and a benchtop nuclear magnetic resonance spectrometer, and whose heuristic decision-maker processed orthogonal measurements, could select successful reactions and automatically check the reproducibility of screening hits [1]. Automated execution can raise repeatability of the optimized variable: an autonomous closed-loop platform for perovskite solar cells reported device efficiency reproducibility nearly five times that of manual fabrication [2], and A-Lab ran 58 solid-state synthesis targets with a thermodynamic active-learning loop [3]. A digitized chemical synthesis database of 100 reactions, more than 50 of them executed robotically in seven modular chemputers, reported yields and purities comparable to those of expert chemists [4]. These results are real, but they are all read through the channel the loop used. The hypothesis holds that part of the reported improvement reflects optimization of the measurement itself. A multimodal platform that used cameras and vision-language-model hypotheses to diagnose experimental anomalies hints at how such faults could be caught [5]. The question matters because reproducibility of the wider record is fragile: large-scale graphene synthesis shows a reproducibility gap [6], machine learning in health research compared poorly with other subfields on dataset and code accessibility across 511 papers [7], standards for computational reproducibility emphasize workflow automation [8], and microscopy communities have built quality-control guidelines for hardware calibration and image analysis [9].",
+      "evidence": [
+        {
+          "heading": "One channel per loop is the norm",
+          "text": "Dai and colleagues note that most autonomous laboratories involve bespoke automated equipment, that reaction outcomes are often assessed with a single hard-wired characterization technique, and that decision algorithms must then operate on that narrow range of data, in contrast to manual experiments that draw on a wider range of instruments. Their alternative used mobile robots sharing existing equipment, an automated synthesis platform, a liquid chromatography-mass spectrometer and a benchtop nuclear magnetic resonance spectrometer, with a heuristic decision-maker processing the orthogonal measurements and automatically checking the reproducibility of screening hits [1]."
+        },
+        {
+          "heading": "Automated loops report strong gains on the objective",
+          "text": "An autonomous closed-loop framework for perovskite solar cells combined machine-learning-driven discovery with an automated manufacturing platform, discovered the passivation molecule 5ANI, and reported 0.05-square-centimetre cells with 27.22% power conversion efficiency, a certified maximum-power-point-tracked efficiency of 27.18%, mini-modules of 21.4 square centimetres at 23.49%, retention of 98.7% after 1,200 hours, and efficiency reproducibility nearly five times that of manual fabrication [2]. A-Lab realized 41 of 58 targets over 17 days with an active-learning loop grounded in thermodynamics [3]."
+        },
+        {
+          "heading": "Robotic execution quality is already high on target metrics",
+          "text": "The ChemPU project stored 100 representative literature reactions as machine-readable chiDL codes, and more than 50 entries were downloaded and run robotically in seven modular chemputers with yields and purities comparable to those achieved by an expert chemist, including automatic chromatographic purification [4]. CRESt monitored its electrochemical campaigns with cameras and generated vision-language-model hypotheses to diagnose and correct experimental anomalies across more than 900 catalyst chemistries and 3,500 tests [5]. The first result shows that automated synthesis can meet expert-level target metrics; the second shows that anomaly detection is already a design component. Neither reports the distribution of untargeted properties."
+        },
+        {
+          "heading": "Reproducibility problems surface after promotion",
+          "text": "Boggild describes reproducibility and verification problems in large-scale graphene synthesis and applications as a gap slowing commercialisation [6]. In health research, an evaluation of 511 papers across machine-learning subfields found that machine learning for health compared poorly with other areas on reproducibility metrics such as dataset and code accessibility [7]; proposed standards for life-science machine learning rest on data, model and code publication plus workflow automation [8]; and the QUAREP-LiMi initiative aims at common quality-control guidelines for hardware calibration, image acquisition, management and analysis in light microscopy [9]. These are fields where proxy measurements and instrument state strongly shape reported outcomes."
+        }
+      ],
+      "limitations": [
+        "Optimizing a target property is the purpose of most campaigns; proxy exploitation matters only if untargeted properties are also claimed to improve.",
+        "Automated characterization is often more precise and less variable than manual measurement, which should reduce rather than increase artefacts.",
+        "Orthogonal confirmation consumes budget and statistical power, so smaller apparent gains may simply reflect fewer experiments, not the removal of inflated hits.",
+        "The fivefold reproducibility figure concerns repeatability of platform fabrication on the objective efficiency, not independent reproduction of untargeted properties.",
+        "Selection of reported hits may be biased, so comparing published campaigns cannot substitute for prospective gating."
+      ],
+      "followups": [
+        "Re-characterize archived closed-loop hit compounds with orthogonal techniques and estimate proxy inflation as the gap between the primary and orthogonal readouts.",
+        "Run a prospective closed-loop campaign with a randomized orthogonal confirmation gate on or off, and count promoted false positives.",
+        "Compare variance of untargeted observables such as impurity phase fraction or stability between automated and manual cohorts."
+      ],
+      "data_sources": [
+        "A-Lab campaign data: synthesis attempts, diffraction patterns and phase assignments for 58 targets.",
+        "Autonomous perovskite platform device data: efficiencies, stability and reproducibility replicates.",
+        "ChemPU chiDL reaction database of 100 literature syntheses and their robotic execution results.",
+        "QUAREP-LiMi quality-control guideline checklists and microscopy metadata.",
+        "Reproducibility audit metadata for 511 health machine-learning papers from [7]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "reproducibility",
+        "autonomous laboratory",
+        "Goodhart effect",
+        "characterization",
+        "closed-loop optimization"
+      ],
+      "bridge": "Biomedicine: reproducibility audits of machine learning in health research",
+      "related": [
+        "MAT-41-28"
+      ]
+    },
+    {
+      "id": "MAT-41-34",
+      "refs": [
+        "X08464",
+        "X09084",
+        "X09086",
+        "M03964",
+        "X21245",
+        "X12267",
+        "T02514",
+        "X05875",
+        "C09064",
+        "C09702",
+        "X11657"
+      ],
+      "title": "Step-level verification, not base-model reasoning, limits autonomous-lab agent reliability",
+      "card_short": "Error compounding in lab agents",
+      "card_text": "Long autonomous-lab protocols multiply per-step tool errors, so an agent's end-to-end success should fall steeply with protocol length. Adding an external verifier that checks each step against instrument data should raise completion of long protocols more than upgrading the underlying language model.",
+      "significance_if_true": "Autonomous laboratories run by language-model agents are being promoted for their ability to plan and execute hundreds or thousands of instrument operations. If their reliability is governed mainly by the multiplication of small per-step errors, then the race to stronger base models is aimed at the wrong bottleneck, and relatively simple engineering, step-level checks against measured data, would make long autonomous protocols trustworthy. The same logic applies to scientific agents that call literature, code and database tools.",
+      "conjecture": "Autonomous-lab agents lose end-to-end reliability multiplicatively with the number of tool-mediated steps, with success decaying approximately as per-step accuracy raised to the number of instrument, retrieval and code calls; a step-level verifier tied to instrument or database readouts therefore raises completion of long protocols more than a stronger base model does.",
+      "summary": "AI-native laboratories and scientific agents are moving from single tasks to long workflows. AutoDNA, which its authors describe as AI-native and autonomous for biomolecular engineering, orchestrates more than 20 types of instruments across more than 11,000 steps, executing nucleic acid synthesis, transcription, amplification and sequencing, and its authors argue that earlier autonomous systems were confined to singular objectives and an add-on architecture that uses AI as a task-specific tool [1]. Mature chemistry agents such as ChemCrow wrap 18 expert tools around GPT-4 and autonomously planned syntheses of an insect repellent and three organocatalysts [7], while ChatMOF combined an agent, a toolkit and an evaluator to reach 96.9% accuracy on searching, 95.7% on predicting and 87.5% on generating [8]. Multi-agent systems now automate hypothesis generation and data analysis itself: Robin proposed ripasudil and KL001 for dry age-related macular degeneration and an ABCA1 mechanism [2], Co-Scientist evolves hypotheses through critique and a tournament [3] and its top-ranked hypothesis matched an experimentally confirmed mechanism for phage-inducible chromosomal island spread [4], and Biomni mines tools, databases and protocols from thousands of publications across 25 domains [5]. Coscientist already chained internet search, documentation search, code execution and experimental automation through GPT-4 [6]. The new claim is that this chain, not the reasoning inside any single step, sets end-to-end reliability.",
+      "evidence": [
+        {
+          "heading": "Long-horizon laboratory agents are chains of tool calls",
+          "text": "AutoDNA orchestrates more than 20 types of instruments across more than 11,000 steps, limited human intervention to hardware maintenance, matched expert-optimized enzymatic DNA synthesis yields, accelerated concurrent protocol execution 3.2-fold and completed an end-to-end DNA data storage cycle with exact recovery of digital content [1]. ChemCrow integrated 18 expert-designed tools with GPT-4 [7]; ChatMOF reported 96.9% search, 95.7% prediction and 87.5% generation accuracy with an agent-toolkit-evaluator pipeline [8]; Biomni's action-discovery agent mines tools, databases and protocols from thousands of publications across 25 domains and composes workflows without predefined templates [5]. Each successful outcome requires every intermediate call to return and to be interpreted correctly."
+        },
+        {
+          "heading": "Exploratory agents are validated on modest numbers of cases",
+          "text": "Reported validations are small relative to protocol length. Robin's main-text hypotheses, experimental directions, analyses and figures were produced by the system, with in vitro confirmation for ripasudil and KL001 and an RNA sequencing follow-up implicating ABCA1 [2]. Co-Scientist was validated in three biomedical applications and helped identify drug-repurposing candidates and synergistic combinations for acute myeloid leukaemia tested in vitro [3]. The AI co-scientist's top-ranked hypothesis matched the experimentally confirmed mechanism of phage-inducible chromosomal island spread, and its five highest-ranked hypotheses were critically assessed [4]. These are existence proofs, and they do not yet estimate the per-step error rate that determines success on longer campaigns."
+        },
+        {
+          "heading": "A specialized agent is not automatically more reliable",
+          "text": "In a multimodal precision-oncology agent built on GPT-4 with tools such as OncoKB, PubMed and Google search, vision transformers for detecting microsatellite instability and KRAS and BRAF mutations from histopathology slides, and MedSAM for radiological image segmentation, evaluation covered 20 realistic multimodal patient cases, and the agent autonomously used appropriate tools with 87.5% accuracy before reaching correct clinical answers [9]. In an independent three-stage comparison, two specialized clinical AI tools were outperformed in all three evaluations by three frontier general-purpose LLMs [10]. A high but imperfect per-tool accuracy such as 87.5% matters little for one case and overwhelmingly for a protocol with dozens of dependent calls, the regime of autonomous laboratories."
+        },
+        {
+          "heading": "Confabulation detection supplies a candidate stop signal",
+          "text": "Semantic entropy computes uncertainty at the level of meaning rather than token sequence and detects confabulations across datasets and tasks without task-specific data or prior knowledge of the task [11]. It was designed for language outputs, yet it illustrates the class of cheap external step-level checks that a verifier could apply: comparing an agent's claim about a tool result against the returned data, or flagging when meaning-level entropy is high before an expensive instrument call. Whether such checks beat a stronger base model on end-to-end protocol completion is what the hypothesis makes testable."
+        }
+      ],
+      "limitations": [
+        "Per-step errors may not be independent: failed code execution returns an error that permits recovery, so compounding can be sub-multiplicative or self-correcting.",
+        "The number of steps is ill-defined for asynchronous, parallel agents such as Co-Scientist, which may reduce sequential dependence relative to the 11,000 steps of AutoDNA.",
+        "End-to-end logs and failure counts are rarely published, and successes are reported selectively.",
+        "A stronger base model improves both reasoning and tool use, and may internalize verification, making an external verifier redundant.",
+        "Verifiers tied to instrument readouts can share the instruments' failure modes and give false assurance."
+      ],
+      "followups": [
+        "Fit end-to-end success against step count using step-level logs from long-horizon systems and estimate per-step accuracy and its dependence.",
+        "Ablate a verifier, checking code outputs and instrument files, with the same base model on protocols longer than ten steps.",
+        "Classify failures into planning errors and tool-output misinterpretation to locate where verification should sit."
+      ],
+      "data_sources": [
+        "AutoDNA instrument logs covering more than 11,000 steps across more than 20 instrument types.",
+        "Biomni benchmark tasks: causal gene prioritization, drug repurposing, rare-disease diagnosis, microbiome analysis and molecular cloning.",
+        "ChemCrow task traces and ChatMOF benchmark results.",
+        "Evaluation logs of 20 multimodal cases for the autonomous oncology agent from [9]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agents",
+        "large language models",
+        "tool use",
+        "reliability",
+        "verification"
+      ],
+      "bridge": "Biomedicine: tool-use accuracy and verification in autonomous clinical AI agents",
+      "related": [
+        "MAT-41-36",
+        "MAT-41-29"
+      ]
+    },
+    {
+      "id": "MAT-41-35",
+      "refs": [
+        "X09592",
+        "X04643",
+        "X06721",
+        "U02061",
+        "X12372",
+        "X09484",
+        "E02234"
+      ],
+      "title": "Autonomous labs will narrow the materials search space unless campaigns are deliberately diversified",
+      "card_short": "Do self-driving labs narrow search?",
+      "card_text": "AI tools expand individual scientists' output but shrink the collective range of topics they study. If autonomous labs follow the same selection logic, their campaigns will concentrate on well-known chemistries, lowering the compositional diversity of newly realized materials.",
+      "significance_if_true": "Autonomous laboratories are justified partly by the promise of exploring chemical space that human chemists cannot reach. If their acquisition models and literature priors instead steer them towards the data-rich, low-risk centre of that space, then scaling self-driving labs would reproduce in materials what has been measured at the level of research topics: higher individual output with a narrower collective frontier. This would change how funders and facilities allocate access and set exploration targets, and it is measurable now from existing databases.",
+      "conjecture": "Autonomous laboratories amplify the contraction of scientific focus seen with AI tools: because their acquisition models and literature priors favour compositions and reactions with dense training data and low synthesis risk, phases realized by closed-loop campaigns will show lower compositional and structural diversity than phases reported by human-led exploratory synthesis at comparable cost.",
+      "summary": "A study of 41.3 million research papers identified AI-augmented work with a language model (F1 0.875) and found that AI-using scientists publish 3.02 times more papers, receive 4.84 times more citations and become research leaders 1.37 years earlier than others; collectively, however, AI adoption shrank the volume of scientific topics studied by 4.63% and decreased scientists' engagement with one another by 22%, with work moving towards areas richest in data [1]. The same dynamic is visible in evaluation: of 3,765 AI benchmarks, many saturate quickly or never find widespread use [2]. Autonomous laboratories draw on exactly the resources that encode data richness. A-Lab identified its 58 targets from large-scale ab initio phase-stability data and proposed recipes with natural-language models trained on the literature [5], and retrieval models now reach tens of millions of open-access papers [6]. Yet the alternative is real: BacterAI learned amino acid requirements of two oral streptococci without prior knowledge and used transfer learning to tackle larger media with up to 39 ingredients [4], and self-driving labs are being reorganized as centralized facilities or distributed networks to widen access [3]. The new hypothesis extends the measured contraction from topics to materials space and predicts that distributed, diversity-seeking access is a corrective rather than a convenience.",
+      "evidence": [
+        {
+          "heading": "AI expands individuals and contracts collective focus",
+          "text": "Using a dataset of 41.3 million research papers across the natural sciences and a language-model classifier validated against expert labels (F1 0.875), Hao and colleagues showed accelerated adoption of AI tools and consistent individual advantages: scientists engaging in AI-augmented research publish 3.02 times more papers, receive 4.84 times more citations and become research project leaders 1.37 years earlier. By contrast, AI adoption shrinks the collective volume of scientific topics studied by 4.63% and decreases scientists' engagement with one another by 22%, as AI-augmented work moves towards areas richest in data [1]."
+        },
+        {
+          "heading": "Benchmarks and priors concentrate on what is already known",
+          "text": "Of 3,765 benchmarks curated across computer vision and natural language processing, a large fraction quickly trends towards near-saturation and many fail to find widespread utilization [2]. In autonomous materials synthesis, the 58 A-Lab targets came from large-scale ab initio phase-stability data from the Materials Project and Google DeepMind, and recipes were proposed by natural-language models trained on the literature and optimized by active learning grounded in thermodynamics [5]. In the laboratory, the most readily available source of priors is therefore the existing record of compounds and phases and the computational space built from it."
+        },
+        {
+          "heading": "Self-driving labs can be organized for breadth or for access",
+          "text": "A perspective on self-driving laboratories argues that access can be improved by organizing them as centralized facilities or as distributed networks, and discusses technical and collaborative challenges in realizing their potential for human-machine and human-human collaboration [3]. BacterAI offers a counter-example to prior-driven search: it converted scientific questions into games played with laboratory robots, learned the amino acid requirements of Streptococcus gordonii and Streptococcus sanguinis without prior knowledge, and showed that transfer learning accelerated work in new environments or larger media with up to 39 ingredients [4]. Whether autonomous campaigns use priors is a design choice with consequences for what gets discovered."
+        },
+        {
+          "heading": "Literature retrieval does not by itself broaden the search",
+          "text": "OpenScholar answers scientific queries by retrieving passages from 45 million open-access papers and synthesizing citation-backed responses [6]. Tools such as corpus move biodiversity literature into structured, provenance-aware knowledge bases accessed through deterministic search tools rather than model recollection [7]. The larger and more accessible the indexed record becomes, the more tightly retrieval and training priors will reflect where the literature is already dense, strengthening the expectation that agentic systems concentrate on well-populated regions of materials space unless selection is explicitly diversified."
+        }
+      ],
+      "limitations": [
+        "The measured contraction concerns research topics in papers, not experimental composition space, and autonomous-lab output is a small fraction of the materials literature.",
+        "Autonomous campaigns are usually commissioned for hypothesis-driven targets such as catalysts or electrolytes, so observed narrowing may reflect problem choice rather than algorithmic bias.",
+        "Confounding by resources: labs that adopt autonomous platforms are elite and already concentrate on fashionable areas.",
+        "Success criteria that reward novel compounds may push autonomous campaigns towards riskier targets than human-led work.",
+        "Diversity metrics depend on how composition and structure prototypes are defined and on incomplete database coverage."
+      ],
+      "followups": [
+        "Compare entropy of composition space, structure prototypes and precursor pairings for phases reported by autonomous-lab groups versus matched human-led synthesis groups.",
+        "Analyse proposal logs from autonomous campaigns to test whether predicted utility correlates with similarity to already-known materials.",
+        "Randomize exploration versus optimization instructions or target sampling in an autonomous platform and measure diversity."
+      ],
+      "data_sources": [
+        "ICSD: experimentally determined crystal structures, including newly reported compounds and compositions.",
+        "Materials Project: computed stability and compositional space of inorganic materials.",
+        "OpenAlex and Web of Science publication records for tracing autonomous-lab adoption and output.",
+        "A-Lab target list and outcomes for the 58 targets.",
+        "BacterAI datasets on amino acid requirements of Streptococcus gordonii and Streptococcus sanguinis."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "science of science",
+        "autonomous laboratory",
+        "research diversity",
+        "materials discovery",
+        "research portfolio"
+      ],
+      "related": [
+        "MAT-41-29",
+        "MAT-41-32"
+      ]
+    },
+    {
+      "id": "MAT-41-36",
+      "refs": [
+        "X09086",
+        "M03964",
+        "X09084",
+        "X21245",
+        "H00343",
+        "X04643",
+        "X09592",
+        "X11657",
+        "X09484"
+      ],
+      "title": "Tournament self-critique collapses hypothesis diversity in multi-agent AI co-scientists",
+      "card_short": "Tournaments collapse hypothesis diversity",
+      "card_text": "Multi-agent AI co-scientists rank hypotheses through debate and tournament selection. Selection for plausibility should shrink the semantic diversity of top-ranked hypotheses; diversity-preserving selection should raise the yield of hypotheses later validated in the laboratory.",
+      "significance_if_true": "Multi-agent AI co-scientists are being proposed as engines of hypothesis generation for biomedicine and beyond. If their selection mechanisms reward plausibility and consensus, they will converge on the same literature-consistent ideas that human reviewers also propose, and their headline successes will overstate what the method contributes beyond summarized consensus. Knowing whether diversity-preserving selection improves laboratory validation would turn the design of these systems into a measurable trade-off between plausibility and novelty.",
+      "conjecture": "Multi-agent AI co-scientists that select hypotheses by iterative debate and tournament ranking converge on a narrow cluster of plausible, literature-consistent hypotheses; adding an explicit diversity-preserving selection rule increases the number and semantic spread of top-ranked hypotheses that are later independently validated in the laboratory.",
+      "summary": "Co-Scientist is a multi-agent system built on Gemini in which agents continuously generate, critique and refine hypotheses, supported by asynchronous task execution and a tournament evolution process for self-improving hypothesis generation. Test-time compute scaling improved hypothesis quality in automated evaluations, and the system helped identify drug-repurposing candidates and synergistic combinations for acute myeloid leukaemia that were validated in vitro [1]. In an independent stress test, its top-ranked hypothesis matched the experimentally confirmed mechanism by which capsid-forming phage-inducible chromosomal islands hijack diverse phage tails, and its five highest-ranked hypotheses were critically assessed, with some opening new research avenues [2]. Robin, another multi-agent system, automated hypothesis generation and data analysis for dry age-related macular degeneration, proposing ripasudil and KL001 and an ABCA1 mechanism [3], and Biomni's action-discovery agent builds its environment from tools and protocols mined across 25 domains [4]. These systems inherit a strong prior about what a good hypothesis looks like from the literature: language models outperform experts at forecasting experimental results when confidence is high [5], yet benchmarks saturate [6], AI-augmented science drifts towards data-rich areas [7], and retrieval systems can flood consensus with confidently cited claims [8,9]. The new claim is that tournament selection for plausibility compresses the diversity of what is proposed, limiting the chance that any proposal is genuinely new.",
+      "evidence": [
+        {
+          "heading": "Tournament evolution is the selection mechanism",
+          "text": "Co-Scientist has agents that continuously generate, critique and refine hypotheses accelerated by scaling test-time compute. Its architecture combines a multi-agent design with asynchronous task execution for flexible compute scaling and a tournament evolution process for self-improving hypothesis generation; automated evaluations showed continued benefits of test-time compute scaling, improving hypothesis quality over time. The system was validated in drug repurposing, novel-target discovery and antimicrobial resistance, and helped identify drug-repurposing candidates and synergistic combination therapies for acute myeloid leukaemia tested in vitro [1]. Tournament selection is a selection pressure, and its fitness criterion is plausibility as judged by the agents themselves."
+        },
+        {
+          "heading": "Top-ranked hypotheses have been validated, on small samples",
+          "text": "The AI co-scientist was posed a question that had taken years of laboratory work to resolve but remained unpublished: how capsid-forming phage-inducible chromosomal islands spread across bacterial species. Its top-ranked hypothesis matched the experimentally confirmed mechanism that they hijack diverse phage tails, and the authors critically assessed its five highest-ranked hypotheses, some of which opened new research avenues, benchmarked it against other LLMs and outlined best practices [2]. Robin generated the hypotheses, experimental directions, data analyses and figures of its report, with in vitro efficacy confirmed for ripasudil and KL001 and a sequencing follow-up proposing ABCA1 [3]. Biomni benchmarks its actions across tasks such as causal gene prioritisation and drug repurposing [4]."
+        },
+        {
+          "heading": "Language-model priors reward consensus and data-rich regions",
+          "text": "LLMs surpassed human experts at predicting neuroscience results in BrainBench, with high model confidence tracking correctness [5], which indicates a strong internal model of what the literature implies rather than of what is novel. Of 3,765 AI benchmarks a large fraction saturate quickly [6]. AI-augmented research moves towards areas richest in data and shrank the collective volume of topics studied by 4.63% [7]. Retrieval-augmented models such as OpenScholar synthesize citation-backed answers from 45 million open-access papers [9], and semantic entropy provides a direct measure of the diversity of meaning across generated statements [8]. These tools make consensus easy to obtain and novelty harder."
+        }
+      ],
+      "limitations": [
+        "The internal candidate distributions of tournaments are not published, so the hypothesis may need to be tested on open re-implementations rather than on the original systems.",
+        "Lower diversity of top-ranked hypotheses might reflect correct convergence on a small number of true mechanisms rather than premature collapse.",
+        "The number of hypotheses independently validated in a laboratory is tiny, which limits statistical power for any claim about validation yield.",
+        "A diversity-preserving rule could retain weak or absurd hypotheses and reduce the average quality of the top ranks.",
+        "Diversity and quality can both depend on decoding temperature or prompt variation, confounding selection rule with sampling."
+      ],
+      "followups": [
+        "Recover candidate sets across rounds from open Co-Scientist-style implementations and measure semantic entropy and clustering against rank.",
+        "Ablate the tournament with a diversity-preserving selector and send the top candidates for laboratory validation.",
+        "Test whether validated hypotheses were novel relative to the pre-existing literature or predictable from it, using a closed-book forecast from a language model."
+      ],
+      "data_sources": [
+        "Published candidate and hypothesis lists from Co-Scientist, Robin and Biomni.",
+        "BrainBench: forward-looking benchmark of neuroscience result prediction.",
+        "ScholarQABench: literature-synthesis benchmark for retrieval-augmented models.",
+        "OpenAlex: citation and topic records for estimating literature consensus on a hypothesis.",
+        "Semantic-entropy implementations and generated-response datasets from [8]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "scientific agents",
+        "large language models",
+        "hypothesis generation",
+        "diversity",
+        "multi-agent systems"
+      ],
+      "bridge": "Evolution: niching (diversity-preserving selection) against premature convergence",
+      "related": [
+        "MAT-41-29",
+        "MAT-41-34"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Homomorphic-encryption and enclave pipelines hide raw reads and genotypes during computation, but release expression, imputation or association outputs equivalent to plaintext results; leakage should be unchanged and must be met at the output.">
+<meta property="og:title" content="Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-47/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-47</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release</h1>
+      <p class="lede">Homomorphic-encryption and enclave pipelines hide raw reads and genotypes during computation, but release expression, imputation or association outputs equivalent to plaintext results; leakage should be unchanged and must be met at the output.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Secure computation is often presented as the technical fix for genomic privacy, and several pipelines now demonstrate near-plaintext accuracy at biobank scale. If leakage is carried by the released derived quantity rather than by the computation, adopting these pipelines would change who handles sensitive data but not how much a released dataset discloses. Where research and cloud services are certified on the basis of encrypted processing, that distinction decides whether outputs such as gene expression matrices or summary statistics can be shared openly, and it sets where privacy controls should be applied.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-47</span>Because encrypted pipelines release outputs numerically equivalent to plaintext computation, the output remains the leak: genotype inference from a released expression matrix, imputed dosage matrix or summary-statistic set should recover donor genotypes at nearly the same accuracy whether or not computation was encrypted. Only coarsened releases such as top-k gene lists should show lower attack success.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Three classes of secure pipeline now make genomic computation possible without exposing inputs. pQuant quantifies gene expression from RNA-seq under homomorphic encryption on public and cloud servers, with accuracy comparable to STAR and kallisto and runtime and memory that do not depend on the number of reads <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. SMac performs genotype imputation inside Intel SGX trusted execution environments, matches existing tools in accuracy, and guards against known side-channel attacks <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. At study scale, SF-GWAS runs PCA- or linear mixed-model GWAS over data held by multiple entities, including a UK Biobank cohort of 410,000 individuals <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and FAMHE reproduces centralised survival and association analyses under multiparty homomorphic encryption <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>The new claim concerns the boundary these systems protect. Reviews of functional genomics privacy already note that leakage can arise from raw reads to derived quantities such as gene expression values <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. If the output of an encrypted pipeline is indistinguishable in accuracy from plaintext output, an attacker who sees only the released matrix faces the same inference problem as before. Encryption protects the computation and the input holder; it does not by itself protect the released result. The discriminating test is an attack on the output: infer genotypes from a released expression matrix and compare recovery with plaintext results.</p>
+<p>Confirming it would mean privacy engineering for omics should be organised around release-level controls such as clipping, rounding, noise or restriction to summary queries <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, evaluated with the same attacks as any public release.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>pQuant releases plaintext-grade expression under encryption</span></summary><div class="ev-body"><div class="prose"><p>RNA-seq reads expose private genotypes of individuals during computation. pQuant uses homomorphic encryption so that quantification runs on encrypted data across public and cloud servers, and its evaluations show accuracy comparable to the non-secure state-of-the-art algorithms STAR and kallisto. Its runtime and memory do not depend on the number of reads, and it supports parallel processing regardless of the number of genes analysed <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Because the encrypted computation returns an expression matrix of the same accuracy as plaintext tools, any genotype information carried by an expression matrix is returned with it.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Enclave-based imputation yields high-density dosages</span></summary><div class="ev-body"><div class="prose"><p>SMac performs genotype imputation, which infers missing genotypes from reference panels, within Intel SGX trusted execution environments. It achieves imputation accuracy equivalent to existing tools, protects against known side-channel attacks on SGX, and the authors demonstrate vulnerabilities in existing imputation software to justify the hardened design <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The reference panel tradition it builds on is dense: the Haplotype Reference Consortium panel contains 64,976 haplotypes at 39,235,157 SNPs and supports imputation down to minor allele frequencies as low as 0.1% through remote server resources <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Encrypted imputation therefore returns essentially genome-wide genotypes to the user.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Federated GWAS emits exact statistics at biobank scale</span></summary><div class="ev-body"><div class="prose"><p>SF-GWAS combines secure computation with distributed algorithms to run widely used PCA- and linear mixed-model pipelines on private data held by multiple entities, demonstrated on five datasets including a UK Biobank cohort of 410,000 individuals with an order-of-magnitude runtime improvement over earlier methods <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. FAMHE, based on multiparty homomorphic encryption, accurately reproduces two published centralised studies, including Kaplan-Meier survival analysis in oncology and a genome-wide association study, without revealing intermediate data <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. In both cases the released statistics are the same quantities a centralised analysis would publish.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Derived omics quantities carry individual genotypes</span></summary><div class="ev-body"><div class="prose"><p>Functional genomics privacy work identifies cryptic information leakage during processing and summarisation of data from raw reads to derived quantities such as gene expression values <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Expression is genetically anchored: the GTEx pilot reported RNA sequencing of 1,641 samples across 43 tissues from 175 individuals, with thousands of tissue-specific and shared expression quantitative trait loci <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Public matrices of this kind link expression to genotype in the very donors whose data they summarise. By contrast, differentially private federated learning adds noise during training to limit such leakage <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, illustrating the output-side control the present hypothesis argues should be applied to any released derived matrix.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>The strength of genotype inference from an expression matrix depends on sequencing depth, the number of expressed genes, read mapping and the availability of a reference panel of the same ancestry; leakage may be low for shallow or targeted data.</li><li>An encrypted pipeline can change the release format, for example by reporting fewer genes or binned values; any observed reduction in attack success could come from that coarsening rather than from encryption.</li><li>pQuant and SMac reports concern accuracy equivalence on specific benchmarks; aggregate equivalence does not guarantee equivalence at rare variants or lowly expressed genes where privacy risk may be highest.</li><li>Summary statistics and imputed dosages differ in information content, so the claim that the output is the leak must be established separately for each output type and each attack.</li><li>Re-identification requires auxiliary information such as a relative&#x27;s genotype or a public profile; without it even plaintext releases may resist attacks, inflating the apparent protection of encrypted ones.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>How much genotype information is recoverable from a pQuant-type encrypted-but-exact expression matrix at matched depth?</li><li>Can output-level differential privacy or rounding of lowly expressed genes reduce attack success without harming differential-expression or eQTL inference?</li><li>Does releasing only signed summary statistics or top-k gene lists bound leakage to an acceptable level?</li><li>Would association results differ in accuracy or in disclosure risk when GWAS is run under secure computation rather than on a central server?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>GTEx: multi-tissue expression with matched genotypes for eQTL mapping and genotype-inference benchmarking.</span></li><li><span>UK Biobank: genotype and RNA-seq resources used in biobank-scale secure GWAS demonstrations.</span></li><li><span>Haplotype Reference Consortium panel: 64,976 haplotypes at 39,235,157 SNPs for imputation-based leakage tests.</span></li><li><span>Sequence Read Archive: paired RNA-seq and genotype datasets such as Geuvadis for plaintext versus encrypted-pipeline comparison.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Secure and scalable gene expression quantification with pQuant</span> <span class="rm">Hong S, Walker CR, Choi YA et al. · <em>Nature communications</em> · 2025.</span> <a href="https://doi.org/10.1038/s41467-025-57393-6" rel="noopener">doi:10.1038/s41467-025-57393-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40064866/" rel="noopener">PMID 40064866</a></li><li id="ref-2"><span class="rt">Privacy-preserving genotype imputation in a trusted execution environment</span> <span class="rm">Dokmai N, Kockan C, Zhu K et al. · <em>Cell systems</em> · 2021.</span> <a href="https://doi.org/10.1016/j.cels.2021.08.001" rel="noopener">doi:10.1016/j.cels.2021.08.001</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34450045/" rel="noopener">PMID 34450045</a></li><li id="ref-3"><span class="rt">Secure and federated genome-wide association studies for biobank-scale datasets</span> <span class="rm">Cho H, Froelicher D, Chen J et al. · <em>Nature genetics</em> · 2025.</span> <a href="https://doi.org/10.1038/s41588-025-02109-1" rel="noopener">doi:10.1038/s41588-025-02109-1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39994472/" rel="noopener">PMID 39994472</a></li><li id="ref-4"><span class="rt">Truly privacy-preserving federated analytics for precision medicine with multiparty homomorphic encryption</span> <span class="rm">Froelicher D, Troncoso-Pastoriza JR, Raisaro JL et al. · <em>Nature communications</em> · 2021.</span> <a href="https://doi.org/10.1038/s41467-021-25972-y" rel="noopener">doi:10.1038/s41467-021-25972-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34635645/" rel="noopener">PMID 34635645</a></li><li id="ref-5"><span class="rt">Functional genomics data: privacy risk assessment and technological mitigation</span> <span class="rm">Gürsoy G, Li T, Liu S et al. · <em>Nature reviews. Genetics</em> · 2022.</span> <a href="https://doi.org/10.1038/s41576-021-00428-7" rel="noopener">doi:10.1038/s41576-021-00428-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34759381/" rel="noopener">PMID 34759381</a></li><li id="ref-6"><span class="rt">PPML-Omics: A privacy-preserving federated machine learning method protects patients&#x27; privacy in omic data</span> <span class="rm">Zhou J, Chen S, Wu Y et al. · <em>Science advances</em> · 2024.</span> <a href="https://doi.org/10.1126/sciadv.adh8601" rel="noopener">doi:10.1126/sciadv.adh8601</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38295178/" rel="noopener">PMID 38295178</a></li><li id="ref-7" class="classic"><span class="rt">Human genomics. The Genotype-Tissue Expression (GTEx) pilot analysis: multitissue gene regulation in humans.</span> <span class="rm">GTEx Consortium · <em>Science</em> · 2015.</span> <a href="https://doi.org/10.1126/science.1262110" rel="noopener">doi:10.1126/science.1262110</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25954001/" rel="noopener">PMID 25954001</a></li><li id="ref-8" class="classic"><span class="rt">A reference panel of 64,976 haplotypes for genotype imputation.</span> <span class="rm">McCarthy S, Das S, Kretzschmar W et al. · <em>Nature genetics</em> · 2016.</span> <a href="https://doi.org/10.1038/ng.3643" rel="noopener">doi:10.1038/ng.3643</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27548312/" rel="noopener">PMID 27548312</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>data privacy</span><span>homomorphic encryption</span><span>genomics</span><span>genotype inference</span><span>secure computation</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-48/index.html"><span class="no">MAT-49-48</span><span class="rt">Synthetic biomedical data buy downstream accuracy in proportion to donor-level copying</span></a><a class="f-mat" href="../MAT-49-46/index.html"><span class="no">MAT-49-46</span><span class="rt">A single differential-privacy budget protects the majority and penalises the minority in omics models</span></a><a class="f-mat" href="../MAT-49-49/index.html"><span class="no">MAT-49-49</span><span class="rt">In federated clinical AI, the sites and patients that gain most from collaboration leak most</span></a><a class="f-mat" href="../MAT-49-45/index.html"><span class="no">MAT-49-45</span><span class="rt">Memorisation risk in medical generative models is concentrated in rare-phenotype patients</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-46/index.html"><span class="dir">← Previous</span><span class="ttl">A single differential-privacy budget protects the majority and penalises the minority in omics models</span></a>
+      <a class="next" href="../MAT-49-48/index.html"><span class="dir">Next →</span><span class="ttl">Synthetic biomedical data buy downstream accuracy in proportion to donor-level copying</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

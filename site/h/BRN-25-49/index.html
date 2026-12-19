@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifiable intermediate steps bound how much machine deliberation can improve reasoning · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Reinforcement learning has taught language models to deliberate, reflect and verify their own steps. That gain may depend on whether intermediate steps can be checked: where they cannot, longer deliberation could increase confidence without increasing accuracy.">
+<meta property="og:title" content="Verifiable intermediate steps bound how much machine deliberation can improve reasoning · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/BRN-25-49/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-brn">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/brain/cognition-decision-society/index.html">Chapter: Cognition, decisions and society</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">BRN-25-49</span><span class="pill field f-brn"><i class="d"></i>Brain, Mind &amp; Behaviour</span><span class="pill chapter f-brn"><i class="d"></i>Cognition, decisions and society</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Verifiable intermediate steps bound how much machine deliberation can improve reasoning</h1>
+      <p class="lede">Reinforcement learning has taught language models to deliberate, reflect and verify their own steps. That gain may depend on whether intermediate steps can be checked: where they cannot, longer deliberation could increase confidence without increasing accuracy.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Deciding how much computation to spend on a reasoning problem is becoming a central design choice for artificial intelligence, and the same question of when thinking helps afflicts human judgement. If the value of machine deliberation is bounded by the checkability of intermediate steps, then scaling test-time compute is not a general route to reliable reasoning: effort should go to making sub-goals verifiable rather than to longer chains. The claim also predicts where reinforcement-trained models will be most overconfident, which matters for clinical, legal and scientific deployment.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · BRN-25-49</span>The gain from extended machine deliberation is bounded by the verifiability of intermediate steps. After reinforcement learning on verifiable rewards, a model&#x27;s self-verification acts as a stopping signal: scaling test-time compute raises accuracy monotonically on rule-checkable problems but yields flat or inverted-U accuracy and rising overconfidence on matched problems whose steps cannot be checked.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Pure reinforcement learning on verifiable tasks, without human-labelled reasoning trajectories, produced emergent reasoning patterns in a large language model, including self-reflection, verification and dynamic strategy adaptation, and surpassed supervised training on human demonstrations for mathematics, coding competitions and STEM tasks <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The same dependence on a checker is explicit in formal mathematics, where AlphaProof learns to find Lean proofs through reinforcement learning, relies on formal verification to ground reasoning and uses test-time learning on millions of generated problem variants <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Meanwhile, an analysis of hallucination argues that next-word pretraining makes some errors unavoidable for rarely supported facts and that dominant accuracy metrics reward guessing over admitting uncertainty <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. The new claim is the conjunction: if the verification and reflection highlighted in <a class="cite" href="#ref-1" data-ref="ref-1">1</a> are effective only where a check is available, then the benefit of longer deliberation depends on the checkability of intermediate states rather than chain length alone, and confidence should follow the same boundary. Human metacognition offers the benchmark: confidence behaves like an estimate of decision reliability limited by meta-uncertainty <a class="cite" href="#ref-5" data-ref="ref-5">5</a>; language models whose confidence was high in predicting neuroscience results were more often correct <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, whereas GPT-4&#x27;s poor performance on faux pas came from a hyperconservative reluctance to commit rather than a failure of inference <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Confirmation would be a crossover interaction between test-time budget and step verifiability in these multilayer deep networks <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Reinforcement learning elicits self-verification</span></summary><div class="ev-body"><div class="prose"><p>DeepSeek-R1 showed that reasoning abilities of large language models can be incentivised through pure reinforcement learning without human-labelled reasoning trajectories. The framework facilitated emergent reasoning patterns such as self-reflection, verification and dynamic strategy adaptation, so trained models achieved superior performance on verifiable tasks in mathematics, coding competitions and STEM fields, surpassing counterparts trained on human demonstrations, and the emergent patterns were used to guide smaller models <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Because reward depended on final answers that could be checked, the model&#x27;s verification behaviour was learned in a regime where checking was possible.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Formal verification anchors reinforcement-learned reasoning</span></summary><div class="ev-body"><div class="prose"><p>AlphaProof is an AlphaZero-inspired agent that learns to find formal proofs through reinforcement learning in Lean, an interactive formal language whose verification grounds reasoning. It trains on millions of auto-formalised problems and, for the hardest problems, uses test-time reinforcement learning that generates and learns from millions of related problem variants at inference time. At the 2024 International Mathematical Olympiad, the system solved three of the five non-geometry problems, including the hardest, reaching a silver-medal-equivalent score when combined with AlphaGeometry 2, at the cost of multi-day computation <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The gain was purchased inside a domain where every intermediate step is checkable.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Accuracy-based evaluation rewards guessing over abstention</span></summary><div class="ev-body"><div class="prose"><p>Kalai and colleagues argue that next-word pretraining creates statistical pressure towards hallucination, since facts lacking repeated support in training data yield unavoidable errors, whereas recurring regularities do not. Subsequent training aims to correct such errors, but dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty. They propose open-rubric evaluations stating how errors are penalised, and tests of whether a model modulates its abstentions according to stated stakes <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. This analysis concerns final answers; it does not say whether longer internal deliberation helps or harms once models spend many tokens reasoning.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Confidence, calibration and conservatism in language models</span></summary><div class="ev-body"><div class="prose"><p>On BrainBench, a forward-looking benchmark for predicting experimental neuroscience results, large language models surpassed human experts, and a model tuned on the neuroscience literature performed better still; when the models indicated high confidence in their predictions, their responses were more likely to be correct <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. In humans, confidence can be modelled as a noisy estimate of decision reliability limited by meta-uncertainty, which varies across subjects, is stable over time and can be manipulated <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Across a theory-of-mind battery tested against 1,907 human participants, GPT-4 performed at or above human levels on several tasks but struggled with faux pas; follow-up manipulations showed its poor performance originated from a hyperconservative approach toward committing to conclusions rather than a genuine failure of inference <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Verifiability is difficult to operationalise, and checkable domains such as mathematics are also over-represented in reinforcement-learning training data, so matched pairs must control for training exposure.</li><li>Test-time reinforcement learning as in [2] lets a model generate its own related, checkable variants, which could allow it to manufacture verifiable sub-goals even for an unverifiable target task.</li><li>Longer chains also sample more answers; accuracy must be compared at matched token budgets and with pass-at-one rather than best-of-many scoring.</li><li>Reinforcement-trained reasoning models change quickly, so conclusions about one generation may not hold for later architectures or process-reward training.</li><li>Elicited model confidence is itself an unreliable readout; behavioural proxies such as abstention and self-consistency should accompany self-report.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Construct matched problem pairs with similar answer entropy and training exposure but different intermediate verifiability, and plot accuracy, calibration and abstention across test-time budgets.</li><li>Provide an external checker for a previously unverifiable domain and test whether monotonic scaling is restored.</li><li>Compare reinforcement-trained and supervised chain-of-thought models on the same pairs at matched budgets.</li><li>Test open-rubric stakes-based abstention prompts [3] as a calibration intervention.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Hugging Face Datasets: public reasoning benchmarks with verifiable answers such as MATH and GSM8K</span></li><li><span>MiniF2F and ProofNet: Lean-4 formal-proof benchmarks used to evaluate formal theorem proving</span></li><li><span>Hugging Face model repositories: released checkpoints and sampled reasoning traces from reinforcement-trained models</span></li><li><span>GitHub: evaluation harnesses and decoding logs for open reasoning-model releases</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning</span> <span class="rm">Guo D, Yang D, Zhang H et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09422-z" rel="noopener">doi:10.1038/s41586-025-09422-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40962978/" rel="noopener">PMID 40962978</a></li><li id="ref-2"><span class="rt">Olympiad-level formal mathematical reasoning with reinforcement learning</span> <span class="rm">Hubert T, Mehta R, Sartran L et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-025-09833-y" rel="noopener">doi:10.1038/s41586-025-09833-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41225005/" rel="noopener">PMID 41225005</a></li><li id="ref-3"><span class="rt">Evaluating large language models for accuracy incentivizes hallucinations</span> <span class="rm">Kalai AT, Nachum O, Vempala SS et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10549-w" rel="noopener">doi:10.1038/s41586-026-10549-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42020757/" rel="noopener">PMID 42020757</a></li><li id="ref-4"><span class="rt">Large language models surpass human experts in predicting neuroscience results</span> <span class="rm">Luo X, Rechardt A, Sun G et al. · <em>Nature human behaviour</em> · 2025.</span> <a href="https://doi.org/10.1038/s41562-024-02046-9" rel="noopener">doi:10.1038/s41562-024-02046-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39604572/" rel="noopener">PMID 39604572</a></li><li id="ref-5"><span class="rt">Confidence reflects a noisy decision reliability estimate</span> <span class="rm">Boundy-Singer ZM, Ziemba CM, Goris RLT · <em>Nature human behaviour</em> · 2023.</span> <a href="https://doi.org/10.1038/s41562-022-01464-x" rel="noopener">doi:10.1038/s41562-022-01464-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36344656/" rel="noopener">PMID 36344656</a></li><li id="ref-6"><span class="rt">Testing theory of mind in large language models and humans</span> <span class="rm">Strachan JWA, Albergo D, Borghini G et al. · <em>Nature human behaviour</em> · 2024.</span> <a href="https://doi.org/10.1038/s41562-024-01882-z" rel="noopener">doi:10.1038/s41562-024-01882-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38769463/" rel="noopener">PMID 38769463</a></li><li id="ref-7" class="classic"><span class="rt">Deep learning.</span> <span class="rm">LeCun Y, Bengio Y, Hinton G · <em>Nature</em> · 2015.</span> <a href="https://doi.org/10.1038/nature14539" rel="noopener">doi:10.1038/nature14539</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26017442/" rel="noopener">PMID 26017442</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>reasoning</span><span>large language models</span><span>reinforcement learning</span><span>metacognition</span><span>calibration</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-brn" href="../BRN-25-45/index.html"><span class="no">BRN-25-45</span><span class="rt">Deliberation ends when a distributional upper-bound gap closes, not when value stops rising</span></a><a class="f-brn" href="../BRN-25-50/index.html"><span class="no">BRN-25-50</span><span class="rt">Two dissociable frontal-thalamic gains explain unstable versus inflexible belief updating</span></a><a class="f-brn" href="../BRN-25-48/index.html"><span class="no">BRN-25-48</span><span class="rt">Outcome opacity decides whether cumulative culture needs technical understanding</span></a><a class="f-brn" href="../BRN-25-51/index.html"><span class="no">BRN-25-51</span><span class="rt">Collective decisions tolerate impaired members up to a critical share, then fail nonlinearly</span></a></div></div>
+    <div class="pn">
+      <a href="../BRN-25-48/index.html"><span class="dir">← Previous</span><span class="ttl">Outcome opacity decides whether cumulative culture needs technical understanding</span></a>
+      <a class="next" href="../BRN-25-50/index.html"><span class="dir">Next →</span><span class="ttl">Two dissociable frontal-thalamic gains explain unstable versus inflexible belief updating</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

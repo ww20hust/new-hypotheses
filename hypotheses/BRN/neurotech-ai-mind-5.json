@@ -134,126 +134,143 @@
     {
       "id": "BRN-30-39",
       "refs": [
-        "M03996",
-        "H00444",
-        "H00485",
-        "N00787",
-        "N01439",
-        "E01738",
-        "N01981"
+        "X10299",
+        "N00411",
+        "H00218",
+        "H00632",
+        "X20663",
+        "N00166",
+        "T02525",
+        "H00061",
+        "R02452"
       ],
-      "title": "Inner speech is decoded only when it engages motor intent, not when it is spontaneous thought",
-      "card_short": "Motor intent gates inner-speech decoding",
-      "card_text": "Motor and perisylvian cortex hold inner speech in an imagery subspace reoriented away from overt action. Inner speech should decode well only when it recruits the motor-intent axis separating attempted from imagined speech (rehearsal, counting, deliberate articulation), and poorly for spontaneous thoughts.",
-      "significance_if_true": "Inner speech is the most private form of language, and speech neuroprostheses raise the question of whether it can be read out. If decodability is gated by a motor-intent axis rather than by content, then privacy risk is not uniform: deliberately rehearsed words, codes and plans are the vulnerable material, whereas drifting everyday thought is largely out of reach. This would reframe mental-privacy safeguards around specific mental acts, guide which mitigation strategies can work, and clarify why decoding seems to succeed in structured laboratory tasks but not in ordinary life.",
-      "conjecture": "The decodability of inner speech from motor and perisylvian cortex is gated by the motor-intent axis that separates attempted from imagined speech. Rehearsed, sequence-structured inner speech will decode well with the same electrodes and decoders that succeed on attempted speech, whereas spontaneous inner thought, projecting weakly on this axis, will stay near chance.",
-      "summary": "Inner speech is not simply overt speech without movement. In four participants, inner speech was robustly represented in motor cortex and imagined sentences were decoded in real time; a motor-intent dimension distinguishes it from attempted speech, and only some aspects of free-form inner speech were decodable during sequence-recall and counting [1]. In supramarginal gyrus, internally spoken words were decoded at 55% and 24% offline and 79% and 23% online against 12.5% chance [2].\n\nMotor cortex decomposes actual and imagined wrist extension into shared, action-unique and imagery-unique subspaces; the imagery subspace preserves action dynamics but is reoriented into an output-null direction [3]. Imagined speech engages transmodal language networks [5], and a semantic fMRI decoder recovered imagined speech only with the participant's cooperation [4].\n\nThe new claim is that these observations define a gate. If decodability tracks projection onto the motor-intent axis, rehearsed, phonologically structured inner speech should decode while spontaneous thought should not, with identical electrodes and decoders. The test contrasts deliberate rehearsal with mind-wandering in one session. Aphantasia warns that decodable need not mean experienced: imagery decoded equally in both groups, but aphantasic signatures were ipsilateral and not cross-decodable with perception [6], so inferred states carry the risk [7].",
+      "title": "Voice neuroprostheses can read their own errors from the user's auditory cortex",
+      "card_short": "Auditory cortex flags the prosthesis's errors",
+      "card_text": "A brain-to-voice prosthesis now synthesises the user's voice in closed loop but is trained without ground-truth speech. When synthesised syllables diverge from what the user intended, auditory-feedback responses should carry a decodable mismatch signal usable as an unsupervised error term for retraining the decoder.",
+      "significance_if_true": "Brain-to-voice neuroprostheses that synthesise a user's own voice must be trained and recalibrated without ground-truth speech, which people who cannot speak intelligibly do not produce. If the user's auditory-feedback responses to the synthesised voice encode whether decoded syllables match the intended utterance, the prosthesis gains a ground-truth-free error signal from the user's own cortex. Audio feedback would become an active sensor for online adaptation rather than an optional comfort feature; prostheses could detect and correct phonemic substitutions as they occur; and the design would test directly whether speech cortex implements predictive auditory-feedback control.",
+      "conjecture": "In a closed-loop voice neuroprosthesis, auditory-feedback responses to synthesised speech will carry a mismatch signal: they will discriminate wrong from correct decodes on single trials, scale with phonemic distance, survive acoustic controls built from the synthesiser, and lower word error rate when used as the error term for unsupervised adaptation.",
+      "summary": "Brain-to-voice prostheses now synthesise speech from speech-cortex activity. An instantaneous synthesiser driven by 256 microelectrodes in the ventral precentral gyrus of a man with amyotrophic lateral sclerosis and severe dysarthria used closed-loop audio feedback and had to be trained without ground-truth speech; decoded paralinguistic features let him change intonation and sing short melodies [1]. A streaming device used high-density surface recordings of speech sensorimotor cortex to synthesise personalised speech in 80-ms increments [2].\n\nWhat the user hears is treated as an output, not a measurement. Yet speech cortex also responds to the sound of speech: precentral gyrus shows phasic activations for production and auditory feedback [3], and auditory cortex encodes heard speech hierarchically, from phonetic features to word frequency and lexical semantics [4]. The left posterior superior temporal gyrus carries a pre-speech whole-word code, distinct from nearby auditory-feedback responses, that decodes intended speech in people with paralysis [5]. Intracranial recordings decode the attended talker in real time [6], differentiable synthesisers turn decoded speech parameters into spectrograms [7], and prefrontal sites code discrete speech units [8].\n\nThe new claim is that the user's auditory-feedback response is an error detector. Hearing a synthesised word that differs from the intended one should evoke a mismatch response scaling with phonemic distance. Confirmation requires single-trial discrimination of correct from incorrect syllables that survives an acoustic-only control. This would also inform the field's proposed speed and accuracy metrics [9].",
       "evidence": [
         {
-          "heading": "Inner speech decodes in structured tasks",
-          "text": "Across four participants with motor-cortex arrays, inner speech was robustly represented and imagined sentences could be decoded in real time; its representation was highly correlated with attempted speech, yet a neural motor-intent dimension separated the two, and some aspects of free-form inner speech were decodable during sequence-recall and counting tasks [1]. In two tetraplegic participants with supramarginal gyrus arrays, internal speech of six words and two pseudowords was decoded at 55% and 24% offline against 12.5% chance and 79% and 23% online, and classification held under both auditory and visual imagination strategies [2]."
+          "heading": "Brain-to-voice prostheses now run in closed loop",
+          "text": "A brain-to-voice neuroprosthesis with 256 microelectrodes in the ventral precentral gyrus of a man with amyotrophic lateral sclerosis and severe dysarthria instantaneously synthesised his voice with closed-loop audio feedback; because ground-truth speech was lacking, training had to be achieved without it, and decoded paralinguistic features let him change intonation and sing short melodies [1]. A streaming device based on high-density surface recordings of speech sensorimotor cortex synthesised personalised speech with neural decoding in 80-ms increments; offline, its models showed implicit speech detection and could continuously decode speech indefinitely [2]. The user's cortex already generates a signal fast enough to be heard as voice."
         },
         {
-          "heading": "Imagery is held in a reoriented subspace",
-          "text": "Intracortical recordings from motor cortex of two people with incomplete spinal cord injury decomposed population activity during actual and imagined isometric wrist extension into three orthogonal subspaces: one shared, one active only for action and one only for imagery. The action-unique and imagery-unique subspaces carried strikingly similar dynamics, leading the authors to propose that imagery reorients output-related components into an output-null subspace [3]. Precision fMRI adds that imagining scenes engages default-network regions and imagining speech engages the language network, overlapping perception-evoked activity mainly in transmodal association cortex [5]."
+          "heading": "Speech cortex carries the sound of its own output",
+          "text": "Auditory-feedback signals reach the same cortex that prostheses decode. High-density recordings while 14 participants spoke sequences of varying phonemic and syllabic complexity showed phasic activations for speech production and for auditory feedback, alongside sustained activity in the middle precentral gyrus that scaled with sequence complexity and predicted reaction time [3]. During planning, different levels of speech units are coded at distinct prefrontal sites, whereas during execution speech-motor regions generate continuous sequences reflecting discrete sound units and their transitions [8]. In auditory cortex, intracranial recordings during natural listening reveal a temporally ordered, anatomically distributed encoding of phonetic, phonotactic, word-frequency and lexical-semantic features, with higher-level features at longer-latency sites [4]. Hearing one's own synthesised voice should therefore engage readable cortex."
         },
         {
-          "heading": "Decoding is not the same as experiencing",
-          "text": "An fMRI semantic decoder reconstructed continuous language from perceived speech, imagined speech and silent videos, and successful decoding required the participant's cooperation both to train and to apply it [4]. In aphantasia, imagery content could be decoded equally well from primary visual cortex in both groups, but the neural signatures in aphantasic participants were ipsilateral and could not be cross-decoded with perceptual representations, and their perception-induced BOLD response was lower [6]. Ethicists therefore urge that rules on neural data cover cognitive biometrics more broadly, since inferred mental states, not raw signals, carry the privacy risk [7]."
+          "heading": "Intended and heard speech are separately readable",
+          "text": "In Wernicke's area, a discrete subzone of the left posterior superior temporal gyrus becomes active before speech, is causally necessary for speech production, codes features of whole upcoming words and can decode intended speech in people with paralysis; its activity is distinct from auditory-feedback responses nearby [5]. Intracranial recordings over auditory cortex have implemented a closed-loop system that decoded the attended talker in real time, improved speech intelligibility and reduced listening effort in multi-talker settings [6]. A differentiable synthesiser that maps decoded speech parameters to spectrograms, trained with a speech-to-speech auto-encoder across 48 participants, makes the acoustically expected response computable [7], so a mismatch residual can be separated from the response to the sound itself."
         }
       ],
       "limitations": [
-        "The motor-intent axis was defined in participants using arrays during attempted speech; spontaneous thought may be represented in other regions or strategies that the same decoders do not sample, so null decoding would not prove non-representation.",
-        "Rehearsal and counting are easy to elicit and verify but unusual; mind-wandering is hard to time-lock, so the contrast could be confounded by attention, effort or arousal rather than by motor intent.",
-        "Participants differ widely, with the two supramarginal gyrus participants decoding at 55% and 24%, so gating may reflect signal quality or electrode placement instead of projection on a specific axis.",
-        "Vocalised speech and inner speech share representations, so apparently private content in rehearsal tasks may be preparation to speak aloud rather than inner monologue.",
-        "Aphantasia findings come from visual imagery; speech imagery may not show the same dissociation between decodability and experience."
+        "The instantaneous voice prosthesis records only from ventral precentral gyrus [1]; the mismatch signal is predicted to be strongest in auditory and temporal cortex, so the test needs implants or surface strips that also cover auditory regions, which most voice prostheses do not have.",
+        "A wrongly decoded syllable sounds different, so auditory cortex will respond differently for purely acoustic reasons; a mismatch claim needs the synthesiser-driven forward model [7] and controls with acoustically matched feedback that is correctly or incorrectly attributed to the self.",
+        "Because the user hears the synthesised voice after a decoding delay and knows what was meant, a mismatch response may reflect conscious error detection, surprise or task engagement rather than a sensory prediction error; trials without known intent in natural use cannot separate these.",
+        "Feedback mismatch may be weak when the user ignores the audio, is distracted or uses the prosthesis in noise, and it may be measurable only for words the user is attending to.",
+        "Training an adaptive decoder on a noisy endogenous error signal risks confirmation bias, in which the decoder drifts towards whatever it already outputs; a fixed decoder and matched random-adaptation controls are needed to show a real gain."
       ],
       "followups": [
-        "Contrast deliberate verbal rehearsal, counting and silent reading with spontaneous mind-wandering in the same session and regress trial-wise decoding accuracy on the motor-intent projection.",
-        "Test whether participants can defeat inner-speech decoding by shifting strategy or avoiding verbal rehearsal, and whether verbal material remains vulnerable.",
-        "Ask whether people with low inner-speech vividness show the same decodability-without-experience dissociation reported for visual imagery.",
-        "Determine whether decoders trained on attempted speech transfer to rehearsal after rotating the imagery subspace back toward the action subspace."
+        "In closed-loop voice-production sessions with prompted sentences, decode match versus mismatch between intended and synthesised phonemes from auditory-feedback responses, and test whether it survives an acoustic-only control driven by the synthesiser.",
+        "Test whether mismatch responses scale with phonemic distance, for example voiced versus voiceless substitutions versus unrelated syllables, and vanish when feedback is pitch-shifted or time-reversed.",
+        "Use the decoded mismatch as the error term in unsupervised adaptation during delayed-feedback or masked-audio conditions, and compare word error rate with LM-confidence-based adaptation and with no adaptation.",
+        "Test whether the signal is also present in speech-motor cortex itself, given that precentral gyrus shows auditory-feedback activations [3], so that prostheses without auditory coverage could use it."
       ],
       "data_sources": [
-        "Dryad and OSF archives of intracortical and electrocorticographic inner-speech recordings from motor cortex and supramarginal gyrus",
-        "OpenNeuro: precision fMRI imagery datasets with trial-wise subjective ratings",
-        "OpenNeuro and OSF imagery-fMRI datasets that include participants with aphantasia"
+        "Intracortical recordings from the instantaneous voice-synthesis neuroprosthesis: 256 ventral precentral gyrus microelectrodes with closed-loop audio feedback and the synthesised audio",
+        "High-density surface ECoG recordings from the streaming brain-to-voice neuroprosthesis with 80-ms incremental decoding and online synthesised speech",
+        "OpenNeuro and OSF: public electrocorticographic datasets of speech production under altered auditory feedback (delayed, pitch-shifted or masked voice) for identifying feedback responses",
+        "Open-weight speech-to-speech models and differentiable synthesisers, such as the companion auto-encoder released with the ECoG decoding framework, to compute the acoustically expected cortical response"
       ],
       "approach": "both",
-      "difficulty": "medium",
+      "difficulty": "high",
       "topics": [
-        "inner speech",
-        "speech decoding",
-        "motor imagery",
-        "mental privacy",
-        "brain-computer interface"
+        "speech neuroprosthesis",
+        "auditory feedback",
+        "error signals",
+        "decoding",
+        "adaptive decoding"
       ],
-      "bridge": "Cognitive neuropsychology: aphantasia as a dissociation between decoding and experience",
+      "bridge": "Control theory: closed-loop error feedback for self-tuning controllers",
       "related": [
-        "BRN-30-43"
+        "BRN-30-37",
+        "BRN-30-38"
       ]
     },
     {
       "id": "BRN-30-40",
       "refs": [
         "C11932",
-        "H00094",
-        "X16624",
-        "T00626",
-        "N00199",
+        "C10171",
+        "N00166",
+        "H00126",
+        "K00032",
+        "H00632",
+        "M02323",
+        "H00307",
+        "X00407",
         "R02406",
-        "N01365"
+        "N01365",
+        "N02096"
       ],
-      "title": "Missed command following in disorders of consciousness reflects intermittent thalamic arousal failure",
-      "card_short": "Covert awareness is state-gated by thalamus",
-      "card_text": "Many behaviourally unresponsive patients fail command-following tasks because a central-thalamic arousal state comes and goes, not because their cortex cannot do the task. Timing tests to this state, or restoring it, would convert many false-negative assessments into evidence of covert awareness.",
-      "significance_if_true": "Around one in four behaviourally unresponsive patients with severe brain injury can perform a cognitive task on fMRI or EEG, yet the same tests fail in about two in three of those whose behaviour already shows they can respond. If missed responses are mostly episodes in which an intact but intermittently gated cortex is not in a task-capable arousal state, then single-session diagnosis underestimates how many patients are aware, families receive the wrong prognosis, and neuromodulation targets are chosen on the wrong variable. State-gated assessment would change clinical communication and trial design.",
-      "conjecture": "Many failed EEG or fMRI command-following assessments in behaviourally unresponsive patients are false negatives caused by intermittent loss of a central-thalamic arousal state, indexed in humans by the 19-45 Hz thalamic oscillation of wake and REM sleep. Trials that coincide with this state will reveal covert responses in far more patients, and central-thalamic stimulation will outperform subthalamic stimulation.",
-      "summary": "In a six-centre prospective cohort of 353 adults with disorders of consciousness, cognitive motor dissociation was detected on task-based fMRI or EEG in 60 of 241 patients (25%) without an observable response to commands, but responses appeared in only 43 of 112 (38%) who did respond behaviourally [1]. The test misses most capable patients, pointing to a state-dependent gate rather than fixed capacity. Covert measures are explored for the same reason [6], while markers are criticised for tracking processing capacity, not experience [7].\n\nSleep and thalamic data nominate the gate. Human thalamic recordings identified a 19-45 Hz oscillation present only in REM sleep and wakefulness, absent in non-REM sleep, and specific to the central thalamus [2]. In anaesthetised macaques, central thalamic stimulation induced arousal in an on-off manner, raised fMRI activity in prefrontal, parietal and cingulate cortex and restored hierarchical auditory responses, whereas ventrolateral stimulation did not [3]. Parietal cortex, striatum and thalamus contributed more than frontal cortex to decoding consciousness [4].\n\nThe new claim is that lost command following is mainly intermittent failure of this central-thalamic state. An adversarial AI model instead nominated high-frequency subthalamic stimulation [5]. The hypothesis holds if arousal-state markers precede passing trials and are absent before failing ones in the same patient.",
+      "title": "Instructed attention switching to one of two voices reveals covert volition missed by command-following tests",
+      "card_short": "Attention switching decodes covert volition",
+      "card_text": "Most patients who could will something fail command-following tests that ask them to imagine movements or do arithmetic. Asking a patient to attend to one of two competing voices is a simpler volitional act, and which voice is tracked can be decoded from a few channels of EEG.",
+      "significance_if_true": "Whether a patient who cannot move or speak is aware is now judged by asking them to perform a cognitive task, and most of those who might be aware still fail. If directed attention to one of two simultaneous voices can be decoded from the brain, it offers a readout of volition that does not depend on language production, working memory for arithmetic or sustained motor imagery, which brain injury often damages selectively. A bedside test built on it would separate patients who cannot will from those who will but cannot express it, sharpen prognosis and the selection of patients for communication trials, and could be reduced to a wearable EEG montage.",
+      "conjecture": "In behaviourally unresponsive patients, wilfully selecting one of two simultaneous talkers survives brain injury more often than motor-imagery or mental-arithmetic command following. EEG decoding of which speech envelope is tracked will be above chance in a substantial subgroup who fail cognitive-motor dissociation tests, will flip when the instructed talker flips, and will predict later recovery of communication.",
+      "summary": "Command-following tests on fMRI and EEG are the standard way to detect covert awareness, yet in a six-centre cohort of 353 adults with disorders of consciousness cognitive motor dissociation was detected in only 60 of 241 patients (25%) without an observable response to commands, and in 43 of 112 (38%) who did respond behaviourally [1]. Sleep EEG adds prognosis: in 226 acutely brain-injured patients, well-formed sleep spindles were more likely with cognitive motor dissociation and predicted recovery [2]. Neither shows whether the patient can will a simple act.\n\nSelective listening may be that act. With intracranial recordings, a closed-loop attention decoder amplified the attended talker, improved intelligibility and tracked instructed and self-initiated attention shifts [3]. Models attribute it to multiplicative feature gains acting late in processing [4], consistent with top-down alpha-beta rhythms controlling gamma-band entrainment of attended speech [5].\n\nThe new claim is that instructed switching between two simultaneous voices probes volition with fewer demands than motor imagery or mental arithmetic: it needs only that a simple instruction be understood and attention directed. The tracked speech envelope is carried by auditory cortex, which encodes speech hierarchically [6] and in parallel pathways that survive ablation of primary auditory cortex [7,8]. Passive covert measures such as heart-rate synchrony to a narrative [9] or ocular and respiratory signals [10] track engagement, not will [11]. The decisive observation is above-chance decoding of the instructed target in patients who fail standard tests, flipping with the instruction.",
       "evidence": [
         {
-          "heading": "Command-following tests miss most capable patients",
-          "text": "In a prospective cohort of 353 adults with disorders of consciousness at six international centres, cognitive motor dissociation was detected on task-based fMRI or EEG in 60 of 241 participants (25%) without an observable response to commands, but responses were also found in only 43 of 112 participants (38%) who did respond behaviourally [1]. Covert physiological measures are reviewed as alternatives to overt report, which can be absent, erroneous or incompatible with no-report paradigms [6], while a separate critique notes that most markers track the general capacity for information processing rather than subjective experience [7]."
+          "heading": "Command following misses most capable patients",
+          "text": "In the prospective six-centre cohort of 353 adults with disorders of consciousness (median age 37.9 years; median 7.9 months since injury; trauma in 50%), task-based fMRI or EEG detected cognitive motor dissociation in 60 of 241 participants (25%) without an observable response to commands, and responses occurred in only 43 of 112 (38%) with an observable response; detection was associated with younger age, longer time since injury and traumatic aetiology [1]. Simpler passive markers help prognosticate but do not test volition: in 226 acutely brain-injured patients, well-formed N2 sleep spindles were more likely present in those with cognitive motor dissociation, often preceded its detection, occurred in about every third behaviourally unresponsive patient, and predicted earlier recovery of consciousness and of independence alongside cognitive motor dissociation [2]."
         },
         {
-          "heading": "The thalamus switches global states and restores them",
-          "text": "Human thalamic recordings revealed an oscillation of roughly 19-45 Hz present only during REM sleep and wakefulness, absent in non-REM sleep, distinguishing REM microstates with bursts of eye movements and specific to the central thalamus [2]. In macaques under anaesthesia, central thalamic deep brain stimulation induced arousal in an on-off manner and increased fMRI activity in prefrontal, parietal and cingulate cortex, restored a broad dynamic repertoire of spontaneous resting-state activity and restored hierarchical auditory responses, whereas ventrolateral thalamic stimulation had none of these effects [3]."
+          "heading": "Attention to one voice is decodable and top-down",
+          "text": "In patients undergoing neurosurgery, high-resolution intracranial EEG supported a closed-loop auditory attention decoder that dynamically amplified the attended talker in multi-talker settings; across experiments it improved speech intelligibility, reduced listening effort, was consistently preferred by subjects, and tracked both instructed and self-initiated attention shifts [3]. A neural-network model optimised for stimulus-computable feature gains recognised a cued talker's speech in cocktail-party scenarios with human-like performance across real-world conditions, selecting on voice quality and spatial location and showing late-selection signatures like those seen in human auditory cortex [4]. Communication-through-coherence theory holds that top-down alpha-beta (8-20 Hz) influences control bottom-up gamma-band synchronisation of the attended representation [5]."
         },
         {
-          "heading": "Integration and basal ganglia: two candidate gates",
-          "text": "Simultaneous frontal, parietal, striatal and thalamic recordings in awake, sleeping and anaesthetised macaques showed that a measure capturing neural integration tracked consciousness, and that parietal cortex, striatum and thalamus contributed more than frontal cortex to decoding changes in consciousness; thalamic stimulation roused animals from anaesthesia [4]. An adversarial AI framework trained on more than 680,000 ten-second neurophysiology samples and validated on 565 patients, volunteers and animals retrodicted responses to brain stimulation, predicted selective disruption of the basal ganglia indirect pathway supported by diffusion MRI in 51 patients, and nominated high-frequency subthalamic stimulation [5]."
+          "heading": "Speech tracking is distributed and lesion-tolerant",
+          "text": "Auditory cortex encodes heard speech in a temporally ordered, anatomically distributed hierarchy, from phonetic and phonotactic features to word frequency and lexical-semantic information, with higher-level features at longer-latency sites farther from primary cortex [6]. Across the human auditory cortex, latency and receptive-field analyses, stimulation and surgical ablation showed parallel rather than serial processing: stimulating primary auditory cortex evoked auditory hallucinations without distorting speech perception, ablating it did not affect speech perception, whereas nonprimary superior temporal gyrus was essential [7]. In 100 h of electrocorticography from open-ended conversations, Whisper-derived acoustic, speech and word embeddings predicted neural activity during comprehension across the processing hierarchy [8]. Attended-speech tracking could therefore persist after lesions that abolish expressive responses."
+        },
+        {
+          "heading": "Passive covert measures lack volition",
+          "text": "Existing covert measures mostly index engagement rather than will. Heart rate synchronises across healthy individuals listening to the same auditory or audiovisual narrative; this inter-subject correlation is reduced when listeners are distracted, higher correlation predicts better narrative recall, and patients with disorders of consciousness show lower correlation than healthy individuals [9]. A review of covert measures, including eye, skin, respiratory and heart signals, notes that they disclose consciousness without overt behaviour but that signals of conscious and unconscious processing are hard to distinguish [10]. Critics add that most markers track the general capacity for information processing rather than subjective experience [11]. Recovery is increasingly framed as rescue of latent capacities, so revealing hidden cognitive reserve would change prognosis [12]."
         }
       ],
       "limitations": [
-        "The 19-45 Hz oscillation was recorded directly from thalamic leads on a rare opportunity; scalp or fMRI proxies for the central thalamic state are unvalidated and may not track it closely.",
-        "Failure could be caused by fluctuating attention, fatigue, sedation or pain rather than thalamic arousal; trial-level self-report is unavailable, so such confounds can only be controlled physiologically.",
-        "A randomised trial of central thalamic stimulation would be needed to test the therapeutic prediction; open-label effects, placebo and spontaneous recovery over the months after injury are strong alternate explanations for delayed responses.",
-        "Some patients may fail because of damage to language or motor-planning cortex rather than state; patients with and without cognitive motor dissociation may need different models.",
-        "The adversarial AI results come from simulations and cross-sectional data, so basal ganglia indirect pathway disruption and cortical inhibitory-to-inhibitory changes await direct perturbation tests."
+        "Attending a voice can be captured exogenously: if the instructed talker is louder, more familiar or says the patient's name, tracking of that stream may reflect orienting rather than instructed selection. The design must therefore counterbalance which voice is the instructed target in the same acoustic mixture and require the decoder to follow the flip.",
+        "Cortical tracking of speech envelopes can occur during sleep and anaesthesia and without comprehension, so tracking per se is not evidence of will. Only the contrast between blocks with opposite instructions, and the absence of tracking for reversed speech or when the patient is told to ignore both voices, identifies a volitional act.",
+        "Scalp EEG attention decoding in healthy listeners is usually accumulated over minutes and benefits from many electrodes; in patients it may be degraded by muscle artefact, fluctuating arousal, skull defects and few channels, so the first test may need high-density or intracranial recordings before a wearable version is possible.",
+        "Absent decoding would not show absent volition: aphasia, auditory agnosia, hearing loss or damage to attention networks could each abolish the signal, so audiological, comprehension and instruction-control measures are needed before treating a negative result as evidence against covert awareness.",
+        "Even a positive result does not settle subjective experience, because markers may track information-processing capacity [11]; and the association of cognitive motor dissociation with younger age, longer time since injury and trauma [1] means outcome prediction must be adjusted for these factors."
       ],
       "followups": [
-        "Reanalyse task-based EEG and fMRI recordings from the 353-patient cohort for pre-trial arousal-state markers, and test whether state explains within-patient pass and fail trials.",
-        "Prospectively compare state-timed command testing, triggered when the arousal signature is present, with fixed-schedule testing.",
-        "Test whether central thalamic versus subthalamic high-frequency stimulation produces different rates of command-following responses in a stratified trial.",
-        "Identify scalp EEG or autonomic signatures, including covert measures such as eye and respiratory signals, that index the thalamic state well enough for bedside gating."
+        "Add counterbalanced instructed-switching blocks to task EEG recordings from the six-centre cohort of 353 patients and test whether participants who showed neither a behavioural nor a task-based response nevertheless decode the instructed talker above chance.",
+        "Test within-patient reversal: in the same two-talker mixture, require decoded attention to switch when the instruction switches, with reversed-speech and ignore-both blocks as controls.",
+        "Follow patients who decode attention but fail command-following to see whether they recover behavioural communication sooner than decoding-negative patients, controlling for age, time since injury, aetiology and sleep spindles.",
+        "Compare the instructed-attention contrast with passive autonomic synchrony to a narrative and with sleep-spindle markers, then simplify the decoder to a forehead or in-ear wearable montage for bedside use."
       ],
       "data_sources": [
-        "Task-based fMRI and EEG recordings from the prospective six-centre disorders-of-consciousness cohort of 353 adults",
-        "Shared neurophysiology datasets and diffusion MRI from disorders-of-consciousness cohorts used in the adversarial AI study",
-        "Sleep M/EEG datasets with paired thalamic recordings, such as the DREAM collection, for validating the 19-45 Hz state marker"
+        "Task-based EEG and fMRI recordings and Coma Recovery Scale-Revised scores from the six-centre prospective cohort of 353 adults with disorders of consciousness",
+        "Prospective acute brain injury cohort of 226 patients with N2 sleep EEG, sleep-spindle scoring, cognitive motor dissociation testing and recovery outcomes",
+        "Intracranial EEG from neurosurgical patients during multi-talker listening with closed-loop auditory attention decoding, as a high-signal reference for decoder design",
+        "OpenNeuro: public scalp-EEG datasets from healthy listeners in two-talker selective-listening paradigms with labelled attended and ignored speech envelopes, for training and validating the decoder",
+        "PhysioNet public polysomnography and sleep-EEG collections for computing spindle and arousal covariates"
       ],
       "approach": "both",
       "difficulty": "high",
       "topics": [
         "disorders of consciousness",
-        "cognitive motor dissociation",
-        "thalamus",
+        "auditory attention decoding",
         "EEG",
-        "deep brain stimulation"
+        "covert awareness",
+        "speech tracking",
+        "wearable EEG"
       ],
-      "bridge": "Computation & Engineering: intermittent observability of intact systems",
+      "bridge": "Computation & Engineering: auditory attention decoding for hearing aids",
       "related": [
+        "BRN-30-50",
         "BRN-30-41"
       ]
     },
@@ -325,61 +342,63 @@
     {
       "id": "BRN-30-42",
       "refs": [
-        "H00500",
-        "N00182",
-        "X06942",
-        "N02029",
-        "X11657",
-        "K00054"
+        "N01571",
+        "H00307",
+        "X12666",
+        "N00411",
+        "M03996",
+        "N00166",
+        "H00310",
+        "R02452"
       ],
-      "title": "Language cortex signals meaning-level entropy, not surprisal alone",
-      "card_short": "Brain language cortex encodes semantic entropy",
-      "card_text": "Language responses are explained by how surprising the next word is and how well formed the text is. They should also track how many distinct meanings the context admits: semantic entropy, computed over sampled language-model continuations, should predict neural responses to narrative speech beyond surprisal.",
-      "significance_if_true": "Encoding models based on large language models now predict brain responses to language well enough to choose sentences that drive or suppress the language network. What the network computes remains ambiguous: surprise at a word, difficulty of integration, or uncertainty about what will be said. If cortex signals semantic entropy, the effective number of meanings consistent with context, then neural prediction signals are about meaning rather than lexical frequency, and the uncertainty measure now used to detect machine hallucination becomes a principled predictor of human comprehension and communication breakdown.",
-      "conjecture": "Human language cortex signals meaning-level uncertainty: neural responses to narrative speech will track the semantic entropy of the preceding context, the effective number of distinct meanings it admits as estimated from sampled language-model continuations clustered by entailment, independently of token surprisal, most strongly in higher-order language regions and at major constituent boundaries.",
-      "summary": "Large language models predict brain activity during comprehension: for fMRI responses to 1,000 sentences, a GPT-based encoding model predicted response magnitude, and sentences selected to be high or low in surprisal and well formed drove or suppressed the language network in new individuals [1]. Across 219 participants listening to narratives, LLMs predicted brain activity well only with short context windows of a few dozen words; a model adding an updated summary of earlier context improved prediction in higher-order regions [3]. LLM embeddings also align speaker and listener brains word by word [4].\n\nCortical prediction signals are not simple word-frequency effects: in Mandarin MEG and English electrocorticography, the response to surprising words was stronger within an ongoing constituent than across a major boundary, showing that prediction is constrained by constituent structure [2].\n\nA different quantity is the uncertainty of meaning. Semantic entropy, the entropy over clusters of generated answers expressing the same idea, detects likely confabulation in language models [5]. The hypothesis transfers it to cortex: an uncertain context should produce a neural response proportional to semantic entropy, separable from token surprisal. The test adds semantic entropy from open-weight deep networks [6] to a surprisal model of narrative fMRI or MEG.",
+      "title": "Speech decoders will echo a conversation partner because comprehension and production share cortex",
+      "card_short": "Decoders may echo what the user hears",
+      "card_text": "Prostheses are trained on prompted solo speech, but in conversation the user's language network also encodes the partner's words with production-like tuning. A running production decoder should therefore echo or blend the partner's speech, scaling with neural tracking of the partner and falling with a turn-state gate.",
+      "significance_if_true": "Speech neuroprostheses aim to restore conversation, yet they are validated on isolated prompted sentences and judged by word error rate alone. If the shared language network lets a production decoder read the user's comprehension of a partner's speech, real conversation brings an error source no solo benchmark reveals: a prosthesis that echoes the person who just spoke. If true, prostheses must be evaluated on dyadic conversation and false-positive rates, designed with turn-state gates or comprehension subtraction, and treated as holding evidence of what the user heard as well as what they said.",
+      "conjecture": "During natural conversation, a running production decoder will emit or blend the partner's words, because comprehending heard speech recruits the language network with production-like tuning. This echo will be neural rather than prior-driven: its rate will scale with the user's neural tracking of the partner's speech, peak after the partner's turns, and fall with a turn-state gate or comprehension subtraction.",
+      "summary": "Production and comprehension share the language network. In fMRI hyperscanning of dyads in real-time conversation, both processes keyed into overlapping neural systems with similar tuning across the language network [1]. In 100 h of electrocorticography from open-ended conversations, Whisper-derived acoustic, speech and word embeddings predicted neural activity at every level of the hierarchy during both production and comprehension, with word-level embeddings aligning to higher language areas [2].\n\nSpeech neuroprostheses, in contrast, are trained and tested on isolated, cued production. A participant with severe limb and vocal paralysis silently attempted sentences, and high-density surface recordings of speech cortex were decoded to text at a median 78 words per minute and 25% word error rate [3]. A streaming brain-to-voice device synthesised personalised speech in 80-ms increments; offline, its models could continuously decode speech indefinitely [4].\n\nThe new claim is that this overlap is a crosstalk channel: a decoder reading the language network for production also reads the partner's speech as the user comprehends it. Echo output during listening should track neural encoding of the partner's speech and fall when the comprehension subspace is removed. Silent language is decodable enough that users need strategies against unintended decoding [5], attended speech can be decoded in real time from intracranial recordings [6], and stopping speech engages premotor sites largely separate from articulatory ones [7]. Standard speed and accuracy metrics on prompted speech [8] would not reveal such errors; the question is whether production decoders leak the partner's speech.",
       "evidence": [
         {
-          "heading": "Language models predict and perturb language cortex",
-          "text": "In fMRI responses to 1,000 diverse sentences, a GPT-based encoding model predicted the magnitude of the brain response, and novel sentences the model selected to drive or suppress the language network did so in new individuals; surprisal and well-formedness were key determinants of response strength [1]. Context-sensitive LLM embeddings also captured word-by-word alignment between speakers and listeners in natural conversations better than syntactic and articulatory models [4]."
+          "heading": "Comprehension and production share one network",
+          "text": "In fMRI hyperscanning of dyads engaged in real-time conversations, language-model embeddings quantified how far production and comprehension rely on shared neural representations. Both processes keyed into overlapping neural systems with similar tuning spanning the cortical language network, and speaker-listener coupling extended beyond it into social-cognition areas [1]. With electrocorticography during 100 h of open-ended real-life conversations, acoustic, speech and contextual word embeddings from Whisper predicted neural activity at each level of the language-processing hierarchy during both production and comprehension, capturing speech-to-language encoding after articulation [2]."
         },
         {
-          "heading": "Context is short and prediction respects constituents",
-          "text": "Across 219 participants listening to spoken narratives, LLMs predicted brain activity effectively only with short context windows of up to a few dozen words; an incremental-context model pairing the incoming short context with a dynamically updated summary of prior context improved prediction in higher-order long-timescale regions [3]. In three Mandarin MEG experiments and an English electrocorticography dataset, the response to word surprisal was significantly stronger for words within an ongoing constituent than across a major constituent boundary, and was modulated by certainty about the boundary [2]."
+          "heading": "Prostheses are built and judged on prompted solo speech",
+          "text": "The high-performance speech neuroprosthesis had a clinical-trial participant with severe limb and vocal paralysis attempt to silently speak sentences; high-density surface recordings of speech cortex were decoded to text at a median 78 words per minute and median 25% word error rate, with speech audio and avatar control, and decoders reached high performance with less than two weeks of training [3]. A streaming brain-to-voice prosthesis decoded speech sensorimotor cortex in 80-ms increments for online synthesis; offline, the models showed implicit speech detection and could continuously decode speech indefinitely [4]. The review framework evaluates such systems by speed and accuracy [8], leaving errors from an interlocutor unmeasured."
         },
         {
-          "heading": "Uncertainty over meaning is computable",
-          "text": "Semantic entropy estimates uncertainty at the level of meaning rather than word sequence, by clustering generated answers that express the same idea, and detects confabulations across datasets and tasks without task-specific data [5]. The idea rests on deep networks learning layered representations from data, with recurrent networks long noted for sequential data such as text and speech [6]. Applied to a narrative context, a comparable computation asks how many distinct continuations, in meaning, the context permits, which is what a message-level prediction signal should encode."
+          "heading": "Unuttered language is already decodable",
+          "text": "Language activity the user did not utter can be read out. In four participants with motor-cortex arrays, inner speech was robustly represented and imagined sentences were decoded in real time; some aspects of free-form inner speech were decodable during sequence-recall and counting tasks, and the authors demonstrated strategies that prevent unintended decoding of private inner speech [5]. In patients undergoing neurosurgery, high-resolution intracranial EEG implemented a closed-loop system that decoded the attended talker in multi-talker settings well enough to amplify it, improving intelligibility and tracking self-initiated attention shifts [6]. Stopping speech engages a premotor frontal network at sites largely separate from those encoding vocal-tract movements, mainly during abrupt mid-utterance stops [7]."
         }
       ],
       "limitations": [
-        "Semantic entropy is not defined for a single next word; it must be computed over multi-word continuations, which can leak ordinary surprisal or syntactic predictability unless matched carefully.",
-        "High-entropy contexts are also harder to process and more memorable, so effects may reflect attention, memory load or integration difficulty rather than a prediction signal.",
-        "Entropy sampled from an LLM reflects that model's uncertainty, not the listener's; human cloze norms and several models of different sizes should be used to triangulate.",
-        "fMRI cannot resolve whether the effect arises during prediction or during later integration; time-resolved MEG or electrocorticography is needed to order the response.",
-        "Effects may be confined to transmodal association cortex and absent in auditory cortex, so a null in early sensory regions would not refute the core claim."
+        "Shared tuning was measured with fMRI hyperscanning [1] and with encoding models of ECoG [2], not by running a production decoder on listening trials; implants over ventral sensorimotor cortex [4] may contain too little comprehension signal, so echo errors could be small or absent in motor-only devices.",
+        "While listening, people often silently rehearse or shadow the partner's words; echo output could reflect the user's own covert rehearsal rather than comprehension, so experiments must manipulate shadowing to distinguish the two mechanisms.",
+        "Echo-like errors could come from a language-model prior favouring recently heard words rather than from neural crosstalk; echo output that survives with the prior ablated or with the partner's audio masked would settle this.",
+        "Conversation through a prosthesis is slower and more turn-structured than natural talk, so if turns are well signalled by explicit gating, echo errors may be rare in practice and confined to free-running decoders.",
+        "Conversational ECoG datasets come from epilepsy patients with intact speech rather than prosthesis users with paralysis and anarthria, so the size of the effect in clinical use is unknown."
       ],
       "followups": [
-        "Add semantic entropy, surprisal and boundary terms to an encoding model of narrative fMRI and MEG and compare cross-validated predictions.",
-        "Test whether the constituent-boundary modulation of surprisal responses can be re-described as a reset of semantic entropy at boundaries.",
-        "Ask whether individual sensitivity to semantic entropy predicts reading comprehension or vocabulary.",
-        "Test whether neural responses to semantic entropy track the same contexts in which people ask clarification questions."
+        "Run the production decoder on listening-only intervals of recorded conversations and quantify emitted words that overlap the partner's utterance as a function of trial-wise neural encoding of the partner's speech.",
+        "Compare echo rates with the language model ablated, with partner speech time-reversed or in an unfamiliar language, and while the user shadows the partner, to separate comprehension from covert rehearsal and from prior-driven errors.",
+        "Test whether a turn-state gate informed by premotor stop signals or removal of an LLM-defined comprehension subspace reduces echo errors without lowering production accuracy, and evaluate on a dyadic benchmark rather than solo prompting."
       ],
       "data_sources": [
-        "OpenNeuro: naturalistic narrative fMRI and MEG datasets, including story-listening collections with word-aligned transcripts",
-        "Public datasets from 1,000-sentence fMRI encoding studies used to test surprisal and well-formedness effects",
-        "Open-weight large language models on HuggingFace for sampling continuations and computing semantic entropy"
+        "Electrocorticographic recordings of 100 h of open-ended real-life conversations with paired audio from the unified Whisper-embedding encoding study",
+        "Hyperscanning fMRI dyad recordings of real-time conversations with language-model embeddings and speaker-listener coupling",
+        "High-density surface ECoG recordings of attempted speech from speech-neuroprosthesis studies (78 words per minute, 25% median word error rate) and from streaming brain-to-voice recordings",
+        "OpenNeuro: narrative-listening fMRI and MEG datasets with word-aligned transcripts for estimating neural tracking of a speaker's speech"
       ],
-      "approach": "dry",
+      "approach": "both",
       "difficulty": "medium",
       "topics": [
+        "speech decoding",
+        "conversation",
+        "language network",
         "large language models",
-        "language cortex",
-        "prediction",
-        "semantic entropy",
-        "neuroimaging"
+        "brain-computer interface"
       ],
-      "bridge": "Computation & Engineering: semantic entropy of LLM continuations as a neural predictor",
+      "bridge": "Computation & Engineering: full-duplex communication and echo cancellation",
       "related": [
         "BRN-30-37"
       ]

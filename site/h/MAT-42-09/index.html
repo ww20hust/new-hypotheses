@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Inverse-folding models such as ProteinMPNN now guide protein engineering because sequences they favour fold reliably. A sequence that maximises folding into one target state, however, should suppress the alternative states that allosteric proteins need, so inverse-folding likelihood should anti-corr">
+<meta property="og:title" content="Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-09/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-09</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Easy to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Inverse-folding design oracles favour stability over allostery, missing gain-of-function variants</h1>
+      <p class="lede">Inverse-folding models such as ProteinMPNN now guide protein engineering because sequences they favour fold reliably. A sequence that maximises folding into one target state, however, should suppress the alternative states that allosteric proteins need, so inverse-folding likelihood should anti-correlate with gain-of-function allosteric mutations.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Inverse folding has become a general-purpose oracle for protein engineering: given a structure it proposes sequences that fold into it, and variants chosen by it succeed at high rates across many tasks. Allosteric proteins such as GTPases, kinases and receptors are among the most important drug targets and work by toggling between states. If the same oracle systematically penalises the mutations that enhance switching, a widely adopted engineering strategy would be blind to, and actively remove, allosteric function. The claim matters for how inverse folding is scored and for how allosteric proteins are engineered.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-09</span>In residue-level deep mutational scans of allosteric proteins, gain-of-function mutations that act by shifting a conformational equilibrium, such as the distal, allosterically coupled positions of Gsp1/Ran, will be enriched among substitutions given low likelihood by inverse-folding models evaluated on the wild-type backbone, so inverse-folding-based selection recovers stabilising mutations but depletes allosteric gain-of-function ones.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Inverse-folding models take a backbone and return a probability distribution over sequences. ProteinMPNN recovers 52.4% of native sequences on native backbones, against 32.9% for Rosetta, and has rescued designs of monomers, oligomers and binders <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The same idea now guides engineering directly: AiCE sampled inverse-folding models and integrated structural and evolutionary constraints to identify high-fitness single and multiple mutations across eight protein engineering tasks with success rates of 11-88% <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Separately, GTPases have proved pervasively allosteric: in the yeast GTPase Gsp1/Ran, 28% of 4,315 assayed mutations showed pronounced gain-of-function responses, and 20 of 60 enriched positions lie outside the canonical switch regions and are allosterically coupled to the active site <a class="cite" href="#ref-3" data-ref="ref-3">3</a>; many Ras, Rho and Rab GTPases also have a conserved switch II cryptic pocket <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. A single sequence can encode two folds, as ancestral reconstruction and NMR of XCL1 showed, with fold switching arising from altered intramolecular contacts and molecular strain <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, and clusters of AlphaFold2 predictions can recover such alternative states and mutations that flip KaiB <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Multi-state folding is even becoming a design target <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. A sequence optimised to fold into one conformation must in effect raise the free-energy cost of another. The new hypothesis is that inverse-folding likelihood is therefore an anti-fitness score for allosteric gain-of-function. The test is a reanalysis: score all 4,315 Gsp1 substitutions with ProteinMPNN on the wild-type structure and ask whether gain-of-function mutations are depleted among top-ranked substitutions; if they are enriched there, the hypothesis is false.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Inverse folding as an engineering oracle</span></summary><div class="ev-body"><div class="prose"><p>ProteinMPNN achieved 52.4% sequence recovery on native protein backbones compared with 32.9% for Rosetta, and rescued previously failed Rosetta and AlphaFold designs of monomers, cyclic homo-oligomers, tetrahedral nanoparticles and target-binding proteins <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. AiCE sampled sequences from generic inverse-folding models together with structural and evolutionary constraints and identified high-fitness single and multiple mutations in eight engineering tasks with success rates of 11-88%, yielding base editors with improved properties, including up to 14.3-fold enhanced mitochondrial activity for enDdd1-DdCBE <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>GTPases are broadly allosteric</span></summary><div class="ev-body"><div class="prose"><p>Deep mutagenesis of Gsp1/Ran in its native cellular network assayed 4,315 mutations: 28% showed pronounced gain-of-function responses, and 20 of the 60 positions enriched for gain-of-function mutations were outside the canonical switch regions, with kinetics showing allosteric coupling to the active site <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Many Ras, Rho and Rab GTPases exhibit a conserved cryptic switch II pocket <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. These are precisely the proteins whose value lies in switching between states rather than in rigid stability.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Folding to one state excludes another</span></summary><div class="ev-body"><div class="prose"><p>Ancestral reconstruction and NMR showed that the metamorphic chemokine XCL1 evolved from an ancestor with the canonical chemokine fold; a dimer interface, altered structural constraints and molecular strain, and changed intramolecular contacts drove fold switching, and the modern protein populates two folds at near-equal levels <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Subfamily-clustered AlphaFold2 predictions recovered both states of metamorphic proteins and three mutations that flip KaiB <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, and a denoising model has been applied to designing proteins that adopt multiple distinct folds under different conditions <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Alternative states are thus encoded by shifts in marginal stability, the quantity inverse folding maximises for one chosen state.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>The test is computable today</span></summary><div class="ev-body"><div class="prose"><p>Genome-wide likelihood-style scores already exist: ESM1b scored about 450 million possible missense variants <a class="cite" href="#ref-8" data-ref="ref-8">8</a>, and AlphaMissense classified 89% of human missense variants <a class="cite" href="#ref-9" data-ref="ref-9">9</a>. Deep mutational scans used as benchmarks, however, usually score loss of function and seldom separate gain-of-function variants <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Re-scoring existing gain-of-function scans with inverse-folding models requires only deposited structures and public model weights, so the conjecture can be decided without new experiments.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Gain-of-function in Gsp1 is measured in cells and may reflect altered binding to regulators rather than pure conformational energetics; inverse folding sees only the backbone, so any correlation could be indirect.</li><li>Inverse folding is evaluated on the wild-type backbone for every variant and cannot represent the conformational change through which an allosteric mutation acts; high likelihood for the wild-type fold may be irrelevant to the alternative state.</li><li>Any mutation that destabilises the wild-type structure looks unfavourable to inverse folding, including many loss-of-function ones, so the test must separate gain-of-function from loss-of-function rather than merely comparing low scores.</li><li>ProteinMPNN likelihood is a conditional model score, not a thermodynamic free energy; anti-correlation, if present, may be weak and confined to core positions or particular systems.</li><li>Inverse-folding models differ (ProteinMPNN, LigandMPNN, ESM-IF), and an effect found with one need not hold for others.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Score all 4,315 Gsp1 substitutions with ProteinMPNN on the wild-type structure and test whether gain-of-function mutations are depleted among top-ranked substitutions relative to neutral and loss-of-function ones.</li><li>Repeat in other allosterically regulated proteins with deep mutational scans to ask whether folding likelihood tracks stability rather than activity.</li><li>If the effect holds, test whether an ensemble objective, such as likelihood averaged over two predicted states, recovers gain-of-function positions that single-state inverse folding misses.</li><li>Test whether protein-language-model variant scores are systematically anti-correlated with gain-of-function labels in deep mutational scans that report them.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Gsp1/Ran deep mutational scan data from Mathy et al. (Cell Systems 2023): per-mutation gain-of-function scores.</span></li><li><span>MaveDB and ProteinGym: deep mutational scans, including assays annotated for gain of function.</span></li><li><span>PDB: wild-type Gsp1 and other allosteric protein structures to use as inverse-folding backbones.</span></li><li><span>ProteinMPNN, ESM-IF and LigandMPNN model weights and code: inverse-folding likelihoods.</span></li><li><span>gnomAD and ClinVar: population frequencies and clinical classifications as orthogonal constraints.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Robust deep learning-based protein sequence design using ProteinMPNN</span> <span class="rm">Dauparas J, Anishchenko I, Bennett N et al. · <em>Science</em> · 2022.</span> <a href="https://doi.org/10.1126/science.add2187" rel="noopener">doi:10.1126/science.add2187</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36108050/" rel="noopener">PMID 36108050</a></li><li id="ref-2"><span class="rt">Advancing protein evolution with inverse folding models integrating structural and evolutionary constraints</span> <span class="rm">Fei H, Li Y, Liu Y et al. · <em>Cell</em> · 2025.</span> <a href="https://doi.org/10.1016/j.cell.2025.06.014" rel="noopener">doi:10.1016/j.cell.2025.06.014</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40628259/" rel="noopener">PMID 40628259</a></li><li id="ref-3"><span class="rt">A complete allosteric map of a GTPase switch in its native cellular network</span> <span class="rm">Mathy CJP, Mishra P, Flynn JM et al. · <em>Cell systems</em> · 2023.</span> <a href="https://doi.org/10.1016/j.cels.2023.01.003" rel="noopener">doi:10.1016/j.cels.2023.01.003</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36801015/" rel="noopener">PMID 36801015</a></li><li id="ref-4"><span class="rt">Targeting Ras-, Rho-, and Rab-family GTPases via a conserved cryptic pocket</span> <span class="rm">Morstein J, Bowcut V, Fernando M et al. · <em>Cell</em> · 2024.</span> <a href="https://doi.org/10.1016/j.cell.2024.08.017" rel="noopener">doi:10.1016/j.cell.2024.08.017</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39255801/" rel="noopener">PMID 39255801</a></li><li id="ref-5"><span class="rt">Evolution of fold switching in a metamorphic protein</span> <span class="rm">Dishman AF, Tyler RC, Fox JC et al. · <em>Science</em> · 2021.</span> <a href="https://doi.org/10.1126/science.abd8700" rel="noopener">doi:10.1126/science.abd8700</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33384377/" rel="noopener">PMID 33384377</a></li><li id="ref-6"><span class="rt">Predicting multiple conformations via sequence clustering and AlphaFold2</span> <span class="rm">Wayment-Steele HK, Ojoawo A, Otten R et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-023-06832-9" rel="noopener">doi:10.1038/s41586-023-06832-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37956700/" rel="noopener">PMID 37956700</a></li><li id="ref-7"><span class="rt">Efficient protein structure generation with sparse denoising models</span> <span class="rm">Jendrusch M, Korbel JO · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01100-z" rel="noopener">doi:10.1038/s42256-025-01100-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41323878/" rel="noopener">PMID 41323878</a></li><li id="ref-8"><span class="rt">Genome-wide prediction of disease variant effects with a deep protein language model</span> <span class="rm">Brandes N, Goldman G, Wang CH et al. · <em>Nature genetics</em> · 2023.</span> <a href="https://doi.org/10.1038/s41588-023-01465-0" rel="noopener">doi:10.1038/s41588-023-01465-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37563329/" rel="noopener">PMID 37563329</a></li><li id="ref-9"><span class="rt">Accurate proteome-wide missense variant effect prediction with AlphaMissense</span> <span class="rm">Cheng J, Novati G, Pan J et al. · <em>Science</em> · 2023.</span> <a href="https://doi.org/10.1126/science.adg7492" rel="noopener">doi:10.1126/science.adg7492</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37733863/" rel="noopener">PMID 37733863</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>protein design</span><span>inverse folding</span><span>allostery</span><span>deep mutational scanning</span><span>variant effect prediction</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-01/index.html"><span class="no">MAT-42-01</span><span class="rt">MSA-clustered AlphaFold substates predict distal allosteric sites in GTPase switches</span></a><a class="f-mat" href="../MAT-42-03/index.html"><span class="no">MAT-42-03</span><span class="rt">Catalytic efficiency of de novo enzymes is limited by designed rigidity, not active-site geometry</span></a><a class="f-mat" href="../MAT-42-10/index.html"><span class="no">MAT-42-10</span><span class="rt">Inverse-folding design on one rigid conformation buys stability at the cost of catalytic evolvability</span></a><a class="f-mat" href="../MAT-42-08/index.html"><span class="no">MAT-42-08</span><span class="rt">Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-08/index.html"><span class="dir">← Previous</span><span class="ttl">Structure predictors lose accuracy with design novelty; sequence-only models should be the design filter</span></a>
+      <a class="next" href="../MAT-42-10/index.html"><span class="dir">Next →</span><span class="ttl">Inverse-folding design on one rigid conformation buys stability at the cost of catalytic evolvability</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

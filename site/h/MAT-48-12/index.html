@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sim-to-real gap for medical microrobot policies is actuation dynamics, not image appearance · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Learned microrobot control is trained in simulation or on synthetic X-ray images as if the gap were visual. In vivo, actuation gain and lag depend on flow, confinement and chemistry, so identifying a few actuation parameters online, not image realism, should decide transfer.">
+<meta property="og:title" content="The sim-to-real gap for medical microrobot policies is actuation dynamics, not image appearance · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-48-12/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/robotics-autonomous-systems/index.html">Chapter: Robotics and autonomous systems</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-48-12</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Robotics and autonomous systems</span><span class="pill both"><i class="d"></i>Wet + computational</span><span class="pill diff"><i class="d"></i>Hard to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>The sim-to-real gap for medical microrobot policies is actuation dynamics, not image appearance</h1>
+      <p class="lede">Learned microrobot control is trained in simulation or on synthetic X-ray images as if the gap were visual. In vivo, actuation gain and lag depend on flow, confinement and chemistry, so identifying a few actuation parameters online, not image realism, should decide transfer.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Microrobots driven by ultrasound or magnetic fields promise targeted drug delivery and minimally invasive interventions, and learning-based control is the natural way to master their high-dimensional, nonlinear actuation <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Current transfer strategies invest heavily in making perception look real, through domain-randomised synthetic X-ray images <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. If the residual gap is dynamics rather than appearance, the field could shift effort to identifying a handful of actuation parameters online from a few real transitions, which is cheap and interpretable, and could turn an in-vitro success rate into in-vivo reliability across magnetic, soft and enzymatic designs <a class="cite" href="#ref-3" data-ref="ref-3">3-6</a>.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-48-12</span>For learned control of medical microrobots, after perception is matched the residual sim-to-real gap is dominated by low-dimensional actuation dynamics (gain, lag, hysteresis) set by flow, confinement and local chemistry, not by image appearance: online-identifying these parameters from a handful of real transitions should transfer simulated policies better than equivalent effort spent on synthetic image realism.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Medical microrobots are controlled in two increasingly learned ways. Model-based reinforcement learning learns from recurrent imagined environments to steer an ultrasound-driven microrobot, and a policy pretrained in simulation transferred to real channel navigation with a 90% target-navigation success rate across channels <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Computer-vision models trained only on synthesised, auto-labelled, domain-randomised X-ray images enabled real-time localisation and teleoperation of magnetic soft and liquid devices ex vivo and in vivo under low contrast and high noise <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Both treat transfer as mainly an observation problem. The dynamics are at least as problematic. Actuation gains in vivo depend on fluid flow near an occlusion, confinement in a vessel and, for chemically powered robots, local fuel concentration. Enzymatic microbubble robots are propelled by urease on protein shells decomposing bioavailable urea <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, so thrust scales with a biochemical variable the controller cannot see. Magnetic soft robots add hysteresis and rich mode structure <a class="cite" href="#ref-4" data-ref="ref-4">4</a>, while metasheet and cilia-driven endovascular robots add actuator dynamics of their own <a class="cite" href="#ref-5" data-ref="ref-5">5,6</a>. The conjecture is that once localisation is adequate, these dynamics cap closed-loop performance. Test: compare appearance randomisation only, randomisation of gain and lag, and an online two-parameter estimator from a few real transitions. The hypothesis predicts the online estimator to be best and is falsified if appearance randomisation matches or beats it, or if a gain-and-lag model cannot explain most residual error.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Learned control already transfers, with stated limits</span></summary><div class="ev-body"><div class="prose"><p>Model-based reinforcement learning from recurrent imagined environments gave an ultrasound-driven microrobot precise propulsion and sample-efficient collision avoidance and channel navigation after transitioning from a pretrained simulation environment, reaching a 90% success rate in target navigation across various channels while learning from images in data-scarce conditions <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The authors motivate the approach by naming the field&#x27;s core obstacles: large training datasets, slow convergence in physical systems and poor generalisability across environments, amplified by the high-dimensional action space of ultrasound actuation <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. None of these obstacles is visual; they are dynamic and environmental.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Synthetic X-ray realism solves the perception half</span></summary><div class="ev-body"><div class="prose"><p>MicroSyn-X trains computer-vision models for robotic teleoperation of miniature medical devices using synthesised, high-fidelity, pixel-accurate, auto-labelled and domain-randomised X-ray images, removing manual annotation, which is costly and privacy-constrained <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Integrated into a teleoperated system it gave real-time localisation and navigation of magnetic soft and magnetic liquid devices ex vivo and in dynamic in vivo environments, and stayed robust under low contrast and high noise <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. The demonstration is teleoperation: perception closes a human loop. It does not show that a simulated control policy transfers, and it leaves open why closed-loop error remains when perception is good.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Propulsion gain is set by unseen physiological state</span></summary><div class="ev-body"><div class="prose"><p>Enzymatic microbubble robots use natural protein shells modified with urease to decompose bioavailable urea for autonomous propulsion, with an internal microbubble serving as an ultrasound imaging contrast agent; the platform offers steerable motion, enhanced biodegradability, high in vivo imaging contrast, and targeting and penetration of disease sites <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Here thrust is a function of local fuel concentration, which varies between tissues, tumours and vessels. A controller trained with a fixed propulsion gain would be systematically wrong wherever that concentration differs, and no amount of X-ray image realism would reveal it.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Diverse actuation adds lag and hysteresis</span></summary><div class="ev-body"><div class="prose"><p>Soft and small robots amplify actuation nonlinearity. Printing programmed ferromagnetic domains into elastomer composites let a single material perform fast shape transformations and auxetic modes with actuation speed and power density orders of magnitude greater than earlier 3D-printed active materials <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Millimetre-scale metasheet robots built from kirigami unit cells that expand and contract by 40% within 100 ms, tiled into sheets with over 200 hinges, show how many driven elements a small body can have <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. An endovascular soft robot that decouples magnetic navigation from cilia-driven flow regulation adds a fluid-mechanical load that changes with vessel occlusion <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Each mechanism introduces gain, lag or hysteresis that must be identified rather than assumed.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Localisation error may still dominate in low-contrast X-ray fluoroscopy, so the claimed dominance of dynamics could hold only above a perception-quality threshold.</li><li>In vivo ground truth for microrobot position is scarce, so attributing residual error to gain or lag may require phantom experiments with optical tracking.</li><li>Gain and lag may be strongly non-Markovian through clogging, bubble growth or fatigue, making a two-parameter model an oversimplification over long procedures.</li><li>Synthetic-image domain randomisation may already implicitly cover imaging physics downstream of motion, which would shrink the predicted advantage of dynamics identification.</li><li>Different microrobot classes (ultrasound-driven, magnetic, enzymatic) may sit at different points, so evidence from one platform should not be generalised without replication.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Compare appearance randomisation, actuation-parameter randomisation and online gain-lag estimation on the same simulated policy and channel set as [1].</li><li>Fit a gain-lag model to real trajectories across several urea concentrations for enzymatic robots [3] and test whether it predicts navigation error.</li><li>Ask whether flow or perfusion sensors can supply the missing variable directly, making the estimator unnecessary.</li><li>Sweep each randomisation channel separately to see which single parameter removes most of the residual gap.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Author-released simulation environments and policy checkpoints for ultrasound-driven microrobots from [1].</span></li><li><span>Synthetic X-ray and ex-vivo/in-vivo navigation recordings from MicroSyn-X [2] for re-analysis of residual closed-loop error.</span></li><li><span>Tracked microrobot trajectory datasets from magnetic and enzymatic microrobot studies [3,4] covering varied flow and fuel conditions.</span></li><li><span>Fluoroscopy phantoms and vessel-channel flow rigs from endovascular soft-robot studies [6] for controlled dynamics identification.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Model-based reinforcement learning for ultrasound-driven autonomous microrobots</span> <span class="rm">Medany M, Piglia L, Achenbach L et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01054-2" rel="noopener">doi:10.1038/s42256-025-01054-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40709099/" rel="noopener">PMID 40709099</a></li><li id="ref-2"><span class="rt">Synthetic X‑ray‑driven tracking and control of miniature medical devices</span> <span class="rm">Wang C, Kang W, Sun M et al. · <em>Nature machine intelligence</em> · 2026.</span> <a href="https://doi.org/10.1038/s42256-026-01190-3" rel="noopener">doi:10.1038/s42256-026-01190-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41757246/" rel="noopener">PMID 41757246</a></li><li id="ref-3"><span class="rt">Enzymatic microbubble robots</span> <span class="rm">Tang S, Han H, Ma X et al. · <em>Nature nanotechnology</em> · 2026.</span> <a href="https://doi.org/10.1038/s41565-025-02109-6" rel="noopener">doi:10.1038/s41565-025-02109-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41629479/" rel="noopener">PMID 41629479</a></li><li id="ref-4" class="classic"><span class="rt">Printing ferromagnetic domains for untethered fast-transforming soft materials.</span> <span class="rm">Kim Y, Yuk H, Zhao R et al. · <em>Nature</em> · 2018.</span> <a href="https://doi.org/10.1038/s41586-018-0185-0" rel="noopener">doi:10.1038/s41586-018-0185-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29899476/" rel="noopener">PMID 29899476</a></li><li id="ref-5"><span class="rt">Electronically configurable microscopic metasheet robots</span> <span class="rm">Liu Q, Wang W, Sinhmar H et al. · <em>Nature materials</em> · 2025.</span> <a href="https://doi.org/10.1038/s41563-024-02007-7" rel="noopener">doi:10.1038/s41563-024-02007-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39261721/" rel="noopener">PMID 39261721</a></li><li id="ref-6"><span class="rt">A miniature endovascular soft robot for active blood flow regulation in occluded vessels</span> <span class="rm">Fang K, Wang Y, Liang J et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-026-01771-y" rel="noopener">doi:10.1038/s41551-026-01771-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42608574/" rel="noopener">PMID 42608574</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>robot learning</span><span>microrobots</span><span>sim-to-real</span><span>model-based RL</span><span>medical robotics</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-48-16/index.html"><span class="no">MAT-48-16</span><span class="rt">Policies written in visuomotor Jacobian coordinates transfer across robots, except under contact</span></a><a class="f-mat" href="../MAT-48-17/index.html"><span class="no">MAT-48-17</span><span class="rt">Body ageing is the domain-incremental shift in soft robots and is reversible by Jacobian refresh</span></a><a class="f-mat" href="../MAT-48-13/index.html"><span class="no">MAT-48-13</span><span class="rt">Surgical skill is encoded as relative tissue change and should transfer from animal wet-lab to humans</span></a><a class="f-mat" href="../MAT-48-11/index.html"><span class="no">MAT-48-11</span><span class="rt">Trajectory-modulated slip control should win only when slip develops slower than the arm can react</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-48-11/index.html"><span class="dir">← Previous</span><span class="ttl">Trajectory-modulated slip control should win only when slip develops slower than the arm can react</span></a>
+      <a class="next" href="../MAT-48-13/index.html"><span class="dir">Next →</span><span class="ttl">Surgical skill is encoded as relative tissue change and should transfer from animal wet-lab to humans</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

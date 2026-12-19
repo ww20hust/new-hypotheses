@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A single differential-privacy budget protects the majority and penalises the minority in omics models · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="In differentially private federated omics models, the strata with the highest pre-DP leakage risk should keep the highest residual risk and lose the most accuracy at any shared privacy budget, so one epsilon cannot equalise risk.">
+<meta property="og:title" content="A single differential-privacy budget protects the majority and penalises the minority in omics models · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-49-46/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/data-computation-methods/index.html">Chapter: Data, computation and methods</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-49-46</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Data, computation and methods</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Hard to test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>A single differential-privacy budget protects the majority and penalises the minority in omics models</h1>
+      <p class="lede">In differentially private federated omics models, the strata with the highest pre-DP leakage risk should keep the highest residual risk and lose the most accuracy at any shared privacy budget, so one epsilon cannot equalise risk.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Differential privacy is becoming the default formal safeguard for shared clinical and omic data, and federated learning is increasingly the delivery vehicle. A privacy budget is usually chosen once for a whole model or cohort. If residual risk and utility loss are both concentrated in the same under-represented strata that already face the highest attack success, global privacy budgets would be regressive: they would certify protection that the most exposed patients do not receive. This matters for how differentially private federated models are reported and regulated, and for whether group-specific noise calibration is needed.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-49-46</span>In differentially private federated models for multi-omics, privacy gain and utility loss at a fixed global budget are regressive: residual membership-inference risk stays highest, and predictive performance drops most, in the same strata that have the highest non-private attack success. Equalising residual risk across strata should require a stratified budget.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Two lines of work now meet in privacy-preserving omics. On the defence side, PPML-Omics implements decentralized differentially private federated learning for omic data across three sequencing technologies, three tasks and three deep models, outperforming comparison methods at equal privacy guarantee <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Secure cryptographic alternatives compute exact results across institutions: SF-GWAS runs principal-component or linear mixed-model GWAS on private data held by several entities, including a UK Biobank cohort of 410,000 individuals <a class="cite" href="#ref-5" data-ref="ref-5">5</a>, and FAMHE reproduces centralised survival and association analyses under multiparty homomorphic encryption <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. On the attack side, a patient-level audit found near-perfect membership-inference success for individual patients and disproportionately high success for under-represented groups <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p>
+<p>The new claim is that a global differential-privacy budget does not protect evenly. The strata a non-private model exposes most have the least data and the most distinctive feature distributions; their signal is weaker, so the same noise removes more of their usable signal, while the distinctiveness that made them attackable still carries through the aggregate update. Residual risk and utility loss should therefore coincide. Clinical AI fairness analyses document the sources of such subgroup disparities <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and intersectionality arguments warn that single-axis metrics miss compounded disadvantage <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p>
+<p>Testing requires sweeping epsilon in such a model with simulated sites and comparing the epsilon each stratum needs for a common residual-risk level. Equal residual risk at the same epsilon, or proportional accuracy loss, would falsify it.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>DP-federated omics: utility at a fixed guarantee</span></summary><div class="ev-body"><div class="prose"><p>PPML-Omics is a decentralized differentially private federated learning algorithm for omic data. It was applied to data from three sequencing technologies and to three major omic tasks under three representative deep learning models. Privacy breach experiments were used to show that it protects patients, and at the same privacy guarantee it outperformed comparison methods in each application. The authors also give a theoretical proof of the privacy guarantee, presenting it as a mathematically guaranteed method with robust empirical performance <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. The evaluation, like most in the field, reports utility aggregated over the cohort and a single privacy parameter.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Risk is already uneven before privacy noise</span></summary><div class="ev-body"><div class="prose"><p>The patient-level audit of medical diagnostic models found that membership inference can reach near-perfect success for individual patients even when aggregate attack performance is close to random guessing. The number of patients with high attack success increased with model capacity, and groups under-represented by disease status, self-reported race, insurance, sex or imaging protocol faced disproportionately high attack success <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Aggregate subgroup disparities in clinical AI also arise from data acquisition, genetic variation and labelling variability <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and intersectionality arguments warn that single-axis metrics miss compounded disadvantage <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Exact and encrypted alternatives set the contrast</span></summary><div class="ev-body"><div class="prose"><p>Cryptographic federated approaches produce essentially exact statistics rather than noisy ones. SF-GWAS combines secure computation frameworks with distributed algorithms to run PCA- or linear mixed-model GWAS on data held by multiple entities, demonstrated on five datasets including a UK Biobank cohort of 410,000 individuals with an order-of-magnitude runtime improvement over previous methods <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. FAMHE uses multiparty homomorphic encryption to reproduce two published centralised studies, including Kaplan-Meier survival analysis and GWAS, without revealing intermediate data <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. These pipelines define the exact-result baseline against which a differentially private federated model&#x27;s per-stratum distortion can be measured.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>Why small strata lose more under shared noise</span></summary><div class="ev-body"><div class="prose"><p>Omic strata are small and structured: the GTEx pilot generated RNA sequencing from 1,641 samples across 43 tissues from 175 individuals and catalogued thousands of tissue-specific and shared expression quantitative trait loci <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Functional genomics data also leak through summarised derived quantities such as gene expression values, not only raw reads <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. When a noise level is set for the pooled cohort, strata with fewer donors and more distinctive expression profiles have less signal per parameter and more of their information removed by the same noise, while their distinctiveness is what makes individual members identifiable.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Differential privacy is a worst-case guarantee over neighbouring datasets; per-stratum attack success is an empirical quantity that depends on the attacker, so residual risk must be defined operationally before strata can be compared.</li><li>Strata with few donors give noisy estimates of both attack success and accuracy; apparent regressiveness could be a small-sample artefact unless confidence intervals are computed at the patient level.</li><li>Noise added to gradients can reduce the influence of atypical records most strongly, so differential privacy could instead preferentially protect the most distinctive strata, the opposite of the predicted direction.</li><li>Results from simulated multi-site splits of TCGA or GTEx may not match real federations, where sites differ in ancestry composition, assay batch and case mix.</li><li>Stratifying the privacy budget by group may itself reveal group membership or breach a consent framework that promises one guarantee.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does the epsilon required to reach equal residual membership-inference risk differ by stratum, and by how much?</li><li>Can noise be calibrated per stratum or per ancestry component without leaking stratum membership through the mechanism itself?</li><li>Does the regressive pattern appear for attribute-inference attacks as well as for membership inference?</li><li>Would a cryptographic exact-result pipeline followed by output-level differential privacy avoid the per-stratum utility penalty?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>TCGA: multi-omics data (expression, methylation, mutation, copy number) with cancer types and clinical variables for simulated federated sites.</span></li><li><span>GTEx: multi-tissue expression and genotypes from 175 donors across 43 tissues.</span></li><li><span>UK Biobank: genotypes and phenotypes for about 500,000 participants, used in secure GWAS demonstrations.</span></li><li><span>dbGaP and EGA controlled-access studies: multi-site omics cohorts with ancestry and phenotype strata.</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">PPML-Omics: A privacy-preserving federated machine learning method protects patients&#x27; privacy in omic data</span> <span class="rm">Zhou J, Chen S, Wu Y et al. · <em>Science advances</em> · 2024.</span> <a href="https://doi.org/10.1126/sciadv.adh8601" rel="noopener">doi:10.1126/sciadv.adh8601</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38295178/" rel="noopener">PMID 38295178</a></li><li id="ref-2"><span class="rt">Disparate privacy risks from medical AI</span> <span class="rm">Knolle MA, Menten MJ, Jungmann F et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-026-10688-0" rel="noopener">doi:10.1038/s41586-026-10688-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42343130/" rel="noopener">PMID 42343130</a></li><li id="ref-3"><span class="rt">Algorithmic fairness in artificial intelligence for medicine and healthcare</span> <span class="rm">Chen RJ, Wang JJ, Williamson DFK et al. · <em>Nature biomedical engineering</em> · 2023.</span> <a href="https://doi.org/10.1038/s41551-023-01056-8" rel="noopener">doi:10.1038/s41551-023-01056-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37380750/" rel="noopener">PMID 37380750</a></li><li id="ref-4"><span class="rt">Translating Intersectionality to Fair Machine Learning in Health Sciences</span> <span class="rm">Lett E, La Cava WG · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00651-3" rel="noopener">doi:10.1038/s42256-023-00651-3</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37600144/" rel="noopener">PMID 37600144</a></li><li id="ref-5"><span class="rt">Secure and federated genome-wide association studies for biobank-scale datasets</span> <span class="rm">Cho H, Froelicher D, Chen J et al. · <em>Nature genetics</em> · 2025.</span> <a href="https://doi.org/10.1038/s41588-025-02109-1" rel="noopener">doi:10.1038/s41588-025-02109-1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39994472/" rel="noopener">PMID 39994472</a></li><li id="ref-6"><span class="rt">Truly privacy-preserving federated analytics for precision medicine with multiparty homomorphic encryption</span> <span class="rm">Froelicher D, Troncoso-Pastoriza JR, Raisaro JL et al. · <em>Nature communications</em> · 2021.</span> <a href="https://doi.org/10.1038/s41467-021-25972-y" rel="noopener">doi:10.1038/s41467-021-25972-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34635645/" rel="noopener">PMID 34635645</a></li><li id="ref-7" class="classic"><span class="rt">Human genomics. The Genotype-Tissue Expression (GTEx) pilot analysis: multitissue gene regulation in humans.</span> <span class="rm">GTEx Consortium · <em>Science</em> · 2015.</span> <a href="https://doi.org/10.1126/science.1262110" rel="noopener">doi:10.1126/science.1262110</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25954001/" rel="noopener">PMID 25954001</a></li><li id="ref-8"><span class="rt">Functional genomics data: privacy risk assessment and technological mitigation</span> <span class="rm">Gürsoy G, Li T, Liu S et al. · <em>Nature reviews. Genetics</em> · 2022.</span> <a href="https://doi.org/10.1038/s41576-021-00428-7" rel="noopener">doi:10.1038/s41576-021-00428-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34759381/" rel="noopener">PMID 34759381</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>data privacy</span><span>differential privacy</span><span>federated learning</span><span>fair machine learning</span><span>omics</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-49-45/index.html"><span class="no">MAT-49-45</span><span class="rt">Memorisation risk in medical generative models is concentrated in rare-phenotype patients</span></a><a class="f-mat" href="../MAT-49-49/index.html"><span class="no">MAT-49-49</span><span class="rt">In federated clinical AI, the sites and patients that gain most from collaboration leak most</span></a><a class="f-mat" href="../MAT-49-47/index.html"><span class="no">MAT-49-47</span><span class="rt">Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release</span></a><a class="f-mat" href="../MAT-49-48/index.html"><span class="no">MAT-49-48</span><span class="rt">Synthetic biomedical data buy downstream accuracy in proportion to donor-level copying</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-49-45/index.html"><span class="dir">← Previous</span><span class="ttl">Memorisation risk in medical generative models is concentrated in rare-phenotype patients</span></a>
+      <a class="next" href="../MAT-49-47/index.html"><span class="dir">Next →</span><span class="ttl">Encrypted omics pipelines move genomic leakage from raw reads to the derived matrices they release</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

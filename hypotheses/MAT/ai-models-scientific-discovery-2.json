@@ -1,0 +1,605 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "MAT-41-10",
+      "refs": [
+        "T02464",
+        "X08230",
+        "X07165",
+        "X05282",
+        "T02506",
+        "X07032",
+        "R00521",
+        "K00054"
+      ],
+      "title": "Cross-model platonic disagreement flags where foundation interatomic potentials fail",
+      "card_short": "Platonic disagreement as failure detector",
+      "card_text": "Independently trained foundation interatomic potentials converge on one latent geometry of atomic environments. Where that cross-model consensus breaks down, rather than where any single model reports uncertainty, may be where the potentials mispredict reactive and strongly polarised configurations.",
+      "significance_if_true": "Machine-learned interatomic potentials are now offered as general-purpose simulators of matter, yet a potential that is accurate on its training chemistry can fail silently when bonds break, charges shift or new elements appear. A reliability signal that needs no reference calculation would decide which predictions for catalysis, electrolyte interfaces and phase transitions can be trusted and which need fresh quantum-chemical labels. Cross-model consensus offers such a signal only if the models really converge on a shared geometry.",
+      "conjecture": "The spread among independently trained foundation interatomic potentials after anchor-based alignment in their shared latent space predicts out-of-distribution energy and force errors (bond-breaking transition states, polarised interfaces) better than any single model's uncertainty estimate: consensus cancels model-specific noise, while physical novelty displaces all models from the consensus manifold.",
+      "summary": "Foundation machine-learning interatomic potentials (MLIPs) are trained on large quantum-chemical data, and a recent review argues that scaling up large and diverse chemical and materials datasets could move atomistic simulation towards a learned foundation-model regime [7]. Independently developed MLIPs have incompatible latent spaces, but when embeddings are projected relative to a set of atomic anchors, seven MLIPs spanning equivariant, non-equivariant, conservative and non-conservative architectures fall into a common space that preserves chemical periodicity and structural invariants; deviation in that space measures how atypical a structure is and signals physical prediction failure even without ground truth [1]. Separately, an E(3)-equivariant potential trained only on stable molecules was shown to encode bond-dissociation energies without bond labels, in quantitative agreement with literature values and consistently across organic and inorganic training data [2]. The step proposed here is to treat several such models jointly: if their learned bond concepts are genuinely shared [1,2], then disagreement between models in the aligned space is a reference-free error signal that averages out individual fitting noise and can localise the atoms or bonds responsible. It predicts the opposite of what model-specific variance captures: deliberately diverse models should detect failure at polarised or reacting motifs that each single model handles confidently [3,4,5].",
+      "evidence": [
+        {
+          "heading": "Seven MLIPs share one latent geometry",
+          "text": "Independently developed foundation MLIPs encode chemical environments in incompatible latent spaces. Li and Walsh projected embeddings of seven MLIPs, spanning equivariant, non-equivariant, conservative and non-conservative architectures, relative to a set of atomic anchors and unified them into a common latent space that preserves chemical periodicity and structural invariants. This enabled cross-model optimal transport, interpretable embedding arithmetic and detection of representational biases, and deviation in the shared space provided a ground-truth-free measure of atypical structures that signalled physical prediction failures [1]. The authors interpret the convergence as a platonic representation: sufficiently capable models converge towards a shared statistical description of reality. That unification was demonstrated for single models and structures; it was not used as an ensemble error detector."
+        },
+        {
+          "heading": "Bond concepts emerge from stable-molecule training",
+          "text": "An E(3)-equivariant potential trained only on stable molecular structures (SPICE2) was found to learn local bond information without supervision of bond properties [2]. Using an edge-wise energy-decomposition framework, its bond-dissociation energy estimates for archetypal bond types agreed quantitatively with literature values and were consistent across models trained on organic and inorganic datasets. Combining complementary chemical data in a hybrid training set improved transition-state energy prediction while reshaping the learned bond representations [2]. The Allegro architecture used there is strictly local, generalises to out-of-distribution data and has been parallelised to a simulation of 100 million atoms [4], while a unifying mathematical framework shows that atom-centred equivariant potentials such as NequIP and the atomic cluster expansion are members of one design space [5]."
+        },
+        {
+          "heading": "Where single-model confidence is blind",
+          "text": "A foundation potential that adds explicit polarisable long-range physics via charge equilibration was trained across the periodic table up to plutonium and captures electrostatic behaviour that standard message passing misses, including polarisation under external electric fields [3]. A domain-oriented universal potential for battery electrolytes needed iterative training over randomly composed datasets because machine-learned potentials transfer poorly, and reads solvation strength from Li-ion coordination lifetime, a dynamic quantity that depends on forces at polarised interfaces [6]. Each was fitted with a different physics ansatz and data mixture, so their uncertainty estimates fail in different places. The classical backdrop is that multi-layer networks learn layered representations from raw data by backpropagation [8]; the field review sets out the trade-off between quantum-mechanical accuracy and sampling cost [7]."
+        }
+      ],
+      "limitations": [
+        "The seven MLIPs unified in [1] belong largely to one intellectual lineage of atom-density and equivariant models and may share training data or inductive biases, so their agreement can be confident and wrong; models trained on deliberately disjoint chemical families are needed.",
+        "Deviation may reflect geometric atypicality (unusual coordination or strained bonds) rather than energy error, because atypical structures are also rare in training data; controls for descriptor-space distance to training configurations are needed.",
+        "The polarisable model uses explicit charge equilibration [3] while others use fixed or learned charges, so latent divergence may indicate a different physical ansatz rather than a failure.",
+        "Density-functional reference values for transition states depend on functional and spin treatment, so disagreement between models may partly reproduce uncertainty in the labels.",
+        "The anchors and the alignment procedure are choices; a poor alignment could create spurious spread that correlates with chemistry rather than with error."
+      ],
+      "followups": [
+        "Compute consensus deviation along nudged-elastic-band paths for held-out reactions and compare its rank correlation with reference barrier errors against within-ensemble variance of the best single model.",
+        "Use consensus deviation to choose which candidate configurations receive expensive quantum-chemical labels and measure error reduction per label against single-model uncertainty sampling.",
+        "Test whether adding a potential trained on chemically disjoint data increases detection of failures at polarised and reacting motifs, as an epistemic-consensus mechanism predicts."
+      ],
+      "data_sources": [
+        "SPICE2: stable molecular structures on which the bond-energy analysis trained its Allegro potential [2]",
+        "QM9 and revMD17: molecular benchmarks used to evaluate Allegro [4]",
+        "Materials Project: DFT structures and energies for periodic materials, a common source of MLIP training and evaluation data [7]",
+        "Open MLIP evaluation suites reviewed in [7]: molecular, materials and reaction benchmarking sets",
+        "Transition-state and reaction-barrier benchmarks used in MLIP evaluation suites (catalysis and electrochemistry subsets reviewed in [7])"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "machine-learning interatomic potentials",
+        "latent-space alignment",
+        "uncertainty quantification",
+        "atomistic simulation"
+      ],
+      "related": [
+        "MAT-41-11",
+        "MAT-41-15"
+      ]
+    },
+    {
+      "id": "MAT-41-11",
+      "refs": [
+        "T02723",
+        "T02455",
+        "T00061",
+        "G00001",
+        "T02852",
+        "T03152",
+        "X08888",
+        "K00191",
+        "T03208"
+      ],
+      "title": "Single-cell foundation-model plateaus are a per-cell noise ceiling, not a corpus limit",
+      "card_short": "A noise ceiling, not corpus size",
+      "card_text": "Single-cell foundation models stop improving as their cell corpora grow. The plateau may reflect the noise of each cell's sparse transcript count rather than a limit of the architecture: raise transcripts captured per cell and data scaling could return.",
+      "significance_if_true": "Billions of cells and large compute budgets are being invested to pretrain single-cell foundation models on ever larger atlases. If their ceiling is set by per-cell measurement noise rather than corpus size, the dominant scaling strategy is misallocated: effort should move to deeper sequencing, pseudo-bulk or spatial aggregation and noise-aware objectives, and the value of a pretraining corpus could be predicted before training rather than discovered afterwards.",
+      "conjecture": "The plateau of single-cell foundation models is a measurement-noise ceiling: once corpora exceed a modest fraction of current atlases, zero-shot transfer accuracy at fixed per-cell depth becomes insensitive to corpus size, whereas raising effective transcripts per cell (deeper sequencing, pseudo-bulk aggregation, noise-aware tokenisation) restores log-linear gains predicted by the logarithmic noise-scaling law [2].",
+      "summary": "Single-cell foundation models scale corpora from about a million to over a hundred million cells: scFoundation was pretrained on over 50 million human profiles [6], scGPT on over 33 million cells [9], and UCE embeds 36 million cells from eight species [7]. Yet a systematic sweep of 400 models trained on 22.2 million cells with 6,400 evaluation experiments found that performance tends to plateau with pretraining sets that are only a fraction of current corpora and, unlike large language models, shows no clear data scaling laws [1]. A separate study fitting more than 2,000 representation-learning models across gene expression, sequence and image data showed that noise forms a distinct scaling axis, that representation quality improves logarithmically as noise falls, and that single-cell transcriptomic models remain noise-limited at current measurement signal-to-noise ratios, whereas protein-sequence models tolerate modern sequencing error rates [2]. Bulk transcriptomes, which profile about 16,000 genes per sample against about 3,000 per single cell, let a bulk-trained model outperform single-cell foundation models on five downstream tasks [3]. The synthesis proposed here is that these findings describe one thing: the plateau is the per-cell noise floor, not a shortage of cells. The conjecture adds a specific, opposing prediction to the scaling debate and is tested by separating corpus size from per-cell depth.",
+      "evidence": [
+        {
+          "heading": "Four hundred models, no clear scaling laws",
+          "text": "DenAdel and colleagues pretrained 400 single-cell foundation models on a 22.2 million-cell corpus and ran 6,400 evaluation experiments covering zero-shot and fine-tuned tasks. Performance tended to plateau when pretraining sets were only a fraction of the size of current training corpora, and single-cell models showed no clear data scaling laws, in contrast to large language models. The authors recommend balancing model capacity, dataset size and compute rather than increasing all three indiscriminately [1]. The study varied corpus size and composition but did not systematically vary per-cell sequencing depth, so it cannot distinguish a corpus ceiling from a noise ceiling."
+        },
+        {
+          "heading": "Noise is its own scaling axis",
+          "text": "Gowri and colleagues fitted more than 2,000 representation-learning models across three modalities (gene expression, sequence and image data) and measured mutual information with auxiliary signals as noise changed. Performance followed a logarithmic law in noise, which they derived from a model of noise propagation and proposed as a benchmarking metric. Protein-sequence representations tolerated error rates typical of modern sequencing, whereas single-cell transcriptomic models remained noise-limited at current signal-to-noise ratios; among transcriptomic models, transformer-based models were more noise robust but less performant than variational autoencoders [2]. Noise is therefore a tunable axis on which the plateau can be tested directly."
+        },
+        {
+          "heading": "Bulk profiles escape the described plateau",
+          "text": "Single-cell RNA sequencing typically captures about 3,000 genes per cell, whereas bulk RNA sequencing profiles about 16,000 genes per sample. BulkFormer, a 150-million-parameter model covering 20,010 protein-coding genes and pretrained on 581,503 human bulk profiles, with a graph neural network encoder over explicit gene-gene relationships, outperformed existing single-cell foundation models across five downstream tasks at substantially lower training cost. The authors conclude that pretraining modality is a key determinant of performance [3]. A model trained on about five times more genes per sample beats models trained on far larger cell counts, which is what a noise ceiling and not a corpus ceiling predicts."
+        },
+        {
+          "heading": "Competing levers: tokenisation and spatial context",
+          "text": "Alternatives must be excluded before noise is accepted as the ceiling. Heimdall showed that tokenisation (how genes are identified, expressions encoded and ordered) affects cross-tissue, cross-species and cross-gene-panel generalisation and reverse perturbation prediction, and that no single tokenizer is globally optimal [4]. Nicheformer, pretrained on over 57 million dissociated and 53 million spatially resolved cells from 73 tissues, found that models trained only on dissociated data fail to recover the complexity of spatial microenvironments [5]. Both tokenisation and spatial context can partly raise effective information per cell. The original droplet-barcoding work that opened high-throughput single-cell sequencing already reported a surprisingly low noise profile and high reproducibility of its data [8], so platform depth is a measured, not assumed, lever."
+        }
+      ],
+      "limitations": [
+        "Sequencing depth co-varies with protocol, chemistry and tissue; higher UMI counts can come with changed gene panels, so a depth effect could partly be a protocol artefact rather than reduced noise.",
+        "If the plateau is instead set by the pretraining objective (masked gene prediction) or by tokenisation [4], raising depth would fail to restore scaling; the hypothesis is supported only if depth restores scaling at fixed architecture and objective.",
+        "The logarithmic noise law was demonstrated on representation metrics, not zero-shot downstream accuracy, and the mapping between mutual information and task accuracy is not known to be fixed.",
+        "The bulk advantage [3] could stem from architecture (graph plus Performer modules) or from clinically annotated bulk cohorts rather than from information per cell."
+      ],
+      "followups": [
+        "Run a factorial pretraining sweep of cell number against per-cell UMI depth at fixed architecture, objective and tokenizer, and estimate scaling exponents along both axes.",
+        "Test whether pseudo-bulk aggregation of single-cell data or spatial context from matched tissue restores scaling at unchanged cell number.",
+        "Downsample deep libraries to test whether accuracy falls along the predicted logarithmic noise curve within one model and one tissue."
+      ],
+      "data_sources": [
+        "CELLxGENE Census: harmonised single-cell RNA-seq atlases with per-cell UMI counts to build cell-number and depth axes",
+        "Human Cell Atlas: multi-organ single-cell references used to construct pretraining corpora [6,9]",
+        "GTEx: bulk RNA-seq across human tissues, a real-bulk comparator for modality effects [3]",
+        "TCGA: bulk tumour RNA-seq profiles for clinical downstream tasks",
+        "GEO: raw single-cell libraries that can be downsampled to controlled per-cell depth"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "single-cell transcriptomics",
+        "measurement noise",
+        "scaling laws",
+        "pretraining"
+      ],
+      "related": [
+        "MAT-41-15",
+        "MAT-41-12"
+      ]
+    },
+    {
+      "id": "MAT-41-12",
+      "refs": [
+        "G00061",
+        "X06443",
+        "T01779",
+        "T02470",
+        "M10153",
+        "X24352"
+      ],
+      "title": "DNA and protein foundation models transfer only within a clade-specific divergence radius",
+      "card_short": "A clade-specific transfer radius",
+      "card_text": "Universal sequence models lose to small clade-specific models on lineage-specific tasks. Cross-clade transfer accuracy should decay with phylogenetic divergence from the pretraining taxa, defining a measurable radius inside which a specialist model wins.",
+      "significance_if_true": "Billion-parameter DNA and protein language models are presented as universal readers of genomes and proteomes. If their transfer is bounded by phylogenetic distance and by task type, then one model for all life is the wrong design for lineage-specific regulation, whereas alignment-based or clade-specific models would be the right tool; the boundary also tells conservation scientists which species can be annotated zero-shot and where new data collection is unavoidable.",
+      "conjecture": "Cross-clade transfer of sequence foundation models decays with phylogenetic distance from their pretraining taxa: a clade-specific model overtakes a larger universal model for lineage-specific tasks such as chromatin accessibility and non-coding constraint once target taxa lie beyond a definable divergence radius, but never for tasks fixed across orthologues such as protein-coding constraint.",
+      "summary": "PlantCAD2, a 676-million-parameter DNA language model with single-nucleotide resolution and an 8,192-bp context window pretrained on 65 angiosperm genomes, surpassed the 7-billion-parameter Evo2 in 10 of 12 zero-shot tasks and, after parameter-efficient fine-tuning, outperformed the 1-billion-parameter AgroNT across seven cross-species tasks; its long context raised accessible-chromatin prediction in maize (area under the precision-recall curve from 0.587 to 0.711) [1]. Property-focused pretraining also helps when homology is scarce: domain-adaptive pretraining of a general protein language model on 170,264 DNA-binding protein sequences, ESM-DBP, gave better representations and outperformed state-of-the-art methods on four downstream tasks, including for sequences with few homologous sequences [2]. Yet domain adaptation has limits: ActFound, a meta-learning bioactivity foundation model, did not reach its published cross-domain accuracy on an antibacterial natural-products dataset [4]. The new element is to treat phylogenetic distance as the governing continuous variable rather than domain as a label, and to predict a dichotomy: regulatory, lineage-specific tasks show a crossover to specialist models, whereas tasks constrained across orthologues do not. GPN-MSA shows that multi-species whole-genome alignments provide strong variant-effect signals across ClinVar, COSMIC, OMIM, deep mutational scanning, DepMap and gnomAD and scores nearly 9 billion possible single-nucleotide variants in the human genome [3]; structure-informed evolution extends protein models towards complexes [6]; narrating protein function from sequence represents a parallel push towards breadth [5].",
+      "evidence": [
+        {
+          "heading": "A smaller, clade-matched model wins",
+          "text": "Pretrained on 65 angiosperm genomes, PlantCAD2 (676 million parameters) captures evolutionary conservation zero-shot better than the 7-billion-parameter Evo2 in 10 of 12 tasks. With parameter-efficient fine-tuning it also outperforms the 1-billion-parameter AgroNT on seven cross-species tasks spanning chromatin accessibility, gene expression and protein translation. An 8,192-bp context window raised accessible-chromatin prediction in large genomes such as maize (AUPRC from 0.587 to 0.711). Angiosperms vary about 200-fold in genome size, which makes the plant setting both a hard test and one where clade-matched training data are unusually well ahead of universal models [1]. The comparison establishes a win for clade-matched pretraining but does not measure how that win varies with divergence from the training taxa."
+        },
+        {
+          "heading": "Domain-adaptive pretraining, and where it stops",
+          "text": "ESM-DBP refined a general protein language model by domain-adaptive pretraining on 170,264 DNA-binding protein sequences and improved feature representation and four downstream tasks over state-of-the-art methods, performing well even for sequences with few homologous sequences [2]. Such gains define a domain, but not a boundary. The reusability analysis of ActFound, a pairwise meta-learning bioactivity foundation model, found that it could not reach the accuracy reported on other cross-domain tasks when fine-tuned on antibacterial natural products, although it remained comparable or better than other models in low-shot settings [4]. ProteinChat, trained on over 1.5 million protein-prompt-answer triplets from Swiss-Prot, shows the opposite strategy of breadth through scale in a multimodal interface [5]. Neither study measured how transfer changes with evolutionary distance."
+        },
+        {
+          "heading": "What alignment and structure contribute",
+          "text": "GPN-MSA uses whole-genome alignments across multiple species and trains in only a few hours, yet achieves strong deleteriousness prediction for coding and non-coding human variants across clinical databases (ClinVar, COSMIC, OMIM), functional assays (deep mutational scanning, DepMap) and population data (gnomAD) [3]. That an explicit cross-species signal is this informative implies that what a universal model lacks is precisely comparative information about divergence. For proteins, augmenting a sequence language model with backbone coordinates extended engineering to complexes and, screening about 30 variants of two clinical antibodies, produced up to 25-fold gains in neutralisation and 37-fold gains in affinity against escaped variants [6]. Structure adds a dimension orthogonal to sequence divergence, marking a boundary condition to the phylogenetic radius idea."
+        }
+      ],
+      "limitations": [
+        "Genome-size and repeat-content variation across angiosperms (about 200-fold) offers an alternative explanation for generalist DNA model failures and lets clade-matched models win through context length and curriculum rather than clade matching per se.",
+        "Lineage-specific regulatory tasks typically have fewer labels, so specialist gains may reflect training regime (parameter-efficient fine-tuning, longer context) rather than phylogenetic proximity; tasks must be matched for data volume.",
+        "Divergence for non-coding regions is estimated relative to coding substitutions and depends on alignment quality; noisy divergence can flatten or steepen the inferred crossover.",
+        "The ActFound failure [4] concerns a chemical domain shift, not a phylogenetic one; it motivates the boundary question but does not evidence it.",
+        "A universal model could close the gap simply by including a few genomes from the target clade, which would make the 'radius' a property of corpus composition rather than a fixed phylogenetic constant."
+      ],
+      "followups": [
+        "Bin held-out species by divergence from the pretraining taxa and fit crossover curves for a universal versus a specialist DNA model on matched tasks.",
+        "Split evaluation into protein-coding constraint and lineage-specific regulatory tasks; the hypothesis predicts a crossover only for the latter.",
+        "Add a small target-genome corpus to a specialist model and test whether the estimated crossover radius shrinks in proportion to divergence as a molecular-clock model predicts."
+      ],
+      "data_sources": [
+        "PlantCAD2 benchmarks: 12 zero-shot and cross-species angiosperm tasks over 65 genomes [1]",
+        "AgroNT evaluation tasks (chromatin accessibility, gene expression, protein translation) as the specialist comparator [1]",
+        "ClinVar, COSMIC, OMIM, gnomAD, DepMap and deep mutational scanning assays for variant-effect evaluation [3]",
+        "Swiss-Prot: annotated protein sequences and functions used to build ProteinChat [5]",
+        "Ensembl Plants and Phytozome genome assemblies for clade-held-out splits"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "DNA language models",
+        "protein language models",
+        "phylogenetics",
+        "domain adaptation"
+      ],
+      "bridge": "Evolution: phylogenetic signal predicting cross-clade transfer of DNA models",
+      "related": [
+        "MAT-41-15",
+        "MAT-41-11"
+      ]
+    },
+    {
+      "id": "MAT-41-13",
+      "refs": [
+        "X09592",
+        "X19353",
+        "H00052",
+        "H00209",
+        "H00375",
+        "R01703",
+        "E02804"
+      ],
+      "title": "LLM-assisted science is losing its rare questions through biotic homogenization",
+      "card_short": "Homogenization of the hypothesis pool",
+      "card_text": "Ecology predicts that intensification strips out rare species first. The same may hold for science's questions: LLM-assisted papers may concentrate on already-crowded topics and erode rare, idiosyncratic questions faster than common ones.",
+      "significance_if_true": "Science advances through questions that few people ask. If LLM assistance drives homogenization of problem choice and not only of wording, the reported contraction of science's collective focus [1] would be an early sign of losing rare questions, which matter disproportionately as seeds of new fields. Distinguishing stylistic convergence from substantive narrowing gives science policy a measurable target and a way to judge whether AI tools automate established fields or open new ones.",
+      "conjecture": "LLM-assisted writing is homogenizing the scientific hypothesis pool as intensification homogenizes ecosystems: papers with high LLM-use signatures concentrate on already-common topics, and low-prevalence research questions are lost disproportionately, so that between-paper topic diversity falls and topic contraction [1] is driven mainly by the loss of rare questions rather than by reduced entry of new ones.",
+      "summary": "Three large-scale measurements describe how AI and LLMs are changing scientific text. Across 41.3 million natural-science papers, AI-augmented researchers publish 3.02 times more papers, receive 4.84 times more citations and become project leaders 1.37 years earlier, yet AI adoption shrinks the collective volume of topics studied by 4.63% and decreases scientists' engagement with one another by 22%, with AI-augmented work moving towards areas richest in data [1]. In more than 15 million biomedical abstracts, at least 13.5% of 2024 abstracts were estimated to be processed with LLMs, reaching 40% in some subcorpora [2]. Across over 880,000 texts, LLM polishing and rewriting reduced writing-complexity variance by 21-50% and amplified patterns associated with dominant characteristics [3]; word-frequency estimates put LLM modification at up to 22% in computer science and up to 9% in the Nature portfolio, higher in more crowded research areas [4]. These studies measure style and aggregate topic counts. The new claim is distributional: that the question pool itself is flattened selectively at its rare end. Ecology supplies the template. Agricultural intensification produces taxonomic, functional and genetic homogenization of microbial communities and lowers the diversity of rare taxa disproportionately [6]; in 14,167 repeated forest plots across 80 French ecoregions, community thermophilization of 0.12 deg C per decade was driven by extinction of cold-adapted species, while apparent homogenization was masked by colonization of rare species and extinction of common species [7]. Partitioning science's topic turnover the same way is a direct test.",
+      "evidence": [
+        {
+          "heading": "Impact expands while collective focus contracts",
+          "text": "Using a pretrained language model (F1 score 0.875 against expert labels) to identify AI-augmented research among 41.3 million natural-science papers, Hao and colleagues found accelerated adoption of AI tools and consistent individual advantages: 3.02 times more papers, 4.84 times more citations and project leadership 1.37 years earlier. Collectively, however, AI adoption shrank the volume of scientific topics studied by 4.63% and decreased engagement among scientists by 22%. AI-augmented work moved towards areas richest in data, which the authors read as automating established fields rather than exploring new ones [1]. Whether the contraction reflects loss of rare questions or failure to enter new ones is not resolved there."
+        },
+        {
+          "heading": "LLM fingerprints are now widespread",
+          "text": "Kobak and colleagues analysed vocabulary change in more than 15 million biomedical abstracts from 2010 to 2024 and found an abrupt increase in certain style words after the arrival of LLMs, estimating that at least 13.5% of 2024 abstracts were processed with LLMs and up to 40% in some subcorpora [2]. Across three studies of seven datasets and more than 880,000 texts, Sourati and colleagues showed that LLM polishing and rewriting preserved core content but reduced writing-complexity variance by 21-50% and amplified patterns associated with dominant characteristics [3]. Liang and colleagues estimated LLM modification across 1,121,912 preprints and papers, with the fastest growth in computer science (up to 22%), lower rates in mathematics and the Nature portfolio (up to 9%), and higher rates in more crowded research areas [4]. None of these studies measured whether the questions posed were rare or common."
+        },
+        {
+          "heading": "Ecology's template: intensification strips rare types",
+          "text": "In microbial ecology, agricultural intensification is associated with homogenization at taxonomic, physiological, genetic and functional levels. Banerjee and colleagues report that globally the diversity of rare taxa is lower in intensively managed agricultural land than in less intensive land, that intensification suppresses beneficial microorganisms and promotes pathogenic taxa, and that rare microbiota are disproportionately affected, threatening agro-ecosystem functions [6]. In forest understorey plants, Borderieux and colleagues used 14,167 pairs of plots over 10 years in 80 ecoregions and showed that thermophilization (0.12 deg C per decade) was driven by extinction of cold-adapted species, while apparent homogenization was offset by colonization of rare species and extinction of common species [7]. The analogous question for science is whether rare questions are exiting faster than common ones."
+        },
+        {
+          "heading": "Uneven access may sort who asks rare questions",
+          "text": "The benefits of AI in research are not shared evenly. Gao and Wang developed a measurement framework showing that AI use and benefits are widespread across the sciences and grew rapidly after 2015, but that a gap separates AI education from research application, and that disciplines with higher proportions of women or Black scientists reap fewer benefits from AI [5]. If LLM assistance lowers the cost of writing about crowded mainstream topics while rare questions still demand specialist data access, adoption will vary across communities in a way that could amplify topic concentration. This makes demographic and disciplinary stratification of homogenization a direct test rather than a confound to be dismissed."
+        }
+      ],
+      "limitations": [
+        "Word-frequency proxies for LLM use [2,4] detect editing as small as grammar correction and cannot tell whether an LLM chose the research question or only polished the prose.",
+        "Reverse causation is plausible: researchers in crowded, formulaic subfields may adopt LLMs more, so crowding could attract LLM use rather than LLM use producing crowding; the post-2022 break offers a difference-in-differences design.",
+        "Crowded topics also receive more data and compute, so narrowing could stem from shared datasets and benchmarks rather than from writing tools; LLM adoption timing must be separated from that trend.",
+        "Rare questions are harder to label under automated topic taxonomies; coarse topic labels hide question-level variety, and fine labels mechanically inflate rarity.",
+        "The AI-augmented paper classifier has an F1 score of 0.875, so individual-paper misclassification can bias estimates of rare-topic exit."
+      ],
+      "followups": [
+        "Estimate topic entropy, rare-topic share and between-paper diversity before and after 2022 for fields with high versus low LLM-adoption intensity.",
+        "Partition annual topic turnover into exits and entries by prior prevalence and test whether rare topics exit disproportionately.",
+        "Compare hypothesis diversity (number of distinct experimental questions and predictions) in LLM-assisted and matched human-only preprints within one subfield."
+      ],
+      "data_sources": [
+        "OpenAlex: titles, abstracts, topics and citation links for the 41.3 million natural-science papers analysed in [1]",
+        "PubMed/MEDLINE: more than 15 million biomedical abstracts with excess-vocabulary LLM-use estimates [2]",
+        "arXiv, bioRxiv and Nature portfolio corpora: 1,121,912 papers with LLM-modification estimates [4]",
+        "Semantic Scholar Open Research Corpus: abstracts for topic modelling and rarity estimation"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "large language models",
+        "science of science",
+        "homogenization",
+        "research diversity",
+        "bibliometrics"
+      ],
+      "bridge": "Ecology: biotic homogenization and extinction-colonization partitioning of topic turnover",
+      "related": [
+        "MAT-41-18",
+        "MAT-41-16"
+      ]
+    },
+    {
+      "id": "MAT-41-14",
+      "refs": [
+        "X12372",
+        "X12267",
+        "X11153",
+        "T02514",
+        "X09592",
+        "R00541",
+        "R00521"
+      ],
+      "title": "Autonomous labs synthesise targets near known reaction motifs, not thermodynamically easy ones",
+      "card_short": "Motif proximity beats stability",
+      "card_text": "Autonomous laboratories pick targets by computed stability and mine recipes from the literature. Their synthesis success may be governed less by thermodynamics than by whether a target's reaction motifs already sit close to published recipes.",
+      "significance_if_true": "Computational screening proposes candidate materials far faster than laboratories can make them, and autonomous laboratories are the proposed bridge. If the reachable set of such a laboratory is bounded by proximity to motifs in its text corpus rather than by thermodynamics, then predicting synthesizability must be rebuilt around reaction-motif coverage, and closing the gap requires deliberate exploration of motif-poor regions instead of more stability calculations.",
+      "conjecture": "Synthesis success of autonomous laboratories that plan from literature-derived recipes is predicted better by the proximity of a target's constituent reaction motifs to literature-mined recipes than by its thermodynamic stability, such as distance from the convex hull; targets that need motifs absent from the text corpus fail disproportionately even when thermodynamically favourable.",
+      "summary": "The A-Lab combined computations, historical literature data, machine learning, active learning and robotics, and over 17 days of continuous operation realised 41 novel compounds from 58 targets, largely oxides and phosphates identified from large-scale ab initio phase-stability data from the Materials Project and Google DeepMind [1]. LLM-driven systems already close the planning-to-execution loop: Coscientist, built on GPT-4 with tools for internet and documentation search, code execution and experimental automation, optimized palladium-catalysed cross-couplings and performed six diverse tasks [2], and ChemCrow with 18 expert tools planned and executed syntheses of an insect repellent and three organocatalysts [4]. The new claim concerns where each system stops. If recipe planning draws on literature and machine-learned priors over known chemistry, and if AI-augmented activity concentrates in data-rich regions of science [5], then a target's reachability reflects coverage of the motif vocabulary more than the depth of its energy well. The prediction is concrete: motif distance dominates convex-hull distance in explaining the A-Lab's 41 successes out of 58. It is also actionable: platforms that propose experiments with wider instrument sets and record complete provenance are best placed to test and extend the reachable set [3,6].",
+      "evidence": [
+        {
+          "heading": "What the autonomous platforms achieved",
+          "text": "Over 17 days of continuous operation the A-Lab realised 41 novel compounds from 58 targets, including oxides and phosphates identified using large-scale ab initio phase-stability data from the Materials Project and Google DeepMind. It used computations, historical literature data, machine learning and active learning to plan and interpret experiments executed by robotics [1]. Coscientist, driven by GPT-4 with internet and documentation search, code execution and experimental automation, accomplished six diverse tasks including reaction optimisation of palladium-catalysed cross-couplings [2]. ChemCrow, integrating 18 expert-designed tools with GPT-4, autonomously planned and executed syntheses of an insect repellent and three organocatalysts and guided the discovery of a novel chromophore [4]."
+        },
+        {
+          "heading": "Planners inherit the coverage of their corpus",
+          "text": "The planning agents above obtain chemical know-how from the open internet, documentation and literature [2,4], so their recipe proposals are bounded by what is written. Scientists and AI tools migrate towards areas richest in data: in 41.3 million papers, AI-augmented work moved collectively towards data-rich areas, and adoption reduced the collective topic volume by 4.63% [5]. Meanwhile the candidate space keeps expanding through simulation: conventional atomistic methods are limited by system size and timescale, forcing a trade-off between quantum-mechanical accuracy and the sampling needed for realistic observables, and machine-learned potentials trained on diverse chemistry aim to scan it [7]. Selection of targets by phase stability [1] and selection of recipes by written knowledge therefore optimise different variables, and the hypothesis sets them against each other."
+        },
+        {
+          "heading": "Instruments, provenance and what could break the bound",
+          "text": "Most autonomous laboratories use bespoke equipment and characterise products with a single hard-wired technique, whereas manual chemists draw on a wider range of instruments, so a failed synthesis may be a measurement limitation rather than a missing recipe [3]. Canty and Abolhasani review self-driving laboratories and argue that maturity requires scalability, generalizability and provenance-complete experimentation that captures data and metadata from precursor preparation through synthesis, characterisation and performance evaluation [6]. These capabilities define the test: motif-poor targets can be attempted with multi-instrument characterisation, and their failures can be diagnosed as kinetic, instrumentation-related or motif-related. A successful synthesis of a stable target built from unseen motifs would directly falsify the hypothesis."
+        }
+      ],
+      "limitations": [
+        "The A-Lab's targets were chosen from computed phase-stability data and most succeeded (41 of 58); whether the remaining targets are motif-poor is unknown from the abstract, and they may simply face kinetic barriers such as slow solid-state diffusion or volatile precursors.",
+        "Motif proximity to the literature is collinear with thermodynamics, because well-studied chemistries are those that form; matched stable-yet-unexplored targets are needed to separate the two.",
+        "Literature-mined recipe counts are distorted by publication bias and naming variants; embedding proximity to text-mined recipes is not a causal measure of what a planner can use.",
+        "Success was assessed with platform-specific characterisation; single-technique assessment [3] could misclassify products as failures or successes independently of motif coverage.",
+        "The claim concerns text-derived planners; Bayesian optimisation or physics-based recipe generators may not share the bound."
+      ],
+      "followups": [
+        "Score the 58 A-Lab targets by nearest-neighbour distance to literature-mined reaction motifs and compare logistic models that use motif distance, hull distance or both.",
+        "Select thermodynamically stable targets whose anion motifs are absent from the corpus and test whether planners fail there while succeeding on matched motif-familiar targets.",
+        "Give the planner explicit motif-decomposition tools and test whether the reachable set expands beyond text-derived priors."
+      ],
+      "data_sources": [
+        "Materials Project: ab initio phase-stability data used to define the A-Lab targets [1]",
+        "A-Lab experimental outcomes: crystallographic refinement and synthesis logs for the 58 targets [1]",
+        "A-Lab code and data repository (public release accompanying [1])",
+        "Literature-mined solid-state synthesis corpora: recipe text used by the autonomous platforms [1,6]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "autonomous laboratory",
+        "materials synthesis",
+        "large language models",
+        "reaction motifs",
+        "self-driving labs"
+      ],
+      "related": [
+        "MAT-41-17",
+        "MAT-41-10"
+      ]
+    },
+    {
+      "id": "MAT-41-15",
+      "refs": [
+        "T00993",
+        "C10374",
+        "T02516",
+        "X08888",
+        "T02470",
+        "C08930",
+        "K00143"
+      ],
+      "title": "Synthetic pretraining transfers only along the head of the disease-label vocabulary",
+      "card_short": "Synthetic data helps the head only",
+      "card_text": "Pretraining on label-conditioned synthetic images cut the real data needed for a retinal foundation model by most of the corpus. That saving may fail for rare phenotypes absent from the generator's label vocabulary.",
+      "significance_if_true": "Synthetic data are promoted as a route around the scarcity, cost and privacy limits of medical data for foundation models. If label-conditioned synthetic pretraining helps mainly the common classes that steer the generator, it will widen the gap between common and rare disease performance. The approach then needs validation on long-tail conditions, and its reported gains on common tasks should not be read as evidence of general clinical utility.",
+      "conjecture": "Label-conditioned synthetic pretraining transfers along the head of the modelled label distribution: its real-data savings hold for phenotypes represented in the generator's conditioning labels but shrink to zero or turn negative for rare or unseen phenotypes, whose morphology the generator produces only as a by-product of generation rather than as disease-specific structure.",
+      "summary": "Sun and colleagues pretrained a retinal foundation model first on about one million synthetic retinal images with physiological structures and feature distributions consistent with real counterparts, then on only 16.7% of the 904,170 real-world colour fundus photographs required by RETFound. The data-efficient model performed as well or better than RETFound across nine public datasets and four diagnostic tasks, used 40% of the expert-annotated training data for diabetic-retinopathy grading, and the strategy extended to tuberculosis detection on chest X-rays [1]. Earlier, a self-supervised foundation model trained on 11,467 radiographic lesions improved learning of cancer imaging biomarkers, especially when downstream datasets were small, and showed associations with underlying biology [3]. Claims of generality in medical foundation models so far rest on real data: Virchow reports pan-cancer detection at 0.95 specimen-level area under the curve across nine common and seven rare cancers [2], and CROWN was pretrained in self-supervised fashion on more than 10 million real cytology image patches [6]. The conjecture is that synthetic savings are uneven: they follow the conditioning vocabulary of the generator, so the rare end of the disease distribution is where the shortcut breaks. It predicts a prevalence gradient in the synthetic benefit that existing evaluations, dominated by common tasks, cannot see.",
+      "evidence": [
+        {
+          "heading": "Synthetic pretraining cut real-data needs",
+          "text": "The data-efficient retinal model was pretrained on about one million label-conditioned synthetic images and then on only 16.7% of the 904,170 real colour fundus photographs used by RETFound. It performed as well or better than RETFound across nine public datasets and four diagnostic tasks and needed 40% of the expert-annotated training data for diabetic-retinopathy grading. The authors also built a tuberculosis classifier on chest X-ray images to support generalisability of the strategy [1]. The conditioning labels were disease labels; phenotypes outside that vocabulary were not explicit targets of the generator, which is where the hypothesis places the failure."
+        },
+        {
+          "heading": "The rare end is where the claim is untested",
+          "text": "A foundation model for computational pathology, Virchow, achieved 0.95 specimen-level area under the ROC curve for pan-cancer detection across nine common and seven rare cancers, and was also evaluated on biomarker prediction and cell identification [2]. A self-supervised model trained on 11,467 radiographic lesions yielded cancer imaging biomarker models that outperformed conventional supervised and other pretrained implementations, especially with very limited training data, and were more stable to input variations [3]. The earliest medical deep-learning landmark classified 129,450 clinical images covering 2,032 diseases against 21 board-certified dermatologists [7]. At such long tails, each rare phenotype contributes little aggregate accuracy, so a head-only synthetic gain would leave benchmark averages almost unchanged."
+        },
+        {
+          "heading": "Emergent generality has come from real data",
+          "text": "The strongest zero-shot claims for biomedical foundation models were obtained without synthetic pretraining. UCE, trained on a large corpus of real cell data, embedded 36 million cells covering more than 1,000 cell types from dozens of tissues and eight species, and displayed emergent identification of developmental lineages and embedding of species not in its training set [4]. CROWN, a cytology visual foundation model pretrained with a DINOv2-based self-supervised framework on more than 10 million real image patches without manual annotation, achieved accuracy above 95% in 48 of 202 patch-level classification evaluations [6]. Reusability studies show how fragile generality can be: ActFound, a bioactivity foundation model, could not reach its published cross-domain accuracy on antibacterial natural products, though it stayed competitive at low shot counts [5]."
+        }
+      ],
+      "limitations": [
+        "Generators conditioned on structured labels or text can compose attributes and may interpolate towards unseen rare diseases, which would weaken the head-only prediction; compositional label sets are the decisive test.",
+        "Zero transfer to rare classes could reflect very small rare-class test sets rather than model failure; matched-prevalence evaluation and larger rare-disease cohorts are required.",
+        "The savings reported in [1] compare against a single model, RETFound; architecture, augmentation and training schedule may explain part of the effect without any role for label vocabulary.",
+        "Negative transfer needs a clear baseline: small real-only models may already be weak on rare classes, so the question is whether synthetic data do better than nothing rather than worse than matched real data."
+      ],
+      "followups": [
+        "Pretrain matched generators whose conditioning vocabulary includes or excludes a set of held-out rare phenotypes and compare transfer to those phenotypes under a matched real-data budget.",
+        "Probe whether rare-class predictions rely on generator-specific textures by testing on scanners or staining protocols absent from the synthetic data.",
+        "Estimate the prevalence threshold at which synthetic pretraining stops saving real data."
+      ],
+      "data_sources": [
+        "Nine public retinal fundus datasets and four diagnostic tasks used to evaluate the synthetic-pretrained retinal model [1]",
+        "RETFound pretraining corpus: 904,170 colour fundus photographs, real-data comparator [1]",
+        "Chest X-ray tuberculosis datasets used for the second task in [1]",
+        "The Cancer Imaging Archive and TCGA pathology archives for pan-cancer and rare-cancer evaluation [2]",
+        "Radiographic lesion dataset of 11,467 lesions used in [3]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "synthetic data",
+        "medical imaging",
+        "rare disease",
+        "pretraining"
+      ],
+      "related": [
+        "MAT-41-11",
+        "MAT-41-12"
+      ]
+    },
+    {
+      "id": "MAT-41-16",
+      "refs": [
+        "C09702",
+        "X09484",
+        "C10237",
+        "X06443",
+        "T02723",
+        "C09671",
+        "T00762",
+        "X00899",
+        "K00054"
+      ],
+      "title": "Specialist foundation models beat frontier LLMs through data stores and task heads, not domain pretraining",
+      "card_short": "Data stores and task heads, not domain weights",
+      "card_text": "When a domain-specific model outscores a frontier generalist LLM on a text-mediated scientific benchmark, the lead is carried by its retrieval store, task head or privileged data, not by domain-adaptive pretraining. Match base model and wrapper, and the gap should vanish.",
+      "significance_if_true": "Many groups now train domain-specific foundation models for medicine, chemistry, materials and biology on the premise that domain pretraining is what lets them beat general-purpose models. If the advantage comes instead from retrieval stores, task heads or privileged data, specialist programmes can be rebuilt as wrappers over frontier models, benchmarks should report factorial ablations rather than leaderboard totals alone, and funders can ask which component actually purchases scientific capability. The answer also predicts which specialist models will survive the next generalist release.",
+      "conjecture": "Where a domain-specific foundation model outperforms a frontier generalist LLM on a scientific benchmark, its lead is carried by the task head, retrieval data store or privileged data, not by domain-adaptive pretraining. Holding base model and wrapper fixed should erase the gap on text-mediated tasks, leaving weight-level specialist gains only for non-text modalities or data absent from public pretraining.",
+      "summary": "Recent comparisons of specialist and generalist AI on scientific benchmarks point both ways. Two clinical AI tools built on large language models lost to three frontier general-purpose models on all three evaluations [1], yet a small specialised retrieval-augmented model beat GPT-4o on multi-paper synthesis while the same retrieval loop raised GPT-4o's own correctness by 12% [2]. Medical fine-tuning, base-model upgrades and chain of retrieval were bundled together in Med-PaLM 2 [3]; domain-adaptive pretraining improved over a general protein language model [4]; and a visual foundation model trained on routine clinical scans, paired with language models, produced reports that surpassed frontier models [6].\n\nDeep learning was promoted as automatic learning of layered representations from large data, with gains spanning drug discovery and genomics [9]. As generalist LLMs ingested the scientific literature, the question became whether a domain-specific model still needs its own pretraining or only a better wrapper. Each winning specialist bundles four changes: a newer base, a retriever or data store, an output head and privileged data. The hypothesis proposed here is that these bundles can be pulled apart: once base model and wrapper are held fixed, domain-adaptive pretraining contributes little on text-mediated benchmarks, and most of the reported advantage comes from the wrapper or from data access. A generalist-specialist split in ecology, where generalist flies expand a broad olfactory repertoire while the specialist sharpens one cue [8], hints that breadth and niche precision are separate axes. The decisive test is a factorial ablation on a shared benchmark.",
+      "evidence": [
+        {
+          "heading": "Frontier generalists beat packaged clinical specialists",
+          "text": "Vishwanath and colleagues evaluated two clinical AI tools built on large language models, OpenEvidence and UpToDate Expert AI, against three frontier general-purpose LLMs in three stages: 500 MedQA questions, 500 HealthBench items, and a real clinical query benchmark built from 100 de-identified physician queries, annotated in a randomised blinded review by 12 US clinicians (1,800 annotations). Frontier LLMs outperformed the clinical AI tools in all three evaluations, and the tools performed comparably to Google Search AI Overview on the real queries [1]. The clinical tools were purpose-built for medicine, yet lost everywhere. The comparison shows that a domain package alone does not beat a strong generalist; it does not identify which component was decisive."
+        },
+        {
+          "heading": "Wrappers and bundles, not domain weights alone, move scores",
+          "text": "OpenScholar, a specialised retrieval-augmented language model, finds passages in 45 million open-access papers and synthesises citation-backed answers. On ScholarQABench (2,967 expert-written queries; 208 long-form answers), OpenScholar-8B outperformed GPT-4o by 6.1% in correctness on a multi-paper synthesis task, while GPT-4o hallucinated citations 78-90% of the time and OpenScholar matched expert citation accuracy. The same data store, retriever and self-feedback loop raised GPT-4o's own correctness by 12%, and experts preferred OpenScholar-GPT-4o answers over expert-written ones 70% of the time, against 32% for plain GPT-4o [2]. Med-PaLM 2 reached up to 86.5% on MedQA, over 19% above its predecessor, through base-model improvements, medical fine-tuning, ensemble refinement and chain of retrieval together [3]. In both cases the active ingredient is a bundle: the wrapper on a frontier base delivered the larger gain."
+        },
+        {
+          "heading": "Domain pretraining adds value on unseen sequence grammar",
+          "text": "Domain-adaptive pretraining over a base model of the same modality does add value where the domain has its own sequence grammar. Starting from a general protein language model, ESM-DBP was built by domain-adaptive pretraining on 170,264 DNA-binding protein sequences; it gave better representations of these proteins, outperformed state-of-the-art methods on four downstream tasks and still performed well for sequences with only a few homologous sequences, with ChIP-seq supporting two predicted cases [4]. Separately, pretraining 400 single-cell foundation models on a 22.2 million-cell corpus and running 6,400 evaluations showed that performance tends to plateau at dataset sizes only a fraction of current corpora, with no clear data scaling laws [5]. The hypothesis therefore confines any genuine weight-level specialist gain to modalities with their own grammar and to regimes where homologous sequences or labels are scarce."
+        },
+        {
+          "heading": "Privileged data carries the residual specialist edge",
+          "text": "Where a specialist holds an advantage, the evidence points to privileged data. A visual foundation model trained on 5.24 million routine clinical MRI and CT volumes achieved state-of-the-art performance across clinical tasks including radiologic diagnosis and report generation; paired with open-source language models it generated reports surpassing frontier models in accuracy, clinical triage and expert preference, while frontier models underperformed on neuroimaging tasks [6]. Lightweight specialist models supplied diagnostic predictions and visually similar clinical cases as context to a generalist; the combined system exceeded both generalists and specialists across 32 medical datasets [7]. In evolutionary ecology, generalist fruit flies show a massive expansion of olfactory receptors with conditional expression and positive selection, while the specialist's long-wavelength rhodopsin gene shows selection [8]."
+        }
+      ],
+      "limitations": [
+        "Component attribution is confounded by budgets: specialist systems that win usually also bring curated corpora, task labels or extra compute, so the wrapper-on-frontier-base arm must receive the same retrieval corpus and fine-tuning budget before domain weights are declared dispensable.",
+        "The hypothesis is scoped to text-mediated benchmarks. On protein, genome or atomistic tasks the generalist is a language model with no native access to the modality, and a domain-adapted specialist such as ESM-DBP can win on representation quality; the hypothesis predicts a weight-level gain there precisely because the generalist lacks the modality's grammar.",
+        "Base-model freshness cannot be held constant across proprietary frontier checkpoints; a specialist on an older open base may lose because of scale or pretraining cutoff rather than because domain pretraining is useless, so open-base pairs are the clean test.",
+        "Benchmarks favour wrappers: MedQA-style items and multi-paper synthesis reward retrieval and citation formatting, so a generalist plus wrapper may draw level there while still trailing a specialist on prospective or experimental-design tasks.",
+        "Reporting bias runs both ways: specialist products that lose to frontier generalists, as in [1], may be published less often than specialist wins, overstating the value of domain pretraining, while negative results for domain adaptation are rarely reported."
+      ],
+      "followups": [
+        "Run a factorial ablation on a shared public domain benchmark: frontier base with specialist wrapper, specialist base with generalist wrapper, and both arms matched on retrieval corpus, output head and fine-tuning compute.",
+        "Track specialist-generalist gaps as a function of base-model generation using paired open checkpoints (the same retriever on successive open bases) to test whether the marginal gain of domain-adaptive pretraining shrinks as the base frontier advances.",
+        "Stratify benchmark items by whether the decisive evidence is private or post-cutoff versus present in common web corpora, and test whether any residual specialist edge concentrates in the first stratum.",
+        "Test the boundary prediction in non-text modalities by comparing a domain-adapted protein or atomistic model with a frontier LLM-plus-tools wrapper on matched prediction and design tasks."
+      ],
+      "data_sources": [
+        "MedQA, HealthBench and the real clinical queries (RCQ) benchmark: 500 + 500 + 100 items with clinician annotations [1]",
+        "ScholarQABench: 2,967 expert-written queries and 208 long-form answers across four domains [2]",
+        "MedQA, MedMCQA, PubMedQA and MMLU clinical topics, as used in the Med-PaLM 2 evaluations [3]",
+        "22.2 million-cell single-cell corpus used to pretrain 400 models across 6,400 evaluation experiments [5]",
+        "5.24 million routine clinical MRI and CT volumes and the 32-dataset medical suite for generalist-specialist evaluation [6,7]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "large language models",
+        "benchmark",
+        "retrieval augmentation",
+        "domain adaptation"
+      ],
+      "bridge": "Evolution, Ecology & the Living Planet: generalist-specialist trade-off",
+      "related": [
+        "MAT-41-15",
+        "MAT-41-11"
+      ]
+    },
+    {
+      "id": "MAT-41-17",
+      "refs": [
+        "M03964",
+        "X09084",
+        "X09298",
+        "X11309",
+        "H00343",
+        "X11657",
+        "X09592"
+      ],
+      "title": "Confidence of AI co-scientists ranks rediscovery, not experimental validity, of hypotheses",
+      "card_short": "Confidence marks rediscovery",
+      "card_text": "LLM co-scientists now produce hypotheses that match real mechanisms and pass review. Their self-ranked confidence may track whether a hypothesis is recoverable from the literature rather than whether it holds when finally tested.",
+      "significance_if_true": "AI co-scientists are being proposed as triage engines that rank hypotheses for costly wet-lab validation. If model confidence and cross-sample agreement measure recoverability from text rather than experimental truth, current ranking promotes rediscoveries and suppresses surprising but correct predictions. Triage would then need meaning-level uncertainty combined with a novelty measure, and the evidentiary standard for claims of AI-driven discovery would change.",
+      "conjecture": "For LLM-generated scientific hypotheses, model confidence and cross-sample agreement (low semantic entropy) track literature recoverability (rediscovery), not experimental validity among genuinely new predictions; in prospective blinded tests, top-ranked AI co-scientist hypotheses will be enriched for re-derivations of established mechanisms, while valid novel hypotheses sit at intermediate meaning-level uncertainty.",
+      "summary": "LLM-based systems now generate hypotheses that are validated experimentally. Asked an unpublished lab question about how capsid-forming phage-inducible chromosomal islands spread across bacterial species, the AI co-scientist's top-ranked hypothesis matched the experimentally confirmed mechanism of hijacking diverse phage tails; some of its five highest-ranked hypotheses opened new research avenues, and it was benchmarked against other LLMs [1]. Robin, a multi-agent system, proposed enhancing retinal pigment epithelium phagocytosis for dry age-related macular degeneration and identified ripasudil and KL001 with confirmed in vitro efficacy; a follow-up RNA sequencing analysis it proposed revealed upregulation of ABCA1 [2]. The AI Scientist generated ideas, code, experiments and manuscripts, and one manuscript passed the first round of review at a workshop with an acceptance rate of 70% [3]. In parallel, scaled-up, shaped-up models give plausible wrong answers more often on difficult questions [4], LLM confidence correlates with correctness [5], and semantic entropy detects confabulations by measuring uncertainty at the level of meaning [6]. These lines have not been joined. The new claim is that confidence ranks familiarity, not truth: because co-scientist successes so far are mechanisms resolvable from existing biology, confidence should peak on rediscoveries, while genuinely novel hypotheses lie outside the training distribution and their meaning-level uncertainty should vary independently of validity, rising for confabulation but also for correct surprises. This yields a falsifiable inverted-U between semantic entropy and validity.",
+      "evidence": [
+        {
+          "heading": "Validated AI hypotheses so far",
+          "text": "The AI co-scientist's top-ranked hypothesis for how capsid-forming phage-inducible chromosomal islands spread across bacterial species matched the mechanism the laboratories had experimentally confirmed: the islands hijack diverse phage tails to expand host range. Five highest-ranked hypotheses were critically assessed, some opened new research avenues, and the system was benchmarked against other LLMs [1]. Robin generated hypotheses, proposed experiments, interpreted results and updated hypotheses in a lab-in-the-loop cycle, nominating ripasudil and KL001 for dry age-related macular degeneration and proposing a follow-up RNA sequencing experiment that revealed ABCA1 [2]. The AI Scientist produced a manuscript that passed the first round of peer review at a workshop with a 70% acceptance rate [3]. These are existence proofs of capability, with no reported calibration of confidence against outcome."
+        },
+        {
+          "heading": "Confidence tracks correctness, errors hide in the hard tail",
+          "text": "Like human experts, LLMs were more likely to be correct when they indicated high confidence in their predictions of neuroscience results [5]. Yet the reliability of models is uneven: across model families, scaled-up and shaped-up models gave an apparently sensible but wrong answer much more often than early models, including errors on difficult questions that human supervisors frequently overlook, and pockets of variability persisted across difficulty levels [4]. Read together, these findings imply that confidence is informative mainly where questions resemble the bulk of the training distribution, which for a co-scientist means questions whose answers are already implicit in published biology."
+        },
+        {
+          "heading": "Meaning-level uncertainty and confabulation",
+          "text": "Semantic entropy replaces token-sequence uncertainty with uncertainty over meanings by sampling multiple answers and clustering them by meaning, and it detects confabulations, arbitrary and incorrect generations, across datasets and tasks without task-specific data [6]. Its target is the case where a model invents an unsupported answer. It does not separate two other cases relevant to hypothesis triage: a novel but correct hypothesis that the model states with varied wording, and a confidently and consistently stated claim that is simply wrong because it follows an entrenched prior. The inverted-U prediction rests on this distinction."
+        },
+        {
+          "heading": "AI-assisted work gravitates to the data-rich",
+          "text": "At the level of science as a whole, AI-augmented research moves towards areas richest in data, and adoption reduces the collective volume of scientific topics by 4.63% while lowering engagement among scientists by 22% [7]. An analogous pull operates inside a language model: hypotheses that closely match frequent patterns in its training text are the ones it generates with least sampling variability. The combined picture is that both human and model selection favour well-charted hypotheses, so the hypotheses that most need experimental testing are those that confidence-based ranking is least likely to prioritise."
+        }
+      ],
+      "limitations": [
+        "Validated AI co-scientist outputs are few (one matched mechanism, two compounds, one workshop-passing manuscript), so the baseline share of rediscovery versus genuine novelty is unknown.",
+        "Semantic entropy depends on sampling temperature, number of samples and prompt phrasing, and prompting stability varies with difficulty [4]; entropy estimates are comparable only under a fixed protocol.",
+        "Experimental validity is available mainly for cheap assays, so selection towards easy tests may favour rediscoveries regardless of the model; assay cost must be stratified.",
+        "Literature distance conflates novelty with implausibility; without independent expert plausibility ratings, an inverted-U could arise trivially because nonsensical hypotheses are both novel and false."
+      ],
+      "followups": [
+        "Collect several hundred co-scientist hypotheses on open questions, estimate semantic entropy and literature novelty, then run a blinded wet-lab assay stratified across the entropy range.",
+        "Compare calibration curves of semantic entropy, self-reported confidence and LLM-jury scores against assay outcomes.",
+        "Test whether prompting models to generate explicitly anti-consensus hypotheses shifts the yield of valid but novel predictions."
+      ],
+      "data_sources": [
+        "AI co-scientist ranked hypotheses for the cf-PICI question released with [1]",
+        "Robin-generated hypotheses, RNA sequencing data and assay results for ripasudil, KL001 and ABCA1 [2]",
+        "The AI Scientist generated manuscripts and software repository [3]",
+        "OpenAlex and PubMed abstracts for computing distance-to-literature novelty of each hypothesis",
+        "PubMed Central Open Access subset: retrieval corpus for literature-support scoring"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "scientific agents",
+        "large language models",
+        "hypothesis generation",
+        "calibration",
+        "semantic entropy"
+      ],
+      "bridge": "Brain, Mind & Behaviour: metacognitive confidence calibration for AI hypothesis triage",
+      "related": [
+        "MAT-41-16",
+        "MAT-41-14"
+      ]
+    },
+    {
+      "id": "MAT-41-18",
+      "refs": [
+        "X09484",
+        "X19353",
+        "X09592",
+        "H00052",
+        "R01703",
+        "E02234"
+      ],
+      "title": "Retrieval-augmented literature synthesis concentrates citations on an already-dominant core",
+      "card_short": "RAG's rich-get-richer citations",
+      "card_text": "Retrieval-augmented models now write citation-backed literature syntheses. Because retrievers favour salient, frequently cited passages, LLM-assisted reviews may over-cite an already-dominant core of papers and drop the long tail of rare but relevant evidence.",
+      "significance_if_true": "Citation-backed AI synthesis promises to help researchers cope with literature growth [1]. If retrieval concentrates citations on a dominant core, the citation record becomes a poorer census of evidence, weakening meta-research and the visibility of rare or contradictory findings. Biodiversity informatics faces the same long-tail problem when literature is too large for any context window [6]; losing rare records there is already recognised as a threat to synthesis.",
+      "conjecture": "Retrieval-augmented literature synthesis has a rich-get-richer citation bias: retrievers and embedding indexes favour frequently cited or frequently phrased passages, so LLM-generated reviews cite a narrower core of highly cited papers and recall less expert-cited long-tail evidence than expert-written reviews on the same question, with concentration growing as LLM-assisted writing spreads.",
+      "summary": "OpenScholar is a retrieval-augmented language model that answers scientific queries by identifying relevant passages from 45 million open-access papers and synthesising citation-backed responses. On ScholarQABench, 2,967 expert-written queries and 208 long-form answers across computer science, physics, neuroscience and biomedicine, the 8-billion-parameter OpenScholar-8B outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness on multi-paper synthesis; GPT-4o hallucinated citations 78-90% of the time, whereas OpenScholar achieved citation accuracy on par with human experts, and experts preferred its responses over expert-written ones 51% of the time (70% for OpenScholar-GPT-4o) against 32% for GPT-4o [1]. These evaluations score correctness and citation fidelity, not breadth of evidence. Meanwhile LLM-processed text is spreading: at least 13.5% of 2024 biomedical abstracts, up to 40% in some subcorpora [2]; AI adoption is associated with a 4.63% contraction of collective topic volume [3]; and LLM rewriting reduces writing-complexity variance by 21-50% while amplifying dominant patterns [4]. Ecology documents what happens when dominant types are favoured: intensification lowers rare-taxon diversity disproportionately [5]. The new hypothesis is that retrieval-augmented synthesis has the same signature, measurable in citation distributions and in recall of long-tail references.",
+      "evidence": [
+        {
+          "heading": "Citation-backed synthesis at scale",
+          "text": "OpenScholar identifies relevant passages from 45 million open-access papers and synthesises citation-backed answers. On ScholarQABench (2,967 expert-written queries and 208 long-form answers across computer science, physics, neuroscience and biomedicine), OpenScholar-8B outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness on a challenging multi-paper synthesis task. GPT-4o hallucinated citations 78-90% of the time, while OpenScholar reached citation accuracy on par with human experts, and human experts preferred OpenScholar-8B and OpenScholar-GPT-4o answers over expert-written ones 51% and 70% of the time, compared with 32% for GPT-4o [1]. Correctness and citation accuracy are the measured endpoints; coverage of the relevant literature is not."
+        },
+        {
+          "heading": "LLM text and narrowing focus",
+          "text": "Kobak and colleagues studied vocabulary change in more than 15 million biomedical abstracts from 2010 to 2024 and estimated that at least 13.5% of 2024 abstracts were processed with LLMs, reaching 40% for some subcorpora [2]. Hao and colleagues found that AI adoption is associated with a 4.63% shrinkage in the collective volume of topics studied and a 22% decrease in engagement among scientists, as AI-augmented work moves towards data-rich areas [3]. Sourati and colleagues showed across more than 880,000 texts that LLM polishing and rewriting reduced writing-complexity variance by 21-50% and amplified patterns associated with dominant characteristics while suppressing others [4]. LLM-based processing thus shifts text distributions toward dominant patterns in at least three independent domains."
+        },
+        {
+          "heading": "Why a retriever favours the core",
+          "text": "A retrieval system scores passages by similarity to a query and to prevalent phrasing, then synthesises from the top-ranked passages [1]. If LLM-based processing generally amplifies dominant patterns and suppresses others [4], the same tendency should act on retrieval: frequently cited, canonically worded papers are more likely to match queries and to be echoed in the synthesis, while rarely cited papers that use idiosyncratic vocabulary are retrieved less often even when they are relevant. The bias is not a property of any one model but a consequence of similarity-based selection combined with the skew of citation counts. It predicts a measurable concentration of references in LLM-assisted reviews that increases with the number of LLM-processed papers in a field [2]."
+        },
+        {
+          "heading": "Ecology's warning and biodiversity's long tail",
+          "text": "Banerjee and colleagues define microbial homogenization and report that globally the diversity of rare taxa is lower in intensively managed agricultural land than in less intensive land; intensification suppresses beneficial microorganisms, promotes pathogenic taxa and has a disproportionate impact on rare microbiota [5]. The parallel for literature synthesis is direct: average correctness can rise while the rare evidence base thins. The problem is practical already in biodiversity research, where the literature is too large and multi-layered to be placed in an LLM context window and AI agents are being built to extract species traits, relationships and occurrences from it [6]. If retrievers favour the dominant core, such extraction pipelines will under-count rare species records."
+        }
+      ],
+      "limitations": [
+        "Retrieval depends on the encoder and index rather than on citation counts directly; a retriever could surface low-cited but on-topic passages, so the bias may be weak on lexically simple questions.",
+        "Highly cited papers are often genuinely more relevant, especially on settled questions; contested questions with an expert-curated long tail are needed as the gold standard.",
+        "Exposure to RAG-written reviews is still small, so the bibliometric prediction is far ahead of current data and could be confounded by growth in paper numbers and self-citation.",
+        "Concentration indices depend on field size, paper age and reference-list length; they must be normalised against matched human-written reviews before any trend is attributed to retrieval."
+      ],
+      "followups": [
+        "Assemble expert-written systematic reviews with long reference lists and measure how many of their references OpenScholar-like systems retrieve and cite.",
+        "Test whether citation Gini and the share of references to top-cited papers rose faster after 2023 in subfields with high LLM-adoption estimates.",
+        "Compare RAG outputs under dense-similarity retrieval and under diversity- or rarity-aware retrieval on the same contested questions."
+      ],
+      "data_sources": [
+        "OpenScholar corpus and ScholarQABench: 45 million open-access papers, 2,967 queries and 208 long-form answers [1]",
+        "PubMed: more than 15 million biomedical abstracts with excess-vocabulary LLM-use estimates [2]",
+        "OpenAlex: reference lists, citation counts and topics for concentration analysis [3]",
+        "Cochrane and other published systematic reviews: gold-standard reference lists to test recall",
+        "Biodiversity literature corpora: extraction tasks for rare-species records [6]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "retrieval-augmented generation",
+        "large language models",
+        "citation analysis",
+        "literature synthesis",
+        "bibliometrics"
+      ],
+      "bridge": "Ecology: rare-taxon loss under biotic homogenization applied to citation bases",
+      "related": [
+        "MAT-41-13",
+        "MAT-41-16"
+      ]
+    }
+  ]
+}

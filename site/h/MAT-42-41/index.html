@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifold-edit stress tests predict external-validation failure of medical imaging models · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="A diagnostic imaging model can look accurate in its training hospital and fail elsewhere. Editing its low-dimensional class-association manifold along site- or scanner-like directions, without external labels, should reproduce the drop and flag the models that will fail external validation.">
+<meta property="og:title" content="Manifold-edit stress tests predict external-validation failure of medical imaging models · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-41/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-41</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Manifold-edit stress tests predict external-validation failure of medical imaging models</h1>
+      <p class="lede">A diagnostic imaging model can look accurate in its training hospital and fail elsewhere. Editing its low-dimensional class-association manifold along site- or scanner-like directions, without external labels, should reproduce the drop and flag the models that will fail external validation.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>External validation is the gate between a medical imaging model and clinical use, and many models that pass internal tests fail it. A pre-deployment test that needs no external labels, only an editable generative representation of what the model has learned, would let developers and regulators rank models by robustness before multicentre evaluation. It also joins two literatures that have run in parallel, explainability and out-of-distribution robustness, by proposing that what a model&#x27;s explanation exposes is the same geometry that breaks when site or scanner shifts.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-41</span>For diagnostic imaging classifiers, the accuracy drop produced by a counterfactual site-shift edit of the class-association manifold, a generative displacement of class-related patterns along scanner- or hospital-correlated directions, will predict the actual drop on independent external cohorts, with rank correlation above 0.6 across models trained on the same task. It will also flag models that pass internal tests.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>Medical imaging models can match specialists on the data they were trained on and deteriorate substantially when the setting differs <a class="cite" href="#ref-2" data-ref="ref-2">2</a>; predictive models often fail external validation in independent datasets, a stricter test than held-out splits of the same data <a class="cite" href="#ref-3" data-ref="ref-3">3</a>; and adult-trained radiology systems generalise poorly to neonates, with fewer than one in five commercially available models cleared for paediatric use <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Explainability has been pursued separately: class-association manifold learning decouples common decision-related patterns from individual backgrounds, represents global class-associated knowledge in a low-dimensional mapping while preserving near-perfect diagnostic accuracy, and uses the learned manifold to generate modifications on arbitrary samples <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Concept-based vision-language models add explanations too <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. What is new is to use the generative edit as a stress test rather than an explanation: if a class is partly recognised through site, scanner or acquisition cues, moving class-associated patterns along those cues should lower the score of exactly the models that depend on them, in proportion to their true external drop. This converts the interpretability toolbox into a pre-deployment robustness assay needing no external labels, only unlabelled target-domain metadata or synthetic acquisition shifts. Morphology-preserving generative brain MRI models show such edits can be realistic <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Observation: across models trained on public multi-site data such as CT-RATE <a class="cite" href="#ref-5" data-ref="ref-5">5</a> and evaluated in federated benchmarks such as MedPerf <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, edit-induced accuracy loss should rank-correlate with external loss and beat internal test accuracy as a predictor.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>External validation fails too often</span></summary><div class="ev-body"><div class="prose"><p>Models for medical tasks can match or surpass clinical experts, but performance can deteriorate substantially in settings differing from the training distribution; REMEDIS, a self-supervised representation-learning strategy tested across six imaging domains and 15 test datasets, improved in-distribution accuracy by up to 11.5% and in out-of-distribution settings needed only 1-33% of the data for retraining to match supervised models retrained on all data <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. External validation in an independent dataset is a stricter test than held-out splits, and predictive models often fail it <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Adult-trained radiograph models generalise poorly to neonates, and fewer than one in five commercially available radiology models are cleared for paediatric use <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>An editable low-dimensional decision manifold</span></summary><div class="ev-body"><div class="prose"><p>Class-association manifold learning is a generative approach that decouples common decision-related patterns from individual backgrounds, represents global class-associated knowledge in a low-dimensional mapping while preserving near-perfect diagnostic accuracy, and uses the extracted knowledge to enable AI-generated modifications on arbitrary samples <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Concept-enhanced vision-language pretraining similarly seeks human-interpretable explanations at state-of-the-art diagnostic accuracy <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. If the low-dimensional mapping is real, displacements along nuisance-correlated directions are well defined and can be applied to test a model&#x27;s reliance without new labels.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Public multi-site data make the test possible</span></summary><div class="ev-body"><div class="prose"><p>CT-RATE pairs 25,692 non-contrast 3D chest CT scans from 21,304 unique patients with radiology reports, enough to train models and stratify them by site and scanner metadata <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. MedPerf enables federated benchmarking of medical AI across large, heterogeneous multi-site datasets, which yields the external-cohort performance needed as the target <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Morphology-preserving generative models of brain MRI show that synthetic edits can remain realistic <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Together these allow edit-induced drop and external drop to be measured for the same model families.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">04</span><span>What would confirm the conjecture</span></summary><div class="ev-body"><div class="prose"><p>Train several classifiers for one finding across multi-site data, construct each model&#x27;s class-association manifold, and compute accuracy under graded counterfactual shifts along directions predictable from hospital, scanner or acquisition metadata. The hypothesis holds if the resulting drop predicts external-cohort drop with rank correlation above 0.6 and if manifold dimension beyond the disease axis is higher in models that fail externally. It is falsified if edit-induced drop is uncorrelated with external drop, or if edit effects are explained entirely by generic sensitivity to any perturbation of the input image.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Site metadata may be perfectly confounded with disease in the training set, so nuisance directions cannot be estimated; semi-synthetic shifts of intensity, resolution or contrast would be needed instead.</li><li>Generative edits can create off-manifold images that classifiers penalise for reasons unrelated to shortcuts; realism checks by radiologists or morphology-preserving models are needed.</li><li>External drop can come from prevalence or label shift rather than shortcut reliance, in which case a manifold edit will not track it.</li><li>The dimension of the class-associated manifold may partly reflect genuine disease heterogeneity such as subtypes rather than nuisance reliance.</li><li>Results on CT or chest radiographs may not transfer to pathology or retinal imaging, where acquisition varies less across centres.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does removing the top nuisance-correlated component from the manifold raise external accuracy without retraining on external labels?</li><li>How does the manifold-edit stress test compare with saliency-based checks and with REMEDIS-style self-supervised robustness training as a predictor of external failure?</li><li>Which nuisance dimensions matter most: scanner vendor, reconstruction kernel, contrast phase or patient positioning?</li><li>Can the test be run federated, with manifolds computed locally and only edit-induced drops shared?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>CT-RATE (25,692 3D chest CT scans from 21,304 patients paired with radiology reports)</span></li><li><span>MedPerf benchmark tasks (federated, multi-site medical AI evaluation)</span></li><li><span>Public external-validation cohorts for chest radiography and neuroimaging in benchmark suites of independent hospitals</span></li><li><span>Synthetic morphology-preserving brain MRI generators for controlled acquisition shifts</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Bridging the interpretability gap for medical artificial intelligence models using class-association manifold learning</span> <span class="rm">Xie R, He X, Jiang L et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-026-01676-w" rel="noopener">doi:10.1038/s41551-026-01676-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42151577/" rel="noopener">PMID 42151577</a></li><li id="ref-2"><span class="rt">Robust and data-efficient generalization of self-supervised machine learning for diagnostic imaging</span> <span class="rm">Azizi S, Culp L, Freyberg J et al. · <em>Nature biomedical engineering</em> · 2023.</span> <a href="https://doi.org/10.1038/s41551-023-01049-7" rel="noopener">doi:10.1038/s41551-023-01049-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37291435/" rel="noopener">PMID 37291435</a></li><li id="ref-3"><span class="rt">External validation improves generalizability, replicability and reproducibility in predictive models for neuroimaging</span> <span class="rm">Rosenblatt M, Foster ML, Adkinson BD et al. · <em>Nature methods</em> · 2026.</span> <a href="https://doi.org/10.1038/s41592-026-03115-9" rel="noopener">doi:10.1038/s41592-026-03115-9</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42203860/" rel="noopener">PMID 42203860</a></li><li id="ref-4"><span class="rt">Repurposing adult AI radiograph models for neonatal care through continual learning: an international multicentre study</span> <span class="rm">Rao VM, Chen E, Saenz A et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-026-01812-6" rel="noopener">doi:10.1038/s41551-026-01812-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42869977/" rel="noopener">PMID 42869977</a></li><li id="ref-5"><span class="rt">Generalist foundation models from a multimodal dataset for 3D computed tomography</span> <span class="rm">Hamamci IE, Er S, Wang C et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-025-01599-y" rel="noopener">doi:10.1038/s41551-025-01599-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41680439/" rel="noopener">PMID 41680439</a></li><li id="ref-6"><span class="rt">Federated benchmarking of medical artificial intelligence with MedPerf</span> <span class="rm">Karargyris A, Umeton R, Sheller MJ et al. · <em>Nature machine intelligence</em> · 2023.</span> <a href="https://doi.org/10.1038/s42256-023-00652-2" rel="noopener">doi:10.1038/s42256-023-00652-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38706981/" rel="noopener">PMID 38706981</a></li><li id="ref-7"><span class="rt">An explainable biomedical foundation model via large-scale concept-enhanced vision-language pretraining</span> <span class="rm">Nie Y, He S, Bie Y et al. · <em>Nature biomedical engineering</em> · 2026.</span> <a href="https://doi.org/10.1038/s41551-026-01764-x" rel="noopener">doi:10.1038/s41551-026-01764-x</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42608573/" rel="noopener">PMID 42608573</a></li><li id="ref-8"><span class="rt">Realistic morphology-preserving generative modelling of the brain</span> <span class="rm">Tudosiu PD, Pinaya WHL, Ferreira Da Costa P et al. · <em>Nature machine intelligence</em> · 2024.</span> <a href="https://doi.org/10.1038/s42256-024-00864-0" rel="noopener">doi:10.1038/s42256-024-00864-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39055051/" rel="noopener">PMID 39055051</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>medical artificial intelligence</span><span>model interpretability</span><span>external validation</span><span>shortcut learning</span><span>generative editing</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-42/index.html"><span class="no">MAT-42-42</span><span class="rt">Drug transcriptional signatures unmix into single-gene perturbation programs that predict synergy</span></a><a class="f-mat" href="../MAT-42-40/index.html"><span class="no">MAT-42-40</span><span class="rt">Transcriptional epistasis between human gene pairs is confined to genetic-interaction modules</span></a><a class="f-mat" href="../MAT-42-43/index.html"><span class="no">MAT-42-43</span><span class="rt">Paralogue buffering makes some knockdown responses intrinsically cell-line specific</span></a><a class="f-mat" href="../MAT-42-39/index.html"><span class="no">MAT-42-39</span><span class="rt">Protein half-life sets a predictable limit on transcriptome-only virtual cells</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-40/index.html"><span class="dir">← Previous</span><span class="ttl">Transcriptional epistasis between human gene pairs is confined to genetic-interaction modules</span></a>
+      <a class="next" href="../MAT-42-42/index.html"><span class="dir">Next →</span><span class="ttl">Drug transcriptional signatures unmix into single-gene perturbation programs that predict synergy</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

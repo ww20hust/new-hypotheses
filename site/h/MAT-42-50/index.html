@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaFold single-state docking misses cryptic-pocket drugs and pLDDT does not warn · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="Structure-based repurposing screens that dock libraries against one AlphaFold2 model will systematically miss drugs that bind only alternate or rarely open pockets; high pLDDT and PAE confidence will not flag these targets, whereas conformational ensembles or experimental in-cell restraints should r">
+<meta property="og:title" content="AlphaFold single-state docking misses cryptic-pocket drugs and pLDDT does not warn · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-42-50/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/machine-learning-biology/index.html">Chapter: Machine learning for biology and medicine</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-42-50</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Machine learning for biology and medicine</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>AlphaFold single-state docking misses cryptic-pocket drugs and pLDDT does not warn</h1>
+      <p class="lede">Structure-based repurposing screens that dock libraries against one AlphaFold2 model will systematically miss drugs that bind only alternate or rarely open pockets; high pLDDT and PAE confidence will not flag these targets, whereas conformational ensembles or experimental in-cell restraints should recover them.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>AlphaFold2 structures are becoming the default starting point for structure-based drug repurposing across the proteome. If negative screens are systematically wrong for targets whose pharmacology depends on conformational change (G-protein-coupled receptors, proteases, ion channels), then concluding that a target has no available drug from a single predicted structure is unsafe. The hypothesis also gives a concrete benchmark on which ensemble or restrained prediction methods can be judged by drug discovery performance rather than by backbone accuracy.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-42-50</span>Across drug targets whose bound ligands engage an alternate or rarely open pocket, docking approved-drug libraries against the single AlphaFold2 predicted conformation recovers known ligands no better than chance, whereas adding molecular-dynamics-generated alternate states or experimental in-cell crosslinking restraints restores enrichment; pLDDT and PAE do not distinguish these targets from rigid ones.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>AlphaFold2 predicts protein structures with near-atomic accuracy for many targets <a class="cite" href="#ref-1" data-ref="ref-1">1</a>, and predicted structures are widely reused as docking receptors for repurposing. Comparisons with experimental crystallographic maps show that although many predictions match closely, even very high-confidence predictions can differ globally through distortion and domain orientation and locally in backbone and side-chain conformation; the authors recommend treating them as hypotheses <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. A review focused on non-globular proteins highlights subtleties in interpreting pLDDT and PAE and argues for moving from static snapshots to conformational ensembles and alternate biologically relevant states <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. Where dynamic states have been captured, they have mattered pharmacologically: MD simulations revealed a rarely opening cryptic pocket in cannabinoid receptor CB1 that yielded peripherally restricted agonists with reduced arrestin recruitment <a class="cite" href="#ref-4" data-ref="ref-4">4</a>; ambient-temperature serial crystallography of the SARS-CoV-2 main protease showed active-site conformations relevant to repurposing <a class="cite" href="#ref-5" data-ref="ref-5">5</a>; and adding sparse in-cell photo-crosslinking distance restraints to AlphaFold2 (AlphaLink) allowed distinct conformations to be predicted <a class="cite" href="#ref-6" data-ref="ref-6">6</a>. Binding-affinity benchmarks have separately shown that data leakage can inflate deep models severely <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. The new claim combines these findings into a prediction about repurposing screens: the blind spot is systematic, target-class dependent, and invisible to confidence scores. Confirmation is an enrichment analysis stratified by the conformational change between apo and ligand-bound states.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Predictions are accurate but single-state</span></summary><div class="ev-body"><div class="prose"><p>AlphaFold2 regularly predicts protein structures with near-atomic accuracy from sequence alone, closing a 50-year gap <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Terwilliger et al. compared AlphaFold predictions directly with experimental crystallographic maps: in many cases predictions matched remarkably closely, but in others even very high-confidence predictions differed on a global scale through distortion and domain orientation and on a local scale in backbone and side-chain conformation, and they recommended treating predictions as hypotheses and checking structures experimentally <a class="cite" href="#ref-2" data-ref="ref-2">2</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Confidence metrics do not diagnose conformational states</span></summary><div class="ev-body"><div class="prose"><p>Agarwal and McShan emphasise that interpretation of AlphaFold2 models depends on subtleties of pLDDT and predicted aligned error, catalogue caveats for non-globular proteins, and argue for moving beyond rigid, static snapshots toward conformational ensembles and alternate biologically relevant states <a class="cite" href="#ref-3" data-ref="ref-3">3</a>. In binding-affinity prediction, train-test leakage between PDBbind and the Comparative Assessment of Scoring Function benchmark severely inflated deep-learning metrics; retraining top models on a leakage-free split caused benchmark performance to drop substantially <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. Both results warn that docking or affinity performance measured on one state, or on a leaky benchmark, can misrepresent real ligand recognition.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Alternate and cryptic states carry drug selectivity</span></summary><div class="ev-body"><div class="prose"><p>In CB1, a cryptic pocket identified through molecular dynamics simulations opens rarely; designed ligands occupying it were peripherally restricted and minimised arrestin recruitment <a class="cite" href="#ref-4" data-ref="ref-4">4</a>. Near-physiological-temperature serial crystallography of the SARS-CoV-2 main protease, combined with simulations of known inhibitors, revealed active-site conformations for repurposing <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. AlphaLink, an AlphaFold2 variant that incorporates experimental distance restraints, improved predictions on challenging targets using in-cell photo-leucine crosslinking and could predict distinct conformations according to the restraints supplied <a class="cite" href="#ref-6" data-ref="ref-6">6</a>.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Many approved drugs bind orthosteric sites whose apo conformation is predicted well, so the miss rate may be limited to a minority of targets.</li><li>Docking against experimental holo structures is itself imperfect, so performance differences could reflect scoring-function error rather than conformational state.</li><li>Molecular dynamics ensembles are costly and depend on force field and sampling time; an apparent rescue by ensembles might not be reproducible.</li><li>pLDDT and PAE measure confidence in one predicted state, so their failure to flag flexible pockets is expected and does not by itself say which other signal would.</li><li>Known-ligand counts per flexible target are small, and benchmarking can be distorted by ligand bias and homology leakage [7].</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>Does docking enrichment against the single AlphaFold2 conformation correlate with the apo-to-holo binding-site RMSD across a curated panel of targets with known drugs?</li><li>Do AlphaFold ensembles generated by MSA subsampling or multiple seeds recover cryptic-pocket ligands as well as MD ensembles?</li><li>Does adding in-cell crosslinking restraints (AlphaLink) restore enrichment for a protease or receptor whose active pocket is poorly predicted?</li><li>Can a structure-based repurposing screen of approved drugs recover ligands of the CB1 cryptic pocket when given the open-state ensemble but not the static model?</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Protein Data Bank: matched apo and ligand-bound target structures for defining conformational change.</span></li><li><span>PDBbind and CASF-2016 (the Comparative Assessment of Scoring Function benchmark): affinity-annotated complexes for leak-free docking enrichment tests [7].</span></li><li><span>AlphaFold Protein Structure Database: predicted structures for human targets to be scored in parallel.</span></li><li><span>AlphaLink source and in-cell crosslinking mass spectrometry datasets [6].</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Highly accurate protein structure prediction with AlphaFold</span> <span class="rm">Jumper J, Evans R, Pritzel A et al. · <em>Nature</em> · 2021.</span> <a href="https://doi.org/10.1038/s41586-021-03819-2" rel="noopener">doi:10.1038/s41586-021-03819-2</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34265844/" rel="noopener">PMID 34265844</a></li><li id="ref-2"><span class="rt">AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination</span> <span class="rm">Terwilliger TC, Liebschner D, Croll TI et al. · <em>Nature methods</em> · 2024.</span> <a href="https://doi.org/10.1038/s41592-023-02087-4" rel="noopener">doi:10.1038/s41592-023-02087-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38036854/" rel="noopener">PMID 38036854</a></li><li id="ref-3"><span class="rt">The power and pitfalls of AlphaFold2 for structure prediction beyond rigid globular proteins</span> <span class="rm">Agarwal V, McShan AC · <em>Nature chemical biology</em> · 2024.</span> <a href="https://doi.org/10.1038/s41589-024-01638-w" rel="noopener">doi:10.1038/s41589-024-01638-w</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38907110/" rel="noopener">PMID 38907110</a></li><li id="ref-4"><span class="rt">A cryptic pocket in CB1 drives peripheral and functional selectivity</span> <span class="rm">Rangari VA, O&#x27;Brien ES, Powers AS et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-08618-7" rel="noopener">doi:10.1038/s41586-025-08618-7</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40044849/" rel="noopener">PMID 40044849</a></li><li id="ref-5"><span class="rt">Near-physiological-temperature serial crystallography reveals conformations of SARS-CoV-2 main protease active site for improved drug repurposing</span> <span class="rm">Durdagi S, Dağ Ç, Dogan B et al. · <em>Structure</em> · 2021.</span> <a href="https://doi.org/10.1016/j.str.2021.07.007" rel="noopener">doi:10.1016/j.str.2021.07.007</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34403647/" rel="noopener">PMID 34403647</a></li><li id="ref-6"><span class="rt">Protein structure prediction with in-cell photo-crosslinking mass spectrometry and deep learning</span> <span class="rm">Stahl K, Graziadei A, Dau T et al. · <em>Nature biotechnology</em> · 2023.</span> <a href="https://doi.org/10.1038/s41587-023-01704-z" rel="noopener">doi:10.1038/s41587-023-01704-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36941363/" rel="noopener">PMID 36941363</a></li><li id="ref-7"><span class="rt">Resolving data bias improves generalization in binding affinity prediction</span> <span class="rm">Graber D, Stockinger P, Meyer F et al. · <em>Nature machine intelligence</em> · 2025.</span> <a href="https://doi.org/10.1038/s42256-025-01124-5" rel="noopener">doi:10.1038/s42256-025-01124-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41143208/" rel="noopener">PMID 41143208</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>protein structure prediction</span><span>drug repurposing</span><span>conformational ensembles</span><span>molecular docking</span><span>cryptic pockets</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-42-49/index.html"><span class="no">MAT-42-49</span><span class="rt">Zero-shot repurposing gains vanish where a disease label spans two mechanistic modules</span></a><a class="f-mat" href="../MAT-42-51/index.html"><span class="no">MAT-42-51</span><span class="rt">Public-benchmark gains of medical imaging foundation models track pretraining-test overlap</span></a><a class="f-mat" href="../MAT-42-52/index.html"><span class="no">MAT-42-52</span><span class="rt">LLM diagnostic agents will over-test in low-prevalence primary care</span></a><a class="f-mat" href="../MAT-42-48/index.html"><span class="no">MAT-42-48</span><span class="rt">Gut-bacterial drug handling should modify real-world repurposing signals</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-42-49/index.html"><span class="dir">← Previous</span><span class="ttl">Zero-shot repurposing gains vanish where a disease label spans two mechanistic modules</span></a>
+      <a class="next" href="../MAT-42-51/index.html"><span class="dir">Next →</span><span class="ttl">Public-benchmark gains of medical imaging foundation models track pretraining-test overlap</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

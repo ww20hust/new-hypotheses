@@ -73,71 +73,76 @@
     {
       "id": "BIO-08-11",
       "refs": [
-        "G01146",
+        "C02361",
         "C03209",
-        "X15340",
-        "X07315",
-        "K00113",
-        "K00101",
-        "K00107"
+        "C03876",
+        "C03955",
+        "C02187",
+        "C03382",
+        "C01667",
+        "C03622",
+        "C02204",
+        "C04827",
+        "X07315"
       ],
-      "title": "Arm-level polygenic-score imbalance flags which real-world emulations will diverge from trials",
-      "card_short": "A genetic check on trial emulations",
-      "card_text": "Trials emulate randomisation, but claims-data emulations do not. The between-arm difference in polygenic scores may work as a quantitative thermometer of residual confounding, with larger gaps flagging emulations likely to disagree with the randomised trial.",
-      "significance_if_true": "Regulators and payers increasingly accept external control arms and emulated trials when randomisation is infeasible. Confidence in such studies currently rests on design narrative and negative-control outcomes, neither of which is a simple pre-specifiable quantitative index. A genetic balance measure would give a computable, pre-outcome diagnostic of whether an emulation is close enough to randomisation for its estimate to be trusted, and it would tell journals and funders which emulated comparisons deserve belief without a trial.",
-      "conjecture": "In target-trial emulations and external control arms built from biobank-linked records, the standardised between-arm polygenic-score gap is a quantitative index of residual confounding: it will rank-order the size and direction of emulation–trial discrepancies, and emulations whose gap lies in the randomisation-expected range will meet estimate-agreement criteria.",
-      "summary": "Target-trial emulation applies trial design principles to observational data, but the arms remain observational: people who initiate one drug differ from those who initiate another in ways that claims and EHR data record imperfectly. A recent study took the genetic route: using FinnGen (n = 425,483) it emulated four major cardiometabolic randomised trials and showed that smaller between-arm differences in polygenic scores tracked better study design; simulations showed polygenic scores alone cannot adjust for unmeasured confounding, while Mendelian randomisation can detect likely confounders [1].\nThe proposal here is different in use: rather than adjusting for polygenic scores, it treats the arm-level score gap as a diagnostic of the study, analogous to the LD Score regression intercept that separates confounding from polygenic signal in genome-wide association studies [6]. Where the intercept is large, bias is large. The rationale comes from the one place where emulation success has been measured directly: among 32 trial emulations in claims databases, overall correlation was 0.82 but only 66% showed estimate agreement, with close emulation reaching 88% and weak emulation 50% [2]. Emulated eligibility criteria also shift estimates: in 61,094 advanced lung cancer records, broadening criteria more than doubled the eligible population and lowered the overall-survival hazard ratio by an average of 0.05 [3]. Confirmation would be that the score gap rank-orders the 32 emulation–trial discrepancies; outlier diagnostics from Mendelian randomisation [7] and federated external control designs [4] are natural extensions.",
+      "title": "Time-zero and endpoint alignment outweighs covariate balance in real-world control-arm divergence",
+      "card_short": "Align clocks and endpoints, not covariates",
+      "card_text": "Trials with a real-world control arm diverge from randomised benchmarks mainly because the arms start follow-up at different points and count outcomes differently, not because control patients are poorly matched on prognosis. Aligning time zero, endpoints and follow-up should close most of the gap.",
+      "significance_if_true": "Regulators accept single-arm trials, and real-world external control arms are now used to contextualise them, yet fewer than half of accelerated cancer-drug approvals with five years of follow-up showed benefit on survival or quality of life [6]. If most disagreement between external-control studies and randomised benchmarks comes from mis-set clocks and mismatched outcome definitions rather than residual confounding, the field has been optimising the wrong thing: matching cannot fix immortal time or an undefined progression endpoint. The hypothesis gives sponsors and regulators a short, checkable design list and implies that such comparisons could be trusted once time zero, endpoints and follow-up windows match the trial.",
+      "conjecture": "In studies pairing a single-arm trial with a real-world control arm, divergence from trial benchmarks is driven mainly by misaligned time zero and outcome ascertainment rather than residual confounding: it is largest for response and progression-free survival endpoints, scales with the gap in index date and follow-up between arms, and nears closely emulated agreement once both are aligned.",
+      "summary": "Real-world control arms now contextualise single-arm trials in oncology, and such trials supported 176 FDA-approved haematology and oncology indications in 2002–2021, 116 through accelerated approval [5]. Yet in 32 externally controlled studies in haematological cancers, 72% applied matching algorithms but only 22% applied the trial's complete eligibility criteria and 25% used identical endpoint criteria [1].\nIn 117 non-randomised studies of invasive mould infections, 112 (96%) had at least one timepoint misalignment and 83% of evaluable questions were susceptible to immortal time bias [3]; in bloodstream-infection studies, confounders were adjusted in 86% but immortal time addressed in 14% [4]. Across 32 emulated trials, estimate agreement was 88% for the 16 amenable to close emulation and 50% for the other 16; emulation differences, chance and residual confounding could not be separated [2].\nThe separable axis proposed here is temporal and operational rather than prognostic: endpoint definition and time-zero alignment. In transplant versus waitlisting, earlier registry estimates may have overestimated benefit through immortal time bias, which a clone-censor-weight emulation was designed to avoid [7], and externally controlled trials still use controls from other trials or with much longer follow-up [9,10]. Confirmation would be that endpoint mismatch and clock misalignment predict discrepancy from the randomised benchmark better than matching quality, and that restriction to overall survival in aligned arms narrows it toward the agreement of close emulation [2].",
       "evidence": [
         {
-          "heading": "Polygenic-score gaps track design quality",
-          "text": "German et al. emulated four major cardiometabolic randomised trials in FinnGen (n = 425,483). Reduced differences in polygenic scores between trial arms tracked improvement in study design. Their simulations showed that polygenic scores alone cannot fully adjust for unmeasured confounding, and that Mendelian randomisation can be used to detect likely confounders. They also proposed emulations as a platform for validating polygenic-score enrichment of trials [1]. The authors' use is a design-improvement and enrichment tool; using the gap as a pre-outcome index of emulation–trial discrepancy is a different claim."
+          "heading": "External controls: matching is common, alignment is not",
+          "text": "In a systematic review of 32 prospective studies that compared an intervention arm with a real-world control arm in haematological cancers (4,306 intervention and 10,594 control patients), 23 (72%) applied matching algorithms, yet only 7 (22%) applied the trial's complete inclusion criteria to the real-world cohort, only 4 (13%) published an analysis plan prespecifying the use of real-world data, and endpoint criteria were the same as the trial in just 8 (25%), different in 12 (38%) and undefined in 12 (38%). Twelve studies (38%) had a median follow-up difference of less than one year between arms [1]. The authors conclude that the application of eligibility criteria, endpoint definitions, follow-up and adverse-event reporting may challenge the conclusions of externally controlled studies."
         },
         {
-          "heading": "Where emulations and trials disagree",
-          "text": "Wang et al. emulated 30 completed and 2 ongoing randomised trials of medications using new-user cohorts with propensity-score matching in three US claims databases (Optum Clinformatics, MarketScan, Medicare), with protocols registered on ClinicalTrials.gov before analysis. Overall agreement was r = 0.82 (95% CI 0.64–0.91); 75% met statistical-significance agreement, 66% estimate agreement and 75% standardised-difference agreement. In a post hoc subset of 16 trials with closer emulation, r was 0.93 and 88% met estimate agreement; in the other 16, r was 0.53 and 50% met estimate agreement [2]."
+          "heading": "Timepoint misalignment dominates non-randomised comparisons",
+          "text": "Across 117 non-randomised comparative effectiveness studies of invasive mould infections published between 2003 and 2024, 112 (96%) had at least one timepoint misalignment; of 140 evaluable questions, 116 (83%) were susceptible to immortal time bias, 47 (34%) to selection bias from post-baseline eligibility and 13 (9%) to prevalent-user bias. Confounding was adjusted in 76 studies (65%), but 26 of those (34%) adjusted for post-baseline variables; only one study avoided timepoint misalignment and accounted for confounding without post-baseline variables [3]. A separate Delphi-based appraisal of 14 observational studies of carbapenem-resistant Enterobacterales bloodstream infection found confounders adjusted in 12 (86%) but immortal time bias addressed in only 2 (14%) [4]."
         },
         {
-          "heading": "Design choices shift estimates",
-          "text": "Trial Pathfinder, applied to a nationwide EHR database of 61,094 patients with advanced non-small-cell lung cancer, showed that many common eligibility criteria, including several laboratory-value exclusions, had minimal effect on trial hazard ratios; data-driven broadening of restrictive criteria more than doubled the eligible pool on average and lowered the overall-survival hazard ratio by an average of 0.05 [3]. Emulated estimates therefore depend on who is included and how time zero and exposure are defined. External control arms built with federated inverse-probability weighting across three separate cohorts of metastatic pancreatic cancer [4] inherit the same vulnerability, because the treated and control cohorts are never randomised to each other."
+          "heading": "Close emulation recovers agreement; approvals use response",
+          "text": "In 32 randomised trials emulated with new-user cohorts in three US claims databases and registered before analysis, overall agreement was r = 0.82, with 66% estimate agreement; for 16 trials allowing close emulation of design and measurement, r was 0.93 and 88% reached estimate agreement, versus r = 0.53 and 50% for the other 16 [2]. The endpoint gap matters because the single-arm trials that supported 176 FDA-approved malignant haematology and oncology indications (2002–2021) relied on response rate in 173 of 176 (98%); of the 116 accelerated approvals, 45 (38%) had fulfilled their postmarketing requirement by the end of 2021 and 10 (9%) had been withdrawn [5]. Among 129 cancer drug-indication pairs granted accelerated approval from 2013 to 2023, fewer than half of the 46 with more than five years of follow-up (20, 43%) showed clinical benefit in confirmatory trials, and 10 (22%) were withdrawn [6]."
         },
         {
-          "heading": "Intercept logic from statistical genetics",
-          "text": "LD Score regression separates confounding (cryptic relatedness, population stratification) from polygenicity by relating test statistics to linkage disequilibrium; its intercept is a summary estimate of bias [6]. MR-PRESSO, a pleiotropy-robust method, found detectable horizontal pleiotropy in over 48% of significant Mendelian-randomisation relationships, distortions of −131% to 201% in causal estimates and false positives in up to 10% of relationships, with correction possible in some but not all instances [7]. Both show that genetic data can audit a design as well as estimate an effect. UK Biobank, with about 500,000 participants, linked health records and imputed genotypes at roughly 96 million variants [5], is the substrate for computing the same audits on emulated trials."
+          "heading": "Correcting time zero shifts registry estimates",
+          "text": "A clone-censor-weight emulation of 8,011 waitlisted patients in Australia and New Zealand (2010–2021) notes that earlier studies may have overestimated transplant benefit through immortal time bias; 10-year mortality was 22.4% for low Kidney Donor Risk Index kidneys, 30.6% for high-risk kidneys and 39.1% for waitlisting [7]. An externally controlled glioblastoma trial used matched controls from other randomised trials (median overall survival 19.3 vs 16.5 months; HR 0.80) [9]; an externally controlled myeloma trial compares arms with median follow-up of 71.1 vs 117.8 months (HR 0.32 for progression-free survival) [10]. Federated weighting allows such comparisons across separate cohorts without pooling [11], and the TARGET statement asks that a target-trial protocol and estimand be mapped onto the data [8]."
         }
       ],
       "limitations": [
-        "Polygenic scores explain a small share of liability for most outcomes, so arm-level score gaps have little power to detect moderate confounding unless samples are very large or the score is unusually predictive.",
-        "A zero score gap does not imply exchangeability: confounding through care setting, prescribing preference or insurance, none of which acts through genetic liability in the emulated arms, is invisible to the index.",
-        "Biobank participants are volunteers with different record linkage and ascertainment from the administrative claims on which the original emulations ran, so the gap measured in FinnGen or UK Biobank may not represent the gap in the claims cohort.",
-        "Discrepancies between emulation and trial can arise from differences in outcome measurement or time zero rather than confounding, and a score gap will not track those.",
-        "A score gap can also arise from differences in genetic ancestry between arms rather than from confounding in the causal sense; the index must be computed within ancestry strata or with ancestry-adjusted scores."
+        "The target is externally controlled single-arm studies and non-randomised comparative effectiveness studies; two-arm target-trial emulations built entirely from routine data have different alignment failure modes, so the ranking of misalignment against covariate imbalance may not transfer to them.",
+        "Endpoint mismatch and time-zero misalignment often travel together with other design weaknesses, such as undefined analysis plans and adjustment for post-baseline variables, so their apparent dominance could reflect a general low-quality-study factor rather than a specific causal effect of alignment.",
+        "Divergence from the randomised benchmark also reflects genuine differences in case mix and care, so even a perfectly aligned external-control study may disagree with the trial for reasons that no design fix can remove.",
+        "Death records are far from complete in many low- and middle-income settings where registry controls would be most valuable, so the predicted advantage of overall survival over response and progression endpoints may be confined to countries with near-complete mortality registration.",
+        "Measured covariates are an imperfect proxy for residual confounding, so showing that misalignment predicts divergence better than measured covariate imbalance would not exclude residual confounding as a co-driver; it would only show that matching quality is not the dominant observable."
       ],
       "followups": [
-        "Pre-register the standardised arm-level polygenic-score gap in UK Biobank and FinnGen for each emulation protocol, then compare it with the corresponding randomised estimate.",
-        "Simulate emulated trials with confounding of graded strength to map how the score gap and the emulation–trial discrepancy covary.",
-        "Test whether adding the score gap to negative-control outcomes improves discrimination of discordant emulations over either alone.",
-        "Apply the diagnostic to federated external control arms, where treated and control cohorts cannot be pooled."
+        "Assemble an individual-level dataset of externally controlled studies that have a randomised benchmark, code time-zero alignment, endpoint match and follow-up difference, and compare their predictive value for log-hazard-ratio discrepancy against matching quality and standardised differences.",
+        "Within studies reporting both response or progression and overall survival for the same arms, test whether the intervention-versus-control contrast diverges more from the trial for the assessment-dependent endpoint and whether redefining the real-world endpoint at protocol-scheduled assessment times removes the divergence.",
+        "Re-run the 32-trial emulation programme after aligning time zero and endpoint definitions, and test whether estimate agreement in the weaker-emulation half rises from 50% toward the 88% seen for close emulation.",
+        "Simulate external-control studies with graded immortal time and follow-up misalignment to map how large a measured covariate imbalance would be needed to produce the same bias, giving the two mechanisms a common currency."
       ],
       "data_sources": [
-        "FinnGen (about 425,000 participants with genotypes and national health records)",
-        "UK Biobank (about 500,000 participants, linked hospital records, imputed genotypes)",
-        "ClinicalTrials.gov (emulation protocols registered before analysis)",
-        "US claims databases: Optum Clinformatics, MarketScan and Medicare",
-        "All of Us Research Program (linked EHRs with genomic data)"
+        "US claims databases used in the 32-trial emulation programme: Optum Clinformatics, MarketScan and Medicare (new-user cohorts with pharmacy and diagnostic claims)",
+        "ClinicalTrials.gov (pre-registered emulation protocols, and trial protocols defining time zero, endpoints and follow-up schedules)",
+        "FDA public accelerated-approval records (approval basis, confirmatory-trial outcomes and withdrawals)",
+        "Australia and New Zealand Dialysis and Transplant Registry (ANZDATA): 8,011 waitlisted patients, 2010–2021, with transplant and mortality records",
+        "Myeloma XI external-control cohort and the OPTIMUM trial dataset (molecularly matched external controls in high-risk multiple myeloma)"
       ],
       "approach": "dry",
       "difficulty": "medium",
       "topics": [
+        "real-world evidence",
+        "external control arms",
+        "immortal time bias",
         "target trial emulation",
-        "polygenic scores",
-        "confounding",
-        "causal inference",
-        "external control arms"
+        "endpoint ascertainment",
+        "oncology drug approval"
       ],
-      "bridge": "Statistical genetics: polygenic-score arm balance as a randomisation check",
+      "bridge": "Causal inference: time-zero alignment and clone-censor-weight emulation of trials",
       "related": [
-        "BIO-08-10",
-        "BIO-08-14"
+        "BIO-08-13",
+        "BIO-08-16"
       ]
     },
     {

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-patch proofreading decoders should suppress crosstalk errors that local decoders miss · New Hypotheses from Everyday Unpadded Research</title>
+<meta name="description" content="DNA replication stays accurate on both strands because one polymerase proofreads mismatches made by the other. On a quantum chip, each logical patch is decoded alone. A shared decoder that also reads a neighbour&#x27;s syndrome and soft readout could remove correlated crosstalk errors that local decoders">
+<meta property="og:title" content="Cross-patch proofreading decoders should suppress crosstalk errors that local decoders miss · New Hypotheses from Everyday Unpadded Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ww20hust.github.io/new-hypotheses/h/MAT-45-06/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cg fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20'/%3E%3Cpath d='M6 12h20M6 20h20'/%3E%3C/g%3E%3Crect x='13' y='14' width='7' height='4' fill='%238CA2FF'/%3E%3C/svg%3E">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../index.html" aria-label="New Hypotheses from Everyday Unpadded Research — home">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg>
+      <span class="name">New Hypotheses<small>Everyday unpadded research</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../catalog/index.html" aria-current="page">Catalog</a><a href="../../methods/index.html">Methods</a><a href="../../about/index.html">About</a></nav>
+    <span class="spacer"></span>
+    <a class="search-mini" href="../../catalog/index.html#cat-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search hypotheses<kbd>/</kbd></a>
+  </div>
+</header>
+<main id="main">
+<div class="detail-grid f-mat">
+  <aside class="rail" aria-label="On this page"><div class="sticky">
+    <span class="rlab">On this page</span>
+    <a href="#significance"><span class="rn">01</span>Significance if true</a>
+    <a href="#conjecture"><span class="rn">02</span>The conjecture</a>
+    <a href="#summary"><span class="rn">03</span>Summary</a>
+    <a href="#evidence"><span class="rn">04</span>Evidence</a>
+    <a href="#limitations"><span class="rn">05</span>Limitations</a>
+    <a href="#followups"><span class="rn">06</span>Follow-up questions</a>
+    <a href="#data"><span class="rn">07</span>Data sources</a>
+    <a href="#references"><span class="rn">08</span>References</a>
+    <div class="rail-foot"><a class="btn ghost sm" href="../../ch/matter/quantum-photonics-computing/index.html">Chapter: Quantum, photonics and condensed matter</a><a class="btn ghost sm" href="../../catalog/index.html">↑ All hypotheses</a></div>
+  </div></aside>
+  <article>
+    <header class="d-head">
+      <div class="dmeta"><span class="id">MAT-45-06</span><span class="pill field f-mat"><i class="d"></i>Matter, Computation &amp; Engineering</span><span class="pill chapter f-mat"><i class="d"></i>Quantum, photonics and condensed matter</span><span class="pill dry"><i class="d"></i>Data / computation</span><span class="pill diff"><i class="d"></i>Moderate test</span><span class="pill bridge"><i class="d"></i>Bridge</span></div>
+      <h1>Cross-patch proofreading decoders should suppress crosstalk errors that local decoders miss</h1>
+      <p class="lede">DNA replication stays accurate on both strands because one polymerase proofreads mismatches made by the other. On a quantum chip, each logical patch is decoded alone. A shared decoder that also reads a neighbour&#x27;s syndrome and soft readout could remove correlated crosstalk errors that local decoders must treat as independent noise.</p>
+    </header>
+    <section class="sig" id="significance"><span class="k">Significance if true</span><p>Correlated crosstalk, leakage and readout errors are the main threat to below-threshold scaling, and decoders are the classical layer where their signatures are still visible. If part of each patch&#x27;s &#x27;independent&#x27; error budget is crosstalk that a neighbour&#x27;s record could expose, a shared decoder recovers it for free, without more qubits or better gates. The borrowing is not metaphorical: DNA replication reaches symmetric fidelity by having one polymerase proofread mismatch errors made by the other, and a decoding architecture can be given the same division of labour.</p></section>
+    <section class="dsec" id="conjecture">
+      <div class="dsec-head"><span class="num">02</span><h2>The conjecture</h2></div>
+      <div class="stmt"><span class="k">Conjecture · MAT-45-06</span>A measurable share of residual per-cycle logical errors in multi-patch processors comes from inter-patch crosstalk whose syndrome signature is also present in a neighbouring patch. A decoder that pools syndrome histories and soft readout across patches should lower the logical error of the most error-prone patches by a factor growing with pool size, whereas per-patch decoders leave that crosstalk floor.</div>
+    </section>
+    <section class="dsec" id="summary">
+      <div class="dsec-head"><span class="num">03</span><h2>Summary</h2></div>
+      <div class="prose"><p>In yeast, DNA polymerase delta can extrinsically proofread mismatches made by itself and by polymerase epsilon, independently of its own polymerisation activity and of mismatch repair; extrinsic proofreading is remarkably efficient and balances replication fidelity between the two strands, cooperating with nucleotide selectivity and mismatch repair <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. Quantum decoders have begun to use richer records. A recurrent transformer decoder outperformed other decoders on Sycamore distance-3 and distance-5 data and kept its advantage up to distance 11 in simulation with realistic noise including crosstalk and leakage, using soft readouts and leakage information <a class="cite" href="#ref-1" data-ref="ref-1">1</a>. Willow reached below-threshold scaling of 2.14 +/- 0.02 per two units of distance with a real-time decoder averaging 63 microseconds at distance 5 <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Steane error correction disturbed data qubits less than Shor correction in a 23-ion Bacon-Shor experiment <a class="cite" href="#ref-3" data-ref="ref-3">3</a>; correlated decoding with partial syndromes can be fault-tolerant with a constant number of extraction rounds <a class="cite" href="#ref-4" data-ref="ref-4">4</a>; high-rate and colour codes pack several logical qubits per block <a class="cite" href="#ref-5" data-ref="ref-5">5,6</a>; spectator qubits already correct correlated phase errors mid-circuit <a class="cite" href="#ref-7" data-ref="ref-7">7</a>.</p>
+<p>The conjecture transfers the division of labour: patches decoded separately can each blame crosstalk on independent noise. A decoder that co-decodes several patches should improve exactly the patches adjacent to crosstalk sources, with the gain growing in pool size. The test is a reanalysis of published syndrome data with cross-patch conditioning switched on and off. The main risk is latency: 63 microseconds average latency already exceeds the 1.1 microsecond cycle <a class="cite" href="#ref-2" data-ref="ref-2">2</a>, so pooled decoding must fit a streaming budget.</p></div>
+    </section>
+    <section class="dsec" id="evidence">
+      <div class="dsec-head"><span class="num">04</span><h2>Evidence</h2></div>
+      <details class="ev" open><summary><span class="chev">+</span><span class="ev-n">01</span><span>Extrinsic proofreading in DNA replication</span></summary><div class="ev-body"><div class="prose"><p>Zhou et al. provide strong evidence that polymerase delta can extrinsically proofread mismatches made by itself and by polymerase epsilon, independently of delta&#x27;s polymerisation activity and of mismatch repair. Extrinsic proofreading across the genome is remarkably efficient; the study reports, with high accuracy, the in vivo contributions of nucleotide selectivity, proofreading and mismatch repair to replication fidelity in yeast, and shows that extrinsic proofreading improves and balances the fidelity of the two DNA strands <a class="cite" href="#ref-8" data-ref="ref-8">8</a>. The transferred principle is that a shared proofreader can act on errors generated by another unit and thereby equalise quality across units.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">02</span><span>Decoders already exploit soft, correlated information</span></summary><div class="ev-body"><div class="prose"><p>The transformer decoder of <a class="cite" href="#ref-1" data-ref="ref-1">1</a> is recurrent and learns from data; it outperformed other state-of-the-art decoders on real Sycamore distance-3 and distance-5 data and maintained its advantage on simulated data up to distance 11 including crosstalk and leakage, using soft readouts and leakage information and adapting to the experimental distribution from a limited sample budget. The Willow processor reported a suppression factor of 2.14 +/- 0.02 per two units of distance and 0.143% +/- 0.003% logical error per cycle at distance 7 <a class="cite" href="#ref-2" data-ref="ref-2">2</a>. Steane correction produced fewer errors and less disturbance than Shor correction in a 23-ion Bacon-Shor code <a class="cite" href="#ref-3" data-ref="ref-3">3</a>, and correlated decoding makes fault tolerance with a constant number of extraction rounds possible <a class="cite" href="#ref-4" data-ref="ref-4">4</a>.</p></div></div></details><details class="ev" ><summary><span class="chev">+</span><span class="ev-n">03</span><span>Why neighbours should matter</span></summary><div class="ev-body"><div class="prose"><p>Current decoders are mostly per-patch: each patch&#x27;s syndrome history is decoded to a correction. But several logical qubits already share a block in high-rate codes such as the 16-qubit, 6-logical-qubit code on neutral atoms <a class="cite" href="#ref-6" data-ref="ref-6">6</a>, and colour codes on superconducting processors use lattice surgery between patches with logical errors suppressed by 1.56(4) from distance 3 to distance 5 <a class="cite" href="#ref-5" data-ref="ref-5">5</a>. Mid-circuit spectator qubits have cancelled correlated phase errors <a class="cite" href="#ref-7" data-ref="ref-7">7</a>. A crosstalk event that flips a data qubit in patch A often leaves a detectable trace in patch B; a per-patch decoder cannot use it and attributes the error to independent noise. The prediction is a larger relative gain for patches adjacent to known crosstalk sources and a gain that grows with pool size.</p></div></div></details>
+    </section>
+    <section class="dsec" id="limitations">
+      <div class="dsec-head"><span class="num">05</span><h2>Limitations and pitfalls</h2></div>
+      <ul class="list-pit"><li>Soft readout, leakage and crosstalk features inside a single patch may already capture everything a neighbour could contribute, leaving no cross-patch signal to harvest.</li><li>Pooled decoding over many patches may exceed real-time latency budgets (63 microseconds average latency at distance 5 against a 1.1 microsecond cycle [2]), so gains might not be operable.</li><li>The analogy is imperfect: polymerase delta proofreads through a physical exonuclease acting on a mismatched terminus, whereas a decoder pool shares only classical records; errors with no syndrome trace cannot be proofread by anyone.</li><li>Crosstalk may be dominated by rare bursts, in which case conditioning on a burst flag rather than cross-patch decoding is the appropriate remedy.</li></ul>
+    </section>
+    <section class="dsec" id="followups">
+      <div class="dsec-head"><span class="num">06</span><h2>Follow-up questions</h2></div>
+      <ol class="list-fu"><li>From published Sycamore distance-5 syndrome data, identify readout or leakage events in one patch and test whether a neighbour&#x27;s soft information predicts concurrent errors.</li><li>Benchmark a multi-patch transformer decoder against single-patch decoders on simulated crosstalk noise at matched latency.</li><li>Measure per-patch logical error of the most error-prone patch as a function of pool size under a streaming latency constraint.</li></ol>
+    </section>
+    <section class="dsec" id="data">
+      <div class="dsec-head"><span class="num">07</span><h2>Data sources</h2></div>
+      <ul class="datas"><li><span>Zenodo: Google Quantum AI Sycamore surface-code syndrome and detection-event data used for the transformer decoder in [1].</span></li><li><span>Zenodo: Google Quantum AI Willow surface-code and repetition-code memory dataset [2] (detection events, leakage flags, soft readout).</span></li><li><span>Published syndrome and reconstruction datasets from the colour-code and lattice-surgery experiments of [5].</span></li></ul>
+    </section>
+    <section class="dsec" id="references">
+      <div class="dsec-head"><span class="num">08</span><h2>References</h2></div>
+      <ol class="refs"><li id="ref-1"><span class="rt">Learning high-accuracy error decoding for quantum processors</span> <span class="rm">Bausch J, Senior AW, Heras FJH et al. · <em>Nature</em> · 2024.</span> <a href="https://doi.org/10.1038/s41586-024-08148-8" rel="noopener">doi:10.1038/s41586-024-08148-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39567694/" rel="noopener">PMID 39567694</a></li><li id="ref-2"><span class="rt">Quantum error correction below the surface code threshold</span> <span class="rm"> · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-024-08449-y" rel="noopener">doi:10.1038/s41586-024-08449-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39653125/" rel="noopener">PMID 39653125</a></li><li id="ref-3"><span class="rt">Comparing Shor and Steane error correction using the Bacon-Shor code</span> <span class="rm">Huang S, Brown KR, Cetina M · <em>Science advances</em> · 2024.</span> <a href="https://doi.org/10.1126/sciadv.adp2008" rel="noopener">doi:10.1126/sciadv.adp2008</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39504382/" rel="noopener">PMID 39504382</a></li><li id="ref-4"><span class="rt">Low-overhead transversal fault tolerance for universal quantum computation</span> <span class="rm">Zhou H, Zhao C, Cain M et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09543-5" rel="noopener">doi:10.1038/s41586-025-09543-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40993394/" rel="noopener">PMID 40993394</a></li><li id="ref-5"><span class="rt">Scaling and logic in the colour code on a superconducting quantum processor</span> <span class="rm">Lacroix N, Bourassa A, Heras FJH et al. · <em>Nature</em> · 2025.</span> <a href="https://doi.org/10.1038/s41586-025-09061-4" rel="noopener">doi:10.1038/s41586-025-09061-4</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40418964/" rel="noopener">PMID 40418964</a></li><li id="ref-6"><span class="rt">A fault-tolerant neutral-atom architecture for universal quantum computation</span> <span class="rm">Bluvstein D, Geim AA, Li SH et al. · <em>Nature</em> · 2026.</span> <a href="https://doi.org/10.1038/s41586-025-09848-5" rel="noopener">doi:10.1038/s41586-025-09848-5</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41214350/" rel="noopener">PMID 41214350</a></li><li id="ref-7"><span class="rt">Mid-circuit correction of correlated phase errors using an array of spectator qubits</span> <span class="rm">Singh K, Bradley CE, Anand S et al. · <em>Science</em> · 2023.</span> <a href="https://doi.org/10.1126/science.ade5337" rel="noopener">doi:10.1126/science.ade5337</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37228222/" rel="noopener">PMID 37228222</a></li><li id="ref-8"><span class="rt">How asymmetric DNA replication achieves symmetrical fidelity</span> <span class="rm">Zhou ZX, Lujan SA, Burkholder AB et al. · <em>Nature structural &amp; molecular biology</em> · 2021.</span> <a href="https://doi.org/10.1038/s41594-021-00691-6" rel="noopener">doi:10.1038/s41594-021-00691-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34887558/" rel="noopener">PMID 34887558</a></li></ol>
+    </section>
+    <section class="dsec" id="topics">
+      <div class="dsec-head"><span class="num">09</span><h2>Topics</h2></div>
+      <div class="topics-list"><span>Cross-field bridge</span><span>quantum error correction</span><span>decoders</span><span>crosstalk</span><span>surface code</span><span>machine learning</span></div>
+    </section>
+    <div class="related"><h3>Related hypotheses</h3><div class="rlist"><a class="f-mat" href="../MAT-45-07/index.html"><span class="no">MAT-45-07</span><span class="rt">Error-driven recalibration carries a hidden memory of errors, leaving residual bias</span></a><a class="f-mat" href="../MAT-45-05/index.html"><span class="no">MAT-45-05</span><span class="rt">Millisecond Majorana parity lifetimes reflect charging-energy blockade, not topological protection</span></a><a class="f-mat" href="../MAT-45-08/index.html"><span class="no">MAT-45-08</span><span class="rt">Entanglement shields analog quantum simulations from coherent error but not from noise</span></a><a class="f-mat" href="../MAT-45-04/index.html"><span class="no">MAT-45-04</span><span class="rt">Magic concentrated above the stabilizer-code transition may be logical and harvestable</span></a></div></div>
+    <div class="pn">
+      <a href="../MAT-45-05/index.html"><span class="dir">← Previous</span><span class="ttl">Millisecond Majorana parity lifetimes reflect charging-energy blockade, not topological protection</span></a>
+      <a class="next" href="../MAT-45-07/index.html"><span class="dir">Next →</span><span class="ttl">Error-driven recalibration carries a hidden memory of errors, leaving residual bias</span></a>
+    </div>
+    <div class="to-top"><a href="#main">↑ Back to top</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="inner">
+    <div>
+      <div class="brandline"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/><path d="M9.4 2.2v23.6" opacity=".35"/></g><rect x="12.2" y="12.2" width="9.4" height="3.8" fill="currentColor" opacity=".9"/></svg><span>New Hypotheses from Everyday Unpadded Research</span></div>
+      <p>2,600 grounded conjectures across 5 fields and 50 chapters, distilled from five years of Nature, Science, Cell and the major medical journals — and from the older literature they stand on.</p>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <ul>
+        <li><a href="../../catalog/index.html">All hypotheses</a></li>
+        <li><a href="../../catalog/index.html?bridge=yes">Cross-field bridges</a></li>
+        <li><a href="../../methods/index.html">How the catalog was built</a></li>
+        <li><a href="../../about/index.html">About &amp; disclosure</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <p>2021–2026 research articles from Nature and the Nature journals, Science and the Science journals, Cell and the Cell journals, NEJM, The Lancet and JAMA and their specialty titles — together with highly cited pre-2021 classics.</p>
+      <p style="font-size:.8rem;opacity:.85">Text and data mining via NCBI PubMed and Europe PMC. Hypothesis text © 2026, licensed CC BY 4.0.</p>
+    </div>
+  </div>
+  <div class="legal"><div class="inner"><span>© 2026 New Hypotheses from Everyday Unpadded Research</span><span>Built 2026-12-19</span></div></div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

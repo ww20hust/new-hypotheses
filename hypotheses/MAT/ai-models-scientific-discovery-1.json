@@ -1,0 +1,569 @@
+{
+  "chapter": "ai-models-scientific-discovery",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "MAT-41-01",
+      "refs": [
+        "T02464",
+        "X12372",
+        "X12373",
+        "X07165",
+        "X08230",
+        "T02506",
+        "X09225"
+      ],
+      "title": "Rarity in a cross-potential embedding space predicts which stable crystals autonomous labs fail to make",
+      "card_short": "Embedding rarity predicts synthesis failure",
+      "card_text": "Independently trained machine-learning interatomic potentials converge on a shared geometry of atomic environments. The density of a candidate crystal in that consensus space, not its energy above the hull, may predict whether an autonomous laboratory can actually synthesise it.",
+      "significance_if_true": "Computational screening now proposes millions of thermodynamically stable crystals, but only a small fraction are ever made, and autonomous laboratories still fail on a sizeable minority of their targets. If a cross-model, ground-truth-free embedding signal identified unsynthesizable candidates before any experiment, synthesizability would become a pre-screenable property rather than a post hoc explanation. It would also give heterogeneous laboratories a shared coordinate system for pooling failures, and would show that atomistic foundation models learn something about chemical reality that energies alone do not capture.",
+      "conjecture": "Crystal candidates whose atomic environments lie in low-density regions of the consensus latent space shared by independently trained interatomic potentials fail in autonomous solid-state synthesis disproportionately often. Among A-Lab targets matched for stability, this rarity should separate realised compounds from failures about as well as energy above hull, and adding it to acquisition should raise hit rate.",
+      "summary": "What is known. Large graph-network screens place 2.2 million crystals below the convex hull, with 736 already realised experimentally [3], and an autonomous laboratory realised 41 of 58 targets drawn from such screens over 17 days, learning from its failures [2]. Independently, an analysis of seven foundation interatomic potentials, spanning equivariant, non-equivariant, conservative and non-conservative architectures, found that their latent spaces share a consistent geometry of atomic environments: projected onto atomic anchors the spaces align, and deviation from the consensus marks atypical structures and signals physical prediction failures [1].\n\nWhat is new. That deviation has so far been used only to flag failed energy or force predictions. Here it becomes a hypothesis about experimental reality: whether a crystal can be made may be a statement about how far its local structural motif lies from the chemistry the field has collectively sampled. Potentials trained on different data, including one with explicit polarizable long-range physics [4], should agree on which environments are well trodden, and the fact that potentials learn bond-dissociation energies without labels, reshaping these representations when given hybrid data, shows the embeddings carry chemically meaningful local information [5].\n\nConfirming observation. Using released potentials [1,6], compute consensus-space density for the 58 A-Lab targets and for the stable screen [3]. The hypothesis holds if consensus rarity predicts the documented failures after matching on stability and composition, and adds predictive value to a thermodynamic baseline [7]. It fails if failures are predicted only by precursor or reaction variables.",
+      "evidence": [
+        {
+          "heading": "Shared geometry across seven interatomic potentials",
+          "text": "Li and Walsh compared seven foundation machine-learning interatomic potentials of equivariant, non-equivariant, conservative and non-conservative designs. Projecting embeddings relative to atomic anchors unified their latent spaces while preserving chemical periodicity and structural invariants, and deviation from this consensus gave a ground-truth-free measure of atypical structures that signalled physical prediction failures [1]. The alignment arose without shared training data or common supervision, implying that capable potentials converge on a common statistical description of chemical environments."
+        },
+        {
+          "heading": "Two in three autonomous targets realised, failures documented",
+          "text": "The A-Lab planned solid-state recipes for 58 targets drawn from ab initio phase-stability data, proposed recipes with language models trained on the literature and refined them by active learning; over 17 days it realised 41 novel compounds. The authors report that analysis of the failed syntheses yielded actionable suggestions for improving screening and synthesis design, but those failures were diagnosed only after the experiments [2]. A parallel graph-network screen reached 2.2 million structures below the hull, of which 736 have been independently realised experimentally [3]."
+        },
+        {
+          "heading": "Long-range physics and emergent bond knowledge",
+          "text": "Newer potentials encode physics that plain message passing misses: a foundation potential with polarizable long-range interactions, trained across the periodic table up to plutonium, reproduces ionic diffusivity in solid-state electrolytes and reactive dynamics at electrode-electrolyte interfaces [4]. An E(3)-equivariant potential trained only on stable molecules recovers bond-dissociation energies that agree quantitatively with literature values, and hybrid organic-inorganic training reshapes those bond representations and improves transition-state energy predictions [5]. Such shared physical content is what makes a consensus embedding space plausible as a synthesizability coordinate."
+        },
+        {
+          "heading": "Unified design space and automated reproducibility",
+          "text": "A unified framework for E(3)-equivariant atom-centred potentials compared in-domain accuracy with smooth extrapolation very far from training data, and showed that a much simpler body-ordered architecture, BOTnet, retains accuracy on benchmarks [6]. The automated loop is also a source of high-quality data: a closed-loop perovskite platform combining active learning with Bayesian optimisation achieved efficiency reproducibility nearly five times that of manual fabrication [7]."
+        }
+      ],
+      "limitations": [
+        "The 58-target A-Lab set is small and its 17 failures are heterogeneous; a rarity signal could track composition class rather than synthesis difficulty per se.",
+        "Consensus-space deviation is defined for atomic environments, whereas A-Lab failures were attributed partly to reaction conditions and precursor chemistry that no static structure embedding encodes.",
+        "Potentials trained on similar density-functional datasets may agree because they share training bias, in which case consensus rarity would merely be a proxy for distance from the Materials Project distribution.",
+        "Targets were drawn from the same computed hull that anchors many of the potentials, so circularity could inflate agreement between embedding rarity and stability."
+      ],
+      "followups": [
+        "Compute consensus-space density for all 58 A-Lab targets with publicly released potentials and test whether it separates the 41 realised compounds from the 17 failures at matched energy above hull.",
+        "Prospectively add consensus-space density to the acquisition function of an active-learning synthesis campaign and compare realised fraction with a thermodynamics-only baseline.",
+        "Test whether the same rarity score ranks the 736 experimentally realised GNoME crystals above the 2.2 million unrealised ones."
+      ],
+      "data_sources": [
+        "A-Lab synthesis records: targets, recipes, characterisation and failed outcomes for the 58 solid-state targets (supplementary data of the paper).",
+        "Materials Project and GNoME convex-hull datasets: computed stability and structures for the 2.2 million crystals below hull and the 736 realised ones.",
+        "Released foundation MLIP checkpoints and embeddings (for example MACE, NequIP, Allegro, CHGNet) for computing consensus-space density.",
+        "SPICE2 dataset of molecular structures and energies used to probe emergent bond representations."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "autonomous laboratory",
+        "interatomic potentials",
+        "materials discovery",
+        "foundation models"
+      ]
+    },
+    {
+      "id": "MAT-41-02",
+      "refs": [
+        "X09086",
+        "X09084",
+        "X09298",
+        "I02218",
+        "X11657",
+        "X11309",
+        "H00209",
+        "X09592"
+      ],
+      "title": "LLM discovery agents converge on low-entropy hypotheses; semantic entropy marks the novel minority",
+      "card_short": "Semantic entropy marks novel hypotheses",
+      "card_text": "Multi-agent LLM systems generate, critique and tournament-rank scientific hypotheses before any experiment. Across replicate runs on the same objective, high semantic entropy - disagreement in meaning - should flag the genuinely new minority, and plausibility-driven critique should steadily reduce it.",
+      "significance_if_true": "AI discovery systems now propose hypotheses that are tested in vitro and can autonomously draft manuscripts. Their stated goal is novelty, yet plausibility-based self-critique rewards ideas the literature already supports. If the degree of agreement across independent runs of an agent is a usable novelty meter, the field gains an inexpensive, model-agnostic audit for whether test-time compute is producing new science or optimised consensus, and a way to pick machine-generated hypotheses worth an experiment.",
+      "conjecture": "Across replicate runs of a multi-agent discovery system on a fixed objective, a hypothesis's semantic entropy predicts whether it is absent from the training literature: high between-run entropy marks the genuinely new minority, which has a lower experimental validation rate, while tournament self-critique and test-time compute selectively reduce semantic entropy and corpus distance as plausibility scores rise.",
+      "summary": "Multi-agent systems for discovery now sit inside real validation loops. Co-Scientist generates, critiques and refines hypotheses through a tournament evolution process and, with more test-time compute, produces higher-scoring hypotheses; it helped identify drug-repurposing candidates and synergistic combinations for acute myeloid leukaemia that were validated in vitro [1]. Robin linked literature and data-analysis agents, proposed that enhancing retinal pigment epithelium phagocytosis could treat dry age-related macular degeneration, and confirmed in vitro efficacy for ripasudil and KL001 [2]. The AI Scientist runs the whole cycle including its own peer review, and one generated manuscript passed the first round of review at a workshop whose acceptance rate was 70% [3]. Assessments in vaccinology judge such output on accuracy, logic and creativity [4].\n\nAll these systems rank hypotheses by plausibility as judged by the models themselves. Yet semantic entropy, which measures uncertainty at the level of meaning rather than wording, was built to detect confabulation in language models [5], and larger, more instructable models tend to give apparently sensible but wrong answers more often on items where human supervisors overlook errors [6]. A generator rewarded for plausibility may therefore optimise for the centre of the published literature. This matters at field scale: LLM-modified text has grown to up to 22% of computer-science papers [7], and AI-augmented research has been associated with a 4.63% contraction in the volume of topics studied and a 22% fall in scientists' engagement with one another [8].\n\nThe new claim is that agreement across replicate generations is informative in the opposite direction from usual self-consistency: low semantic entropy across independent runs indicates an idea recoverable from the literature, and high entropy flags candidate discoveries. The confirming experiment is to run a fixed discovery system many times on the same objectives, cluster hypotheses by bidirectional entailment, and relate entropy to corpus distance, expert novelty ratings and experimental hit rate.",
+      "evidence": [
+        {
+          "heading": "Tournament critics rank hypotheses by plausibility",
+          "text": "Co-Scientist, built on Gemini, is a multi-agent system in which agents continuously generate, critique and refine hypotheses through a tournament evolution process; extended test-time compute gives continued gains in automated hypothesis-quality scores, and the system proposed acute myeloid leukaemia repurposing candidates and synergistic combinations validated in vitro [1]. Robin, a literature-plus-data-analysis multi-agent system, identified ripasudil and KL001 as in vitro active for dry age-related macular degeneration and proposed ABCA1 upregulation as the mechanism [2]. Both systems evaluate and rank candidates internally before any experiment is run."
+        },
+        {
+          "heading": "Meaning-level uncertainty detects confabulation",
+          "text": "Semantic entropy estimates uncertainty over meanings rather than token sequences: answers are sampled under different phrasings, clustered by bidirectional entailment, and the entropy of the meaning distribution flags arbitrary, incorrect generations. The method requires no task-specific data and generalises to tasks not seen in development [5]. Larger, more instructable models are also more likely to return an apparently sensible wrong answer on difficult items whose errors human supervisors frequently overlook, even as stability to phrasing improves [6]."
+        },
+        {
+          "heading": "Automation, publishing pressure and narrowing topics",
+          "text": "The AI Scientist creates ideas, writes code, runs experiments, writes the manuscript and performs its own peer review; its authors warn of taxing review systems and adding noise to the literature [3]. LLM modification of text is already estimated at up to 22% of computer-science papers versus up to 9% in the Nature portfolio [7]. Across 41.3 million papers, AI-augmented researchers publish and are cited more, yet collective coverage of topics fell by 4.63% and engagement between scientists by 22% as work moved to data-rich areas [8]. In systems vaccinology, LLM hypothesis generation is evaluated case by case for accuracy, logic and creativity [4]."
+        }
+      ],
+      "limitations": [
+        "Semantic entropy may simply track the ambiguity of an objective; poorly posed questions produce high-entropy hypotheses that are novel only in wording.",
+        "Tournament scoring could favour true novelty when critics are diverse; the hypothesis assumes critics share the generator's training prior.",
+        "Repeated runs of low-temperature or deterministic systems may show near-zero entropy for every hypothesis, decoupling the measure from novelty.",
+        "Validation in the published systems used one assay and one laboratory, so a lower hit rate for high-entropy hypotheses could reflect assay mismatch rather than genuine novelty."
+      ],
+      "followups": [
+        "Run a published discovery system, or an open reimplementation of its tournament, ten or more times on matched objectives and compute between-run semantic entropy for every hypothesis.",
+        "Stratify hypotheses by nearest-neighbour similarity to PubMed abstracts and test whether high semantic entropy predicts low corpus similarity at matched critic score.",
+        "Take the top-decile and bottom-decile entropy hypotheses to a blinded in vitro assay and compare hit rates and expert novelty ratings.",
+        "Vary the diversity of critic prompts or models and test whether entropy collapse under tournament selection is reduced."
+      ],
+      "data_sources": [
+        "Released hypotheses and run logs from AI-scientist systems where available; otherwise regenerate with open-weight models on the same objectives (for example AML repurposing, dry AMD).",
+        "PubMed and OpenAlex abstract corpora as the reference distribution for nearest-neighbour corpus distance.",
+        "arXiv and bioRxiv corpora for estimating LLM-modified text prevalence.",
+        "Automated hypothesis-quality scores released with Co-Scientist or similar systems."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "large language models",
+        "scientific agents",
+        "novelty",
+        "evaluation"
+      ],
+      "related": [
+        "MAT-41-09",
+        "MAT-41-07"
+      ]
+    },
+    {
+      "id": "MAT-41-03",
+      "refs": [
+        "X11541",
+        "H00209",
+        "X09298",
+        "X12372",
+        "X09571",
+        "H00572",
+        "R01703"
+      ],
+      "title": "Training scientific foundation models on AI-written text erases negative and exceptional findings first",
+      "card_short": "Model collapse erases negative results first",
+      "card_text": "Generative models trained on their own output lose the tails of their training distribution. In science the thinnest tails are failed experiments, null results and rare exceptions - exactly the knowledge that makes an AI colleague useful. These should vanish first as scientific corpora absorb LLM text.",
+      "significance_if_true": "Scientific AI is trained on the published record and increasingly on text that other models wrote or edited. If the rare, inconvenient parts of the record degrade first under recursive training, the models that plan experiments and summarise evidence will become more confidently conventional and less able to warn about exceptions. Detecting which kinds of knowledge collapse first matters for database curation, for journal policy on AI-written text, and for whether autonomous publishing pipelines can be allowed to feed the literature they learn from.",
+      "conjecture": "When scientific language models are retrained on corpora that increasingly contain model-generated text, recall of low-frequency facts - failed syntheses, null results, anomalies and exceptions - declines faster across generations than accuracy on well-represented positive findings. The decline scales with initial fact frequency and is accelerated, per unit of generated text, by autonomous manuscript pipelines.",
+      "summary": "Recursive training on model-generated data produces model collapse: indiscriminate use of generated content causes irreversible defects in which the tails of the original distribution disappear, shown in language models, variational autoencoders and Gaussian mixture models [1]. Scientific publishing is moving in that direction. LLM-modified content is estimated from word-frequency shifts to have reached up to 22% of computer-science papers and up to 9% in the Nature portfolio between 2020 and 2024 [2], and end-to-end systems can now generate ideas, code, manuscripts and their own peer review [3].\n\nPublished science also has strong incentives to omit its own tails. Self-driving laboratories select hits and move on, even when failed syntheses are the most instructive records they produce [4]. Model-based discovery systems that mine literature-trained knowledge can recover new reaction methodologies absent from their training data [5], but that capacity depends on the rare and unusual being represented. Models tuned to predict what experts find accessible outperform content-only models, and the hypotheses they produce when steered away from the crowd are called alien because they fall outside the paths the field actively pursues [6].\n\nThe conjecture is that scientific knowledge has a tail structure analogous to what ecology calls rare taxa: in intensively managed soils, rare microbial taxa are the first and most severe casualties of homogenisation [7]. If the analogy is mechanistic rather than merely rhetorical, the loss should be measurable as a frequency-dependent decline in recall of negative and exceptional facts across successive synthetic-data generations, before any loss of head performance on standard benchmarks. Confirmation would come from a controlled retraining experiment that varies only the proportion and style of generated scientific text, and from longitudinal audits of fact-level recall over model generations.",
+      "evidence": [
+        {
+          "heading": "Tail loss under recursive training",
+          "text": "Shumailov and colleagues found that training generative models on data produced by previous generations causes irreversible defects: tails of the original content distribution disappear, whether the model is a large language model, a variational autoencoder or a Gaussian mixture. They argue the effect must be taken seriously as models contribute more of the text found online, and that data on genuine human interactions becomes more valuable as generated content spreads [1]. The mechanism is a frequency-dependent bias: rare outcomes are under-sampled in generated data and progressively forgotten."
+        },
+        {
+          "heading": "LLM text and autonomous manuscripts enter science",
+          "text": "Across 1,121,912 preprints and papers from January 2020 to September 2024, estimated LLM modification of text rose steadily, reaching up to 22% in computer science and up to 9% in mathematics and the Nature portfolio, with higher estimates in crowded research areas and shorter papers [2]. The AI Scientist now produces a complete manuscript and its own peer review, its authors noting risks of added noise in the literature [3]. Such pipelines could deposit large volumes of conventional, model-preferred phrasing into the corpora of the next generation."
+        },
+        {
+          "heading": "Failed results and alien hypotheses are the fragile tail",
+          "text": "The A-Lab's 58-target autonomous synthesis campaign realised 41 compounds; its authors report that analysis of the failed syntheses provided direct and actionable suggestions for improving screening and synthesis design [4]. MOSAIC, built from 2,498 specialised chemical experts, reached a 71% experimental success rate and found new reaction methodologies absent from its training data [5]. Human-aware models that incorporate what experts find accessible predict future discoveries up to 400% better than content-only models and can generate alien hypotheses that avoid the crowd [6]. In soils under intensive agriculture, rare microbial taxa decline most and functional homogenisation follows [7]."
+        }
+      ],
+      "limitations": [
+        "Published literature already under-reports negative results and failures, so the tail may be more depleted than any retraining experiment assumes, confining the effect to narrow exceptions.",
+        "Careful curation, up-weighting of rare facts or retrieval from primary databases could offset the collapse, making it an artefact of careless pipelines rather than an intrinsic tendency.",
+        "Word-frequency estimates of LLM modification are indirect and could mis-estimate the fraction of genuinely model-generated scientific claims.",
+        "The ecological analogy is only a heuristic: model collapse arises from resampling bias, whereas rare-taxa loss reflects competition, so predicted orderings may differ."
+      ],
+      "followups": [
+        "Fine-tune matched open-weight models on pre-2022 abstracts containing 0, 10, 30 and 60% synthetic abstracts and measure recall of a hand-verified set of negative and exceptional findings.",
+        "Test whether retrieval from primary databases such as failed-synthesis logs or trial registries restores tail recall.",
+        "Compare tail recall for models trained on papers plus supplementary failed-experiment records against models trained on main text alone.",
+        "Audit successive generations of a recurring public scientific model for frequency-stratified recall of facts from unusually rare conditions."
+      ],
+      "data_sources": [
+        "arXiv, bioRxiv and PubMed/PMC corpora: pre-2022 versus post-2022 windows for simulating recursive training.",
+        "Failed-synthesis records and negative results from autonomous laboratories (A-Lab supplementary data; failed-reaction datasets).",
+        "ClinicalTrials.gov and trial-registration results: registered negative and null results as a tail set.",
+        "Retraction Watch database for facts that were later corrected.",
+        "MOSAIC and related reaction-outcome datasets for rare reaction classes."
+      ],
+      "approach": "dry",
+      "difficulty": "high",
+      "topics": [
+        "AI for science",
+        "model collapse",
+        "foundation models",
+        "reproducibility",
+        "research integrity"
+      ],
+      "bridge": "Ecology: loss of rare taxa under agricultural intensification, applied to AI training data",
+      "related": [
+        "MAT-41-02"
+      ]
+    },
+    {
+      "id": "MAT-41-04",
+      "refs": [
+        "X25312",
+        "X12826",
+        "X11048",
+        "X10379",
+        "X19531",
+        "X09371",
+        "K00061"
+      ],
+      "title": "Skill gains of ML weather foundation models are bounded by the observations in their reanalysis",
+      "card_short": "ML weather skill bounded by reanalysis data",
+      "card_text": "Machine-learning weather and Earth-system models train and are verified on reanalyses that are best constrained where observations are dense. Their advantage over physics-based forecasts should therefore shrink in sparse regions and pre-satellite decades - a testable limit on claims of a universal emulator.",
+      "significance_if_true": "Forecasts from models such as GraphCast, Pangu-Weather, GenCast and Aurora beat operational physics-based systems on standard targets and cost orders of magnitude less to run. Public agencies and low-income countries are beginning to rely on them. If their edge partly reflects the way reanalyses are produced - by assimilating observations with the same physical models they are said to surpass - then the edge will be weakest precisely where forecasts matter most: data-poor oceans, polar regions and the pre-satellite past. Knowing the boundary tells builders where hybrid physics-ML systems are still needed.",
+      "conjecture": "The skill advantage of machine-learning weather and Earth-system foundation models over physics-based prediction is bounded by the observational constraint of their training reanalysis. At fixed architecture and lead time, the advantage should shrink as assimilated observation density falls: smaller in Southern Hemisphere extratropical oceans and pre-satellite decades than over Northern Hemisphere land in the satellite era.",
+      "summary": "Data-driven forecasting has moved from parity to reported superiority. GraphCast, trained directly on reanalysis, predicts hundreds of variables for 10 days at 0.25 degrees in under a minute and outperformed the most accurate operational deterministic systems on 90% of 1,380 verification targets [1]. Pangu-Weather, trained on 39 years of global data, obtained stronger deterministic results on reanalysis in all tested variables than the ECMWF operational system [2]. GenCast generated 15-day ensembles in 8 minutes and showed greater skill than ENS on 97.2% of 1,320 targets [3]. Aurora, trained on more than one million hours of geophysical data, reported operational-beating forecasts for air quality, ocean waves, tropical cyclones and high-resolution weather [4]; ArchesWeatherGen, trained on ERA5, surpassed IFS ENS on WeatherBench headline variables [5]; and an aerosol forecasting system trained on 42 years of aerosol reanalysis improved on the Copernicus atmosphere service and regional dust models [6].\n\nThese models learn a one-step map from analysis to the next analysis. Reanalyses are not direct measurements: they are produced by data assimilation, which is strongly constrained where radiosondes, aircraft and satellite data are plentiful and much weaker over Southern Hemisphere oceans, the polar regions and before satellite coverage. Verification against the reanalysis, or against analyses initialised from it, therefore rewards emulation of the analysis system, including its observational blind spots. Planetary-boundary science defines Earth-system variables by regional heterogeneity and cross-scale interactions [7], which assimilation represents least well.\n\nThe hypothesis does not deny that ML models capture real dynamics; it predicts a structured gradient in the reported advantage. The test is a reanalysis-stratified audit: train the same architecture on the full record, evaluate against both analysis anchors and withheld independent observations, and compare the ML-minus-numerical skill gap across strata of observation density and era. A homogeneous advantage across all strata would refute the hypothesis.",
+      "evidence": [
+        {
+          "heading": "Deterministic emulators trained and verified on reanalysis",
+          "text": "GraphCast is trained from reanalysis data, predicts hundreds of weather variables for the next 10 days at 0.25 degree resolution in under one minute, and outperforms the most accurate operational deterministic systems on 90% of 1,380 verification targets, including tropical cyclone tracking and extreme temperatures [1]. Pangu-Weather, trained on 39 years of global data with Earth-specific 3D priors, reported stronger deterministic results on reanalysis data in all tested variables than the ECMWF operational system [2]. ArchesWeatherGen, trained to project deterministic predictions onto the ERA5 distribution, surpassed IFS ENS and NeuralGCM on all WeatherBench headline variables except NeuralGCM's geopotential [5]."
+        },
+        {
+          "heading": "Probabilistic and cross-domain foundation models",
+          "text": "GenCast produces stochastic 15-day ensembles at 0.25 degree resolution for more than 80 variables in 8 minutes and has greater skill than ENS on 97.2% of 1,320 targets, including extreme weather and tropical cyclone tracks [3]. Aurora, trained on more than one million hours of geophysical data, outperforms operational forecasts for air quality, ocean waves, tropical cyclone tracks and high-resolution weather at orders of magnitude lower computational cost [4]. An aerosol forecasting system trained on 42 years of aerosol reanalysis is initialised from GEOS-FP analyses and improves on the Copernicus service and dust models, chiefly over the USA and China [6]."
+        },
+        {
+          "heading": "Reanalysis is an assimilation product with uneven constraint",
+          "text": "The shared substrate of these systems is reanalysis, which combines a physical model with assimilated observations; its accuracy is uneven in space and time, being strongest where radiosondes, aircraft and satellites are dense. Pangu-Weather's headline result is reported explicitly on reanalysis data [2], and GenCast and Aurora draw on decades of reanalysis [3,4]. Because such emulators are trained to map one reanalysis state to the next and are scored against reanalysis or analysis-initialised runs, they can inherit the analysis system's error geography. Planetary-boundary assessments emphasise regional heterogeneity and cross-scale interactions in the variables that matter most [7], precisely what assimilation constrains least."
+        }
+      ],
+      "limitations": [
+        "Operational centres verify against their own analyses, so a reduced gap on independent observations might reflect observation-operator mismatch rather than missing skill.",
+        "Assimilated observations differ by era and platform; any decline in pre-satellite decades could reflect noisier labels rather than weaker learned dynamics.",
+        "ML models also ingest static fields that encode geography, so apparent skill in data-sparse regions might come from learned dynamics independent of reanalysis density.",
+        "Aurora and related models are fine-tuned for specific applications, so cross-domain claims may not follow a single training distribution."
+      ],
+      "followups": [
+        "Stratify GraphCast or Pangu-class hindcasts by local density of assimilated observations and by era, and compare ML-minus-IFS error reduction across strata.",
+        "Verify ML forecasts against withheld radiosonde and satellite observations excluded from both training and assimilation to quantify analysis-anchor inflation.",
+        "Train identical architectures on reanalyses produced with reduced observation sets and test whether the skill gap contracts in proportion.",
+        "Check whether the gap for slow or sparsely observed variables such as aerosol, ocean wave spectra and polar sea ice tracks observation density more closely than for fast dynamics."
+      ],
+      "data_sources": [
+        "ERA5 reanalysis and WeatherBench2: standard ML weather training and verification data with era and resolution variants.",
+        "IGRA radiosonde archive: withheld upper-air observations for independent verification.",
+        "ECMWF IFS operational analyses and forecast archives for the baseline.",
+        "CAMS reanalysis and AERONET ground-based aerosol observations for the aerosol case.",
+        "IBTrACS best-track data for tropical cyclone verification."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "foundation models",
+        "weather forecasting",
+        "Earth system",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "MAT-41-05",
+      "refs": [
+        "H00343",
+        "H00572",
+        "X09531",
+        "X11309",
+        "X04643",
+        "X11541"
+      ],
+      "title": "LLMs outpredict experts on consensus-consistent results, not on surprising ones",
+      "card_short": "LLM forecasting edge is consensus edge",
+      "card_text": "Language models outscore experts at predicting neuroscience results because they distil the published consensus. On findings that contradict that consensus - the surprises that matter most in science - the advantage should shrink or reverse, because experts hold private, anomaly-sensitive judgement.",
+      "significance_if_true": "Benchmarks such as BrainBench have been read as evidence that language models can forecast science and guide research priorities. If their edge is concentrated in consensus-recoverable outcomes and disappears for paradigm-challenging findings, over-reliance on model predictions would steer experiments toward confirmations and away from the discoveries most worth pursuing. It would also give a sharp diagnostic for benchmark contamination: genuine predictive skill should degrade smoothly with how surprising the outcome was, whereas leaked or memorised outcomes should not.",
+      "conjecture": "The advantage of large language models over domain experts in predicting experimental outcomes is confined to results that follow the published consensus. Stratified by how strongly an outcome departs from prior literature, the model-minus-expert accuracy gap on BrainBench-type items should shrink monotonically and turn negative for strongly surprising outcomes, while model confidence becomes less diagnostic of correctness.",
+      "summary": "The evidence for machine forecasting of science rests mainly on BrainBench, a forward-looking benchmark on which large language models surpassed human experts in predicting neuroscience experimental outcomes; a neuroscience-tuned variant performed better still and model confidence tracked correctness [1]. The underlying idea is that a model trained on the vast literature can integrate noisy findings better than an individual expert. A related line shows that models trained to predict what human experts find accessible can forecast future discoveries, and that tuning away from the crowd yields hypotheses few would pursue [2]. Other evidence points the other way: on Humanity's Last Exam, 2,500 expert-written questions, state-of-the-art models show low accuracy and poor calibration [3], and larger, more instructable models more often return apparently sensible wrong answers on hard items whose errors human supervisors overlook [4]. Benchmarks saturate quickly and gains arrive in unforeseen bursts [5], while recursive training on model-generated text erodes distribution tails [6].\n\nThe unresolved tension is whether LLMs are better than experts at scientific judgement, or better at reproducing the consensus of the literature. Both accounts predict the same average accuracy but differ on the tail. An expert who senses that a finding is anomalous or contradicts accepted theory holds knowledge not in the training distribution. The new hypothesis is that the surplus predictive accuracy of LLMs is recoverable consensus, and that the sign of the model-minus-expert gap reverses on the surprising stratum.\n\nA confirming analysis would take BrainBench items and outcomes, measure surprise objectively - for example by the contradiction between the outcome and a model's prior consistent prediction, or by external ratings - and test for an interaction between surprise and forecaster identity. A uniform LLM advantage across the surprise range would refute the hypothesis and support genuine predictive judgement.",
+      "evidence": [
+        {
+          "heading": "LLMs surpass experts on forward-looking neuroscience results",
+          "text": "Luo and colleagues created BrainBench, a forward-looking benchmark for predicting neuroscience results, and found that large language models surpass human experts in predicting experimental outcomes; BrainGPT, tuned on the neuroscience literature, performed better yet. As with human experts, high model confidence made a correct prediction more likely. The authors describe the approach as transferable to other knowledge-intensive endeavours [1]. The benchmark was designed so that outcomes were not yet published at test time."
+        },
+        {
+          "heading": "Human-aware prediction and alien hypotheses",
+          "text": "Sourati and Evans trained unsupervised models on simulated inferences that are cognitively accessible to experts, and found that these human-aware models predicted future discoveries up to 400% better than models focused on research content alone, especially where relevant literature was sparse [2]. Tuning such models to avoid the crowd generated hypotheses unlikely to be imagined or pursued for a long time. The same logic implies that what experts add beyond the published record is a sense of which results are surprising or plausible."
+        },
+        {
+          "heading": "Hard expert benchmarks and over-confident models",
+          "text": "On Humanity's Last Exam, 2,500 expert-written closed-ended questions across dozens of subjects, state-of-the-art LLMs showed low accuracy and low calibration [3]. Zhou and colleagues found that scaled-up, shaped-up models give apparently sensible yet wrong answers more often, including errors on difficult questions that human supervisors frequently overlook [4]. Benchmarks approach saturation quickly and progress is punctuated by unforeseen bursts, making aggregate scores a poor guide to the tail [5]. Recursive training erodes the tails of a distribution [6], where surprising outcomes live."
+        }
+      ],
+      "limitations": [
+        "Surprise is hard to define without hindsight; a model's own prior prediction is a circular proxy for how surprising an outcome is.",
+        "Experts may be anchored to the same consensus as models, so the predicted reversal on surprising items could be small or absent.",
+        "BrainBench items were written by its authors at one point in time and may not represent the wider literature; the interaction may not generalise beyond neuroscience.",
+        "If outcomes were discussed in preprints or seminar abstracts within the training window, consensus skill could partly reflect leakage, which would confound interpretation even though it strengthens the prediction for surprising items."
+      ],
+      "followups": [
+        "Obtain BrainBench items and outcomes, stratify by surprise using independent indicators, and test the surprise-by-forecaster interaction.",
+        "Repeat the exercise prospectively with newly preregistered experiments whose outcomes are genuinely unavailable at prediction time.",
+        "Compare the model-minus-expert gap for confirmatory replications versus novel tests of the same hypothesis.",
+        "Test whether giving experts access to model predictions narrows the gap on the surprising stratum or widens it."
+      ],
+      "data_sources": [
+        "BrainBench items, outcomes and model predictions (released benchmark).",
+        "Humanity's Last Exam public benchmark of 2,500 expert-written questions.",
+        "PubMed neuroscience abstracts for corpus-similarity and surprise measures.",
+        "Preregistered neuroscience experiments and registered reports for prospective, leakage-free outcome sets."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "large language models",
+        "forecasting",
+        "benchmarks",
+        "expert judgement"
+      ],
+      "related": [
+        "MAT-41-02",
+        "MAT-41-09"
+      ]
+    },
+    {
+      "id": "MAT-41-06",
+      "refs": [
+        "T03208",
+        "T03152",
+        "T02723",
+        "T00061",
+        "X26289",
+        "X23543",
+        "T02068",
+        "K00054"
+      ],
+      "title": "Single-cell foundation models plateau because per-cell dropout caps identifiable signal",
+      "card_short": "Dropout ceiling, not capacity, caps cell models",
+      "card_text": "Single-cell foundation models stop improving as pretraining cell atlases grow, unlike language models. The ceiling may come from sparse per-cell measurement - about 3,000 genes detected per cell - not model capacity, and should lift when the same cells are modelled as aggregated, bulk-like states.",
+      "significance_if_true": "Hundreds of millions of cells and large transformer models have not delivered scaling laws for single-cell biology, and many benchmarks show only modest gains over simple baselines. If the limit is the sparsity of each measured cell rather than the model or the atlas, the field should stop scaling cells and change what it learns from: aggregating cells into states, pseudo-bulk profiles or multi-omic combinations. That would redirect investment in biomedical foundation models and clarify which questions - single-cell perturbation effects or tissue-level states - such models can answer.",
+      "conjecture": "The performance plateau of single-cell foundation models reflects an information ceiling set by per-cell measurement sparsity, not model capacity. Aggregated into pseudo-bulk state profiles, or trained on bulk profiles covering roughly 16,000 genes per sample, models should recover data scaling laws and beat single-cell-pretrained models on tissue-level tasks, while within-cell reconstruction stays saturated regardless of atlas size.",
+      "summary": "Single-cell foundation models follow the language-model playbook: scGPT was pretrained on over 33 million cells [1], scFoundation on more than 50 million human single-cell profiles with about 100 million parameters and roughly 20,000 genes [2]. Yet a systematic study trained 400 models on a 22.2-million-cell corpus and ran 6,400 experiments, finding that performance plateaus with pretraining datasets that are only a fraction of current corpora and that, unlike language models, single-cell models show no clear data scaling laws [3].\n\nA competing observation comes from a different transcriptomic modality. BulkFormer, with about 150 million parameters covering 20,010 protein-coding genes and pretrained on 581,503 human bulk RNA-seq profiles, outperformed existing single-cell foundation models across five downstream tasks at substantially lower training cost; its authors identify pretraining data modality as a key determinant of performance [4]. The reason they give is measurement geometry: single-cell RNA-seq typically captures only around 3,000 genes per cell, whereas bulk profiles cover around 16,000.\n\nElsewhere scaling does deliver: protein language models scaled to 15 billion parameters acquire atomic-resolution structure [5], a multimodal model over sequence, structure and function generated a bright fluorescent protein 58% identical to known ones, which the authors equate to simulating 500 million years of evolution [6], and ProGen produced functional lysozymes with sequence identity as low as 31.4% [7]. Deep learning's gains came from learning layered representations from large datasets [8]; the question is which biological data are of a kind that rewards it.\n\nThe hypothesis reconciles these results: what saturates is the information a single sparse count vector carries about cell state, not the learner. If true, scaling laws should reappear when the unit of pretraining is a state population rather than a cell. Failure of scaling laws in bulk or pseudo-bulk pretraining would refute the mechanism.",
+      "evidence": [
+        {
+          "heading": "Single-cell foundation models do not scale like LLMs",
+          "text": "DenAdel and colleagues pretrained 400 models on a corpus of 22.2 million cells and evaluated them in 6,400 experiments on zero-shot and fine-tuned tasks. Performance tended to plateau with pretraining datasets that were only a fraction of the size of current training corpora, and, unlike large language models, the single-cell models showed no clear data scaling laws. The authors recommend balancing model capacity, dataset size and compute rather than increasing all three [3]. Earlier models in the same family had already reached tens of millions of cells: scGPT over 33 million [1] and scFoundation over 50 million [2]."
+        },
+        {
+          "heading": "Bulk pretraining beats single-cell pretraining on five tasks",
+          "text": "BulkFormer, a roughly 150-million-parameter model covering 20,010 protein-coding genes and pretrained on 581,503 human bulk RNA-seq profiles, combines a graph neural network over gene-gene relationships with a Performer module. Across five downstream tasks it outperformed existing single-cell foundation models while requiring substantially lower training cost. The authors attribute the gain to pretraining modality: single-cell models learn from sparse profiles that typically capture about 3,000 genes per cell, whereas bulk profiles cover about 16,000 genes per sample [4]."
+        },
+        {
+          "heading": "Where scaling does not plateau: sequence and structure",
+          "text": "Protein language models scaled to 15 billion parameters develop an atomic-resolution picture of structure and enabled the ESM Metagenomic Atlas of over 617 million predicted structures [5]. ESM3, a generative model over sequence, structure and function, produced a bright fluorescent protein at 58% identity to known fluorescent proteins, estimated as equivalent to 500 million years of evolution [6]. ProGen, trained on 280 million sequences from more than 19,000 families, was fine-tuned to lysozymes with catalytic efficiencies similar to natural enzymes at identities as low as 31.4% [7]. Deep networks learn such dense, hierarchically structured signals from large data [8], unlike sparse count vectors."
+        }
+      ],
+      "limitations": [
+        "Single-cell studies may plateau for other reasons, such as evaluation tasks dominated by batch effects, protocol differences or label noise, rather than by sparsity itself.",
+        "Aggregating cells into pseudo-bulk sacrifices exactly the variation that single-cell tasks measure, so the proposed cure might improve some tasks only by changing the question.",
+        "BulkFormer's advantage on five tasks may reflect the larger number and diversity of tissue samples in bulk atlases rather than gene coverage per cell.",
+        "Imputation or multimodal measurement could raise per-cell information without aggregation, weakening the claim that the ceiling is set by measurement."
+      ],
+      "followups": [
+        "Pretrain identical architectures on the same 22.2-million-cell corpus at the single-cell level, pseudo-bulk state level and matched tissue bulk level, and compare scaling curves.",
+        "Control for effective gene coverage by down-sampling bulk profiles to about 3,000 genes per sample.",
+        "Test whether scaling laws reappear for single-cell tasks defined at the level of perturbation-averaged state responses.",
+        "Evaluate whether single-cell multiome (RNA plus ATAC) coverage lifts the plateau."
+      ],
+      "data_sources": [
+        "CELLxGENE and Human Cell Atlas single-cell atlases, including the 22.2-million-cell corpus used in scaling studies.",
+        "GTEx bulk RNA-seq: 16,000-gene tissue profiles for bulk pretraining comparisons.",
+        "BulkFormer pretraining corpus of 581,503 human bulk RNA-seq profiles and its released model.",
+        "scGPT and scFoundation released checkpoints and benchmarks.",
+        "UniRef and PDB for protein-language-model comparators."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "foundation models",
+        "single-cell biology",
+        "scaling laws",
+        "transcriptomics"
+      ],
+      "related": [
+        "MAT-41-04"
+      ]
+    },
+    {
+      "id": "MAT-41-07",
+      "refs": [
+        "X09086",
+        "X09084",
+        "X09085",
+        "H00343",
+        "X11309",
+        "H00348",
+        "H00384"
+      ],
+      "title": "Decision markets, not LLM critics, should rank AI-generated hypotheses for experimental testing",
+      "card_short": "Rank AI hypotheses with prediction markets",
+      "card_text": "AI discovery systems rank their own hypotheses with LLM critics or tournaments. In replication science, small prediction markets forecast which studies will replicate far better than chance. The same markets, trading on whether an AI-proposed hypothesis survives a preregistered test, may rank hypotheses more reliably than their generators.",
+      "significance_if_true": "Every autonomous discovery pipeline needs a ranking step to decide which hypotheses get scarce experiments. If that step is delegated to the same class of model that generated the hypotheses, its errors are correlated with theirs. A market elicits dispersed private knowledge from many scientists and is cheap relative to experiments. Showing that market prices beat LLM critics at selecting valid AI-generated hypotheses would provide a practical, model-agnostic selection layer for the coming flood of machine-proposed science.",
+      "conjecture": "For AI-generated scientific hypotheses, a decision market in which many scientists trade on whether each hypothesis will survive a preregistered experiment predicts the experimental outcome more accurately than the generating system's own critic scores, tournament ranks or a small expert panel. The market advantage should be largest for hypotheses the LLM critic scores with high confidence.",
+      "summary": "AI-scientist systems generate many candidate hypotheses and must choose among them. Co-Scientist does this with agents that generate, critique and refine hypotheses through a tournament evolution process, with test-time compute improving hypothesis-quality scores [1]. Robin inspects and ranks its own literature-derived candidates before in vitro testing [2]. ERA improves scientific software by scoring candidates against a quality metric using tree search [3]. BrainBench-style work shows that LLMs can predict experimental outcomes better than experts on average [4]. The question is whether a model's critique is a good selection criterion for a model's own hypotheses: generator and critic share a training prior, so their errors are correlated, and larger, more instructable models more often present an apparently sensible but wrong answer with confidence [5].\n\nThe alternative comes from a different discipline. In a study of 41 MTurk social-science experiments, 162 social scientists traded in decision markets on whether close replications would succeed. The 12 studies with the highest final prices replicated 83% of the time and the 12 lowest 33%, overall 54%, with replicated effect sizes averaging 45% of the original [6]. Collective-intelligence research treats prediction markets and structured deliberation as technologies that can outperform individuals, while warning that language models are changing how such information is aggregated [7].\n\nThe new hypothesis transfers this selection technology to machine-proposed science. A market on whether an AI-proposed hypothesis replicates in a preregistered test is cheap to run, does not share the generator's blind spots, and yields a continuous price. Confirmation would be a head-to-head comparison of market price, LLM critic score and expert ratings against blinded experimental outcomes.",
+      "evidence": [
+        {
+          "heading": "LLM critics and tournaments are the incumbent ranker",
+          "text": "Co-Scientist, a multi-agent system built on Gemini, generates, critiques and refines hypotheses through a tournament evolution process, with test-time compute improving hypothesis-quality scores; it helped find acute myeloid leukaemia drug-repurposing candidates and synergistic combinations validated in vitro [1]. Robin, which couples literature search and data-analysis agents, proposed ripasudil and KL001 as in vitro active candidates for dry age-related macular degeneration [2]. ERA uses tree search to raise a quality metric while creating expert-level scientific software [3]. In each system the ranking criterion comes from the same model family as the proposals."
+        },
+        {
+          "heading": "Language models can forecast outcomes, with correlated errors",
+          "text": "Large language models surpassed domain experts at predicting neuroscience experimental outcomes on the forward-looking BrainBench, and confidence tracked correctness [4]. However, scaled-up, shaped-up models tend to give an apparently sensible yet wrong answer much more often, including errors on difficult questions that human supervisors frequently overlook [5]. When the critic is a sibling of the generator, a confidently scored but wrong hypothesis is the case where an independent aggregator would add most."
+        },
+        {
+          "heading": "Decision markets select replicable studies",
+          "text": "In a decision-market test, 162 social scientists traded on the outcome of close replications of 41 systematically selected MTurk social-science experiments. The 12 studies with the highest final market prices replicated 83% of the time and the 12 lowest 33%; overall 54% replicated, with replication effect sizes averaging 45% of the original [6]. Collective-intelligence analysis identifies markets and structured deliberation as mechanisms whose value is changing as LLMs reshape information aggregation [7]."
+        }
+      ],
+      "limitations": [
+        "Markets depend on traders knowing relevant facts; if only the generating laboratory understands a hypothesis, prices may merely echo the model's critic score.",
+        "Trading may attract a confident minority of AI-enthusiast scientists, inflating prices for plausible-sounding ideas.",
+        "Outcome definitions for preregistered AI hypotheses are harder to specify than a replication criterion, so markets may be noisier than in social-science replication tests.",
+        "Pre-registration may alter the hypotheses tested; the comparison is informative only if the same hypothesis set is scored by all methods."
+      ],
+      "followups": [
+        "Obtain a batch of AI-generated hypotheses that have been experimentally tested and compare market prices, LLM critic scores and expert ratings against outcomes.",
+        "Run a prospective market on the next round of hypotheses from a system such as Co-Scientist or Robin before the bench experiments are finished.",
+        "Compare trader compositions, including a market in which the LLM critic enters its score as one participant.",
+        "Test whether the market's advantage over LLM critics is concentrated in high-critic-confidence hypotheses."
+      ],
+      "data_sources": [
+        "Experimental outcomes from AI-scientist validation campaigns, such as repurposing and combination tests reported for Co-Scientist and Robin.",
+        "Replication datasets and prediction-market records from decision-market replication studies of PNAS 2015-2018 social-science experiments.",
+        "BrainBench outcomes for calibration comparisons.",
+        "Public forecasting platforms such as Metaculus for elicitation design and calibration."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "scientific agents",
+        "prediction markets",
+        "collective intelligence",
+        "hypothesis selection"
+      ],
+      "bridge": "Decision markets from replication science, transferred to ranking AI-generated hypotheses",
+      "related": [
+        "MAT-41-02"
+      ]
+    },
+    {
+      "id": "MAT-41-08",
+      "refs": [
+        "X09484",
+        "X11657",
+        "H00209",
+        "X09592",
+        "H00343",
+        "X11309"
+      ],
+      "title": "Retrieval-augmented literature agents match human citation accuracy only where evidence is retrievable",
+      "card_short": "Citation accuracy hides a retrieval bias",
+      "card_text": "Retrieval-augmented language models now cite as accurately as human experts when synthesising open-access literature. That metric can hide a coverage bias: claims whose support is paywalled, non-English or in negative results are dropped or pinned on the nearest retrievable paper.",
+      "significance_if_true": "Citation-backed literature synthesis is the most widely used scientific application of language models, and its headline metric is whether cited papers support the claim. If accuracy is achieved by quietly omitting what open-access retrieval cannot see, machine-written reviews will be tilted toward well-indexed, English-language, positive findings. Measuring and correcting this bias is necessary before such systems are used in grant evaluation, evidence synthesis or clinical guidelines.",
+      "conjecture": "Retrieval-augmented literature models that match human citation accuracy on open-access corpora exhibit a retrievability bias: as the retrievability of a claim's primary source falls (paywalled, non-English, negative), outputs drop the claim or attribute it to a more retrievable but weaker source. Adding such sources to the store should raise correctness more than an equal volume of open-access text.",
+      "summary": "OpenScholar answers scientific queries with citation-backed syntheses drawn from 45 million open-access papers and was evaluated on ScholarQABench, 2,967 expert-written queries and 208 long-form answers across computer science, physics, neuroscience and biomedicine [1]. A smaller open model outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% in correctness on multi-paper synthesis and achieved citation accuracy on par with human experts, whereas GPT-4o hallucinated citations 78-90% of the time; experts preferred the retrieval system's answers over expert-written ones 51-70% of the time [1].\n\nCitation accuracy, however, measures only the citations that are made. The evidence base of science is unevenly indexed: paywalled journals, non-English literature, report and thesis literature, negative findings, supplementary datasets and trial registries are less available than open-access English articles. A system that retrieves only from an open-access store can be perfectly faithful to the papers it cites while silently leaving out the primary evidence for a subset of claims.\n\nRelated work makes the omission consequential. Language models can detect their own confabulation by meaning-level uncertainty [2], yet faithful citation of a weaker source is not a confabulation. LLM-modified text already appears in up to 22% of computer-science papers and up to 9% in the Nature portfolio [3], and AI-augmented research has been associated with a shift toward data-rich areas and a contraction of studied topics [4]. Models can predict experimental outcomes and their confidence tracks correctness [5], and larger, more instructable models more often return apparently sensible wrong answers on hard items [6], so their syntheses propagate errors into human belief.\n\nThe hypothesis predicts a monotone gradient: citation accuracy and claim coverage should decline with the retrievability of the primary source, and the commonest failure should be misattribution upward to a retrievable proxy. The test uses existing open artefacts: run the released model and store, then compare answers when the store is augmented with paywalled or negative-result sources.",
+      "evidence": [
+        {
+          "heading": "Human-level citation accuracy on an open-access store",
+          "text": "OpenScholar identifies relevant passages from 45 million open-access papers and synthesises citation-backed answers using a retriever, a data store and a self-feedback inference loop. On ScholarQABench, with 2,967 expert-written queries and 208 long-form answers, OpenScholar-8B outperformed GPT-4o by 6.1% and PaperQA2 by 5.5% on a challenging multi-paper synthesis task and reached citation accuracy on par with human experts, while GPT-4o hallucinated citations 78-90% of the time. Experts preferred its answers over expert-written ones 51% of the time and a GPT-4o-backed variant 70% of the time, versus 32% for GPT-4o [1]."
+        },
+        {
+          "heading": "Confabulation detection misses faithful-but-biased citation",
+          "text": "Semantic entropy detects confabulations by computing uncertainty at the level of meaning across paraphrases and entailment clusters, with no task-specific data and good generalisation to unseen tasks [2]. A retrieval system that cites a real, weaker paper in support of a claim produces low semantic entropy and high citation accuracy, so neither hallucination detection nor citation precision would flag the substitution. This is why the bias must be defined by retrievability of the primary source rather than by truth of the cited sentence."
+        },
+        {
+          "heading": "Scale of machine-assisted synthesis and its drift",
+          "text": "Word-frequency analysis of 1,121,912 preprints and papers estimated LLM-modified content at up to 22% in computer science and up to 9% in mathematics and the Nature portfolio, with higher estimates in crowded areas and shorter papers [3]. Across 41.3 million papers, AI-augmented scientists published more and were cited more, but the collective volume of topics studied fell by 4.63% and engagement among scientists by 22%, as work moved toward areas richest in data [4]. LLMs also forecast neuroscience results with confidence tracking correctness [5], and larger, more instructive models more often give apparently sensible wrong answers on hard items [6]."
+        }
+      ],
+      "limitations": [
+        "Open-access coverage now includes many author manuscripts of paywalled works, so the retrievability gradient may be weaker than assumed.",
+        "Human experts also favour retrievable evidence, so the gap may be small when comparison is against expert-written answers rather than a gold-standard evidence set.",
+        "Corpus-level coverage differences could reflect citation practices of open-access fields rather than model behaviour.",
+        "Correctness judges may themselves reward retrieval-like phrasing, making measured errors reflect the evaluator."
+      ],
+      "followups": [
+        "Build a query set whose primary evidence lies in paywalled journals, non-English papers or registered negative results; measure citation accuracy and claim coverage with and without those sources in the store.",
+        "Classify errors into omission and upward misattribution and estimate their rates as a function of source retrievability.",
+        "Compare augmentation with one million paywalled or negative-result documents against augmentation with one million additional open-access documents.",
+        "Audit whether published AI-assisted reviews cite the most accessible rather than the most informative sources."
+      ],
+      "data_sources": [
+        "OpenScholar released artefacts: code, model, 45-million-paper open-access data store, ScholarQABench and demo.",
+        "PubMed Central Open Access subset and bioRxiv/medRxiv as the retrievable baseline.",
+        "OpenAlex and Semantic Scholar metadata on open-access status and language for defining retrievability strata.",
+        "Cochrane reviews and ClinicalTrials.gov: evidence bases rich in paywalled trials and negative results.",
+        "Retraction Watch database for corrected or retracted findings."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "AI for science",
+        "retrieval-augmented generation",
+        "literature synthesis",
+        "citation accuracy",
+        "bias"
+      ],
+      "related": [
+        "MAT-41-03"
+      ]
+    },
+    {
+      "id": "MAT-41-09",
+      "refs": [
+        "H00572",
+        "H00343",
+        "X09592",
+        "H00375",
+        "H00209",
+        "H00384"
+      ],
+      "title": "Delayed-recognition papers carry a signature of expert inaccessibility; a plausibility gap predicts them",
+      "card_short": "Alienness score predicts delayed recognition",
+      "card_text": "Models trained on research content alone reproduce consensus; models that also learn what experts find accessible can locate ideas the crowd avoids. The difference between the two scores, an alienness index, may flag papers that go unrecognised for years and then become foundational.",
+      "significance_if_true": "If a purely computational score computed from publication-time text predicts which papers will be ignored and later rediscovered, delayed recognition is not a random lottery of fashion but a measurable property of how far an idea exceeds expert accessibility. Funding agencies, journals and AI discovery systems could use the score to find undervalued work and to generate alien hypotheses deliberately, and the theory of scientific change would gain a quantitative footing for the role of surprise.",
+      "conjecture": "For published papers, the gap between their likelihood under a content-trained language model and their likelihood under a model of expert-accessible inferences predicts delayed recognition: top-decile alienness papers are over-represented among delayed-recognition and later highly disruptive works, and the gap outperforms semantic novelty and early citations at matched early citation counts.",
+      "summary": "Scientific discoveries are made by scientists who read selectively and are guided by what they and their peers find plausible. Sourati and Evans modelled this by training unsupervised models on simulated inferences that are cognitively accessible to experts. Human-aware models predicted future discoveries up to 400% better than models focused on research content alone, especially when the relevant literature was sparse; tuned to avoid the crowd, they generated alien hypotheses unlikely to be imagined or pursued on their own for a long time [1]. Separately, large language models trained on the literature surpass human experts at predicting neuroscience results, with confidence tracking correctness [2], which suggests that model likelihood captures how the field thinks.\n\nTwo large-scale regularities give the hypothesis its stakes. AI-augmented research is associated with more papers and citations per scientist but a 4.63% contraction in the collective volume of topics studied and a 22% decline in scientists' engagement with one another, as work drifts to data-rich areas [3]. AI use in science spreads unevenly, with disciplines having higher proportions of women or Black scientists reaping fewer benefits [4], while LLM-modified text in papers is estimated at up to 22% in computer science [5]. Collective-intelligence research treats the aggregation of dispersed individual judgement as the basis of collective accuracy and warns that LLMs are changing how information is aggregated [6].\n\nThe new claim is that the difference between two scores that existing models can compute - content likelihood and expert accessibility - is a quantitative index of alienness with a footprint in the historical record. Delayed-recognition papers, those that attract few citations for years before wide recognition, should show higher alienness than citation-matched peers, enriched for the combination of high content plausibility and low expert accessibility. That would turn the human-aware model from a hypothesis generator into an instrument for reading the collective blind spots of science.",
+      "evidence": [
+        {
+          "heading": "Human-aware models predict discoveries and alien hypotheses",
+          "text": "Sourati and Evans trained unsupervised models on simulated inferences that are cognitively accessible to experts. These human-aware models improved prediction of future discoveries by up to 400% over models focused on research content alone, especially when relevant literature was sparse, by predicting human predictions and who would make them. Tuning the models to avoid the crowd produced scientifically promising alien hypotheses unlikely to be imagined or pursued until the distant future [1]. The work establishes that expert accessibility is a learnable, separable component."
+        },
+        {
+          "heading": "Model likelihood tracks expert consensus forecasts",
+          "text": "BrainBench, a forward-looking benchmark of neuroscience results, found that large language models surpass human experts in predicting experimental outcomes, and that a neuroscience-tuned model performed better still; confidence was associated with correctness [2]. Model likelihood therefore approximates the consensus judgement of a field. A paper that is likely under such a content model yet unlikely under an expert-accessibility model is one that the collective enterprise is positioned to notice but not to act on."
+        },
+        {
+          "heading": "Collective narrowing and uneven adoption of AI in science",
+          "text": "Across 41.3 million papers, scientists using AI published 3.02 times more papers, received 4.84 times more citations and became research leaders 1.37 years earlier, but AI adoption shrank the collective volume of scientific topics by 4.63% and decreased engagement between scientists by 22%, moving toward data-rich areas [3]. Benefits from AI in research are spread unevenly: disciplines with higher proportions of women or Black scientists appear to reap fewer benefits [4]. LLM-modified content is already estimated at up to 22% of computer-science papers and up to 9% in the Nature portfolio [5], and collective-intelligence research warns that LLMs are reshaping information aggregation [6]."
+        }
+      ],
+      "limitations": [
+        "Delayed recognition is rare and can result from bibliometric or indexing accidents rather than intellectual resistance, producing false labels.",
+        "The alienness gap is meaningful only if the two models differ in training objective; if the expert-accessibility model is derived from the content model, the gap could be small or unstable.",
+        "Sleeping-beauty papers cluster in fields with long latency such as mathematics and physics, so language and citation conventions may confound the score.",
+        "Validating that the gap measures expert inaccessibility requires retrospective human judgements that may themselves be hindsight-biased."
+      ],
+      "followups": [
+        "Compute alienness scores at publication time for the 41.3-million-paper dataset and relate them to delayed citation trajectories and disruption indices.",
+        "Check whether high-alienness papers are the cases where both experts and models were confident but wrong.",
+        "Test whether papers funded as high-risk and later judged successful show elevated alienness.",
+        "Use the score as an acquisition function in an AI hypothesis generator and measure expert-rated novelty and experimental hit rate."
+      ],
+      "data_sources": [
+        "The 41.3-million-paper natural-science dataset with AI-augmentation labels from the cited study.",
+        "OpenAlex and Semantic Scholar citation histories for delayed-recognition trajectories.",
+        "arXiv mathematics and physics corpus for classic sleeping-beauty cases.",
+        "PubMed citation records for expert prediction benchmarks."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "AI for science",
+        "sociology of science",
+        "novelty",
+        "human-aware AI",
+        "delayed recognition"
+      ],
+      "bridge": "Brain, Mind & Behaviour: human-aware models as a window on collective blind spots",
+      "related": [
+        "MAT-41-02",
+        "MAT-41-05"
+      ]
+    }
+  ]
+}
