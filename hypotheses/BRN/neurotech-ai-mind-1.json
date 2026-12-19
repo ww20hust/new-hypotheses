@@ -1,0 +1,592 @@
+{
+  "chapter": "neurotech-ai-mind",
+  "batch": 1,
+  "hypotheses": [
+    {
+      "id": "BRN-30-01",
+      "refs": [
+        "C09701",
+        "X12671",
+        "N00204",
+        "R02452",
+        "M03996",
+        "X11657",
+        "X11309",
+        "X06942"
+      ],
+      "title": "Semantic-entropy gating catches the silent errors of speech neuroprostheses that language models miss",
+      "card_short": "Gating speech-BCI errors by semantic entropy",
+      "card_text": "Speech neuroprostheses exceed 99% accuracy on cued words at home, yet only about 92% of free-form sentences are at least mostly right. Gating output on the meaning-level entropy of the decoder's alternative hypotheses should flag the errors that language-model rescoring silently endorses.",
+      "significance_if_true": "Free-form, unsupervised use is the point at which speech neuroprostheses stop being laboratory demonstrations and become communication. The gap between cued-word accuracy and at-home sentence accuracy is a main obstacle to trust. If meaning-level uncertainty could tell a user which words are likely wrong without any reference transcript, neuroprostheses could mark their own doubtful output, turn silent substitutions into explicit requests for confirmation, and give speech-BCI evaluation a principled error-detection metric instead of a word error rate alone.",
+      "conjecture": "In speech neuroprostheses, a large share of residual word errors that survive language-model rescoring fall where the meaning-level entropy of the rescoring model's alternative transcriptions is high. Flagging these positions should catch at least half of silent sentence errors while flagging no more than 15% of words, because larger language models shift errors toward prior-consistent substitutions.",
+      "summary": "Speech-to-text neuroprostheses reach 62 words per minute with a 23.8% word error rate on a 125,000-word vocabulary [2], and nearly two years of independent home use at 56 words per minute over 183,060 sentences [1]. The gap between settings is telling: for prompted words, attempted speech was decoded with more than 99% word accuracy, whereas only 92% of self-generated home sentences were judged at least mostly correct [1]. Typing neuroprostheses reach 1.6% word error rate only with a language model in the loop [3], and the field still lacks agreed accuracy metrics for natural use [4].\nTwo literatures have not been joined. Language-model rescoring is now standard, and larger, more instructable models more often give sensible but wrong answers that human supervisors overlook [7]. Separately, semantic entropy, uncertainty computed at the level of meaning, detects confabulation without task-specific data [6]. A speech decoder errs by phonology while a language model corrects by prior, so both can agree on a wrong word. Such errors should be invisible to decoder confidence but visible in the spread of meanings among sampled alternatives. Brain-like context is incremental [8], and inner speech shares the attempted-speech code [5], so free-form output differs from cued blocks. New claim: meaning-level uncertainty is an error signal for the neuroprosthesis itself.\nConfirmation: in logged home sentences, high-entropy positions should be enriched for words the user later corrects, and entropy gating should halve silent sentence errors at under 20% throughput cost.",
+      "evidence": [
+        {
+          "heading": "The accuracy-autonomy gap in home use",
+          "text": "In the first long-term home deployment, a participant with ALS used an intracortical speech and cursor BCI for more than 3,800 hours over nearly two years, producing 183,060 sentences and 1.96 million words at an average of 56 words per minute; 92% of home sentences were labeled at least mostly correctly, while prompted words from a 125,000-word vocabulary were decoded with more than 99% word accuracy [1]. Earlier, attempted speech was decoded at 62 words per minute with 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary [2]. A typing neuroprosthesis reaches 1.6% word error rate and 22 words per minute but relies on a 5-gram language model after as few as 30 calibration sentences [3]."
+        },
+        {
+          "heading": "Language models correct by prior and can be confidently wrong",
+          "text": "Rescoring systems are increasingly large language models, yet scaling and instruction tuning make models more likely to give an apparently sensible but wrong answer, including on difficult items that human supervisors frequently overlook [7]. Semantic entropy targets exactly this failure mode on unseen questions: it computes uncertainty over meanings rather than word sequences and detects confabulations across tasks without task-specific data [6]. Whether the same quantity can separate a decoder error that a language model has wrongly endorsed from one it has repaired has not been tested in any neuroprosthesis."
+        },
+        {
+          "heading": "Context is incremental and inner speech shares the code",
+          "text": "The brain integrates narrative context incrementally, and language models predict cortical activity during narrative listening well only with short context windows of a few dozen words unless they carry a dynamically updated summary of prior context [8], which suggests that rescoring windows should mirror this structure rather than be made arbitrarily long. Inner speech is also robustly represented in motor cortex and highly correlated with attempted speech, differing along a motor-intent dimension [5]. Both features imply that the residual error distribution of a home-use decoder differs systematically from that of cued laboratory blocks, where near-ceiling accuracy hides the problem."
+        }
+      ],
+      "limitations": [
+        "Semantic entropy requires sampling several transcriptions per sentence, and the cost in latency may be unacceptable for real-time conversation; the hypothesis may hold statistically yet be impractical at conversational speed.",
+        "The 99% versus 92% contrast mixes task difficulty (cued single words versus unconstrained sentences) with autonomy; a within-corpus comparison controlling for vocabulary and sentence length is needed.",
+        "High entropy may flag rare names and jargon that the decoder actually got right, inflating the flagged fraction without improving user trust.",
+        "Free-form errors may be dominated by phonological confusions that the language model already detects through low acoustic likelihood, leaving little silent error for entropy gating to catch.",
+        "The evidence comes from one participant in one trial and one language-model family; generalization across electrode type, language and participant is untested."
+      ],
+      "followups": [
+        "Re-score logged home-use sentences with several language models (5-gram, medium, large) and test whether the share of prior-consistent errors rises with model size, as predicted.",
+        "Run a prospective test in which high-entropy words are shown in a distinct color and the user confirms or corrects them; measure silent error rate and words per minute.",
+        "Compare semantic entropy with decoder acoustic margin, phoneme posterior entropy and a supervised error classifier to establish incremental value.",
+        "Test whether sampling alternatives conditioned on an incremental context summary [8] sharpens the entropy signal for long sentences."
+      ],
+      "data_sources": [
+        "Chronic home-use speech and cursor logs from the Card et al. participant (183,060 sentences, 1.96 million words), available through the trial's data-sharing agreement.",
+        "Prompted-trial blocks with a 125,000-word vocabulary from the same trial, giving paired cued versus free-form error statistics.",
+        "The 219-participant spoken-narrative fMRI dataset used to build the incremental-context language model [8].",
+        "Released intracortical speech-BCI datasets from Willett et al. (2023) and the BrainGate2 clinical trial archive (NCT00912041).",
+        "Public speech-recognition corpora with human transcript corrections, for stress-testing entropy calibration out of domain."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "speech neuroprosthesis",
+        "large language models",
+        "error detection",
+        "brain-computer interface",
+        "uncertainty"
+      ],
+      "bridge": "Computation & Engineering - semantic entropy for hallucination detection in LLMs",
+      "related": [
+        "BRN-30-02",
+        "BRN-30-08"
+      ]
+    },
+    {
+      "id": "BRN-30-02",
+      "refs": [
+        "M03791",
+        "T00837",
+        "X06666",
+        "T01023",
+        "T02435",
+        "N00873",
+        "N01101",
+        "C12892",
+        "X19232"
+      ],
+      "title": "Decoder drift in chronic brain-computer interfaces is mostly a low-dimensional shift of the neural manifold",
+      "card_short": "BCI drift is manifold shift, not electrode loss",
+      "card_text": "Rat motor neurons keep stable activity for weeks, yet human intracortical decoders drift within days. Most of that drift may be a rigid, low-rank displacement of the population manifold, shared across electrodes, rather than loss of signal at the tissue interface.",
+      "significance_if_true": "Chronic reliability, not peak decoding speed, decides whether intracortical BCIs become prostheses. If most day-to-day performance loss is a shared, low-rank shift of the neural manifold rather than electrode failure, recalibration becomes a small estimation problem solvable from unlabeled or resting data, decoder instability stops being mistaken for tissue damage, and device design can stop over-investing in the electrode-tissue interface at the expense of manifold-level adaptation.",
+      "conjecture": "In chronic intracortical and ECoG brain-computer interfaces, most session-to-session decoder error currently treated as nonstationarity is carried by a one- to three-dimensional, electrode-shared displacement (offset and gain) of the population manifold, whereas electrode loss is slow and monotonic. Subtracting this low-rank component should recover most of the gain from supervised recalibration.",
+      "summary": "Intracortical decoders need frequent recalibration as neural activity changes over days to years [2], usually attributed to the electrode-tissue interface. Yet single-neuron activity in rat motor cortex and striatum was stable for weeks during stereotyped behaviours, with small drift explained by task-irrelevant movement [6]. In humans, ECoG manifolds keep their shape and relative distances while their absolute location drifts from day to day [1], and unsupervised stabilizers align latent dynamics or infer user targets without labels [2,3].\nThe hypothesis separates two scales. Abrupt, stereotyped shifts in population activity that occur regardless of task goal, termed neural engagement in BCI-learning monkeys [7], and the constrained translation of manifold location [1] are shared across neurons. Tissue change is slow: microstimulation thresholds rise by about 3.5 microamperes per year with 64 +/- 13% of electrodes still effective over 2 to 10 years [8], and the interface is partly neuroimmune, since a BDNF-presenting antifouling coating sustained single-unit recording for over 12 months [9]. If shared displacement dominates, a decoder can be stabilized by estimating a few session-level latents from unlabeled trials, unlike distribution matching, which compounds errors [2], and consistent with a single feature extractor that transfers across participants [4] and with consolidation under long-term closed-loop adaptation [5].\nConfirmation: a low-rank session latent should explain most day-to-day error variance, and subtracting it should bring unsupervised performance near the supervised ceiling.",
+      "evidence": [
+        {
+          "heading": "Stability in animals versus drift in human decoders",
+          "text": "Rats performing learned and innate stereotyped movements kept stable single-unit activity in motor cortex and striatum over weeks of continuous recording; residual drift tracked task-irrelevant behavioural changes [6]. By contrast, human intracortical BCIs require frequent supervised recalibration [2]. In tetraplegic participants using an ECoG BCI, the low-dimensional manifold and relative distances among imagined movements were remarkably stable, but the manifold's absolute location drifted from day to day in a constrained way [1]. In monkeys, nonlinear manifold alignment with recurrent dynamics stabilized decoding for weeks to months without labels [3]."
+        },
+        {
+          "heading": "What the interface does to the tissue is slow and partly immune",
+          "text": "Across five participants and 27 implant-years of intracortical microstimulation, detection thresholds rose by about 3.5 microamperes per year and 64 +/- 13% of electrodes still evoked tactile sensations, including 60% after 10 years in one participant; more than 168 million pulses had no direct negative effect on electrode health [8]. Chronic foreign-body reaction is not fixed: a flexible fibre presenting BDNF behind a lubricant-infused antifouling surface recorded high-quality single units for more than 12 months [9]. These observations describe a slow, monotonic, electrode-specific process, the opposite of the abrupt day-to-day changes decoders must absorb."
+        },
+        {
+          "heading": "Shared, low-dimensional state changes can masquerade as drift",
+          "text": "In BCI-learning monkeys, large abrupt fluctuations in motor-cortex population activity, termed neural engagement, occurred regardless of how they affected performance and predicted how quickly goals were learned [7]. Carrying decoder weights across sessions consolidated a neural map and gave plug-and-play control, whereas daily reinitialization degraded performance with variable relearning [5]. A single convolutional extractor with shared parameters across electrodes improved cursor control in three participants and transferred across datasets, areas and participants [4]. Target-inference recalibration appeared capable of long-term unsupervised stabilization on a five-year archive, while distribution matching accumulated compounding errors [2], consistent with drift being a structured displacement rather than per-channel noise."
+        }
+      ],
+      "limitations": [
+        "Resting-state activity may carry the engagement state less reliably than active control; if the latent offset appears only during attempted movement, calibration still needs a few labeled or goal-inferable trials.",
+        "Low-rank drift and slow electrode loss both worsen soon after implantation, so cross-sectional correlations could overstate the manifold contribution without within-session intervention tests.",
+        "Constrained manifold drift was measured with ECoG over imagined movements in tetraplegic participants [1]; spike-based intracortical decoders add unit loss and waveform instability that need not follow the same low-rank structure.",
+        "The rat data [6] used stereotyped behaviours and implant durations of weeks, not the months to years over which human drift accumulates, leaving species and timescale confounds.",
+        "If most residual error is explained by a single global gain parameter, positing a three-dimensional latent overfits; the useful dimensionality is unknown a priori."
+      ],
+      "followups": [
+        "Fit a session-level low-rank latent model to the five-year iBCI archive of [2] and compare variance explained with per-channel signal-quality metrics.",
+        "Run a within-session online test in which the estimated latent offset is subtracted using unlabeled trials only, and compare recovery with supervised recalibration.",
+        "Relate the leading drift component to arousal, fatigue and time since sleep to test the engagement link directly.",
+        "Simulate or observe electrode drop-out and measure how much apparent performance decline is misattributed to channel loss."
+      ],
+      "data_sources": [
+        "Five-year offline intracortical cursor-control archive reported in [2], with daily sessions and inferred targets.",
+        "Multi-day ECoG imagined-movement dataset from tetraplegic participants in [1], with absolute manifold locations per session.",
+        "Monkey motor-cortex recordings from the NoMAD stabilization study [3] and the neural-engagement BCI paradigm [7].",
+        "Longitudinal microstimulation threshold and electrode-health logs from NCT01894802 (five participants, 27 implant-years) [8].",
+        "BrainGate2 clinical trial archive (NCT00912041) for intracortical performance and impedance logs."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "intracortical BCI",
+        "neural manifold",
+        "nonstationarity",
+        "recalibration",
+        "electrode stability"
+      ],
+      "related": [
+        "BRN-30-01",
+        "BRN-30-06"
+      ]
+    },
+    {
+      "id": "BRN-30-03",
+      "refs": [
+        "C10347",
+        "C09699",
+        "C09700",
+        "C05942",
+        "X05963",
+        "X19236",
+        "N00307",
+        "X07668",
+        "C12943"
+      ],
+      "title": "Adaptive deep brain stimulation on stimulation-entrained gamma reads back its own output",
+      "card_short": "Entrained gamma makes aDBS listen to itself",
+      "card_text": "Some adaptive DBS algorithms titrate stimulation using gamma that the stimulation itself entrains. Because that biomarker reflects both neural state and delivered amplitude, closing a loop on it is a system-identification problem, and naive controllers may hunt or drift.",
+      "significance_if_true": "Adaptive DBS is being positioned as the next standard of care for Parkinson's disease, and the first randomized feasibility trials use different markers: beta power, stimulation-entrained gamma, gait phase and decoded activity. Whether a biomarker is moved by the stimulus its own controller commands is a design variable no trial has isolated. If loop behaviour depends on this actuator coupling, it explains divergent adaptive DBS outcomes, yields a stability rule for biomarker selection, and prevents trials from comparing controllers that are not equivalent.",
+      "conjecture": "Stimulation-entrained gamma is a joint function of dopaminergic state and instantaneous stimulus amplitude. An adaptive DBS controller that regulates it therefore varies amplitude inversely with instantaneous circuit gain, producing amplitude-gamma oscillations at long loop delays. Controllers driven by biomarkers that stimulation suppresses (beta) or by decoded movement state should not show this coupling.",
+      "summary": "Adaptive DBS adjusts stimulation amplitude in real time. Its commonest physiomarker is subthalamic beta (13-30 Hz) activity, which stimulation suppresses [4]. Two prominent trials depart from this. In four patients with Parkinson's disease, stimulation-entrained gamma in subthalamic nucleus or motor cortex was the best marker of high versus low dopaminergic state, and adaptive stimulation improved symptoms and quality of life [1]. In five patients, gait-phase biomarkers from cortical or pallidal field potentials drove gait-synchronized stimulation and reduced falls [2]; a related framework decoded ongoing locomotor activity from subthalamic dynamics [3].\nThe proposed hidden variable is stimulus dependence. High-frequency subthalamic stimulation activates afferent axons while inhibiting local neurons through differential synaptic depression [7], and stimulation changes movement speed and acceleration state-dependently [5,6]. If gamma is entrained by each pulse, its amplitude approximates the product of instantaneous neural gain and delivered amplitude. A controller that raises amplitude to lift gamma changes the variable it senses.\nThe hypothesis is new because the entrained-gamma trial treated the marker only as a state readout [1]. It predicts that logged gamma power is predicted by the amplitude envelope, that amplitude oscillates at the controller update period when updates outlast circulation delay, and that energy-normalized control differs between biomarker classes. Confirm by an amplitude-step probe showing a gamma response and by simulated entrained-gamma controllers showing limit cycles absent from beta-driven ones.",
+      "evidence": [
+        {
+          "heading": "Three controllers, three kinds of biomarker",
+          "text": "In a blinded randomized crossover pilot, four male patients with Parkinson's disease received adaptive and continuous stimulation; stimulation-entrained gamma oscillations in the subthalamic nucleus or motor cortex were identified as the optimal markers of high versus low dopaminergic states in all four, and adaptive stimulation improved motor symptoms and quality of life [1]. In a randomized crossover study of five patients with pallidal stimulation and subdural paddles, personalized gait-phase biomarkers from cortical or pallidal field potentials were embedded in a bidirectional neurostimulator; adaptive stimulation improved step variability and symmetry and, in three multi-day completers, reduced falls [2]. Another framework decoded ongoing locomotor activities in real time from subthalamic dynamics and adapted parameters by activity [3]."
+        },
+        {
+          "heading": "The stimulus changes the signals used to control it",
+          "text": "Beta-band activity (13-30 Hz) is the canonical adaptive DBS marker, but physiomarker variability and stimulation artifacts remain limitations [4]. Within-movement beta bursts reduced acceleration when patients drew freely, and stimulation increased acceleration around those bursts [5]. Burst stimulation during fast movements enhanced subsequent movement speed more than stimulation during slow movements in 24 patients [6]. At the circuit level, high-frequency subthalamic stimulation activates afferent axons while inhibiting local neurons, with glutamate release depressed more than GABA [7], and transcranial ultrasound pulsed at 130 Hz lowered ipsilateral subthalamic beta by 10.34% [8]. Signals a controller reads are outputs of the stimulation as well as of the disease."
+        },
+        {
+          "heading": "Probing the loop instead of trusting the marker",
+          "text": "Transcranial ultrasound trials in 17 patients with subthalamic electrodes have compared deep and superficial targets against directly recorded subthalamic activity [9], which is the system-identification logic needed here: deliver small amplitude steps at intervals that do not match the controller period and estimate the gain and delay from amplitude to each candidate biomarker. A biomarker with near-zero gain and a short time constant suits a simple negative loop; an entrained biomarker needs sign inversion or stimulation-free sampling windows. This distinction is absent from current reviews of adaptive DBS limitations [4]."
+        }
+      ],
+      "limitations": [
+        "Entrained gamma may be small relative to movement-related or levodopa-related gamma, so its gain from amplitude could be too weak to destabilize a slow controller; the hypothesis would then reduce to a measurement caveat.",
+        "The adaptive arm in [1] was compared with clinically optimized continuous stimulation; improved outcomes may come from personalization of the marker rather than from closed-loop dynamics.",
+        "Trials differ in target (subthalamic versus pallidal), electrode type and update rate, so divergent outcomes could reflect anatomy or device latency rather than biomarker coupling.",
+        "A controller with slow updates and saturating amplitude limits may settle at a stable equilibrium; hunting applies only above a loop-gain threshold that is unknown.",
+        "Stimulation artifacts can mimic gamma in sensed channels independently of any neural response, producing the predicted coupling for a purely technical reason."
+      ],
+      "followups": [
+        "Estimate the transfer function from stimulation amplitude to sensed gamma and beta using amplitude steps already present in clinical programming logs.",
+        "Simulate entrained versus suppressed biomarkers under the same update period and delay, and compare amplitude variance and ceiling dwell time.",
+        "Test a hybrid controller that samples gamma only in brief stimulation-free windows, and compare delivered energy for equal symptom control.",
+        "Examine whether the ranking of biomarkers in [1] persists after regressing out stimulation amplitude."
+      ],
+      "data_sources": [
+        "Chronic adaptive-versus-continuous DBS recordings from the four patients in NCT03582891 [1], with stimulation amplitude logs.",
+        "Gait-synchronized adaptive DBS crossover dataset from NCT04675398 (five patients) [2].",
+        "Activity-dependent adaptive DBS dataset from NCT06791902 [3], with decoded locomotor state and delivered parameters.",
+        "Subthalamic local field potentials recorded in 17 patients during transcranial ultrasound [9]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "adaptive DBS",
+        "closed-loop control",
+        "gamma oscillations",
+        "beta band",
+        "Parkinson's disease"
+      ],
+      "bridge": "Computation & Engineering - control theory: sensor-actuator collinearity",
+      "related": [
+        "BRN-30-09",
+        "BRN-30-07"
+      ]
+    },
+    {
+      "id": "BRN-30-04",
+      "refs": [
+        "N00148",
+        "N00961",
+        "N00307",
+        "X28420",
+        "C12736",
+        "X28421"
+      ],
+      "title": "Deep brain stimulation and seizures engage one myelination programme with opposite therapeutic signs",
+      "card_short": "DBS myelin: same programme, opposite signs",
+      "card_text": "Stimulation of a white-matter tract thickens myelin in that tract, and seizures likewise drive oligodendrogenesis in their network. If both act through activity-dependent myelination, whether DBS remodels a circuit usefully or reinforces hypersynchrony depends on the circuit's synchrony, not on stimulation alone.",
+      "significance_if_true": "Deep brain stimulation and epilepsy are treated as separate problems, yet both change how strongly axons conduct over weeks to months. If the slow component of DBS benefit is activity-dependent myelination, its sign should be predictable from the circuit being driven: consolidating a quiet circuit in depression or Parkinson's disease, but potentially reinforcing a seizure network in epilepsy. This would give a molecular handle on DBS carry-over effects, flag which prolonged stimulation protocols are risky, and connect neuromodulation to remyelination biology.",
+      "conjecture": "High-frequency DBS drives activity-dependent myelination in the stimulated tract through the signal that absence seizures use for maladaptive myelination. Its sign depends on whether stimulated fibres desynchronize or synchronize: blocking oligodendrogenesis should abolish the weeks-to-months component of DBS benefit and carry-over, whereas prolonged stimulation of a hyper-synchronous network should raise myelination and ictal coherence.",
+      "summary": "DBS has acute synaptic mechanisms: high-frequency subthalamic stimulation activates afferent axons while inhibiting local neurons through differential depression of glutamate more than GABA release [3], and brief bursts exciting parvalbumin while inhibiting Lhx6 globus pallidus neurons give benefits lasting hours [4]. Yet clinical benefit evolves over weeks, and macaque subcallosal cingulate DBS increased fractional anisotropy in the cingulum bundle, myelinated oligodendrocytes and myelin thickness in the mid-cingulum, and changed default-mode connectivity [1].\nMyelination is activity-dependent. In two absence-epilepsy models, seizures increased oligodendrogenesis and myelination within the seizure network only after onset; suppressing seizures prevented it, and blocking activity-dependent myelination reduced seizure burden and ictal EEG coherence [2]. The myelin response to DBS may be the healthy-use version of a programme that disease turns maladaptive.\nThe prediction is directional. DBS activates axons [3,4], so DBS-evoked myelination should follow the activity imposed. Where stimulation desynchronizes a circuit, remodelling consolidates the low-synchrony state and yields carry-over. Where prolonged stimulation meets a hypersynchronous network, as in anterior thalamic DBS for drug-resistant epilepsy, where acute stimulation releases adenosine and reduces seizure severity but prolonged stimulation increases ADORA1 expression and reshapes excitatory transcriptional programmes [5], the same programme could reinforce synchrony [2]. Myelin as a gatekeeper of circuit plasticity is established [6]; its sign under therapeutic stimulation is not.\nConfirmation: blocking oligodendrogenesis after DBS should truncate late benefit, and longitudinal diffusion MRI in epilepsy patients on prolonged DBS should show tract-specific myelin change scaling with ictal coherence.",
+      "evidence": [
+        {
+          "heading": "DBS thickens myelin in the stimulated bundle",
+          "text": "In macaques, subcallosal cingulate DBS targeting white matter produced a selective increase in fractional anisotropy, a diffusion marker of white-matter microstructure, in the cingulum bundle. At the cellular level this was accompanied by an increase in myelinated oligodendrocytes and in the degree of myelination in the mid-cingulum bundle. The same stimulation altered brain-wide functional connectivity, most notably default-mode network interactions with the subcallosal cingulate [1]. This is the clearest evidence that DBS remodels white matter, but the study did not test whether the remodelling is necessary for therapeutic benefit."
+        },
+        {
+          "heading": "Seizure-driven myelination is maladaptive and preventable",
+          "text": "In Wag/Rij rats and Scn8a mutant mice with absence seizures, oligodendrogenesis and myelination increased specifically within the seizure network and only after epilepsy onset. Pharmacological seizure suppression in Wag/Rij rats prevented the aberrant myelination. Blocking activity-dependent myelination decreased seizure burden over time and reduced ictal synchrony measured by EEG coherence [2]. Activity-dependent myelin plasticity is increasingly viewed as a gatekeeper of circuit function [6], so the same process can strengthen a circuit for or against its host depending on which activity is repeated."
+        },
+        {
+          "heading": "DBS acts on the axons that oligodendrocytes sense",
+          "text": "High-frequency subthalamic stimulation activates afferent axons while inhibiting postsynaptic neurons through differential synaptic depression, with a larger decrease in glutamate than GABA release [3]. Brief electrical bursts that exploit synaptic differences to excite parvalbumin neurons and inhibit Lhx6 neurons of the external globus pallidus gave therapeutic effects in dopamine-depleted mice extending several hours after stimulation, far exceeding conventional stimulation [4]. In epilepsy, anterior thalamic DBS in a kindling model evoked rapid neuron-associated adenosine release and reduced seizure severity, while prolonged stimulation in chronic kainic-acid epilepsy increased Adora1 expression and reshaped excitatory transcriptional programmes [5]. Prolonged stimulation is thus not a longer version of acute stimulation; it changes the excitatory neuron's molecular state."
+        }
+      ],
+      "limitations": [
+        "Macaque subcallosal cingulate DBS and human subthalamic DBS differ in target, frequency and species; extrapolating myelin remodelling to every DBS indication may be unwarranted.",
+        "The maladaptive myelination evidence comes from genetic and rat absence models with bilateral synchronous spike-wave discharges, not from focal human drug-resistant epilepsy receiving DBS.",
+        "Fractional anisotropy increases can reflect oedema, gliosis or axonal packing rather than new myelin, and cellular data exist only in macaques.",
+        "Stimulation also activates microglia and alters vascular permeability, so any late effect of blocking oligodendrogenesis could be immune rather than myelin-mediated.",
+        "Carry-over of hours after patterned bursts [4] is too fast for myelination, so at least two mechanisms exist; the hypothesis concerns only the weeks-to-months component."
+      ],
+      "followups": [
+        "In macaques receiving subcallosal cingulate DBS, add a conditional block of oligodendrogenesis and test whether late diffusion and connectivity changes and behavioural benefit are lost.",
+        "Image cingulum and thalamocortical tracts longitudinally in epilepsy and depression patients on prolonged DBS, relating tract myelin metrics to ictal coherence and symptom change.",
+        "Compare continuous, burst-patterned and responsive DBS for myelin signatures; only protocols that desynchronize the target should consolidate a low-synchrony state.",
+        "Test whether baseline myelination and age predict how much carry-over a patient shows after stimulation is switched off."
+      ],
+      "data_sources": [
+        "Longitudinal structural and diffusion MRI from the macaque subcallosal cingulate DBS experiment in [1].",
+        "Human Connectome Project diffusion and resting-state MRI for tractography of stimulated bundles.",
+        "Human drug-resistant epilepsy multiomic and Patch-seq data from cortex, hippocampus and amygdala reported in [5].",
+        "Longitudinal imaging and EEG from patients on anterior thalamic DBS for epilepsy, and from the depression DBS cohort of NCT01984710.",
+        "Single-cell atlases of the human oligodendrocyte lineage (Human Cell Atlas brain, Allen Brain Atlas) for remyelination programmes."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "deep brain stimulation",
+        "myelin plasticity",
+        "oligodendrocytes",
+        "epilepsy",
+        "depression"
+      ],
+      "bridge": "Biomedicine - remyelination biology: activity-dependent oligodendrogenesis",
+      "related": [
+        "BRN-30-06"
+      ]
+    },
+    {
+      "id": "BRN-30-05",
+      "refs": [
+        "H00485",
+        "C07809",
+        "X06614",
+        "X19898",
+        "N01101",
+        "R02537"
+      ],
+      "title": "Stroke recovery through motor-imagery BCIs tracks imagery-execution subspace overlap, not imagery strength",
+      "card_short": "BCI rehab depends on imagery-execution overlap",
+      "card_text": "In motor cortex, imagined movement reuses execution dynamics but in an orthogonal, output-null subspace. After stroke, patients whose imagery stays orthogonal to the execution subspace may gain little from standard BCI training; aligning decoders to each patient's shared subspace should predict and improve recovery.",
+      "significance_if_true": "Motor-imagery BCIs are being trialled in stroke patients with small average gains. If response depends on whether imagery dynamics can be reoriented into the execution subspace, weak results in some patients and the positive average in the largest trial become explicable by a measurable baseline property of each patient's motor cortex. It would turn patient selection for BCI rehabilitation from clinical gestalt into a neural-manifold measurement and suggest how decoders should be personalized.",
+      "conjecture": "Upper-limb motor recovery from motor-imagery BCI training after stroke is predicted by the overlap between a patient's imagery and attempted-movement population subspaces in residual motor cortex, not by imagery vividness or baseline motor score. Patients whose imagery lies predominantly in an output-null subspace orthogonal to movement dimensions should be non-responders unless feedback is contingent on the shared subspace.",
+      "summary": "Motor cortex is active during imagined movement, and intracortical recordings in two people with incomplete spinal cord injury show how: population activity decomposes into three orthogonal subspaces, one shared between action and imagery and one unique to each, with the action-unique and imagery-unique subspaces containing strikingly similar dynamics. Imagery thus retains execution dynamics but reorients motor-output components into an output-null subspace [1].\nStroke BCIs exploit this. In a multicentre randomized trial at 17 centres, 296 patients with ischemic stroke were assigned to BCI rehabilitation or traditional training; Fugl-Meyer upper-extremity gain at one month was 13.17 with BCI and 9.83 without, a mean difference of 3.35 points (95% CI 1.05 to 5.65) [2]. EEG systems now decode motor execution and imagery of individual fingers to drive a robotic hand [3]. Average gains of this size hide heterogeneity.\nThe hypothesis supplies a baseline neural predictor. After stroke, residual motor cortex reorganizes, and its output dimensions may no longer coincide with the imagery directions used to fit generic decoders. Healthy neural priors can realign decoding in glioma-infiltrated motor cortex, with the model down-weighting pathological noise and re-anchoring on compensatory regions [4]; internal-state changes shape BCI learning [5] and stimulation effects are state-dependent [6]. No study has tested whether baseline subspace geometry predicts rehabilitation gain.\nConfirmation: pre-training cosine similarity between imagery and attempted-movement subspaces should explain much of the variance in individual Fugl-Meyer gain, with the 3.35-point average concentrated in high-overlap patients.",
+      "evidence": [
+        {
+          "heading": "Imagery reorients execution dynamics into an output-null space",
+          "text": "Intracortical recordings from motor cortex of two people with incomplete spinal cord injury during actual and imagined isometric wrist extensions were decomposed into three orthogonal subspaces: one similarly active in both tasks, one active only for action and one only for imagery. Although orthogonal, the action-unique and imagery-unique subspaces contained a strikingly similar set of dynamic features, indicating that imagery keeps the population dynamics of execution while reorienting output or feedback components into an output-null imagery subspace [1]."
+        },
+        {
+          "heading": "Small average gains from BCI rehabilitation hide variation",
+          "text": "In an investigator-initiated, multicentre, randomized, open-label trial with blinded outcome assessment at 17 centres in China, 296 patients with ischemic stroke were assigned to BCI training plus traditional rehabilitation or to traditional rehabilitation alone. Fugl-Meyer upper-extremity change from baseline to one month was 13.17 (95% CI 11.56 to 14.79) in the BCI group and 9.83 (95% CI 8.19 to 11.47) in controls, a mean difference of 3.35 points (95% CI 1.05 to 5.65; p = 0.0045). Adverse events were similar (22.00% versus 21.23%) [2]. Non-invasive finger-level decoding shows imagery-driven robotic control is technically feasible [3], but the trial reported group means, not neural predictors of who responds."
+        },
+        {
+          "heading": "Decoding in pathological cortex re-anchors to residual regions",
+          "text": "In gesture classification from high-density ECoG over glioma-infiltrated motor cortex, a training paradigm constrained by healthy neural priors improved accuracy by more than 10% and restored the correlation between distorted and canonical motor-command geometry from r = 0.66 to r = 0.94. The model spontaneously down-weighted high-power pathological noise and shifted spatial attention toward functionally compensatory regions [4]. This shows decoders can be steered away from noise and toward residual signal in damaged cortex, but not that the geometry of imagery relative to execution predicts rehabilitation."
+        }
+      ],
+      "limitations": [
+        "The 3.35-point trial difference [2] is between groups; without individual-level neural recordings the heterogeneity invoked here may be small or better explained by lesion load and corticospinal tract integrity.",
+        "Subspace overlap was demonstrated in incomplete spinal cord injury with preserved wrist function [1], not in stroke cortex, where lesions and maladaptive plasticity may alter imagery and execution differently.",
+        "A generic decoder's feedback may itself teach patients to move imagery into the shared subspace over sessions, so baseline overlap might be a modifiable training target rather than a fixed predictor.",
+        "Spontaneous recovery, time since stroke and therapy dose predict outcome and could correlate with both imagery quality and recovery without causal mediation.",
+        "If the shared subspace is only one or two dimensions, noise from a few scalp EEG electrodes could make baseline overlap unreliable."
+      ],
+      "followups": [
+        "In the trial cohort of [2] or a new cohort, record high-density EEG motor imagery before and after training, compute imagery-execution subspace overlap, and test its association with Fugl-Meyer gain.",
+        "Run a randomized subtrial comparing generic versus per-patient aligned decoders in low-overlap patients, with functional electrical stimulation as a third arm.",
+        "Use intracortical or ECoG recordings in people with chronic stroke during attempted and imagined hand movement to map the three-subspace structure directly.",
+        "Check whether overlap grows over training sessions and whether its growth predicts recovery, distinguishing predictor from mechanism."
+      ],
+      "data_sources": [
+        "Trial dataset and EEG recordings from NCT04387474 (296 patients with ischemic stroke, Fugl-Meyer upper-extremity outcome) [2].",
+        "PhysioNet EEG Motor Movement/Imagery Dataset (109 participants performing real and imagined hand and foot movements).",
+        "ENIGMA Stroke Recovery pooled cohorts (lesion imaging and motor outcomes) for stratifying by lesion load.",
+        "Intracortical action-versus-imagery recordings from the two participants with spinal cord injury in [1]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "stroke rehabilitation",
+        "motor imagery",
+        "brain-computer interface",
+        "neural subspaces",
+        "motor cortex"
+      ],
+      "related": [
+        "BRN-30-08"
+      ]
+    },
+    {
+      "id": "BRN-30-06",
+      "refs": [
+        "C12892",
+        "T01021",
+        "X23538",
+        "X28763",
+        "T00821",
+        "X05788",
+        "X19232"
+      ],
+      "title": "The slow rise in intracortical microstimulation thresholds is neuroimmune, not material failure",
+      "card_short": "ICMS threshold drift is mostly gliosis",
+      "card_text": "Even after 168 million pulses, intracortical microstimulation electrodes slowly need more current to evoke touch, about 3.5 microamperes per year. That drift may come from chronic glial encapsulation rather than metal wear, so early anti-inflammatory treatment around the implant should flatten it.",
+      "significance_if_true": "Sensory neuroprostheses must evoke reliable touch for decades, and a 21% loss of functional electrodes over 2 to 10 years with steadily rising thresholds limits everything from grasping to vision restoration by microstimulation. If threshold drift is set by chronic perielectrode inflammation rather than by electrode metallurgy or use, it becomes modifiable: the same ultrasound or BDNF-eluting strategies that improve chronic recording should protect stimulation, and an anti-inflammatory protocol could be trialled before sensory arrays are implanted.",
+      "conjecture": "The annual rise in intracortical microstimulation detection threshold, about 3.5 microamperes per year, and electrode attrition are set primarily by chronic perielectrode microglial and astrocytic encapsulation, not by metal dissolution or pulse count. Reducing chronic glial coverage, for example with low-intensity pulsed ultrasound or BDNF-presenting antifouling surfaces, should proportionally reduce the yearly threshold increment.",
+      "summary": "Intracortical microstimulation of somatosensory cortex restores touch: in people with tetraplegia it cut trial times on a clinical upper-limb assessment by half (median from 20.9) [4], and patterned stimulation through electrodes with overlapping projected fields evokes edges and apparent motion [3]. Its durability is now measurable. Across five participants implanted for 2 to 10 years, more than 168 million pulses caused no serious adverse events and no direct negative effect on electrode health, yet detection thresholds rose by about 3.5 microamperes per year and 64 +/- 13% of electrodes still evoked reliable sensations, including 60% after 10 years in one participant [1].\nTwo candidate causes exist. The device appears blameless in published data, since pulse count and electrode health had no direct negative effect [1]. The tissue response is documented: implanting a microelectrode activates microglia and astrocytes. Low-intensity pulsed ultrasound in the first week increased microglial migration speed by 128%, reduced microglial activation by 17%, cut microglial coverage of the electrode by 50% and astrocytic scarring by 36%, and improved chronic recording [5]. A flexible fibre presenting BDNF behind a lubricant-infused antifouling surface recorded single units stably for over 12 months [6].\nWhat is new is that the same glial process may set the stimulation threshold, so threshold drift is preventable. Overlapping fields from several electrodes already produce more localizable sensations than single weak ones [2], and mechanisms linking tissue response to perception are only beginning to be mapped [7]. Confirmation: per-electrode threshold slope should correlate with local glial coverage rather than pulse count, and pre-treated arrays should show a smaller yearly increment.",
+      "evidence": [
+        {
+          "heading": "Thresholds rise while electrode health appears intact",
+          "text": "In an early feasibility trial (NCT01894802), five participants with spinal cord injury each received two microelectrode arrays in the hand area of Brodmann's area 1. Across 168 million stimulation pulses and 27 combined implant-years, there were no serious adverse events and no direct negative effects on electrode health. Yet detection thresholds increased slowly over time, about 3.5 microamperes per year, and 64 +/- 13% of electrodes still reliably evoked tactile sensations, about a 21% decrease in functional electrodes, including 60% after 10 years in one participant [1]."
+        },
+        {
+          "heading": "Glia define the electrode-tissue interface and can be shifted",
+          "text": "Implanting a cortical microelectrode activates microglia, triggers an inflammatory cascade and foreign-body response, and opens the blood-brain barrier. Two-photon imaging showed that low-intensity pulsed ultrasound during the first week increased microglia migration speed by 128%, enhanced expansion area by 109%, reduced microglial activation by 17%, reduced microglial coverage of the electrode by 50% and astrocytic scarring by 36%, with improved chronic recording performance [5]. A flexible fibre coated with BDNF and a lubricant-infused antifouling surface recorded high-quality single units for more than 12 months [6]."
+        },
+        {
+          "heading": "Sensations depend on current spread that glia would alter",
+          "text": "Single electrodes typically evoke only weak sensations, and overlapping projected fields from several electrodes produce more localizable, intense percepts [2]. Spatially patterned stimulation through electrodes with structured projected fields evokes sensations of edges and of motion with controllable speed and direction, improving use of a brain-controlled bionic hand [3]. Adding tactile feedback through microstimulation halved trial times on a clinical upper-limb assessment compared with vision alone [4]. All of these functions depend on the current needed to recruit neurons; a slowly thickening glial capsule between electrode and neurons would raise that current for every electrode. Microstimulation mechanisms and the tissue response to insertion remain active challenges [7]."
+        }
+      ],
+      "limitations": [
+        "Threshold rise could reflect loss of nearby neurons or axonal die-back from insertion trauma rather than ongoing encapsulation; both are biological, but the claim that late anti-inflammatory treatment helps would fail.",
+        "Electrode health was judged from macroscopic measures; microscopic corrosion, delamination or insulation cracking was not excluded and could contribute to drift.",
+        "The human data have five participants and no within-participant controls, and the animal ultrasound work measured recording quality rather than stimulation thresholds.",
+        "Pulsed ultrasound has mechanical and thermal effects on neurons as well as on glia, so any effect on thresholds could be neuromodulatory rather than anti-inflammatory.",
+        "If thresholds rise past charge-safety limits, the relevant outcome is the number of electrodes crossing a limit, a different statistic from the mean slope."
+      ],
+      "followups": [
+        "Measure stimulation thresholds and recording quality in the same implanted animals with and without early pulsed ultrasound or BDNF-eluting coatings.",
+        "In longitudinal human data, model per-electrode threshold slope against pulse count, impedance, projected-field shape and electrode position within the array.",
+        "Test whether non-invasive pulsed ultrasound in the weeks after implantation reduces the 3.5 microampere yearly increment in a small randomized trial.",
+        "Determine in post-mortem tissue from arrays with known threshold histories whether threshold rise is accompanied by loss of neuronal somata around the tip."
+      ],
+      "data_sources": [
+        "NCT01894802 microstimulation feasibility data: thresholds, projected fields and electrode health for five participants [1].",
+        "Two-photon longitudinal imaging datasets of ultrasound-treated implanted microelectrodes from [5].",
+        "Chronic recording and histology datasets for BDNF-coated flexible fibres from [6].",
+        "Post-mortem explant tissue from human intracortical implant donors, where available, with antemortem threshold records."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "intracortical microstimulation",
+        "electrode longevity",
+        "neuroinflammation",
+        "microglia",
+        "somatosensory cortex"
+      ],
+      "bridge": "Biomedicine - implant immunology: the foreign-body response to neural devices",
+      "related": [
+        "BRN-30-02",
+        "BRN-30-04"
+      ]
+    },
+    {
+      "id": "BRN-30-07",
+      "refs": [
+        "C10383",
+        "C11160",
+        "N02287",
+        "X12584",
+        "C05942",
+        "H00094"
+      ],
+      "title": "Circadian phase sets the trigger threshold for responsive deep brain stimulation in OCD",
+      "card_short": "Circadian threshold for responsive DBS",
+      "card_text": "Ventral-striatal theta/alpha power in obsessive-compulsive disorder oscillates with the circadian cycle. Fixed threshold-triggered stimulation is therefore likely to mis-time triggers between day and night, and a time-of-day normalised threshold could deliver less stimulation for the same symptom control.",
+      "significance_if_true": "Responsive DBS is meant to treat symptoms when they occur, not on a fixed schedule. Chronic at-home recordings now make years of adaptive delivery possible, but thresholds are still set during daytime clinic visits. If a symptom biomarker has a circadian baseline, a fixed threshold confounds symptom state with time of day, systematically mis-dosing patients at night and confusing circadian variation with clinical response. Correcting for circadian phase is simple, applies to any oscillatory biomarker, and is testable in existing recordings.",
+      "conjecture": "In obsessive-compulsive disorder, the ventral-striatal theta/alpha (around 9 Hz) biomarker used to trigger responsive deep brain stimulation has a circadian baseline partly independent of symptom intensity. A fixed daytime threshold therefore triggers at different rates across 24 hours, and a threshold normalised to time of day will achieve equal symptom control with lower total stimulation energy.",
+      "summary": "Adaptive DBS devices record while they stimulate. In obsessive-compulsive disorder, over 1,000 hours of ventral-striatal local field potentials in clinic and at home were synchronized to disease-specific behaviours [2], and first-in-human responsive stimulation guided by ventral-striatal electrophysiology durably ameliorated compulsions [3]. In twelve patients with treatment-resistant OCD, theta/alpha (9 Hz) power in the most symptomatic state showed a prominent circadian pattern, and neural periodicity predicted clinical response to DBS [1]. In treatment-resistant depression, subcallosal cingulate dynamics tracked recovery in ten participants [4].\nThe hypothesis states a confound rather than a new marker. If the biomarker baseline oscillates with circadian phase, a single threshold set at midday will fire too often at one hour of night and too rarely at another, whether or not symptoms vary. Sleep-wake state itself re-organises subcortical rhythms: a 19-45 Hz oscillation in central thalamus appears only in REM sleep and wakefulness and is absent in non-REM sleep [5]. Reviews of adaptive DBS already list physiomarker variability as a key limitation [6]; circadian structure is a predictable part of it.\nWhat is new: neither the circadian finding [1] nor the home-recording studies [2,3] separated circadian phase from symptom intensity at the moment of triggering. Confirmation: in chronic recordings with symptom logs, a 24-hour cosine term should explain at least a quarter of biomarker variance after adjusting for reported symptoms, and normalised thresholds should cut total stimulation time at unchanged symptom burden.",
+      "evidence": [
+        {
+          "heading": "The OCD biomarker has a circadian pattern",
+          "text": "Continuous intracranial recordings from twelve individuals with treatment-resistant OCD receiving DBS (NCT05915741) were used to build neurobehavioral models in an initial cohort of five patients and to test them in a held-out cohort of seven. Before DBS activation, in the most symptomatic state, theta/alpha (9 Hz) power in the ventral striatum showed a prominent circadian pattern, and neural periodicity predicted clinical response to stimulation [1]. The same group had previously synchronized over 1,000 hours of ventral-striatal field potentials in clinic and at home to disease-specific behaviours in participants with recording-capable devices [2]."
+        },
+        {
+          "heading": "Responsive stimulation uses precisely this signal",
+          "text": "In a first-in-human application, responsive DBS guided by ventral-striatal electrophysiology of obsession durably ameliorated compulsions in treatment-resistant OCD, motivated by the episodic and trigger-dependent nature of obsessions [3]. Thresholds for triggering such stimulation are typically programmed in clinic. In depression, cingulate dynamics tracked recovery during subcallosal cingulate DBS in ten participants [4]. Together these studies show that closed-loop psychiatric DBS is now practical, which makes the threshold rule, not the signal, the main remaining choice."
+        },
+        {
+          "heading": "Sleep-wake state re-organises subcortical oscillations",
+          "text": "Direct recordings from the human thalamus revealed a 19-45 Hz oscillation present only during REM sleep and wakefulness and absent in non-REM sleep, distinguishing REM microstates and specific to central thalamus [5]. Physiomarker variability, signal artifacts and the lack of standardized programming protocols are already recognised limitations of adaptive DBS [6]. A biomarker evaluated during a daytime clinic visit is therefore sampled at one circadian and vigilance state and applied across all others; the hypothesis is that this mismatch is large enough to matter for delivered dose."
+        }
+      ],
+      "limitations": [
+        "Circadian variation in the biomarker could be driven by dopaminergic medication timing, meals, activity or sleep timing rather than by an intrinsic circadian clock; a constant-routine protocol would be needed to separate them.",
+        "The circadian pattern was reported in the untreated, most symptomatic state before DBS activation [1]; stimulation itself and months of therapy may flatten or shift it.",
+        "Lower stimulation energy is valuable only if symptom control is unchanged; night-time stimulation may be doing useful work during sleep-related symptom transitions.",
+        "With twelve patients in [1], individual phase differences may be large, so a population-average normalisation could be wrong for some patients.",
+        "Trigger rates could already be adjusted informally by clinicians, so the size of any unchecked dose error is unknown."
+      ],
+      "followups": [
+        "Reanalyse at-home field potentials from [2] and [1] with mixed models including time of day, symptom report and stimulation status as predictors.",
+        "Run a crossover comparing fixed versus circadian-normalised thresholds for total stimulation time, symptom scores and sleep quality.",
+        "In patients on stable continuous medication delivery, test whether the circadian component persists, which would argue against medication timing.",
+        "Use clock-controlled constant-routine recordings to confirm an endogenous circadian period near 24 hours."
+      ],
+      "data_sources": [
+        "Chronic ventral-striatal local field potentials and clinical-response data from twelve OCD patients in NCT05915741 [1].",
+        "Over 1,000 hours of clinic and at-home ventral-striatal field potentials synchronized to behaviours in OCD from [2].",
+        "Subcallosal cingulate DBS recordings from ten patients with treatment-resistant depression in NCT01984710 [4].",
+        "Sleep-wake thalamic recording dataset from [5] for testing whether vigilance-state oscillations overlap the OCD biomarker band."
+      ],
+      "approach": "dry",
+      "difficulty": "low",
+      "topics": [
+        "responsive DBS",
+        "obsessive-compulsive disorder",
+        "circadian rhythm",
+        "biomarkers",
+        "closed-loop neuromodulation"
+      ],
+      "bridge": "Chronobiology - circadian gating of a disease biomarker",
+      "related": [
+        "BRN-30-03"
+      ]
+    },
+    {
+      "id": "BRN-30-08",
+      "refs": [
+        "M03996",
+        "C09701",
+        "X12671",
+        "N00204",
+        "N00787",
+        "H00485",
+        "N01101"
+      ],
+      "title": "The motor-intent axis of speech cortex is a user-controlled privacy gate for inner speech",
+      "card_short": "A mental key for speech-BCI privacy",
+      "card_text": "Inner and attempted speech share motor-cortex activity but differ along a motor-intent dimension. Rather than filtering inner speech after decoding, users might learn to shift that dimension deliberately, like a covert key, so the decoder unlocks only for attempted speech produced with the right intent signature.",
+      "significance_if_true": "Speech neuroprostheses are now used at home for thousands of hours, and they read the same motor-cortex activity during inner speech as during attempted speech, creating a privacy risk for thoughts users never meant to send. Current protections rely on decoding only when speech is attempted. If the motor-intent dimension is a controllable gate, privacy becomes a property of the user's learned control signal, an authenticating action rather than a filter, which changes how devices should be designed, tested for leakage and regulated.",
+      "conjecture": "The motor-intent dimension separating attempted from inner speech in motor cortex is controllable through decoder biofeedback. Within a few sessions, users should learn to give attempted speech a motor-intent signature outside the inner-speech range, so a decoder gated on this axis rejects at least 95% of inner speech with under 5% loss in attempted-speech accuracy; poor modifiability should identify users whose inner speech leaks.",
+      "summary": "In four participants with intracortical recordings, inner speech was robustly represented in motor cortex and imagined sentences could be decoded in real time. Its representation correlated highly with attempted speech, but a neural motor-intent dimension distinguished the two, and some aspects of free-form inner speech were decoded during sequence recall and counting. The authors also demonstrated strategies that prevent speech BCIs from unintentionally decoding private inner speech [1]. Home use raises the stakes: one participant used a speech and cursor BCI for more than 3,800 hours over nearly two years, producing 1.96 million words [2].\nThe default privacy model is a filter: decode attempted speech only. The proposal is that motor intent is a low-dimensional orientation, the kind of population state learnable through closed-loop feedback, as BCI-learning monkeys learn new mappings while internal states shift population activity [7]. Motor imagery reorients output-related components into an orthogonal, output-null subspace [6], suggesting the intent difference is similarly low-dimensional. Users could then treat it as a covert second factor that unlocks decoding only when attempted speech carries the right signature.\nThe hypothesis is new in treating motor intent as an operator-controlled channel rather than a nuisance to classify. Confirmation: learned modulation of the motor-intent axis should cut false decoding of inner speech by at least 95% with under 5% change in word error rate, and baseline modifiability should predict who leaks. Non-invasive semantic decoding of imagined speech from fMRI [5] and rapid speech neuroprostheses [3,4] make these leakage questions urgent.",
+      "evidence": [
+        {
+          "heading": "Inner speech is represented in motor cortex and is decodable",
+          "text": "Using multi-unit recordings from four participants, inner speech was found to be robustly represented in motor cortex, and imagined sentences could be decoded in real time. Its representation was highly correlated with that of attempted speech, yet a neural motor-intent dimension distinguished the two. Some aspects of free-form inner speech could be decoded during sequence recall and counting tasks, and the authors described high-fidelity strategies that prevent speech BCIs from unintentionally decoding private inner speech [1]."
+        },
+        {
+          "heading": "Real-world use makes the privacy boundary consequential",
+          "text": "Over nearly two years a man with severe dysarthria from ALS used a multimodal intracortical BCI for more than 3,800 hours at home without researchers, producing 183,060 sentences and 1.96 million words at 56 words per minute, and using the speech BCI as keyboard input [2]. Speech-to-text has reached 62 words per minute with 23.8% word error rate on a 125,000-word vocabulary [3], and bimanual typing reaches 22 words per minute with 1.6% error [4]. At this scale, even a small rate of unintended decoding becomes a privacy breach."
+        },
+        {
+          "heading": "Motor imagery reorients population subspaces",
+          "text": "In motor cortex of two people with incomplete spinal cord injury, actual and imagined isometric wrist extensions occupied three orthogonal subspaces, one shared and two unique, with action-unique and imagery-unique dynamics strikingly similar; imagery appeared to reorient motor-output components into an output-null subspace [6]. In monkeys learning a BCI, large abrupt shifts in population activity, termed neural engagement, occurred regardless of how they affected performance [7]. Population subspaces are therefore both low-dimensional and modulated by internal state, the preconditions for volitional control. Non-invasive decoding also reconstructs the meaning of imagined speech and silent videos from fMRI [5], showing that the boundary extends beyond implanted devices."
+        }
+      ],
+      "limitations": [
+        "The motor-intent dimension was described for group data in four participants [1]; it may be a mixture of many small differences rather than a single controllable axis.",
+        "Voluntary control of a subspace may require days of biofeedback and many implanted electrodes; if users cannot learn the shift within a session, the authentication use case is impractical.",
+        "Someone intent on covert communication could learn to produce attempted-speech signatures for private speech, so a mental key protects against accident, not against a motivated user or coercive interrogation.",
+        "Reliance on a learned motor-intent signature could increase cognitive load and reduce natural speaking speed, a trade-off the hypothesis treats only as a 5% accuracy cost.",
+        "Non-invasive fMRI decoders [5] rely on different signals and may not have an accessible motor-intent dimension."
+      ],
+      "followups": [
+        "Quantify within single participants how separable attempted from inner speech is on the motor-intent axis and whether separation is one dimension or many.",
+        "Give users visual feedback of their motor-intent projection and test whether they can learn within one or two sessions to move attempted speech outside the inner-speech range.",
+        "Measure the leakage rate of inner speech when the gate is closed versus open, and under cognitive load or distraction.",
+        "Ask whether similar low-dimensional gates exist for non-invasive decoders and for other private states such as mental arithmetic."
+      ],
+      "data_sources": [
+        "Multi-unit motor-cortex recordings from the four participants of [1], including sequence recall and counting tasks.",
+        "Home-use speech and cursor logs from the intracortical BCI trial archive (NCT00912041) [2], where attempted speech is time-stamped.",
+        "Released intracortical speech datasets from [3] and typing trials from [4] for off-line separability analyses.",
+        "Open fMRI datasets of perceived, imagined and silent-video speech from [5]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "speech neuroprosthesis",
+        "inner speech",
+        "privacy",
+        "neuroethics",
+        "motor intent"
+      ],
+      "bridge": "Cybersecurity - two-factor authentication: a voluntary covert key as second factor",
+      "related": [
+        "BRN-30-05",
+        "BRN-30-01"
+      ]
+    },
+    {
+      "id": "BRN-30-09",
+      "refs": [
+        "X07668",
+        "C12943",
+        "H00433",
+        "N00701",
+        "T00754",
+        "T00082",
+        "X05963",
+        "R02537"
+      ],
+      "title": "Non-invasive deep-brain stimulation should be phase-locked to the target's endogenous oscillation",
+      "card_short": "Phase-locking for deep ultrasound and TI",
+      "card_text": "Focused ultrasound pulsed at 130 Hz lowers subthalamic beta power and speeds reactions in Parkinson's disease, but open-loop outcomes vary. The effect may depend on when each pulse lands in the endogenous beta cycle; phase-locked stimulation could be substantially more reliable than the same dose at random phase.",
+      "significance_if_true": "Non-invasive deep stimulation promises to replace implanted electrodes for conditions from Parkinson's disease to depression, but open-loop trials report modest and variable effects. If the effect depends on timing relative to the target's own rhythm, variability is expected and correctable: patients who already carry sensing electrodes can record the target oscillation, trigger non-invasive pulses at the preferred phase, and test causality within a single session. This would set a standard for closed-loop non-invasive neuromodulation and guide device design.",
+      "conjecture": "The effect of non-invasive deep stimulation on a deep target is governed by the phase of the target's own oscillation at pulse arrival. In Parkinson's disease, 130 Hz pallidal ultrasound pulses delivered at one phase of the subthalamic beta cycle should suppress beta substantially more than an equal number of pulses at the opposite or random phase, and phase-locking should at least double beta suppression.",
+      "summary": "Non-invasive access to deep targets is the main promise of transcranial ultrasound and temporal interference stimulation. Pallidal ultrasound pulsed at 130 Hz, inspired by clinical DBS, reduced ipsilateral subthalamic beta power by 10.34% (95% CI 3.81% to 16.87%) in a randomised controlled crossover study of four men with Parkinson's disease, and reduced reaction time, a measure of bradykinesia, by 17.70%; beta change correlated between ipsilateral subthalamic nucleus and motor cortex (R2 = 0.980) [1]. In 17 patients with subthalamic electrodes, ultrasound of deep and superficial targets was evaluated against directly recorded local field potentials [2]. Temporal interference steers deep fields in humans [4], but standard protocols cause off-target modulation, reduced by a three-pair configuration with one phase-shifted pair [5].\nOpen-loop outcomes differ in sign: in a double-blind sham-controlled study, striatal temporal interference at 80 Hz, but not 20 Hz, abolished reinforcement benefits on motor learning [3]. Effects are generally state-dependent [7], and subthalamic beta comes in context-dependent bursts modulated by stimulation [8].\nThe new claim is that the relevant state is the phase of the target oscillation at pulse arrival. A fixed 130 Hz train samples each patient's beta at an arbitrary phase, so its effect averages over phases and varies across sessions and individuals. Patients often carry sensing DBS leads, so phase can be estimated in real time to trigger non-invasive pulses. Confirmation: suppression should differ between preferred and opposite phases, and phase-locking should more than double the 10.34% beta reduction at equal pulse count.",
+      "evidence": [
+        {
+          "heading": "Open-loop deep ultrasound moves a disease oscillation",
+          "text": "In a randomised controlled crossover study in four male participants with Parkinson's disease, pallidal transcranial ultrasound pulsed at 130 Hz reduced beta-band power in the ipsilateral subthalamic nucleus by 10.34% (95% CI 3.81% to 16.87%, false-discovery-rate adjusted) and reduced bradykinesia, measured as change in reaction time, by 17.70% (95% CI 8.95% to 26.41%). Beta-power reduction was correlated between ipsilateral subthalamic nucleus and primary motor cortex (R2 = 0.980) but not the contralateral side [1]. The design mimicked clinical DBS, yet pulses were delivered continuously rather than locked to any phase of the endogenous beta cycle."
+        },
+        {
+          "heading": "The target oscillation is something stimulation acts upon",
+          "text": "Transcranial ultrasound of deep and superficial motor-network targets was evaluated in 17 patients with subthalamic electrodes in the on-medication and off-DBS states, with activity recorded directly from the subthalamic nucleus [2]. Subthalamic beta bursts occur during fine drawing movements, reduce acceleration mainly when drawing freely, and stimulation increases acceleration around them [8]. Since beta is rhythmic and phase-specific in its behavioural relation, a fixed-rate stimulus and a phase-locked one need not have the same effect even at identical energy."
+        },
+        {
+          "heading": "Non-invasive deep stimulation is state-dependent",
+          "text": "Striatal temporal interference at 80 Hz, but not 20 Hz, abolished reinforcement benefits on motor learning with a selective effect on striatal activity [3], and temporally interfering fields were validated in the human hippocampus with effects on episodic memory accuracy [4]. Temporal interference is now translated toward hippocampal and striatal targets [6], though standard protocols produce off-target modulation in mice that a three-pair, phase-shifted configuration reduces [5]. State-dependent effects of stimulation on brain function and cognition are well documented across invasive and non-invasive methods [7], and phase is the fastest and most measurable component of that state."
+        }
+      ],
+      "limitations": [
+        "Pulses arriving at one phase may act only as weak entrainment; if ultrasound works mainly through synaptic or mechanical routes with long integration windows, arrival phase will not matter.",
+        "Beta suppression in [1] was measured in four men, and its correlation with reaction time is group-level; individual phase-response curves would need far more trials.",
+        "Phase estimation from beta bursts is noisy, so a phase-locked controller may have low signal-to-noise; a phase-independent dose increase might be as effective.",
+        "The hypothesis does not explain the sign reversal seen with 80 Hz striatal temporal interference [3], which may reflect disruption rather than enhancement of a rhythm.",
+        "Off-target stimulation, skull-induced phase distortion and impedance changes across sessions could make the delivered phase unreliable without direct monitoring."
+      ],
+      "followups": [
+        "In patients with subthalamic sensing leads, deliver single ultrasound pulses randomly around the beta cycle and estimate a phase-response curve for beta power and reaction time.",
+        "Compare phase-locked, random-phase and continuous 130 Hz ultrasound at equal pulse counts in a within-patient crossover.",
+        "Test whether phase-locking also benefits temporal interference, where the envelope phase can be steered electrically without moving electrodes.",
+        "Ask whether baseline beta amplitude or burst rate, rather than phase, accounts for response by measuring both simultaneously."
+      ],
+      "data_sources": [
+        "Randomised crossover trial data from NCT06932185 (four patients, pallidal ultrasound at 130 Hz, subthalamic beta and reaction time) [1].",
+        "Subthalamic local field potentials recorded during ultrasound of deep and superficial targets in 17 patients [2].",
+        "Chronic subthalamic recordings from sensing-enabled DBS devices and open adaptive DBS datasets, for characterising endogenous beta phase.",
+        "Temporal interference datasets from the striatal reinforcement-learning study [3] and the hippocampal study [4]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "focused ultrasound",
+        "temporal interference",
+        "phase-locking",
+        "Parkinson's disease",
+        "non-invasive neuromodulation"
+      ],
+      "bridge": "Computation & Engineering - phase-locked control of nonlinear oscillators",
+      "related": [
+        "BRN-30-03",
+        "BRN-30-07"
+      ]
+    }
+  ]
+}

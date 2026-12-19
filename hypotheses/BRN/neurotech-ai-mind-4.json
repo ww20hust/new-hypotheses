@@ -1,0 +1,623 @@
+{
+  "chapter": "neurotech-ai-mind",
+  "batch": 4,
+  "hypotheses": [
+    {
+      "id": "BRN-30-28",
+      "refs": [
+        "X10188",
+        "H00422",
+        "X09920",
+        "X01778",
+        "X16212",
+        "H00523",
+        "X00407",
+        "X14369",
+        "X11063"
+      ],
+      "title": "Most of the scan-time gain in brain-wide association studies is arousal-driven drift",
+      "card_short": "Scan-time gain is arousal drift",
+      "card_text": "Longer fMRI scans improve brain-behaviour prediction, but arousal declines during scanning and inflates a shared systemic blood-flow signal. Removing that arousal-linked component should flatten the scan-time curve and favour shorter scans of more people.",
+      "significance_if_true": "Deciding whether to spend scanner time on more minutes per person or on more people is a central design question for individual-difference neuroimaging. If the benefit of long scans is largely a physiological state that changes while the participant lies in the scanner, then a widely used design rule rests on a non-neural signal, and brain-behaviour associations estimated from resting-state data partly index autonomic arousal rather than stable circuit properties. This would shift emphasis toward physiological monitoring, arousal control and within-person designs, and would change how connectome biomarkers are validated for clinical use.",
+      "conjecture": "A substantial share of the scan-time gain in resting-state fMRI prediction is carried by an arousal-linked systemic low-frequency oscillation that accumulates during scanning, so removing it, or covarying pupil and heart-rate arousal markers, should flatten the prediction-versus-duration curve and erase much of the advantage of scans longer than about 20 minutes.",
+      "summary": "Resting-state functional connectivity predicts individual phenotypes, and a recent model holds that accuracy grows with sample size times scan time, linearly in log total duration up to about 20 minutes, favouring 30-minute scans [1]. That model treats extra minutes as extra neural signal. Another literature shows that time on scan is itself a physiological manipulation: connectivity inflates artefactually over resting and task scans at spatially heterogeneous rates, driven by temporal inflation of a non-neuronal systemic low-frequency oscillation (sLFO) tied to respiration and heart-rate changes that accompany diminishing arousal, and standard denoising does not remove it [2].\n\nIn mice a scalar arousal measure (pupil diameter) embedded in time reconstructs seconds-scale cortex-wide calcium, metabolic and blood-oxygen dynamics [3]; in humans, narrative-driven arousal entrains pupil and heart rate, with heart-rate fluctuations preceding pupil and brain signals [4]. The conjecture is that the marginal minutes of a long scan add mainly a shared, arousal-linked systemic mode rather than person-specific neural coupling. Then the log-duration slope in [1] should shrink after sLFO removal, optimal scan length should fall, and the growth of connectome identifiability with longer windows [5] should be attenuated for arousal-loaded indices. This also bears on how many participants reproducible brain-wide association requires [8,9].\n\nConfirming observation: after sLFO denoising, prediction accuracy at 10 and 30 minutes converges, or the accuracy-versus-log-duration slope falls by half or more. The conjecture is refuted if long-scan gains survive systemic denoising unchanged.",
+      "evidence": [
+        {
+          "heading": "Scan time scales prediction accuracy",
+          "text": "Ooi et al. derived a model in which individual-level phenotypic prediction rises with sample size and total scan duration and explained empirical prediction across 76 phenotypes from nine resting-state and task-fMRI datasets (R2 = 0.89). For scans of 20 minutes or less, accuracy rose linearly with the logarithm of total scan duration, so sample size and scan time were initially interchangeable; 10-minute scans were cost-inefficient, 30-minute scans were on average most cost-effective with 22% savings, and sample size ultimately dominated. Marek et al. found that brain-wide association effects are far smaller than assumed, that replication requires samples in the thousands, and that variability across population subsamples contributes to failures [8]. Kang et al. showed across 77,695 scans that design features such as covariate variability and explicit within- versus between-person modelling raise standardized effect sizes [9]."
+        },
+        {
+          "heading": "Time on scan inflates systemic connectivity",
+          "text": "Korponay et al. showed that fMRI estimates of functional connectivity inflate artefactually over a scan, at spatially heterogeneous rates, in both resting-state and task data. The inflation is driven by temporal growth of a non-neuronal systemic low-frequency oscillation (sLFO) in blood flow, survives standard denoising, and is accompanied by respiration and heart-rate changes consistent with diminishing arousal during scanning. A dedicated sLFO denoising step mitigated the inflation and improved within-scan reliability, showing that the effect is separable from neural coupling and partly reversible [2]."
+        },
+        {
+          "heading": "Arousal is a low-dimensional brain-wide state",
+          "text": "Raut et al. recorded cortex-wide optical calcium, metabolic and blood-oxygen signals in awake mice and showed that a nonlinear manifold built from a time-delay embedding of pupil diameter, a scalar arousal proxy, accurately reconstructed the seconds-scale spatiotemporal dynamics of all three [3]. Madsen and Parra found that auditory narratives entrain gaze, pupil size and heart rate in humans; heart-rate fluctuations preceded pupil and brain signals, and controlled breathing and saccades altered pupil size and heart rate, indicating bidirectional brain-body coupling [4]. Heart-rate synchrony across listeners tracked attention and recall and was reduced in disorders of consciousness [7]. Pupil-based biofeedback let participants regulate pupil size, modulated brainstem arousal nuclei and changed heart rate [6]."
+        },
+        {
+          "heading": "Identifiability accumulates over time windows",
+          "text": "Van De Ville et al. analysed dynamic brain identifiability and found that individual identification is best at longer time scales, with short transient bursts of identifiability at shorter windows; visual-somatomotor contributions dominated short windows and frontoparietal-default contributions grew at longer ones [5]. Longer windows therefore help fingerprinting, but the analysis did not ask which signal within those windows carries identity. If the arousal-linked systemic mode grows with time on scan [2], it is a candidate carrier of the time-dependent part of identifiability."
+        }
+      ],
+      "limitations": [
+        "If the pipelines behind the nine datasets in [1] already suppressed much of the systemic signal, the duration slope might be neural; the prediction then holds only for lightly denoised data, so the reanalysis must use several denoising regimes.",
+        "Arousal decline is confounded with head motion, drowsiness and sleep onset; drift in these could produce the same inflation, and sLFO regression might remove genuine slow neural fluctuation.",
+        "The pupil reconstruction of cortical dynamics was shown in mice under optical imaging [3], not in humans in a scanner, where eye tracking is available only in a subset of participants.",
+        "An alternative is that long scans help mainly by averaging thermal and motion noise rather than by adding arousal-linked variance; this predicts falling variance but no change in the systemic subspace and would refute the conjecture.",
+        "Most of the phenotypes in [1] are cognitive or demographic; a state variable such as arousal may matter more for state-like or health outcomes than for stable cognitive scores."
+      ],
+      "followups": [
+        "Repeat the duration-scaling analysis with and without sLFO denoising [2] and with pupil and pulse covariates, and compare fitted optimal scan times.",
+        "Use datasets with eye tracking and physiological recordings during resting-state fMRI to test whether within-scan pupil variance explains the duration-related gain in prediction and identifiability.",
+        "Test whether short scans preceded by a brief arousal manipulation (pupil biofeedback [6], controlled breathing) match the predictive accuracy of longer scans.",
+        "In mice, regress the pupil-derived arousal manifold [3] from widefield and fMRI data and ask whether duration-dependent gain in individual-state decoding disappears."
+      ],
+      "data_sources": [
+        "ABCD Study: resting-state fMRI, repeated visits and eye tracking in a subsample of more than 10,000 children",
+        "Human Connectome Project: high-quality resting-state fMRI with physiological recordings and a 7T subsample",
+        "UK Biobank brain imaging: resting-state and task fMRI with linked health outcomes in a large population cohort",
+        "Ooi et al. online optimal-scan-time calculator and empirical reference data"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "fMRI",
+        "scan duration",
+        "systemic low-frequency oscillation",
+        "arousal",
+        "brain-wide association studies",
+        "reliability"
+      ],
+      "bridge": "Dynamical systems: arousal as a low-dimensional state variable (pupil delay embedding)",
+      "related": [
+        "BRN-30-34"
+      ]
+    },
+    {
+      "id": "BRN-30-29",
+      "refs": [
+        "X21366",
+        "N00239",
+        "H00736",
+        "X14369",
+        "X11063",
+        "X27402",
+        "K00113"
+      ],
+      "title": "Normative brain-deviation scores inherit a socioeconomic gradient that mimics atypia",
+      "card_short": "Norms confuse adversity with atypia",
+      "card_text": "Brain-wide association maps collapse onto a single socioeconomic pattern. Normative models that flag individuals as deviant from population brain references should therefore flag children from lower-SES homes, mostly in sensorimotor cortex; SES-adjusted norms should shrink apparent atypia.",
+      "significance_if_true": "Normative models promise personalised neuroimaging: compare a person's brain with a population reference and treat distance from the norm as pathology. If deviation scores largely encode social environment, brain-atypicality labels will track socioeconomic disadvantage rather than disease, inflating apparent prevalence in poorer children and misdirecting clinical and educational decisions. Showing this would force reference-relative measures to be environment-aware, reorder which circuits are considered transdiagnostic, and change how cross-population reference atlases are built and transported.",
+      "conjecture": "Individual deviation scores from normative brain references carry a substantial socioeconomic loading: because most brain-wide association maps share one SES-linked pattern in sensorimotor cortex, children from lower-SES backgrounds will be scored as anatomically atypical, and refitting norms within SES strata will reduce deviance-based atypicality and leave diagnostic separation concentrated in association networks.",
+      "summary": "Normative modelling is moving from group comparisons to person-specific deviation scores. Marek et al. mapped 649 variables to children's brains: the strongest associations were with socioeconomic status (SES), strongest in motor and sensory rather than cognitive cortex, and one common pattern across variables, including IQ, reflected socioeconomics; adjusting for SES weakened brain-IQ associations and broke generalisation of IQ models trained on higher-SES subsamples [1]. Normative studies show individual deviations are heterogeneous (the same region affected in under 7% of people with a given diagnosis, yet embedded in common circuits in up to 56%) [3], and references differ between populations: Chinese norms from 24,061 volunteers showed peak ages of developmental milestones 1.2-8.9 years later than European and North American ones [2].\n\nThe new claim: the axis along which atypical individuals deviate from a norm overlaps the axis along which environments differ, so deviation scores are partly environmental. Predictions: deviation scores will correlate with SES, most strongly in sensorimotor cortex; SES-stratified norms will narrow the excess of low-SES children classed as atypical; and residual diagnostic signal will localise to association networks such as salience-ventral attention [3]. Contrastive disentanglement [6], linked resources [7] and design-based effect-size analyses [4,5] make this testable. Confirmation: regional deviation scores will correlate with SES at r above 0.2 in a large child cohort, and SES adjustment will cut the excess deviation rate; the conjecture fails if deviation scores are SES-independent once head size and motion are controlled.",
+      "evidence": [
+        {
+          "heading": "One common BWAS pattern reflects socioeconomics",
+          "text": "Marek et al. mapped 649 variables to children's brains and compared the resulting brain-wide association (BWAS) maps with each other and with neurobiological reference patterns. Socioeconomic status showed the strongest brain-wide associations, strongest in motor and sensory rather than cognitive regions, a pattern shared by many other BWAS maps including IQ. A single common BWAS brain pattern existed across variables and was most reflective of a child's socioeconomics. Adjusting for SES weakened brain-IQ associations and eliminated the motor and sensory pattern, and brain-IQ associations trained on higher-SES subsamples did not generalise. The authors suggest sleep deprivation and stress as possible routes [1]."
+        },
+        {
+          "heading": "Deviance is individual and circuit-level",
+          "text": "Segal et al. fitted normative models to gray-matter volume in 1,294 people diagnosed with one of six conditions (ADHD, autism, bipolar disorder, depression, obsessive-compulsive disorder, schizophrenia) and 1,465 matched controls. Person-specific deviations from population expectations were highly heterogeneous: the same area was affected in less than 7% of people with the same diagnosis. Yet deviations were embedded in common functional circuits and networks in up to 56% of cases, with the salience-ventral attention system implicated transdiagnostically and other systems selectively in depression, bipolar disorder, schizophrenia and ADHD [3]."
+        },
+        {
+          "heading": "Norms are population-specific and reliable enough to act on",
+          "text": "Zhuo et al. built Chinese normative references from 24,061 healthy volunteers across 105 sites and found later peak ages of lifespan neurodevelopmental milestones (1.2-8.9 years) than in European and North American populations. Deviation scores computed against these references in 3,932 people with neurological disorders outperformed raw structural measures for estimating disease propensity, predicting cognitive and physical outcomes and assessing treatment effects [2]. Normative scores are already positioned for clinical use, which makes any environmental loading consequential; and the population shift shows that 'normal' depends on whose reference is used."
+        },
+        {
+          "heading": "Separating shared from specific variation",
+          "text": "Marek et al. showed with about 50,000 individuals that brain-wide association effect sizes are far smaller than earlier assumed, inflate at small samples and require thousands of participants for replication, with variability across population subsamples contributing to failures [4]. Kang et al. showed across 77,695 scans from 63 studies that study-design features change standardized effect sizes and replicability [5]. Aglinskas et al. used contrastive deep learning to disentangle autism-specific neuroanatomical variation from variation shared with typical controls and from measurement artifacts, finding continuous dimensions rather than subtypes [6]. The same logic can strip environment-shared variance from normative deviations."
+        }
+      ],
+      "limitations": [
+        "Socioeconomic status could partly reflect or be shaped by children's brain traits, although in childhood parental income and education are largely exogenous to the child's brain.",
+        "The common SES pattern in [1] is a group-level covariance structure; individual deviation scores could be dominated by other, SES-independent sources such as sampling noise, motion or head size.",
+        "Sensorimotor SES associations could reflect sleep loss, stress, exercise or prenatal factors that also affect brain structure without implying that norms are wrong.",
+        "Atypicality is defined relative to a reference; if references are already nationally representative and SES adjustment removes only a small variance fraction, practical misclassification may be modest.",
+        "Normative references and SES measures are confounded with ancestry and geography, so cross-population transport effects may be misattributed to socioeconomic status."
+      ],
+      "followups": [
+        "Fit normative gray-matter models in ABCD with and without SES adjustment (or fit separate centile curves by SES quintile) and compare deviation-based classification rates of low- and high-SES children.",
+        "Test mediation by sleep duration and perceived stress, the routes proposed in [1].",
+        "Transport a Chinese reference atlas [2] to European cohorts and vice versa, asking whether resulting atypicality follows SES or ancestry.",
+        "Apply contrastive disentanglement [6] to case-control deviation maps to see whether the residual diagnostic direction lies in association rather than sensorimotor cortex."
+      ],
+      "data_sources": [
+        "ABCD Study: structural MRI, SES, sleep and mental-health measures in more than 10,000 children",
+        "UK Biobank: deep phenotyping, brain imaging and linked health records in about 500,000 participants [7]",
+        "Lifespan Brain Chart Consortium: 77,695 longitudinal and cross-sectional MRI scans [5]",
+        "Chinese normative sample of 24,061 volunteers across 105 sites [2]",
+        "Case-control cohort of 1,294 cases and 1,465 controls from Segal et al. [3]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "normative modelling",
+        "socioeconomic status",
+        "brain-wide association studies",
+        "structural MRI",
+        "psychiatric heterogeneity",
+        "neuroethics"
+      ],
+      "bridge": "Epidemiology: growth-chart centile bias (normative depends on the reference population)",
+      "related": [
+        "BRN-30-34"
+      ]
+    },
+    {
+      "id": "BRN-30-30",
+      "refs": [
+        "X11657",
+        "H00500",
+        "H00633",
+        "N00182",
+        "X06942",
+        "X16080",
+        "T02488",
+        "N00056",
+        "K00054"
+      ],
+      "title": "Meaning-level uncertainty, not token surprisal, is the prediction signal of frontoparietal cortex",
+      "card_short": "Semantic entropy in frontoparietal cortex",
+      "card_text": "Brain responses to words track language-model surprisal. I propose that frontoparietal language regions encode meaning-level uncertainty, or semantic entropy, rather than word probability: rare but unambiguous words should recruit them less than common words whose meaning is ambiguous in context.",
+      "significance_if_true": "Language models are now the leading models of how the brain predicts upcoming words. If their alignment with frontoparietal cortex reflects meaning-level uncertainty rather than token probability, a decade of surprisal findings must be reinterpreted as semantic ambiguity effects, and encoding models must use a different output variable. Clinically, the distinction identifies which prediction signals fail in comprehension disorders. It also gives a concrete target for testing whether language models represent meaning or only word statistics: the brain itself would become the readout of meaning-level uncertainty.",
+      "conjecture": "The frontoparietal language network tracks meaning-level uncertainty (semantic entropy of a language model's next-word distribution) rather than token surprisal: semantic entropy will explain unique variance in frontoparietal, but little in auditory-temporal, responses, and will dissociate rare-but-unambiguous from frequent-but-ambiguous words that token surprisal conflates.",
+      "summary": "Encoding models based on transformer language models predict fMRI responses to sentences and stories, and surprisal (negative log-probability of a word) and well-formedness are the main determinants of response strength in the language network [2]. Multi-timescale predictions improve the mapping, with frontoparietal cortex predicting longer-range, more contextual representations than temporal cortex [3], and event-based surprisal organises a hierarchy along the temporoparietal pathway [6]. Yet the model treats prediction as word identification: MEG and ECoG show the word-surprisal response is gated by constituent boundaries [4], and language models predict brain activity well only within context windows of a few dozen words [5].\n\nThe missing variable is uncertainty about meaning rather than the next token. Semantic entropy, the entropy of meaning computed by clustering semantically equivalent sampled answers, detects confabulation better than token-level measures [1]. In comprehension, too, a word can be improbable yet clear in meaning, or probable yet ambiguous in context. I conjecture that the frontoparietal prediction signal is graded by semantic entropy. LLM embeddings of scene captions capture visual brain responses through contextual integration beyond single words [7], and hippocampal populations show semantic distance relations aligned to GPT-2 embeddings [8]. Models built on deep learning [9] must then be scored at the level of meaning. Confirmation: semantic entropy will add reliable variance to frontoparietal responses after regressing out token surprisal, lexical frequency and syntactic surprise; the conjecture fails if it is no better than token surprisal.",
+      "evidence": [
+        {
+          "heading": "Token surprisal and timescale hierarchies",
+          "text": "Tuckute et al. trained a GPT-based encoding model on fMRI responses to 1,000 diverse sentences; it predicted the magnitude of the language-network response, and sentences the model selected to drive or suppress the network did so in new individuals. Surprisal and well-formedness were the key determinants [2]. Caucheteux et al. analysed fMRI from 304 people listening to stories: language-model activations mapped linearly onto brain responses, multi-timescale predictions improved the mapping, and frontoparietal cortex tracked higher-level, longer-range context more than temporal cortex [3]. Schmitt et al. trained next-word predictors at five stacked time scales and found an event-based surprisal hierarchy along a temporoparietal pathway whose levels gated each other's connectivity [6]."
+        },
+        {
+          "heading": "Prediction is more than guessing the next word",
+          "text": "Zou et al. used three MEG experiments with Mandarin speakers and an English electrocorticography dataset to show that the word-surprisal response is stronger for words within an ongoing constituent than for words crossing a major constituent boundary, modulated by boundary certainty, and visible behaviourally unless speech is very slow [4]. Tikochinski et al. analysed fMRI from 219 people listening to narratives: language models predicted brain activity effectively only with context windows of up to a few dozen words, while an incremental-context model combining short-term context with a running summary improved prediction in higher-order regions [5]. Both results suggest the brain's prediction is constrained by organised, not exhaustive, context."
+        },
+        {
+          "heading": "Meaning-level uncertainty in machines and brains",
+          "text": "Farquhar et al. introduced semantic entropy: by sampling answers, clustering them by meaning and computing entropy at the level of meaning rather than word sequences, they detected confabulations across datasets and models, including on new questions [1]. Doerig et al. showed that LLM embeddings of scene captions characterise fMRI responses to natural scenes; captions could be reconstructed from brain activity, and the match derived from the models' ability to integrate context beyond individual words [7]. Franch et al. recorded hippocampal neurons during narrative listening: population distances correlated with semantic distance, an inverse relation appeared for semantically similar words, and responses aligned most closely with GPT-2 embeddings [8]."
+        }
+      ],
+      "limitations": [
+        "Semantic entropy as defined for question answering requires sampling many answers and judging semantic equivalence; for next-word prediction in natural text it must be approximated, and the approximation affects the result.",
+        "Token surprisal and semantic entropy are positively correlated; the unique variance may be small and sensitive to whether lexical frequency and syntactic surprisal are regressed out.",
+        "A language model's internal uncertainty may not match a human listener's; misalignment would attenuate effects for the wrong reason, as a model-choice artifact.",
+        "In MEG and ECoG the word-surprisal response is an N400-like signal; fMRI cannot time-resolve it, and the frontoparietal-temporal dissociation rests on spatial resolution and haemodynamic differences.",
+        "The constituent-boundary effect could reflect syntactic closure rather than changes in semantic entropy."
+      ],
+      "followups": [
+        "Estimate semantic entropy for each word in narrative fMRI and MEG corpora by sampling multiple continuations, clustering by meaning, and compare its explanatory power with token surprisal in frontoparietal and temporal regions.",
+        "Build a factorial stimulus set (high versus low token surprisal crossed with high versus low semantic entropy) and test for a regional double dissociation.",
+        "Ask whether the constituent-boundary effect [4] disappears when semantic entropy is controlled.",
+        "Compare estimators across model families and sizes to see whether meaning-level uncertainty is model-general."
+      ],
+      "data_sources": [
+        "Narratives fMRI dataset: 219 participants listening to spoken narratives [5]",
+        "Story-listening fMRI dataset of 304 participants [3]",
+        "Mandarin MEG and English ECoG narrative datasets [4]",
+        "OpenNeuro: public narrative fMRI and MEG datasets with word-level transcripts",
+        "Hugging Face model repositories: pretrained language models for computing surprisal and semantic entropy"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "language",
+        "predictive coding",
+        "large language models",
+        "fMRI",
+        "semantic uncertainty",
+        "encoding models"
+      ],
+      "bridge": "AI: semantic-entropy estimators for hallucination detection applied as a brain regressor",
+      "related": [
+        "BRN-30-36"
+      ]
+    },
+    {
+      "id": "BRN-30-31",
+      "refs": [
+        "T02706",
+        "X01485",
+        "N01374",
+        "N02091",
+        "N01962",
+        "T02722"
+      ],
+      "title": "Laminar BOLD profiles invert near large vessels, reversing cortical forward-feedback inference",
+      "card_short": "Laminar BOLD sign flips near vessels",
+      "card_text": "Mouse neurons beside blood vessels are negatively coupled to local BOLD. In high-resolution fMRI, voxels dominated by large vessels should therefore show depth profiles whose sign opposes metabolic and neural laminar profiles, reversing assigned feedforward or feedback direction.",
+      "significance_if_true": "Laminar fMRI is the main non-invasive route to human cortical microcircuits: it is used to infer whether an area sends feedforward or receives feedback signals, and to localise attention and prediction effects to particular layers. If a vascular subset of voxels carries depth profiles of opposite sign, some published layer assignments are inverted, and conclusions about which laminae implement top-down control would change. The conjecture also explains disagreements between laminar BOLD, laminar oxygen metabolism and electrophysiology, and gives a correction criterion for the growing number of 7T studies.",
+      "conjecture": "Depth profiles of the BOLD signal invert where large intracortical and pial vessels dominate: task-evoked laminar BOLD in vessel-rich voxels will have opposite sign to laminar CMRO2 and electrophysiological profiles, so forward-feedback assignments from uncalibrated laminar BOLD are reversed at a substantial fraction of sites and are restored by vein masking, vascular-density weighting or calibrated CMRO2 mapping.",
+      "summary": "Cortical-layer fMRI at 7 Tesla and above promises non-invasive access to microcircuits, but the signal is haemodynamic and still blurred by venous blood [3]. Calibrated fMRI in macaque primary visual cortex showed that stimulus-driven oxygen metabolism changes peak in mid-cortex, in agreement with autoradiographic measures, and that metabolic reductions are associated with surface veins; vein removal was flagged as a way to improve accuracy at high resolution [2].\n\nDirect cellular measurements add a sharper complication. Using an MRI-compatible microscope in awake mice, Ubaghs et al. imaged calcium activity of genetically defined neurons during whole-brain BOLD fMRI: neurons close to blood vessels often showed a negative relationship with local BOLD, whereas neurons farther away showed a more variable, often positive, one [1]. Forward and feedback pathways differ by lamina and cell type in attention tasks, and layer-resolved recordings are the ground truth against which laminar BOLD is judged [4,5].\n\nThe conjecture combines these facts: the surface-vein bias of BOLD is not only an amplitude distortion but, in voxels dominated by vessel signal, a sign inversion. Because forward signals (dense in granular layer 4) and feedback signals (dense in superficial layers) have characteristic depth profiles, inverting them swaps the assigned direction. The sign of the laminar profile should therefore be predicted by distance to veins, and vein masking or vascular-density weighting should restore the canonical profile and improve agreement with laminar CMRO2 and electrophysiology. The conjecture fails if near-vessel voxels show only reduced amplitude without sign inversion.",
+      "evidence": [
+        {
+          "heading": "BOLD layer signals favour surface veins; CMRO2 peaks mid-cortex",
+          "text": "Bohraus et al. measured laminar changes in cerebral metabolic rate of oxygen (delta-CMRO2) in macaque V1 with calibrated fMRI. Delta-CMRO2 peaked in the middle of the cortex, in agreement with autoradiographic measures of metabolism, and grey-matter values resembled earlier estimates. Reductions in CMRO2 were associated with veins at the cortical surface, suggesting that vein removal could improve accuracy at very high resolution [2]. Goense and Nothnagel review 7T and higher-field fMRI: submillimetre resolution now permits layer and column studies, but responses are haemodynamic and indirect, and careful treatment of neurovascular coupling is essential for interpretation [3]."
+        },
+        {
+          "heading": "Neurons next to vessels can be anti-correlated with BOLD",
+          "text": "Ubaghs et al. built a single-photon microscope that operates inside an MRI in awake mice, allowing simultaneous calcium imaging of genetically defined neurons and whole-brain BOLD fMRI. Neurons located close to blood vessels often showed a negative relationship with the local BOLD signal, whereas neurons farther away displayed a more variable, often positive relationship. Local neural activity was also linked to BOLD responses in distributed, connected brain regions [1]. A near-vessel neuron's activity can therefore be represented in local BOLD with the wrong sign, not merely with lower amplitude."
+        },
+        {
+          "heading": "Layer-resolved ground truth for forward and feedback signals",
+          "text": "Cells in different layers and classes receive distinct forward and feedback inputs, and this architecture is how attention is thought to act. Simultaneous recordings from different cell types and cortical layers during selective attention tested the idea that enhancement depends on interareal communication through gamma-band phase-locking, and revealed distinct feedforward and feedback pathways for cell-type-specific attention effects [4]. Inter-laminar information flow in V1 is modulated non-uniformly by the spatial context of objects [5], and new head-mounted two- and three-photon microscopes now image several cortical layers simultaneously in freely moving mice, removing the former one-layer-at-a-time limit [6]."
+        }
+      ],
+      "limitations": [
+        "The near-vessel negative coupling was found in awake mice with single-photon calcium imaging [1]; it may be specific to the sampled cell classes or cortical state, and whether it survives averaging at human voxel scale is unknown.",
+        "Draining-vein signals arise from parenchymal exchange upstream, so what looks like sign inversion could be a mixture of two positive contributions with different spatial weighting.",
+        "Partial volume at 7T still mixes layers; a true inversion in a minority of voxels could be swamped by large-vessel-dominated voxels.",
+        "Vein masking removes data and could bias depth profiles toward the remaining tissue rather than correcting them; calibrated CMRO2 needs a hypercapnia or respiratory challenge that is difficult in layered protocols.",
+        "Some laminar BOLD profiles already agree with laminar electrophysiology, for example layer 4 peaks in V1, which limits the predicted fraction of inverted sites."
+      ],
+      "followups": [
+        "Combine laminar 7T BOLD, calibrated CMRO2 and quantitative susceptibility mapping in human V1 to ask whether the BOLD-versus-CMRO2 depth correlation becomes negative near measured veins.",
+        "Optogenetically activate a defined laminar input in mice while measuring laminar fMRI and layer electrophysiology, and test whether depth profiles invert in vessel-rich voxels.",
+        "Re-analyse published laminar attention datasets with vein masking or venous-density weighting and see whether direction labels change.",
+        "Model the vascular point-spread contribution with realistic microvascular maps and estimate what fraction of human cortical voxels lies in the inverted regime."
+      ],
+      "data_sources": [
+        "OpenNeuro: ultra-high-field (7T and above) laminar and columnar fMRI datasets",
+        "Human Connectome Project 7T retinotopy and data release with submillimetre fMRI",
+        "NeuroVault: statistical maps from published laminar fMRI studies for re-analysis",
+        "High-resolution microvascular and venous-density maps from MRI",
+        "Macaque V1 calibrated fMRI data from Bohraus et al. [2]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "laminar fMRI",
+        "7T fMRI",
+        "neurovascular coupling",
+        "cortical layers",
+        "feedback",
+        "calibrated fMRI"
+      ],
+      "related": [
+        "BRN-30-28"
+      ]
+    },
+    {
+      "id": "BRN-30-32",
+      "refs": [
+        "M03996",
+        "N00787",
+        "N00411",
+        "N00070",
+        "T01087",
+        "N01981",
+        "N02756",
+        "N00059",
+        "H00061"
+      ],
+      "title": "A motor-intent consent bit in motor cortex can gate decoders of inner speech",
+      "card_short": "Motor intent as consent gate for BCIs",
+      "card_text": "Speech brain-computer interfaces can decode inner speech. Because attempted and imagined speech differ along a distinct motor-intent dimension, requiring that signal as an unlock condition would make private thought decodable only on the user's intent.",
+      "significance_if_true": "Speech neuroprostheses are approaching real-time decoding of attempted and even free-form inner speech, raising the prospect that the same implant could read private thought without the user's wish. Legal and ethical proposals for mental privacy rely on consent, which is hard to verify. If motor intent is a separable signal that accompanies attempted speech but not covert thought, it can be turned into an engineering safeguard: a decoder that stays locked unless the user generates that signal. The idea shifts the neuroethics debate from trusting developers to making the device architecture enforce the boundary.",
+      "conjecture": "Attempted and covertly imagined speech differ along a low-dimensional motor-intent axis in motor cortex that is separable trial by trial; a decoder gated on this axis as a consent bit will unlock only when motor intent is present, with few false unlocks during distractor tasks such as counting or recall and with decoding that follows the user's intended onset.",
+      "summary": "Invasive speech neuroprostheses decode imagined and attempted speech from motor cortex. Kunz et al. recorded multi-unit activity in four participants: inner speech was robustly represented in motor cortex and imagined sentences were decoded in real time, highly correlated with attempted speech, but a separate neural motor-intent dimension distinguished them. Some free-form inner speech was decodable during sequence-recall and counting tasks, and the authors propose strategies that stop speech BCIs decoding private inner speech [1]. Streaming decoders synthesise speech from surface recordings in 80-ms increments in a paralysed participant and generalise to silent-speech interfaces [3], and one implant can simultaneously decode speech and gestures [4].\n\nBy contrast, the non-invasive semantic decoder of Tang et al. reconstructs perceived speech, imagined speech and silent videos, and required subject cooperation to train and apply [2]. Whether that is a safeguard or a technical limitation is open. I propose to turn the motor-intent dimension into a permission bit in the decoder.\n\nThis predicts that motor intent is a stable, low-dimensional signal; is absent or weak when inner speech occurs spontaneously during counting or recall; and that gated decoders lose little accuracy in intended use while failing to decode covert thought. It aligns with calls to treat neurotechnology as a socio-technical challenge [7] and with arguments that protections must cover inferred mental states, not only neural data [6]; shared articulatory codes across languages [5] and distinct planning and execution processes [8,9] suggest the gate acts on a speech-motor state independent of language.",
+      "evidence": [
+        {
+          "heading": "Inner speech is decodable, with a motor-intent dimension",
+          "text": "Kunz et al. recorded multi-unit activity from motor cortex in four participants. Inner speech was robustly represented, and imagined sentences were decoded in real time. Its representation was highly correlated with attempted speech, yet the authors identified a neural motor-intent dimension that differentiates the two. Some aspects of free-form inner speech could be decoded during sequence-recall and counting tasks, and the study demonstrated high-fidelity strategies that prevent speech BCIs from decoding private inner speech [1]. The same recordings suggest that intent and content are separable at the neural population level."
+        },
+        {
+          "heading": "Decoders are becoming streaming, multimodal and language-general",
+          "text": "Littlejohn et al. used high-density surface recordings from speech sensorimotor cortex in one participant with severe paralysis and anarthria to drive a streaming speech synthesiser: recurrent neural network transducer models decoded in 80-ms increments, the models implicitly detected speech, could decode continuously, and generalised to other silent-speech interfaces including single-unit recordings and electromyography [3]. A single high-density electrocorticography implant supported simultaneous decoding of speech and gestures in three participants [4]. A bilingual Spanish-English participant with vocal-tract and limb paralysis was decoded into either language without specifying it, through articulatory representations shared across languages [5]."
+        },
+        {
+          "heading": "Cooperation, imagery and the ethics of mental privacy",
+          "text": "Tang et al.'s fMRI decoder reconstructed intelligible word sequences from perceived speech, imagined speech and silent videos, and decoded language separately from several cortical regions; subject cooperation was required to train and to apply it [2]. Speech imagery is proposed to share substrates with speech production, but its spatiotemporal dynamics remain debated [8], and planning and execution of speech involve distinct neural processes [9]. Magee et al. argue that devices already transmit cognitive biometrics and that legal protection limited to neural data is too narrow [6]. Robinson et al. propose integrating neuroethics into the engineering process as a socio-technical challenge [7]."
+        }
+      ],
+      "limitations": [
+        "The motor-intent dimension was identified in participants performing inner speech in a task; spontaneous inner speech during counting had aspects that were decoded without explicit intent [1], which threatens the gate's specificity.",
+        "Motor intent is not a secret key: it may be generated involuntarily by emotion, urges or imagined action, and could be mimicked or produced unintentionally, so false unlocks are possible.",
+        "A gate trades privacy for availability: false negatives would lock out users who need the prosthesis, and intent signals may drift across sessions or with disease progression.",
+        "The neural motor-intent axis was defined by a statistical contrast; its cross-subject and cross-site stability is unknown, and it may reflect effort or attention rather than consent.",
+        "Electromyography and silent-speech interfaces [3] may carry motor commands without cortical intent, offering a bypass."
+      ],
+      "followups": [
+        "Test whether the motor-intent axis generalises across participants, sessions and languages, and whether classifier confidence on that axis predicts attempts at covert inner speech.",
+        "Run an adversarial challenge with instructed inner speech, counting, recall and emotion-laden silent thought, and measure false-unlock and missed-unlock rates.",
+        "Ask whether gated decoders lose accuracy on attempted speech with typical latency, and how the gate interacts with streaming decoding in 80-ms increments.",
+        "Draft engineering and regulatory standards for consent-gated decoders together with neuroethicists."
+      ],
+      "data_sources": [
+        "BrainGate2 clinical-trial speech-BCI multi-unit motor-cortex recordings [1]",
+        "High-density ECoG speech-neuroprosthesis datasets from the clinical trials of Littlejohn et al. and Brosler et al. [3,4]",
+        "OpenNeuro: speech-imagery and inner-speech EEG and fMRI datasets",
+        "Electromyography and single-unit silent-speech recordings [3]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "inner speech",
+        "brain-computer interface",
+        "speech decoding",
+        "neuroethics",
+        "mental privacy",
+        "motor cortex"
+      ],
+      "bridge": "Security engineering: permission-gated access control (consent bit in the decoder)",
+      "related": [
+        "BRN-30-33"
+      ]
+    },
+    {
+      "id": "BRN-30-33",
+      "refs": [
+        "T02932",
+        "X16212",
+        "N00291",
+        "N01981",
+        "K00113",
+        "H00936",
+        "X21366"
+      ],
+      "title": "Connectome translation turns routine structural MRI into a functional-trait biometric",
+      "card_short": "Structural scans as functional fingerprints",
+      "card_text": "Models that translate structural into functional connectomes keep individual identity and familial relations. A routine structural MRI should therefore be linkable to functional fingerprints and some traits, a risk that current neural-data privacy rules may miss.",
+      "significance_if_true": "Laws and ethics guidance focus on brain data that are decoded or used for mental-state inference, treating structural MRI as an ordinary anatomical image. If a translational model converts it into the functional fingerprint domain, every archived structural scan becomes a potential pointer to stable individual traits and to family members. This matters for hospital archives, research repositories that release structural images, and the boundary between neural data and ordinary medical data. It would mean that privacy risk is a property of the analytic ecosystem, not of the single scan.",
+      "conjecture": "Structural and functional connectomes share an individually identifiable latent representation, so a structural MRI can be translated into a functional-equivalent fingerprint: cross-modal translation will recover individual identity, familial relatedness and trait-relevant variation from structural scans well above chance, and across scanners, leaving privacy rules limited to functional or decoded data incomplete.",
+      "summary": "The functional connectome is a fingerprint whose identifiability grows with longer time windows [2] and improves when task-like coactivation patterns are projected out [3]. Jamison et al. built Krakencoder, which bidirectionally translates structural into functional connectivity, and across atlases and pipelines, via a common latent space. Its structural-functional mapping had 42-54% higher identifiability than existing models; the fused representation better reflected familial relatedness, preserved age- and sex-relevant and enhanced cognition-relevant information, and applied without retraining to out-of-distribution data while preserving individual differences and familial relatedness [1].\n\nThe new step is to treat such translation as a privacy attack surface. Structural MRI is routine in clinical care, shared more freely than functional data, and survives defacing. If the translator's latent space is stable enough to carry identity, a structural scan plus a public translator is a functional fingerprint. Neuroethics now seeks to protect inferred mental states, not only neural data [4], while open-data norms urge sharing [6]. Trait predictions would also expose socially loaded phenotypes, since a common brain-wide association pattern reflects socioeconomic status [7], in cohorts such as UK Biobank with rich phenotypes and health records [5].\n\nA structural-only translator should match people to their own functional connectome or to relatives far above chance, predict trait variance beyond head size, age and sex, and stay accurate across scanners. The conjecture fails if cross-modal identifiability collapses to chance once global anatomy and covariates are regressed out.",
+      "evidence": [
+        {
+          "heading": "A shared latent space links structure and function",
+          "text": "Krakencoder jointly maps structural and functional connectivity, and maps between connectivity definitions, through a common latent representation. The structural-functional mapping achieved identifiability 42-54% higher than existing models. Its fused representation better reflected familial relatedness, preserved age- and sex-relevant information and enhanced cognition-relevant information, and it could be applied without retraining to new out-of-distribution data while still preserving inter-individual differences in predicted connectomes and familial relatedness [1]."
+        },
+        {
+          "heading": "Identifiability is already high and can be raised",
+          "text": "Van De Ville et al. showed that connectome fingerprinting is time-scale dependent: best identification emerges at longer time scales, with short transient bursts of identifiability at shorter windows; visual-somatomotor regions dominate at short windows and frontoparietal-default contributions grow with window length [2]. Rodriguez et al. projected resting-state data onto a subspace orthogonal to a manifold of task coactivation patterns derived from two large neuroimaging datasets. The resulting caricatured connectomes showed lower between-individual similarity, higher identifiability and often stronger prediction of phenotypes than standard connectomes [3]."
+        },
+        {
+          "heading": "Privacy frameworks lag phenotype inference from shared data",
+          "text": "Magee et al. describe cognitive biometrics: brain-computer interfaces, extended-reality headsets and fitness wearables transmit data about cognitive, affective and conative states, and can infer sensitive information. They argue that legal protections focused on neural data are too narrow and propose a broader framework covering neural and cognitive biometric data [4]. Horien et al. describe how the growth of large open neuroimaging datasets, while improving rigour, creates lifecycle questions about downloading, storing and sharing data [6]. Marek et al. found that the strongest and most shared brain-wide association pattern in children reflects socioeconomic status [7]."
+        },
+        {
+          "heading": "Population resources link imaging to identities and records",
+          "text": "The UK Biobank recruited about 500,000 people aged 40-69 with deep phenotyping, genome-wide genotypes, imaging of the body and brain, and follow-up through linked health and medical records [5]. Cohorts of this kind are where a structural-to-functional translator would matter most: structural images are acquired for every imaged participant, while functional scans exist for subsets, and rich phenotypes make re-identification or trait inference consequential."
+        }
+      ],
+      "limitations": [
+        "Cross-modal mapping may be driven mainly by shared anatomy such as age, sex, head size and global volume; after regressing these, identifiability could fall near chance.",
+        "Krakencoder and similar models were validated on research-quality data; routine clinical structural MRI differs in sequence, resolution and signal-to-noise, so domain shift may defeat the attack.",
+        "Predicting a functional connectome is not reading thoughts; any trait information is aggregate and probabilistic, so the realistic privacy harm is weaker than mind-reading framings suggest.",
+        "The familial-relatedness result [1] could reflect population structure in the training data rather than individual kinship; cross-scanner and cross-population tests are needed.",
+        "Defacing and scanner harmonisation may remove the very features the translator relies on, or the mapping could reveal nothing beyond what anatomical scans already expose."
+      ],
+      "followups": [
+        "Run a linkage attack: train a translator on one cohort's structural-functional pairs, then try to match held-out structural scans to a pool of functional connectomes and to relatives such as co-twins or siblings.",
+        "Test which covariates (age, sex, head size, global volume, motion) carry the cross-modal identifiability, by regressing them out before translation.",
+        "Evaluate mitigations: defacing, skull stripping, scan resampling, noise injection and harmonisation.",
+        "Ask regulators whether a translated, functionally equivalent connectome should count as neural data under proposed neurodata laws."
+      ],
+      "data_sources": [
+        "Human Connectome Project: structural, resting-state and task functional MRI with family structure and cognitive measures",
+        "UK Biobank: structural and functional brain imaging with linked health records [5]",
+        "ABCD Study: structural and resting-state fMRI in children, including twins and siblings",
+        "OpenNeuro and NKI-Rockland Sample: structural and resting-state pairs for out-of-distribution tests",
+        "Krakencoder public model and precomputed connectomes [1]"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "connectome",
+        "privacy",
+        "neuroethics",
+        "structural MRI",
+        "re-identification",
+        "machine learning"
+      ],
+      "bridge": "Security: record-linkage re-identification attacks transferred to connectome translation",
+      "related": [
+        "BRN-30-32",
+        "BRN-30-29"
+      ]
+    },
+    {
+      "id": "BRN-30-34",
+      "refs": [
+        "X05139",
+        "X14369",
+        "T03362",
+        "N00291",
+        "N01332",
+        "H00404",
+        "X11063",
+        "X10188",
+        "N01375"
+      ],
+      "title": "Shared task-activation modes drive the gap between group effect size and individual reliability",
+      "card_short": "Big group effects, unreliable individuals",
+      "card_text": "Cognitive tasks with the largest group effects are the least reliable for individual differences. Task fMRI may share this paradox: shared, low-dimensional task-activation patterns carry the group mean, while individual-difference signal sits in the idiosyncratic residual.",
+      "significance_if_true": "Task fMRI produces some of the most replicated findings in human neuroscience, yet individual-difference and clinical prediction studies built on the same contrasts often fail. If large group effects and reliable individual measures are carried by different components of the same data, then selecting contrasts by group effect size is precisely the wrong strategy for biomarkers. The hypothesis offers a reason and a remedy: decompose task contrasts into a shared task mode and an idiosyncratic residual, and use the residual for individual differences. It also joins two separate literatures on reliability, in cognitive testing and in neuroimaging.",
+      "conjecture": "Task-fMRI contrasts with the largest group effect sizes show the lowest individual-difference reliability (a neuroimaging reliability paradox), because shared, low-dimensional task coactivation patterns carry most of the group mean while individual-difference variance sits in the residual; projecting contrasts orthogonal to a shared task manifold should raise test-retest reliability and brain-behaviour correlation.",
+      "summary": "Task fMRI gives large, replicable group effects, but studies using task contrasts to predict individual traits or symptoms often fail to replicate. Cognitive psychology met this earlier: tasks with the most reliable group differences, such as Stroop, Flanker and Simon, are the least reliable for measuring individual differences, a reliability paradox [1]. In neuroimaging, brain-wide association studies of individual phenotypes need samples in the thousands, and multivariate functional measures do best [2]; reliability tools exist [3], and scans, design and pipelines all matter [5-8].\n\nBoth observations may share a mechanism: the largest group effects are carried by a low-dimensional shared task-activation pattern that nearly every participant expresses, whereas individual differences live in idiosyncratic residuals. A contrast chosen for its large group mean has individual-difference variance compressed relative to noise, lowering test-retest reliability. Rodriguez et al. showed that projecting out a manifold of task coactivation patterns raises resting-state identifiability and phenotype prediction [4]; precision fMRI shows that group averages hide individually fragmented organisation [9]. I propose the same decomposition inside task data. Predictions: group-level effect size and individual-difference reliability should be negatively correlated across contrasts; orthogonalising a contrast against an independently estimated task manifold should raise reliability and brain-behaviour correlation. The conjecture fails if large group effects and high individual reliability coincide, or if residualisation removes relevant signal.",
+      "evidence": [
+        {
+          "heading": "The reliability paradox in cognitive tasks",
+          "text": "Kucina et al. describe the reliability paradox: standard cognitive tasks that yield reliable group differences, such as Simon, Flanker and Stroop conflict tasks, give unreliable estimates when used to measure individual differences. Across five experiments they showed that calibrated versions with an additional manipulation encouraging processing of conflicting information, and combinations of standard tasks, produced reliable individual-difference estimates in under 100 trials per task, improving on benchmark data [1]. The paradox shows that group sensitivity and individual-difference reliability are separable properties of the same measure."
+        },
+        {
+          "heading": "Brain-wide association is underpowered at typical samples",
+          "text": "Marek et al. used three of the largest neuroimaging datasets, about 50,000 individuals, to show that brain-wide association effect sizes are smaller than previously assumed, that studies at typical sizes (median about 25 participants) are underpowered with inflated effect sizes, and that replication improves only as samples reach thousands. Functional MRI outperformed structural MRI, cognitive tests outperformed mental-health questionnaires and multivariate methods outperformed univariate ones [2]. Reliability tooling such as ReX quantifies individual variation, measurement reliability and optimal directions for measurement improvement [3]."
+        },
+        {
+          "heading": "Shared task modes and individual residuals",
+          "text": "Rodriguez et al. observed that high-amplitude coactivation patterns are sparse in resting-state fMRI yet drive functional connectivity and resemble task activations. Projecting resting-state data onto a subspace orthogonal to a manifold of task coactivation patterns estimated from two large datasets produced caricatured connectomes with lower between-individual similarity, higher identifiability and often stronger phenotype prediction than standard connectomes [4]. Precision-fMRI analyses point the same way: individual lateral prefrontal networks (10 individuals, about 2 h resting and 6 h task data each) were fragmented and interdigitated, with sharp functional boundaries invisible in group averages [9]."
+        },
+        {
+          "heading": "Protocols and pipelines set the ceiling on reliability",
+          "text": "Ooi et al. showed that prediction accuracy rises with the product of sample size and scan duration across 76 phenotypes and nine datasets [8]. Li et al. evaluated five independently developed minimal preprocessing pipelines on identical fMRI data and found only moderate interpipeline agreement; low agreement went unrecognised until the reliability of the underlying data was high, and compromised interpipeline agreement reduced the consistency of brain-wide association findings [6]. Kang et al. showed across 77,695 scans that design choices such as covariate variability and separate within- and between-person modelling raise standardized effect sizes [7]. Precision functional mapping needs more and higher-quality fMRI than is standard, and the network similarity index captures when connectivity patterns have become reliable [5]."
+        }
+      ],
+      "limitations": [
+        "A large group mean and large between-person variance are not mathematically opposed; the ratio of between-person variance to measurement noise drives reliability, so the predicted negative correlation may be weak for contrasts with wide individual variability.",
+        "Caricaturing was applied to resting-state data using a task-derived manifold [4]; projecting task contrasts onto the same manifold would remove the task response itself, so the shared manifold must be estimated from independent tasks or participants.",
+        "Low test-retest reliability of task fMRI may largely come from scanner noise, motion and pipeline choices [6] rather than from shared task activation.",
+        "Most large task datasets have only two visits, which limits precision of test-retest estimates, and contrasts differ in trial counts.",
+        "Calibrated cognitive tasks work by boosting engagement or reducing task impurity; whether any analogous manipulation changes shared task modes is untested."
+      ],
+      "followups": [
+        "In HCP and ABCD task fMRI, compute group effect size, split-half reliability and behavioural prediction for every contrast and test whether these three correlate in the predicted directions.",
+        "Train a shared task-mode manifold on other participants or tasks, project it out of held-out contrasts, and test whether reliability and brain-behaviour correlation rise.",
+        "Design a calibrated task-fMRI paradigm that manipulates engagement with the hardest trials and ask whether it raises individual-difference reliability as calibrated cognitive tests do.",
+        "If the residual carries the signal, work out the sample sizes needed to detect brain-behaviour associations in residual versus full contrasts."
+      ],
+      "data_sources": [
+        "Human Connectome Project: 1,200 young adults with two visits and seven task-fMRI paradigms (motor, working memory, language, social, emotion, relational, gambling)",
+        "ABCD Study: task fMRI and extensive behavioural measures in more than 10,000 children",
+        "UK Biobank: task and resting-state fMRI with health outcomes",
+        "OpenNeuro and NeuroVault: task-fMRI datasets and statistical maps for pipeline and contrast re-analysis"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "task fMRI",
+        "reliability",
+        "individual differences",
+        "brain-wide association studies",
+        "reproducibility",
+        "precision fMRI"
+      ],
+      "bridge": "Psychometrics: the group-versus-individual reliability paradox from cognitive tasks",
+      "related": [
+        "BRN-30-28",
+        "BRN-30-29"
+      ]
+    },
+    {
+      "id": "BRN-30-35",
+      "refs": [
+        "E01738",
+        "N00787",
+        "H00227",
+        "T02488",
+        "N00945",
+        "H00612"
+      ],
+      "title": "Perceptual-imagery cross-decoding, not decodability, marks conscious visual imagery",
+      "card_short": "Decodable is not experienced",
+      "card_text": "Early visual cortex carries imagery-related signals that can be decoded even in people who report no visual imagery. Whether decoder patterns share geometry with perceptual templates, rather than decoding accuracy itself, may be the signature of imagery as experience.",
+      "significance_if_true": "Decoding visual content from brain activity is increasingly presented as reconstruction of what a person sees or imagines. If content can be decoded from the visual cortex of people who report no imagery at all, decoding accuracy cannot be equated with experience. A valid experiential marker would change how non-invasive BCIs are evaluated, how disorders of consciousness and aphantasia are studied, and what neuroethics should treat as a decoded mental state. It also offers a direct test of theories that link imagery to top-down reactivation of perceptual representations.",
+      "conjecture": "Decodability of content in early visual cortex is necessary but not sufficient for visual imagery: the phenomenal signature is geometric alignment (cross-decoding) between imagery and perceptual patterns, which will vary continuously with imagery vividness from aphantasia to typical imagery, track perception-evoked V1 response amplitude, and shift with V1 excitability independently of decoding accuracy.",
+      "summary": "Visual imagery is widely thought to depend on top-down reactivation of perceptual representations in early visual cortex, from which multivariate decoders can read imagery content. Chang et al. tested people with validated aphantasia, who report no visual imagery. During imagery attempts, content could be decoded from primary visual cortex equally well in both groups; but in aphantasic individuals the patterns were ipsilateral, could not be cross-decoded with perceptual representations, and their perception-induced BOLD response was lower [1]. Decodability and experience therefore came apart.\n\nDecoding accuracy measures whether information is linearly readable, not whether the code is the one that supports seeing. I propose that imagery becomes experience to the degree that its cortical patterns share the representational geometry of perception, indexed by cross-decoding and representational similarity. Brain decoders recover meaning from imagined speech and silent videos [2], and LLM embeddings can reconstruct viewed natural scenes [4], so decoded content is real; what is missing is a criterion separating content from experience. Because predictive representations and pattern geometry vary across people [5,6], alignment must be measured within person.\n\nPredictions: the index will scale with imagery vividness, correlate with perception-evoked V1 amplitude, and separate imagery-literate from imagery-free reports; V1 excitability modulation will move it without moving decoding accuracy; and in silico stimulus control [3] can select maximally discriminating images. The conjecture fails if cross-decoding is equally high in validated aphantasia once amplitude is matched.",
+      "evidence": [
+        {
+          "heading": "Aphantasia: decodable but not cross-decodable",
+          "text": "Chang et al. analysed univariate amplitude and multivariate decoding of BOLD signals in primary visual cortex during imagery attempts. Imagery content could be decoded equally well in people with aphantasia and in controls; however, neural signatures in aphantasia were ipsilateral and could not be cross-decoded with perceptual representations. Perception-induced BOLD responses were also lower in aphantasia. The authors conclude that an imagery-related representation, carrying less or transformed sensory information, exists in the primary visual cortex of people with aphantasia [1]. This separates the presence of decodable content from the perceptual alignment of its code."
+        },
+        {
+          "heading": "Decoders recover content from non-perceptual states",
+          "text": "Tang et al. built a non-invasive decoder that reconstructs continuous language from fMRI cortical semantic representations. Given novel recordings, it generated intelligible word sequences recovering the meaning of perceived speech, imagined speech and even silent videos, and continuous language could be decoded separately from multiple regions [2]. Doerig et al. showed that embeddings from large language models map onto brain activity evoked by natural scenes, capture the selectivities of different areas, and allow accurate scene captions to be reconstructed from brain activity [4]. Accurate content decoding is thus achievable for perception and imagination alike; the question is what decodes experience."
+        },
+        {
+          "heading": "Geometry, individual variability and in silico control",
+          "text": "Vives et al. found across four experiments that uncertainty-averse individuals have more differentiated semantic representations, mirrored in greater distances between activity patterns in left inferior frontal gyrus when reading words and enhanced sensitivity to semantic ambiguity in ventromedial prefrontal cortex [6]. Kohoutova et al. built idiographic pain-predictive models from 13 single-trial fMRI datasets (n = 404) and replicated them in an independent dataset (n = 124); higher-order transmodal regions showed larger individual variability in predictive weights, whereas unimodal somatomotor cortex was more stable [5]. Gifford et al.'s relational neural control generates in silico fMRI responses and identifies images that align or disentangle representations across visual areas, validated in vivo [3]."
+        }
+      ],
+      "limitations": [
+        "Cross-decoding failure in aphantasia could reflect lower signal-to-noise or ipsilateral lateralisation rather than the absence of an experiential code; amplitude-matched analyses are needed.",
+        "Imagery vividness is self-reported and aphantasia is a heterogeneous label; a null correlation with report would be weak evidence against a perceptual-alignment index unless reports are validated behaviourally.",
+        "Cross-decoding with a perceptual template measures shared information, which could arise from shared low-level features such as orientation or retinotopic location rather than from phenomenal quality.",
+        "Any V1 excitability manipulation (for example tACS or rTMS) changes both decoding accuracy and cross-decoding, so a double dissociation may be hard to obtain.",
+        "Silent-video and imagined-speech decoding [2] concern semantic content; visual imagery cross-decoding may obey different rules."
+      ],
+      "followups": [
+        "In typical and aphantasic participants, quantify cross-decoding between imagery and perception patterns, match conditions on decoding accuracy and signal amplitude, and test its relation to vividness and imagery behaviour.",
+        "Perturb V1 excitability during imagery and ask whether the cross-decoding index shifts independently of decoding accuracy.",
+        "Test whether the index predicts performance on imagery-dependent tasks or on non-invasive visual BCIs.",
+        "Use relational neural control [3] to design image sets that maximise the geometric contrast between aligned and unaligned imagery representations."
+      ],
+      "data_sources": [
+        "OpenNeuro: visual imagery and aphantasia fMRI datasets",
+        "Natural Scenes Dataset: 7T fMRI responses to natural scenes for constructing perceptual templates",
+        "Aphantasia and typical-imagery cohorts from Chang et al. [1]",
+        "Human Connectome Project 7T: retinotopic and visual fMRI data",
+        "In silico image sets generated by relational neural control [3]"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "visual imagery",
+        "aphantasia",
+        "decoding",
+        "early visual cortex",
+        "consciousness",
+        "fMRI"
+      ],
+      "related": [
+        "BRN-30-32"
+      ]
+    },
+    {
+      "id": "BRN-30-36",
+      "refs": [
+        "N00056",
+        "H00633",
+        "X06942",
+        "H00500",
+        "T02488",
+        "H00612",
+        "H00918",
+        "K00054"
+      ],
+      "title": "Hippocampal word codes are contrastively whitened language-model embeddings",
+      "card_short": "Hippocampus whitens word meaning",
+      "card_text": "Hippocampal neurons encode word meaning with distance relations that track language-model embeddings, yet semantically similar words repel each other. The hippocampus may apply a contrastive, noise-whitening transform to semantic embeddings rather than copying them.",
+      "significance_if_true": "How the hippocampus converts meaning into a separable code for memory links language, episodic memory and pattern separation. If its semantic population code is a contrastive, whitening transform of the context-dependent embeddings found in language models, then encoding and decoding models can stop treating the hippocampus as a passive semantic store and treat it as a learned transformation. This would explain why hippocampal representations are context-sensitive, connect a clinical literature on pattern separation in ageing, epilepsy and schizophrenia to modern embedding models, and give a concrete objective function for building brain-aligned language models.",
+      "conjecture": "Hippocampal semantic codes are a contrastive, noise-whitening transform of language-model embeddings: whitened or contrastively trained embeddings will predict single-neuron responses better than raw GPT-2 embeddings, and the inverse distance relation for semantically similar words will strengthen when words are task-relevant or category-crowded and weaken with repetition.",
+      "summary": "Language models predict brain responses across fMRI and single-unit studies [2-4]. In the hippocampus, Franch et al. recorded neurons during narrative listening and found robust semantic encoding, even after controlling for phonemics and grammar. Individual words had complex selectivities across semantic categories; population-response distances correlated with semantic distance, and for semantically similar words the relation between semantic and neural distance became inverse. Population activity aligned most closely with GPT-2 embeddings, and LLM-derived polysemy tracked response variability [1].\n\nThe authors invoke contrastive coding qualitatively. I propose a specific transform: the hippocampus does not copy the embedding geometry; it applies a contrastive, whitening operation (decorrelating dimensions and pushing apart representations that would otherwise be close), as in contrastive self-supervised learning and pattern-separation models. This would sharpen nearby meanings and tie the code to local semantic density.\n\nAlignment improves with multi-timescale and incremental context [2,3], and model-selected sentences can drive or suppress language cortex [4]; cortical semantic patterns are geometrically differentiated individually [6]; reverse-engineering models show that perturbation yields testable predictions [7]; and deep learning is representation learning [8]. Predictions: whitened or contrastively fine-tuned embeddings will raise single-neuron encoding over raw GPT-2; repulsion will scale with semantic density; and the transform will be stronger in hippocampus than adjacent cortex. The conjecture fails if raw embeddings predict as well as whitened ones.",
+      "evidence": [
+        {
+          "heading": "A semantic population code in human hippocampus",
+          "text": "Franch et al. recorded hippocampal neurons while individuals listened to narrative speech. Using an encoding-model approach they found robust encoding of semantics, even after controlling for phonemics and grammar. Individual words showed complex selectivities including multiple words from multiple semantic categories. Distances between neural population responses correlated with semantic distance, but for semantically similar words, even contextual embedders showed an inverse correlation between semantic and neural distances, which the authors attribute to contrastive coding. Population activity aligned most closely with GPT-2 embeddings and response variation correlated with LLM-derived polysemy [1]."
+        },
+        {
+          "heading": "Embeddings predict cortex through context, not single words",
+          "text": "Caucheteux et al. found that language-model activations map linearly onto fMRI responses in 304 people listening to stories, that predictions spanning multiple timescales improve the mapping, and that the alignment is organised hierarchically with frontoparietal cortex tracking longer-range context than temporal cortex [2]. Tikochinski et al. studied 219 people listening to narratives and showed that LLM context windows of a few dozen words already capture brain activity, while an incremental-context model improves prediction in higher-order regions [3]. Tuckute et al. used a GPT-based encoding model to select sentences that drive or suppress the language network, confirming the prediction in new individuals [4]."
+        },
+        {
+          "heading": "Contextual representations in visual cortex and in individuals",
+          "text": "Doerig et al. showed that LLM embeddings of scene captions characterise fMRI responses to natural scenes, with accurate captions reconstructible from brain activity, and that this success depends on the models' contextual integration beyond single words [5]. Vives et al. showed that semantic representations are individually differentiated: uncertainty-averse people show larger distances between activity patterns in left inferior frontal gyrus when reading words, with reduced semantic interference and poorer generalisation [6]. Reverse-engineering studies that vary the structure of models of controlled semantic cognition and assess the functional consequences provide a template for testing such transformations in silico [7]."
+        },
+        {
+          "heading": "Representation learning supplies the candidate transform",
+          "text": "Deep learning learns multiple levels of abstract representation by adjusting parameters through backpropagation [8]. Contrastive self-supervised methods learn by pulling related items together and pushing unrelated ones apart, and whitening or ZCA-style decorrelation removes shared variance so that residual dimensions carry more distinct information. A hippocampal whitening hypothesis predicts a measurable signature: under a whitened embedding, the inverse distance relation for semantically similar words should become stronger and more systematic, and the fitted transform should be estimable from a few hundred recorded words."
+        }
+      ],
+      "limitations": [
+        "The single-unit data come from a small number of participants, probably epilepsy patients with clinical electrodes; sampling is sparse and may not represent the whole hippocampus.",
+        "An inverse relation between semantic and neural distances for similar words can arise from adaptation, lateral inhibition, firing-rate saturation or low-dimensional embedding artefacts without any contrastive objective.",
+        "Whitening improves any linear fit when features are correlated, so apparent gains must be compared with matched control transformations that preserve dimensionality and frequency.",
+        "GPT-2 embeddings were the best-fitting model in [1]; a better contextual model might already include a contrastive objective or reproduce the effect, changing the interpretation.",
+        "Hippocampal coding during narrative listening may be specialised for episodic context and not generalise to list learning or to non-verbal semantics."
+      ],
+      "followups": [
+        "Fit whitened and contrastively fine-tuned embeddings to the recorded hippocampal responses and compare encoding with raw GPT-2, controlling for dimensionality and frequency.",
+        "Test whether repulsion strength scales with the local density of words in semantic space and is reduced by repetition or by high predictability.",
+        "Compare the transformation across hippocampus, parahippocampal cortex and inferior frontal gyrus to see whether it is hippocampal-specific.",
+        "Collect new single-unit data during a pattern-separation task to relate the fitted transform to behavioural discrimination of similar words."
+      ],
+      "data_sources": [
+        "DANDI Archive: public single-unit and multi-unit extracellular recordings from hippocampus",
+        "Human narrative-listening hippocampal single-unit recordings from Franch et al. [1]",
+        "OpenNeuro: narrative-listening fMRI datasets used for language-model encoding models [2,3]",
+        "Hugging Face: GPT-2 and other pretrained language models for deriving embeddings"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "hippocampus",
+        "semantics",
+        "large language models",
+        "pattern separation",
+        "single-unit recording",
+        "encoding models"
+      ],
+      "bridge": "AI: contrastive representation learning (embedding whitening) as pattern-separation model",
+      "related": [
+        "BRN-30-30"
+      ]
+    }
+  ]
+}

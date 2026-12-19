@@ -1,0 +1,525 @@
+{
+  "chapter": "neurotech-ai-mind",
+  "batch": 6,
+  "hypotheses": [
+    {
+      "id": "BRN-30-45",
+      "refs": [
+        "N00182",
+        "H00500",
+        "X06345",
+        "N00056",
+        "N01571",
+        "T02488",
+        "H00158",
+        "H00307",
+        "K00054"
+      ],
+      "title": "Core language-network alignment to LLMs is a model-invariant surprisal axis",
+      "card_short": "One surprisal axis fits all models",
+      "card_text": "Most LLM predictivity of the core language network reflects a shared surprisal and well-formedness signal that every strong model carries. Model-specific geometry appears only outside the language network, in regions such as hippocampus and ventral visual cortex.",
+      "significance_if_true": "Computational neuroscience increasingly treats LLM-to-brain alignment as evidence that the brain implements language-model-like computation. If most core alignment is a model-invariant surprisal axis, then cross-model comparisons reporting GPT-like or transformer-like language cortex are measuring prediction difficulty rather than architecture. The field would need to look outside the language network, and beyond surprisal, to test representational similarity. Decoding and stimulation studies that drive cortex with LLM-selected sentences would then be reinterpreted as manipulations of predictability rather than of linguistic structure.",
+      "conjecture": "In the frontotemporal language network, most LLM encoding-model predictivity is carried by a model-invariant surprisal and well-formedness axis: once a consensus surprisal measure is partialled out, model identity adds little variance. Outside the language network, model-specific embedding geometry explains a substantial, reproducible share.",
+      "summary": "LLM encoding models predict brain responses to language accurately [2,8], and model-selected sentences drive or suppress the human language network [2]. The field reads this as evidence that the language system is LLM-like, but two observations unsettle that reading. The determinants of the response are generic: surprisal and well-formedness [2], modulated by syntactic constituent boundaries [1]. And among 224 vision models, architectures with little in common reached near-equivalent brain predictivity, with training diet the largest factor, suggesting that standard model-to-brain comparisons are too flexible [3].\n\nThe conjecture is that the same flexibility dominates language: in the core language network a one-dimensional surprisal axis carries most of the variance any strong LLM explains, and model identity adds little. Model-specific structure should matter where alignment cannot reduce to word predictability: hippocampal neurons align most closely with GPT-2 embeddings [4]; speaker-listener coupling extends beyond the language network into social-cognition areas [5]; scene-evoked activity is modelled by LLM caption embeddings beyond single words [6]; and ventral occipitotemporal responses track vision-language models in a left-lateralised, language-network-dependent way [7]. Deep networks learn increasingly abstract representations [9]; their brain signature should prove extra-linguistic.\n\nTest: in the same datasets, partial out a consensus surprisal term and compare residual model-identity variance inside and outside the language network; equal residual variance perisylvian and hippocampal would falsify the conjecture.",
+      "evidence": [
+        {
+          "heading": "Surprisal and well-formedness dominate the language network",
+          "text": "A GPT-based encoding model trained on fMRI responses to 1,000 diverse sentences predicted the magnitude of the language-network response and was used to select novel sentences that strongly drove or suppressed language areas in new individuals; across the selected stimuli, surprisal and well-formedness were the key determinants of response strength [2]. In three MEG experiments with Mandarin speakers, LLM-derived word surprisal produced a stronger response for words inside an ongoing constituent than across a major constituent boundary, modulated by boundary certainty, and the effect was confirmed in ECoG responses to English narratives [1]. Both studies locate the LLM-predictable signal in a low-dimensional quantity rather than in a model-specific representation."
+        },
+        {
+          "heading": "Many different models fit brains equally well",
+          "text": "A controlled comparison of 224 vision models, involving over 1.8 billion regressions and 50.3 thousand representational similarity analyses, found that models with qualitatively different architectures (CNNs versus Transformers) and objectives (purely visual contrastive learning versus vision-language alignment) achieve near-equivalent brain predictivity when other factors are held constant; variation in training diet had the largest and most consistent effect. Many models reached similarly high predictivity despite clear differences in their representations, suggesting that standard methods linking models to brains may be too flexible [3]. In ECoG recorded over 100 h of conversation, multilingual speech-to-text embeddings aligned with the cortical hierarchy and outperformed symbolic models [8], one encoder capturing much of the signal that other models also capture."
+        },
+        {
+          "heading": "Model-specific geometry sits beyond the language network",
+          "text": "Human hippocampal neurons recorded during narrative listening encoded semantics after controlling for phonemics and grammar; population distances tracked semantic distances and activity aligned most closely with GPT-2 embeddings [4]. LLM embeddings of scene captions characterised brain responses to natural scenes, and their advantage came from integrating information beyond individual words [6]. In fMRI hyperscanning of real-time conversations, language-model embeddings showed shared tuning for production and comprehension across the language network, while speaker-listener coupling extended into social-cognition areas [5]. Across four datasets, CLIP captured unique ventral occipitotemporal variance, left-lateralised; in 33 stroke patients, reduced white-matter integrity between this cortex and the left angular gyrus tracked reduced CLIP-brain correspondence [7]. Deep layered networks learn abstract representations [9]."
+        }
+      ],
+      "limitations": [
+        "Consensus surprisal is itself model-dependent; a single chosen LLM or cloze norm may leave residual model-specific predictivity that is real, so the variance partition must use held-out models and multiple surprisal estimators.",
+        "The vision result [3] may not transfer to language, where stimuli are discrete tokens and could constrain the features that fit cortex more tightly than pixels do.",
+        "Alignment in hippocampus and ventral cortex may be indirect, arising because subjects spontaneously generate inner language; model specificity would then reflect top-down verbalisation rather than local semantic geometry.",
+        "Partialling a consensus surprisal term can absorb genuine representational variance, so the residual test is biased toward the null inside the language network."
+      ],
+      "followups": [
+        "Compare layer-wise residual predictivity of GPT-2, Llama and Pythia on narrative fMRI after partialling model-averaged surprisal inside versus outside the language network.",
+        "Test whether a deliberately atypical model trained on shuffled or synthetic text matches language-network surprisal responses while failing to match hippocampal geometry.",
+        "Ask whether individual differences in extra-linguistic alignment track reading habits or verbal memory, which would decide between representational and verbalisation accounts."
+      ],
+      "data_sources": [
+        "OpenNeuro: public narrative-listening fMRI datasets (e.g., Narratives) with transcripts for encoding-model reanalysis.",
+        "DANDI/OpenNeuro: intracranial language datasets (ECoG narrative and conversation recordings) for electrode-level comparison.",
+        "OSF: Tuckute et al. (2024) sentence-fMRI dataset and model-selected drive/suppress stimuli.",
+        "Public checkpoints and tokenizer vocabularies of open LLM families for matched model comparisons."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "LLM-brain alignment",
+        "surprisal",
+        "language network",
+        "encoding models",
+        "hippocampus"
+      ],
+      "bridge": "Machine learning: model identifiability and variance partitioning across model families",
+      "related": [
+        "BRN-30-47",
+        "BRN-30-51"
+      ]
+    },
+    {
+      "id": "BRN-30-46",
+      "refs": [
+        "X06942",
+        "H00394",
+        "H00633",
+        "H00773",
+        "H00237",
+        "H00307",
+        "X11604",
+        "K00130"
+      ],
+      "title": "Each language site's optimal LLM context window equals its temporal receptive window",
+      "card_short": "Context window matches neural timescale",
+      "card_text": "Cortical language sites differ in how many words they integrate. The LLM context length that best predicts each site should track that window, so the few-dozen-word ceiling reported for LLM-brain alignment is an average over narrower, site-specific optima.",
+      "significance_if_true": "If confirmed, a single matching rule would replace the current search over arbitrary context lengths in LLM-brain studies and turn context length into a measurable property of cortical circuits. It would explain why whole-brain analyses disagree about whether long context helps or hurts: both are true in different populations. It predicts that adding long-range memory to a language model helps only sites that already integrate long timescales, and that language cortex under anaesthesia or lesion should show a shifted, shortened optimum.",
+      "conjecture": "For each cortical language site, the LLM context length that maximises encoding accuracy scales with that site's temporal receptive window: sites with ~1-word windows peak at one or two words and lose accuracy with longer context, whereas ~6-word-window and frontoparietal sites improve up to tens of words. The reported few-dozen-word ceiling is a population average of narrower optima.",
+      "summary": "LLMs predict brain responses to speech, but how much context they should receive is unsettled. In fMRI from 219 participants listening to spoken narratives, LLMs predicted activity well only with short context windows of up to a few dozen words; an incremental model combining short-term context with an updated summary of prior context improved prediction in higher-order regions [1]. In 304 participants, adding multiscale predictions improved brain mapping hierarchically, frontoparietal cortex predicting longer-range, more contextual representations than temporal cortex [3].\n\nIntracranial recordings supply the unit: the language network has three interleaved populations with temporal receptive windows of about 1, 4 and 6 words [2], auditory cortex integrates over ~50-400 ms with a switch near 200 ms from spectrotemporal to category selectivity [4], and prefrontal neurons respond to word meaning context-dependently [7]. The new claim is a matching law: optimal context length is a property of the site, and longer context should reduce accuracy at short-window sites. In conversation, where modality-specific representations are shorter for production and longer for comprehension [5], optima should shift correspondingly. The ECoG model hierarchy, sensory-motor cortex aligning with speech embeddings and higher language areas with language embeddings [6], should reduce to matched windows.\n\nFit context length per electrode or voxel: the optimum should track the independently estimated receptive window. Network neuroscience's multiscale framing [8] makes such heterogeneity natural.",
+      "evidence": [
+        {
+          "heading": "LLMs predict the brain best with short context",
+          "text": "In fMRI from 219 participants listening to spoken narratives, LLMs predicted brain activity effectively only when they used short contextual windows of up to a few dozen words [1]. An incremental-context model that combined incoming short-term context with a dynamically updated aggregate summary of earlier context significantly improved prediction of activity in higher-order regions involved in long-timescale processing [1]. In a separate dataset of 304 participants listening to short stories, modern language-model activations mapped linearly onto brain responses, and adding predictions spanning multiple timescales improved the mapping, with frontoparietal cortex predicting higher-level, longer-range, more contextual representations than temporal cortex [3]."
+        },
+        {
+          "heading": "Cortex is a mosaic of temporal receptive windows",
+          "text": "Intracranial recordings (n = 22) during sentences and linguistically degraded conditions revealed three response profiles with temporal receptive windows of about 1, 4 and 6 words, interleaved across all regions of the language network [2]. In human auditory cortex, integration windows spanning ~50 to 400 ms separated short-window electrodes (<~200 ms) with prominent spectrotemporal modulation selectivity from long-window electrodes (>~200 ms) with prominent category selectivity [4]. During spontaneous conversation, contextual embeddings from a large language model showed shared short-timescale representations for words and single sentences, whereas modality-specific representations were shorter for production and longer for comprehension [5]. Single neurons in left prefrontal cortex responded selectively to word meanings in a context-dependent way [7]."
+        },
+        {
+          "heading": "From a mixture of windows to one matching law",
+          "text": "The empirical pieces already form a gradient: model and cortical hierarchy align, with sensory and motor regions best predicted by speech embeddings and higher language areas by language embeddings [6]. What has not been stated is that the gradient is a family of site-specific optima. A matched-window view predicts that each site's predictivity curve rises and then falls as context length increases, with the peak at its own receptive window. Under this law the difference between long context helping [3] and only a few dozen words working [1] is a difference in the mixture of sites sampled, not a contradiction. It also implies that extra context should harm short-window sites, a directional effect correlational comparisons cannot reveal. Such heterogeneous, multiscale integration across spatiotemporal domains is the natural expectation for a networked brain [8], so the law is plausible a priori."
+        }
+      ],
+      "limitations": [
+        "Context length and model capacity are confounded: a model given a longer window may also be larger or better trained, and per-site optima could reflect stimulus-related memory or attention rather than an intrinsic receptive window.",
+        "Receptive-window estimates from intracranial electrodes are averages over mixed populations, which would attenuate the predicted correlation.",
+        "The fMRI studies used different stories, languages and models from the ECoG studies, so the test must fit optima within one dataset and one model.",
+        "A mixture of optima could also arise from stimulus statistics such as sentence length rather than from cortical windows."
+      ],
+      "followups": [
+        "Fit optimal context length per electrode in a single ECoG narrative dataset and correlate it with independently estimated temporal receptive windows.",
+        "Truncate or extend context layer by layer within one LLM to separate context length from model depth or capacity.",
+        "Test whether the optimum shifts between production and comprehension electrodes during conversation."
+      ],
+      "data_sources": [
+        "OpenNeuro/DANDI: narrative-listening fMRI and intracranial datasets (219-participant and 304-participant story datasets, ECoG narratives).",
+        "OSF: analysis code and incremental-context models of Tikochinski et al. (2025).",
+        "OSF/Dryad: intracranial language-network dataset (n = 22) of Regev et al. (2024).",
+        "Public LLM checkpoints with configurable context windows and positional encodings."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "LLM context window",
+        "temporal receptive windows",
+        "language network",
+        "predictive coding",
+        "encoding models"
+      ],
+      "bridge": "Signal processing: matched-window principle tuned to the timescale of the signal",
+      "related": [
+        "BRN-30-45",
+        "BRN-30-50"
+      ]
+    },
+    {
+      "id": "BRN-30-47",
+      "refs": [
+        "N00923",
+        "H00307",
+        "N00182",
+        "H00500",
+        "H00633",
+        "N00979",
+        "X08570",
+        "H00237"
+      ],
+      "title": "Surprisal-brain alignment is language-universal; embedding alignment tracks pretraining share",
+      "card_short": "Surprisal is universal; embeddings are not",
+      "card_text": "Every language tested recruits the same language network. LLM surprisal should predict its responses equally well in all of them, whereas the fit of contextual embeddings should depend on how much of that language the model saw during pretraining.",
+      "significance_if_true": "LLM-brain alignment studies are overwhelmingly English. If surprisal alignment is universal while embedding alignment is not, the field's most general claims rest on the one component that carries no language-specific meaning, and alignment in low-resource languages becomes a sensitive test of what models learn. It matters for multilingual speech and language neuroprostheses and for claims that a shared semantic space underlies all human languages: the universal part would be prediction difficulty, the language-specific part would be model-dependent.",
+      "conjecture": "Across the 45 languages that share one fronto-temporo-parietal language network, LLM surprisal explains comparable variance in perisylvian responses whatever the model's pretraining share of a language, whereas contextual-embedding alignment tracks pretraining share and tokenizer fertility; universal alignment reflects prediction difficulty, not meaning geometry.",
+      "summary": "In English, the brain predicts the next word before onset, shows surprise after onset, and represents words by contextual embeddings, as LLM encoding models show [6]; sentence-level responses depend mainly on surprisal and well-formedness [4]; multiscale predictions improve the mapping [5]; and the LLM surprisal response is stronger inside a constituent than across a major boundary in Mandarin MEG and English ECoG [3]. Yet the fronto-temporo-parietal language network has the same topography, left-lateralisation, integration and selectivity across 45 languages [1].\n\nWhat is new is the dissociation. Surprisal is a scalar property of prediction difficulty and can transfer across languages. Embedding geometry depends on the language the model was trained on and on how its tokenizer segments words, which matters because subword tokenization obscures fine-grained information and byte-level models now approach subword performance [7]. Multilingual Whisper embeddings map onto the cortical hierarchy [2], and GPT-derived embeddings organise conversational content across timescales [8], so both levels can be measured.\n\nThe conjecture predicts divergence in the 45-language dataset: surprisal predictivity stays high in languages with low pretraining share, while embedding predictivity falls with pretraining share and tokenizer fertility. Test this by regressing both measures with open multilingual models on pretraining share. Surprisal predictivity falling first for low-resource languages would falsify it.",
+      "evidence": [
+        {
+          "heading": "A universal language network across 45 languages",
+          "text": "Using fMRI, Malik-Moraleda et al. examined the fronto-temporo-parietal language network across 45 languages from 12 language families and established the robustness of its topography and key functional properties to cross-linguistic variation, including left-lateralisation, strong functional integration among its regions, and functional selectivity for language processing [1]. This dataset is the natural arena for testing whether LLM alignment is equally universal. It also anchors the scope of the conjecture: the prediction is about the core language network, not about motor or auditory cortex, whose organisation is expected to follow language-specific phonology and script."
+        },
+        {
+          "heading": "Surprisal and embeddings in the awake brain",
+          "text": "In nine participants listening to a 30-minute podcast during ECoG, the brain and autoregressive deep language models shared three principles: continuous next-word prediction before word onset, matching pre-onset predictions to the incoming word to compute post-onset surprise, and representing words with contextual embeddings [6]. A GPT-based encoding model predicted fMRI responses to 1,000 sentences, and surprisal and well-formedness were the key determinants of response strength in the language network [4]. Adding predictions across multiple timescales improved the fit for 304 participants and organised the mapping hierarchically [5]. Separately, LLM word surprisal was stronger within an ongoing constituent than across a major constituent boundary in Mandarin MEG and English ECoG [3]."
+        },
+        {
+          "heading": "Why embedding alignment should depend on training data",
+          "text": "Whisper embeddings from acoustic to contextual word levels predicted ECoG activity across 100 h of conversation and aligned with the cortical hierarchy, with higher-level language areas matching language embeddings [2]. GPT-based embeddings likewise modelled conversational content across multiple timescales, with shared short-timescale representations in language-selective regions and opposing timescale selectivity between production and comprehension [8]. Yet subword tokenization, used by most LLMs, obscures fine-grained information, and retrofitted byte-level models now approach subword performance while excelling on character-level reasoning [7]. If embedding geometry depends on how a language is segmented and how often it occurred in training, embedding-brain alignment must inherit that dependence while scalar surprisal need not."
+        }
+      ],
+      "limitations": [
+        "Tokenization effects could inflate surprisal as well, because word surprisal computed over subword tokens may be biased in languages with low tokenizer fertility.",
+        "The 45-language dataset may have uneven sample sizes and translations, so apparent language effects could reflect data quality or participant comprehension.",
+        "Open multilingual models differ in size and instruction tuning as well as pretraining share; holding architecture fixed across languages is essential.",
+        "Speakers of low-resource languages may recruit additional brain regions, so analyses restricted to the canonical language network could miss compensatory alignment."
+      ],
+      "followups": [
+        "Compute surprisal- and embedding-based encoding accuracy in each of the 45 languages and regress both on model pretraining share and tokenizer fertility.",
+        "Test byte-level retrofitted models against their subword parents in a high- and a low-resource language with identical architecture.",
+        "Ask whether a language unseen in pretraining still shows sentence-level embedding geometry, which would favour universal semantics over the dissociation."
+      ],
+      "data_sources": [
+        "OpenNeuro: 45-language fMRI dataset of Malik-Moraleda et al. (2022).",
+        "OpenNeuro: English narrative fMRI datasets (e.g., Narratives) for within-language validation.",
+        "DANDI/OpenNeuro: ECoG conversation datasets.",
+        "Open multilingual LLM tokenizers and corpus language statistics for pretraining-share estimates."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "cross-linguistic",
+        "LLM-brain alignment",
+        "surprisal",
+        "multilingual models",
+        "language network"
+      ],
+      "bridge": "Comparative linguistics: 45-language benchmark and tokenizer-fertility measures",
+      "related": [
+        "BRN-30-45",
+        "BRN-30-46"
+      ]
+    },
+    {
+      "id": "BRN-30-48",
+      "refs": [
+        "H00094",
+        "N00805",
+        "T00626",
+        "N02139",
+        "N02111",
+        "N02094",
+        "R02538"
+      ],
+      "title": "Wake/REM 19-45 Hz central-thalamic oscillation marks KCC2-dependent GABA disinhibition",
+      "card_short": "Thalamic rhythm tracks the KCC2 switch",
+      "card_text": "A 19-45 Hz oscillation marks the human central thalamus in wake and REM sleep. It may be the electrical readout of depolarising GABA signalling when the chloride exporter KCC2 is low, the same switch that lets mice wake from anaesthesia.",
+      "significance_if_true": "Linking a molecular switch to a macroscopic rhythm would give anaesthesia and disorders of consciousness a measurable thalamic mechanism and a genetically grounded target. A 19-45 Hz readout reflecting KCC2 state could stratify patients for central-thalamic deep brain stimulation and explain why the same stimulation is arousing in one state and ineffective in another. It would also tie sleep and anaesthesia research to the molecular biology of chloride homeostasis, a link so far argued only in mice.",
+      "conjecture": "The 19-45 Hz oscillation recorded in human central thalamus during wake and REM sleep is generated by thalamic neurons whose GABA_A reversal potential is depolarising because KCC2 is low; it should disappear when KCC2 is restored in NREM sleep, emerge during Fbxl4-dependent KCC2 degradation at emergence from anaesthesia, and be inducible or abolishable in mice by KCC2 manipulation in central thalamus.",
+      "summary": "Direct recordings from the human thalamus revealed a brain-state-specific oscillation of about 19-45 Hz, present during REM sleep and wakefulness but absent in non-REM sleep and specific to the central thalamus [1]. Its cellular mechanism is unknown. In mice, emergence from anaesthesia is active: KCC2 in the ventral posteromedial nucleus is degraded by the ubiquitin-proteasome via the ligase Fbxl4, and the resulting disinhibition accelerates recovery of VPM neuron excitability across anaesthetics [2]. In macaques, a measure capturing integration (Phi*) across parietal cortex, striatum and thalamus tracked consciousness, and thalamic stimulation roused animals from anaesthesia [3].\n\nThe conjecture joins these observations: the 19-45 Hz rhythm is the electrographic expression of GABA_A-mediated depolarising inhibition in central-thalamic neurons when KCC2 is low. Anaesthesia interacts closely with sleep mechanisms and alters large-scale networks while leaving primary sensory processing relatively intact [4]; the content of experience depends on the state of its substrate [5]; and prefrontal cortex controls the level of consciousness under anaesthesia [6], so the rhythm may sit in a thalamocortical loop whose thalamic node sets the state. Theories of consciousness still debate subcortical contributions [7].\n\nThe decisive test is causal and cross-species: manipulate KCC2 in mouse central thalamus across wake, NREM and REM, and record whether 19-45 Hz appears and disappears with the chloride reversal potential. In humans, look for the oscillation during emergence from anaesthesia; presence in NREM or absence of an effect of KCC2 would falsify the conjecture.",
+      "evidence": [
+        {
+          "heading": "A human thalamic rhythm specific to wake and REM",
+          "text": "Taking advantage of the rare opportunity to record directly from the human thalamus, Chowdhury et al. identified a brain-state-specific oscillation of approximately 19-45 Hz. It was present only during rapid eye movement sleep and wakefulness and was absent during non-REM sleep; it further distinguished REM sleep microstates, co-occurring with bursts of eye movements, and was specific to the central thalamus, a structure implicated in causing global brain state transitions and potentially in interventions for disorders of consciousness [1]. The rhythm is therefore a candidate marker of the thalamic state that supports conscious experience, but its cellular basis is unknown."
+        },
+        {
+          "heading": "A KCC2 degradation switch for waking in mice",
+          "text": "Hu et al. showed in mice that when the brain is forced into a minimal responsive state by diverse anaesthetics, rapid downregulation of KCC2 in the ventral posteromedial nucleus of the thalamus is a common mechanism by which the brain regains consciousness. Ubiquitin-proteasomal degradation, driven by the ubiquitin ligase Fbxl4, underlies the downregulation, and phosphorylation of KCC2 at Thr1007 promotes the KCC2-Fbxl4 interaction. The loss of KCC2 leads to GABA_A receptor-mediated disinhibition that accelerates recovery of VPM neuron excitability and emergence from anaesthesia. This pathway is active and independent of anaesthetic choice [2]."
+        },
+        {
+          "heading": "Thalamocortical integration, sleep and state",
+          "text": "In macaques recorded simultaneously from frontal cortex, parietal cortex, striatum and thalamus during wake, sleep and anaesthesia, a measure capturing neural integration (Phi*) correlated robustly with changes in consciousness; parietal cortex, striatum and thalamus contributed more than frontal cortex to decoding consciousness, and thalamic stimulation roused animals from continuously administered anaesthesia [3]. Anaesthesia shares interfaces with sleep mechanisms, acts on primary sensory processing and disrupts large-scale functional brain networks [4]. Conscious experience depends on the state of its neural substrate, as dreaming and dreamless sleep show [5]. Slow prefrontal fluctuations control the stability of prefrontal representations of awareness, and prefrontal cortex influences the level of consciousness under anaesthesia [6]; theories still disagree on the weight of subcortical and cortical contributors [7]."
+        }
+      ],
+      "limitations": [
+        "The mouse KCC2 mechanism was shown in VPM relay neurons, whereas the human rhythm is reported in central thalamus; the relevant neurons may differ, or another chloride transporter such as NKCC1 may set the reversal potential.",
+        "Adult thalamocortical neurons generally maintain high KCC2 expression, so emergence from anaesthesia may be a special transient state that does not generalise to natural REM sleep.",
+        "The human oscillation could be driven by brainstem neuromodulation (acetylcholine, noradrenaline) acting on intrinsic thalamic pacemaker conductances independently of chloride homeostasis.",
+        "Human recordings are rare and opportunistic; sampling bias, electrode placement and the underlying neurological condition could distort state classification."
+      ],
+      "followups": [
+        "Delete KCC2 or knock down Fbxl4 selectively in mouse central-thalamic nuclei and test whether the 19-45 Hz oscillation appears in NREM or vanishes in wake and REM.",
+        "Record thalamic and cortical LFP during a controlled propofol or sevoflurane induction-emergence protocol in patients with implanted electrodes and test for the oscillation at behavioural recovery.",
+        "Measure phospho-KCC2 and Fbxl4 in human post-mortem thalamus across sleep states or anaesthesia durations.",
+        "Check whether the oscillation is absent in patients with central-thalamic lesions and disorders of consciousness."
+      ],
+      "data_sources": [
+        "Allen Human Brain Atlas: regional expression of SLC12A5 (KCC2), FBXL4, NKCC1 and GABA_A receptor subunits in thalamus.",
+        "DANDI: mouse thalamic and cortical LFP recordings during anaesthesia and sleep.",
+        "OpenNeuro: human intracranial recordings during sleep and anaesthesia from epilepsy patients.",
+        "Human Protein Atlas: thalamic protein expression for KCC2 and Fbxl4."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "thalamus",
+        "KCC2",
+        "anesthesia",
+        "REM sleep",
+        "consciousness",
+        "oscillations"
+      ],
+      "bridge": "Molecular & cellular: ubiquitin-proteasome KCC2 degradation from anaesthesia biology",
+      "related": [
+        "BRN-30-50"
+      ]
+    },
+    {
+      "id": "BRN-30-49",
+      "refs": [
+        "X11657",
+        "X11309",
+        "X12671",
+        "C09701",
+        "M03996",
+        "N00787",
+        "X10299",
+        "T00881"
+      ],
+      "title": "Semantic-entropy mismatch detects LLM-prior confabulation in speech neuroprostheses",
+      "card_short": "Neural confabulation from LLM priors",
+      "card_text": "Speech decoders rely on language-model priors to turn noisy neural signals into fluent text. When the neural evidence is weak, the prior can produce sentences the user never tried to say; a semantic-entropy flag may reveal these episodes without ground truth.",
+      "significance_if_true": "Consent, user control and mental-privacy rules for neural devices assume that decoders read what the user intends. If an LLM prior can generate plausible, fluent text the user never attempted, that assumption fails at the level of the architecture. A decoder-level warning signal would let users and regulators distinguish measured speech from prior-driven fill-in, and would make the growing reliance on large language models in speech neuroprostheses auditable.",
+      "conjecture": "When neural evidence is weak or ambiguous, an LLM prior inside a speech neuroprosthesis fills in fluent text the user did not attempt (neural confabulation). Such episodes are concentrated where the prior rather than the neural evidence determines the output, and they can be flagged without ground truth by a semantic-entropy or prior-evidence tension that exceeds the level seen for genuinely attempted speech.",
+      "summary": "Speech neuroprostheses decode attempted speech into text at rates useful in daily life, and they depend on language models. With intracortical arrays, one participant reached a 9.1% word error rate on a 50-word vocabulary but 23.8% on a 125,000-word vocabulary, at 62 words per minute [3]. In home use a participant produced 183,060 sentences at 56 words per minute, judged 92% at least mostly correct, while accuracy exceeded 99% for words presented on screen [4]. Large-vocabulary accuracy rests on a language model resolving noisy output.\n\nThe conjecture names a failure of that division of labour. LLMs are fluent when wrong: larger, more instructable models more often give an apparently sensible yet wrong answer, and supervisors overlook errors on difficult questions [2]. Semantic entropy, computed at the level of meaning, detects such confabulations without task-specific data [1]. Inside a neural decoder it should rise when the language model overrides weak neural evidence. The stakes are documented: inner speech is robustly represented in motor cortex and some free-form inner speech can be decoded, so protective strategies are needed [5], and a non-invasive semantic decoder required the subject's cooperation [6]. Those safeguards are procedural; the proposal is an internal, per-sentence indicator.\n\nThe key test replays recordings with degraded or surrogate neural input, comparing a neural-only decoder, an LLM-rescored decoder and their divergence against semantic entropy. If semantic entropy stays low for sentences that are wrong because the prior overrode the signal, the conjecture fails.",
+      "evidence": [
+        {
+          "heading": "Large-vocabulary decoding leans on a language model",
+          "text": "Willett et al. reported a speech-to-text brain-computer interface using intracortical spiking activity: their participant, who could no longer speak intelligibly because of amyotrophic lateral sclerosis, reached a 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary, at 62 words per minute [3]. Card et al. reported nearly two years of independent home use, more than 3,800 h, 183,060 sentences and 1,960,163 words at an average 56 words per minute; the participant labelled 92% of sentences as at least mostly correctly decoded, whereas attempted speech for words presented on screen was decoded with more than 99% word accuracy on a 125,000-word vocabulary [4]. The gap between benchmark and free use marks the space where a language prior operates."
+        },
+        {
+          "heading": "Fluent LLMs fail in patterned ways",
+          "text": "Zhou et al. studied several model families and found that larger and more instructable language models can become less reliable: scaled-up, shaped-up models tend to give an apparently sensible yet wrong answer much more often, including errors on difficult questions that human supervisors frequently overlook, while stability to paraphrases improved [2]. Farquhar et al. proposed entropy-based uncertainty estimators for confabulations, which are arbitrary and incorrect generations; their method computes uncertainty at the level of meaning rather than specific word sequences, works across datasets and tasks without task-specific data, and generalises to new tasks [1]. A neural decoder inherits both properties: fluency without guaranteed truth, and a meaning-level uncertainty that can be measured."
+        },
+        {
+          "heading": "Why procedural privacy safeguards are not enough",
+          "text": "Inner speech is robustly represented in motor cortex, and imagined sentences can be decoded in real time, with a motor-intent dimension that partly separates inner from attempted speech; during sequence recall and counting tasks some free-form inner speech was decodable, prompting strategies to prevent unintended decoding of private inner speech [5]. Non-invasive semantic reconstruction from fMRI recovered the meaning of perceived speech, imagined speech and silent videos, and subject cooperation was required both to train and to apply the decoder [6]. Instant voice synthesis can be trained without ground-truth speech and reproduces prosody [7], and invasive decoding with MRI connectomics now spans 123 h from 73 patients and generalises across cohorts [8]. The more priors and data a decoder uses, the less a behavioural promise of cooperation can guarantee that outputs were intended."
+        }
+      ],
+      "limitations": [
+        "High word error rates can come from articulatory misclassification rather than prior-driven confabulation, and semantic entropy may rise for any noisy output.",
+        "Semantic entropy needs multiple sampled generations and a calibrated model; in a streaming, low-latency prosthesis the sampling budget may be too small.",
+        "Weak neural evidence is not the same as absent intent; a decoder that completes an unfinished phrase may be helpful rather than confabulating.",
+        "Feedback from hearing or reading decoded text can alter subsequent neural activity, so prior dominance and signal quality could reinforce each other."
+      ],
+      "followups": [
+        "Replay recorded trials after degrading signal quality and compare a neural-only decoder with an LLM-rescored decoder; test whether semantic entropy predicts their disagreement.",
+        "Prospectively log per-sentence prior-evidence tension during home use and check whether flagged sentences are those the user marks as wrong.",
+        "Test whether an entropy-triggered confirmation prompt reduces undetected errors without slowing communication.",
+        "Ask whether the tension statistic differs between attempted speech and inner-speech or planning periods."
+      ],
+      "data_sources": [
+        "Dryad/Zenodo: intracortical speech-BCI datasets accompanying Willett et al. (2023) and Card et al. (2026).",
+        "DANDI: ECoG speech-production datasets (Metzger et al., 2023, and related trials).",
+        "OSF: inner-speech decoding dataset of Kunz et al. (2025).",
+        "Public LLM checkpoints with semantic-entropy implementations (Farquhar et al., 2024)."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "speech neuroprosthesis",
+        "hallucination",
+        "semantic entropy",
+        "mental privacy",
+        "neuroethics"
+      ],
+      "bridge": "AI safety: semantic-entropy hallucination detection applied to neural speech decoders",
+      "related": [
+        "BRN-30-52",
+        "BRN-30-51"
+      ]
+    },
+    {
+      "id": "BRN-30-50",
+      "refs": [
+        "R02406",
+        "N02139",
+        "H00633",
+        "X06942",
+        "N00182",
+        "T00626",
+        "N01365",
+        "H00768",
+        "H00094"
+      ],
+      "title": "Loss of long-context surprisal responses marks unconsciousness and tracks recovery",
+      "card_short": "Hierarchical surprisal as covert marker",
+      "card_text": "Under anaesthesia the brain may still register a surprising word but stop integrating it across a sentence. The slope from short-range to long-range LLM surprisal responses could serve as a graded, covert measure of consciousness and of recovery.",
+      "significance_if_true": "Detecting consciousness without behaviour is a central clinical problem: overt report is absent during sleep, anaesthesia and paralysis. Current covert measures rely on autonomic physiological signals and are hard to tie to a mechanism. A hierarchical prediction marker built from LLM surprisal would give a graded, mechanistic index computable from ordinary EEG or fMRI during speech, and could be tested against recovery in disorders of consciousness, anaesthesia depth and sedation protocols.",
+      "conjecture": "Under anaesthesia and in behaviourally unresponsive patients, short-range word-level LLM surprisal responses persist in auditory and perisylvian cortex while long-context sentence- and discourse-level surprisal responses are abolished. Their return precedes and predicts recovery of command-following better than a single-region marker such as the central-thalamic 19-45 Hz oscillation.",
+      "summary": "Overt report can be erroneous, absent in sleep and paralysis, or conflict with research goals, so the field seeks covert measures: physiological signals such as eye, skin, respiratory and heart that disclose consciousness without behaviour, though separating conscious from unconscious processing is hard [1]. Anaesthesia is an experimental handle: it interacts with sleep and alters large-scale networks and primary sensory processing [2].\n\nLLM-brain work supplies a graded scale. In 304 participants, multiscale language-model predictions improved brain mapping, frontoparietal cortex predicting longer-range, more contextual representations than temporal cortex [3]. With 219 participants, LLMs predicted activity well only with context windows of a few dozen words; an incremental summary improved prediction in higher-order regions [4]. Word-level surprisal responses are stronger within than across a constituent boundary [5], and in macaques an integration measure (Phi*) across parietal cortex, striatum and thalamus tracked consciousness [6].\n\nIf primary sensory processing is spared relative to long-range integration, short-window responses should survive anaesthesia while longer ones vanish, giving a graded rather than binary marker. Such markers often track general processing capacity rather than subjective experience [7], and theory support here is predicted by methodological choices [8]. A central-thalamic 19-45 Hz oscillation distinguishes wake and REM from non-REM sleep [9]; pairing it with the slope tests whether both index the same state. Loss of long-context responses with deepening anaesthesia, returning ahead of command-following, would confirm the marker.",
+      "evidence": [
+        {
+          "heading": "The need for covert, mechanism-based measures",
+          "text": "The review of covert measures of consciousness notes that overt report can be erroneous, absent (for example during sleep and paralysis) or conflict with research goals, and surveys emerging physiological measures including eye, skin, respiratory and heart signals. It highlights the challenge of distinguishing signals linked to conscious from those linked to unconscious neural processing, and the ethical implications of infringing on the privacy of consciousness [1]. Anaesthesia research shows why a dissociation is plausible: anaesthetics alter large-scale functional brain networks, interact with sleep mechanisms and act on primary sensory processing [2]."
+        },
+        {
+          "heading": "Prediction is hierarchical across cortical timescales",
+          "text": "In fMRI from 304 participants listening to short stories, modern language-model activations linearly mapped onto brain responses, and enhancing the models with predictions spanning multiple timescales improved the mapping; frontoparietal cortices predicted higher-level, longer-range and more contextual representations than temporal cortices [3]. With 219 participants, LLMs predicted activity effectively only with short context windows of up to a few dozen words, whereas an incremental-context model with a dynamic summary of prior context improved prediction in higher-order regions [4]. LLM word surprisal evoked stronger responses within an ongoing constituent than across a major boundary [5]. In macaques, an integration measure (Phi*) across parietal cortex, striatum and thalamus correlated robustly with consciousness, and thalamic stimulation roused animals from anaesthesia [6]."
+        },
+        {
+          "heading": "What a timescale slope adds to existing markers",
+          "text": "Markers used to attribute consciousness often track the general capacity for information processing rather than subjective experience, which limits their use in theory arbitration and in strong ethical claims about animals, fetuses, organoids and AI [7]. Analyses of 412 experiments in the ConTraSt database found that the theory a study supports can be predicted from methodological choices irrespective of findings, and that most studies interpret findings post hoc [8]. A hidden-state thalamic oscillation of about 19-45 Hz, present in human central thalamus during REM sleep and wakefulness but not non-REM sleep, is an attractive subcortical marker [9]; it is, however, binary with respect to state and requires deep electrodes. A cortical slope from LLM surprisal is graded, computable from scalp EEG during speech, and carries a mechanism: the loss of long-range predictive context."
+        }
+      ],
+      "limitations": [
+        "Anaesthesia can reduce attention and arousal so that participants stop processing speech at all, in which case even short-range surprisal responses would vanish and the slope would not be specific.",
+        "Scalp EEG has limited sensitivity to frontal and deep sources, so absent long-context effects could be a signal-to-noise artefact rather than a neural one.",
+        "Long-context surprisal responses may depend on working memory, which anaesthesia impairs independently of consciousness.",
+        "Recovery of command-following also depends on motor pathways; a patient might regain awareness without regaining movement, complicating comparison with the slope.",
+        "In patients with disorders of consciousness, fluctuations of vigilance make a single recording unreliable."
+      ],
+      "followups": [
+        "In a propofol or sevoflurane protocol with speech stimuli, measure word-, sentence- and discourse-level LLM surprisal responses at each sedation level and relate their slope to behavioural responsiveness.",
+        "In patients with disorders of consciousness and in unresponsive ICU patients, test whether the slope predicts later command-following better than autonomic covert measures.",
+        "Compare the slope with the central-thalamic 19-45 Hz oscillation during the same recovery period.",
+        "Test whether the slope behaves as a graded dimension or as a threshold during anaesthesia titration in animals."
+      ],
+      "data_sources": [
+        "OpenNeuro: public anaesthesia and sedation EEG/fMRI datasets with auditory or narrative stimulation.",
+        "DANDI/OpenNeuro: intracranial EEG during anaesthesia and sleep from epilepsy patients.",
+        "ConTraSt database (contrastdb.tau.ac.il): 412 consciousness-theory experiments.",
+        "OSF/Dryad: datasets of patients with disorders of consciousness (EEG, fMRI) with outcome follow-up."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "disorders of consciousness",
+        "anesthesia",
+        "surprisal",
+        "covert awareness",
+        "predictive hierarchy"
+      ],
+      "related": [
+        "BRN-30-46",
+        "BRN-30-48"
+      ]
+    },
+    {
+      "id": "BRN-30-51",
+      "refs": [
+        "T02488",
+        "H00158",
+        "H00500",
+        "N01571",
+        "N02029",
+        "H00307",
+        "N00617"
+      ],
+      "title": "LLM-derived signals in ventral visual cortex are top-down language feedback, not visual coding",
+      "card_short": "VOTC alignment is verbal feedback",
+      "card_text": "Language-model embeddings also predict visual cortex responses to natural scenes. That signal may be carried by top-down feedback from the language network: verbal interference or disrupting the left angular gyrus should abolish it while sparing ordinary visual responses.",
+      "significance_if_true": "LLM-brain alignment outside language cortex is often read as evidence that visual cortex encodes language-like semantic structure. If the alignment is top-down language feedback, it is not a sensory code but a readout of silent verbalisation, which changes how scene decoding, caption reconstruction and language-modulates-vision claims are interpreted. It also predicts that such alignment should be absent when language is unavailable, and it gives a causal test for a literature built on correlational encoding models.",
+      "conjecture": "LLM encoding-model accuracy for visually evoked ventral occipitotemporal activity is carried by top-down signals from the left-lateralised language network, not by visual representational geometry: verbal interference or disruptive TMS to the left angular gyrus will selectively reduce LLM-based predictivity of that cortex and caption reconstruction while sparing low-level visual predictivity.",
+      "summary": "Large language model embeddings predict brain responses not only to speech but also to scenes. In natural-scene viewing, LLM embeddings of scene captions characterised brain activity, captured area selectivities and allowed accurate caption reconstruction, with model comparisons indicating that accuracy derives from integrating information beyond individual words [1]. CLIP likewise captured unique variance in ventral occipitotemporal cortex across four datasets, in a left-lateralised way [2].\n\nThese findings are usually read as showing that visual cortex represents high-level semantic information that LLMs also capture. An alternative is top-down language feedback. Evidence for a causal role of language comes from stroke: among 33 patients, reduced white-matter integrity between ventral occipitotemporal cortex and the left angular gyrus correlated with decreased CLIP-brain correspondence and increased correspondence for an unsupervised visual model [2]. The language network is engaged by surprisal and well-formedness [3]; LLM embeddings track speaker-to-listener transmission and align with the cortical hierarchy [5,6]; coupling extends beyond the language network into social-cognition areas [4]; and language can scaffold representation of non-language tasks [7].\n\nThe new claim is that LLM-derived signals in ventral visual cortex are carried by this language pathway rather than by visual coding. Verbal interference during scene viewing, or disruptive TMS to the left angular gyrus, should reduce LLM predictivity of ventral visual activity while sparing a low-level visual model; pre-verbal infants should show little LLM-embedding alignment in this region.",
+      "evidence": [
+        {
+          "heading": "LLM embeddings predict scene-evoked visual activity",
+          "text": "Doerig et al. showed that LLM embeddings of scene captions successfully characterised brain activity evoked by viewing natural scenes, captured the selectivities of different brain areas, and were robust enough that accurate scene captions could be reconstructed from brain activity. Controlled model comparisons indicated that the match derived from the ability of LLMs to integrate the complex information contained in captions beyond individual words, and deep networks trained to transform images into LLM representations aligned better with the brain than many state-of-the-art models despite orders-of-magnitude less training data [1]."
+        },
+        {
+          "heading": "Language input to visual cortex is causally relevant",
+          "text": "Chen et al. found that CLIP, a vision-language model, consistently captured unique variance in human ventral occipitotemporal cortex across four diverse datasets relative to label-supervised and unsupervised vision models, with the advantage tending to be left-lateralised at the group level. In 33 patients who had had a stroke, reduced white-matter integrity between this cortex and the language region in the left angular gyrus correlated with decreased CLIP-brain correspondence and increased correspondence with an unsupervised visual model, indicating a dynamic influence of language processing on ventral occipitotemporal activity [2]."
+        },
+        {
+          "heading": "Language can drive cortex beyond the language network",
+          "text": "Drive and suppression are language-level: a GPT-based encoding model predicted language-network responses to 1,000 sentences, and surprisal and well-formedness were key determinants of response strength [3]. During spontaneous conversation, LLM contextual embeddings tracked information from speaker to listener [5], and Whisper embeddings predicted activity at each level of the language hierarchy across hours of new conversations [6]. In dyads, speaker-listener coupling extended beyond the language network into areas associated with social cognition [4], and models receiving language-model-embedded instructions performed a previously unseen sensorimotor task at 83% correct zero-shot, showing that linguistic representations can reshape activity outside core language areas [7]."
+        }
+      ],
+      "limitations": [
+        "Disruptive TMS to the left angular gyrus impairs semantic processing and attention as well as language feedback, so a reduction in LLM predictivity would not be specific to top-down verbalisation.",
+        "In the stroke data, white-matter disconnection indexes chronic lesions that may also involve language cortex, and the comparison across patients is correlational.",
+        "LLM embeddings of captions are supplied by the experimenter, not generated by the subject; alignment could reflect shared semantic category structure in the images rather than inner speech.",
+        "Verbal interference may simply distract participants from the scenes, lowering signal quality for every model including low-level ones; a manipulation check is needed.",
+        "Ventral cortex may encode semantics without language; CLIP alignment might then arise from its visual encoder rather than from a language pathway."
+      ],
+      "followups": [
+        "Combine theta-burst TMS to the left angular gyrus with simultaneous fMRI during natural-scene viewing and compare LLM with low-level visual encoding models.",
+        "Use articulatory suppression or a concurrent verbal working-memory task as an independent manipulation of inner language.",
+        "Test whether aphasic patients with impaired language feedback lose LLM-based ventral visual alignment in proportion to disconnection.",
+        "Test pre-verbal infants and non-human primates for LLM-embedding alignment to visual cortex."
+      ],
+      "data_sources": [
+        "OpenNeuro: Natural Scenes Dataset (NSD) and BOLD5000 natural-scene viewing fMRI datasets.",
+        "OpenNeuro: fMRI datasets during silent video viewing used in semantic-decoding studies.",
+        "ATLAS stroke lesion repository: T1-weighted lesion maps and white-matter metrics.",
+        "OSF: Chen et al. (2026) lesion and model-alignment analysis code and CLIP/ResNet/MoCo embeddings."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "LLM-brain alignment",
+        "ventral visual cortex",
+        "TMS",
+        "language network",
+        "lesion disconnection"
+      ],
+      "bridge": "Cognitive neuropsychology: lesion-disconnection and dual-task verbal-interference logic",
+      "related": [
+        "BRN-30-45",
+        "BRN-30-47"
+      ]
+    },
+    {
+      "id": "BRN-30-52",
+      "refs": [
+        "T01087",
+        "X12671",
+        "X12666",
+        "C09701",
+        "X10299",
+        "N00411",
+        "N00923",
+        "H00307",
+        "X08570"
+      ],
+      "title": "LLM priors in speech neuroprostheses bias decoding toward high-resource languages",
+      "card_short": "Language priors bias speech BCIs",
+      "card_text": "Speech neuroprostheses increasingly rely on pretrained language models. That prior may act as an English-dominated filter: the same intact articulatory code could be decoded well in a high-resource language and pulled toward it in a low-resource one.",
+      "significance_if_true": "Speech neuroprostheses are positioned as assistive technology for speakers of many languages. If their language-model priors systematically favour well-resourced languages, the technology will replicate language inequities in health care and may silently rewrite users' code-switching or minority-language speech. Identifying the source of bias (training data share, tokenizer segmentation or articulatory transfer) would guide the design of multilingual decoders and of fairness evaluations for neural devices.",
+      "conjecture": "Speech neuroprostheses whose decoders contain English-dominated LLM priors will show word error rate rising steeply as the language's pretraining share and tokenizer fertility fall: within bilingual users, the same neural signals will be decoded accurately in the higher-resource language and systematically misdecoded, often toward the dominant language, in the lower-resource one, at matched single-word accuracy.",
+      "summary": "Speech neuroprostheses decode attempted speech into text or voice at near-conversational speed, and the best rely on language models. An intracortical interface reached a 23.8% word error rate on a 125,000-word vocabulary at 62 words per minute in a participant with ALS [2]; surface recording produced text, speech and avatar animation at a median 78 words per minute and 25% error rate [3]; home use yielded 183,060 sentences judged at least mostly correct 92% of the time [4].\n\nAll of this relies on a language model resolving noisy neural evidence in favour of likely text. When the user speaks a language underrepresented in pretraining, that prior should pull output toward high-resource patterns. The biological substrate does not impose this: articulatory representations are shared across languages, and a bilingual participant with vocal-tract paralysis was decoded into English or Spanish without indicating the target language; transfer learning let data from one language improve decoding in the other [1]. The language network has a robust, shared topography across 45 languages [7]. Yet subword tokenization obscures fine-grained information and treats languages unequally [9], while multilingual speech-to-text embeddings align with the cortical hierarchy [8].\n\nThe conjecture is a race between a universal articulatory signal and a language-biased prior. Test it by re-scoring matched neural trials with decoders varying only in language model (English-only, multilingual, byte-level) and tokenizer, and by comparing code-switched sentences. If word error rate is independent of pretraining share and tokenizer fertility once neural signal quality is matched, the conjecture fails.",
+      "evidence": [
+        {
+          "heading": "Decoding rests on a shared articulatory code",
+          "text": "Silva et al. leveraged ECoG over speech-motor cortex of a Spanish-English bilingual with vocal-tract and limb paralysis, together with deep-learning and statistical natural-language models of both languages, to decode sentences in either language without the participant having to specify the target language. The decoders relied on shared vocal-tract articulatory representations across languages, allowing a syllable classifier to generalise across a shared set of English and Spanish syllables; transfer learning enabled neural data from one language to improve decoding in the other [1]."
+        },
+        {
+          "heading": "High performance depends on a language model",
+          "text": "Intracortical spiking recordings from a participant with ALS gave a 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary, at 62 words per minute, with a detailed articulatory representation of phonemes persisting years after paralysis [2]. High-density surface recordings from a participant with severe paralysis gave a median 78 words per minute and 25% word error rate for text, plus intelligible speech synthesis and avatar animation, reaching high performance with less than two weeks of training [3]. In home use, a participant produced 183,060 sentences at 56 words per minute, with 92% judged at least mostly correct and more than 99% word accuracy on screen-presented words [4]."
+        },
+        {
+          "heading": "Voice, streaming and tokenizer inequality",
+          "text": "Brain-to-voice neuroprostheses now decode continuously: a streaming synthesiser with recurrent neural network transducers produced speech in 80-ms increments and showed implicit speech detection offline [6], and an instantaneous synthesiser built from 256 microelectrodes decoded prosody, enabling the participant to change intonation and sing short melodies despite the lack of ground-truth speech for training [5]. These systems share a text- or token-level language prior. Most LLMs use subword tokenization, which obscures fine-grained information, and retrofitted byte-level models now approach subword performance while excelling at character-level reasoning [9]. Whisper's unified speech-to-language embeddings align with the cortical language hierarchy [8], and the language network is shared across 45 languages [7], so language dependence must enter through the prior."
+        }
+      ],
+      "limitations": [
+        "Language differences in word error rate may reflect the amount of neural training data for that language or articulatory proficiency, not the LLM prior.",
+        "Spanish and English are both high-resource languages, so the Spanish-English bilingual study cannot test a low-resource case.",
+        "Languages differ in phoneme inventory and orthography, confounding language with articulatory difficulty.",
+        "A shared articulatory code could protect against prior bias, so the conjectured effect could be small or absent even in low-resource languages."
+      ],
+      "followups": [
+        "Score identical recorded neural trials with the same neural decoder under English-only, multilingual and byte-level language models, holding everything else fixed.",
+        "Test code-switched sentences within one utterance and ask whether errors shift toward the dominant language.",
+        "Recruit bilingual users whose languages differ in pretraining share and compare per-language word error rates against single-word accuracy.",
+        "Examine whether inclusion of the native language in speech-to-text pretraining reduces the gap."
+      ],
+      "data_sources": [
+        "Dryad: bilingual Spanish-English ECoG speech-BCI dataset (Silva et al., 2024).",
+        "Dryad/Zenodo: neural datasets released with speech-BCI clinical-trial papers (Willett et al., 2023; Metzger et al., 2023; Card et al., 2026).",
+        "DANDI: ECoG speech-production datasets for cross-language comparison.",
+        "Open multilingual LLM checkpoints and tokenizers with documented pretraining language shares."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "speech neuroprosthesis",
+        "language model prior",
+        "multilingual",
+        "health equity",
+        "decoding bias"
+      ],
+      "bridge": "Computational linguistics: tokenizer fertility and pretraining-share bias metrics",
+      "related": [
+        "BRN-30-49",
+        "BRN-30-47"
+      ]
+    }
+  ]
+}

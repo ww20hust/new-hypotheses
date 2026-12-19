@@ -1,0 +1,639 @@
+{
+  "chapter": "evolutionary-mechanisms",
+  "batch": 2,
+  "hypotheses": [
+    {
+      "id": "PLN-31-10",
+      "refs": [
+        "E03216",
+        "E02626",
+        "E02729",
+        "X21681",
+        "E02661",
+        "E03056",
+        "E03616",
+        "E03040"
+      ],
+      "title": "Heat adaptation is genetically redundant, so allele-level genomic-offset forecasts overpredict maladaptation",
+      "card_short": "Redundant heat loci break offsets",
+      "card_text": "Genomic-offset forecasts compare populations with the climate-matched alleles of warmer sites. At hot edges, adaptation instead occurs through many interchangeable loci within a conserved set of pleiotropic genes, so allele-level offsets will overstate maladaptation while pathway-level capacity scores hold.",
+      "significance_if_true": "Genomic offsets are the main quantitative basis for deciding which populations need assisted gene flow and where to move seed under climate change [1]. If they fail specifically where warming is strongest, the projections that matter most for conservation and forestry would be biased toward over-intervention, and resources would be directed at populations that can still adapt. A shift from allele-level to pathway-level forecasting would change how climate adaptation is monitored and managed, and would identify which populations carry usable adaptive capacity.",
+      "conjecture": "Heat adaptation is achieved through many interchangeable loci within a conserved, pleiotropic set of genes, whereas cold adaptation is more repeatable across genetic backgrounds. The slope relating allele-level genomic offset to fitness should therefore decline as temperature rises, and an orthogroup-level adaptive-capacity score should predict survival better, especially at hot range edges.",
+      "summary": "Genomic offset forecasts climate maladaptation by scoring how far a population's allele frequencies at climate-associated loci sit from those expected at a warmer site; the framework omits gene flow, dispersal and genetic load [1] and assumes climate alleles map to adaptive phenotype similarly across backgrounds and temperatures. In seed beetles evolved at hot versus cold temperature, phenotypic adaptation was faster and more repeatable in the heat, yet genomic adaptation was less repeatable across genetic backgrounds and genomic predictions of phenotype held within, but not between, backgrounds, pointing to genetic redundancy and epistasis [2]. Across 25 plant species spanning about 300 Myr, repeatable climate adaptation is concentrated in 108 orthogroups that are network-central and broadly expressed, that is, highly pleiotropic [3]. Neutral networks also let evolution reach alternative adaptive genotypes without crossing fitness valleys [6].\nThe new element is a boundary condition: if heat adaptation is genetically redundant while its targets are conserved, allele-level offsets should lose predictive signal as temperature rises, while orthogroup-level scores retain it. Outdoor Arabidopsis evolution across 30 locations shows temperature-dependent predictability, with erratic shifts preceding extinction in warm sites [4]; macroevolutionary change along developmental lines of least resistance [5] and decay of parallel adaptation with climatic and genomic divergence [8] point the same way. Confirmation: allele-level offset predicts survival at cool but not hot sites, whereas an orthogroup-level score predicts survival across the range.",
+      "evidence": [
+        {
+          "heading": "Heat adaptation is fast but genetically redundant",
+          "text": "In Callosobruchus maculatus, three genetic backgrounds were evolved at hot or cold temperature and resequenced. Phenotypic evolution was faster and more repeatable at the hot temperature, but genomic adaptation to heat was less repeatable across backgrounds, and genomic predictions of phenotypic adaptation were accurate within a background but failed between backgrounds; the authors attribute this to genetic redundancy and stronger epistasis during heat adaptation [2]. Such redundancy is structurally plausible: in models of RNA secondary structure, protein tertiary structure and protein complexes, pervasive neutral networks allow fitness maxima to be reached from almost any other phenotype without crossing a fitness valley [6]. Heat adaptation may therefore have many mutational solutions."
+        },
+        {
+          "heading": "Repeatable climate genes are pleiotropic hubs",
+          "text": "Re-analysis of genomic data from thousands of individuals of 25 plant species, from lodgepole pine to Arabidopsis (about 300 Myr divergence), found 108 orthogroups and gene functions repeatedly associated with 21 climate variables. Orthogroups with stronger repeatability had greater centrality in co-expression networks and broader expression across tissues, which the authors highlight as contrary to the cost-of-complexity theory [3]. Repeatability therefore lies at the level of a conserved, highly connected set of genes rather than at the level of single alleles, exactly the level at which adaptive capacity might remain predictable when allelic solutions differ."
+        },
+        {
+          "heading": "Predictability is temperature-dependent in the field",
+          "text": "In synchronized outdoor evolution experiments with Arabidopsis thaliana at 30 locations across Western Europe, the Mediterranean, the Levant and North America, pooled sequencing of about 70,000 surviving plants revealed repeatable allele-frequency shifts in similar climates and divergent shifts across contrasting ones. In warmer climates, evolutionary predictability correlated with population survival over 5 years, whereas erratic changes preceded extinction [4]. Among Diptera, developmental variability and standing genetic variation in wing shape align with each other and with divergence across more than 900 taxa over 185 Myr, a pattern attributed to correlational selection on allometric scaling rather than to constraint [5]. Parallel climate adaptation across Timema stick-insect species also decays with climatic and genomic divergence [8]."
+        },
+        {
+          "heading": "A forecasting framework that can absorb redundancy",
+          "text": "Genomic offset as currently framed scores populations against climate-associated allele frequencies and explicitly leaves out gene flow, dispersal and genetic load [1]. dynamicGP shows one concrete route beyond static locus-level prediction: combining genomic prediction with dynamic mode decomposition, a linear operator method for forecasting trajectories, outperformed baseline genomic prediction for morphometric, geometric and colourimetric traits in a maize multi-parent population and an Arabidopsis diversity panel, with larger gains for traits whose heritability varied less over development [7]. The same state-space logic applied to allele-frequency trajectories could test whether a pathway-level capacity term restores forecast skill at hot edges."
+        }
+      ],
+      "limitations": [
+        "Genetic redundancy was inferred in one beetle species, and the 25-species plant analysis is correlative; the two patterns have not been measured in the same taxa or traits.",
+        "If heat adaptation is less repeatable genotypically only because linked selection sweeps different neutral alleles, the problem lies in marker choice rather than in allele-level offset itself, and a well-matched causal-variant panel could remove the apparent failure.",
+        "Lower predictability at hot sites could reflect stronger selection, smaller effective population size or demographic stochasticity in warm-edge populations rather than a change in genetic architecture.",
+        "Orthogroup-level scores could merely be proxies for census size or range-edge status; predictive gains must be tested against these baseline covariates.",
+        "Most climate-association data come from species with large effective population sizes; the boundary condition may not extend to small, fragmented or inbred populations."
+      ],
+      "followups": [
+        "Re-analyse the seed-beetle evolve-and-resequence data [2] to ask whether a pathway-level score predicts phenotypic heat tolerance across genetic backgrounds where allele-level offsets fail.",
+        "Score the 25 plant species [3] for orthogroup presence and co-expression centrality, then regress it against fitness in common-garden trials held across temperature gradients.",
+        "Extend dynamicGP [7] to allele-frequency time series from field experiments [4,8] and compare static genomic offset, dynamic-mode forecasting and orthogroup-level hybrids by out-of-sample skill.",
+        "Build a reciprocal temperature panel in which the same climate-associated alleles are placed in multiple backgrounds by crossing, to separate epistasis from linkage."
+      ],
+      "data_sources": [
+        "NCBI SRA: pooled and individual resequencing reads from the hot/cold Callosobruchus maculatus evolve-and-resequence experiment [2].",
+        "NCBI SRA and Dryad: pooled-sequencing time series and survival records from the 30-location outdoor Arabidopsis experiment [4].",
+        "NCBI SRA and supplementary data: within-species climate-association datasets re-analysed across 25 plant species [3].",
+        "Zenodo/GitHub: code and co-expression networks for dynamicGP [7] and the genomic-offset tutorial of [1].",
+        "Timema stick-insect genomic and climate datasets from [8]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "genomic offset",
+        "climate adaptation",
+        "evolutionary forecasting",
+        "epistasis",
+        "plants",
+        "arthropods"
+      ],
+      "bridge": "Engineering: dynamic mode decomposition [7] applied to allele-frequency forecasting",
+      "related": [
+        "PLN-31-18",
+        "PLN-31-15"
+      ]
+    },
+    {
+      "id": "PLN-31-11",
+      "refs": [
+        "X05184",
+        "E02588",
+        "E03046",
+        "X11457",
+        "X27771",
+        "E02547",
+        "E02526",
+        "E03261"
+      ],
+      "title": "Climate-adaptive haploblocks persist by dominance reversal under fluctuating selection",
+      "card_short": "Haploblocks as balanced polymorphisms",
+      "card_text": "Large inversion-like haploblocks repeatedly underlie parallel climate adaptation. Rather than being fixed locally adapted alleles, they may be balanced polymorphisms kept by fluctuating selection: tolerant haplotypes are dominant in stressful years and recessive when conditions are benign.",
+      "significance_if_true": "It explains how large-effect climate variants persist at intermediate frequency across ranges rather than sweeping to fixation, reconciles parallel adaptation with standing variation, and changes how climate-adaptation loci should be read in forecasts and breeding. If dominance reverses between extreme and benign years, allele frequency becomes a poor guide to local adaptation, and selecting on single climate-associated haploblocks for assisted migration could be risky; predicting adaptation requires knowing dominance structure and the frequency of climate extremes.",
+      "conjecture": "Large climate-adaptive haploblocks are balanced polymorphisms maintained by fluctuating selection through beneficial reversal of dominance: haplotypes that raise tolerance under climate extremes are dominant, while their costs are recessive in benign conditions. The mechanism should be strongest where interannual climate variance is high and yield climate-tracking frequency trajectories rather than directional clines.",
+      "summary": "Parallel climate adaptation repeatedly maps to large haploblocks. In Ambrosia artemisiifolia, haploblocks indicative of chromosomal inversions carry a disproportionate share (26%) of regions conferring parallel adaptation to local climates between native and invasive ranges [1]. In Trifolium repens, five haploblocks on three chromosomes exist as standing variation in both ranges, show parallel climate associations and, for three of them, affect fitness in field experiments [2]. In deer mice, 21 large polymorphic inversions suppress recombination almost completely and many are inferred to be maintained by divergent selection, 13 contributing to ecotype differentiation [3]. Why such variants persist as polymorphisms instead of fixing is unexplained.\nAt the Drosophila Ace locus, resistant alleles are dominant in pesticide-rich environments while their cost is recessive without pesticide, so beneficial reversal of dominance stabilizes the polymorphism under fluctuating selection [6]. Climate selection is itself strongly fluctuating: mesocosms sampled every 1-2 generations showed repeated reversals in the dominant direction of selection, with targets predictable across years [4]; ten field populations tracked fluctuating selection over a season [5]; and more than 1% of amino-acid-altering mutations are beneficial but environment-specific [7]. Correlational selection can hold co-adapted suites together within low-recombination blocks [8]. The new synthesis is that chromosome-level blocks may exploit dominance reversal because suppressed recombination keeps co-adapted alleles together. Prediction: Trifolium haploblock heterozygotes [2] should resemble tolerant homozygotes in drought or heat years and sensitive homozygotes in benign years, and haploblock frequencies should track climate anomalies rather than monotonic clines.",
+      "evidence": [
+        {
+          "heading": "Haploblocks as repeatable units of climate adaptation",
+          "text": "In Ambrosia artemisiifolia, large haploblocks indicative of chromosomal inversions contain a disproportionate share (26%) of genomic regions conferring parallel adaptation to local climates between the native North American and invasive European ranges, are associated with rapidly adapting traits, and show dramatic frequency shifts over space and time [1]. In Trifolium repens, five haploblocks on three chromosomes exist as standing variation in both native and introduced ranges, show parallel climate-associated adaptation across continents, and three of them strongly affect fitness in field experiments in both ranges [2]. In Peromyscus maniculatus, 21 large polymorphic inversions (1.5-43.8 Mb) show near-complete suppression of recombination when heterozygous, do not harbour obvious deleterious load, and 13 contribute to forest-versus-prairie ecotype differentiation, five of them associated with locally adaptive traits [3]."
+        },
+        {
+          "heading": "Climate selection fluctuates on ecological timescales",
+          "text": "Genome-wide allele frequencies sampled every 1-2 generations in replicated Drosophila melanogaster field mesocosms over about 12 generations showed extremely rapid, parallel change, but the dominant direction of selection fluctuated repeatedly, even within ecological phases; targets of selection were predictable across years [4]. Ten replicate field populations tracked adaptive change over one to four generations per interval, with the direction and basis of response shifting repeatedly [5]. Deep mutational scanning of 12,267 amino-acid-altering mutations in 24 genes found that more than 1% were beneficial, yet beneficial effects were environment-specific, so adaptive tracking rarely fixes them [7]."
+        },
+        {
+          "heading": "Beneficial reversal of dominance at a large-effect locus",
+          "text": "At the Drosophila melanogaster Ace locus, insecticide-resistant alleles persist at intermediate frequencies worldwide. Combining laboratory and field mesocosm experiments with insecticide manipulation and modelling showed that the benefit of resistant alleles is dominant in pesticide-rich environments, while their fitness cost is recessive in pesticide-free environments; fluctuating selection also generated chromosome-scale perturbations at linked sites [6]. This is the mechanism proposed here for climate haploblocks. Correlational selection on trait combinations can likewise shape linkage, pleiotropy and genomic architecture [8], providing a route by which co-adapted alleles within a low-recombination block can share a haplotype-level dominance phenotype."
+        },
+        {
+          "heading": "What would confirm or refute haplotype-level dominance reversal",
+          "text": "The hypothesis predicts non-additive fitness effects that change sign with environment. For the Trifolium haploblocks, heterozygotes should resemble tolerant homozygotes in drought or heat and sensitive homozygotes in benign years [2]; for Ambrosia and deer-mouse blocks, frequencies should track interannual climate anomalies rather than monotonic clines [1,3]. It also predicts that the number of such balanced climate haploblocks rises with interannual climate variance. It would be refuted if climate haploblocks show additive effects, fix along warming gradients, or are maintained only by spatial divergent selection or by associative overdominance from recessive deleterious mutations rather than by fluctuating selection."
+        }
+      ],
+      "limitations": [
+        "The Ace precedent concerns a single insecticide-resistance locus with a strong, pulsed selective agent; climate selection may be too weak or too spatially structured for dominance reversal to balance haploblocks.",
+        "Inversions can also be maintained by spatially divergent selection or by associative overdominance from recessive deleterious load, which mimic fluctuating-selection signals in frequency time series.",
+        "Few datasets have multi-year haploblock frequencies and fitness measurements in both stress and benign years; most evidence is spatial clines that cannot separate fluctuation from local adaptation.",
+        "Genetic redundancy at the allelic level [see PLN-31-10] might mean the same haploblock is beneficial in one year and replaced by another, which would look like reversal without true dominance reversal.",
+        "The adaptive haploblocks are identified in outcrossing, introduced or widespread species; self-fertilising or small populations may lack the standing variation needed for balance."
+      ],
+      "followups": [
+        "Genotype Trifolium repens families for the five haploblocks and measure survival and seed set in drought versus benign treatments, testing the dominance of effects.",
+        "Use the Ambrosia historical and contemporary collections [1] to test whether haploblock frequencies oscillate with interannual climate anomalies rather than trending monotonically.",
+        "Model a temporally fluctuating selection model in which the haploblock carries alleles with opposite dominance in stress and benign environments, and derive conditions for protected polymorphism.",
+        "Test whether inversion breakpoints in deer mice [3] are enriched for genes with stress-specific dominant effects in common-garden phenotyping."
+      ],
+      "data_sources": [
+        "NCBI SRA: whole-genome resequencing of Ambrosia artemisiifolia historical and contemporary collections [1].",
+        "NCBI SRA and Dryad: Trifolium repens global whole-genome sequence dataset and field fitness data [2].",
+        "NCBI SRA: Peromyscus maniculatus long-read and population-genomic data [3].",
+        "NCBI SRA: replicated Drosophila field mesocosm time-series pools [4] and insecticide-treated mesocosms for Ace [6].",
+        "Dryad: climate records for native and invasive ranges for association with haploblock frequencies."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "local adaptation",
+        "chromosomal inversions",
+        "balancing selection",
+        "dominance",
+        "fluctuating selection",
+        "climate"
+      ],
+      "bridge": "Pesticide resistance: Ace dominance reversal [6] transferred to climate haploblocks",
+      "related": [
+        "PLN-31-10",
+        "PLN-31-12"
+      ]
+    },
+    {
+      "id": "PLN-31-12",
+      "refs": [
+        "E02999",
+        "E02535",
+        "E02729",
+        "E03107",
+        "E02845",
+        "X14389",
+        "E03099"
+      ],
+      "title": "Repeatable climate adaptation runs through genes whose ancestral plasticity is genetically assimilated",
+      "card_short": "Plasticity is the substrate of adaptation",
+      "card_text": "Genes whose ancestral plastic response already points toward the new optimum are recruited again and again as lineages adapt to climate. Adaptation may proceed by cis-regulatory hardening of such promoters, turning an inducible response into a constitutive or re-set one.",
+      "significance_if_true": "It reframes plasticity as the substrate of adaptive evolution rather than its alternative, and predicts which genes and regulatory elements carry climate adaptation, which current genotype-environment association scans miss. It also implies that conserving standing plastic responses, and the genetic variation in reaction norms behind them, buys adaptive capacity under climate change, and that promoter-level variation should enter genomic-offset and assisted-migration decisions.",
+      "conjecture": "Across sessile taxa, the orthogroups repeatedly underlying climate adaptation are enriched for genes whose ancestral reaction norm moves expression toward the new optimum. Adaptation to a novel climate proceeds first by cis-regulatory hardening of those plastic promoters, so derived populations show canalised expression with lower plasticity and noise at those loci before any coding change.",
+      "summary": "Phenotypic plasticity varies along temperature gradients and is often treated as a short-term response reverted once genetic adaptation occurs. A herbarium analysis of 1,038,027 specimens from 1,605 North American species found flowering-time sensitivity to temperature in time and space positively correlated (r = 0.87) and more frequently consistent with plasticity than local adaptation [5]. In two independently evolved zinc-tolerant lineages of Silene uniflora, ancestral plasticity moving expression closer to the new optimum influenced which genes evolved and raised the chance the same genes were recruited repeatedly; ancestral plasticity that increased fitness often became genetically determined and fixed, that is, genetically assimilated [1]. In satyrid butterflies, eyespot plasticity about 60 million years old is produced by co-option of the Hox gene Antennapedia to a novel eyespot-specific promoter whose disruption in Bicyclus anynana reduces plasticity [2].\nThe new step scales this to repeatable climate genes: among 25 distantly related plant species these are concentrated in 108 orthogroups that are central in co-expression networks and broadly expressed across tissues [3], and should be enriched for genes with strong ancestral expression plasticity. Naturally segregating E. coli promoters show selection maintaining high expression plasticity and acting on cell-to-cell noise [4]; yeast sequence-to-expression models show regulatory evolution is rapid but limited by diminishing-returns epistasis and conflicting expression objectives across environments [6]; and lowly expressed proteins face stronger selection for folding stability [7]. Confirmation: in temperature-series common gardens, genes with ancestral plasticity toward the new optimum should lose temperature sensitivity of expression through cis-regulatory promoter variants.",
+      "evidence": [
+        {
+          "heading": "Plasticity dominates flowering-time response to temperature",
+          "text": "Using 1,038,027 herbarium specimens representing 1,605 species across the continental United States, Ramirez-Parada and colleagues measured flowering-time sensitivity to temperature over time (Stime) and space (Sspace). The two parameters were positively correlated (r = 0.87), of similar magnitude and more frequently consistent with plasticity than with adaptation, supporting plasticity as the primary driver of phenological variation along temperature gradients, with local adaptation widespread but comparatively limited [5]. In two independently evolved zinc-tolerant lineages of Silene uniflora, ancestral plasticity that moved expression closer to the optimum in the new environment influenced which genes evolved and raised the chance that the same genes were recruited repeatedly [1]."
+        },
+        {
+          "heading": "Cis-regulatory innovation creates adaptive plasticity",
+          "text": "In satyrid butterflies, temperature-mediated plasticity in eyespot size is a seasonal adaptation estimated to have evolved about 60 million years ago at the base of the clade, which contains about 2,700 extant species. It is fuelled by recruitment of the Hox gene Antennapedia to eyespot development, driven by a novel eyespot-specific promoter; disrupting this promoter in Bicyclus anynana reduced plasticity [2]. Sequence-to-expression models trained on millions of random yeast promoters show that regulatory evolution is rapid, subject to diminishing-returns epistasis and constrained by conflicting expression objectives across environments, and that stabilizing selection moderates regulatory complexity [6]."
+        },
+        {
+          "heading": "Promoters are selected for plasticity, noise and abundance",
+          "text": "Comparing naturally segregating and randomly mutated Escherichia coli promoter variants across environments showed that segregating variants are enriched for mutations with minimal effects on expression level; in many promoters, selection appears to maintain high plasticity and to act directly on cell-to-cell variability in expression [4]. At the protein level, evolving GFP in E. coli through cycles of mutation and selection showed that low expression facilitates evolution of cyan fluorescence, because lowly expressed proteins are under stronger selection for proper folding, a scarcity-stability synergy [7]. Expression level, plasticity and noise are therefore jointly selectable traits rather than fixed properties."
+        },
+        {
+          "heading": "Scaling assimilation to the repeatable climate orthogroups",
+          "text": "Across 25 plant species separated by about 300 Myr, 108 orthogroups and gene functions repeatedly drive local adaptation to climate; the most repeatable orthogroups are more central in co-expression networks and expressed across more tissues [3]. The conjecture links [1], [2] and [3]: these orthogroups should be enriched for genes with strong ancestral expression plasticity and stress-responsive promoters, and adapted populations should show reduced temperature sensitivity of expression at these loci before any coding change appears. A purely stress-specific gene set with no ancestral plasticity should show lower repeatability."
+        }
+      ],
+      "limitations": [
+        "Plasticity first is documented in two zinc-tolerant lineages of one species; assimilation may be a side effect of selection on constitutive expression rather than the causal route.",
+        "Enrichment of repeatable orthogroups for broadly expressed genes [3] could confound tests of plasticity, because broadly expressed genes may be detected more readily in co-expression networks.",
+        "Reversion of ancestral plastic responses after adaptation can occur without genetic assimilation; loss of induction may reflect a different optimum rather than canalisation of the same reaction norm.",
+        "Climate-associated expression plasticity measured in common gardens may include developmental and maternal effects that persist across generations.",
+        "Cis versus trans attribution requires allele-specific expression in hybrids and promoter assays; population-level correlation cannot establish that promoter hardening causes adaptation."
+      ],
+      "followups": [
+        "Perform allele-specific expression in F1 hybrids between zinc-tolerant and sensitive Silene uniflora [1] to test whether reduced induction at assimilated genes is cis-regulatory.",
+        "Take the 108 climate orthogroups [3] and ask whether their promoter regions are enriched for stress-responsive cis-elements whose activity varies with temperature.",
+        "Use yeast sequence-to-expression models [6] to predict the effect of promoter mutations that flatten a temperature response, then validate candidate promoters in Arabidopsis.",
+        "Test whether genes with high ancestral plasticity and low expression noise [4] are disproportionately recruited in evolving Arabidopsis populations under warming."
+      ],
+      "data_sources": [
+        "NCBI SRA: RNA-seq of zinc-tolerant and sensitive Silene uniflora lineages and reciprocal transplants [1].",
+        "Herbarium specimen phenology and temperature datasets behind [5] (public herbarium portals such as GBIF and iDigBio).",
+        "ArrayExpress/GEO: temperature-series expression data for Bicyclus anynana and Silene; promoter libraries from [4] and [6] (NCBI SRA/Zenodo).",
+        "Supplementary data: repeatable climate orthogroups and co-expression networks from [3]."
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "phenotypic plasticity",
+        "genetic assimilation",
+        "cis-regulation",
+        "gene expression",
+        "climate adaptation",
+        "promoter"
+      ],
+      "bridge": "ML: sequence-to-expression promoter models [6] transferred to climate reaction norms",
+      "related": [
+        "PLN-31-13",
+        "PLN-31-15"
+      ]
+    },
+    {
+      "id": "PLN-31-13",
+      "refs": [
+        "E02630",
+        "E01417",
+        "E03312",
+        "E01323",
+        "E03040",
+        "E02999",
+        "E03163"
+      ],
+      "title": "Plastic pre-mating isolation appears in the first generation and is later genetically assimilated",
+      "card_short": "Plastic isolation, then assimilation",
+      "card_text": "Experimentally diverging populations often become reproductively isolated quickly, yet isolation does not grow with generation number. The first barrier may be a plastic, environment-dependent shift in mating or habitat use, which is later genetically assimilated into a heritable barrier.",
+      "significance_if_true": "It explains a central anomaly in speciation experiments and identifies plasticity as the initial engine of reproductive isolation, which matters for predicting how fast new species arise under environmental change and why contact zones may be unstable. It tells conservation geneticists that weak reproductive isolation in disturbed habitats can be a transient plastic state rather than evidence that lineages are not distinct, and it makes the order of events in speciation predictable.",
+      "conjecture": "In incipient ecological speciation, the earliest reproductive isolation produced by divergent environments is a plastic, initially non-heritable shift in mating phenotype, signal or habitat choice, later converted into a heritable barrier by genetic assimilation. Pre-mating isolation should be large in the native environment at early generations, shrink in a common garden, and become heritable only later.",
+      "summary": "A meta-analysis of 34 experimental speciation studies in arthropods, yeast and vertebrates found that divergent selection produced stronger reproductive isolation than similar environments, but isolation did not increase with generation number; divergent environments also induced a plastic increase in isolation larger than the effect of divergent selection, but only for pre-mating barriers [1]. The authors suggested plasticity as a partial explanation, leaving it open whether it is a transient confound or a first mechanistic step.\nIn wild tree sparrows, manipulated feeding performance with transponder-operated feeders in two adjacent woods made sparrows overwhelmingly move to and breed where their performance was highest, producing assortative mating and reproductive isolation within one generation without divergent natural selection [2]. In fission yeast, 132 populations under disruptive selection and manipulated migration diverged most at absent or maximal migration, not intermediate rates [3]. E. coli long-term evolution line communities separated by more than 30,000 generations rediversified similarly after one ecotype was removed [4], while parallel climate adaptation in Timema stick insects decays with climatic and genomic divergence [5].\nThe new claim is that these are two phases of one process. In zinc-tolerant Silene uniflora, ancestral plasticity that increased fitness often became genetically determined and fixed [6]; if this applies to isolating traits, the early plastic barrier is the substrate for the later heritable one. Speciation reversal, where environmental change erodes isolation while adaptive regions of the extinct taxon persist in survivors [7], is the mirror prediction. Confirmation: pre-mating isolation is large in native environments at early generations but shrinks in a common garden, while heritable isolation grows.",
+      "evidence": [
+        {
+          "heading": "Isolation does not scale with generations in experiments",
+          "text": "A meta-analysis of 34 experimental speciation studies in arthropods, yeast and vertebrates found that populations subject to divergent selection evolved stronger reproductive isolation than those in similar environments, consistent with ecological speciation theory. Contrary to predictions, reproductive isolation did not increase with the number of generations [1]. Divergent environments also induced a plastic increase in reproductive isolation that was larger than the effect of divergent selection, but only for pre-mating isolating barriers. The authors suggested plasticity as a partial explanation; the hypothesis here makes it the first mechanistic step and predicts that the heritable component grows while the plastic component is assimilated."
+        },
+        {
+          "heading": "Habitat choice can isolate within a single generation",
+          "text": "In wild tree sparrows (Passer montanus), manipulating differential access to transponder-operated feeders in two adjacent woodland areas showed that sparrows overwhelmingly moved to and bred where their feeding performance was highest, producing local adaptation and higher reproductive success. The non-random movement generated a high degree of assortative mating for transponder type and reproductive isolation in a single generation, even in the absence of divergent natural selection [2]. Genetic assimilation provides the mechanism that could convert such an early, environment-dependent barrier into a heritable one: in zinc-tolerant Silene uniflora, ancestral plasticity that increased fitness often became genetically determined and fixed [6]."
+        },
+        {
+          "heading": "Divergence reruns, but parallelism has ecological limits",
+          "text": "In fission yeast, 132 sexually reproducing populations from two genetic backgrounds were exposed to disruptive ecological selection with manipulated migration. Adaptive divergence was most pronounced with no migration or maximal migration and much reduced at intermediate rates; divergence in allopatry relied mainly on standing genetic variation, whereas divergence in sympatry relied on novel mutations and repeatedly produced a generalist and an asexual growth specialist [3]. Ecotypes from the E. coli long-term evolution experiment rediversified similarly after one ecotype was removed, even when communities had been separated by more than 30,000 generations [4]. Parallel climate adaptation in Timema stick insects, however, decays with climatic and genomic divergence [5]."
+        },
+        {
+          "heading": "Speciation reversal as the mirror-image test",
+          "text": "If early isolation is plastic and later assimilated, then removing the inducing environment should dismantle the unassimilated barrier first. This mirrors speciation reversal, in which lake eutrophication triggered loss of an Alpine whitefish species through hybridisation; substantial fractions of its genome, including regions shaped by positive selection before eutrophication, nevertheless persist in the surviving species through introgressive hybridisation [7]. The hypothesis predicts that pre-mating isolation in native versus common environments, measured across generations in divergent-selection experiments, traces a transition from plastic to heritable, and that the loci that become fixed are enriched for genes whose ancestral reaction norms were induced by the divergent environment."
+        }
+      ],
+      "limitations": [
+        "The meta-analysis cannot distinguish plastic isolation from maternal effects or laboratory adaptation to differing environments; common-garden controls are rare.",
+        "Performance-based habitat choice [2] was induced by artificial feeders and may exaggerate assortative mating relative to natural systems.",
+        "Genetic assimilation of an isolating trait has never been demonstrated; fitness-generating plasticity [6] may behave differently from signal plasticity.",
+        "If pre-mating isolation reflects plasticity induced by the local environment, it may be non-heritable and irrelevant to speciation in stable environments, unlike long-term barriers.",
+        "Yeast and E. coli ecotypes are ecological rather than reproductive isolates; extending the logic to sexual species requires separate evidence."
+      ],
+      "followups": [
+        "Re-analyse the 34 studies in [1] by rearing isolates in a common environment and comparing isolation in native versus common environments as a function of generation number.",
+        "Track morphological or song divergence in a replicate divergence experiment and test whether first-generation differences are non-heritable and whether they later persist in a common garden.",
+        "Screen for assimilation loci by comparing expression of genes with ancestral plastic responses between diverged and ancestral populations.",
+        "Test whether the strength of pre-mating isolation declines after speciation reversal [7] in historical versus contemporary samples."
+      ],
+      "data_sources": [
+        "Supplementary data of the meta-analysis [1] (effect sizes and generation counts).",
+        "Ecological and genomic data from the fission yeast adaptive divergence experiment [3] and the E. coli LTEE ecotype data [4].",
+        "Historic and contemporary Alpine whitefish samples and genotype data from [7].",
+        "Genomic data for Timema stick insects [5] and bird transponder and feeding experiment data [2]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "speciation",
+        "reproductive isolation",
+        "phenotypic plasticity",
+        "genetic assimilation",
+        "ecological speciation",
+        "mate choice"
+      ],
+      "related": [
+        "PLN-31-12",
+        "PLN-31-14"
+      ]
+    },
+    {
+      "id": "PLN-31-14",
+      "refs": [
+        "E02837",
+        "E02449",
+        "X03357",
+        "E03276",
+        "E02626",
+        "E00132",
+        "X23626"
+      ],
+      "title": "Sexually selected exaggeration trades off against thermal adaptation, slowing response to warming",
+      "card_short": "Ornaments blunt thermal adaptation",
+      "card_text": "Sexually selected male ornaments and displays signal condition, but they consume resources and share genetic control with female fitness. When climate warms, exaggeration may therefore trade off against thermal tolerance and slow adaptation of females and juveniles.",
+      "significance_if_true": "It would link sexual selection and climate adaptation, two literatures that rarely meet, and explain why some strongly sexually selected species and populations lag behind warming. It would predict which populations carry evolutionary debt under heat, suggest that male-limited mortality could accelerate thermal adaptation, and inform how mating systems shape extinction risk.",
+      "conjecture": "Under sustained warming, sexual selection on exaggerated male ornaments opposes climate adaptation: loci that raise male mating success carry female-detrimental effects, and allocation to adult sexual traits widens the gap between adult and juvenile thermal peaks. Species with stronger male-biased sexual selection should therefore evolve female and juvenile heat tolerance more slowly.",
+      "summary": "Sexual selection is often assumed to help populations adapt by removing low-condition males; the evidence is mixed, and mechanistic links to thermal adaptation are missing. A meta-analysis of 228 studies in 147 species showed that animals invest more in behavioural signalling when in good condition, consistent with honest, ability-based signalling [4]. In Drosophila bipectinata, selection on male sex-comb size increased competitive fertilization success as a correlated response, with shifts in seminal fluid proteins, and laser surgery showed the effect was not the comb itself [6]. The coupling can run the other way: in broad-horned flour beetles, male-specific predation on exaggerated mandibles made populations evolve smaller mandibles and indirectly increased female fitness, apparently through intersexual genetic correlations, whereas female-specific predation had no effect [3]. In Drosophila, an RNAi screen found intralocus sexual conflict for 62.6% of young and old genes with somatic knockdowns, the vast majority male-advantageous and female-detrimental [2].\nAcross 61 arthropod species, thermal adaptation is constrained by the different temperatures at which four life-history traits peak (juvenile development, adult fecundity, juvenile mortality and adult mortality, in declining order of importance), differences that persist through energetic allocation and life-history trade-offs [1]. Heat adaptation is phenotypically fast but genetically less repeatable across backgrounds [5]. Sexual selection amplifying adult reproductive investment should therefore widen the adult-juvenile mismatch and bias warming responses toward male reproductive success. Prediction: relaxing male-specific selection, as in [3], should accelerate evolution of female and juvenile heat tolerance. Barn swallows [7] are a counterpoint: sexual trait loci can promote reproductive isolation, so sexual selection may accelerate speciation even while slowing thermal adaptation.",
+      "evidence": [
+        {
+          "heading": "Sexual signals are honest but costly",
+          "text": "A meta-analysis of 228 studies in 147 species found that animals, predominantly males, invested more into behavioural signalling when in good condition (across age, mated status, attractiveness, body size, condition and parasite load), supporting honest, ability-based signalling, although the magnitude of state-dependent plasticity was small and between-study heterogeneity large [4]. In Drosophila bipectinata, bidirectional artificial selection on male sex-comb size increased competitive fertilization success as a correlated response, accompanied by repeated shifts in seminal fluid proteins; laser surgery reducing comb size showed that fertilizing superiority persisted, implicating ejaculate properties rather than the ornament itself [6]."
+        },
+        {
+          "heading": "Sexually selected exaggeration can oppose female fitness",
+          "text": "In broad-horned flour beetles, experimental evolution under sex-specific predation showed that predation on males alone caused populations to evolve smaller sexually selected mandibles and indirectly increased female fitness, apparently through intersexual genetic correlations; predation solely on females had no effect [3], indicating that exaggerated male traits can drag female fitness. An RNAi screen of 125 young and old genes in Drosophila melanogaster, scoring 732,710 adult offspring, found intralocus sexual conflict for 62.6% of genes with somatic knockdowns, the vast majority male-advantageous and female-detrimental, and sexual antagonism for over a quarter of germline knockdowns [2]. Such conflict could couple climate adaptation to sex-specific selection."
+        },
+        {
+          "heading": "Thermal performance peaks are tied by trade-offs",
+          "text": "Combining theory with a global dataset of 61 diverse arthropod species, Pawar and colleagues showed that the rate of thermal adaptation in arthropods is limited by shifts in the temperatures at which the performance of four life-history traits peaks, in declining order of importance: juvenile development, adult fecundity, juvenile mortality and adult mortality. Differences in these peak temperatures are expected to persist because of energetic allocation and life-history trade-offs [1]. In seed beetles evolved at hot or cold temperature, phenotypic evolution was faster and more repeatable in the heat, but genomic adaptation to heat was less repeatable across genetic backgrounds [5]."
+        },
+        {
+          "heading": "Counterpoint and boundary: sexual selection and speciation",
+          "text": "Sexual selection is not uniformly antagonistic to climate adaptation. In barn swallows, the genetic architecture of sexually selected plumage traits comprises 12 loci on two autosomes and the Z chromosome; these loci show signatures of divergent selection in geographic isolation, act as barriers to gene flow in secondary contact, and maintain linkage disequilibrium beyond what admixture alone predicts [7]. Sexual selection may therefore promote reproductive isolation while, as hypothesised here, slowing the evolution of thermal tolerance once isolation is achieved. The two effects make opposite predictions about the same sexually selected traits in a warming environment."
+        }
+      ],
+      "limitations": [
+        "The evidence for male-deteriorating effects and intralocus antagonism is from Drosophila and one beetle; the direction and strength of intersexual genetic correlations vary across taxa and environments.",
+        "The hypothesis rests on an inferred trade-off between ornament investment and heat tolerance that has not been measured in a single system.",
+        "Stronger sexual selection often co-varies with body size, latitude or diet, any of which could explain slower thermal adaptation.",
+        "Heat adaptation may be constrained by the ordering of trait thermal peaks regardless of mating system; sexual selection might be a correlate rather than a cause.",
+        "Laboratory measures of upper thermal limits or mating success may not translate into fitness under fluctuating field conditions."
+      ],
+      "followups": [
+        "Repeat the male-specific predation evolution experiment of [3] under warming and assay female and juvenile heat tolerance across replicate populations.",
+        "Estimate the genetic correlation between ornament size and female thermal tolerance in a pedigreed wild population or a multi-parent breeding design.",
+        "Use the 61-species dataset of peak temperatures of life-history traits [1] and test whether the adult-juvenile difference in thermal optima scales with indices of sexual selection.",
+        "Simulate a two-sex quantitative genetic model in which an exaggerated male trait and female thermal tolerance share loci and a resource allocation trade-off, and derive when warming reverses the sign of sexual selection."
+      ],
+      "data_sources": [
+        "Supplementary data on thermal performance curves of life-history traits for 61 arthropod species [1].",
+        "Data on sexual signalling and state from the 228-study meta-analysis [4].",
+        "Datasets from the Drosophila RNAi fitness screen [2] and the beetle predation evolution experiment [3].",
+        "Phenotypic and thermal-tolerance data from Drosophila field mesocosms [5] and barn swallow hybrid-zone genotypes [7]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "sexual selection",
+        "thermal adaptation",
+        "intralocus sexual conflict",
+        "life-history trade-offs",
+        "climate warming",
+        "arthropods"
+      ],
+      "related": [
+        "PLN-31-11",
+        "PLN-31-13"
+      ]
+    },
+    {
+      "id": "PLN-31-15",
+      "refs": [
+        "E02729",
+        "E02661",
+        "E02381",
+        "E03261",
+        "K00156",
+        "X14389"
+      ],
+      "title": "Plant climate adaptation is channelled along the global size and leaf-economics axes",
+      "card_short": "Integration channels climate adaptation",
+      "card_text": "Plant form and function occupy a narrow region of trait space defined by two axes: overall size and the leaf economics spectrum. Climate adaptation may be channelled along these axes, so the genes that repeatedly drive adaptation to climate are those that sit at their developmental hubs.",
+      "significance_if_true": "It would explain why the same plant genes repeatedly adapt to climate across hundreds of millions of years and why many climate responses entail correlated changes in size and leaf traits; it would unify functional trait ecology with climate-adaptation genomics. It would also make adaptive capacity predictable from a plant's position in trait space, help anticipate which traits cannot respond independently to warming, and guide breeding and restoration toward trait combinations within the reachable corridor.",
+      "conjecture": "Plant climate adaptation is channelled along the two dominant axes of the global trait spectrum: whole-plant size and leaf economics. Orthogroups repeatedly underlying climate adaptation are repeatable because they connect these axes as developmental hubs. Selection along climate gradients should move size and leaf-economics traits together, while traits off these axes should adapt more slowly.",
+      "summary": "Two literatures describe adaptation at different scales without meeting. Across six major traits in the largest compiled sample of vascular plant species, global trait variation is strongly concentrated: three-quarters sits in two dimensions, one reflecting plant size and the other the leaf economics spectrum balancing construction cost against growth potential [5]. Separately, re-analysis of genomic data from 25 plant species spanning about 300 Myr found 108 orthogroups repeatedly associated with 21 climate variables, the most repeatable being more central in co-expression networks and expressed across more tissues, that is, more pleiotropic, contrary to the cost-of-complexity view [1].\nWork in animals suggests how integration could produce this. In two distantly related flies, intrinsic developmental variability and standing genetic variation in wing shape are aligned and predict divergence across more than 900 dipteran taxa and 185 Myr; wing shape did not covary with fitness in 71 lines of Sepsis punctum, and correlational selection on allometric scaling was proposed to shape both developmental variability and divergence [2]. Correlational selection can reshape linkage, pleiotropy, modularity and phenotypic integration [4], and after whole-genome duplication in salmonids regulatory evolution is shaped by developmental constraints, peaking at the phylotypic period, with retained conserved enhancer pairs [3]. Yeast sequence-to-expression models show regulatory evolution is rapid but limited by diminishing-returns epistasis [6].\nThe new synthesis is that the repeatable climate orthogroups of plants [1] may be the genetic implementation of the size and leaf-economics axes [5]: pleiotropic hubs whose alleles move a plant along a reachable corridor in trait space. Confirmation: climate-associated alleles have correlated effects on size and leaf-economics traits, and climate selection experiments move phenotypes mainly along these two axes.",
+      "evidence": [
+        {
+          "heading": "Plant trait space is concentrated on two axes",
+          "text": "Analysing worldwide variation in six major traits critical for growth, survival and reproduction across the largest compiled sample of vascular plant species, Diaz and colleagues found that occupancy of six-dimensional trait space is strongly concentrated, indicating coordination and trade-offs. Three-quarters of trait variation fell in a two-dimensional plane: one dimension reflects the size of whole plants and their parts, the other the leaf economics spectrum, which balances leaf construction costs against growth potential [5]."
+        },
+        {
+          "heading": "Repeatable climate genes are pleiotropic co-expression hubs",
+          "text": "Re-analysing genomic data from thousands of individuals of 25 plant species as diverged as lodgepole pine and Arabidopsis (about 300 Myr), Whiting and colleagues tested within-species associations between allele frequencies in genes and 21 climate variables. They identified 108 orthogroups and gene functions repeatedly driving local adaptation to climate, including many with abiotic stress-response functions. Orthogroups with stronger evidence for repeatability had greater network centrality and broader expression across tissues (higher pleiotropy), contrary to the cost-of-complexity theory [1]."
+        },
+        {
+          "heading": "Developmental integration aligns variation with macroevolution",
+          "text": "In Drosophila melanogaster and Sepsis punctum, intrinsic developmental variability and standing genetic variation in wing shape are aligned and predict divergence across more than 900 dipteran taxa over 185 Myr. Phenotyping 71 genetic lines of S. punctum revealed no covariation between wing shape and fitness, and there was little evidence for genetic constraints on the pace of wing evolution; correlational selection related to allometric scaling was proposed to shape both developmental variability and divergence [2]. Regulatory evolution after salmonid whole-genome duplication, analysed across 771 multi-omics datasets in Atlantic salmon and rainbow trout, is similarly shaped by developmental constraints, peaking at the phylotypic period, with retained duplicated enhancer pairs enriched for master developmental transcription factor motifs [3]."
+        },
+        {
+          "heading": "Correlational selection and regulatory constraints",
+          "text": "Correlational selection acts on combinations of traits and can reshape genomic architecture, linkage, pleiotropy, evolvability, modularity, phenotypic integration and plasticity [4]. The trait axes of [5] can be viewed as the functional expression of such integration. Yeast sequence-to-expression models add a mechanistic constraint: regulatory evolution is rapid but shows diminishing-returns epistasis, and conflicting expression objectives in different environments limit expression adaptation [6]. These strands together predict that climate adaptation follows the two dominant plant trait axes and is slower for traits that load on other axes."
+        }
+      ],
+      "limitations": [
+        "Concentration of trait space across species could reflect universal biophysical and economic trade-offs rather than developmental integration, so the link to repeatable orthogroups would be coincidental.",
+        "The 108 orthogroups were defined by statistical re-analyses of within-species allele-frequency climate associations, which may capture demographic or selective-sweep artefacts as well as functional adaptation.",
+        "Leaf economics and size traits are largely vegetative, whereas many climate responses are phenological; the axes may not capture the traits under strongest climate selection.",
+        "The fly wing work [2] concerns morphological allometry and may not extend to physiological climate tolerance in plants.",
+        "Trait-space axes and orthogroup-level gene function are not directly commensurate; mapping requires assumptions about pleiotropy that are hard to verify."
+      ],
+      "followups": [
+        "Test whether the 108 repeatable climate orthogroups [1] are enriched among genes associated with size and leaf economics in plant GWAS and multiparent populations.",
+        "Score climate-associated alleles as polygenic scores for size-axis and leaf-economics-axis traits in common gardens and test whether their effects align with the two axes.",
+        "Replicate the analysis of [2] for climate tolerance traits in plants: compare the leading eigenvectors of the G matrix with axes of macroevolutionary divergence.",
+        "Build developmental co-expression networks for Arabidopsis and a tree species and test whether network centrality at developmental stages predicts climate repeatability better than stress-response annotation."
+      ],
+      "data_sources": [
+        "Global plant trait data (TRY plant trait database and the dataset of [5]) for six major traits.",
+        "Supplementary genomic climate-association data from the 25-species analysis of [1].",
+        "Developmental and tissue expression atlases (Arabidopsis and tree eFP and Expression Atlas resources) for co-expression network construction.",
+        "Dipteran wing morphometric and phylogenomic datasets from [2]; salmonid multi-omics resource from [3]."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "evo-devo",
+        "developmental integration",
+        "plant traits",
+        "climate adaptation",
+        "correlational selection",
+        "pleiotropy"
+      ],
+      "bridge": "Trait ecology: global plant trait spectrum [5] as axes for climate-adaptation genomics",
+      "related": [
+        "PLN-31-12",
+        "PLN-31-10"
+      ]
+    },
+    {
+      "id": "PLN-31-16",
+      "refs": [
+        "X23397",
+        "E02715",
+        "E02526",
+        "X03289",
+        "X14549",
+        "E03107",
+        "X11457"
+      ],
+      "title": "Climate variability selects for evolvability modifiers that localise mutation to stress loci",
+      "card_short": "Evolution evolving its own mutability",
+      "card_text": "Populations may meet fluctuating climates not only by adapting, but by evolving a greater capacity to adapt: selection can favour mutator or localized-hypermutation modifiers that raise genetic variation at stress-response loci, especially where environments alternate between two states.",
+      "significance_if_true": "If evolvability itself is a selectable response to climate variability, mutation rate and mutation bias become part of the climate-adaptation toolkit rather than passive parameters, and populations could face faster-than-expected adaptation or, conversely, mutational meltdown. It would change how mutation-rate variation among natural populations is interpreted, inform forecasts of adaptive potential, and suggest markers for populations under evolvability selection.",
+      "conjecture": "When climates fluctuate between states that require reversible phenotypic switching, lineage-level selection favours modifiers that increase or localise mutation at stress-response loci. Populations from climatically variable regions should show higher or more localised mutation than stable-climate populations at matched effective size, and alternating two stress states should evolve evolvability faster than constant stress.",
+      "summary": "Mutation rate and spectrum are usually treated as parameters of evolution, with selection expected to push mutation rate only as low as drift allows. In yeast, mutation rate exceeds the drift barrier, random mutation accumulation frequently reduces it, deletion of the mutator gene PSP2 nearly halves it, and the AT mutational bias is selectively preserved, implying stabilizing selection maintains rate and spectrum [4]. In Arabidopsis, de novo mutations are reduced by half inside gene bodies and by two-thirds in essential genes, epigenomic features explain over 90% of variance in the bias, and mutation frequencies predict polymorphism at r = 0.96 [5].\nCan selection go further and shape evolvability itself? In bacteria, experimental evolution produced enhanced evolvability through localized hypermutation analogous to the contingency loci of pathogens. The key was lineage-level selection in which success depended on switching between two phenotypic states, the hypermutable locus itself evolved with the frequency of environmental change, and lineages with localized hypermutability were more likely to acquire further adaptive mutations [1]. Theory shows that fixation probabilities of variants modifying the rates and benefits of future mutations depend on population size and the diversity of competing mutations, and that competition between linked mutations can favour modifiers that increase those benefits even at strong direct cost [2]. Deep mutational scanning of 12,267 amino-acid-altering mutations in 24 genes found more than 1% beneficial, but environment-specific, so adaptive tracking rarely fixes them [3]. Field Drosophila show the repeatedly reversing selection such switching entails [7], and E. coli promoters are selected for high plasticity and low noise [6].\nThe new claim is that climate variability in nature selects for evolvability modifiers: alternating versus constant stress should elicit mutator or localized-hypermutation evolution, and mutation rate should scale with interannual climate variability across populations.",
+      "evidence": [
+        {
+          "heading": "Localised hypermutation as an evolved mechanism",
+          "text": "In experimental populations of bacteria, enhanced evolvability evolved through localized hypermutation analogous to the mutation-prone contingency loci of pathogenic bacteria. The outcome depended on a lineage-level selection process in which success required the capacity to evolve between two phenotypic states. Subsequent evolution showed that the hypermutable locus itself was evolvable with respect to alterations in the frequency of environmental change, and lineages with localized hypermutability were more likely to acquire additional adaptive mutations [1]."
+        },
+        {
+          "heading": "Theory and evidence for selection on evolvability modifiers",
+          "text": "Ferrare and Good derived fixation probabilities for genetic variants that modify the rates and benefits of future mutations in linked genomic regions; these depend on population size and the diversity of competing mutations, and competition between linked mutations can greatly enhance selection for modifiers that increase the benefits of future mutations even when they impose a strong direct fitness cost [2]. Deep mutational scanning of 12,267 amino-acid-altering mutations in 24 prokaryotic and eukaryotic genes found more than 1% beneficial, but beneficial effects were environment-specific, so adaptive tracking rarely fixes them [3]."
+        },
+        {
+          "heading": "Mutation rate, bias and noise are under selection",
+          "text": "In yeast, mutation rate substantially exceeds the drift barrier; random mutation accumulation frequently reduces it, deletion of the mutator gene PSP2 nearly halves it, and the AT mutational bias is selectively preserved, implying stabilizing selection maintains both rate and spectrum [4]. In Arabidopsis thaliana, de novo mutation frequency is reduced by half inside gene bodies and by two-thirds in essential genes; epigenomic and physical features explain over 90% of variance in the bias, which predicts natural polymorphism with r = 0.96 [5]. Naturally segregating E. coli promoter variants also reveal selection on expression plasticity and on cell-to-cell variability in expression, or noise [6]."
+        },
+        {
+          "heading": "Fluctuating selection on the assumed timescale",
+          "text": "Targets of selection in replicated Drosophila melanogaster field mesocosms sampled every 1-2 generations shifted direction repeatedly, even within ecological phases, yet were predictable across years [7]. Fine-grained, temporally fluctuating selection of this kind is the regime in which modifiers that raise or localize adaptive mutation are expected to be favoured, because lineages must switch between phenotypic states rather than move to a single new optimum. The hypothesis predicts that such modifiers respond to the frequency and regularity of environmental change, not simply to its mean."
+        }
+      ],
+      "limitations": [
+        "Mutation rate correlates with effective population size, and drift can let mutators rise; separating selection for evolvability from demography requires matched effective size estimates.",
+        "Localized hypermutation in bacteria [1] may not exist in multicellular organisms with germline segregation; the analogy to plant or animal contingency-like loci is untested.",
+        "Higher mutation rate in variable climates could instead reflect selection for rate modifiers that reduce mutational load under stress, or purely environmental mutagenesis from heat or UV.",
+        "Detecting small elevations of mutation rate requires mutation-accumulation experiments that are slow and noisy.",
+        "Runaway mutator selection is usually self-limiting, so the predicted pattern may be transient and hard to observe in snapshot comparisons."
+      ],
+      "followups": [
+        "Evolve replicate microbial or plant populations under alternating heat-drought versus constant stress and measure mutation rate, mutation spectrum and molecular targets by whole-genome sequencing.",
+        "Compare mutation accumulation lines from climatically variable and stable populations of the same species with mutation rate, spectrum and contingency-like sequence abundance as readouts.",
+        "Model modifier fixation under fluctuating selection and ask when linkage to a locus under divergent selection favours hypermutation.",
+        "Test whether stress-responsive genes in natural populations are enriched for tandem repeats or transposable elements whose instability increases with climate variability."
+      ],
+      "data_sources": [
+        "Mutation accumulation experiment datasets and genome sequences for yeast and Arabidopsis from [4] and [5] (NCBI SRA).",
+        "NCBI SRA: whole-genome sequences of bacteria from the experimental evolution of evolvability [1] and Drosophila mesocosm time series [7].",
+        "Public climate datasets (ERA5 reanalysis, WorldClim) for interannual variability measures linked to population locations.",
+        "Ensembl Plants and Ensembl Animals genome assemblies for tandem-repeat and transposable-element annotation across populations."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "evolvability",
+        "mutation rate",
+        "mutation bias",
+        "climate variability",
+        "experimental evolution",
+        "contingency loci"
+      ],
+      "bridge": "Microbial contingency loci: localized hypermutation [1] carried over to climate selection",
+      "related": [
+        "PLN-31-11",
+        "PLN-31-18"
+      ]
+    },
+    {
+      "id": "PLN-31-17",
+      "refs": [
+        "E03163",
+        "X11920",
+        "X24798",
+        "E03040",
+        "E02588",
+        "X05184",
+        "E03216",
+        "E02436"
+      ],
+      "title": "Speciation reversal leaks pre-tested adaptive haplotypes that speed climate adaptation",
+      "card_short": "Collapsing species as adaptation reservoirs",
+      "card_text": "When pollution or climate change breaks down reproductive isolation, hybridisation is usually counted as a loss of biodiversity. It may also move already-tested adaptive haplotypes from a collapsing lineage into its survivors, raising their capacity to track climate change.",
+      "significance_if_true": "It reframes hybridisation as a two-edged process in conservation: preventing introgression to preserve species purity may remove an important source of adaptive variation, while allowing it may buy resilience under rapid warming. It also predicts which populations will adapt fastest to climate change, and argues that genomic-offset forecasts should account for the adaptive variation carried by introgressing lineages.",
+      "conjecture": "Erosion of reproductive isolation transfers large-effect, pre-tested adaptive haplotypes from a collapsing lineage into surviving species. Populations that recently received such introgression should show greater haploblock diversity and faster allele-frequency tracking of climate anomalies than conspecifics without it, and introgressed blocks should carry climate-associated variants that rise in frequency under warming.",
+      "summary": "Hybridisation is usually treated as a conservation threat, and the loss of a species through hybridisation as a pure loss. In an Alpine whitefish radiation, historical and contemporary sampling before and after eutrophication-driven speciation reversal showed that substantial fractions of the extinct species' genome, including regions shaped by positive selection before eutrophication, persist in the surviving species through introgressive hybridisation [1]. Heliconius elevatus has persisted as an independent hybrid species for at least 180,000 years despite gene flow with H. pardalinus that homogenises 99% of its genome, with the remaining 1% from H. melpomene scattered in islands of divergence carrying colour pattern, wing shape, host-plant preference, sex pheromones and mate choice [2]. In other Heliconius species the same visual preference for red patterns evolved by hybridisation, with neural expression of regucalcin1 correlated with preference and its CRISPR disruption impairing courtship [3].\nStanding large haploblocks are vehicles of climate adaptation: five haploblocks on three chromosomes in Trifolium repens exist as standing variation in native and introduced ranges, show parallel climate associations and affect fitness in field experiments [5]; in Ambrosia artemisiifolia haploblocks carry 26% of regions conferring parallel climate adaptation [6]. In Timema stick insects, however, parallel climate adaptation decays with genomic divergence and was not strongly shaped by introgression [4].\nThe new hypothesis joins these lines: speciation reversal and adaptive introgression act as a conduit moving pre-tested adaptive blocks between lineages. Genetic rescue by immigration [8], where even low-condition male morphs sustained fitness benefits for 20 generations, is the small-population analogue; genomic-offset frameworks ignoring gene flow [7] would mis-score introgressed populations. Confirmation: introgressed blocks from a collapsing lineage carry climate-associated alleles and rise in frequency with warming.",
+      "evidence": [
+        {
+          "heading": "Collapsing lineages leave adaptive variation behind",
+          "text": "In the Alpine whitefish radiation, historical and contemporary samples spanning anthropogenic lake eutrophication and the associated loss of one of four species through speciation reversal showed that substantial fractions of the extinct species' genome persist in surviving species through introgressive hybridisation. Critically, these fractions include regions shaped by positive selection before eutrophication [1], showing that adaptively important variation can survive the extinction of the lineage that carried it."
+        },
+        {
+          "heading": "Introgressed blocks can carry ecological traits",
+          "text": "Heliconius elevatus is a hybrid species sympatric with both parents and has persisted as an independent lineage for at least 180,000 years despite gene flow with H. pardalinus that homogenises 99% of its genome. The remaining 1%, introgressed from H. melpomene, lies in scattered islands of divergence containing colour pattern, wing shape, host-plant preference, sex pheromones and mate choice [2]. In other Heliconius species, the same visual preference for red patterns evolved by hybridisation; neural expression of regucalcin1 correlates with preference across populations, and CRISPR-Cas9 disruption of regucalcin1 impairs courtship toward conspecific females [3]."
+        },
+        {
+          "heading": "Haploblocks are vehicles, but introgression is not universal",
+          "text": "In Trifolium repens, five haploblocks on three chromosomes exist as standing variation in native and introduced ranges, show parallel climate associations across continents, and three affect fitness in field experiments [5]. In Ambrosia artemisiifolia, haploblocks contain 26% of genomic regions conferring parallel climate adaptation between ranges [6]. By contrast, parallel climate adaptation across Timema stick-insect species decays with climatic and genomic divergence and was not strongly shaped by introgression [4], so introgression is one route among several."
+        },
+        {
+          "heading": "Analogues in genetic rescue and forecasting",
+          "text": "In a male-dimorphic mite, genetic rescue by introduced males increased genetic diversity and putative load, yet fitness benefits lasted 20 generations, increasing fecundity in benign conditions and reducing extinction risk under thermal stress, even when rescuers were less sexually competitive males [8]. This is the small-population analogue of introgression bringing pre-tested variation. Genomic-offset frameworks currently omit gene flow [7], so they would mis-score populations receiving adaptive blocks from a collapsing lineage."
+        }
+      ],
+      "limitations": [
+        "Retention of positively selected regions in [1] is one historical case without demonstration that the introgressed regions aid adaptation to contemporary warming.",
+        "Introgression can also swamp local adaptation and introduce maladaptive or sterile alleles, so net fitness outcomes could be negative.",
+        "Haploblock diversity in admixed populations could reflect demographic history, mutation or ascertainment biases rather than selectively transferred adaptive blocks.",
+        "The Timema result [4] suggests introgression is not a major driver of parallel climate adaptation in that system, limiting generality.",
+        "Direction of causality is hard to establish: faster-adapting populations may hybridise more because they are large or expanding."
+      ],
+      "followups": [
+        "Test whether introgressed whitefish genomic regions [1] overlap climate-associated loci and whether their frequencies have shifted with recent warming.",
+        "In a hybrid zone or contact zone, compare haploblock diversity, allele-frequency tracking of climate anomalies and fitness between recently admixed and non-admixed populations.",
+        "Use historical DNA from before and after speciation reversal to estimate the fitness effects of introgressed blocks.",
+        "Simulate a metapopulation with speciation reversal to ask when the adaptive benefit of introgression exceeds the cost of losing a distinct species."
+      ],
+      "data_sources": [
+        "Historical and contemporary whitefish whole-genome sequences from [1] (NCBI SRA/ENA).",
+        "Heliconius genomic and behavioural datasets from [2] and [3].",
+        "Trifolium repens and Ambrosia artemisiifolia population-genomic and field fitness datasets from [5] and [6].",
+        "Timema climate-association and genomic datasets from [4].",
+        "Mite genetic rescue experimental data from [8]."
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "hybridisation",
+        "speciation reversal",
+        "adaptive introgression",
+        "standing variation",
+        "conservation genomics",
+        "climate adaptation"
+      ],
+      "related": [
+        "PLN-31-11",
+        "PLN-31-12"
+      ]
+    },
+    {
+      "id": "PLN-31-18",
+      "refs": [
+        "X21681",
+        "X11457",
+        "E02626",
+        "X27771",
+        "E02526",
+        "E03040",
+        "E03216"
+      ],
+      "title": "Allele-frequency decoupling from climate anomalies is an early warning of population collapse",
+      "card_short": "Genomic tracking as an early warning",
+      "card_text": "Populations that will collapse under warming may announce it in their genomes: when allele-frequency change stops tracking climate anomalies, and responses to selection become erratic, extinction may follow. This decoupling could serve as an early-warning signal.",
+      "significance_if_true": "It would turn genomic monitoring from a retrospective description into a predictive early-warning system for biodiversity under climate change, potentially flagging populations before demographic decline is visible. It would give conservation managers a measurable trigger for intervention such as assisted gene flow, and would link dynamical-systems theory of critical transitions to evolutionary genomics.",
+      "conjecture": "Before populations collapse under sustained warming, adaptive tracking breaks down: the correlation between allele-frequency change and climatic anomalies, and the year-to-year repeatability of selected loci, decline in the generations preceding demographic decline. This decoupling, measurable from pooled genomic time series, is an earlier and more general warning of extinction risk than changes in census size.",
+      "summary": "Forecasting which populations will persist under warming mostly relies on static measures such as genomic offset [7], or on demographic trends visible only after decline has begun. In synchronized outdoor evolution experiments with Arabidopsis thaliana at 30 locations across Western Europe, the Mediterranean, the Levant and North America, pooled sequencing of about 70,000 surviving plants showed repeatable allele-frequency shifts in similar climates and divergent shifts in contrasting ones. Trends were often predictable but variable, and in warmer climates predictability correlated with population survival over five years, whereas erratic changes preceded extinction [1].\nIn Drosophila field mesocosms sampled every 1-2 generations over about 12 generations, allele-frequency change was extremely rapid and parallel, the dominant direction of selection fluctuated repeatedly, and targets were predictable across years [2]. Ten replicate field populations tracked adaptive change over one to four generations per interval, with the direction and basis of response shifting repeatedly [4]. In seed beetles, adaptation to heat was faster phenotypically but less repeatable at the genomic level across genetic backgrounds, so responses become harder to forecast as climates warm [3]. Deep mutational scanning suggests why: beneficial mutations are common but environment-specific, so adaptive tracking rarely fixes them [5]. Parallel climate adaptation across Timema species decays with climatic and genomic divergence [6].\nThe new proposal is to treat the breakdown of adaptive tracking as an early-warning signal, transferring critical-transition logic from dynamical systems to evolutionary genomics. The measurable quantity is the coupling between allele-frequency dynamics and climatic anomalies, such as time-lagged regression slopes. Hypothesis: coupling declines in the generations before demographic collapse, before any drop in census size, and more in populations that go extinct. Falsification: populations collapse without prior loss of coupling.",
+      "evidence": [
+        {
+          "heading": "Erratic evolution precedes extinction in the field",
+          "text": "Outdoor evolution experiments with Arabidopsis thaliana were run in 30 locations across Western Europe, the Mediterranean, the Levant and North America. Whole-genome pooled sequencing of about 70,000 surviving plants showed repeatable allele-frequency shifts in similar climates and divergent shifts in contrasting ones, with variants linked to thermal-stress sensing and spring-flowering timing. Evolutionary trends were often predictable but variable across environments; in warmer climates, predictability correlated with population survival over 5 years, whereas erratic changes preceded extinction [1]."
+        },
+        {
+          "heading": "Rapid, fluctuating and partly predictable selection in the field",
+          "text": "In replicated Drosophila melanogaster field mesocosms sampled every 1-2 generations over about 12 generations, allele-frequency change was extremely rapid and parallel across replicates, but the dominant direction of selection fluctuated repeatedly, even within each ecological phase, and the targets of selection were predictable across years [2]. Ten replicate field populations tracked adaptive phenotypic and genomic change over intervals of one to four generations from summer to late fall, with the direction and basis of response shifting repeatedly, consistent with strong and rapidly fluctuating selection [4]."
+        },
+        {
+          "heading": "Heat makes genomic responses less predictable",
+          "text": "In seed beetles evolved and resequenced at hot or cold temperature, phenotypic evolution was faster and more repeatable in the heat, but genomic adaptation to heat was less repeatable across genetic backgrounds, and genomic predictions of phenotypic adaptation were accurate within, but not between, backgrounds; genetic redundancy and epistasis were proposed as explanations [3]. Deep mutational scanning of 12,267 amino-acid-altering mutations in 24 genes found more than 1% beneficial, but beneficial effects were environment-specific and rarely fixed [5]. Parallel climate adaptation across Timema species also decays with climatic and genomic divergence [6]."
+        },
+        {
+          "heading": "From static scores to dynamic early warning",
+          "text": "Genomic offset predicts maladaptation by comparing current allele frequencies with climate-matched expectations under assumptions of niche conservatism, and it does not include gene flow, dispersal or genetic load [7]. The hypothesis here replaces the static comparison with a dynamic one: a population is monitored for whether its allele-frequency change still tracks the climate anomalies it experiences. A falling coupling between genomic change and climate is proposed to precede demographic collapse and to be measurable from pooled time series well before census decline."
+        }
+      ],
+      "limitations": [
+        "The correlation between predictability and survival in [1] is from one species and five years; it may reflect site quality or population size rather than a causal warning signal.",
+        "Extinction of small populations may be demographic and stochastic, with genetic drift erasing climate tracking without any adaptive failure.",
+        "Pooled sequencing averages over individuals and may miss selection at rare alleles; sampling noise can mimic erratic change.",
+        "Critical slowing down and related early-warning signals have high false-positive rates; a genomic version will need calibrated thresholds.",
+        "Decoupling can only be measured relative to a climate predictor, and which climatic variable matters is not known in advance."
+      ],
+      "followups": [
+        "Re-analyse the 30-location Arabidopsis time series [1] to test whether coupling between allele-frequency change and temperature or precipitation anomalies declines before population extinction, controlling for census size.",
+        "Extend the mesocosm time series of [2] over multiple years and ask whether loss of predictability predicts collapse under experimental heat.",
+        "Build a stage-structured eco-evolutionary model with a moving optimum and a density-dependent feedback and ask whether decoupling precedes demographic decline generically.",
+        "Develop a threshold-calibrated genomic early-warning index and validate it against historical extinction events in natural populations."
+      ],
+      "data_sources": [
+        "Pooled-sequencing time series and population survival records from the 30-location outdoor Arabidopsis experiment [1] (NCBI SRA; project data).",
+        "Drosophila mesocosm allele-frequency time series from [2] and [4].",
+        "Seed-beetle evolve-and-resequence data from [3].",
+        "Gridded climate products (ERA5, WorldClim) for site-level anomalies at sampling dates.",
+        "Public time-series biodiversity and genetic monitoring datasets (for example LTER and NEON) for external validation."
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "early warning",
+        "adaptive tracking",
+        "genomic monitoring",
+        "climate adaptation",
+        "extinction risk",
+        "time-series genomics"
+      ],
+      "bridge": "Dynamical systems: critical-transition early warnings applied to allele frequencies",
+      "related": [
+        "PLN-31-10",
+        "PLN-31-16"
+      ]
+    }
+  ]
+}

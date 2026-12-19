@@ -1,0 +1,514 @@
+{
+  "chapter": "neurotech-ai-mind",
+  "batch": 5,
+  "hypotheses": [
+    {
+      "id": "BRN-30-37",
+      "refs": [
+        "X12671",
+        "X12666",
+        "X01986",
+        "N00787",
+        "M03996",
+        "C12599",
+        "X11657",
+        "X11309"
+      ],
+      "title": "Language-model priors create fluent decoding confabulations that neural semantic entropy detects",
+      "card_short": "Semantic entropy flags decoder confabulation",
+      "card_text": "In speech and language neuroprostheses, a language-model prior silently rewrites ambiguous neural evidence into fluent sentences. The meaning-level entropy that exposes LLM hallucinations should, computed over the decoder's neural posterior, expose these neural confabulations.",
+      "significance_if_true": "Speech neuroprostheses now turn attempted or imagined speech into text at conversational rates, with residual word error rates near 25%. Those errors are reported as a single number, yet they mix two very different failures: the decoder misreading the neural signal, and the language-model prior inventing a fluent sentence the user never meant. If meaning-level entropy of the neural evidence distinguishes them, neuroprosthesis users and clinicians could be told when a decoded sentence is trustworthy and when it is a confabulation, closing a gap that currently limits unconstrained communication and any claim that inner speech is safe from misdecoding.",
+      "conjecture": "Fluent but unintended sentences from speech and semantic decoders arise when a language-model prior overrides weak neural evidence. Semantic entropy over candidate meanings sampled from the neural likelihood alone will flag these confabulations, and strengthening the prior will lower word error rate while raising this unflagged semantic error.",
+      "summary": "Speech neuroprostheses have moved to large-vocabulary decoding: intracortical attempted-speech decoding reached 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary at 62 words per minute [1], and an electrocorticographic neuroprosthesis reached a median 25% word error rate at 78 words per minute [2]. A natural-language model supplying next-word probabilities was part of the decoder from the first landmark report [6], and tonal-language decoders combine neural likelihoods with Bayesian and Viterbi language decoding [3].\n\nIn large language models, semantic entropy, the entropy over meanings rather than token sequences, detects confabulations across tasks without task-specific training [7], and scaled, instruction-tuned models increasingly answer difficult questions with apparently sensible but wrong responses that human supervisors overlook [8]. A decoding error is analogous: when the neural evidence is weak, the prior picks a plausible continuation and the result is fluent, confident and wrong.\n\nThe new element is a decoder-specific measure of how much the prior had to overcome. For each step, candidate sentences are sampled from the neural likelihood with the prior ablated, and entropy is computed over meaning-equivalence classes. Weak signals, as in imagined speech [4] or inner speech, which is only partly decodable [5], should yield high neural semantic entropy that the prior turns into confident text. The hypothesis predicts that this entropy ranks trials by meaning-level error better than word error rate or language-model confidence. Reanalysis of released recordings with ablated decoding would test this directly.",
+      "evidence": [
+        {
+          "heading": "Priors inside reported speech-decoding accuracy",
+          "text": "Large-vocabulary speech decoding already depends on language statistics. An intracortical speech-to-text interface reached 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary at 62 words per minute [1]; an electrocorticographic neuroprosthesis reported a median 25% word error rate at 78 words per minute [2]; a Mandarin brain-to-text decoder used Bayesian likelihoods and a Viterbi decoder to reach 21% word error rate on 40 characters, with 93% tone accuracy against 25% chance [3]. The earliest intracortical sentence decoder combined deep-learning word models with a natural-language model giving next-word probabilities, reporting a median 25.6% word error rate at 15.2 words per minute [6]."
+        },
+        {
+          "heading": "Confabulation is measurable in language models",
+          "text": "Semantic entropy estimates uncertainty at the level of meaning rather than word sequence, by clustering generated answers that express the same idea; it detects confabulations across datasets and tasks, needs no task-specific data and generalises to unseen tasks [7]. Reliability studies show the failure mode this targets: larger and more instructable language models give apparently sensible yet wrong answers more often, including errors on difficult questions that human supervisors frequently overlook, while pockets of variability persist across difficulty levels [8]. Applied to a decoder, the same logic asks whether several distinct meanings fit the neural evidence, or only one."
+        },
+        {
+          "heading": "Weak neural evidence is where priors take over",
+          "text": "The prior should dominate when cortical evidence is sparse. A non-invasive fMRI decoder reconstructed continuous language from perceived speech, imagined speech and silently watched videos, and successful decoding required the participant's cooperation both in training and in use [4]. In motor cortex, inner speech is robustly represented and imagined sentences can be decoded in real time, but free-form inner speech was only partly decodable during sequence-recall and counting tasks, and a motor-intent dimension separates inner from attempted speech [5]. These are the regimes, imagined, inner or fatigued speech, in which a prior has the most room to substitute fluent text for missing evidence."
+        }
+      ],
+      "limitations": [
+        "Neural semantic entropy needs a usable neural-only posterior; with sparse electrodes or low firing rates almost every trial will look diffuse, so the measure may simply rank signal quality unless it is conditioned on spike count, coverage and speech rate.",
+        "Meaning equivalence is usually judged by an entailment model trained on text; its clustering errors could project onto the neural entropy estimate, so human raters and back-translation controls are needed.",
+        "In prompted attempted-speech tasks the intended sentence is known, but in free conversation intent is ambiguous: a decoded sentence may be an acceptable paraphrase or a genuine confabulation, and pre-registered meaning criteria are needed.",
+        "A fluent wrong sentence can also arise from a mis-specified prior, population language statistics applied to names, numbers or jargon, rather than from weak neural evidence; comparing neural posterior entropy in these two cases distinguishes them.",
+        "Reported word error rates are computed after the language model has been applied, so errors created and errors corrected by the prior are entangled; the test requires ablated decoders rerun at several prior weights."
+      ],
+      "followups": [
+        "Reanalyse released electrocorticographic and intracortical attempted-speech recordings with the language model ablated, and compare neural semantic entropy with trial-wise meaning-level error and with word error rate.",
+        "Test whether low-amplitude, low-spike-count or imagined-speech trials show both higher neural semantic entropy and more fluent-but-wrong decodes.",
+        "Prospectively flag high-entropy outputs for user confirmation and measure whether confirmation reduces harmful errors without excessive interruption.",
+        "Check whether the same measure flags errors in the fMRI semantic decoder of imagined speech, where no motor output is available to cross-check."
+      ],
+      "data_sources": [
+        "Dryad and OSF archives of published speech-neuroprosthesis studies: attempted-sentence neural recordings with prompted text as ground truth",
+        "OpenNeuro: public fMRI and MEG narrative-comprehension datasets for validating semantic decoders on imagined and perceived speech",
+        "HuggingFace open-weight language models used to sample continuations and compute semantic entropy over candidate decodings"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "speech decoding",
+        "large language models",
+        "uncertainty",
+        "brain-computer interface",
+        "confabulation"
+      ],
+      "bridge": "Computation & Engineering: semantic entropy for LLM hallucination detection",
+      "related": [
+        "BRN-30-42",
+        "BRN-30-39"
+      ]
+    },
+    {
+      "id": "BRN-30-38",
+      "refs": [
+        "X08097",
+        "T02435",
+        "N01101",
+        "T00837",
+        "T00678",
+        "N01592",
+        "X19898",
+        "T01023"
+      ],
+      "title": "Error-suppressing BCI decoders concentrate neural codes and slow recovery from decoder failure",
+      "card_short": "Assistive decoders cost long-term robustness",
+      "card_text": "Decoders that assist users by absorbing or correcting their errors remove the error signals that drive motor learning. The more assistance, the more task-relevant activity concentrates onto a few neurons and modes, and the more performance collapses when the decoder is perturbed or channels are lost.",
+      "significance_if_true": "Brain-computer interface decoders are increasingly adaptive or assistive: they correct noisy outputs, smooth trajectories and retrain on inferred targets. Short-term accuracy gains are clear, but if assistance also removes the errors on which users' brains learn, it may shape a neural code that works only with that particular decoder. Deciding whether help helps or hollows out the user determines how closed-loop neuroprostheses, adaptive deep brain stimulation and rehabilitation decoders should be designed, and whether long-term user learning or decoder sophistication should carry the burden of reliability.",
+      "conjecture": "In brain-computer interface users, the degree to which an adaptive or assistive decoder suppresses task errors determines how concentrated task-relevant activity becomes across neurons and latent modes. Stronger assistance will predict lower drift and better within-task performance, but slower recovery after a sudden decoder perturbation or electrode loss than fixed or error-exposing decoders.",
+      "summary": "Learning to control a brain-computer interface changes motor cortex activity, and the decoder is part of the loop. When monkeys practised with decoders that adapted over days to improve performance, task-relevant information became concentrated in fewer neurons and largely confined to a few neural modes explaining little population variance; a network model suggested adaptive decoders contributed by altering error information for credit assignment [1]. Abrupt, stereotyped shifts in motor cortex activity, termed neural engagement, predict how quickly goals are learned [3].\n\nStability also depends on training regime: long-term closed-loop adaptation with a 128-channel electrocorticographic implant gave plug-and-play control, whereas daily reinitialisation led to degradation [2]. A hidden Markov model inferring users' targets for unsupervised recalibration outperformed distribution alignment, which accumulated compounding errors over five years [4]. Flexible arrays show drift can be modelled as a geometric transformation [5], and multi-session state-space models improved decoding across 433 sessions [6].\n\nThe new claim is that assistance and error suppression are one variable seen from two sides. If error-driven credit assignment narrows the code, the most accurate decoders produce the most decoder-dependent users. A crossover between error-reducing and error-exposing decoders, followed by an unannounced decoder rotation, tests this: slower recovery in the assisted group confirms the trade-off.",
+      "evidence": [
+        {
+          "heading": "Adaptive decoders reshape the user's neural code",
+          "text": "When monkeys practised a brain-computer interface with decoders that adapted over days to improve or maintain performance, task-relevant information became concentrated in fewer neurons and largely confined to a few neural modes explaining only a small fraction of population variance, unlike with fixed decoders [1]. A neural network model suggested adaptive decoders contribute directly by manipulating error information used for credit assignment [1]. Independently, motor cortex shows large abrupt fluctuations in population activity, termed neural engagement, that are stereotyped regardless of their effect on performance and predict how fast different task goals are learned [3]."
+        },
+        {
+          "heading": "Stability is set by how the decoder is trained",
+          "text": "With a 128-channel chronic electrocorticographic implant in a paralysed participant, long-term closed-loop decoder adaptation that carried weights across sessions consolidated a neural map and gave plug-and-play control, whereas daily reinitialisation led to degradation [2]. For intracortical cursor control, a hidden Markov model that infers the target the user is moving towards enabled unsupervised recalibration, outperformed distribution alignment in two-month simulations and one month of closed-loop use, and worked offline on a five-year recording in which distribution matching accumulated compounding errors [4]."
+        },
+        {
+          "heading": "Compensating for degradation trades with robustness",
+          "text": "Two further results frame the trade-off. When high-density electrocorticography came from patients with gliomas infiltrating motor cortex, pathology-aware training on healthy neural priors improved gesture-decoding accuracy by more than 10% and realigned distorted representations with healthy ones, correlation rising from 0.66 to 0.94 [7]. When intracortical signal quality degraded over time, a convolutional network that jointly optimised feature extraction and decoding improved offline and online performance in all three tetraplegic participants [8]. If compensating for bad signal is what these methods do, they should also be tested for what the user's brain learns while they compensate."
+        }
+      ],
+      "limitations": [
+        "Monkeys adapting to a decoder are not humans using a prosthetic for years, and the concentration seen in one task may reflect the decoder's own feedback loop rather than a loss of the user's learning capacity.",
+        "Slower recovery after perturbation could simply reflect stronger overfitting of the decoder to the assisted code, not a narrower neural code; longitudinal single-neuron tuning is needed to separate decoder overfitting from representation change.",
+        "Assistance may reduce errors without reducing the learning signal if users still compare intended and displayed outcomes; the predicted effect may vanish for any decoder that leaves a usable error signal.",
+        "Adaptive decoders can improve performance through co-adaptation that would take fixed-decoder users weeks to reach, so comparisons matched for current performance after equal practice are essential.",
+        "Drift rates differ across cortical areas and electrode types, so the brittleness effect may depend on probe stability and on whether the task lets the user re-learn the mapping."
+      ],
+      "followups": [
+        "Run a within-subject crossover of error-reducing versus error-exposing decoders, then rotate the decoder or drop the most informative channels without notice and measure recovery time.",
+        "Track single-neuron tuning and latent dimensionality before, during and after assistance to see whether task information returns when errors are reintroduced.",
+        "Test the same manipulation in human electrocorticographic users and in adaptive deep brain stimulation, where patients are also decoded and stimulated in closed loops.",
+        "Ask whether an assistive decoder that announces its uncertainty preserves the error signal and the robustness benefit."
+      ],
+      "data_sources": [
+        "Public intracortical and electrocorticographic BCI datasets (Dryad and OSF archives) with multi-day decoder training sessions",
+        "International Brain Laboratory Neuropixels dataset: 433 sessions across 270 brain regions used for multi-session decoding",
+        "Dryad and OSF archives of long-term chronic electrocorticographic BCI studies with closed-loop decoder adaptation"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "brain-computer interface",
+        "motor learning",
+        "neural plasticity",
+        "decoder stability",
+        "closed-loop adaptation"
+      ],
+      "bridge": "Computation & Engineering: assistive controllers mask the errors that drive adaptation",
+      "related": [
+        "BRN-30-44"
+      ]
+    },
+    {
+      "id": "BRN-30-39",
+      "refs": [
+        "M03996",
+        "H00444",
+        "H00485",
+        "N00787",
+        "N01439",
+        "E01738",
+        "N01981"
+      ],
+      "title": "Inner speech is decoded only when it engages motor intent, not when it is spontaneous thought",
+      "card_short": "Motor intent gates inner-speech decoding",
+      "card_text": "Motor and perisylvian cortex hold inner speech in an imagery subspace reoriented away from overt action. Inner speech should decode well only when it recruits the motor-intent axis separating attempted from imagined speech (rehearsal, counting, deliberate articulation), and poorly for spontaneous thoughts.",
+      "significance_if_true": "Inner speech is the most private form of language, and speech neuroprostheses raise the question of whether it can be read out. If decodability is gated by a motor-intent axis rather than by content, then privacy risk is not uniform: deliberately rehearsed words, codes and plans are the vulnerable material, whereas drifting everyday thought is largely out of reach. This would reframe mental-privacy safeguards around specific mental acts, guide which mitigation strategies can work, and clarify why decoding seems to succeed in structured laboratory tasks but not in ordinary life.",
+      "conjecture": "The decodability of inner speech from motor and perisylvian cortex is gated by the motor-intent axis that separates attempted from imagined speech. Rehearsed, sequence-structured inner speech will decode well with the same electrodes and decoders that succeed on attempted speech, whereas spontaneous inner thought, projecting weakly on this axis, will stay near chance.",
+      "summary": "Inner speech is not simply overt speech without movement. In four participants, inner speech was robustly represented in motor cortex and imagined sentences were decoded in real time; a motor-intent dimension distinguishes it from attempted speech, and only some aspects of free-form inner speech were decodable during sequence-recall and counting [1]. In supramarginal gyrus, internally spoken words were decoded at 55% and 24% offline and 79% and 23% online against 12.5% chance [2].\n\nMotor cortex decomposes actual and imagined wrist extension into shared, action-unique and imagery-unique subspaces; the imagery subspace preserves action dynamics but is reoriented into an output-null direction [3]. Imagined speech engages transmodal language networks [5], and a semantic fMRI decoder recovered imagined speech only with the participant's cooperation [4].\n\nThe new claim is that these observations define a gate. If decodability tracks projection onto the motor-intent axis, rehearsed, phonologically structured inner speech should decode while spontaneous thought should not, with identical electrodes and decoders. The test contrasts deliberate rehearsal with mind-wandering in one session. Aphantasia warns that decodable need not mean experienced: imagery decoded equally in both groups, but aphantasic signatures were ipsilateral and not cross-decodable with perception [6], so inferred states carry the risk [7].",
+      "evidence": [
+        {
+          "heading": "Inner speech decodes in structured tasks",
+          "text": "Across four participants with motor-cortex arrays, inner speech was robustly represented and imagined sentences could be decoded in real time; its representation was highly correlated with attempted speech, yet a neural motor-intent dimension separated the two, and some aspects of free-form inner speech were decodable during sequence-recall and counting tasks [1]. In two tetraplegic participants with supramarginal gyrus arrays, internal speech of six words and two pseudowords was decoded at 55% and 24% offline against 12.5% chance and 79% and 23% online, and classification held under both auditory and visual imagination strategies [2]."
+        },
+        {
+          "heading": "Imagery is held in a reoriented subspace",
+          "text": "Intracortical recordings from motor cortex of two people with incomplete spinal cord injury decomposed population activity during actual and imagined isometric wrist extension into three orthogonal subspaces: one shared, one active only for action and one only for imagery. The action-unique and imagery-unique subspaces carried strikingly similar dynamics, leading the authors to propose that imagery reorients output-related components into an output-null subspace [3]. Precision fMRI adds that imagining scenes engages default-network regions and imagining speech engages the language network, overlapping perception-evoked activity mainly in transmodal association cortex [5]."
+        },
+        {
+          "heading": "Decoding is not the same as experiencing",
+          "text": "An fMRI semantic decoder reconstructed continuous language from perceived speech, imagined speech and silent videos, and successful decoding required the participant's cooperation both to train and to apply it [4]. In aphantasia, imagery content could be decoded equally well from primary visual cortex in both groups, but the neural signatures in aphantasic participants were ipsilateral and could not be cross-decoded with perceptual representations, and their perception-induced BOLD response was lower [6]. Ethicists therefore urge that rules on neural data cover cognitive biometrics more broadly, since inferred mental states, not raw signals, carry the privacy risk [7]."
+        }
+      ],
+      "limitations": [
+        "The motor-intent axis was defined in participants using arrays during attempted speech; spontaneous thought may be represented in other regions or strategies that the same decoders do not sample, so null decoding would not prove non-representation.",
+        "Rehearsal and counting are easy to elicit and verify but unusual; mind-wandering is hard to time-lock, so the contrast could be confounded by attention, effort or arousal rather than by motor intent.",
+        "Participants differ widely, with the two supramarginal gyrus participants decoding at 55% and 24%, so gating may reflect signal quality or electrode placement instead of projection on a specific axis.",
+        "Vocalised speech and inner speech share representations, so apparently private content in rehearsal tasks may be preparation to speak aloud rather than inner monologue.",
+        "Aphantasia findings come from visual imagery; speech imagery may not show the same dissociation between decodability and experience."
+      ],
+      "followups": [
+        "Contrast deliberate verbal rehearsal, counting and silent reading with spontaneous mind-wandering in the same session and regress trial-wise decoding accuracy on the motor-intent projection.",
+        "Test whether participants can defeat inner-speech decoding by shifting strategy or avoiding verbal rehearsal, and whether verbal material remains vulnerable.",
+        "Ask whether people with low inner-speech vividness show the same decodability-without-experience dissociation reported for visual imagery.",
+        "Determine whether decoders trained on attempted speech transfer to rehearsal after rotating the imagery subspace back toward the action subspace."
+      ],
+      "data_sources": [
+        "Dryad and OSF archives of intracortical and electrocorticographic inner-speech recordings from motor cortex and supramarginal gyrus",
+        "OpenNeuro: precision fMRI imagery datasets with trial-wise subjective ratings",
+        "OpenNeuro and OSF imagery-fMRI datasets that include participants with aphantasia"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "inner speech",
+        "speech decoding",
+        "motor imagery",
+        "mental privacy",
+        "brain-computer interface"
+      ],
+      "bridge": "Cognitive neuropsychology: aphantasia as a dissociation between decoding and experience",
+      "related": [
+        "BRN-30-43"
+      ]
+    },
+    {
+      "id": "BRN-30-40",
+      "refs": [
+        "C11932",
+        "H00094",
+        "X16624",
+        "T00626",
+        "N00199",
+        "R02406",
+        "N01365"
+      ],
+      "title": "Missed command following in disorders of consciousness reflects intermittent thalamic arousal failure",
+      "card_short": "Covert awareness is state-gated by thalamus",
+      "card_text": "Many behaviourally unresponsive patients fail command-following tasks because a central-thalamic arousal state comes and goes, not because their cortex cannot do the task. Timing tests to this state, or restoring it, would convert many false-negative assessments into evidence of covert awareness.",
+      "significance_if_true": "Around one in four behaviourally unresponsive patients with severe brain injury can perform a cognitive task on fMRI or EEG, yet the same tests fail in about two in three of those whose behaviour already shows they can respond. If missed responses are mostly episodes in which an intact but intermittently gated cortex is not in a task-capable arousal state, then single-session diagnosis underestimates how many patients are aware, families receive the wrong prognosis, and neuromodulation targets are chosen on the wrong variable. State-gated assessment would change clinical communication and trial design.",
+      "conjecture": "Many failed EEG or fMRI command-following assessments in behaviourally unresponsive patients are false negatives caused by intermittent loss of a central-thalamic arousal state, indexed in humans by the 19-45 Hz thalamic oscillation of wake and REM sleep. Trials that coincide with this state will reveal covert responses in far more patients, and central-thalamic stimulation will outperform subthalamic stimulation.",
+      "summary": "In a six-centre prospective cohort of 353 adults with disorders of consciousness, cognitive motor dissociation was detected on task-based fMRI or EEG in 60 of 241 patients (25%) without an observable response to commands, but responses appeared in only 43 of 112 (38%) who did respond behaviourally [1]. The test misses most capable patients, pointing to a state-dependent gate rather than fixed capacity. Covert measures are explored for the same reason [6], while markers are criticised for tracking processing capacity, not experience [7].\n\nSleep and thalamic data nominate the gate. Human thalamic recordings identified a 19-45 Hz oscillation present only in REM sleep and wakefulness, absent in non-REM sleep, and specific to the central thalamus [2]. In anaesthetised macaques, central thalamic stimulation induced arousal in an on-off manner, raised fMRI activity in prefrontal, parietal and cingulate cortex and restored hierarchical auditory responses, whereas ventrolateral stimulation did not [3]. Parietal cortex, striatum and thalamus contributed more than frontal cortex to decoding consciousness [4].\n\nThe new claim is that lost command following is mainly intermittent failure of this central-thalamic state. An adversarial AI model instead nominated high-frequency subthalamic stimulation [5]. The hypothesis holds if arousal-state markers precede passing trials and are absent before failing ones in the same patient.",
+      "evidence": [
+        {
+          "heading": "Command-following tests miss most capable patients",
+          "text": "In a prospective cohort of 353 adults with disorders of consciousness at six international centres, cognitive motor dissociation was detected on task-based fMRI or EEG in 60 of 241 participants (25%) without an observable response to commands, but responses were also found in only 43 of 112 participants (38%) who did respond behaviourally [1]. Covert physiological measures are reviewed as alternatives to overt report, which can be absent, erroneous or incompatible with no-report paradigms [6], while a separate critique notes that most markers track the general capacity for information processing rather than subjective experience [7]."
+        },
+        {
+          "heading": "The thalamus switches global states and restores them",
+          "text": "Human thalamic recordings revealed an oscillation of roughly 19-45 Hz present only during REM sleep and wakefulness, absent in non-REM sleep, distinguishing REM microstates with bursts of eye movements and specific to the central thalamus [2]. In macaques under anaesthesia, central thalamic deep brain stimulation induced arousal in an on-off manner and increased fMRI activity in prefrontal, parietal and cingulate cortex, restored a broad dynamic repertoire of spontaneous resting-state activity and restored hierarchical auditory responses, whereas ventrolateral thalamic stimulation had none of these effects [3]."
+        },
+        {
+          "heading": "Integration and basal ganglia: two candidate gates",
+          "text": "Simultaneous frontal, parietal, striatal and thalamic recordings in awake, sleeping and anaesthetised macaques showed that a measure capturing neural integration tracked consciousness, and that parietal cortex, striatum and thalamus contributed more than frontal cortex to decoding changes in consciousness; thalamic stimulation roused animals from anaesthesia [4]. An adversarial AI framework trained on more than 680,000 ten-second neurophysiology samples and validated on 565 patients, volunteers and animals retrodicted responses to brain stimulation, predicted selective disruption of the basal ganglia indirect pathway supported by diffusion MRI in 51 patients, and nominated high-frequency subthalamic stimulation [5]."
+        }
+      ],
+      "limitations": [
+        "The 19-45 Hz oscillation was recorded directly from thalamic leads on a rare opportunity; scalp or fMRI proxies for the central thalamic state are unvalidated and may not track it closely.",
+        "Failure could be caused by fluctuating attention, fatigue, sedation or pain rather than thalamic arousal; trial-level self-report is unavailable, so such confounds can only be controlled physiologically.",
+        "A randomised trial of central thalamic stimulation would be needed to test the therapeutic prediction; open-label effects, placebo and spontaneous recovery over the months after injury are strong alternate explanations for delayed responses.",
+        "Some patients may fail because of damage to language or motor-planning cortex rather than state; patients with and without cognitive motor dissociation may need different models.",
+        "The adversarial AI results come from simulations and cross-sectional data, so basal ganglia indirect pathway disruption and cortical inhibitory-to-inhibitory changes await direct perturbation tests."
+      ],
+      "followups": [
+        "Reanalyse task-based EEG and fMRI recordings from the 353-patient cohort for pre-trial arousal-state markers, and test whether state explains within-patient pass and fail trials.",
+        "Prospectively compare state-timed command testing, triggered when the arousal signature is present, with fixed-schedule testing.",
+        "Test whether central thalamic versus subthalamic high-frequency stimulation produces different rates of command-following responses in a stratified trial.",
+        "Identify scalp EEG or autonomic signatures, including covert measures such as eye and respiratory signals, that index the thalamic state well enough for bedside gating."
+      ],
+      "data_sources": [
+        "Task-based fMRI and EEG recordings from the prospective six-centre disorders-of-consciousness cohort of 353 adults",
+        "Shared neurophysiology datasets and diffusion MRI from disorders-of-consciousness cohorts used in the adversarial AI study",
+        "Sleep M/EEG datasets with paired thalamic recordings, such as the DREAM collection, for validating the 19-45 Hz state marker"
+      ],
+      "approach": "both",
+      "difficulty": "high",
+      "topics": [
+        "disorders of consciousness",
+        "cognitive motor dissociation",
+        "thalamus",
+        "EEG",
+        "deep brain stimulation"
+      ],
+      "bridge": "Computation & Engineering: intermittent observability of intact systems",
+      "related": [
+        "BRN-30-41"
+      ]
+    },
+    {
+      "id": "BRN-30-41",
+      "refs": [
+        "X02848",
+        "X07322",
+        "N01408",
+        "X19916",
+        "T00917",
+        "K00133",
+        "K00173"
+      ],
+      "title": "Mentation, not sleep stage, is EEG-decodable: sleep-trained decoders generalise to waking rest",
+      "card_short": "EEG decodes mentation across sleep and wake",
+      "card_text": "Dream-like and mind-wandering experiences occur in both sleep and quiet wakefulness, and EEG features track them independently of sleep stage. A mentation decoder trained on overnight dream reports should therefore generalise to daytime rest and run on a few-channel wearable.",
+      "significance_if_true": "Sleep science and consciousness research both classify brain states by stage or arousal level, yet the experience that matters to the sleeper or the mind-wanderer cuts across these categories. If the presence and richness of ongoing mentation is a stage-independent, decodable EEG variable, then a decoder built from overnight reports becomes a general measure of internal experience that can be worn during the day: for studying mind-wandering and attention lapses, for evaluating sleep and wake quality, and for understanding when the brain is decoupled from its surroundings.",
+      "conjecture": "The EEG features that separate reports of ongoing conscious experience from blank or absent mentation are stage-independent. A classifier trained on sleep mentation reports in REM and NREM will decode the presence and richness of self-reported experience during quiet wakefulness above chance, from few-channel wearable EEG, with accuracy comparable to within-sleep classification and without retraining on wake reports.",
+      "summary": "Two literatures converge. The DREAM database, an initial release of 20 datasets, 505 participants and 2,643 awakenings, pairs sleep EEG with standardised dream reports and predicts reports of conscious experience from EEG features in both REM and non-REM sleep [2]. In 92 participants during daytime rest, 375 reported experiences clustered into four profiles; all four emerged in wakefulness, N1 and N2 sleep, and EEG features differentiated mental states independently of stage [1].\n\nContent is decodable as well as presence: a contrastive-learning model trained on 135 participants undergoing targeted reactivation of 15 semantic categories decoded cue-evoked semantic responses during NREM sleep with 40.02% top-1 accuracy on unseen participants against 6.7% chance, peaking during slow-oscillation and spindle coupling and correlating with post-sleep memory performance [3]. Both lines stop at the sleep boundary.\n\nThe new claim is that the organising variable is mentation rather than stage, so a sleep-trained decoder should transfer to waking rest. Stretchable hydrogel electrodes kept consistent EEG over repeated sessions [4]; EEG connectomes are being combined with machine learning for closed-loop neuromodulation [5]; wearable biosensors already monitor physiology continuously [6]; and dense longitudinal profiling reveals actionable individual dynamics [7]. Confirmation would be wake reports predicted by a sleep-trained classifier.",
+      "evidence": [
+        {
+          "heading": "EEG features track mentation independently of stage",
+          "text": "The DREAM database combines sleep magneto- and electroencephalography with standardised dream reports: an initial release of 20 datasets, 505 participants and 2,643 awakenings, each with at least 20 seconds of EEG before waking. Reports of conscious experience were predicted from objective EEG features in both REM and non-REM sleep [2]. In 92 participants recorded over two daytime rests, 375 mental experiences clustered into four phenomenological profiles, and all four emerged across wakefulness, N1 and N2 sleep; spectral power, complexity and connectivity features differentiated mental states independently of wake-sleep stage [1]."
+        },
+        {
+          "heading": "Semantic content is decoded during sleep",
+          "text": "A neural contrastive-learning decoder, the Sleep Interpreter, was trained on 135 participants undergoing targeted reactivation of 15 semantic categories, about 1,000 hours of overnight sleep and 400 hours of wake EEG. During NREM sleep it decoded cue-evoked semantic responses with 40.02% top-1 accuracy on unseen participants against 6.7% chance, peaking during slow-oscillation and spindle coupling; it generalised to two independent nap experiments with targeted and spontaneous reactivation, and decoded reactivations correlated with post-sleep memory performance [3]. The decoder was also implemented for real-time sleep staging and stage-specific NREM and REM decoding."
+        },
+        {
+          "heading": "Wearables now make longitudinal EEG practical",
+          "text": "MindStretcH is a stretchable, hair-compatible EEG platform built from a kirigami-patterned elastomeric mesh, deformable eutectic gallium-indium interconnects and detachable hydrogel conical electrodes; it maintained stable electrode-scalp contact and consistent task-related EEG across longitudinal motor-imagery recordings and repeated online brain-computer interface sessions without measurable deterioration in recording quality [4]. EEG connectomes combined with machine learning are being proposed for personalised closed-loop neuromodulation [5]. Wearable biosensors already provide continuous biochemical and physiological monitoring in daily life [6], and longitudinal multi-omics profiling of 109 people over up to eight years showed the discovery power of dense repeated measurement [7]."
+        }
+      ],
+      "limitations": [
+        "REM and wake share high cortical activation and low muscle tone while NREM differs on many non-neural signals, so a classifier can learn ocular or muscular artefacts or posture rather than mentation; artefact-cleaned, EMG-controlled features are essential.",
+        "Absence of a dream report is not absence of experience, because memory and report are imperfect; a classifier may instead learn who is likely to report and when.",
+        "The 92-participant study and the DREAM datasets differ in montage, referencing and stage scoring, so cross-dataset transfer could fail for methodological rather than biological reasons.",
+        "Few-channel wearables lack the coverage and connectivity features that carried the sleep findings; simplifying to four channels may erase the signal.",
+        "The signal may index arousal or information-processing capacity rather than experience, as critics of consciousness markers warn, and only within-arousal contrasts can rule this out."
+      ],
+      "followups": [
+        "Train on DREAM sleep awakenings and test, without retraining, on wakefulness reports collected at the wake-sleep transition and during quiet rest.",
+        "Test whether the same decoder predicts attention lapses or mind-wandering during a sustained-attention task.",
+        "Reduce the feature set to what a forehead or ear wearable can measure and compare accuracy with full high-density montages.",
+        "Test whether decoded mentation during sleep predicts overnight memory retention as well as semantic reactivation does."
+      ],
+      "data_sources": [
+        "DREAM database: sleep M/EEG from 20 datasets, 505 participants and 2,643 awakenings with standardised dream reports",
+        "The open dataset and code released with the Sleep Interpreter study: 135 participants, about 1,000 h overnight and 400 h wake EEG with semantic categories",
+        "OpenNeuro: public resting-state, sleep and sustained-attention EEG datasets with experience reports",
+        "PhysioNet Sleep-EDF: overnight polysomnography used as a stage-invariance control"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "wearable EEG",
+        "consciousness",
+        "sleep mentation",
+        "mind-wandering",
+        "decoding"
+      ],
+      "bridge": "Biomedicine: wearable biosensors for continuous out-of-clinic monitoring",
+      "related": [
+        "BRN-30-40",
+        "BRN-30-43"
+      ]
+    },
+    {
+      "id": "BRN-30-42",
+      "refs": [
+        "H00500",
+        "N00182",
+        "X06942",
+        "N02029",
+        "X11657",
+        "K00054"
+      ],
+      "title": "Language cortex signals meaning-level entropy, not surprisal alone",
+      "card_short": "Brain language cortex encodes semantic entropy",
+      "card_text": "Language responses are explained by how surprising the next word is and how well formed the text is. They should also track how many distinct meanings the context admits: semantic entropy, computed over sampled language-model continuations, should predict neural responses to narrative speech beyond surprisal.",
+      "significance_if_true": "Encoding models based on large language models now predict brain responses to language well enough to choose sentences that drive or suppress the language network. What the network computes remains ambiguous: surprise at a word, difficulty of integration, or uncertainty about what will be said. If cortex signals semantic entropy, the effective number of meanings consistent with context, then neural prediction signals are about meaning rather than lexical frequency, and the uncertainty measure now used to detect machine hallucination becomes a principled predictor of human comprehension and communication breakdown.",
+      "conjecture": "Human language cortex signals meaning-level uncertainty: neural responses to narrative speech will track the semantic entropy of the preceding context, the effective number of distinct meanings it admits as estimated from sampled language-model continuations clustered by entailment, independently of token surprisal, most strongly in higher-order language regions and at major constituent boundaries.",
+      "summary": "Large language models predict brain activity during comprehension: for fMRI responses to 1,000 sentences, a GPT-based encoding model predicted response magnitude, and sentences selected to be high or low in surprisal and well formed drove or suppressed the language network in new individuals [1]. Across 219 participants listening to narratives, LLMs predicted brain activity well only with short context windows of a few dozen words; a model adding an updated summary of earlier context improved prediction in higher-order regions [3]. LLM embeddings also align speaker and listener brains word by word [4].\n\nCortical prediction signals are not simple word-frequency effects: in Mandarin MEG and English electrocorticography, the response to surprising words was stronger within an ongoing constituent than across a major boundary, showing that prediction is constrained by constituent structure [2].\n\nA different quantity is the uncertainty of meaning. Semantic entropy, the entropy over clusters of generated answers expressing the same idea, detects likely confabulation in language models [5]. The hypothesis transfers it to cortex: an uncertain context should produce a neural response proportional to semantic entropy, separable from token surprisal. The test adds semantic entropy from open-weight deep networks [6] to a surprisal model of narrative fMRI or MEG.",
+      "evidence": [
+        {
+          "heading": "Language models predict and perturb language cortex",
+          "text": "In fMRI responses to 1,000 diverse sentences, a GPT-based encoding model predicted the magnitude of the brain response, and novel sentences the model selected to drive or suppress the language network did so in new individuals; surprisal and well-formedness were key determinants of response strength [1]. Context-sensitive LLM embeddings also captured word-by-word alignment between speakers and listeners in natural conversations better than syntactic and articulatory models [4]."
+        },
+        {
+          "heading": "Context is short and prediction respects constituents",
+          "text": "Across 219 participants listening to spoken narratives, LLMs predicted brain activity effectively only with short context windows of up to a few dozen words; an incremental-context model pairing the incoming short context with a dynamically updated summary of prior context improved prediction in higher-order long-timescale regions [3]. In three Mandarin MEG experiments and an English electrocorticography dataset, the response to word surprisal was significantly stronger for words within an ongoing constituent than across a major constituent boundary, and was modulated by certainty about the boundary [2]."
+        },
+        {
+          "heading": "Uncertainty over meaning is computable",
+          "text": "Semantic entropy estimates uncertainty at the level of meaning rather than word sequence, by clustering generated answers that express the same idea, and detects confabulations across datasets and tasks without task-specific data [5]. The idea rests on deep networks learning layered representations from data, with recurrent networks long noted for sequential data such as text and speech [6]. Applied to a narrative context, a comparable computation asks how many distinct continuations, in meaning, the context permits, which is what a message-level prediction signal should encode."
+        }
+      ],
+      "limitations": [
+        "Semantic entropy is not defined for a single next word; it must be computed over multi-word continuations, which can leak ordinary surprisal or syntactic predictability unless matched carefully.",
+        "High-entropy contexts are also harder to process and more memorable, so effects may reflect attention, memory load or integration difficulty rather than a prediction signal.",
+        "Entropy sampled from an LLM reflects that model's uncertainty, not the listener's; human cloze norms and several models of different sizes should be used to triangulate.",
+        "fMRI cannot resolve whether the effect arises during prediction or during later integration; time-resolved MEG or electrocorticography is needed to order the response.",
+        "Effects may be confined to transmodal association cortex and absent in auditory cortex, so a null in early sensory regions would not refute the core claim."
+      ],
+      "followups": [
+        "Add semantic entropy, surprisal and boundary terms to an encoding model of narrative fMRI and MEG and compare cross-validated predictions.",
+        "Test whether the constituent-boundary modulation of surprisal responses can be re-described as a reset of semantic entropy at boundaries.",
+        "Ask whether individual sensitivity to semantic entropy predicts reading comprehension or vocabulary.",
+        "Test whether neural responses to semantic entropy track the same contexts in which people ask clarification questions."
+      ],
+      "data_sources": [
+        "OpenNeuro: naturalistic narrative fMRI and MEG datasets, including story-listening collections with word-aligned transcripts",
+        "Public datasets from 1,000-sentence fMRI encoding studies used to test surprisal and well-formedness effects",
+        "Open-weight large language models on HuggingFace for sampling continuations and computing semantic entropy"
+      ],
+      "approach": "dry",
+      "difficulty": "medium",
+      "topics": [
+        "large language models",
+        "language cortex",
+        "prediction",
+        "semantic entropy",
+        "neuroimaging"
+      ],
+      "bridge": "Computation & Engineering: semantic entropy of LLM continuations as a neural predictor",
+      "related": [
+        "BRN-30-37"
+      ]
+    },
+    {
+      "id": "BRN-30-43",
+      "refs": [
+        "N00787",
+        "E01738",
+        "X21636",
+        "H00444",
+        "M03996",
+        "N01981"
+      ],
+      "title": "Recognition, not reconstruction, is the real mental-privacy threshold: it needs no cooperation",
+      "card_short": "Closed-set reading needs no cooperation",
+      "card_text": "Most debate about mental privacy asks whether brain activity can be fully reconstructed. The lower bar is recognition: deciding which of a few candidate words, pictures or categories a person is imagining, which may work on brief incidental responses without cooperation, so cooperation-based safeguards are weak.",
+      "significance_if_true": "Policies and decoding countermeasures often lean on a reassuring result: semantic decoding required the participant's cooperation both to train and to use. If simple recognition of a few candidate contents can be achieved from incidental or imagined activity without cooperation, that reassurance collapses. The consequence is a concrete privacy threshold, which contents can be detected from a short passive recording, that could guide regulation of cognitive biometrics, consent procedures for wearable devices and realistic expectations for mental-privacy countermeasures.",
+      "conjecture": "Closed-set recognition of mental content succeeds where open-ended reconstruction fails: with brief recording, a classifier will identify which of two to four candidate items a person is imagining or has just seen at well above chance without cooperation, even in people who report no vivid imagery; vulnerable contents will be those with strong content-specific neural codes, such as faces, scenes and letters.",
+      "summary": "Debate about decoding and mental privacy has centred on large decoders. A semantic fMRI decoder reconstructed continuous language from perceived speech, imagined speech and silent videos, and reported that participant cooperation was required both to train and to apply it [1]. Privacy proposals have followed, emphasising consent and data protection [6].\n\nRecognition is a different task: it asks only which of a small set of hypotheses is true, and exploits content-specific representations present even when experience or cooperation is weak. In aphantasia, imagery content was decoded equally well from primary visual cortex in both groups, though aphantasic signatures were ipsilateral and not cross-decodable with perception [2]. In ventral temporal cortex, about 80% of visually responsive single neurons use a distributed axis code for objects, and about 40% of axis-tuned neurons recapitulate it during imagery [3]. Internal speech decodes from supramarginal gyrus at 55% and 24% offline against 12.5% chance [4], and inner speech decodes in motor cortex [5].\n\nThe new claim is that this lower bar is the real threshold for mental privacy. A forced-choice classifier needs only a content-specific pattern, not attention, sentences or vivid imagery. Confirmation would be above-chance identification of which of two to four items a person had briefly seen or was told to imagine, in a passive short recording without cooperation.",
+      "evidence": [
+        {
+          "heading": "Cooperation was required for reconstruction",
+          "text": "A non-invasive fMRI decoder reconstructed continuous language from cortical semantic representations, generating intelligible word sequences from perceived speech, imagined speech and even silent videos. Because brain-computer interfaces should respect mental privacy, the authors tested whether decoding requires cooperation and found that subject cooperation is required both to train and to apply the decoder [1]. The finding is widely read as evidence that imagined content is safe from uncooperative decoding."
+        },
+        {
+          "heading": "Content-specific traces exist without vivid experience",
+          "text": "In people with validated aphantasia, who report no visual imagery, imagery content could be decoded from primary visual cortex equally well as in controls; however, their neural signatures were ipsilateral and could not be cross-decoded with perceptual representations, and their perception-induced BOLD response was lower [2]. In human ventral temporal cortex, about 80% of visually responsive single neurons used a distributed axis code for objects, and about 40% of axis-tuned neurons recapitulated that code when subjects imagined objects [3]."
+        },
+        {
+          "heading": "Covert verbal content resists strategy changes",
+          "text": "Two tetraplegic participants imagined internal speech of six words and two pseudowords while arrays recorded supramarginal gyrus; internal words were decodable at 55% and 24% offline, chance 12.5%, and 79% and 23% online, and the decoder retained high classification whether participants used auditory or visual imagination, consistent with phonetic encoding [4]. In motor cortex, inner speech is robustly represented and imagined sentences can be decoded in real time; some aspects of free-form inner speech were decoded during sequence recall and counting, and specific strategies prevented unintended decoding [5]. Ethicists argue that mental privacy law should cover inferred mental states, or cognitive biometrics, not only neural data [6]."
+        }
+      ],
+      "limitations": [
+        "Laboratory forced-choice recognition uses trials in which the participant is instructed to imagine the target, which is not the same as uncooperative or incidental content; passive paradigms must show the person is doing something else.",
+        "Above-chance forced-choice accuracy can arise from eye movements, pupil size or task set rather than mental content; the two-alternative case is especially vulnerable to such cues.",
+        "Recognition may be easier in principle yet not generalise beyond a small set of well-practised instructed items; unseen categories and arbitrary words must be tested.",
+        "The 40% of axis-tuned neurons recapitulating imagery were recorded during instructed imagery in patients with epilepsy, a selected population.",
+        "Legal and ethical concern may legitimately rest on consent and on use of inferred states even if recognition accuracy stays modest; policy implications do not follow from accuracy alone."
+      ],
+      "followups": [
+        "Run a passive forced-choice test with two to four candidate items while participants perform an unrelated task, and compare recognition accuracy with the cooperation-gated reconstruction condition.",
+        "Test whether decoding accuracy in the forced-choice task degrades when participants are instructed to resist or to think of something unrelated.",
+        "Compare forced-choice recognition accuracy for faces, scenes, letters, spoken words and abstract categories to map which contents are vulnerable.",
+        "Ask whether short wearable EEG or MEG recordings, not only fMRI, support recognition, and whether eye-tracking cues explain the effect."
+      ],
+      "data_sources": [
+        "OpenNeuro: imagery and perception fMRI datasets with explicit imagery instructions, including aphantasic participants",
+        "Public single-neuron recordings from human ventral temporal cortex during perception and imagery",
+        "Dryad and OSF archives of intracortical inner-speech recordings with strategy manipulations"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "mental privacy",
+        "neuroethics",
+        "imagery decoding",
+        "inner speech",
+        "fMRI"
+      ],
+      "related": [
+        "BRN-30-39",
+        "BRN-30-41"
+      ]
+    },
+    {
+      "id": "BRN-30-44",
+      "refs": [
+        "T00837",
+        "T00678",
+        "N01101",
+        "T02435",
+        "N01592",
+        "N02404",
+        "T01023"
+      ],
+      "title": "Most BCI decoder instability across sessions is reversible engagement state, not neural drift",
+      "card_short": "Decoder instability is arousal state, not drift",
+      "card_text": "Recalibration algorithms treat session-to-session decoder failure as slow drift of neural representations. Much of it may instead be fast, reversible engagement shifts that move population activity globally; conditioning on a low-dimensional state estimate should recover most apparent drift without retraining.",
+      "significance_if_true": "Users of implanted decoders lose usable control in periods when their neural activity no longer matches the decoder, and recalibration is a major barrier to clinical adoption. Drift is usually treated as slow, persistent change in the neural code, requiring alignment or retraining. If most loss is instead a reversible internal state that moves population activity as a whole, then decoders could be stabilised by estimating that state from the same signals and conditioning on it, with retraining reserved for a small residual drift. That would change how neuroprostheses, adaptive stimulation and longitudinal studies handle non-stationarity.",
+      "conjecture": "Most session-to-session variance that degrades decoders on stable electrodes comes from a low-dimensional, reversible internal-state variable such as engagement or arousal, not persistent change in the neural code. Estimating that state from population activity and conditioning the decoder on it will recover most cross-session loss, leaving only a small residual drift to align.",
+      "summary": "Implanted decoders lose accuracy over time. Intracortical cursor interfaces need frequent recalibration; a hidden Markov model inferring which target a user is moving towards allowed unsupervised recalibration over a five-year dataset, whereas distribution matching accumulated compounding errors [1]. Long-term closed-loop adaptation across days with a 128-channel electrocorticographic implant gave plug-and-play control, while daily reinitialisation led to degradation [4]. A convolutional network improved decoding when signal quality degraded in three tetraplegic participants [7].\n\nThese observations are read as representational drift. With flexible arrays tracking the same neurons for months, drift in visual cortex and hippocampus was captured by a geometric transformation, and aligned latent dynamics kept a decoder accurate and generalising across animals [2]. In dorsal CA1, drift was driven by active experience, not elapsed time [6], and multi-session state-space models sharing structure across 433 sessions improved decoding [5].\n\nThe alternative is state. In monkeys learning a brain-computer interface, motor cortex showed large, abrupt fluctuations termed neural engagement, stereotyped regardless of their effect on performance and predicting learning speed [3]. Such global modes can mimic drift. The new claim is that a slow state variable estimated per block accounts for most cross-session decoding loss, and conditioning on it restores performance without retraining.",
+      "evidence": [
+        {
+          "heading": "Decoders degrade and are recalibrated as if by drift",
+          "text": "Intracortical brain-computer interfaces require frequent recalibration because neural activity changes accumulate over time. A hidden Markov model that inferred users' intended targets enabled unsupervised recalibration, outperformed distribution alignment in two-month closed-loop simulations and one month with a human user, and worked on a five-year offline recording in which distribution matching accumulated compounding errors [1]. With a 128-channel chronic electrocorticographic implant, carrying decoder weights across days consolidated a neural map and produced plug-and-play control, whereas daily reinitialisation led to degradation [4]."
+        },
+        {
+          "heading": "Drift is real, structured and experience-dependent",
+          "text": "Flexible arrays tracked the same neurons in mouse visual cortex and hippocampus for months and showed that drift in latent dynamics could be captured by a geometric transformation; a decoder built on aligned latent dynamics stayed accurate over long periods and generalised across animals [2]. In dorsal CA1, place-cell representations drifted more the longer animals actively traversed an environment, regardless of elapsed time, linking drift to experience and memory update rather than passive forgetting [6]. Multi-session models exploiting correlations across 433 sessions and 270 brain regions improved decoding of four behaviours [5]."
+        },
+        {
+          "heading": "Internal state shifts population activity abruptly",
+          "text": "During brain-computer interface learning in monkeys, motor cortex exhibited large, abrupt fluctuations in population activity, called neural engagement, that were stereotyped and occurred regardless of how they affected performance; they allowed prediction of how quickly different task goals would be learned [3]. When signal quality degraded over time in intracortical recordings from three tetraplegic participants, a convolutional network that mapped electrical signals to neural features by joint optimisation improved offline and online decoding [7]. A global state that changes many neurons together could therefore masquerade as drift in any decoder trained across days."
+        }
+      ],
+      "limitations": [
+        "A global engagement state is itself a form of slow change if it persists for days; the distinction between reversible state and drift must be operationalised by whether returning to a prior state restores decoding.",
+        "Distribution alignment may fail for reasons unrelated to drift, such as compounding label errors; that does not show the remaining error is state.",
+        "State estimates derived from the same population used for decoding risk circularity, because removing the top principal components may erase task information.",
+        "Most evidence comes from animal tasks or a few human participants with different implants; the share of variance attributable to state may differ across cortical areas and electrode types.",
+        "Conditioning on engagement may need labels or proxies, such as explicit task timing or pupil measures, that are unavailable in clinical use."
+      ],
+      "followups": [
+        "Decompose cross-session decoding error into a session-level state component and a residual per-neuron drift component in the five-year iBCI dataset and the 433-session mouse dataset.",
+        "Test whether reinstating a previously seen engagement state, for example after rest or an arousal manipulation, restores performance with the old decoder.",
+        "Build a state-conditioned decoder that infers engagement online and switches parameters, and compare it with retraining on matched data.",
+        "Examine whether state fluctuations account for the blocks of poor control that users report on particular days."
+      ],
+      "data_sources": [
+        "Five-year offline dataset of intracortical brain-computer interface recordings released with the hidden Markov recalibration study",
+        "International Brain Laboratory Neuropixels dataset: 433 sessions across 270 brain regions",
+        "Longitudinal mouse visual cortex and hippocampal recordings from flexible electrode arrays",
+        "Dryad and OSF archives of chronic electrocorticographic BCI datasets spanning many daily sessions"
+      ],
+      "approach": "both",
+      "difficulty": "medium",
+      "topics": [
+        "brain-computer interface",
+        "decoder stability",
+        "internal states",
+        "representational drift",
+        "recalibration"
+      ],
+      "bridge": "Computation & Engineering: separating reversible state from drift in time series",
+      "related": [
+        "BRN-30-38"
+      ]
+    }
+  ]
+}
